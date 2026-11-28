@@ -56,7 +56,9 @@ function fromEnv(env = process.env) {
     controls: new Set(controls(env.DETJS_DISABLE)),
     epochNs: parseEpoch(envEpoch(env, active)),
     tickNs: int(env.DETJS_TICK, 1000),
-    tickAdapt: int(env.DETJS_TICK_ADAPT, 1000),
+    // P3 L4 option 1 (founder D1 = A, 2026-11-28, experiment): fixed by default; an adaptive tick ran a loop of more
+    // than 1000 clock reads out of its time window (node/test/p3-l4-tick.test.js)
+    tickAdapt: int(env.DETJS_TICK_ADAPT, 0),
     timerBudget: int(env.DETJS_TIMER_BUDGET, 100000),
     timers: env.DETJS_TIMERS === 'real' ? 'real' : 'virtual',
     dir: env.DETJS_DIR || null,

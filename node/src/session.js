@@ -36,7 +36,7 @@ const HELP = `detjs options (all others are passed to the test runner):
                            virtual day; with --det-compare/--det-plan=TRACE the epoch of that trace; fixed =
                            ${config.DEFAULT_EPOCH}); recorded as meta.epoch / meta.epoch_ns
   --det-tick=NS            nanoseconds per clock read (default 1000)
-  --det-tick-adapt=N       double the tick after N consecutive reads with no other event (default 1000, 0 = fixed)
+  --det-tick-adapt=N       double the tick after N consecutive reads with no other event (default 0 = fixed)
   --det-timers=real        timers wait for real (default: virtual, fast while no I/O is pending)
   --det-timer-budget=N     fast timer firings per test before falling back to real waits (default 100000)
   --det-disable=LIST       controls to turn off: ${config.CONTROLS.join(',')}
@@ -73,7 +73,7 @@ function parseArgs(argv, env = process.env) {
   const opts = {
     det: env.DETJS === '1' || env.DETJS === 'true',
     seed: null, trace: null, compare: null, record: false, cassette: null, allowHosts: [],
-    epoch: null, tick: 1000, tickAdapt: 1000, timers: 'virtual', timerBudget: 100000,
+    epoch: null, tick: 1000, tickAdapt: 0, timers: 'virtual', timerBudget: 100000,
     disable: '', urandom: true, cassetteMaxAge: 0, maxEvents: 10000, sites: true,
     cache: null, cacheVerify: false, cacheReceipts: null, cacheSummary: null, cacheRealClock: false, epochExplicit: false,
     net: 'open',
@@ -108,7 +108,7 @@ function parseArgs(argv, env = process.env) {
       case '--det-allow-host': opts.allowHosts.push(value); break;
       case '--det-epoch': config.parseEpoch(value); opts.epoch = value === 'fixed' ? config.DEFAULT_EPOCH : value; opts.epochExplicit = true; break;
       case '--det-tick': opts.tick = config.int(value, 1000); break;
-      case '--det-tick-adapt': opts.tickAdapt = config.int(value, 1000); break;
+      case '--det-tick-adapt': opts.tickAdapt = config.int(value, 0); break;
       case '--det-timers': opts.timers = value === 'real' ? 'real' : 'virtual'; break;
       case '--det-timer-budget': opts.timerBudget = config.int(value, 100000); break;
       case '--det-disable': config.controls(value); opts.disable = value; break;

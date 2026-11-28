@@ -2,9 +2,10 @@
 // Virtual clock and virtual timers.
 //
 // One virtual nanosecond counter drives every clock: each read advances it by
-// a tick (adaptive, as in the Python shell: after `tickAdapt` consecutive
-// reads with no other event every further read doubles the tick, up to 1 s),
-// and timers advance it to their due time when they fire.
+// a tick (fixed by default since P3 L4 option 1; with --det-tick-adapt=N, as in
+// the Python shell, after N consecutive reads with no other event every further
+// read doubles the tick, up to 1 s), and timers advance it to their due time
+// when they fire.
 //
 // * wall clock (`Date`, `Date.now`) restarts at the epoch for every test;
 // * monotonic clocks (`performance.now`, `process.hrtime[.bigint]`) never go
