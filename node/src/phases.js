@@ -23,7 +23,10 @@ const REAL = {
 const now = () => REAL.now.call(Date);
 const ms = (t0) => Number(REAL.hr.call(process) - t0) / 1e6;
 
-const on = () => process.env.DETJS_PHASES === '1' && Boolean(process.env.DETJS_PHASES_FILE);
+// read once at load (D12 R5): off, on() reads no variable; in a worker a DETJS_* read of process.env goes through the
+// recording view (src/envview.js), a stack capture, and on() runs on every held file operation
+const ENABLED = process.env.DETJS_PHASES === '1';
+const on = () => ENABLED && Boolean(process.env.DETJS_PHASES_FILE);
 
 // counters of this process, incremented unconditionally (integer adds); written only when on
 // (P2 C6: resolve_calls = sites.resolve() calls, stack_deep = those that needed the second, deeper capture,
@@ -50,7 +53,7 @@ function threadId() {
 
 /** Main process: name the phases file after the trace (and hand it to the workers), then write `start`. */
 function startRun(tracePath) {
-  if (process.env.DETJS_PHASES !== '1') return;
+  if (!ENABLED) return;
   // a pass of the hazard re-run wrapper appends to the wrapper's file; a top-level run starts its own
   if (!process.env.DETJS_PHASES_FILE) {
     process.env.DETJS_PHASES_FILE = `${tracePath}.phases.jsonl`;

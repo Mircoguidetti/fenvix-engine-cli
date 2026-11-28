@@ -69,3 +69,35 @@ test('a site in a module whose node later gets the mocker\'s meta (no map) is it
     delete globalThis.__p2site;
   }
 });
+
+test('a frame on a generated line that the map does not cover is not given an earlier line\'s source line (D12 R1)', async () => {
+  // protects= a site from a module's own map is the source line of that generated line (Vite's lookup: no entry on the
+  // line, no mapping); fails_when= node:module SourceMap.findEntry's nearest earlier entry (an earlier line's) is taken
+  const { EvaluatedModules } = await import('vite/module-runner');
+  const sites = require('../src/sites');
+  const root = path.join(__dirname, '.tmp', 'p2-vite-unmapped');
+  sites.setRoot(root);
+  const em = new EvaluatedModules();
+  const prevWorker = globalThis.__vitest_worker__;
+  globalThis.__vitest_worker__ = { evaluatedModules: em };
+  try {
+    sites.watchViteModules();
+    const file = path.join(root, 'src', 'unmapped.ts');
+    // generated line 1 (0-based 0) maps to source line 1; generated line 2, the call, has no mapping
+    const map = { version: 3, sources: [file], names: [], mappings: 'AAAA' };
+    const code = `exports.where = function () {\n  return globalThis.__p2site();\n};\n//# sourceMappingURL=data:application/json;base64,${Buffer.from(JSON.stringify(map)).toString('base64')}\n`;
+    const node = em.ensureModule(file, '/src/unmapped.ts');
+    node.file = file;
+    node.meta = { code, file, id: file, url: '/src/unmapped.ts', invalidate: false };
+    const mod = { exports: {} };
+    vm.runInThisContext(`(function (exports, module) {${code}\n})`, { filename: file })(mod.exports, mod);
+    globalThis.__p2site = sites.resolve;
+    const site = mod.exports.where();
+    assert.notEqual(site, 'src/unmapped.ts:1', site);
+    // no source line for it: the raw position, as Vite's own stack mapping leaves it
+    assert.equal(site, 'src/unmapped.ts:2', site);
+  } finally {
+    globalThis.__vitest_worker__ = prevWorker;
+    delete globalThis.__p2site;
+  }
+});

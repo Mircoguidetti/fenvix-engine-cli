@@ -124,3 +124,26 @@ for (const runner of RUNNERS) {
     assert.equal(new Set(lines.filter((l) => ['start', 'plan', 'trace_write', 'exit'].includes(l.phase)).map((l) => l.pid)).size, 1);
   });
 }
+
+test('with DETJS_PHASES off, on() reads no environment variable after load (D12 R5)', () => {
+  // protects= the opt-in timing costs nothing per call when off: in a worker a DETJS_* read of process.env goes through
+  // the recording view (src/envview.js), a stack capture; fails_when= on() reads process.env on every call
+  const prev = process.env.DETJS_PHASES;
+  delete process.env.DETJS_PHASES;
+  const id = require.resolve('../src/phases');
+  const cached = require.cache[id];
+  delete require.cache[id];
+  const realEnv = process.env;
+  try {
+    const ph = require('../src/phases');
+    let reads = 0;
+    process.env = new Proxy(realEnv, { get(t, k) { if (typeof k === 'string' && k.startsWith('DETJS_')) reads++; return t[k]; } });
+    for (let i = 0; i < 3; i++) assert.equal(ph.on(), false);
+    process.env = realEnv;
+    assert.equal(reads, 0);
+  } finally {
+    process.env = realEnv;
+    if (cached) require.cache[id] = cached; else delete require.cache[id];
+    if (prev !== undefined) process.env.DETJS_PHASES = prev;
+  }
+});

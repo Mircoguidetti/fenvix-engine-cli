@@ -161,6 +161,9 @@ function viteSource(cs) {
   let e;
   try { e = sm.findEntry(line - 1, col - 1); } catch { return undefined; }
   if (!e || typeof e.originalLine !== 'number' || !e.originalSource) return undefined;
+  // findEntry gives the nearest entry at or before the position, also on an earlier generated line; Vite's lookup
+  // gives none when the line has no entry at or before the column: the decision is then resolveFormatted's (D12 R1)
+  if (e.generatedLine !== line - 1 || e.generatedColumn > col - 1) return undefined;
   let src = e.originalSource;
   if (src.startsWith('file://')) { try { src = require('node:url').fileURLToPath(src); } catch { return undefined; } }
   if (!path.isAbsolute(src)) src = path.resolve(path.dirname(base), src);

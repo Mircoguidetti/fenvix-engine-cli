@@ -198,6 +198,10 @@ function planOf(root, keysIn, workers, { replay = null } = {}) {
   });
   starts.sort((a, b) => (a.t - b.t) || (a.li - b.li) || (a.j - b.j));
   const inputs = { keys, workers, costs: costOf, previous: replay ? null : state.previous[String(workers)] || null, together: groups, replay: replay ? planDigest(replay.lanes) : null };
+  // P2 D12 R2: the project's not-shared declaration as it was when the plan was made (collect() uses this copy); in the
+  // inputs digest only when the project declares something, so a plan without one keeps its digest
+  const declared = declaredNotShared(root, keys);
+  if (declared.dirs.length || declared.refused.length) inputs.declared = declared;
   return {
     version: 1,
     workers,
@@ -216,6 +220,7 @@ function planOf(root, keysIn, workers, { replay = null } = {}) {
     replayed: Boolean(out.replayed),
     unknown_files: out.unknown_files || 0,
     dispatch: starts.map((s) => s.k),
+    declared,
   };
 }
 
@@ -842,7 +847,15 @@ function sortedIndex(entries) {
  * parent, or a recursive listing of one of its ancestors), recursive-read (a recursive read root and a write inside it), shared-service (two files connecting to
  * the same loopback port, unix socket or tcp host:port, unless both found that address public). One hazard per file pair (the first found).
  */
-function hazards(markers, laneOf) {
+/**
+ * `declared` (P2 D10, narrowed by D12 D2 = A): root-relative directories the project declared not shared. A pair is
+ * hidden only when every location it rests on is at or under one of them (files that touch the directory directly); a
+ * pair through a listing or a recursive write of a directory above it stays. Empty: release-1's pairs exactly.
+ */
+function hazards(markers, laneOf, declared = []) {
+  const hid = declared.length
+    ? (k) => typeof k === 'string' && declared.some((d) => k === d || k.startsWith(`${d}/`))
+    : () => false;
   const writers = new Map();
   const listeners = new Map();
   const connectors = new Map();
@@ -882,9 +895,10 @@ function hazards(markers, laneOf) {
   for (const [label, m] of markers) {
     const f = m.footprint;
     if (!f) continue;
-    for (const r of S(f, 'r')) for (const w of writers.get(r) || []) addH(label, w, 'read-write', r);
-    for (const r of S(f, 'w')) for (const w of writers.get(r) || []) addH(label, w, 'write-write', r);
+    for (const r of S(f, 'r')) if (!hid(r)) for (const w of writers.get(r) || []) addH(label, w, 'read-write', r);
+    for (const r of S(f, 'w')) if (!hid(r)) for (const w of writers.get(r) || []) addH(label, w, 'write-write', r);
     for (const d of S(f, 'l')) {
+      if (hid(d)) continue;
       for (const [p, w] of plainIdx.under(d)) {
         if (p === d) continue;
         const rest = d === '.' ? p : p.slice(d.length + 1);
@@ -904,14 +918,14 @@ function hazards(markers, laneOf) {
       }
     }
     for (const d of S(f, 'wr')) {
-      for (const [, o] of anyIdx.under(d)) addH(label, o, 'recursive-write', d);
+      if (!hid(d)) for (const [, o] of anyIdx.under(d)) addH(label, o, 'recursive-write', d);
       // a plain listing sees only direct children: it sees D appear or go only when it lists dirname(D); a
       // recursive listing sees everything below it (founder decision 2026-11-25, B1)
       const anc = keyAncestors(d);
-      if (anc.length) for (const o of plainListers.get(anc[0]) || []) addH(label, o, 'recursive-write', d);
-      for (const a of anc) for (const o of recListers.get(a) || []) addH(label, o, 'recursive-write', d);
+      if (anc.length && !hid(anc[0])) for (const o of plainListers.get(anc[0]) || []) addH(label, o, 'recursive-write', d);
+      for (const a of anc) if (!hid(a)) for (const o of recListers.get(a) || []) addH(label, o, 'recursive-write', d);
     }
-    for (const d of S(f, 'lr')) for (const [, o] of writeIdx.under(d)) addH(label, o, 'recursive-read', d);
+    for (const d of S(f, 'lr')) if (!hid(d)) for (const [, o] of writeIdx.under(d)) addH(label, o, 'recursive-read', d);
   }
   return [...out.values()].sort((x, y) => (x.a < y.a ? -1 : x.a > y.a ? 1 : x.b < y.b ? -1 : x.b > y.b ? 1 : 0));
 }
@@ -940,23 +954,14 @@ function declaredNotShared(root, keys) {
     if (rel === '') { out.refused.push({ dir: d0, reason: 'the project root' }); continue; }
     if (rel.startsWith('..') || path.isAbsolute(rel)) { out.refused.push({ dir: d0, reason: 'a parent of the project root or outside the project' }); continue; }
     const key = rel.split(path.sep).join('/');
+    // (P2 D12 R3: a test file itself, and an existing path that is not a directory, are refused too)
+    if (files.includes(key)) { out.refused.push({ dir: d0, reason: `is the test file ${key}` }); continue; }
     const held = files.find((f) => f.startsWith(`${key}/`));
     if (held) { out.refused.push({ dir: d0, reason: `holds the test file ${held}` }); continue; }
+    let st = null;
+    try { st = fs.statSync(abs); } catch { st = null; }
+    if (st && !st.isDirectory()) { out.refused.push({ dir: d0, reason: 'not a directory' }); continue; }
     if (!out.dirs.includes(key)) out.dirs.push(key);
-  }
-  return out;
-}
-
-/** The markers with the footprint keys under the declared directories left out (for hazards() only; the markers stay). */
-function withoutDeclared(markers, dirs) {
-  const under = (k) => typeof k === 'string' && dirs.some((d) => k === d || k.startsWith(`${d}/`));
-  const out = new Map();
-  for (const [label, m] of markers) {
-    const f = m && m.footprint;
-    if (!f) { out.set(label, m); continue; }
-    const g = { ...f };
-    for (const n of ['r', 'w', 'l', 'wr', 'lr']) if (Array.isArray(f[n])) g[n] = f[n].filter((k) => !under(k));
-    out.set(label, { ...m, footprint: g });
   }
   return out;
 }
@@ -1024,9 +1029,10 @@ function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}
       if (m.pool_id && plan.mode === 'vitest' && String(lane + 1) !== m.pool_id) deviations.push({ file: k, what: `VITEST_POOL_ID ${m.pool_id}, planned lane ${lane + 1}` });
       if (m.jest_worker_id && plan.mode === 'jest-workers' && String(lane + 1) !== m.jest_worker_id) deviations.push({ file: k, what: `JEST_WORKER_ID ${m.jest_worker_id}, planned lane ${lane + 1}` });
     }
-    // P2 D10: the project's declared not-shared directories leave the hazards (the lanes still record every path)
-    const declared = declaredNotShared(root, keys);
-    const hz = hazards(declared.dirs.length ? withoutDeclared(markers, declared.dirs) : markers, laneOf);
+    // P2 D10: the project's declared not-shared directories, as the plan read them (D12 R2), hide the pairs among files
+    // that touch them directly (D12 D2; the lanes still record every path)
+    const declared = plan.declared || { source: DECLARED_SOURCE, dirs: [], refused: [] };
+    const hz = hazards(markers, laneOf, declared.dirs);
     for (const h of hz) {
       const d = `${h.kind} ${h.what}: ${h.a} (lane ${laneOf.get(h.a) + 1}) and ${h.b} (lane ${laneOf.get(h.b) + 1})`;
       for (const f of [h.a, h.b]) if (!flags.has(f) || flags.get(f)[0] !== 'cross-worker') flags.set(f, ['cross-worker', d]);
