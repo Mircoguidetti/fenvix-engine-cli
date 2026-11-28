@@ -40,3 +40,10 @@ Node: the two full runs differ by two tests, both flaky on re-run (the two files
 - "jest: placement effects" failed in both release-1 re-runs (known unstable).
 
 Python and attacks: the failure lists are identical on both trees. No failure is new on the head.
+
+## After D12 (head 8e676462, engine code a757d2a3)
+
+`harness/release1_false_greens/suites.sh . <out> node` on 8e676462 (the D12 fixes; nothing else running): node rc=1,
+3258 s. The 8 failing tests are exactly the 8 of the head's earlier full run above (same names; listing in
+`data/suites-d12/node.failures`): no new failure. Python, attacks and cargo were not re-run: D12 changed only
+`node/src/parallel.js`, `node/src/sites.js`, `node/src/phases.js` and Node tests.
