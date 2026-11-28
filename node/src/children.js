@@ -22,6 +22,35 @@ const native = require('./native');
 const { toRealPidArgs } = require('./facts');
 
 const WORKER_PRELOAD = path.join(__dirname, 'worker-preload.js');
+const CHILD_PINS = path.join(__dirname, 'child-pins.js');
+
+/**
+ * P3 option 4 (founder D1 = A, 2026-11-28, experiment): a Node child that test code starts loads src/child-pins.js
+ * through its NODE_OPTIONS, so it sees the design A pins (host name, CPU count) the test process sees. The child's own
+ * NODE_OPTIONS (explicit or inherited) are kept, the preload goes after them. The options object is found or added
+ * as src/facts.js toRealPidArgs does.
+ */
+function withChildPins(a) {
+  const req = `--require ${JSON.stringify(CHILD_PINS)}`;
+  const add = (env) => {
+    const cur = env.NODE_OPTIONS || '';
+    return cur.includes(CHILD_PINS) ? env : { ...env, NODE_OPTIONS: cur ? `${cur} ${req}` : req };
+  };
+  const out = a.slice();
+  let opts = -1;
+  for (let i = 1; i < out.length; i++) {
+    const x = out[i];
+    if (x && typeof x === 'object' && !Array.isArray(x)) { opts = i; break; }
+  }
+  if (opts >= 0) {
+    const base = out[opts].env && typeof out[opts].env === 'object' ? out[opts].env : STATE.quiet(() => ({ ...process.env }));
+    out[opts] = { ...out[opts], env: add(base) };
+    return out;
+  }
+  const at = Array.isArray(out[1]) ? 2 : 1;
+  out.splice(at, typeof out[at] === 'undefined' && out.length > at ? 1 : 0, { env: add(STATE.quiet(() => ({ ...process.env }))) });
+  return out;
+}
 let seen = new Set();
 let workers = 0;
 // per-test state of a concurrent test (src/concur.js)
@@ -106,10 +135,13 @@ function installChildren(patcher) {
     const real = cp[n];
     if (typeof real !== 'function') continue;
     const w = function (...a) {
-      const at = STATE.testId !== null ? site() : null;
+      const where = site();
+      const at = STATE.testId !== null ? where : null;
       noteChildStart();
-      // a virtual pid in the command, its arguments or environment is the real one for the child (P1 C)
-      const child = real.apply(this, toRealPidArgs(a));
+      // a virtual pid in the command, its arguments or environment is the real one for the child (P1 C); a child of
+      // test code (not of the runner: site null) gets the design A pins (P3 option 4)
+      const args = toRealPidArgs(a);
+      const child = real.apply(this, where === null ? args : withChildPins(args));
       if (at !== null) {
         mark('child', `${n} ${argvOf(a[0], a[1])}`, at);
         const test = STATE.testId;
@@ -126,9 +158,11 @@ function installChildren(patcher) {
     const real = cp[n];
     if (typeof real !== 'function') continue;
     const w = function (...a) {
-      const at = STATE.testId !== null ? site() : null;
+      const where = site();
+      const at = STATE.testId !== null ? where : null;
       noteChildStart();
       a = toRealPidArgs(a); // P1 C: as for the asynchronous forms
+      if (where !== null) a = withChildPins(a); // P3 option 4: as for the asynchronous forms
       if (at === null) return real.apply(this, a);
       mark('child', `${n} ${argvOf(a[0], Array.isArray(a[1]) ? a[1] : [])}`, at);
       let r;
