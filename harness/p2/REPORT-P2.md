@@ -30,6 +30,7 @@ C5/C6 the engine's per-file cost.
 | C3 | `17775df2` | `--det-workers=N` overrides singleThread/singleFork (D3 = A) | override works; agentlang still serial: its files share `logs/app-<date>.log` (161 hazards); `C3.md` |
 | C6 / D7 | `72dd9ee5`, `cf9ac636`, `8f3f831c` | Vitest sites from the module's own source map in Vitest's worker state, kept before a mock replaces it; the outside-files recorder reads the raw stack (D7 = B) | alakajam at 1 worker 51.5-52.8 -> 36.5-36.7 s; sites now the real call lines; `C6.md` |
 | D10 | `861a83bc` | a project-declared list of in-repo directories not shared (`package.json` `"detjs": { "notShared": [...] }`), header `declared_not_shared` | works and tested; agentlang does not use it (D11 R1 = A, `HAZARDS.md`) |
+| D12 | `a757d2a3` | fixes from the /review (`REVIEW-P2.md`, founder D1 = A, D2 = A): R1 a Vite map entry only on the frame's own generated line; R2 the declaration read at plan time and kept in the plan; R3 a test file or a non-directory refused; D2 the declaration hides only pairs among files that touch the directory directly; R5 DETJS_PHASES read once | tests fail before each fix; identity runs in section 4 |
 
 Measured effect on this boot (b0517ae9), the head after the release-1 519bf1a0 merge (43dc6c1f) against the fix-1
 engine, E best median: nestjs-pino 11.41 -> 10.78, agentsys 20.92 -> 16.91, alakajam 54.42 -> 75.33, agentlang 87.37 ->
@@ -81,6 +82,20 @@ failed test reported with exit 0.
 - Protocol addition (D4): rounds 4-6 per engine on codex-multi-auth and ironcurtain (`FIX-1.md`).
 - New analysis tools (no thresholds, no validator change): `sameboot.py`, `explain_rule1.py`, `d4.py`,
   `tools/keep_lanes.js`, `tools/bench_hazards.js`, `c4_pair.sh`; `phase_b.sh` takes `PHASEB_OUT`.
+- Proof field sites (`at`), D12 R1: a Vitest frame on a generated line the module's map does not cover (no entry on
+  that line at or before its column) is no longer given an earlier line's source line; resolveFormatted decides it.
+- Plan field `declared` (D12 R2): the notShared declaration as read when the plan is made, in the plan's inputs digest
+  only when the project declares something (a plan without one keeps its inputs digest); the lanes digest is unchanged.
+  `meta.parallel.declared_not_shared` now comes from the plan's copy, not from package.json after the run.
+- Proof field `meta.parallel.declared_not_shared.refused` (D12 R3): a test file of the run ("is the test file ...") and
+  an existing path that is not a directory ("not a directory") are refused. A path that does not exist yet is accepted
+  (a directory the tests create, agentlang's `logs/`).
+- Proof field `meta.parallel.hazards` (D12 D2 = A): with a declaration, pairs through a listing or a recursive write of a
+  directory above the declared one stay; only pairs whose every location is at or under it are hidden. `hazards()` takes
+  the declared dirs as a third argument; `withoutDeclared()` removed. Without a declaration the pairs are release-1's.
+- New test `node/test/p2-d12-declared.test.js` (5 tests, 4 fail before); new tests in `node/test/p2-c6-vite-map.test.js`
+  (R1) and `node/test/p2-phases.test.js` (R5), each failed before its fix.
+- New limits `docs/LIMITS.md` PG11-PG15 (D12: /review R6-R9 and the pre-existing file-label collision).
 - No timeout, tolerance, threshold, HOLD_MAX_MS, worker count, plain command, pool repository or verify rule changed.
 
 ## 6. Final table (Phase D)
@@ -99,3 +114,10 @@ Not run yet (R3: after P3 and P2 are both in release-1). Command: the baseline p
 - codex-multi-auth `test/runtime-policy-cache.test.ts::...re-resolves the project key when a worktree...`: flaky with
   every engine, more often at the head (3/11 against 2/79); not shown to come from P2.
 - Jest: C2 not applied (coordinator decision 2026-11-26); agentsys 1.0 s.
+- Known from the /review (D12, written, not changed): engine R6-R9 and the pre-existing project-label collision as
+  `docs/LIMITS.md` PG11-PG15; harness and tests, here only: R10 `correctness.py` reports ok with no evidence (empty
+  directories, wrong `--repo`); R11 `measure.apply_declared_change()` rewrites the whole file (re-indents, escapes
+  non-ASCII) and merges shallowly (no spec uses it); R12 `p2-c2-lanequeue.test.js` asserts on a 2.5 s wall-clock margin;
+  R13 no unit test of the lane queue's isolate=false, no-plan and fallback branches; R14 text: the phases.js header list
+  misses `wrapper_start` and `lane_queue`, a comment in `jest/cli.js` sits above the wrong line, a lanequeue parameter
+  shadows a closure variable. Appendix items (confidence 3-4) in `REVIEW-P2.md`.
