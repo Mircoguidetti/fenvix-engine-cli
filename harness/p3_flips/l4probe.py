@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P3 step C/D, time cause (L4): which clock settings clear the cases step B found clearing only at L4.
 
-For every row of rows.jsonl with clears_at == "L4" (P3b's five L4 cases were run by hand: L4.md), the row's own file set
+For every row of rows.jsonl with clears_at == "L4" (or the levels given with --at) (P3b's five L4 cases were run by hand: L4.md), the row's own file set
 is run under `--det --det-workers=1` with every control on, once per variant and twice each, on the engine
 FENVIX_ENGINE points at (ladder.Ctx.det: tree reset, emptied TMPDIR, runs recorded under <out>/<repo>/runs.jsonl).
 A case clears under a variant when both runs give its plain outcome (passed).
@@ -51,11 +51,13 @@ def main():
     ap.add_argument("--find", required=True, help="the step-B find directory (holds <repo>/cases.json)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--rows", default=os.path.join(HERE, "rows.jsonl"))
+    ap.add_argument("--at", default="L4", help="the step-B ladder level the rows clear at (default L4); comma-separated")
     ap.add_argument("--variants", default="", help="comma-separated subset of " + ",".join(v for v, _, _ in VARIANTS) + " (default: the first five)")
     o = ap.parse_args()
     want = set(filter(None, o.variants.split(","))) or set(DEFAULT)
     rows = [json.loads(x) for x in open(o.rows)]
-    rows = [r for r in rows if r["repo"] == o.repo and r.get("clears_at") == "L4"]
+    levels = set(o.at.split(","))
+    rows = [r for r in rows if r["repo"] == o.repo and r.get("clears_at") in levels]
     ctx = ladder.Ctx(argparse.Namespace(repo=o.repo, find=o.find))
     ctx.work = os.path.join(o.out, o.repo)
     os.makedirs(ctx.work, exist_ok=True)
