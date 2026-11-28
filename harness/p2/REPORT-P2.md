@@ -49,6 +49,20 @@ sites (alakajam 114 tests, codex-multi-auth 50), both accepted by the founder, a
 events differ by timing (an un-awaited write, a detached child's lock, real-clock file times), explained in D9). No
 failed test reported with exit 0.
 
+D12 (`data/d12-ident/IDENTITY-a757d2a3.txt`): head a757d2a3 against 6203957e, fixed-epoch runs at 1 worker, 2 per
+engine, same boot (6c957a10), on alakajam, agentsys, yalc and codex-multi-auth. No outcome change (codex-multi-auth's two
+known flaky tests vary in both engines), no header field and no site changes. Five tests, each the same in both runs
+of one engine, differ between the engines in more than a site:
+- codex-multi-auth, 3 tests: only `fs.stat.mtimeMs` values (real-clock file times, D9);
+- codex-multi-auth `test/runtime-rotation-proxy.test.ts` (1 test): a network delivery (`sched.io` undici data) and a
+  `Date.now` read in the other order, 53 -> 56 events (timing);
+- yalc `archetype-outreach-campaign-builder.test.ts` (1 test): the same 207 events (equal as a multiset), Node's own
+  read of `NODE_V8_COVERAGE` (`at` `<node>`) recorded 5 positions earlier, around the libsql native addon's `ldd` child
+  process. Cause not established; a candidate is R5 (a held file operation no longer pays a stack capture, so it
+  completes earlier relative to the child's spawn). Not checked with more runs.
+Wall at 1 worker: no claim (first run of each repository on this boot is slower for both engines: alakajam old 55.09 /
+35.27 s, new 37.98 / 35.86 s).
+
 ## 5. Changes to tests, proof fields, protocol (each on its own line)
 
 - New test `node/test/p2-c2-lanequeue.test.js` (C2; the Jest test records the current Jest blocking).
