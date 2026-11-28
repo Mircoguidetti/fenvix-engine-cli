@@ -1,0 +1,50 @@
+D12 identity, head a757d2a3 (new1, new2) against 6203957e (old1, old2), fixed-epoch runs at w1, same boot 6c957a10
+
+alakajam: wall old [55.09, 35.27] new [37.98, 35.86]
+  stable outcome changes 0 []; tests whose outcome varies in any run 0 []
+  header fields that differ (stable in both engines): []
+  stable tests whose events differ: only the site ('at') 0; other 0 []
+  distinct site changes 0:
+
+agentsys: wall old [23.05, 16.34] new [16.41, 17.98]
+  stable outcome changes 0 []; tests whose outcome varies in any run 0 []
+  header fields that differ (stable in both engines): []
+  stable tests whose events differ: only the site ('at') 0; other 0 []
+  distinct site changes 0:
+
+yalc: wall old [104.92, 84.99] new [90.92, 89.2]
+  stable outcome changes 0 []; tests whose outcome varies in any run 0 []
+  header fields that differ (stable in both engines): []
+  stable tests whose events differ: only the site ('at') 0; other 1 ['src/__tests__/archetype-outreach-campaign-builder.test.ts::archetype C — outreach-campaign-builder::']
+  distinct site changes 0:
+
+codex-multi-auth: wall old [418.58, 391.81] new [391.58, 386.22]
+  stable outcome changes 0 []; tests whose outcome varies in any run 2 ['test/codex-bin-wrapper.test.ts::codex bin wrapper::stress: metadata stays bounded across m', 'test/runtime-policy-cache.test.ts::runtime policy cache::re-resolves the project key when ']
+  header fields that differ (stable in both engines): []
+  stable tests whose events differ: only the site ('at') 0; other 4 ['test/budget-guard.test.ts::budget guard::leaves a raced newer limit alone when the caller only carri', 'test/codex-cli-org-account-alignment.test.ts::org-sourced account alignment with Codex auth.json (#7', 'test/runtime-rotation-proxy.test.ts::runtime rotation proxy::does not treat the local capability mar']
+  distinct site changes 0:
+
+stable tests whose events differ in more than the site (each engine the same in its 2 runs): first differing event, old1 vs new1
+yalc src/__tests__/archetype-outreach-campaign-builder.test.ts::archetype C — outreach-campaign-builder::loads as o
+   #38/207->207
+     old {"t": 0, "s": "other", "o": "env.get", "at": "<node>", "v": "WATCH_REPORT_DEPENDENCIES=unset"}
+     new {"t": 0, "s": "other", "o": "env.get", "at": "<node>", "v": "NODE_V8_COVERAGE=unset"}
+codex-multi-auth test/budget-guard.test.ts::budget guard::leaves a raced newer limit alone when the caller only carried it
+   #35/72->72
+     old {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/storage/json-store-lock.ts:159", "v": "+0.0009765625"}
+     new {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/storage/json-store-lock.ts:159", "v": "+0"}
+codex-multi-auth test/codex-cli-org-account-alignment.test.ts::org-sourced account alignment with Codex auth.json (#700)::stays
+   #43/79->79
+     old {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/codex-cli/state.ts:446", "v": "+0.001953125"}
+     new {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/codex-cli/state.ts:446", "v": "+0"}
+codex-multi-auth test/runtime-rotation-proxy.test.ts::runtime rotation proxy::does not treat the local capability marker as cli
+   #46/53->56
+     old {"t": 0, "s": "sched", "o": "sched.io", "at": "<deps>/undici/lib/core/connect.js:128", "v": "0/2:<deps>/undici/lib/core/connect.js:128#1|net:data"}
+     new {"t": 0, "s": "time", "o": "Date.now", "at": "lib/usage/ledger.ts:142", "v": "7000"}
+codex-multi-auth test/storage-workspace-policy-merge.test.ts::keeps the latest selection and enables only the requested record
+   #125/174->174
+     old {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/storage.ts:2671", "v": "+0.009033203125"}
+     new {"t": 0, "s": "fs", "o": "fs.stat.mtimeMs", "at": "lib/storage.ts:2671", "v": "+0.008056640625"}
+
+yalc archetype C: same events as a multiset: True
+  positions that differ: [(38, 'WATCH_REPORT_DEPENDENCIES=unset', 'NODE_V8_COVERAGE=unset'), (39, 'LIBSQL_JS_DEV=unset', 'WATCH_REPORT_DEPENDENCIES=unset'), (40, '2cd32e1bfec6', 'LIBSQL_JS_DEV=unset'), (41, '<abs>/ldd|5383:ac2fac3c559c3f4c6f384060047471fb', '2cd32e1bfec6'), (42, '/root/pm/repos/YALC-the-GTM-operating-system/node_modules/.pnpm/@libsql+linux-x64-gnu@0.5.22/node_modules/@libsql/linux-x64-gnu/index.node', '<abs>/ldd|5383:ac2fac3c559c3f4c6f384060047471fb'), (43, 'WS_NO_BUFFER_UTIL=unset', '/root/pm/repos/YALC-the-GTM-operating-system/node_modules/.pnpm/@libsql+linux-x64-gnu@0.5.22/node_modules/@libsql/linux-x64-gnu/index.node')]
