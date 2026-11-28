@@ -6,7 +6,7 @@
 // reads with no other event every further read doubles the tick, up to 1 s),
 // and timers advance it to their due time when they fire.
 //
-// * wall clock (`Date`, `Date.now`) restarts at the epoch for every test;
+// * wall clock (`Date`, `Date.now`) starts at the epoch for every test file and runs on through its tests;
 // * monotonic clocks (`performance.now`, `process.hrtime[.bigint]`) never go
 //   backwards inside a realm; events record them relative to the test start.
 //
@@ -67,6 +67,7 @@ class VirtualClock {
     this.elapsed = 0; // ns since installation
     this.surplus = 0; // ns the adaptive tick added beyond the base tick (not charged to the runners' deadlines)
     this.testStart = 0;
+    this.wallStart = 0; // the wall clock's origin: the start of the test file (P3 L4 option 3)
   }
 
   read() {
@@ -101,8 +102,13 @@ class VirtualClock {
     this.testStart = this.elapsed;
   }
 
+  /** The test file started: the wall clock starts at the epoch here and runs on through the file's tests. */
+  startFile() {
+    this.wallStart = this.elapsed;
+  }
+
   wallMs(e) {
-    return this.epochMs + (e - this.testStart) / NS_PER_MS;
+    return this.epochMs + (e - this.wallStart) / NS_PER_MS;
   }
 
   rel(e) {
@@ -158,7 +164,7 @@ function virtualNowMs(op) {
 function virtualNowNs(op, monotonic = false) {
   if (!CLOCK) return null;
   const e = readFor(op);
-  return monotonic ? BigInt(Math.round(MONO_BASE_NS + e)) : BigInt(CLOCK.epochMs) * 1000000n + BigInt(Math.round(e - CLOCK.testStart));
+  return monotonic ? BigInt(Math.round(MONO_BASE_NS + e)) : BigInt(CLOCK.epochMs) * 1000000n + BigInt(Math.round(e - CLOCK.wallStart));
 }
 
 function makeDate(RealDate) {
@@ -202,7 +208,9 @@ function startFile() {
   if (!CLOCK) return;
   FILE_ORIGIN_NS = CLOCK.elapsed;
   // module-level code of a file sees the wall clock from the epoch, as in a fresh worker, whatever files ran before it
-  // in this process (Vitest isolate=false and the vm pools, Jest in band; audit G-1475)
+  // in this process (Vitest isolate=false and the vm pools, Jest in band; audit G-1475); the file's tests then see it
+  // run on (P3 L4 option 3: a test's Date.now() never goes back below what an earlier test of its file saw)
+  CLOCK.startFile();
   CLOCK.startTest();
 }
 
