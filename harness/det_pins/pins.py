@@ -82,7 +82,9 @@ def do_run(name, kind, cmd, cwd, env, out, extra):
     detjs_gone = not os.path.exists(os.path.join(cwd, ".detjs"))
     if kind == "plain":
         place_reporter(cwd)
-    r, text = run(cmd, cwd, env, os.path.join(out, "runs.log"), 3600)
+    # PINS_RUN_TIMEOUT (default 3600 s): P3 step D, agentic-qe's whole-suite --det run passed 3600 s on the final
+    # P3 engine (child pacing runs timers at real pace) and was cut off twice
+    r, text = run(cmd, cwd, env, os.path.join(out, "runs.log"), int(os.environ.get("PINS_RUN_TIMEOUT", "3600")))
     row = {"repo": name, "kind": kind, **extra, "cmd": " ".join(cmd), "cwd": cwd, "engine_commit": engine_commit(),
            "detjs_dir_removed": detjs_gone, "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **r,
            "tail": text[-1500:]}
