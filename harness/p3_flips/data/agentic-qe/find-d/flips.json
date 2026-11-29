@@ -1,0 +1,809 @@
+{
+ "repo": "agentic-qe",
+ "engine_commit": "65874de193d59e7362628db3ff06fa1f1bd09fc4+modified",
+ "plain_counts": [
+  {
+   "passed": 30390,
+   "failed": 81,
+   "skipped": 294
+  },
+  {
+   "passed": 30391,
+   "failed": 80,
+   "skipped": 294
+  }
+ ],
+ "det_counts": [
+  {
+   "passed": 30340,
+   "failed": 131,
+   "skipped": 294
+  },
+  {
+   "passed": 30339,
+   "failed": 132,
+   "skipped": 294
+  }
+ ],
+ "plain_both_passed": 30390,
+ "det_both_passed": 30337,
+ "flips": [
+  "tests/benchmarks/mincut-performance.test.ts::MinCut Performance Benchmarks::Health Monitor::should handle 1000 health checks per second",
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::End-to-End Integration Tests::should demonstrate cross-domain orchestration",
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::End-to-End Integration Tests::should execute full pipeline with MCP tools",
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::SONA Integration Tests::should demonstrate pattern adaptation <0.05ms target",
+  "tests/integration/code-intelligence/knowledge-graph-real.test.ts::Knowledge Graph Real I/O::indexing actual v3 source files::should index kernel directory and create nodes",
+  "tests/integration/coordination/queen-tinydancer-wiring.test.ts::Queen Coordinator \u2194 TinyDancer Router Wiring::Requirement 1: Component Initialization::TinyDancer router is initialized when enableRouting is true (default)",
+  "tests/integration/governance/wasm-compatibility.test.ts::WASM Kernel Compatibility::Performance Metrics::should meet performance thresholds",
+  "tests/integration/learning/dream-foreground-write-durability.test.ts::#1060 acknowledged foreground writes survive an in-flight dream::a dream killed with SIGKILL stays running until the abandoned-cycle sweep marks it interrupted",
+  "tests/integrations/agentic-flow/onnx-embeddings.test.ts::ONNX Embeddings - ADR-051 Phase 2::Performance Benchmarks::Similarity Search Speed::should search 1000 vectors efficiently",
+  "tests/integrations/rl-suite/sona.test.ts::SONA Performance Benchmarks::Adaptation Performance::should meet performance target with verifyPerformance method",
+  "tests/integrations/rl-suite/sona.test.ts::SONA Performance Benchmarks::Pattern Recall Performance::should recall patterns quickly",
+  "tests/performance/milestone1-baselines.test.ts::Baseline Summary::all baseline measurements within expected bounds",
+  "tests/performance/milestone1-baselines.test.ts::Baseline: Coherence Gate Energy::computeEnergy: complex artifact (retrieval tier)",
+  "tests/performance/milestone1-baselines.test.ts::Baseline: Coherence Gate Energy::computeEnergy: simple artifact (reflex tier)",
+  "tests/performance/rvf-pattern-store.test.ts::RvfPatternStore \u2014 Real Native Benchmarks::ingest 1000 patterns into native HNSW",
+  "tests/unit/cli/commands/learning-backfill-embeddings.test.ts::learning backfill-embeddings command (#584)::should pass the requested batch size to the repair operation",
+  "tests/unit/cli/commands/learning-curation-1426.test.ts::#1426 selectUnmark and applyUnmark::waits for another process's write lock instead of failing at once",
+  "tests/unit/coordination/handlers/coverage-runner.test.ts::#995 review BL1 \u2014 coverage group dies with the host::kills the group and removes the temp dir when the client closes stdin",
+  "tests/unit/coordination/handlers/coverage-runner.test.ts::#995 review BL1 \u2014 coverage group dies with the host::kills the group and removes the temp dir when the host gets SIGTERM",
+  "tests/unit/coordination/task-executor.test.ts::DomainTaskExecutor::duration tracking::should track execution duration",
+  "tests/unit/domains/coverage-analysis/sublinear-analyzer.test.ts::SublinearCoverageAnalyzer::performance benchmarks::should demonstrate sublinear scaling characteristics",
+  "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts::brain-checkpoint generated helper keeps the last checkpoint (#1238)::should_sweepTempFilesOfAKilledRun_andKeepThoseOfALiveOne",
+  "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts::brain-checkpoint shipped helper keeps the last checkpoint (#1238)::should_sweepTempFilesOfAKilledRun_andKeepThoseOfALiveOne",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_dropTheAckAndApplyTheNormalPolicy_when_theCliIgnoresIt",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_endTheBackOff_when_theShrinkIsAcknowledgedAfterTheRefusal",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_keepTheAck_when_theAcknowledgedExportFails",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_overwriteOnceAndSpendTheAck_when_aShrinkWasAcknowledged",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_dropTheAckAndApplyTheNormalPolicy_when_theCliIgnoresIt",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_endTheBackOff_when_theShrinkIsAcknowledgedAfterTheRefusal",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_keepTheAck_when_theAcknowledgedExportFails",
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_overwriteOnceAndSpendTheAck_when_aShrinkWasAcknowledged",
+  "tests/unit/init/init-wizard-pipeline.test.ts::Init wizard pipeline - full orchestration over a temp project::should complete full auto-mode initialization with all steps succeeding",
+  "tests/unit/integrations/ruvector/sona-three-loop.test.ts::SONAThreeLoopEngine::Instant Loop::should complete adaptation quickly",
+  "tests/unit/kernel/startup-schema-1356.test.ts::first use under a held lock (#1356)::control: without the startup step the same DDL blocks on the lock",
+  "tests/unit/learning/embedder-endpoint-client.test.ts::EmbedderEndpointClient::#1216: after the window the trial probe runs in the background, and its success closes the breaker",
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when db.prepare().run() throws",
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when getDatabase() throws",
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when unified memory is NOT available",
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should record success=false outcome and not increment successfulOutcomes",
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should record success=true outcome and increment stats correctly",
+  "tests/unit/mcp/handlers/memory-share-collisions.test.ts::knowledge sharing collision resistance (memory)::retains two different findings admitted in the same millisecond",
+  "tests/unit/mcp/mcp-performance-benchmark.test.ts::MCP Performance Benchmarks::Load Balancer Performance::should select agents in O(1) time",
+  "tests/unit/mcp/mcp-performance-benchmark.test.ts::MCP Performance Benchmarks::Tool Registry Performance::should achieve <1ms tool lookup",
+  "tests/unit/performance/benchmarks.test.ts::PerformanceProfiler::Results::should sort sections by total time",
+  "tests/unit/routing/neural-tiny-dancer-router.test.ts::ADR-082 Success Criteria::Criterion 2: Routing latency < 100us p99::should route 1000 decisions within 100us p99",
+  "tests/unit/shared/io/confined-read-1161.test.ts::confined reads (#1161)::never returns outside content while the checked name is swapped for a symlink (race)",
+  "tests/unit/shared/io/file-reader-project-root.test.ts::FileReader projectRoot containment::TOCTOU: concurrent symlink swaps (bounded race, #1021 round 2b)::never reads outside when a directory component is swapped for a symlink",
+  "tests/unit/shared/io/file-reader-project-root.test.ts::FileReader projectRoot containment::TOCTOU: concurrent symlink swaps (bounded race, #1021 round 2b)::never reads outside when the final symlink is swapped",
+  "tests/unit/shared/utils/binary-insert.test.ts::Performance: binaryInsert vs Array.sort::should be faster than sort for many insertions",
+  "tests/unit/strange-loop/infra-healing/coordination-lock.test.ts::CoordinationLock::getActiveLocks()::excludes expired locks"
+ ],
+ "n_flips": 50,
+ "absent_in_det": [],
+ "n_absent_in_det": 0,
+ "skipped_in_det": [],
+ "n_skipped_in_det": 0,
+ "mixed_in_det": [
+  {
+   "id": "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should early-return ok when enableLearning is false",
+   "det1": "failed",
+   "det2": "passed"
+  },
+  {
+   "id": "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should pass null feedback when outcome has no feedback",
+   "det1": "passed",
+   "det2": "failed"
+  },
+  {
+   "id": "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should pass null metrics_json when outcome has no metrics",
+   "det1": "passed",
+   "det2": "failed"
+  }
+ ],
+ "n_mixed_in_det": 3,
+ "ids_only_in_det": [],
+ "n_ids_only_in_det": 0,
+ "flip_exceptions": {
+  "tests/benchmarks/mincut-performance.test.ts::MinCut Performance Benchmarks::Health Monitor::should handle 1000 health checks per second": [
+   [
+    "AssertionError",
+    "call",
+    "expected 14049.543 to be less than 1000",
+    "tests/benchmarks/mincut-performance.test.ts:270"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 14049.543 to be less than 1000",
+    "tests/benchmarks/mincut-performance.test.ts:270"
+   ]
+  ],
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::End-to-End Integration Tests::should demonstrate cross-domain orchestration": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:780"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:780"
+   ]
+  ],
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::End-to-End Integration Tests::should execute full pipeline with MCP tools": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:641"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:641"
+   ]
+  ],
+  "tests/integration/adr-040-agentic-flow-integration.test.ts::ADR-040 Agentic-Flow Integration Tests::SONA Integration Tests::should demonstrate pattern adaptation <0.05ms target": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:68"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 60000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/adr-040-agentic-flow-integration.test.ts:68"
+   ]
+  ],
+  "tests/integration/code-intelligence/knowledge-graph-real.test.ts::Knowledge Graph Real I/O::indexing actual v3 source files::should index kernel directory and create nodes": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/integration/code-intelligence/knowledge-graph-real.test.ts:201"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/integration/code-intelligence/knowledge-graph-real.test.ts:201"
+   ]
+  ],
+  "tests/integration/coordination/queen-tinydancer-wiring.test.ts::Queen Coordinator \u2194 TinyDancer Router Wiring::Requirement 1: Component Initialization::TinyDancer router is initialized when enableRouting is true (default)": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/coordination/queen-tinydancer-wiring.test.ts:191"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/integration/coordination/queen-tinydancer-wiring.test.ts:191"
+   ]
+  ],
+  "tests/integration/governance/wasm-compatibility.test.ts::WASM Kernel Compatibility::Performance Metrics::should meet performance thresholds": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1004.049553 to be less than 1",
+    "tests/integration/governance/wasm-compatibility.test.ts:370"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1004.049553 to be less than 1",
+    "tests/integration/governance/wasm-compatibility.test.ts:370"
+   ]
+  ],
+  "tests/integration/learning/dream-foreground-write-durability.test.ts::#1060 acknowledged foreground writes survive an in-flight dream::a dream killed with SIGKILL stays running until the abandoned-cycle sweep marks it interrupted": [
+   [
+    "AssertionError",
+    "call",
+    "expected +0 to be 1 // Object.is equality",
+    "tests/integration/learning/dream-foreground-write-durability.test.ts:221"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected +0 to be 1 // Object.is equality",
+    "tests/integration/learning/dream-foreground-write-durability.test.ts:221"
+   ]
+  ],
+  "tests/integrations/agentic-flow/onnx-embeddings.test.ts::ONNX Embeddings - ADR-051 Phase 2::Performance Benchmarks::Similarity Search Speed::should search 1000 vectors efficiently": [
+   [
+    "AssertionError",
+    "call",
+    "expected 5000 to be less than 500",
+    "tests/integrations/agentic-flow/onnx-embeddings.test.ts:1447"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 5000 to be less than 500",
+    "tests/integrations/agentic-flow/onnx-embeddings.test.ts:1447"
+   ]
+  ],
+  "tests/integrations/rl-suite/sona.test.ts::SONA Performance Benchmarks::Adaptation Performance::should meet performance target with verifyPerformance method": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1485.819028 to be less than 0.1",
+    "tests/integrations/rl-suite/sona.test.ts:1030"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1485.819028 to be less than 0.1",
+    "tests/integrations/rl-suite/sona.test.ts:1030"
+   ]
+  ],
+  "tests/integrations/rl-suite/sona.test.ts::SONA Performance Benchmarks::Pattern Recall Performance::should recall patterns quickly": [
+   [
+    "AssertionError",
+    "call",
+    "expected 5128.917326000001 to be less than 0.5",
+    "tests/integrations/rl-suite/sona.test.ts:1078"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 5128.917326000001 to be less than 0.5",
+    "tests/integrations/rl-suite/sona.test.ts:1078"
+   ]
+  ],
+  "tests/performance/milestone1-baselines.test.ts::Baseline Summary::all baseline measurements within expected bounds": [
+   [
+    "AssertionError",
+    "call",
+    "expected [ \u2026(2) ] to deeply equal []",
+    "tests/performance/milestone1-baselines.test.ts:801"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [ \u2026(2) ] to deeply equal []",
+    "tests/performance/milestone1-baselines.test.ts:801"
+   ]
+  ],
+  "tests/performance/milestone1-baselines.test.ts::Baseline: Coherence Gate Energy::computeEnergy: complex artifact (retrieval tier)": [
+   [
+    "AssertionError",
+    "call",
+    "expected 170098.94400000572 to be less than 5000",
+    "tests/performance/milestone1-baselines.test.ts:385"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 170098.94400000572 to be less than 5000",
+    "tests/performance/milestone1-baselines.test.ts:385"
+   ]
+  ],
+  "tests/performance/milestone1-baselines.test.ts::Baseline: Coherence Gate Energy::computeEnergy: simple artifact (reflex tier)": [
+   [
+    "AssertionError",
+    "call",
+    "expected 2998004.8572 to be less than 100",
+    "tests/performance/milestone1-baselines.test.ts:355"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 2998004.8572 to be less than 100",
+    "tests/performance/milestone1-baselines.test.ts:355"
+   ]
+  ],
+  "tests/performance/rvf-pattern-store.test.ts::RvfPatternStore \u2014 Real Native Benchmarks::ingest 1000 patterns into native HNSW": [
+   [
+    "AssertionError",
+    "call",
+    "expected 986049.571 to be less than 10000",
+    "tests/performance/rvf-pattern-store.test.ts:135"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 986049.571 to be less than 10000",
+    "tests/performance/rvf-pattern-store.test.ts:135"
+   ]
+  ],
+  "tests/unit/cli/commands/learning-backfill-embeddings.test.ts::learning backfill-embeddings command (#584)::should pass the requested batch size to the repair operation": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/cli/commands/learning-backfill-embeddings.test.ts:41"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/cli/commands/learning-backfill-embeddings.test.ts:41"
+   ]
+  ],
+  "tests/unit/cli/commands/learning-curation-1426.test.ts::#1426 selectUnmark and applyUnmark::waits for another process's write lock instead of failing at once": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 200",
+    "tests/unit/cli/commands/learning-curation-1426.test.ts:259"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 200",
+    "tests/unit/cli/commands/learning-curation-1426.test.ts:259"
+   ]
+  ],
+  "tests/unit/coordination/handlers/coverage-runner.test.ts::#995 review BL1 \u2014 coverage group dies with the host::kills the group and removes the temp dir when the client closes stdin": [
+   [
+    "AssertionError",
+    "call",
+    "runner survived the host: expected true to be false // Object.is equality",
+    "tests/unit/coordination/handlers/coverage-runner.test.ts:196"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "runner survived the host: expected true to be false // Object.is equality",
+    "tests/unit/coordination/handlers/coverage-runner.test.ts:196"
+   ]
+  ],
+  "tests/unit/coordination/handlers/coverage-runner.test.ts::#995 review BL1 \u2014 coverage group dies with the host::kills the group and removes the temp dir when the host gets SIGTERM": [
+   [
+    "AssertionError",
+    "call",
+    "runner survived the host: expected true to be false // Object.is equality",
+    "tests/unit/coordination/handlers/coverage-runner.test.ts:196"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "runner survived the host: expected true to be false // Object.is equality",
+    "tests/unit/coordination/handlers/coverage-runner.test.ts:196"
+   ]
+  ],
+  "tests/unit/coordination/task-executor.test.ts::DomainTaskExecutor::duration tracking::should track execution duration": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/unit/coordination/task-executor.test.ts:854"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/unit/coordination/task-executor.test.ts:854"
+   ]
+  ],
+  "tests/unit/domains/coverage-analysis/sublinear-analyzer.test.ts::SublinearCoverageAnalyzer::performance benchmarks::should demonstrate sublinear scaling characteristics": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1124999.9999946284 to be less than 50",
+    "tests/unit/domains/coverage-analysis/sublinear-analyzer.test.ts:417"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1124999.9999946284 to be less than 50",
+    "tests/unit/domains/coverage-analysis/sublinear-analyzer.test.ts:417"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts::brain-checkpoint generated helper keeps the last checkpoint (#1238)::should_sweepTempFilesOfAKilledRun_andKeepThoseOfALiveOne": [
+   [
+    "AssertionError",
+    "call",
+    "expected [] to deeply equal [ 'aqe.rvf.tmp-1253336163-cafecafe' ]",
+    "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts:153"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [] to deeply equal [ 'aqe.rvf.tmp-1253336163-cafecafe' ]",
+    "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts:153"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts::brain-checkpoint shipped helper keeps the last checkpoint (#1238)::should_sweepTempFilesOfAKilledRun_andKeepThoseOfALiveOne": [
+   [
+    "AssertionError",
+    "call",
+    "expected [] to deeply equal [ 'aqe.rvf.tmp-1253336163-cafecafe' ]",
+    "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts:153"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [] to deeply equal [ 'aqe.rvf.tmp-1253336163-cafecafe' ]",
+    "tests/unit/hooks/brain-checkpoint-keeps-checkpoint.test.ts:153"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_dropTheAckAndApplyTheNormalPolicy_when_theCliIgnoresIt": [
+   [
+    "AssertionError",
+    "call",
+    "expected '[brain-checkpoint] Ignored the shrink\u2026' to contain 'Ignored the shrink acknowledgement (t\u2026'",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:180"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected '[brain-checkpoint] Ignored the shrink\u2026' to contain 'Ignored the shrink acknowledgement (t\u2026'",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:180"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_endTheBackOff_when_theShrinkIsAcknowledgedAfterTheRefusal": [
+   [
+    "AssertionError",
+    "call",
+    "expected { Object (exported, skipped, ...) } to match object { exported: true, \u2026(1) } / (3 matching properties omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:207"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { Object (exported, skipped, ...) } to match object { exported: true, \u2026(1) } / (3 matching properties omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:207"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_keepTheAck_when_theAcknowledgedExportFails": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:218"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:218"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint generated helper richness guard (#1251)::should_overwriteOnceAndSpendTheAck_when_aShrinkWasAcknowledged": [
+   [
+    "AssertionError",
+    "call",
+    "expected { exported: true, patterns: 5 } to match object { exported: true, \u2026(1) } / (1 matching property omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:164"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { exported: true, patterns: 5 } to match object { exported: true, \u2026(1) } / (1 matching property omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:164"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_dropTheAckAndApplyTheNormalPolicy_when_theCliIgnoresIt": [
+   [
+    "AssertionError",
+    "call",
+    "expected '[brain-checkpoint] Ignored the shrink\u2026' to contain 'Ignored the shrink acknowledgement (t\u2026'",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:180"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected '[brain-checkpoint] Ignored the shrink\u2026' to contain 'Ignored the shrink acknowledgement (t\u2026'",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:180"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_endTheBackOff_when_theShrinkIsAcknowledgedAfterTheRefusal": [
+   [
+    "AssertionError",
+    "call",
+    "expected { Object (exported, skipped, ...) } to match object { exported: true, \u2026(1) } / (3 matching properties omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:207"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { Object (exported, skipped, ...) } to match object { exported: true, \u2026(1) } / (3 matching properties omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:207"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_keepTheAck_when_theAcknowledgedExportFails": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:218"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:218"
+   ]
+  ],
+  "tests/unit/hooks/brain-checkpoint-richness.test.ts::brain-checkpoint shipped helper richness guard (#1251)::should_overwriteOnceAndSpendTheAck_when_aShrinkWasAcknowledged": [
+   [
+    "AssertionError",
+    "call",
+    "expected { exported: true, patterns: 5 } to match object { exported: true, \u2026(1) } / (1 matching property omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:164"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { exported: true, patterns: 5 } to match object { exported: true, \u2026(1) } / (1 matching property omitted from actual)",
+    "tests/unit/hooks/brain-checkpoint-richness.test.ts:164"
+   ]
+  ],
+  "tests/unit/init/init-wizard-pipeline.test.ts::Init wizard pipeline - full orchestration over a temp project::should complete full auto-mode initialization with all steps succeeding": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/unit/init/init-wizard-pipeline.test.ts:100"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "tests/unit/init/init-wizard-pipeline.test.ts:100"
+   ]
+  ],
+  "tests/unit/integrations/ruvector/sona-three-loop.test.ts::SONAThreeLoopEngine::Instant Loop::should complete adaptation quickly": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1185049.372 to be less than 1000",
+    "tests/unit/integrations/ruvector/sona-three-loop.test.ts:395"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1185049.372 to be less than 1000",
+    "tests/unit/integrations/ruvector/sona-three-loop.test.ts:395"
+   ]
+  ],
+  "tests/unit/kernel/startup-schema-1356.test.ts::first use under a held lock (#1356)::control: without the startup step the same DDL blocks on the lock": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than or equal to 1900",
+    "tests/unit/kernel/startup-schema-1356.test.ts:364"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than or equal to 1900",
+    "tests/unit/kernel/startup-schema-1356.test.ts:364"
+   ]
+  ],
+  "tests/unit/learning/embedder-endpoint-client.test.ts::EmbedderEndpointClient::#1216: after the window the trial probe runs in the background, and its success closes the breaker": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/learning/embedder-endpoint-client.test.ts:576"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "tests/unit/learning/embedder-endpoint-client.test.ts:576"
+   ]
+  ],
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when db.prepare().run() throws": [
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ],
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ]
+  ],
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when getDatabase() throws": [
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ],
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ]
+  ],
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should not fail when unified memory is NOT available": [
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ],
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ]
+  ],
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should record success=false outcome and not increment successfulOutcomes": [
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ],
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ]
+  ],
+  "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts::QEReasoningBank \u2014 recordOutcome qe_pattern_usage feedback loop::should record success=true outcome and increment stats correctly": [
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ],
+   [
+    "Error",
+    "call",
+    "Hook timed out in 15000ms. / If this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "tests/unit/learning/qe-reasoning-bank-feedback-loop.test.ts:59"
+   ]
+  ],
+  "tests/unit/mcp/handlers/memory-share-collisions.test.ts::knowledge sharing collision resistance (memory)::retains two different findings admitted in the same millisecond": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/mcp/handlers/memory-share-collisions.test.ts:49"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 10000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/mcp/handlers/memory-share-collisions.test.ts:49"
+   ]
+  ],
+  "tests/unit/mcp/mcp-performance-benchmark.test.ts::MCP Performance Benchmarks::Load Balancer Performance::should select agents in O(1) time": [
+   [
+    "AssertionError",
+    "call",
+    "expected 2000 to be less than 1",
+    "tests/unit/mcp/mcp-performance-benchmark.test.ts:192"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 2000 to be less than 1",
+    "tests/unit/mcp/mcp-performance-benchmark.test.ts:192"
+   ]
+  ],
+  "tests/unit/mcp/mcp-performance-benchmark.test.ts::MCP Performance Benchmarks::Tool Registry Performance::should achieve <1ms tool lookup": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1000 to be less than 1",
+    "tests/unit/mcp/mcp-performance-benchmark.test.ts:335"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1000 to be less than 1",
+    "tests/unit/mcp/mcp-performance-benchmark.test.ts:335"
+   ]
+  ],
+  "tests/unit/performance/benchmarks.test.ts::PerformanceProfiler::Results::should sort sections by total time": [
+   [
+    "AssertionError",
+    "call",
+    "expected 'fast' to be 'slow' // Object.is equality",
+    "tests/unit/performance/benchmarks.test.ts:189"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 'fast' to be 'slow' // Object.is equality",
+    "tests/unit/performance/benchmarks.test.ts:189"
+   ]
+  ],
+  "tests/unit/routing/neural-tiny-dancer-router.test.ts::ADR-082 Success Criteria::Criterion 2: Routing latency < 100us p99::should route 1000 decisions within 100us p99": [
+   [
+    "AssertionError",
+    "call",
+    "expected 6000000 to be less than 500",
+    "tests/unit/routing/neural-tiny-dancer-router.test.ts:855"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 6000000 to be less than 500",
+    "tests/unit/routing/neural-tiny-dancer-router.test.ts:855"
+   ]
+  ],
+  "tests/unit/shared/io/confined-read-1161.test.ts::confined reads (#1161)::never returns outside content while the checked name is swapped for a symlink (race)": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 20000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/confined-read-1161.test.ts:113"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 20000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/confined-read-1161.test.ts:113"
+   ]
+  ],
+  "tests/unit/shared/io/file-reader-project-root.test.ts::FileReader projectRoot containment::TOCTOU: concurrent symlink swaps (bounded race, #1021 round 2b)::never reads outside when a directory component is swapped for a symlink": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 15000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/file-reader-project-root.test.ts:181"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 15000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/file-reader-project-root.test.ts:181"
+   ]
+  ],
+  "tests/unit/shared/io/file-reader-project-root.test.ts::FileReader projectRoot containment::TOCTOU: concurrent symlink swaps (bounded race, #1021 round 2b)::never reads outside when the final symlink is swapped": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 15000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/file-reader-project-root.test.ts:161"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 15000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "tests/unit/shared/io/file-reader-project-root.test.ts:161"
+   ]
+  ],
+  "tests/unit/shared/utils/binary-insert.test.ts::Performance: binaryInsert vs Array.sort::should be faster than sort for many insertions": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0.0009999999999763531 to be less than 0.0009999999999763531",
+    "tests/unit/shared/utils/binary-insert.test.ts:275"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0.0009999999999763531 to be less than 0.0009999999999763531",
+    "tests/unit/shared/utils/binary-insert.test.ts:275"
+   ]
+  ],
+  "tests/unit/strange-loop/infra-healing/coordination-lock.test.ts::CoordinationLock::getActiveLocks()::excludes expired locks": [
+   [
+    "AssertionError",
+    "call",
+    "expected [] to have a length of 1 but got +0",
+    "tests/unit/strange-loop/infra-healing/coordination-lock.test.ts:186"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [] to have a length of 1 but got +0",
+    "tests/unit/strange-loop/infra-healing/coordination-lock.test.ts:186"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "repo": "ironcurtain",
+ "engine_commit": "65874de193d59e7362628db3ff06fa1f1bd09fc4+modified",
+ "plain_counts": [
+  {
+   "passed": 6900,
+   "skipped": 113,
+   "failed": 20
+  },
+  {
+   "passed": 6900,
+   "skipped": 113,
+   "failed": 20
+  }
+ ],
+ "det_counts": [
+  {
+   "passed": 6894,
+   "skipped": 113,
+   "failed": 26
+  },
+  {
+   "passed": 6894,
+   "skipped": 113,
+   "failed": 26
+  }
+ ],
+ "plain_both_passed": 6900,
+ "det_both_passed": 6894,
+ "flips": [
+  "test/ca.test.ts@@main::loadOrCreateCA::publishes one authority under concurrent first-use creator/loaders",
+  "test/docker/docker-workload-admission.test.ts@@main::secure nested Docker resolved-variant admission::pins Docker Desktop agent identity for 'packages' without Apple archive transport",
+  "test/docker/mitm-llm-metrics.test.ts@@main::MITM LLM metrics integration::keeps large compressed SSE observable and byte-identical with trajectory capture on and off",
+  "test/llm-metrics-persistence.test.ts@@main::SQLite LLM metrics repository::keeps timed-out retention single-flight until its late lease cleanup settles",
+  "test/llm-metrics-query-safety.test.ts@@main::LLM statistics query output safety::rejects grouped summaries with high-cardinality maximum-length identifiers",
+  "test/llm-metrics-query-safety.test.ts@@main::LLM statistics query output safety::yields to the event loop between expensive aggregation operations"
+ ],
+ "n_flips": 6,
+ "absent_in_det": [],
+ "n_absent_in_det": 0,
+ "skipped_in_det": [],
+ "n_skipped_in_det": 0,
+ "mixed_in_det": [],
+ "n_mixed_in_det": 0,
+ "ids_only_in_det": [],
+ "n_ids_only_in_det": 0,
+ "flip_exceptions": {
+  "test/ca.test.ts@@main::loadOrCreateCA::publishes one authority under concurrent first-use creator/loaders": [
+   [
+    "AssertionError",
+    "call",
+    "expected '-----BEGIN CERTIFICATE-----\\r\\nMIIDLD\u2026' to be '-----BEGIN CERTIFICATE-----\\r\\nMIIDLD\u2026' // Object.is equality",
+    "test/ca.test.ts:462"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected '-----BEGIN CERTIFICATE-----\\r\\nMIIDLD\u2026' to be '-----BEGIN CERTIFICATE-----\\r\\nMIIDLD\u2026' // Object.is equality",
+    "test/ca.test.ts:462"
+   ]
+  ],
+  "test/docker/docker-workload-admission.test.ts@@main::secure nested Docker resolved-variant admission::pins Docker Desktop agent identity for 'packages' without Apple archive transport": [
+   [
+    "Error",
+    "call",
+    "Docker Desktop nested Docker packages mode requires at least 1216 MiB and 1.25 CPU in dockerWorkload.resources",
+    "src/docker/docker-infrastructure.ts:2466"
+   ],
+   [
+    "Error",
+    "call",
+    "Docker Desktop nested Docker packages mode requires at least 1216 MiB and 1.25 CPU in dockerWorkload.resources",
+    "src/docker/docker-infrastructure.ts:2466"
+   ]
+  ],
+  "test/docker/mitm-llm-metrics.test.ts@@main::MITM LLM metrics integration::keeps large compressed SSE observable and byte-identical with trajectory capture on and off": [
+   [
+    "AssertionError",
+    "call",
+    "qualityFlags: [\"consumer-callback-time-limit\"]: expected { inputTokensReported: 8, \u2026(21) } to match object { inputTokensTotal: 8, \u2026(1) } / (20 matching properties omitted from actual)",
+    "test/docker/mitm-llm-metrics.test.ts:204"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "qualityFlags: [\"consumer-callback-time-limit\"]: expected { inputTokensReported: 8, \u2026(21) } to match object { inputTokensTotal: 8, \u2026(1) } / (20 matching properties omitted from actual)",
+    "test/docker/mitm-llm-metrics.test.ts:204"
+   ]
+  ],
+  "test/llm-metrics-persistence.test.ts@@main::SQLite LLM metrics repository::keeps timed-out retention single-flight until its late lease cleanup settles": [
+   [
+    "AssertionError",
+    "call",
+    "promise resolved \"{ status: 'complete', \u2026(4) }\" instead of rejecting",
+    "test/llm-metrics-persistence.test.ts:813"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise resolved \"{ status: 'complete', \u2026(4) }\" instead of rejecting",
+    "test/llm-metrics-persistence.test.ts:813"
+   ]
+  ],
+  "test/llm-metrics-query-safety.test.ts@@main::LLM statistics query output safety::rejects grouped summaries with high-cardinality maximum-length identifiers": [
+   [
+    "AssertionError",
+    "call",
+    "expected [Function] to throw error including 'Statistics response exceeds the outpu\u2026' but got 'Statistics query exceeds the aggregat\u2026'",
+    "test/llm-metrics-query-safety.test.ts:358"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [Function] to throw error including 'Statistics response exceeds the outpu\u2026' but got 'Statistics query exceeds the aggregat\u2026'",
+    "test/llm-metrics-query-safety.test.ts:358"
+   ]
+  ],
+  "test/llm-metrics-query-safety.test.ts@@main::LLM statistics query output safety::yields to the event loop between expensive aggregation operations": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "test/llm-metrics-query-safety.test.ts:126"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than 0",
+    "test/llm-metrics-query-safety.test.ts:126"
+   ]
+  ]
+ }
+}

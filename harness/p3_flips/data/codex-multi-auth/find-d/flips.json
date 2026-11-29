@@ -1,0 +1,538 @@
+{
+ "repo": "codex-multi-auth",
+ "engine_commit": "65874de193d59e7362628db3ff06fa1f1bd09fc4+modified",
+ "plain_counts": [
+  {
+   "passed": 8644,
+   "failed": 6,
+   "skipped": 12
+  },
+  {
+   "passed": 8644,
+   "failed": 6,
+   "skipped": 12
+  }
+ ],
+ "det_counts": [
+  {
+   "passed": 8611,
+   "failed": 39,
+   "skipped": 12
+  },
+  {
+   "passed": 8611,
+   "failed": 39,
+   "skipped": 12
+  }
+ ],
+ "plain_both_passed": 8642,
+ "det_both_passed": 8608,
+ "flips": [
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::starts an automatic helper and retries transient app-server shim file operations",
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::starts detached app helpers against the real Codex home instead of a compatibility shadow",
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::waits for fresh orphaned shadow sync locks to become stale before stealing",
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::keeps a shadow home whose owner died while its forwarded child still runs",
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::reaps a shadow home whose owner PID was recycled by another process",
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::removes dead-owner and aged markerless shadow homes, keeps live ones",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill after the WAL flush: journal holds the intent, primary stays committed, torn primary recovers via WAL",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill after the temp file is durable: orphaned temp holds the full payload, primary stays committed",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill at the rename boundary: primary is untouched, WAL + temp still recoverable",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill immediately after the atomic rename commits: primary carries the new store",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill while holding the write lock: dead owner is reclaimed, store untouched",
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::torn primary with no WAL recovers through the rotated .bak",
+  "test/json-store-lock.test.ts::never lets a stale takeover unlink a live lock owned by another process",
+  "test/property/rotation.property.test.ts::HealthScoreTracker property tests::score is always in [0, 100] range after any operation",
+  "test/property/rotation.property.test.ts::TokenBucketTracker property tests::tokens never go negative",
+  "test/property/rotation.property.test.ts::TokenBucketTracker property tests::tryConsume returns false when bucket is empty",
+  "test/runtime-policy-cache.test.ts::runtime policy cache::never caches a store read raced by a concurrent rewrite",
+  "test/runtime-rotation-proxy.test.ts::Luna Reserve fallback::reconsiders a Luna capability-rejected workspace after switching to Reserve",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type application/json",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type null",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type text/event-stream",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type text/plain",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type null",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type text/event-stream",
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type text/plain",
+  "test/runtime-rotation-proxy.test.ts::explicit API model routes::uses sniffed SSE for zdr usage and completion (response.completed)",
+  "test/runtime-rotation-proxy.test.ts::explicit API model routes::uses sniffed SSE for zdr usage and completion (response.created)",
+  "test/runtime-rotation-proxy.test.ts::learns a stale subscription model entitlement and retries another eligible account",
+  "test/runtime-rotation-proxy.test.ts::runtime rotation proxy::evicts oldest local thread goal fallbacks when capacity is exceeded",
+  "test/runtime-rotation-proxy.test.ts::runtime rotation proxy::rotates accounts after native quota rejection without using sibling workspaces",
+  "test/storage-file-lock.test.ts::reclaims a killed waiter's populated candidate without touching a live writer",
+  "test/storage-file-lock.test.ts::recovers a killed writer without relying on a lease expiry"
+ ],
+ "n_flips": 32,
+ "absent_in_det": [],
+ "n_absent_in_det": 0,
+ "skipped_in_det": [],
+ "n_skipped_in_det": 0,
+ "mixed_in_det": [
+  {
+   "id": "test/runtime-policy-cache.test.ts::runtime policy cache::re-reads a same-size rewrite that pins mtime back",
+   "det1": "passed",
+   "det2": "failed"
+  },
+  {
+   "id": "test/runtime-policy-cache.test.ts::runtime policy cache::re-resolves the project key when a worktree .git pointer is retargeted",
+   "det1": "failed",
+   "det2": "passed"
+  }
+ ],
+ "n_mixed_in_det": 2,
+ "ids_only_in_det": [
+  "test/refresh-lease.test.ts::RefreshLeaseCoordinator::does not reclaim an expired lock, even after owner exit: 393851524",
+  "test/runtime-rotation-proxy.test.ts::catalog review concurrency and backoff::caps a catalog Retry-After of Mon, 28 Dec 2026 20:41:37 GMT at fifteen minutes",
+  "test/runtime-rotation-proxy.test.ts::catalog review concurrency and backoff::caps a catalog Retry-After of Mon, 28 Dec 2026 20:49:54 GMT at fifteen minutes"
+ ],
+ "n_ids_only_in_det": 3,
+ "flip_exceptions": {
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::starts an automatic helper and retries transient app-server shim file operations": [
+   [
+    "AssertionError",
+    "call",
+    "expected 'start:http://127.0.0.1:4567\\n' to be 'start:http://127.0.0.1:4567\\nclose\\n' // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:3481"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 'start:http://127.0.0.1:4567\\n' to be 'start:http://127.0.0.1:4567\\nclose\\n' // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:3481"
+   ]
+  ],
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::starts detached app helpers against the real Codex home instead of a compatibility shadow": [
+   [
+    "AssertionError",
+    "call",
+    "expected 'codex-home-env:/tmp/pm-codex-multi-au\u2026' to contain 'close\\n'",
+    "test/codex-bin-wrapper.test.ts:4931"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 'codex-home-env:/tmp/pm-codex-multi-au\u2026' to contain 'close\\n'",
+    "test/codex-bin-wrapper.test.ts:4931"
+   ]
+  ],
+  "test/codex-bin-wrapper.test.ts::codex bin wrapper::waits for fresh orphaned shadow sync locks to become stale before stealing": [
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than or equal to 1500",
+    "test/codex-bin-wrapper.test.ts:7078"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 0 to be greater than or equal to 1500",
+    "test/codex-bin-wrapper.test.ts:7078"
+   ]
+  ],
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::keeps a shadow home whose owner died while its forwarded child still runs": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:10029"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:10029"
+   ]
+  ],
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::reaps a shadow home whose owner PID was recycled by another process": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:10089"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:10089"
+   ]
+  ],
+  "test/codex-bin-wrapper.test.ts::stale shadow-home sweep::removes dead-owner and aged markerless shadow homes, keeps live ones": [
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:9972"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected false to be true // Object.is equality",
+    "test/codex-bin-wrapper.test.ts:9972"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill after the WAL flush: journal holds the intent, primary stays committed, torn primary recovers via WAL": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill after the temp file is durable: orphaned temp holds the full payload, primary stays committed": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill at the rename boundary: primary is untouched, WAL + temp still recoverable": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill immediately after the atomic rename commits: primary carries the new store": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::kill while holding the write lock: dead owner is reclaimed, store untouched": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/crash-mid-write.test.ts::SIGKILL mid-write recovery::torn primary with no WAL recovers through the rotated .bak": [
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "promise rejected \"Error: Storage is busy with another live \u2026 { code: '\u2026' }\" instead of resolving",
+    "test/crash-mid-write.test.ts:240"
+   ]
+  ],
+  "test/json-store-lock.test.ts::never lets a stale takeover unlink a live lock owned by another process": [
+   [
+    "Error",
+    "call",
+    "Lock worker failed in round 1: fail:ELOCKTIMEOUT",
+    "test/json-store-lock.test.ts:288"
+   ],
+   [
+    "Error",
+    "call",
+    "Lock worker failed in round 1: fail:ELOCKTIMEOUT",
+    "test/json-store-lock.test.ts:288"
+   ]
+  ],
+  "test/property/rotation.property.test.ts::HealthScoreTracker property tests::score is always in [0, 100] range after any operation": [
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 52 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:21"
+   ],
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 52 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:21"
+   ]
+  ],
+  "test/property/rotation.property.test.ts::TokenBucketTracker property tests::tokens never go negative": [
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 10 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:136"
+   ],
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 10 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:136"
+   ]
+  ],
+  "test/property/rotation.property.test.ts::TokenBucketTracker property tests::tryConsume returns false when bucket is empty": [
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 94 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:155"
+   ],
+   [
+    "Error",
+    "call",
+    "Failed to run property, too many pre-condition failures encountered / { seed: 24301 } / Ran 94 time(s) / Skipped 10001 time(s)",
+    "test/property/rotation.property.test.ts:155"
+   ]
+  ],
+  "test/runtime-policy-cache.test.ts::runtime policy cache::never caches a store read raced by a concurrent rewrite": [
+   [
+    "AssertionError",
+    "call",
+    "expected 1 to be 9 // Object.is equality",
+    "test/runtime-policy-cache.test.ts:238"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 1 to be 9 // Object.is equality",
+    "test/runtime-policy-cache.test.ts:238"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::Luna Reserve fallback::reconsiders a Luna capability-rejected workspace after switching to Reserve": [
+   [
+    "AssertionError",
+    "call",
+    "expected [ [ 'acc_2', 'gpt-6-luna' ], \u2026(1) ] to deeply equal [ [ 'acc_1', 'gpt-6-luna' ], \u2026(2) ]",
+    "test/runtime-rotation-proxy.test.ts:8398"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [ [ 'acc_2', 'gpt-6-luna' ], \u2026(1) ] to deeply equal [ [ 'acc_1', 'gpt-6-luna' ], \u2026(2) ]",
+    "test/runtime-rotation-proxy.test.ts:8398"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type application/json": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type null": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type text/event-stream": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::records real ledger counts for SSE with Content-Type text/plain": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { Object (outcome, tokens) } / (15 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6193"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type null": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type text/event-stream": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::chooseAccount sequential mode (issue #509)::requires the terminal event for SSE with Content-Type text/plain": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(1) } / (18 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:6211"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::explicit API model routes::uses sniffed SSE for zdr usage and completion (response.completed)": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'success', \u2026(2) } / (14 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:7095"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'success', \u2026(2) } / (14 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:7095"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::explicit API model routes::uses sniffed SSE for zdr usage and completion (response.created)": [
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(2) } / (14 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:7095"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected { version: 1, \u2026(14) } to match object { outcome: 'failure', \u2026(2) } / (14 matching properties omitted from actual)",
+    "test/runtime-rotation-proxy.test.ts:7095"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::learns a stale subscription model entitlement and retries another eligible account": [
+   [
+    "AssertionError",
+    "call",
+    "expected [ 'acc_2', 'acc_2' ] to deeply equal [ 'acc_1', 'acc_2', 'acc_2' ]",
+    "test/runtime-rotation-proxy.test.ts:7278"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [ 'acc_2', 'acc_2' ] to deeply equal [ 'acc_1', 'acc_2', 'acc_2' ]",
+    "test/runtime-rotation-proxy.test.ts:7278"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::runtime rotation proxy::evicts oldest local thread goal fallbacks when capacity is exceeded": [
+   [
+    "AssertionError",
+    "call",
+    "expected 503 to be 200 // Object.is equality",
+    "test/runtime-rotation-proxy.test.ts:3722"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected 503 to be 200 // Object.is equality",
+    "test/runtime-rotation-proxy.test.ts:3722"
+   ]
+  ],
+  "test/runtime-rotation-proxy.test.ts::runtime rotation proxy::rotates accounts after native quota rejection without using sibling workspaces": [
+   [
+    "AssertionError",
+    "call",
+    "expected [ 'acc_2', 'acc_2' ] to deeply equal [ 'acc_1', 'acc_2', 'acc_2' ]",
+    "test/runtime-rotation-proxy.test.ts:2752"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [ 'acc_2', 'acc_2' ] to deeply equal [ 'acc_1', 'acc_2', 'acc_2' ]",
+    "test/runtime-rotation-proxy.test.ts:2752"
+   ]
+  ],
+  "test/storage-file-lock.test.ts::reclaims a killed waiter's populated candidate without touching a live writer": [
+   [
+    "AssertionError",
+    "call",
+    "expected [ Array(1) ] to deeply equal []",
+    "test/storage-file-lock.test.ts:231"
+   ],
+   [
+    "AssertionError",
+    "call",
+    "expected [ Array(1) ] to deeply equal []",
+    "test/storage-file-lock.test.ts:231"
+   ]
+  ],
+  "test/storage-file-lock.test.ts::recovers a killed writer without relying on a lease expiry": [
+   [
+    "Error",
+    "call",
+    "Test timed out in 5000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "test/storage-file-lock.test.ts:75"
+   ],
+   [
+    "Error",
+    "call",
+    "Test timed out in 5000ms. / If this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "test/storage-file-lock.test.ts:75"
+   ]
+  ]
+ }
+}
