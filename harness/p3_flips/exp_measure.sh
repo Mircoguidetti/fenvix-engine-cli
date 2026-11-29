@@ -12,6 +12,9 @@
 #          harness/det_host_values/proof_run.sh; out $PM_WORK/p1/wall/x1-<option>/<repo>
 #   wall3  codex-multi-auth, 3 reps; out $PM_WORK/p1/wall/x3-<option>/<repo>
 #   wall3b sqlectron and ironcurtain, 3 reps (when their 1-rep wall ratio misses 1.10); out $PM_WORK/p1/wall/x3b-<option>/<repo>
+#   rounds codex-multi-auth (or ROUNDS_REPO), parallel phase only, ROUNDS (default 5) rounds each running the base
+#          then the option back to back (agentsys method of merge-gates D2: the median of the per-round ratios);
+#          out $PM_WORK/p1/wall/rounds-<option>/<repo>/{base,opt}.r<i>; summary printed
 #   npm    `npm test` in the engine's node/; log $PM_WORK/p1/npm-test-x-<option>.log
 set -u
 step=$1; opt=$2
@@ -51,6 +54,33 @@ case $step in
         --name "$repo" --reps $reps --workers "$(nproc)" --skip bare,plain_par --out "$out/run" >> "$out/run.log" 2>&1 < /dev/null
       rc=$?; echo "   $repo exit $rc $(date -u +%T)"; [ $rc -eq 0 ] && touch "$out/done"
     done ;;
+  rounds)
+    repo=${ROUNDS_REPO:-codex-multi-auth}; n=${ROUNDS:-5}; [ "$opt" = base ] && { echo "rounds needs an option"; exit 2; }
+    out=$work/p1/wall/rounds-$opt/$repo; mkdir -p "$out"
+    for i in $(seq 1 "$n"); do
+      for side in base opt; do
+        d=$out/$side.r$i; [ -f "$d/done" ] && continue
+        if [ $side = base ]; then e=$BASE_ENGINE; else e=$engine; fi
+        FENVIX_ENGINE=$e python3 harness/parallel_measure/measure.py --spec harness/parallel_measure/specs.json \
+          --name "$repo" --reps 1 --workers "$(nproc)" --skip bare,plain,plain_par,serial --out "$d/run" >> "$d.log" 2>&1 < /dev/null
+        rc=$?; mkdir -p "$d"; [ $rc -eq 0 ] && touch "$d/done"; echo "   round $i $side exit $rc $(date -u +%T)"
+      done
+    done
+    python3 - "$out" "$n" <<'PY'
+import json, statistics, sys
+out, n = sys.argv[1], int(sys.argv[2])
+def par(side, i):
+    for l in open(f"{out}/{side}.r{i}.log"):
+        if '"kind": "par"' in l:
+            return json.loads(l)["wall_s"]
+rs = []
+for i in range(1, n + 1):
+    b, o = par("base", i), par("opt", i)
+    if b and o:
+        rs.append(o / b); print(f"   round {i}: base {b} s, option {o} s, ratio {o / b:.3f}")
+print(f"   median of {len(rs)} per-round ratios: {statistics.median(rs):.3f}" if rs else "   no complete round")
+PY
+    ;;
   npm)
     (cd "$engine/node" && npm test > "$work/p1/npm-test-x-$opt.log" 2>&1); echo "   exit $?"
     grep -E "^# (tests|pass|fail|cancelled|skipped)" "$work/p1/npm-test-x-$opt.log"; grep -E "^not ok" "$work/p1/npm-test-x-$opt.log" ;;
