@@ -63,6 +63,11 @@ of one engine, differ between the engines in more than a site:
   39, 38). Across all 15 yalc runs on record the read's index varies run to run within one engine: a148bca2 38, 44, 38;
   8f3f831c 39, 38, 44, 38; 6203957e 44, 44; a757d2a3 38, 38. It is a read by Node itself, not ordered by the engine;
   the two 6203957e runs falling on the same index was chance. No code change.
+  So this test's trace can differ between two runs of the same engine: Node's own `NODE_V8_COVERAGE` env.get lands at a
+  run-varying position (index 38/39/44 across runs of one engine). `detjs verify` reports it as a divergence: on the two
+  R1-reverted runs (indices 39 and 38) the test is `diverged`, reason `env`, event #38 (`WATCH_REPORT_DEPENDENCIES` vs
+  `NODE_V8_COVERAGE`), outcome stable. yalc's verdict between two runs of one engine was already `diverged` (24 tests
+  diverged, 1459 not proven, mostly through its native addon), so the run as a whole is never called identical.
 Wall at 1 worker: no claim (first run of each repository on this boot is slower for both engines: alakajam old 55.09 /
 35.27 s, new 37.98 / 35.86 s).
 
