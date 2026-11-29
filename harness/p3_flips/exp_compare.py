@@ -63,9 +63,13 @@ def main():
     vb, vx = f"{o.work}/p1/wall", f"{o.work}/p1/wall"
     view = f"{o.work}/p1/wall/view-{o.option}"
     have = False
-    for reps, rset in ((1, ["nestjs-pino", "agentsys", "claudekit", "sqlectron", "ironcurtain"]), (3, ["codex-multi-auth"])):
+    for tag, rset in (("x1", ["nestjs-pino", "agentsys", "claudekit", "sqlectron", "ironcurtain"]), ("x3", ["codex-multi-auth"])):
         for repo in rset:
-            b, x = f"{vb}/x{reps}-base/{repo}/run", f"{vx}/x{reps}-{o.option}/{repo}/run"
+            b, x = f"{vb}/{tag}-base/{repo}/run", f"{vx}/{tag}-{o.option}/{repo}/run"
+            # 3 reps of a repository whose 1-rep wall ratio missed (exp_measure.sh wall3b) replace its 1-rep reading
+            b3, x3 = f"{vb}/x3b-base/{repo}/run", f"{vx}/x3b-{o.option}/{repo}/run"
+            if os.path.isdir(b3) and os.path.isdir(x3):
+                b, x = b3, x3
             if os.path.isdir(b) and os.path.isdir(x):
                 os.makedirs(f"{view}/{repo}", exist_ok=True)
                 for name, tgt in (("trunk", b), ("branch", x)):

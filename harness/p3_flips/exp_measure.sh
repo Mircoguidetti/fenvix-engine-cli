@@ -11,6 +11,7 @@
 #   wall1  nestjs-pino agentsys claudekit sqlectron ironcurtain, 1 rep: the same measure.py call as
 #          harness/det_host_values/proof_run.sh; out $PM_WORK/p1/wall/x1-<option>/<repo>
 #   wall3  codex-multi-auth, 3 reps; out $PM_WORK/p1/wall/x3-<option>/<repo>
+#   wall3b sqlectron and ironcurtain, 3 reps (when their 1-rep wall ratio misses 1.10); out $PM_WORK/p1/wall/x3b-<option>/<repo>
 #   npm    `npm test` in the engine's node/; log $PM_WORK/p1/npm-test-x-<option>.log
 set -u
 step=$1; opt=$2
@@ -37,10 +38,14 @@ case $step in
       echo "   $r exit $? $(date -u +%T)"
       python3 -c "import json;d=json.load(open('$out/flips.json'));print('  ',d['engine_commit'],{k:d[k] for k in d if k.startswith('n_')},d['det_counts'])"
     done ;;
-  wall1|wall3)
-    if [ "$step" = wall1 ]; then reps=1; repos="nestjs-pino agentsys claudekit sqlectron ironcurtain"; else reps=3; repos=codex-multi-auth; fi
+  wall1|wall3|wall3b)
+    case $step in
+      wall1) reps=1; repos="nestjs-pino agentsys claudekit sqlectron ironcurtain"; tag=x1 ;;
+      wall3) reps=3; repos=codex-multi-auth; tag=x3 ;;
+      wall3b) reps=3; repos="sqlectron ironcurtain"; tag=x3b ;;
+    esac
     for repo in $repos; do
-      out=$work/p1/wall/x$reps-$opt/$repo; mkdir -p "$out"
+      out=$work/p1/wall/$tag-$opt/$repo; mkdir -p "$out"
       [ -f "$out/done" ] && { echo "   skip $repo"; continue; }
       FENVIX_ENGINE=$engine python3 harness/parallel_measure/measure.py --spec harness/parallel_measure/specs.json \
         --name "$repo" --reps $reps --workers "$(nproc)" --skip bare,plain_par --out "$out/run" >> "$out/run.log" 2>&1 < /dev/null
