@@ -82,7 +82,12 @@ print(f"   median of {len(rs)} per-round ratios: {statistics.median(rs):.3f}" if
 PY
     ;;
   npm)
+    # the big-trace suites write 600 MiB traces and some suites npm-install runners: a full disk turns them red
+    # (2026-11-29: option 1's first npm test ran out of space, ENOSPC; that run is not used)
+    free=$(df -Pk / | awk 'NR==2 {print $4}'); [ "$free" -ge 6000000 ] || { echo "refused: only ${free} KiB free"; exit 2; }
+    echo "   free before: $(df -h / | awk 'NR==2 {print $4}')"
     (cd "$engine/node" && npm test > "$work/p1/npm-test-x-$opt.log" 2>&1); echo "   exit $?"
+    echo "   free after: $(df -h / | awk 'NR==2 {print $4}')"; grep -c ENOSPC "$work/p1/npm-test-x-$opt.log" | sed 's/^/   ENOSPC lines: /'
     grep -E "^# (tests|pass|fail|cancelled|skipped)" "$work/p1/npm-test-x-$opt.log"; grep -E "^not ok" "$work/p1/npm-test-x-$opt.log" ;;
   *) echo "unknown step $step"; exit 2 ;;
 esac
