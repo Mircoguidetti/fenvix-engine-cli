@@ -58,8 +58,11 @@ of one engine, differ between the engines in more than a site:
   `Date.now` read in the other order, 53 -> 56 events (timing);
 - yalc `archetype-outreach-campaign-builder.test.ts` (1 test): the same 207 events (equal as a multiset), Node's own
   read of `NODE_V8_COVERAGE` (`at` `<node>`) recorded 5 positions earlier, around the libsql native addon's `ldd` child
-  process. Cause not established; a candidate is R5 (a held file operation no longer pays a stack capture, so it
-  completes earlier relative to the child's spawn). Not checked with more runs.
+  process. Explained (founder D1 = A, bounded check, `data/d12-r5/YALC-ORDER.txt`): not caused by D12. Two runs of
+  a757d2a3 with only R5 reverted and two with only R1 reverted keep the new position or move it again (indices 38, 38;
+  39, 38). Across all 15 yalc runs on record the read's index varies run to run within one engine: a148bca2 38, 44, 38;
+  8f3f831c 39, 38, 44, 38; 6203957e 44, 44; a757d2a3 38, 38. It is a read by Node itself, not ordered by the engine;
+  the two 6203957e runs falling on the same index was chance. No code change.
 Wall at 1 worker: no claim (first run of each repository on this boot is slower for both engines: alakajam old 55.09 /
 35.27 s, new 37.98 / 35.86 s).
 
