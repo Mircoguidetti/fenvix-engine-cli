@@ -1,0 +1,59 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(PostgreSQL\\ 18,\\ shard\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "pytest (PostgreSQL ${{ matrix.postgres }}, shard ${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot/64beb370e6d69b23d3b651f91033f3b72e9e1f56/.github/workflows/tests.yml#L38 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot/64beb370e6d69b23d3b651f91033f3b72e9e1f56/.github/workflows/tests.yml#L76 step: uv run --frozen python -m pytest -p tests.pytest_pg_shard -m postgres -vv -o faulthandler_timeout=120 --pg-shard-index=${{ matrix.shard }} --pg-shard-count=4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen python -m pytest -p tests.pytest_pg_shard -m postgres -vv -o faulthandler_timeout=120 --pg-shard-index=${{ matrix.shard }} --pg-shard-count=4",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://test:test@localhost:5432/test",
+    "REQUIRE_POSTGRES_TESTS": "1"
+   },
+   "regex": "pytest\\ \\(PostgreSQL\\ 18,\\ shard\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "postgres": "18"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot/64beb370e6d69b23d3b651f91033f3b72e9e1f56/.github/workflows/tests.yml#L76"
+ ]
+}

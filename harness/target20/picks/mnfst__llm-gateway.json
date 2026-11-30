@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": "Backend (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/.github/workflows/ci.yml#L38 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/.github/workflows/ci.yml#L71 step: npm test --workspace=packages/backend -- --coverage --coverageReporters=lcov",
+     "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/package.json#L10 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace=packages/backend -- --coverage --coverageReporters=lcov",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://myuser:mypassword@localhost:5432/mydatabase",
+    "BETTER_AUTH_SECRET": "ci-test-secret-at-least-32-characters-long!!",
+    "NODE_ENV": "test"
+   },
+   "regex": "Backend\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/package.json#L10"
+ ]
+}

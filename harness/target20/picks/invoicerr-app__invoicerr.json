@@ -1,0 +1,101 @@
+{
+ "workflow_file": "cypress.yml",
+ "workflow_path": ".github/workflows/cypress.yml",
+ "test_workflow_file": ".github/workflows/cypress.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests",
+  "queue\\-integration"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L160 services.postgres.image postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L214 step: cd backend && ./node_modules/.bin/vitest run --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd backend && ./node_modules/.bin/vitest run --maxWorkers=2",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@localhost:5432/invoicerr_test?schema=public"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "queue-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L160 services.postgres.image postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L345 step: cd backend && ./node_modules/.bin/vitest run --no-file-parallelism modules/documents/queue/__tests__ modules/webhooks/queue/__tests__"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd backend && ./node_modules/.bin/vitest run --no-file-parallelism modules/documents/queue/__tests__ modules/webhooks/queue/__tests__",
+   "step_env": {
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_SECURE": "false",
+    "SMTP_FROM": "queue-integration@invoicerr.test",
+    "DOCUMENTS_QUEUE_REDIS_TESTS": "1",
+    "CREDENTIALS_ENCRYPTION_KEY": "e2896d60a5fe20415931030ea7eadb3352f2698948ba29948a9f2e04b8840e6d",
+    "ALLOW_PRIVATE_OUTBOUND_URLS": "1",
+    "ALLOW_PRIVATE_WEBHOOK_URLS": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@localhost:5432/invoicerr_test?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_SECURE": "false",
+    "SMTP_FROM": "queue-integration@invoicerr.test",
+    "DOCUMENTS_QUEUE_REDIS_TESTS": "1",
+    "CREDENTIALS_ENCRYPTION_KEY": "e2896d60a5fe20415931030ea7eadb3352f2698948ba29948a9f2e04b8840e6d",
+    "ALLOW_PRIVATE_OUTBOUND_URLS": "1",
+    "ALLOW_PRIVATE_WEBHOOK_URLS": "1",
+    "SESSION_CACHE_REDIS_TESTS": "1",
+    "SSO_REGISTRY_SYNC_REDIS_TESTS": "1",
+    "AUTH_RATE_LIMIT_REDIS_TESTS": "1",
+    "LEGAL_RELEASE_LOCK_REDIS_TESTS": "1",
+    "MIGRATION_FRESH_TESTS": "1"
+   },
+   "regex": "queue\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L214"
+ ]
+}

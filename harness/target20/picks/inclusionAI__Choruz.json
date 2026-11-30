@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Web",
+   "postgres": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/.github/actions/setup/action.yml#L57 step: pg_ctl",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/.github/workflows/ci.yml#L277 step: pnpm --dir apps/web exec vitest related --run $VITEST_FILES"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --dir apps/web exec vitest related --run $VITEST_FILES",
+   "step_env": {
+    "VITEST": "${{ needs.changes.outputs.vitest }}",
+    "VITEST_FILES": "${{ needs.changes.outputs.vitest_files }}"
+   },
+   "env": {
+    "VITEST": "${{ needs.changes.outputs.vitest }}",
+    "VITEST_FILES": "${{ needs.changes.outputs.vitest_files }}"
+   },
+   "regex": "Web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/.github/workflows/ci.yml#L277"
+ ]
+}

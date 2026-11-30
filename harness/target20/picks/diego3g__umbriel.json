@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ code"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "code",
+   "name": "Test code",
+   "postgres": "https://raw.githubusercontent.com/diego3g/umbriel/9e6195e51a4333f5cfed3bf1442d3c8586329393/.github/workflows/test.yml#L13 services.database.image postgres:13",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/diego3g/umbriel/9e6195e51a4333f5cfed3bf1442d3c8586329393/.github/workflows/test.yml#L43 step: yarn test",
+     "https://raw.githubusercontent.com/diego3g/umbriel/9e6195e51a4333f5cfed3bf1442d3c8586329393/package.json#L13 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {
+    "DATABASE_NAME": "umbriel",
+    "DATABASE_USER": "postgres",
+    "DATABASE_PASS": "docker",
+    "DATABASE_PORT": "5432",
+    "DATABASE_HOST": "database",
+    "REDIS_HOST": "redis"
+   },
+   "env": {
+    "DATABASE_NAME": "umbriel",
+    "DATABASE_USER": "postgres",
+    "DATABASE_PASS": "docker",
+    "DATABASE_PORT": "5432",
+    "DATABASE_HOST": "database",
+    "REDIS_HOST": "redis"
+   },
+   "regex": "Test\\ code",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/diego3g/umbriel/9e6195e51a4333f5cfed3bf1442d3c8586329393/package.json#L13"
+ ]
+}

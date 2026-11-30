@@ -1,0 +1,50 @@
+{
+ "workflow_file": "ai-tests.yml",
+ "workflow_path": ".github/workflows/ai-tests.yml",
+ "test_workflow_file": ".github/workflows/ai-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Authentication\\ security"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "authentication-security",
+   "name": "Authentication security",
+   "postgres": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ai-tests.yml#L30 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ai-tests.yml#L58 step: npm run test:mcp-oauth",
+     "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/server/package.json#L61 test:mcp-oauth: ts-node -r tsconfig-paths/register --transpile-only test/prepare-mcp-oauth-db.ts && jest --config test/mcp-oauth.jest.config.cjs --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:mcp-oauth",
+   "step_env": {},
+   "env": {
+    "MCP_OAUTH_TEST_DATABASE_URL": "postgresql://oauth_test:oauth_test@127.0.0.1:5432/tooljet_oauth_test_ci"
+   },
+   "regex": "Authentication\\ security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/server/package.json#L61"
+ ]
+}

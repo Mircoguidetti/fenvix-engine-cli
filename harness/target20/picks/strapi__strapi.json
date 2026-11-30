@@ -1,0 +1,110 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\-next\\ api\\ \\(ce,\\ sqlite\\)",
+  "tests\\-next\\ cli\\ \\(ce,\\ sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests_next_api",
+   "name": "tests-next api (${{ matrix.edition }}, ${{ matrix.database }})",
+   "postgres": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml#L1084 services.postgres.image ${{ matrix.database == 'postgres' && 'postgres:18' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml#L1120 step: yarn nx run @strapi/tests-api:test --skip-nx-cache",
+     "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/tests-next/api/package.json#L7 nx @strapi/tests-api:test: run -T vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn nx run @strapi/tests-api:test --skip-nx-cache",
+   "step_env": {
+    "TESTS_DATABASE": "${{ matrix.database }}",
+    "STRAPI_TEST_EDITION": "${{ matrix.edition }}",
+    "STRAPI_LICENSE": "${{ matrix.edition == 'ee' && secrets.strapiLicense || '' }}"
+   },
+   "env": {
+    "YARN_ENABLE_GLOBAL_CACHE": "false",
+    "YARN_ENABLE_MIRROR": "false",
+    "YARN_NM_MODE": "hardlinks-local",
+    "YARN_INSTALL_STATE_PATH": ".yarn/ci-cache/install-state.gz",
+    "NX_DB_CACHE": "false",
+    "NX_REJECT_UNKNOWN_LOCAL_CACHE": "0",
+    "TESTS_DATABASE": "${{ matrix.database }}",
+    "STRAPI_TEST_EDITION": "${{ matrix.edition }}",
+    "STRAPI_LICENSE": "${{ matrix.edition == 'ee' && secrets.strapiLicense || '' }}"
+   },
+   "regex": "tests\\-next\\ api\\ \\(ce,\\ sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "edition": "ce",
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_next_cli",
+   "name": "tests-next cli (${{ matrix.edition }}, ${{ matrix.database }})",
+   "postgres": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml#L1084 services.postgres.image ${{ matrix.database == 'postgres' && 'postgres:18' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml#L1188 step: yarn nx run @strapi/tests-cli:test --skip-nx-cache",
+     "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/tests-next/cli/package.json#L7 nx @strapi/tests-cli:test: run -T vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn nx run @strapi/tests-cli:test --skip-nx-cache",
+   "step_env": {
+    "TESTS_DATABASE": "${{ matrix.database }}",
+    "STRAPI_TEST_EDITION": "${{ matrix.edition }}",
+    "STRAPI_LICENSE": "${{ matrix.edition == 'ee' && secrets.strapiLicense || '' }}"
+   },
+   "env": {
+    "YARN_ENABLE_GLOBAL_CACHE": "false",
+    "YARN_ENABLE_MIRROR": "false",
+    "YARN_NM_MODE": "hardlinks-local",
+    "YARN_INSTALL_STATE_PATH": ".yarn/ci-cache/install-state.gz",
+    "NX_DB_CACHE": "false",
+    "NX_REJECT_UNKNOWN_LOCAL_CACHE": "0",
+    "TESTS_DATABASE": "${{ matrix.database }}",
+    "STRAPI_TEST_EDITION": "${{ matrix.edition }}",
+    "STRAPI_LICENSE": "${{ matrix.edition == 'ee' && secrets.strapiLicense || '' }}"
+   },
+   "regex": "tests\\-next\\ cli\\ \\(ce,\\ sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "edition": "ce",
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/tests-next/api/package.json#L7"
+ ]
+}

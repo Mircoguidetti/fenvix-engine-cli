@@ -1,0 +1,86 @@
+{
+ "workflow_file": "build_and_verify.yml",
+ "workflow_path": ".github/workflows/build_and_verify.yml",
+ "test_workflow_file": ".github/workflows/build_and_verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "envio\\-tests \\(postgres\\)",
+  "scenarios\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request_target",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "envio-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/.github/workflows/build_and_verify.yml#L261 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/.github/workflows/build_and_verify.yml#L239 step: pnpm test",
+     "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/packages/envio-tests/package.json#L10 test: pnpm lint && rescript && vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "ENVIO_TEST_STORAGE": "${{ matrix.storage }}",
+    "ENVIO_API_TOKEN": "${{ secrets.ENVIO_API_TOKEN }}"
+   },
+   "env": {
+    "ENVIO_TEST_STORAGE": "${{ matrix.storage }}",
+    "ENVIO_API_TOKEN": "${{ secrets.ENVIO_API_TOKEN }}"
+   },
+   "regex": "envio\\-tests \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "storage": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "scenarios-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/.github/workflows/build_and_verify.yml#L261 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/.github/workflows/build_and_verify.yml#L361 step: pnpm test:cli",
+     "https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/packages/e2e-tests/package.json#L11 test:cli: vitest run src/cli-tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:cli",
+   "step_env": {},
+   "env": {
+    "ENVIO_API_TOKEN": "${{ secrets.ENVIO_API_TOKEN }}"
+   },
+   "regex": "scenarios\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/packages/envio-tests/package.json#L10"
+ ]
+}

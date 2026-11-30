@@ -1,0 +1,126 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(.+?/6\\)",
+  "Reservoir\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests (${{ matrix.shard }}/6)",
+   "postgres": "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml#L41 services.postgres.image timescale/timescaledb:latest-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml step: npx vitest run --shard=${{ matrix.shard }}/6 --coverage --coverage.thresholds.lines=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 --cover"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --shard=${{ matrix.shard }}/6 --coverage --coverage.thresholds.lines=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 --coverage.thresholds.statements=0 --reporter=default --reporter=blob",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://logtide_test:test_password@localhost:5433/logtide_test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5433",
+    "DB_USER": "logtide_test",
+    "DB_PASSWORD": "test_password",
+    "DB_NAME": "logtide_test",
+    "REDIS_URL": "redis://localhost:6380",
+    "API_KEY_SECRET": "test_secret_key_32_chars_long!!!",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_USER": "",
+    "SMTP_PASS": "",
+    "SMTP_FROM": "test@logtide.dev",
+    "RATE_LIMIT_MAX": "1000",
+    "RATE_LIMIT_WINDOW": "60000"
+   },
+   "env": {
+    "PGPASSWORD": "test_password",
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://logtide_test:test_password@localhost:5433/logtide_test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5433",
+    "DB_USER": "logtide_test",
+    "DB_PASSWORD": "test_password",
+    "DB_NAME": "logtide_test",
+    "REDIS_URL": "redis://localhost:6380",
+    "API_KEY_SECRET": "test_secret_key_32_chars_long!!!",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_USER": "",
+    "SMTP_PASS": "",
+    "SMTP_FROM": "test@logtide.dev",
+    "RATE_LIMIT_MAX": "1000",
+    "RATE_LIMIT_WINDOW": "60000"
+   },
+   "regex": "Backend\\ Tests\\ \\(.+?/6\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "reservoir-test",
+   "name": "Reservoir Tests",
+   "postgres": "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml#L41 services.postgres.image timescale/timescaledb:latest-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml#L284 step: npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json --reporter=verbose",
+   "step_env": {
+    "REDIS_URL": "redis://localhost:6380",
+    "RESERVOIR_TIMESCALE_URL": "postgresql://logtide_test:test_password@localhost:5433/logtide_test",
+    "RESERVOIR_CLICKHOUSE_URL": "http://default:@localhost:18123/logtide_conformance",
+    "RESERVOIR_MONGODB_URL": "mongodb://localhost:27017/logtide_conformance",
+    "RESERVOIR_CONFORMANCE_REQUIRED": "1"
+   },
+   "env": {
+    "REDIS_URL": "redis://localhost:6380",
+    "RESERVOIR_TIMESCALE_URL": "postgresql://logtide_test:test_password@localhost:5433/logtide_test",
+    "RESERVOIR_CLICKHOUSE_URL": "http://default:@localhost:18123/logtide_conformance",
+    "RESERVOIR_MONGODB_URL": "mongodb://localhost:27017/logtide_conformance",
+    "RESERVOIR_CONFORMANCE_REQUIRED": "1"
+   },
+   "regex": "Reservoir\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml"
+ ]
+}

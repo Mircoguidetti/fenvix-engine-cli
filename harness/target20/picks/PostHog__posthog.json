@@ -1,0 +1,110 @@
+{
+ "workflow_file": "ci-nodejs.yml",
+ "workflow_path": ".github/workflows/ci-nodejs.yml",
+ "test_workflow_file": ".github/workflows/ci-nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Node\\.js\\ parallel\\ Tests\\ .+?/1\\ \\(depot\\-ubuntu\\-24\\.04\\-4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Node.js ${{ matrix.lane }} Tests ${{ matrix.shard }}/${{ matrix.shard_count }} (${{ matrix.runner }})",
+   "postgres": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-nodejs.yml#L667 compose step: docker compose -f docker-compose.dev.yml up (postgres image in docker-compose.base.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-nodejs.yml#L763 step: bin/turbo run test --filter=@posthog/nodejs",
+     "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.depot/actions/paths-filter/package.json#L24 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bin/turbo run test --filter=@posthog/nodejs",
+   "step_env": {
+    "DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_posthog",
+    "BEHAVIORAL_COHORTS_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_behavioral_cohorts",
+    "PERSONS_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_persons",
+    "PERSONS_READONLY_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_persons",
+    "REDIS_URL": "redis://localhost",
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "SHARD_INDEX": "${{ matrix.shard }}",
+    "SHARD_COUNT": "${{ matrix.shard_count }}",
+    "LOG_LEVEL": "${{ runner.debug == '1' && 'info' || 'error' }}",
+    "JEST_JUNIT_OUTPUT_DIR": "${{ github.workspace }}/junit-results",
+    "JEST_JUNIT_OUTPUT_NAME": "junit-nodejs-${{ matrix.lane }}-${{ matrix.shard }}.xml",
+    "JEST_JUNIT_SUITE_NAME": "{filepath}",
+    "JEST_JUNIT_ADD_FILE_ATTRIBUTE": "true",
+    "HOG_BYTECODE_CACHE_REQUIRED": "true",
+    "TEST_MODE": "${{ needs.changes.outputs.test_mode }}",
+    "TEST_FILES": "${{ needs.changes.outputs.test_files }}"
+   },
+   "env": {
+    "DOCKERHUB_USERNAME": "${{ vars.DOCKERHUB_USER }}",
+    "DOCKERHUB_TOKEN": "${{ secrets.DOCKERHUB_TOKEN }}",
+    "REDIS_URL": "redis://localhost",
+    "CLICKHOUSE_HOST": "localhost",
+    "CLICKHOUSE_DATABASE": "posthog_test",
+    "KAFKA_HOSTS": "kafka:9092",
+    "COMPOSE_FILE": "docker-compose.dev.yml:docker-compose.profiles.yml",
+    "COMPOSE_PROFILES": "dev_tools,dynamodb",
+    "WAIT_FOR_DOCKER_LAUNCH_RETRY_DELAY": "5",
+    "SCCACHE_VERSION": "${{ inputs.version }}",
+    "SQLX_CLI_VERSION": "${{ inputs.version }}",
+    "TEST": "true",
+    "SECRET_KEY": "abcdef",
+    "DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_posthog",
+    "BEHAVIORAL_COHORTS_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_behavioral_cohorts",
+    "INSTALL_COMMAND": "${{ inputs.install-command }}",
+    "SHARD_INDEX": "${{ matrix.shard }}",
+    "SHARD_COUNT": "${{ matrix.shard_count }}",
+    "PERSONS_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_persons_parity",
+    "PERSONS_READONLY_DATABASE_URL": "postgres://posthog:posthog@localhost:5432/test_persons_parity",
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "LOG_LEVEL": "${{ runner.debug == '1' && 'info' || 'error' }}",
+    "JEST_JUNIT_OUTPUT_DIR": "${{ github.workspace }}/junit-results",
+    "JEST_JUNIT_OUTPUT_NAME": "junit-nodejs-postgres-parity.xml",
+    "JEST_JUNIT_SUITE_NAME": "{filepath}",
+    "JEST_JUNIT_ADD_FILE_ATTRIBUTE": "true",
+    "HOG_BYTECODE_CACHE_REQUIRED": "true",
+    "TEST_MODE": "${{ needs.changes.outputs.test_mode }}",
+    "TEST_FILES": "${{ needs.changes.outputs.test_files }}",
+    "JUNIT_PATHS": "${{ inputs.junit-paths }}"
+   },
+   "regex": "Node\\.js\\ parallel\\ Tests\\ .+?/1\\ \\(depot\\-ubuntu\\-24\\.04\\-4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "lane": "parallel",
+     "shard_count": 1,
+     "runner": "depot-ubuntu-24.04-4"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci-rust-flags-integration.yml",
+   ".github/workflows/ci-rust-flags-integration.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.depot/actions/paths-filter/package.json#L24"
+ ]
+}

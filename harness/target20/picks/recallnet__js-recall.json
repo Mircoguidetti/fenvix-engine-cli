@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/recallnet/js-recall/f29bc088863f9c527ec4179937b9b793c1085e7b/.github/workflows/ci.yml#L49 compose step: docker compose up (postgres image in apps/api/trade-simulator-docker/docker-compose.test.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/recallnet/js-recall/f29bc088863f9c527ec4179937b9b793c1085e7b/.github/workflows/ci.yml#L72 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/recallnet/js-recall/f29bc088863f9c527ec4179937b9b793c1085e7b/package.json#L7 test:integration: turbo run test:integration",
+     "https://raw.githubusercontent.com/recallnet/js-recall/f29bc088863f9c527ec4179937b9b793c1085e7b/apps/api/package.json#L20 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:integration",
+   "step_env": {
+    "NODE_ENV": "test",
+    "VITE_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TEST_MODE": "True"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "VITE_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TEST_MODE": "True"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/recallnet/js-recall/f29bc088863f9c527ec4179937b9b793c1085e7b/apps/api/package.json#L20"
+ ]
+}

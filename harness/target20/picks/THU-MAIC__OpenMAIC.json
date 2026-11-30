@@ -1,0 +1,61 @@
+{
+ "workflow_file": "publish-packages.yml",
+ "workflow_path": ".github/workflows/publish-packages.yml",
+ "test_workflow_file": ".github/workflows/publish-packages.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ release\\ candidate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate release candidate",
+   "postgres": "https://raw.githubusercontent.com/THU-MAIC/OpenMAIC/e583e163eb58fbd00ecab5f375ef945586bb379c/.github/workflows/publish-packages.yml#L91 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/THU-MAIC/OpenMAIC/e583e163eb58fbd00ecab5f375ef945586bb379c/.github/workflows/publish-packages.yml step: pnpm --filter \"@openmaic/storage\" exec    vitest run --reporter=default --reporter=json    --outputFile.json=\"$STORAGE_VITEST_RESULTS\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter \"@openmaic/storage\" exec    vitest run --reporter=default --reporter=json    --outputFile.json=\"$STORAGE_VITEST_RESULTS\"",
+   "step_env": {
+    "PG_CONTRACT_URL": "postgresql://postgres:postgres@localhost:5432/openmaic",
+    "STORAGE_PG_CONTRACT_REQUIRED": "1",
+    "STORAGE_VITEST_RESULTS": "${{ runner.temp }}/storage-vitest.json",
+    "STORAGE_PG_BASELINE": "${{ runner.temp }}/storage-pg-baseline.json"
+   },
+   "env": {
+    "RELEASE_ARTIFACTS": "${{ runner.temp }}/openmaic-package-tarballs",
+    "PG_CONTRACT_URL": "postgresql://postgres:postgres@localhost:5432/openmaic",
+    "STORAGE_PG_CONTRACT_REQUIRED": "1",
+    "STORAGE_VITEST_RESULTS": "${{ runner.temp }}/storage-vitest.json",
+    "STORAGE_PG_BASELINE": "${{ runner.temp }}/storage-pg-baseline.json"
+   },
+   "regex": "Validate\\ release\\ candidate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "storage-pg-contract.yml",
+   ".github/workflows/storage-pg-contract.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/THU-MAIC/OpenMAIC/e583e163eb58fbd00ecab5f375ef945586bb379c/.github/workflows/publish-packages.yml"
+ ]
+}

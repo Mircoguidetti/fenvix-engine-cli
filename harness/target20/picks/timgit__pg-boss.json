@@ -1,0 +1,62 @@
+{
+ "workflow_file": "dashboard.yml",
+ "workflow_path": ".github/workflows/dashboard.yml",
+ "test_workflow_file": ".github/workflows/dashboard.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/timgit/pg-boss/f872d01f496410210774f13b5e76e3d4b3a25947/.github/workflows/dashboard.yml#L30 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/timgit/pg-boss/f872d01f496410210774f13b5e76e3d4b3a25947/.github/workflows/dashboard.yml#L65 step: npm run cover:frontend",
+     "https://raw.githubusercontent.com/timgit/pg-boss/f872d01f496410210774f13b5e76e3d4b3a25947/packages/dashboard/package.json#L57 cover:frontend: vitest run --coverage --config vitest.config.frontend.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run cover:frontend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@postgres:5432/postgres"
+   },
+   "regex": "test \\(24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 24
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "proxy.yml",
+   ".github/workflows/proxy.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/timgit/pg-boss/f872d01f496410210774f13b5e76e3d4b3a25947/packages/dashboard/package.json#L57"
+ ]
+}

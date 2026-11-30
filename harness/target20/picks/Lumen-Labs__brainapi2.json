@@ -1,0 +1,64 @@
+{
+ "workflow_file": "quality.yaml",
+ "workflow_path": ".github/workflows/quality.yaml",
+ "test_workflow_file": ".github/workflows/quality.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Lumen-Labs/brainapi2/5d8c0ed555f42e88580d5b8d6d943f99b4dfbec9/.github/workflows/quality.yaml#L17 services.pipeline-postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lumen-Labs/brainapi2/5d8c0ed555f42e88580d5b8d6d943f99b4dfbec9/.github/workflows/quality.yaml#L54 step: poetry run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest -q",
+   "step_env": {
+    "PROGRESSIVE_POSTGRES_TEST_URI": "postgresql://postgres:pipeline-test-only@localhost:5432/postgres",
+    "NEO4J_HOST": "localhost",
+    "NEO4J_PORT": "7687",
+    "NEO4J_USERNAME": "neo4j",
+    "NEO4J_PASSWORD": "pipeline-test-only",
+    "NEO4J_E2E_REQUIRED": "true"
+   },
+   "env": {
+    "PROGRESSIVE_POSTGRES_TEST_URI": "postgresql://postgres:pipeline-test-only@localhost:5432/postgres",
+    "NEO4J_HOST": "localhost",
+    "NEO4J_PORT": "7687",
+    "NEO4J_USERNAME": "neo4j",
+    "NEO4J_PASSWORD": "pipeline-test-only",
+    "NEO4J_E2E_REQUIRED": "true"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Lumen-Labs/brainapi2/5d8c0ed555f42e88580d5b8d6d943f99b4dfbec9/.github/workflows/quality.yaml#L54"
+ ]
+}

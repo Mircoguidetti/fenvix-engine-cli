@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ and\\ MySQL\\ Storage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-storage",
+   "name": "Postgres and MySQL Storage",
+   "postgres": "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/.github/workflows/ci.yml#L590 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/.github/workflows/ci.yml#L633 step: pnpm --dir packages/farm exec vitest run src/__tests__/storage.test.ts src/__tests__/schema-migrate.test.ts src/__tests__/schema-check.test.ts src/__tests__/plu"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --dir packages/farm exec vitest run src/__tests__/storage.test.ts src/__tests__/schema-migrate.test.ts src/__tests__/schema-check.test.ts src/__tests__/plugin-schema.test.ts src/__tests__/schema-extend.test.ts src/__tests__/schema-foreign-keys.test.ts src/__tests__/schema-upgrades.test.ts src/__tests__/schema-steps.test.ts src/__tests__/schema-destructive.test.ts",
+   "step_env": {
+    "FARM_REQUIRE_TEST_POSTGRES": "1",
+    "FARM_TEST_POSTGRES_URL": "postgresql://farm:farm@127.0.0.1:5432/farm_test",
+    "FARM_REQUIRE_TEST_MYSQL": "1",
+    "FARM_TEST_MYSQL_URL": "mysql://root:farm@127.0.0.1:3306/farm_test"
+   },
+   "env": {
+    "FARM_REQUIRE_TEST_POSTGRES": "1",
+    "FARM_TEST_POSTGRES_URL": "postgresql://farm:farm@127.0.0.1:5432/farm_test",
+    "FARM_REQUIRE_TEST_MYSQL": "1",
+    "FARM_TEST_MYSQL_URL": "mysql://root:farm@127.0.0.1:3306/farm_test"
+   },
+   "regex": "Postgres\\ and\\ MySQL\\ Storage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/.github/workflows/ci.yml#L633"
+ ]
+}

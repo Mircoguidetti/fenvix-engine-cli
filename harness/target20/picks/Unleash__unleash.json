@@ -1,0 +1,59 @@
+{
+ "workflow_file": "build_coverage.yaml",
+ "workflow_path": ".github/workflows/build_coverage.yaml",
+ "test_workflow_file": ".github/workflows/build_coverage.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Unleash/unleash/dcd584732987e013416fe111325d3c1a95c31f93/.github/workflows/build_coverage.yaml#L20 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Unleash/unleash/dcd584732987e013416fe111325d3c1a95c31f93/.github/workflows/build_coverage.yaml#L43 step: pnpm run test:coverage",
+     "https://raw.githubusercontent.com/Unleash/unleash/dcd584732987e013416fe111325d3c1a95c31f93/package.json#L66 test:coverage: PORT=4243 vitest run --coverage --outputFile=\"coverage/report.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:coverage",
+   "step_env": {
+    "CI": "True",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "CI": "True",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pr_build.yaml",
+   ".github/workflows/build.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Unleash/unleash/dcd584732987e013416fe111325d3c1a95c31f93/package.json#L66"
+ ]
+}

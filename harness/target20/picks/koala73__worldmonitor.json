@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "consumer\\-prices"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "consumer-prices",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml#L851 services.postgres.image postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml#L872 step: npm test --prefix consumer-prices-core",
+     "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/consumer-prices-core/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --prefix consumer-prices-core",
+   "step_env": {
+    "CONSUMER_PRICES_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/consumer_prices_test"
+   },
+   "env": {
+    "CONSUMER_PRICES_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/consumer_prices_test"
+   },
+   "regex": "consumer\\-prices",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/consumer-prices-core/package.json#L15"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "Unit tests",
+   "postgres": "https://raw.githubusercontent.com/Producdevity/EmuReady/6406284d24da28a718904e8187b6eab0748e105e/.github/workflows/ci.yml#L43 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Producdevity/EmuReady/6406284d24da28a718904e8187b6eab0748e105e/.github/workflows/ci.yml#L138 step: pnpm test:ci",
+     "https://raw.githubusercontent.com/Producdevity/EmuReady/6406284d24da28a718904e8187b6eab0748e105e/package.json#L46 test:ci: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:ci",
+   "step_env": {},
+   "env": {},
+   "regex": "Unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/container-image.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Producdevity/EmuReady/6406284d24da28a718904e8187b6eab0748e105e/package.json#L46"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pgvector\\ Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pgvector-integration",
+   "name": "pgvector Integration",
+   "postgres": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/.github/workflows/tests.yml#L211 services.pgvector.image pgvector/pgvector:0.8.0-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/.github/workflows/tests.yml step: uv run pytest tests/unit tests/integration -v -m pgvector -o addopts=\"-ra --strict-markers --import-mode=importlib\" --maxfail=3 --durations=10"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit tests/integration -v -m pgvector -o addopts=\"-ra --strict-markers --import-mode=importlib\" --maxfail=3 --durations=10",
+   "step_env": {},
+   "env": {
+    "CUGA_KNOWLEDGE_PGVECTOR_CONNECTION_STRING": "postgresql://cuga:cuga@localhost:5432/cuga_test",
+    "PGPASSWORD": "cuga"
+   },
+   "regex": "pgvector\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/.github/workflows/tests.yml"
+ ]
+}

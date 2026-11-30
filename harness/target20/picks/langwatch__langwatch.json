@@ -1,0 +1,94 @@
+{
+ "workflow_file": "sdk-python-ci.yml",
+ "workflow_path": ".github/workflows/sdk-python-ci.yml",
+ "test_workflow_file": ".github/workflows/sdk-python-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  },
+  {
+   "event": "pull_request_target",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L148 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L182 step: make test-unit",
+     "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3 make test-unit"
+    ]
+   },
+   "key_env": [
+    "AZURE_OPENAI_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "make test-unit",
+   "step_env": {
+    "LANGWATCH_DEBUG": "true"
+   },
+   "env": {
+    "DATABASE_URL": "",
+    "BASE_HOST": "http://localhost:5560",
+    "NEXTAUTH_SECRET": "nextauth-secret-for-ci-testing",
+    "NEXTAUTH_URL": "http://localhost:5560",
+    "API_TOKEN_JWT_SECRET": "api-jwt-secret-for-ci-testing",
+    "CLICKHOUSE_URL": "http://default:ci_password@localhost:8123/langwatch",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "SKIP_ENV_VALIDATION": "true",
+    "OPS_PII_STRICT_PRESIDIO_REDACTION_DISABLED": "1",
+    "LANGWATCH_LICENSE_PUBLIC_KEY": "${{ secrets.TEST_LICENSE_PUBLIC_KEY }}",
+    "LANGWATCH_LOCAL_STORAGE_PATH": "/tmp/langwatch-test-storage",
+    "LANGWATCH_DEBUG": "true",
+    "HAVEN_SEED_LANGWATCH_API_KEY": "sk-lw-local-development-key",
+    "LANGWATCH_API_KEY": "sk-lw-local-development-key",
+    "LEGACY_PROJECT_KEY_FULL_ACCESS": "1",
+    "LANGWATCH_ENDPOINT": "http://localhost:5560",
+    "LANGWATCH_PROMPT_ID": "${{ secrets.PYTHON_SDK_LANGWATCH_PROMPT_ID }}",
+    "TEST_EVALUATION_SLUG": "test-evaluation",
+    "AZURE_OPENAI_API_KEY": "${{ secrets.PYTHON_SDK_AZURE_OPENAI_API_KEY }}",
+    "AZURE_OPENAI_ENDPOINT": "${{ secrets.PYTHON_SDK_AZURE_OPENAI_ENDPOINT }}",
+    "OPENAI_API_KEY": "${{ secrets.PYTHON_SDK_GATEWAY_VIRTUAL_KEY }}",
+    "OPENAI_BASE_URL": "https://gateway.langwatch.ai/v1",
+    "OPENAI_API_BASE": "https://gateway.langwatch.ai/v1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr.yml",
+   ".github/workflows/langwatch-app-ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3"
+ ]
+}
