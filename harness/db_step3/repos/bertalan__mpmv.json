@@ -1,0 +1,11 @@
+{
+ "repo": "bertalan/mpmv", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml e2e",
+ "note": "the job's own --junitxml=build/reports/junit-e2e.xml is replaced by the harness's --junitxml (same flag, harness path)",
+ "services": [{"name": "postgres", "image": "postgres:17", "env": {"POSTGRES_USER": "mpmv", "POSTGRES_HOST_AUTH_METHOD": "trust", "POSTGRES_DB": "mpmv"}, "ports": ["5432:5432"]}],
+ "env": {"UV_FROZEN": "1", "DJANGO_SETTINGS_MODULE": "mpmv.settings.test", "DATABASE_URL": "postgres://mpmv@localhost:5432/mpmv"},
+ "setup": ["uv sync", "timeout -k 10 150 uv run playwright install-deps chromium || echo 'install-deps failed, continuing as the job does'", "uv run playwright install chromium"],
+ "python_probe": "uv run python",
+ "install_xdist": "uv pip install pytest-xdist",
+ "test": "uv run pytest -m e2e {args}"
+}

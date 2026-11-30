@@ -1,0 +1,10 @@
+{
+ "repo": "GetStream/Agents", "kind": "go", "wd": "acceleration",
+ "job": ".github/workflows/integration.yml integration (matrix first entry: group agent, packages ./internal/agent)",
+ "note": "the job maps services to random host ports and seds them into internal/config/testing.yaml; here the services are mapped to the file's own ports 55432/56379, so no edit is needed",
+ "services": [{"name": "postgres", "image": "postgres:19-alpine", "env": {"POSTGRES_PASSWORD": "postgres"}, "ports": ["55432:5432"]},
+              {"name": "redis", "image": "redis:7-alpine", "ports": ["56379:6379"]}],
+ "env": {"GOEXPERIMENT": "simd", "PACKAGES": "./internal/agent", "SKIP": "", "MEM0_API_KEY": "", "RUN_MEM0_SUITE": "", "GOTOOLCHAIN": "auto"},
+ "setup": ["go version && go mod download"],
+ "test": "go test -tags integration {args} -count=1 -timeout 30m -skip \"$SKIP\" $PACKAGES"
+}

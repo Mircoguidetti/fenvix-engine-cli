@@ -260,6 +260,8 @@ def run_one(cfg, slug, clone, run, timeout_s, outdir):
             cmd = f"({cmd}) > {shlex.quote(str(xml))}.jsonl"
         rc, wall, timed_out = sh(cmd, cwd, env, log, timeout=timeout_s)
         log.write(f"\n[db3] exit={rc} wall_s={wall:.1f} timed_out={timed_out}\n")
+        for c in cfg.get("after_each") or []:
+            sh(c, cwd, env, log, timeout=600)
     stop_services(slug)
     if kind == "go":
         tests = parse_go_json(f"{xml}.jsonl")

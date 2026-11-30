@@ -1,0 +1,46 @@
+{
+ "repo": "delentia-labs/Delentia-OS",
+ "kind": "pytest",
+ "wd": "",
+ "job": ".github/workflows/ci.yml test (matrix first entry: python 3.10)",
+ "services": [
+  {
+   "name": "ollama",
+   "image": "ollama/ollama:latest",
+   "ports": [
+    "11434:11434"
+   ],
+   "args": [
+    "-v",
+    "db3-ollama-models:/root/.ollama"
+   ],
+   "ready": "curl -sf http://127.0.0.1:11434/api/tags"
+  },
+  {
+   "name": "postgres",
+   "image": "postgres:16-alpine",
+   "env": {
+    "POSTGRES_PASSWORD": "ci",
+    "POSTGRES_DB": "delentia_test"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
+ "note": "the qwen2.5:7b pull is kept in a docker volume so each fresh ollama container does not download 4.7 GB again; the pull step still runs before each run",
+ "env": {
+  "DELENTIA_OLLAMA_TIMEOUT_S": "360",
+  "DELENTIA_TEST_LOOP_MAX_SECONDS": "600",
+  "DELENTIA_TEST_PG_DSN": "host=127.0.0.1 port=5432 dbname=delentia_test user=postgres password=ci"
+ },
+ "setup": [
+  "uv venv --seed --python 3.10 /home/user/db3work/venvs/delentia-labs__Delentia-OS",
+  "python -m pip install --upgrade pip && pip install -r requirements.txt && pip install pytest pytest-cov cryptography hypothesis psycopg2-binary"
+ ],
+ "before_each": [
+  "curl -sf -X POST http://127.0.0.1:11434/api/pull -d '{\"name\": \"qwen2.5:7b\", \"stream\": false}' --max-time 1800",
+  "curl -sf -X POST http://127.0.0.1:11434/api/generate -d '{\"model\": \"qwen2.5:7b\", \"prompt\": \"hi\", \"stream\": false, \"keep_alive\": \"30m\"}' --max-time 300 > /dev/null"
+ ],
+ "test": "python -m pytest --cov=microservices --cov=core --cov=signedai --cov=rct_control_plane --cov-report=xml --cov-fail-under=72 -v {args}"
+}

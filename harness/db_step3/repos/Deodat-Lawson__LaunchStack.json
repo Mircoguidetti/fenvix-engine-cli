@@ -1,0 +1,12 @@
+{
+ "repo": "Deodat-Lawson/LaunchStack", "kind": "jest", "wd": "",
+ "job": ".github/workflows/CI.yml check (test step: pnpm --filter @launchstack/web exec jest --runInBand --forceExit)",
+ "note": "jest-junit is installed outside the repository (/home/user/db3work/jestjunit) and passed by absolute path; the job's --runInBand is the serial flag and is replaced by --maxWorkers=4 in parallel runs",
+ "services": [{"name": "postgres", "image": "pgvector/pgvector:pg16", "env": {"POSTGRES_USER": "postgres", "POSTGRES_PASSWORD": "postgres", "POSTGRES_DB": "launchstack_test"}, "ports": ["5432:5432"]}],
+ "env": {"NODE_VERSION": "20", "PNPM_VERSION": "10.15.1", "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/launchstack_test", "SKIP_ENV_VALIDATION": "1", "CHAT_BASE_URL": "https://ci.invalid/v1", "CHAT_API_KEY": "chat-ci-placeholder", "OPENAI_API_KEY": "ci-placeholder", "BETTER_AUTH_SECRET": "ci-better-auth-secret-placeholder", "INNGEST_EVENT_KEY": "ci-placeholder"},
+ "path_prepend": ["/home/user/db3work/node20/bin", "/home/user/db3work/pnpm10/node_modules/.bin"],
+ "setup": ["mkdir -p /home/user/db3work/node20 && curl -fsSL https://nodejs.org/dist/latest-v20.x/ | grep -o 'node-v20[0-9.]*-linux-x64.tar.xz' | head -1 > /tmp/n20 && curl -fsSL https://nodejs.org/dist/latest-v20.x/$(cat /tmp/n20) | tar xJ -C /home/user/db3work/node20 --strip-components=1 && node --version", "mkdir -p /home/user/db3work/pnpm10 && cd /home/user/db3work/pnpm10 && npm init -y >/dev/null && npm install pnpm@10.15.1 && pnpm --version", "mkdir -p /home/user/db3work/jestjunit && cd /home/user/db3work/jestjunit && npm init -y >/dev/null && npm install jest-junit@16", "pnpm install --frozen-lockfile"],
+ "before_each": ["pnpm --filter @launchstack/web db:migrate"],
+ "args_override": {"serial": "--runInBand --reporters=default --reporters=/home/user/db3work/jestjunit/node_modules/jest-junit", "parallel": "--maxWorkers=4 --reporters=default --reporters=/home/user/db3work/jestjunit/node_modules/jest-junit"},
+ "test": "pnpm --filter @launchstack/web exec jest --forceExit {args}"
+}

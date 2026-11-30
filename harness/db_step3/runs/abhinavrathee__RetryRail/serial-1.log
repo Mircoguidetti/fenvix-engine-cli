@@ -1,0 +1,26 @@
+docker run -d --label db3=abhinavrathee__RetryRail --name db3-abhinavrathee__retryrail-postgres -e POSTGRES_DB=retryrail_test -e POSTGRES_USER=retryrail -e POSTGRES_PASSWORD=ci-only-password -p 127.0.0.1:5432:5432 postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685 -> 0 cf3141bc64c6d92d078e2a5a10449b7e23c9fa9a7528f54fb6263d24feac0a7c 
+
+$ uv run pytest --cov=retryrail --cov-report=term-missing  --junitxml=/home/user/db3work/junit/abhinavrathee__RetryRail/serial-1.xml
+[1m[33mwarning[39m[0m[1m:[0m [1mThe `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/user/db3work/abhinavrathee__RetryRail
+configfile: pyproject.toml
+testpaths: services/api/tests
+plugins: typeguard-4.6.0, hypothesis-6.167.1, anyio-4.14.2, cov-6.3.0
+collected 525 items
+
+services/api/tests/contracts/test_contracts.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                   [  1%][0m
+services/api/tests/contracts/test_domain_models.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m            [  3%][0m
+services/api/tests/contracts/test_recovery_contracts.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [  6%]
+[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                                    [ 10%][0m
+services/api/tests/contracts/test_synthetic_dataset.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m       [ 12%][0m
+services/api/tests/contracts/test_webhook_fixtures.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m               [ 13%][0m
+services/api/tests/detection/test_engine.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                    [ 14%][0m
+services/api/tests/detection/test_evaluation.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                     [ 15%][0m
+services/api/tests/detection/test_runtime_activation.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m             [ 16%][0m
+services/api/tests/detection/test_v2_blind.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                    [ 17%][0m
+services/api/tests/detection/test_v2_blind_reproduction.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m          [ 18%][0m
+services/api/tests/detection/test_v2_candidate.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m             [ 20%][0m
+services/api/tests/detection/test_v2_dataset.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                   [ 21%][0m
+services/api/tests/detection/test_v3_blind.py 

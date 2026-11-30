@@ -1,0 +1,11 @@
+{
+ "repo": "mudassir709/Football-AI-tactical-Analyst", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml system",
+ "note": "the job declares no services: block; Postgres (postgres:17-alpine) runs inside the repository's docker compose stack, brought up fresh (down -v, up --wait) before each run",
+ "services": [],
+ "env": {"TACTICAL_EYE_URL": "http://localhost:8080", "SYSTEM_TEST_CLIP": "tests/system/data/short_clip.mp4"},
+ "setup": ["uv venv --seed --python 3.12 /home/user/db3work/venvs/mudassir709__Football-AI-tactical-Analyst", "pip install gdown && mkdir -p worker/models && gdown -q -O worker/models/football-player-detection.pt 'https://drive.google.com/uc?id=17PXFNlx-jI7VjVo_vQnB1sONjRyvoB-q' && gdown -q -O worker/models/football-pitch-detection.pt 'https://drive.google.com/uc?id=1Ma5Kt86tgpdjCTKfum79YMgNnSjcoOyf'", "printf 'POSTGRES_USER=tactical\\nPOSTGRES_PASSWORD=ci-test-password\\nPOSTGRES_DB=tactical_analyst\\nJWT_SECRET=ci-test-secret-that-is-at-least-32-characters\\n' > .env", "docker compose --profile app build", "pip install -r tests/system/requirements.txt"],
+ "before_each": ["docker compose --profile app down -v; docker compose --profile app up -d --build --wait"],
+ "after_each": ["docker compose --profile app logs --tail 200; docker compose --profile app down -v"],
+ "test": "python -m pytest tests/system -v {args}"
+}

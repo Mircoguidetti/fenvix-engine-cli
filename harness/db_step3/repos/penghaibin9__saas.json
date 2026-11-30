@@ -1,0 +1,10 @@
+{
+ "repo": "penghaibin9/saas", "kind": "pytest", "wd": "backend",
+ "job": ".github/workflows/main-canonical-release-gate.yml backend-full-regression (matrix first entry: shard 0 of 12)",
+ "note": "at today's head no workflow of this repository declares Postgres (grep of .github/workflows); the job is run as declared, with mysql:8.0 and redis",
+ "services": [{"name": "redis", "image": "redis:7-alpine", "ports": ["6379:6379"]},
+              {"name": "mysql", "image": "mysql:8.0", "env": {"MYSQL_ROOT_PASSWORD": "root", "MYSQL_DATABASE": "student_lifecycle_test"}, "ports": ["3306:3306"], "ready": "docker exec db3-penghaibin9__saas-mysql mysql -h127.0.0.1 -uroot -proot -e 'select 1' student_lifecycle_test"}],
+ "env": {"APP_ENV": "test", "TEST_DATABASE_URL": "mysql+pymysql://root:root@127.0.0.1:3306/student_lifecycle_test", "FAST_TEST_SCHEMA": "1", "ACADEMIC_SCOPE_TEST_REDIS_URL": "redis://127.0.0.1:6379/15", "SHARD_TOTAL": "12", "SHARD_INDEX": "0"},
+ "setup": ["uv venv --seed --python 3.12 /home/user/db3work/venvs/penghaibin9__saas", "python -m pip install --upgrade pip && pip install -r requirements.txt && pip check"],
+ "test": "FILES=$(python -c \"from pathlib import Path; d={'tests/test_phone_binding_mysql.py','tests/test_phone_browser.py','tests/test_phone_governance.py','tests/test_phone_import_xlsx.py','tests/test_phone_login_mysql.py','tests/test_phone_reset_mysql.py'}; f=sorted(str(p) for p in Path('tests').rglob('test_*.py') if str(p) not in d); print(' '.join(p for i,p in enumerate(f) if i % 12 == 0))\") && timeout 85m pytest $FILES -q -p no:warnings --durations=30 {args}"
+}

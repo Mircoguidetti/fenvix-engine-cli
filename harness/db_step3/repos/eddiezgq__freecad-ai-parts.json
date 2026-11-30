@@ -1,0 +1,8 @@
+{
+ "repo": "eddiezgq/freecad-ai-parts", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml test",
+ "services": [{"name": "postgres", "image": "pgvector/pgvector:pg16", "env": {"POSTGRES_PASSWORD": "postgres", "POSTGRES_DB": "fap_test"}, "ports": ["5432:5432"]}],
+ "env": {"FAP_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/fap_test", "FAP_RS274": "/home/user/db3work/runner_temp/rs274/root/usr/bin/rs274"},
+ "setup": ["uv venv --seed --python 3.11 /home/user/db3work/venvs/eddiezgq__freecad-ai-parts", "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends fonts-dejavu-core fonts-wqy-zenhei calculix-ccx libglu1-mesa libxcursor1 libxft2 libxinerama1 libgomp1 openfoam openmpi-bin", "pip install -e '.[dev,mbd,fea,optimize,report]'", "scripts/fetch_rs274.sh /home/user/db3work/runner_temp/rs274"],
+ "test": "python -m pytest -v -rf {args} 2>&1"
+}

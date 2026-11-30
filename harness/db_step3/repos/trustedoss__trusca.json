@@ -1,0 +1,9 @@
+{
+ "repo": "trustedoss/trusca", "kind": "pytest", "wd": "apps/backend",
+ "job": ".github/workflows/ci.yml test-integration-shards (matrix first entry: shard 1 of 3)",
+ "services": [{"name": "postgres", "image": "postgres:17.2-alpine", "env": {"POSTGRES_USER": "trustedoss", "POSTGRES_PASSWORD": "trustedoss", "POSTGRES_DB": "trustedoss"}, "ports": ["5432:5432"]},
+              {"name": "redis", "image": "redis:7.4-alpine", "ports": ["6379:6379"]}],
+ "env": {"DATABASE_URL": "postgresql+asyncpg://trustedoss:trustedoss@localhost:5432/trustedoss", "REDIS_URL": "redis://localhost:6379/0", "SECRET_KEY": "ci-fixture-secret-key-for-workflow-runs", "TRUSCA_TESTS_REQUIRE_DB": "1", "SHARD": "1", "SHARDS": "3"},
+ "setup": ["uv venv --seed --python 3.12 /home/user/db3work/venvs/trustedoss__trusca", "python -m pip install --upgrade pip && pip install -r requirements-dev.txt", "apt-get install -y --no-install-recommends postgresql-client-17 || (curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql.gpg && echo \"deb [signed-by=/usr/share/keyrings/postgresql.gpg] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main\" > /etc/apt/sources.list.d/pgdg.list && apt-get update && apt-get install -y --no-install-recommends postgresql-client-17)", "command -v helm || (curl -fsSL https://get.helm.sh/helm-v3.16.3-linux-amd64.tar.gz | tar xz -C /tmp && install /tmp/linux-amd64/helm /usr/local/bin/helm)"],
+ "test": "pytest --cov=. --cov-report= --cov-fail-under=0 --timeout=300 --timeout-method=thread --durations=15 --shard \"$SHARD/$SHARDS\" --shard-report shard-report.json tests/integration {args}"
+}

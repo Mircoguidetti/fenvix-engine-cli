@@ -1,0 +1,10 @@
+{
+ "repo": "kutschersteffen-cmd/Agentic-Research-Pipeline", "kind": "pytest", "wd": "backend",
+ "job": ".github/workflows/ci.yml backend",
+ "services": [{"name": "postgres", "image": "pgvector/pgvector:pg16", "env": {"POSTGRES_USER": "arp", "POSTGRES_PASSWORD": "arp", "POSTGRES_DB": "arp_test"}, "ports": ["5432:5432"]},
+              {"name": "opensearch", "image": "opensearchproject/opensearch:2.15.0", "env": {"discovery.type": "single-node", "DISABLE_SECURITY_PLUGIN": "true", "OPENSEARCH_JAVA_OPTS": "-Xms512m -Xmx512m"}, "ports": ["9200:9200"], "ready": "curl -sf http://localhost:9200/_cluster/health"},
+              {"name": "neo4j", "image": "neo4j:5.26-community", "env": {"NEO4J_AUTH": "neo4j/arp_neo4j_test"}, "ports": ["7688:7687"], "ready": "curl -sf http://localhost:7688 >/dev/null || (exec 3<>/dev/tcp/127.0.0.1/7688) 2>/dev/null && sleep 15"}],
+ "env": {"ARP_TEST_POSTGRES_DSN": "postgresql+psycopg://arp:arp@localhost:5432/arp_test", "ARP_TEST_OPENSEARCH_URL": "http://localhost:9200", "ARP_TEST_NEO4J_URI": "bolt://localhost:7688", "ARP_TEST_NEO4J_PASSWORD": "arp_neo4j_test", "NLTK_DATA": "/home/user/db3work/runner_temp/nltk_data", "GITHUB_ENV": "/dev/null"},
+ "setup": ["uv venv --seed --python 3.11 /home/user/db3work/venvs/kutschersteffen-cmd__Agentic-Research-Pipeline", "pip install -e '.[dev,postgres,opensearch,emerging_themes,object_storage]'", ". ../.github/scripts/private_nltk_data.sh", "python -m playwright install --with-deps chromium"],
+ "test": "pytest -q --cov=arp --cov-report=xml {args}"
+}

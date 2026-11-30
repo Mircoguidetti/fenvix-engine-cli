@@ -1,0 +1,9 @@
+{
+ "repo": "smartcontractkit/chainlink-aptos", "kind": "go", "wd": "",
+ "job": ".github/workflows/aptos-relayer.yml test",
+ "services": [{"name": "postgres", "image": "postgres:16", "env": {"POSTGRES_USER": "user", "POSTGRES_PASSWORD": "pass", "POSTGRES_DB": "testdb_test"}, "ports": ["5432:5432"]}],
+ "env": {"TEST_DB_URL": "postgres://user:pass@localhost:5432/testdb_test", "GOTOOLCHAIN": "auto"},
+ "path_prepend": ["/home/user/db3work/bin"],
+ "setup": ["mkdir -p /home/user/db3work/bin && cd /tmp && curl -fsSL -o aptos.zip https://github.com/aptos-labs/aptos-core/releases/download/aptos-cli-v9.1.0/aptos-cli-9.1.0-Ubuntu-24.04-x86_64.zip && unzip -o aptos.zip -d /home/user/db3work/bin && aptos --version", "go version && cd relayer && go mod download"],
+ "test": "cd relayer && go test -count=1 {args} -tags=integration ./..."
+}
