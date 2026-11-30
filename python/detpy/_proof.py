@@ -1934,6 +1934,110 @@ class ProofSession:
             return
         adopted = self.store.shared_adopt()
         self.shared_stats["adopted"] = len(adopted)
+        if adopted:
+            cap, was = self.cap, self.cap.active
+            cap.active = False
+            try:
+                self.shared_stats["side_adopted"] = self._shared_side_adopt(list(adopted))
+            except Exception as e:  # the side values stay dropped: the adopted results run (fail closed)
+                self.shared_stats["side_error"] = f"{type(e).__name__}: {e}"
+            finally:
+                cap.active = was
+
+    # The per-test values the session-level checks compare (import_effects_check, prefix_check, code_prefix_stale)
+    # live in side files of the local cache directory, not in the entry. An entry adopted from the shared store was
+    # recorded on another machine: without its own values a fresh machine reuses nothing ("code: import-time code ...
+    # changed"), and a machine with older local values would compare the adopted entry against the values of the
+    # entry it replaced. So every pushed entry gets a side document with the values it was recorded after, filed under
+    # (test id, entry key, run), and adopting an entry replaces the local values of that test with its document's;
+    # no document (an older pusher, a partial upload): the values are dropped and the test runs.
+    SIDE_DIR = "side"
+    SIDE_FORMAT = "detpy-shared-side"
+
+    def _side_path(self, nid: str, key: str, run: str) -> str:
+        import hashlib
+
+        h = hashlib.sha256("\0".join((self.SIDE_FORMAT, nid, key or "", run or "")).encode()).hexdigest()
+        return os.path.join(self.shared, self.SIDE_DIR, h[:2], h + ".json")
+
+    def _entry_key_run(self, nid: str):
+        try:
+            e = json.loads(self.store.entry(nid))
+        except Exception:
+            return None
+        key, run = e.get("key"), e.get("run")
+        return (key, run) if isinstance(key, str) and key and isinstance(run, str) else None
+
+    def _shared_side_adopt(self, nids: list) -> int:
+        files = {"effects": self.IMPORT_EFFECTS_FILE, "code_prefix": self.CODE_PREFIX_FILE,
+                 **{f"prefix.{s}": f for s, f in self.PREFIX_FILES.items()}}
+        maps = {}
+        for k, f in files.items():
+            m = self.engine_json_load(os.path.join(self.dir, f))
+            maps[k] = m if isinstance(m, dict) else {}
+        n_ok = 0
+        for nid in nids:
+            for m in maps.values():
+                m.pop(nid, None)
+            kr = self._entry_key_run(nid)
+            if kr is None:
+                continue
+            try:
+                with open(self._side_path(nid, *kr)) as fh:
+                    side = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            if not (isinstance(side, dict) and side.get("format") == self.SIDE_FORMAT and side.get("nodeid") == nid
+                    and side.get("key") == kr[0] and side.get("run") == kr[1]):
+                continue
+            ok = False
+            for k in ("effects", "code_prefix"):
+                if isinstance(side.get(k), str):
+                    maps[k][nid] = side[k]
+                    ok = True
+            scope, pre = side.get("prefix_scope"), side.get("prefix")
+            if scope in self.PREFIX_FILES and isinstance(pre, str):
+                maps[f"prefix.{scope}"][nid] = pre
+            n_ok += ok
+        for k, f in files.items():
+            self.engine_json_save(os.path.join(self.dir, f), maps[k])
+        self.code_prefix_stored = None  # loaded lazily by code_prefix_stale: read again, with the adopted values
+        return n_ok
+
+    def _shared_side_push(self) -> int:
+        """A side document for every entry recorded in this session (see ``SIDE_DIR``), from the values just saved."""
+        effects = getattr(self, "effects_now", None)
+        code = getattr(self, "code_prefix_now", None) or {}
+        scope = getattr(self, "prefix_scope", None)
+        prefix = getattr(self, "prefix_now", None) or {}
+        nids = set(code) | set(prefix) | set(getattr(self, "prefix_nids", None) or [])
+        # key and run of each entry from the saved store, the one the push just sent (an xdist controller or an
+        # --det-isolate parent holds the merged entries on disk only; its memory may hold an adopted entry instead)
+        disk = self.engine_json_load(os.path.join(self.dir, "proof-cache.json"))
+        tests = disk.get("tests") if isinstance(disk, dict) else None
+        if not isinstance(tests, dict):
+            return 0
+        n = 0
+        for nid in sorted(nids):
+            if self._is_hit(nid):
+                continue
+            e = tests.get(nid)
+            if not isinstance(e, dict) or not isinstance(e.get("key"), str) or not isinstance(e.get("run"), str):
+                continue
+            kr = (e["key"], e["run"])
+            doc = {"format": self.SIDE_FORMAT, "nodeid": nid, "key": kr[0], "run": kr[1],
+                   "effects": effects, "code_prefix": code.get(nid),
+                   "prefix_scope": scope, "prefix": prefix.get(nid) if scope else None}
+            p = self._side_path(nid, *kr)
+            if os.path.exists(p):
+                continue
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            tmp = f"{p}.tmp{os.getpid()}"
+            with open(tmp, "w") as fh:
+                json.dump(doc, fh, sort_keys=True)
+            os.replace(tmp, p)
+            n += 1
+        return n
 
     def _shared_push(self) -> None:
         if not self.shared or self.role == "worker":
@@ -1944,6 +2048,14 @@ class ProofSession:
             st.update(pushed=n, documents=docs)
         except Exception as e:
             st["push_error"] = f"{type(e).__name__}: {e}"
+        cap, was = self.cap, self.cap.active
+        cap.active = False
+        try:
+            st["side_pushed"] = self._shared_side_push()
+        except Exception as e:  # a reader without the side document runs the test (fail closed)
+            st["side_push_error"] = f"{type(e).__name__}: {e}"
+        finally:
+            cap.active = was
         self.shared_stats = st
 
     def _read_facts(self, paths, contents) -> list:
