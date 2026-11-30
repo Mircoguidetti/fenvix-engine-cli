@@ -1,0 +1,77 @@
+{
+ "mode": "B",
+ "route": "search",
+ "entries": [
+  {
+   "repo": "getsentry/sentry",
+   "sha": "a4a1c449716d0f86c4be54b71973333dda0651f1",
+   "default_branch": "master",
+   "workflow_file": "backend.yml",
+   "test_workflow_file": ".github/workflows/backend.yml",
+   "caller_job": null,
+   "test_job_names": [
+    "api docs test",
+    "backend migration tests",
+    "monolith-dbs test"
+   ],
+   "events": [
+    {
+     "event": "push"
+    },
+    {
+     "event": "merge_group"
+    },
+    {
+     "event": "pull_request",
+     "fork_ok": true
+    }
+   ],
+   "base_category": "K2",
+   "run_for": null,
+   "record_all_jobs": true
+  },
+  {
+   "repo": "twentyhq/twenty",
+   "sha": "23c590cdeae9cd1bdc4ab6546654dac2c8448ca6",
+   "default_branch": "main",
+   "workflow_file": "ci-server.yaml",
+   "test_workflow_file": ".github/workflows/ci-server-integration-test.yaml",
+   "caller_job": "server-integration-test",
+   "test_job_names": [
+    "server-integration-test / server-integration-test \\(\\d+\\)"
+   ],
+   "events": [
+    {
+     "event": "merge_group"
+    },
+    {
+     "event": "pull_request",
+     "fork_ok": true
+    }
+   ],
+   "base_category": "K1",
+   "run_for": null,
+   "record_all_jobs": true
+  },
+  {
+   "repo": "calcom/cal.com",
+   "sha": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+   "default_branch": "main",
+   "workflow_file": "pr.yml",
+   "test_workflow_file": ".github/workflows/integration-tests.yml",
+   "caller_job": "integration-tests",
+   "test_job_names": [
+    "Tests / Integration"
+   ],
+   "events": [
+    {
+     "event": "pull_request_target",
+     "fork_ok": false
+    }
+   ],
+   "base_category": "K1",
+   "run_for": null,
+   "record_all_jobs": true
+  }
+ ]
+}

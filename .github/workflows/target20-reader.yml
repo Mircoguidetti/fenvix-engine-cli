@@ -1,0 +1,88 @@
+name: target20-reader
+
+# target-20 reader (harness/target20/): GET-only reads of public repositories with this workflow's GITHUB_TOKEN.
+# A run starts when a push to claude/target-20 adds request files harness/target20/requests/<n>.json; each request
+# added by the push is read and its results are committed as harness/target20/results/<n>.jsonl
+# (on failure: results/<n>.error.log, plus the lines read so far in results/<n>.partial.jsonl).
+# Rate limits: the reader waits until x-ratelimit-reset and resumes.
+
+on:
+  push:
+    branches: [claude/target-20]
+    paths:
+      - harness/target20/requests/**
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: target20-reader
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, ref: claude/target-20}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Request files added by this push
+        run: |
+          mkdir -p "$RUNNER_TEMP/req"
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            before=$(git rev-list --max-parents=0 HEAD | tail -1)
+          fi
+          git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- harness/target20/requests/ \
+            | while read -r f; do cp "$f" "$RUNNER_TEMP/req/"; echo "request: $f"; done
+          ls -1 "$RUNNER_TEMP/req"
+      - name: Read
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for f in $(ls -1 "$RUNNER_TEMP/req" | sort -n); do
+            n="${f%.json}"
+            echo "== request $n"; head -c 600 "$RUNNER_TEMP/req/$f"; echo
+            python3 harness/target20/reader.py "$RUNNER_TEMP/req/$f" "$RUNNER_TEMP/out/$n.jsonl" 2> >(tee -a "$RUNNER_TEMP/out/$n.stderr" >&2)
+          done
+      - name: Commit results
+        run: |
+          git config user.name "Mirco Guidetti"
+          git config user.email "mircoguidetti1994@gmail.com"
+          mkdir -p harness/target20/results
+          cp "$RUNNER_TEMP"/out/*.jsonl harness/target20/results/
+          git add harness/target20/results/*.jsonl
+          git commit -m "target20 reader: results of run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin claude/target-20 && git push origin HEAD:claude/target-20 && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Commit error log
+        if: failure()
+        run: |
+          git config user.name "Mirco Guidetti"
+          git config user.email "mircoguidetti1994@gmail.com"
+          git rebase --abort 2>/dev/null || true
+          git reset -q --hard origin/claude/target-20 || true
+          mkdir -p harness/target20/results
+          for f in $(ls -1 "$RUNNER_TEMP/req" 2>/dev/null); do
+            n="${f%.json}"
+            { echo "run ${{ github.run_id }} failed; last 200 stderr lines:"; tail -n 200 "$RUNNER_TEMP/out/$n.stderr" 2>/dev/null; } \
+              > "harness/target20/results/$n.error.log"
+            [ -f "$RUNNER_TEMP/out/$n.jsonl" ] && cp "$RUNNER_TEMP/out/$n.jsonl" "harness/target20/results/$n.partial.jsonl"
+          done
+          git add harness/target20/results
+          git commit -m "target20 reader: error log of run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin claude/target-20 && git push origin HEAD:claude/target-20 && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
