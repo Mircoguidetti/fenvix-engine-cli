@@ -56,7 +56,7 @@ R < 3 depends on the pre-registered classification: with the borderline companie
 
 ## Run status (in progress; replaced by the final build)
 
-Updated 2026-11-30 16:05 UTC. Paused 2026-11-27 about 20:30 UTC, resumed 2026-11-30 11:00:20 UTC. This REPORT body is the earlier Part-2-only build, not the final result.
+Updated 2026-11-30 16:33 UTC. STOPPED 2026-11-30 16:31 UTC by founder's order (relayed by session_01YAF6DjCYYDUFe5CwYbFuEP); local driver killed; request 15 (f8cca43) workflow run may still finish and commit chunk 15 unattended. Paused 2026-11-27 about 20:30 UTC, resumed 2026-11-30 11:00:20 UTC. This REPORT body is the earlier Part-2-only build, not the final result.
 
 - Reading deadline: 2026-12-02 12:00 UTC (report_extra change 14).
 - Complete pairs so far: 53 (results/chunks.jsonl, chunks 8-14). Part 1 direction not computed (not before 100 pairs or the deadline).
