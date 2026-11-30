@@ -56,9 +56,9 @@ R < 3 depends on the pre-registered classification: with the borderline companie
 
 ## Run status (in progress; replaced by the final build)
 
-Updated 2026-11-30 11:01 UTC. Paused 2026-11-27 about 20:30 UTC, resumed 2026-11-30 11:00:20 UTC. This REPORT body is the earlier Part-2-only build, not the final result.
+Updated 2026-11-30 16:05 UTC. Paused 2026-11-27 about 20:30 UTC, resumed 2026-11-30 11:00:20 UTC. This REPORT body is the earlier Part-2-only build, not the final result.
 
 - Reading deadline: 2026-12-02 12:00 UTC (report_extra change 14).
-- Complete pairs so far: 48 (results/chunks.jsonl, chunks 8-13). Part 1 direction not computed (not before 100 pairs or the deadline).
-- Calls per new complete pair by chunk: 8: 2,091; 9: 2,831; 10: 1,463; 11: 1,433; 12: 2,176; 13: 1,946.
-- Request 14 pushed at resume with the new deadline.
+- Complete pairs so far: 53 (results/chunks.jsonl, chunks 8-14). Part 1 direction not computed (not before 100 pairs or the deadline).
+- Calls per new complete pair by chunk: 8: 2,091; 9: 2,831; 10: 1,463; 11: 1,433; 12: 2,176; 13: 1,946; 14: 2,599 (5 new pairs, 12,993 requests).
+- Request 14 pushed at resume with the new deadline; chunk 14 landed 2026-11-30 16:01:56 UTC. Request 15 follows.
