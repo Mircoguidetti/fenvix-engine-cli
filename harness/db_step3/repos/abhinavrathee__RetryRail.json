@@ -1,0 +1,11 @@
+{
+ "repo": "abhinavrathee/RetryRail", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml python-quality",
+ "services": [{"name": "postgres", "image": "postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "env": {"POSTGRES_DB": "retryrail_test", "POSTGRES_USER": "retryrail", "POSTGRES_PASSWORD": "ci-only-password"}, "ports": ["5432:5432"]}],
+ "env": {"RETRYRAIL_TEST_DATABASE_URL": "postgresql+psycopg://retryrail:ci-only-password@localhost:5432/retryrail_test", "UV_PYTHON": "3.12"},
+ "setup": ["uv sync --all-groups --frozen --python 3.12", "uv run retryrail-v4-blind-reproduce"],
+ "python_probe": "uv run python",
+ "install_xdist": "uv pip install pytest-xdist",
+ "test": "uv run pytest --cov=retryrail --cov-report=term-missing {args}"
+}
