@@ -88,21 +88,38 @@ search request, probe or candidate read (no data existed); none changes the deci
     sample) is fetched by the workflow route (`ac4fetch.py`, request `{"chunk": "ac4", "ac4": true}`, GET only) into
     `results/ac4_wf/`; the session judges every sample by hand from those records. The AC4 samples, rule and stop
     condition are unchanged.
+21. AC4 rule fix (2026-11-27, PREREG "Hand check (AC4)": 4 of the 10 random `tool-present-unlinked` samples run
+    mutation testing in CI, so the rule is fixed and every read row is re-read; round-1 verdicts kept in
+    `results/handcheck_round1.jsonl`, round-1 rows in `results/v1/`). Three fixes, each with a test:
+    (a) a job `uses: <owner>/<repo>/.github/workflows/<file>@<ref>` (remote reusable workflow) is read at that ref and
+    treated like a local `workflow_call` (runs listed on the caller file, job `<caller> / <callee>`; at most 10
+    remote files per repository; an unreadable remote whose name has a tool term is a counted unresolved item, so
+    `uncertain`); (b) a script file run by an interpreter (`node`, `tsx`, `ts-node`, `deno run`, `python`,
+    `python3`, `ruby`, or `./scripts/x.mjs`) is read, and a mutation command in its string literals
+    (`spawnSync('npx', ['stryker', 'run'])`) or a programmatic Stryker run is a wrapped mutation step; (c) an inline
+    comment after a Makefile rule (`fuzz-nightly: ## ... nightly ...`) is no longer read as prerequisites (a bug:
+    gremlins was attributed to a 342-minute fuzz job). Justification: AC4 round 1 found dailydevops/healthchecks,
+    ucsb-cs156-s26/STARTER-team02 and variamosple/VariaMosAdmin (remote reusable Stryker / PIT workflows) and
+    imogenlabs/homelabarr-ce (`node scripts/mutation-ci.mjs` running StrykerJS) running, and erenmeren/alice's
+    duration taken from the wrong job. Not changed: the §3 duration (job wall time, as preregistered and tested);
+    AC4 round 1 found 2 pain-`yes` jobs whose wall time is mostly non-mutation work (xhinoJ/testag, mutation step
+    about 10 s in a 155-minute median job; breimanntools/aaanalysis, mutmut step 1 s in a 347-minute job): these
+    are listed in REPORT and judged again in AC4 round 2, the rule is not redefined after seeing them.
 
 ## Decision
 
-**CONTINUE: 109 running, 30 with time pain.**
+**KEEP READING: read 346, running 35, pain yes 13, U_R×N 26325.3, U_P×N 24085.5.**
 
 covered: GitHub Actions, tools stryker (JS/.NET/Scala), mutmut, cosmic-ray, PIT (Maven, Gradle), cargo-mutants, Infection, mutant, go-mutesting, gremlins, Mull, Muter, mutatest; not covered: other CI systems, private repositories, tools not listed.
 
-read 1106, running 109, not-running 714, uncertain 283; pain yes 30, unknown 27, no 52; N 58715; U_R 0.38308 (U_R×N 22492.6), U_P 0.33524 (U_P×N 19683.4); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
+read 346, running 35, not-running 209, uncertain 102; pain yes 13, unknown 9, no 13; N 58715; U_R 0.44836 (U_R×N 26325.3), U_P 0.41021 (U_P×N 24085.5); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
 
 ## Discovery
 
 leaves 341, candidates 57499, unread hits on truncated leaves 1216, N 58715.
 DROP reachable via U_P at r >= 11275 (assumes no uncertain or unknown rows).
 
-Observed uncertain share 0.256; DROP still reachable within the frame: no.
+Observed uncertain share 0.295; DROP still reachable within the frame: no.
 
 | query | leaves | total_count | repos | only this query | unread hits | contribution to N | truncated |
 |---|---|---|---|---|---|---|---|
@@ -143,66 +160,45 @@ Truncated leaves: `B infection filename:infection.json` size:371..371 total 1608
 
 ## Funnel
 
-- candidates 57499 -> rows 1500 -> excluded 394 (maintainer 4, stale 391) -> read 1106
-- has-mutation-job 147, unresolved 23, tool-present-unlinked 241, no-mutation 694, error 1
-- running 109, configured-not-running 20, uncertain with a mutation job 18 (runs cap 12, unsupported 0)
-- duration read 98, duration pain 25
-- pain yes 30, unknown 27, no 52
+- candidates 57499 -> rows 450 -> excluded 104 (maintainer 2, stale 103) -> read 346
+- has-mutation-job 48, unresolved 8, tool-present-unlinked 87, no-mutation 202, error 1
+- running 35, configured-not-running 7, uncertain with a mutation job 6 (runs cap 4, unsupported 0)
+- duration read 35, duration pain 10
+- pain yes 13, unknown 9, no 13
 
-Pain unknown reasons (a repository can have several): 300-request cap 8, another mutation job uncertain 4, history not run 8, history-error 8, issues search not run 8, runs cap with < 3 values 2, too_few_runs 10
+Pain unknown reasons (a repository can have several): 300-request cap 4, another mutation job uncertain 2, candidate not hand-read 1, history not run 4, history-error 4, issues search not run 6
 
 ## Per tool (running repositories)
 
 | tool | running | every-change | scheduled | manual | other | median duration min (quartiles) | machine min per run (median) | wrapped |
 |---|---|---|---|---|---|---|---|---|
-| stryker | 34 | 20 | 14 | 0 | 0 | 3.3 (Q1 2.2, Q3 11.2) | 3.6 | 0 |
-| mutmut | 10 | 5 | 5 | 0 | 0 | 5.7 (Q1 2.8, Q3 35.1) | 5.7 | 0 |
-| pitest | 18 | 12 | 3 | 3 | 0 | 3.0 (Q1 2.5, Q3 13.9) | 3.0 | 3 |
-| cargo-mutants | 34 | 17 | 12 | 5 | 0 | 25.8 (Q1 7.5, Q3 106.6) | 101.9 | 0 |
-| infection | 9 | 8 | 1 | 0 | 0 | 1.4 (Q1 0.6, Q3 2.4) | 1.9 | 0 |
-| gremlins | 6 | 4 | 2 | 0 | 0 | 3.4 (Q1 2.9, Q3 49.2) | 3.4 | 0 |
-| uses-action | 3 | 3 | 0 | 0 | 0 | 0.5 (Q1 0.4, Q3 5.0) | 0.5 | 0 |
+| stryker | 13 | 4 | 9 | 0 | 0 | 4.2 (Q1 1.1, Q3 21.6) | 4.2 | 1 |
+| mutmut | 5 | 2 | 3 | 0 | 0 | 6.1 (Q1 2.9, Q3 71.0) | 6.1 | 0 |
+| pitest | 2 | 2 | 0 | 0 | 0 | 2.2 (Q1 2.0, Q3 2.5) | 2.2 | 0 |
+| cargo-mutants | 12 | 4 | 6 | 2 | 0 | 28.5 (Q1 22.7, Q3 114.9) | 212.7 | 1 |
+| infection | 4 | 3 | 1 | 0 | 0 | 1.4 (Q1 0.6, Q3 5.9) | 3.1 | 0 |
+| gremlins | 1 | 0 | 1 | 0 | 0 | 8.3 (one value) | 8.3 | 0 |
 
 ## Pain list
 
 | repository | tool | frequency | minutes | kind | date | quote / evidence |
 |---|---|---|---|---|---|---|
-| https://github.com/46b-ETYKiAL/SCR1B3 | cargo-mutants | every-change | 360.4 | duration | - | median of 10 runs, `.github/workflows/ci.yml` job `mutation` |
 | https://github.com/adfree-app/adfree | cargo-mutants | scheduled | 31.1 | duration | - | median of 6 runs, `.github/workflows/verify.yml` job `mutants` |
 | https://github.com/anesis-dev/anesis-cli | cargo-mutants | scheduled | 295.2 | duration | - | median of 8 runs, `.github/workflows/ci.yml` job `mutants` |
-| https://github.com/Arsarneq/docent | cargo-mutants, stryker | scheduled | 101.9 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `cargo-mutants-desktop` |
 | https://github.com/boredompeaks/perfume-store-backend | mutmut | scheduled | 71.0 | duration | - | median of 3 runs, `.github/workflows/mutation-weekly.yml` job `mutate` |
-| https://github.com/breimanntools/aaanalysis | mutmut | scheduled | 347.0 | duration | - | median of 10 runs, `.github/workflows/mutation_nightly.yml` job `nightly` |
-| https://github.com/chussenot/judgment | cargo-mutants | every-change | 350.3 | duration | - | median of 6 runs, `.github/workflows/mutants.yml` job `weekly` |
-| https://github.com/clauseo-ai/clauseo-acp | cargo-mutants | manual | 44.0 | duration | - | median of 10 runs, `.github/workflows/mutants-platform.yml` job `mutants` |
+| https://github.com/breimanntools/aaanalysis | mutmut | scheduled | 348.2 | duration | - | median of 9 runs, `.github/workflows/mutation_nightly.yml` job `nightly` |
 | https://github.com/co3moz/aperio | cargo-mutants | manual | 25.8 | moved-off-change | 2026-08-19 | "Mutation testing is hours across eight runners and is now workflow_dispatch" https://github.com/co3moz/aperio/commit/1b35fd738c175c1d82746eda35e3cb6a8fd56ef1 |
-| https://github.com/d2a8k3u/typoseek | stryker | scheduled | 31.0 | duration | - | median of 3 runs, `.github/workflows/mutation.yml` job `mutation` |
-| https://github.com/DataDog/dd-license-attribution | mutmut | every-change | 43.5 | duration | - | median of 10 runs, `.github/workflows/mutation-base-cache.yml` job `mutation-base` |
 | https://github.com/drmrd/vernacular | stryker | scheduled | 0.3 | issue | 2026-11-22 | "On PR #1085 the mutation check for the schema commit ran about 18,000 mutants for 25 minutes on a fast local machine, and the CI proof job stopped at its 60-minute limit." https://github.com/drmrd/vernacular/pull/1086 |
-| https://github.com/Elvin-Arrow/privacy-gate | cargo-mutants | every-change | 360.6 | duration | - | median of 10 runs, `.github/workflows/nightly.yml` job `mutants-core` |
-| https://github.com/erenmeren/alice | gremlins | scheduled | 342.4 | duration | - | median of 10 runs, `.github/workflows/nightly.yml` job `fuzz` |
 | https://github.com/ext-sakamoro/ALICE-Zip | cargo-mutants | every-change | 38.3 | duration | - | median of 10 runs, `.github/workflows/quality-deep.yml` job `mutants` |
-| https://github.com/InnerWarden/inner-warden | cargo-mutants | every-change | - | issue | 2026-11-27 | "The nightly cargo-mutants job ran out of its 75 minutes every night since" https://github.com/InnerWarden/inner-warden/pull/461 |
-| https://github.com/InnerWarden/inner-warden | cargo-mutants | every-change | - | issue | 2026-11-11 | "the list grew from 2,540 to about 4,400 mutants and twenty shards no longer fit their budget" https://github.com/InnerWarden/inner-warden/pull/252 |
-| https://github.com/InnerWarden/inner-warden | cargo-mutants | every-change | - | issue | 2026-08-19 | "Sixteen times more work than time." https://github.com/InnerWarden/inner-warden/pull/87 |
-| https://github.com/JamilleJung/wireguard-gui | cargo-mutants | scheduled | 79.0 | duration | - | median of 3 runs, `.github/workflows/mutants.yml` job `mutants` |
 | https://github.com/JoaoPucci/ani-gui | cargo-mutants, stryker | scheduled | 360.3 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `cargo-mutants` |
-| https://github.com/justin13888/cameo | cargo-mutants | every-change | 0.4 | moved-off-change | 2026-11-22 | "**Sharding:** mutants are dealt round-robin (`--shard K/8 --sharding round-robin`) across **8 parallel shard jobs**, each limited to **60 minutes**." https://github.com/justin13888/cameo/commit/78e05f08875a1c27a1d6df388d4df685ea3b98d9 |
-| https://github.com/justin13888/cameo | cargo-mutants | every-change | 0.4 | issue | 2026-11-21 | "**Sharding:** mutants are dealt round-robin (`--shard K/8 --sharding round-robin`) across **8 parallel shard jobs**, each limited to **60 minutes**." https://github.com/justin13888/cameo/pull/191 |
-| https://github.com/lagz0ne/tinkered | stryker | every-change | 102.5 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `lane` |
-| https://github.com/lucasreali/hive | cargo-mutants | every-change | 101.6 | duration | - | median of 10 runs, `.github/workflows/mutants-full.yml` job `windows` |
-| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 24.0 | issue | 2026-11-20 | "On 2026-11-20, the developer chose to **replace** the advisory workspace-wide sweep with the failing high-risk `examine_globs` subset (faster runs, clear signal)." https://github.com/NotPellew/Thalvi/issues/601 |
-| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 24.0 | issue | 2026-11-13 | "PRs get a fast answer. Mutation testing runs on `main`, and a real failure there files one issue for the dispatcher." https://github.com/NotPellew/Thalvi/issues/406 |
-| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 24.0 | issue | 2026-11-13 | "Every Rust PR runs every CI job, Windows included, plus eight advisory mutants shards. PRs wait for all of that, and survivors appear only as capped annotations." https://github.com/NotPellew/Thalvi/pull/416 |
-| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 24.0 | issue | 2026-11-20 | "Its Heavy run hit the existing timeout in mutation shard 5, so the five qualification runs temporarily omitted the mutation matrix on the qualification branch." https://github.com/NotPellew/Thalvi/pull/607 |
-| https://github.com/purlis/purlis | cargo-mutants | manual | 301.0 | duration | - | median of 10 runs, `.github/workflows/mutants.yml` job `core` |
+| https://github.com/lucasreali/hive | cargo-mutants | every-change | 95.8 | duration | - | median of 10 runs, `.github/workflows/mutants-full.yml` job `windows` |
+| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-20 | "On 2026-11-20, the developer chose to **replace** the advisory workspace-wide sweep with the failing high-risk `examine_globs` subset (faster runs, clear signal)." https://github.com/NotPellew/Thalvi/issues/601 |
+| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-13 | "PRs get a fast answer. Mutation testing runs on `main`, and a real failure there files one issue for the dispatcher." https://github.com/NotPellew/Thalvi/issues/406 |
+| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-13 | "Every Rust PR runs every CI job, Windows included, plus eight advisory mutants shards. PRs wait for all of that, and survivors appear only as capped annotations." https://github.com/NotPellew/Thalvi/pull/416 |
+| https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-20 | "Its Heavy run hit the existing timeout in mutation shard 5, so the five qualification runs temporarily omitted the mutation matrix on the qualification branch." https://github.com/NotPellew/Thalvi/pull/607 |
 | https://github.com/sandreialexandru/Smart-Heating-Control | stryker | every-change | 120.4 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `card` |
-| https://github.com/tensorov/polyforge | cargo-mutants | every-change | 111.3 | duration | - | median of 10 runs, `.github/workflows/ci.yml` job `mutations-weekly` |
 | https://github.com/ttu/emergency-supply-tracker | stryker | scheduled | 107.0 | duration | - | median of 6 runs, `.github/workflows/mutation-testing.yml` job `mutation-test` |
 | https://github.com/warpllm/warpllm | cargo-mutants | scheduled | 172.5 | duration | - | median of 10 runs, `.github/workflows/cron-weekly-cargo-mutants.yml` job `cargo-mutants` |
-| https://github.com/xhinoJ/testag | pitest | every-change | 155.3 | duration | - | median of 8 runs, `.github/workflows/qa-after-merge.yml` job `qa` |
-| https://github.com/yuchen0x1/Xray-server-management-panel | gremlins | scheduled | 49.2 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `gremlins` |
-| https://github.com/ZelAnton/ProcessKit-rs | cargo-mutants | scheduled | 46.0 | duration | - | median of 10 runs, `.github/workflows/mutants.yml` job `mutants` |
 
 ## Information (not pain, not counted)
 
@@ -262,62 +258,37 @@ Pain unknown reasons (a repository can have several): 300-request cap 8, another
   - seazn-club/seazn.club.engine issue:5: "`stryker-timeouts.json`: regenerated from the sizing test's own hint (1.5 × measured wall). **core-3 goes 18 → 93 minutes**" https://github.com/seazn-club/seazn.club.engine/pull/5
   - seazn-club/seazn.club.engine issue:9: "**`stryker-timeouts.json`, core-2**: 183 → **282**, computed as ceil(1.5 × 11,270 / 60), within the 10 to 300 bounds." https://github.com/seazn-club/seazn.club.engine/pull/9
   - teran/mcp-forgejo commit:155be6da719ced8cfc7470d968c54ff8dcc35baf: "baseline suite time, capping reported mutant coverage near 30-35% on this" https://github.com/teran/mcp-forgejo/commit/155be6da719ced8cfc7470d968c54ff8dcc35baf
-- narrowing changes whose text mentions a timeout: 4
+- narrowing changes whose text mentions a timeout: 1
   - Halildeu/platform-web 940c4c4
-  - InnerWarden/inner-warden 60de018
-  - justin13888/cameo 78e05f0
-  - teran/mcp-forgejo 155be6d
-- configured-not-running: 20
+- configured-not-running: 7
   - 3rikF/ConsoleProgress
-  - Bebin29/shpysync
-  - BradA1878/model-exchange-framework
   - CPS-IT/bravo-handlebars-content
-  - LeoVie/clover-crap-check
-  - LucasKonrath/java-pocs
   - Syavne/d-OAuth-Server
-  - andriy-git/stocksTUI
   - clementefalcone/goya-ledger
-  - dev-com2020/beanshop
-  - impalah/celery-cloud
-  - jorgec/mac_cleaner
   - kotteletfisk/mtogo
-  - landrevillejf/Mandela
-  - luis-knd/mlb_forecast
-  - php-etl/csv-plugin
-  - php-etl/workflow-console-runtime
-  - pvandervelde/release_regent
   - tongxin779977/VectaHub
   - virtengine/bosun
-- uses-action matches: 3
-  - bymaxone/.github: `bymaxone/.github/.github/actions/mutation-inventory@v1`
-  - itdojp/ae-framework: `./.github/actions/mutation-auto-diff`
-  - orisai/exceptions: `orisai/github-workflows/.github/actions/infection-php@v1`
+- uses-action matches: 0
 - excluded maintainer repositories that run mutation testing in CI: 0
 
 ## Hand check (AC4)
 
-samples: pain-yes 30, running 20, not-running 10, tool-present-unlinked 10, rejected 10, uses-action 3; missing verdicts 83; failures none; rule fix required: no.
+samples: pain-yes 13, running 20, not-running 10, tool-present-unlinked 10, rejected 10, uses-action 0; missing verdicts 63; failures none; rule fix required: no.
 
-- pain-yes: 46b-ETYKiAL/SCR1B3, Arsarneq/docent, DataDog/dd-license-attribution, Elvin-Arrow/privacy-gate, InnerWarden/inner-warden, JamilleJung/wireguard-gui, JoaoPucci/ani-gui, NotPellew/Thalvi, ZelAnton/ProcessKit-rs, adfree-app/adfree, anesis-dev/anesis-cli, boredompeaks/perfume-store-backend, breimanntools/aaanalysis, chussenot/judgment, clauseo-ai/clauseo-acp, co3moz/aperio, d2a8k3u/typoseek, drmrd/vernacular, erenmeren/alice, ext-sakamoro/ALICE-Zip, justin13888/cameo, lagz0ne/tinkered, lucasreali/hive, purlis/purlis, sandreialexandru/Smart-Heating-Control, tensorov/polyforge, ttu/emergency-supply-tracker, warpllm/warpllm, xhinoJ/testag, yuchen0x1/Xray-server-management-panel
-- running: ArloL/drifty, DataDog/dd-license-attribution, Elite-Work/EliteWork, Elvin-Arrow/privacy-gate, JiRaska/open-bank-oss, JoaoPucci/ani-gui, RoRoche/kstreamsmatchers, SuarezPM/kitty-code, anadon/JLS, boredompeaks/perfume-store-backend, d2a8k3u/typoseek, justin13888/cameo, lucasreali/hive, nao1215/career, ogiwbuz188/adaptive-fuzzer, osolmaz/harbor-hf-customization, sanamhub/nepdate-kotlin, undercurrentai/AIPEA, yearofthedan/weaver, yuchen0x1/Xray-server-management-panel
-- not-running: AruNi-01/atmos, BestDevOfc/CTFs_and_hacking_solutions, athiefaine/beyond-gilded-rose, erikdarlingdata/PerformanceMonitor, ferdodo/autochess, godot-gdunit-labs/gdUnit4Net, jorgecasar/legacys-end, migper-gei/gei, misterkante/alerteagri, padamson/rust-project-template
-- tool-present-unlinked: MyButtermilk/Scriber, arnoldwender/junzi-harness, cdklabs/github-merit-badger, dailydevops/healthchecks, evelagin/evetis-wb-analytics, imogenlabs/homelabarr-ce, ucsb-cs156-s26/STARTER-team02, unicity-sphere/sphere-sdk, variamosple/VariaMosAdmin, zalkilabs/zalki
-- rejected: anadon/jls|issue:1004, effortlessmetrics/shiplog|issue:261, eventjet/eventjet-json|issue:37, eventjet/eventjet-json|issue:56, eventjet/eventjet-json|issue:58, gabrielrufino/samplesize|issue:52, gabrielrufino/samplesize|issue:73, lex-studios/stellar-spend|issue:688, michahoiting/rust-forth-vm|issue:182, yegor256/xembly|issue:254
-- uses-action: bymaxone/.github, itdojp/ae-framework, orisai/exceptions
+- pain-yes: JoaoPucci/ani-gui, NotPellew/Thalvi, adfree-app/adfree, anesis-dev/anesis-cli, boredompeaks/perfume-store-backend, breimanntools/aaanalysis, co3moz/aperio, drmrd/vernacular, ext-sakamoro/ALICE-Zip, lucasreali/hive, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, warpllm/warpllm
+- running: AndreasLohr/mailgun-dotnet, Gusto/baerly-storage, JoaoPucci/ani-gui, Lex-Studios/Stellar-Spend, RoRoche/kstreamsmatchers, SafeVixAI/SafeVixAI, SuarezPM/kitty-code, adfree-app/adfree, aeterna-universe/aeterna, codeigniter4/shield, drmrd/vernacular, erenmeren/alice, ext-sakamoro/ALICE-Zip, lucasreali/hive, manji-0/rdra-ish-dsl, psyHFM/Staff-Engagement-POC, rbeezley/myk9-platform, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, variamosple/VariaMosAdmin
+- not-running: Assyauq26/Gheverhan, Ban-NUE/InformationHeritageGallery, Texarkanine/jekyll-mermaid-prebuild, alexhumphreys/canonical-log, braintrustdata/braintrust-sdk-java, chawdamrunal/runner-lab, dwp/ms-atw-claim, ethanasm/vacation-price-tracker, franBec/springboot-demo-projects, jentic/jentic-one
+- tool-present-unlinked: Canhada-Labs/ceo-orchestration, Raftersecurity/rafter-secrets, TOOleksandr-0101/TeleBlast, TrillionniumFoundation/HeptaKernel, aspectflow/reyta-transfer-protocol, assertpy/assertpy, deniskorbakov/skeleton-php-docker, khedma-sy/khedmah-digital-v1, noam0127/beagu-index, qcom-toolbox/Banana-OS
+- rejected: eventjet/eventjet-json|issue:81, michahoiting/rust-forth-vm|issue:155, michahoiting/rust-forth-vm|issue:182, michahoiting/rust-forth-vm|issue:82, nao1215/block|issue:112, rasuvaeff/understudy-testo|issue:26, saiichihashimoto/zeplo-sdk|issue:24, yegor256/xembly|issue:254, yegor256/xembly|issue:385, zafnok/shuyi-engine|issue:523
 
 ## Budget
 
-- chunk 1: 150 candidates, 2573 requests, 17.15 per candidate, 129.0 per running repository, X-RateLimit-Remaining {'core': 3646}, 102.7 min, methods ['GET'], stopped None
-- chunk 2: 150 candidates, 2721 requests, 18.14 per candidate, 66.2 per running repository, X-RateLimit-Remaining {'core': 698}, 127.2 min, methods ['GET'], stopped None
-- chunk 3: 150 candidates, 3984 requests, 26.56 per candidate, 159.23 per running repository, X-RateLimit-Remaining {'core': 3753}, 33.6 min, methods ['GET'], stopped None
-- chunk 4: 150 candidates, 2731 requests, 18.21 per candidate, 122.89 per running repository, X-RateLimit-Remaining {'core': 375}, 28.5 min, methods ['GET'], stopped None
-- chunk 5: 150 candidates, 2969 requests, 19.79 per candidate, 125.5 per running repository, X-RateLimit-Remaining {'core': 1557}, 38.1 min, methods ['GET'], stopped None
-- chunk 6: 150 candidates, 3049 requests, 20.33 per candidate, 119.15 per running repository, X-RateLimit-Remaining {'core': 2633}, 52.0 min, methods ['GET'], stopped None
-- chunk 7: 150 candidates, 2321 requests, 15.47 per candidate, 67.8 per running repository, X-RateLimit-Remaining {'core': 4729}, 47.9 min, methods ['GET'], stopped None
-- chunk 8: 150 candidates, 4006 requests, 26.71 per candidate, 161.0 per running repository, X-RateLimit-Remaining {'core': 180}, 31.3 min, methods ['GET'], stopped None
-- chunk 9: 150 candidates, 3633 requests, 24.22 per candidate, 77.5 per running repository, X-RateLimit-Remaining {'core': 402}, 47.2 min, methods ['GET'], stopped None
-- chunk 10: 150 candidates, 3178 requests, 21.19 per candidate, 93.87 per running repository, X-RateLimit-Remaining {'core': 1203}, 54.5 min, methods ['GET'], stopped None
-- pool: 58715, requests per candidate observed 17.15, requests per running repository observed 129.0, X-RateLimit-Remaining observed {'core': 3646}, fits 24 h: no
+- chunk 1: 150 candidates, 3703 requests, 24.69 per candidate, 147.55 per running repository, X-RateLimit-Remaining {'core': 118}, 53.2 min, methods ['GET'], stopped None
+- chunk 2: 87 candidates, 2553 requests, 29.34 per candidate, 126.33 per running repository, X-RateLimit-Remaining {'core': 3823}, 108.4 min, methods ['GET'], stopped time limit 105.0 min
+- chunk 3: 115 candidates, 3856 requests, 33.53 per candidate, 184.9 per running repository, X-RateLimit-Remaining {'core': 4846}, 116.6 min, methods ['GET'], stopped time limit 105.0 min
+- chunk 2: 63 candidates, 1455 requests, 23.1 per candidate, 31.25 per running repository, X-RateLimit-Remaining {'core': 1408}, 20.3 min, methods ['GET'], stopped None
+- chunk 3: 35 candidates, 1640 requests, 46.86 per candidate, 162.75 per running repository, X-RateLimit-Remaining {'core': 3598}, 44.8 min, methods ['GET'], stopped None
+- pool: 58715, requests per candidate observed 24.69, requests per running repository observed 147.55, X-RateLimit-Remaining observed {'core': 118}, fits 24 h: no
 
 ## Limits
 
