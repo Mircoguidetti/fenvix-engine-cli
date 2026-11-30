@@ -1,0 +1,16 @@
+test at test/repro-p041.test.js:125:5
+✖ --det-order: exactly the listed tests, in the listed order (files by first listed test), across describe blocks (1322.642817ms)
+test at test/parallel-p041.test.js:163:5
+✖ the plan is identical across runs, recorded in the trace and replayed from it; lanes overlap in time
+test at test/parallel-p041.test.js:190:7
+✖ parallel fingerprints equal the serial ones (workers)
+test at test/parallel-p041.test.js:211:5
+✖ cache: recorded in parallel, reused serially; recorded serially, reused in parallel
+test at test/parallel-p041.test.js:141:3
+✖ jest: parallel lanes (6870.841139ms)
+test at test/customer-nodetest.test.js:196:1
+✖ a flaky (order-dependent) test becomes a defect with a replay command (16.496439ms)
+test at test/runner-bun.test.js:46:3
+✖ two --det runs give identical fingerprints; the controls are active inside bun test (445.340625ms)
+test at test/runner-node-test.test.js:258:3
+✖ a file another test file wrote: not cacheable (876.273711ms)

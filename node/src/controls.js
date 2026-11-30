@@ -1,5 +1,7 @@
 'use strict';
 const volatile = require('./volatile');
+// P2 Phase B timing (DETJS_PHASES=1): loaded before any control is installed (real fs and clock captured)
+const phases = require('./phases');
 // Installation of the Level 0 controls and per-file / per-test lifecycle,
 // shared by the Vitest and Jest shells.
 const fs = require('node:fs');
@@ -32,6 +34,9 @@ function installProcess() {
   const c = cfg();
   if (processInstalled || !c.active) return c.active;
   processInstalled = true;
+  // this process or thread runs test code under the engine's hooks: it must declare a sensor (src/session.js
+  // provableField), else the run declares none
+  require('./provable').markRan(c.dir);
   if (c.controls.has('seeds')) seeds.installProcess(PATCHER, c);
   if (c.controls.has('time')) clock.installProcess(PATCHER, c);
   if (c.controls.has('net')) STATE.netMode = network.installProcess(PATCHER, c);  // design A (2026-11-20): CI-volatile variables pinned, and the host name (each runner has its own)
@@ -333,11 +338,14 @@ function openFile(fileId, project) {
   STATE.fileScopeLabel = label;
   STATE.testIndex = 0;
   STATE.begun = new Set();
+  phases.fileStart(label);
   if (c.controls.has('seeds')) seeds.seedFile(label);
   // the virtual pid of the file's test code (P1 C, src/facts.js), seeded like the file's generators
   if (c.controls.has('seeds')) require('./facts').startFile(label);
   if (c.controls.has('net')) network.startFile(label);
   if (c.controls.has('time')) {
+    // a new test file: no test of it waits on a native call an earlier file left in flight
+    require('./sched').releaseFileWork();
     clock.DRIVER.takeBaseline();
     clock.startFile();
     require('./fstime').startFile();
@@ -356,6 +364,7 @@ function closeFile() {
     STATE.recorder = null;
   }
   if (STATE.netMode === 'record') network.saveRecordings();
+  phases.fileEnd();
 }
 
 /**
