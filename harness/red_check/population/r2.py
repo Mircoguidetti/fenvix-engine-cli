@@ -4,6 +4,8 @@
 Request files:
   {"kind": "screen_r2", "chunk": "<name>", "max_minutes": int}    R2.2, resumable
   {"kind": "collect_r2", "chunk": "<name>", "max_minutes": int}   R2.3 + rev 1's 2.4 with runner rules v2
+      optional "rule": "all_eligible" (R2.6): switches, once, a checkpoint stopped by the 30-repository rule to
+      reading all eligible repositories; recorded as checkpoint rule / rule_changed_at_*; later requests omit it
   {"kind": "oracle_r2", "chunk": "<name>"}                         2.8 for selected_r2.json's PRs
 Writes under results_r2/: screen.jsonl, prs.jsonl.gz, excerpts/, checkpoint.json, chunks.jsonl, oracle.jsonl.
 """
@@ -184,11 +186,13 @@ def agent_prs(src, repo: str) -> tuple[list[dict] | None, int]:
     return out, pages
 
 
-SELECT_TARGET = 6
+from select_repos import MIN_COUNT, N_REPOS  # noqa: E402  the selection's own thresholds
+
+SELECT_TARGET = N_REPOS
 
 
 def selected_count(qual: dict) -> int:
-    return sum(1 for urls in qual.values() if len(urls) >= 3)
+    return sum(1 for urls in qual.values() if len(urls) >= MIN_COUNT)
 
 
 def collect(src, state: dict, eligible: list[tuple[str, int]], emit, store_log=None,

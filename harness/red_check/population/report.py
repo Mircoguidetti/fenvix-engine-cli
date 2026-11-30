@@ -33,7 +33,12 @@ def generate(res: Path, selected: dict | None, handcheck: list[dict]) -> str:
     L = [MARK, "", "## Requests and stop", ""]
     L.append(f"- Collection requests (2.3-2.6, cap {MAX_REQUESTS:,}, metadata and log blobs included): {state.get('requests', 0)}")
     L.append(f"- Oracle requests (2.8): {state.get('oracle_requests', 0)}")
-    L.append(f"- Stop reason: {state.get('stopped')}; repositories read: {state.get('repos_read', 0)} (cap {MAX_REPOS})")
+    if state.get("rule") == "all_eligible":
+        L.append(f"- Rule all_eligible (PREREG_R2 R2.6) from repository index {state.get('rule_changed_at_next')} and "
+                 f"{state.get('rule_changed_at_requests')} requests; stop reason: {state.get('stopped')}; repositories "
+                 f"with at least one PR read: {state.get('repos_read', 0)} (no repository cap; target 6 selected)")
+    else:
+        L.append(f"- Stop reason: {state.get('stopped')}; repositories read: {state.get('repos_read', 0)} (cap {MAX_REPOS})")
     L.append(f"- Chunks: {len(chunks)} ({', '.join(c['chunk'] + ': ' + str(c['stop']) for c in chunks)})")
     L += ["", "## Pool (2.2)", ""]
     if windows:

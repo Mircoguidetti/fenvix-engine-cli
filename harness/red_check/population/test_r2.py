@@ -294,3 +294,83 @@ def test_all_eligible_rule_reads_past_30_and_stops_at_6_selected(monkeypatch):
     assert r2.selected_count(qual) == 6
     # It stopped right after the 3rd qualifying PR of the 5th new repository (r35): nothing of r36 was read.
     assert rows2[-1]["url"] == "r35/x#3" and not any(r["repo"] == "r36/x" for r in rows2)
+
+
+
+def test_all_eligible_cap_and_entry_stops(monkeypatch):
+    """protects=under R2.6 the 10,000-request cap still stops the reading (final stop), and a run that already has 6
+    selected on entry stops before any request; fails_when='cap' is missing from the R2.6 checks or the entry check
+    is skipped; no_claim=none."""
+    listing = {f"r{i}/x": ([{"url": f"r{i}#{k}", "repo": f"r{i}/x", "number": k, "family": "devin",
+                            "families": ["devin"], "created_at": "2026-11-10T00:00:00Z"} for k in (1, 2)], 1)
+               for i in range(5)}
+    monkeypatch.setattr(r2, "agent_prs", lambda src, name: listing[name])
+
+    class Src:
+        n_requests, remaining, limit = 0, 5000, 5000
+
+        def low(self):
+            return False
+    src = Src()
+
+    def read_pr(s, pr, store_log=None, version=1):
+        src.n_requests += 3
+        return {"url": pr["url"], "repo": pr["repo"], "verdict": "no_candidate_job"}
+    monkeypatch.setattr(r2.C, "read_pr", read_pr)
+    state = {"next": 0, "repos": {}, "repos_read": 0, "requests": r2.C.MAX_REQUESTS - 5, "stopped": None,
+             "rule": "all_eligible"}
+    rows = []
+    assert r2.collect(src, state, [(f"r{i}/x", 1) for i in range(5)], rows.append) == "10000 requests made"
+    assert state["stopped"] == "10000 requests made" and len(rows) == 2
+    state2 = {"next": 0, "repos": {}, "repos_read": 0, "requests": 0, "stopped": None, "rule": "all_eligible"}
+    full = {f"q{i}": {"a", "b", "c"} for i in range(6)}
+    before = src.n_requests
+    assert r2.collect(src, state2, [("r0/x", 1)], rows.append, qual=full) == "6 repositories selected"
+    assert src.n_requests == before
+
+
+def test_main_switches_rule_once_and_seeds_qual(monkeypatch, tmp_path):
+    """protects=main(): a collect_r2 request with rule all_eligible switches a checkpoint stopped by the 30-repository
+    rule (recording where), seeds the selected count from recorded qualifying rows (unique URLs, any name case), and
+    never switches a checkpoint stopped another way; fails_when=the switch never fires, fires on the cap stop, or the
+    recorded rows are not counted; no_claim=the workflow around main()."""
+    import gzip as _gz
+    import json as _json
+    res = tmp_path / "results_r2"
+    res.mkdir()
+    monkeypatch.setattr(r2, "RES", res)
+    monkeypatch.setattr(r2.ghrest, "token", lambda: "t")
+    monkeypatch.setattr(r2.C, "read_jsonl", lambda p: [] if p.name == "pool.jsonl.gz" else
+                        ([_json.loads(x) for x in _gz.open(p, "rt")] if p.suffix == ".gz" and p.exists() else
+                         [_json.loads(x) for x in open(p)] if p.exists() else []))
+    seen = {}
+
+    def fake_collect(src, state, eligible, emit, store_log=None, deadline=None, seen_urls=None, qual=None):
+        seen["qual"] = qual
+        seen["state"] = dict(state)
+        return "eligible repositories exhausted"
+    monkeypatch.setattr(r2, "collect", fake_collect)
+    rows = [{"url": "u1", "repo": "A/X", "verdict": "qualifying"}, {"url": "u2", "repo": "a/x", "verdict": "qualifying"},
+            {"url": "u3", "repo": "a/x", "verdict": "qualifying"}, {"url": "u3", "repo": "a/x", "verdict": "qualifying"},
+            {"url": "u4", "repo": "b/y", "verdict": "no_candidate_job"}]
+    with _gz.open(res / "prs.jsonl.gz", "wt") as f:
+        for r in rows:
+            f.write(_json.dumps(r) + "\n")
+    (res / "screen.jsonl").write_text("")
+    req = tmp_path / "req.json"
+
+    def run(stopped, rule="all_eligible"):
+        (res / "checkpoint.json").write_text(_json.dumps({"screen_next": 1, "screen_done": True, "next": 31,
+                                                           "repos": {}, "repos_read": 30, "requests": 3365,
+                                                           "stopped": stopped}))
+        req.write_text(_json.dumps({"kind": "collect_r2", "chunk": "t", **({"rule": rule} if rule else {})}))
+        seen.clear()
+        r2.main(["r2.py", str(req)])
+        return _json.loads((res / "checkpoint.json").read_text())
+    st = run("30 repositories read")
+    assert (st["rule"], st["rule_changed_at_next"], st["rule_changed_at_requests"]) == ("all_eligible", 31, 3365)
+    assert seen["qual"] == {"a/x": {"u1", "u2", "u3"}} and r2.selected_count(seen["qual"]) == 1
+    st = run("10000 requests made")
+    assert "rule" not in st and st["stopped"] == "10000 requests made" and "qual" not in seen
+    st = run("30 repositories read", rule=None)
+    assert "rule" not in st and "qual" not in seen
