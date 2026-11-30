@@ -38,7 +38,7 @@ def results(mode):
             req = json.load(open(os.path.join(REQ, f"{n}.json")))
         except Exception:
             continue
-        if req.get("mode") != mode or req.get("phase1"):
+        if req.get("mode") != mode or req.get("phase1") or n in (1, 2):
             continue
         for l in open(f):
             if l.strip():
