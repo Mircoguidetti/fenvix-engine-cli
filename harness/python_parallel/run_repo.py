@@ -129,10 +129,10 @@ def install(name, url):
             return {"ok": False, "reason": f"install_failed:{label}", "steps": [s[0] for s in steps]}
     r = sh([os.path.join(venv, "bin", "python"), "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"],
            src, e, timeout=1800, log=log)
-    n = 0
-    for line in r.stdout.splitlines():
-        if "::" in line:
-            n += 1
+    import re
+
+    m = re.search(r"(\d+) tests? collected", r.stdout)
+    n = int(m.group(1)) if m else sum(1 for line in r.stdout.splitlines() if "::" in line)
     if r.returncode != 0 or n == 0:
         return {"ok": False, "reason": f"collect_failed:exit{r.returncode}:n{n}", "steps": [s[0] for s in steps]}
     _reset(src)
