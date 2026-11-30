@@ -95,15 +95,10 @@ def read_repo(full, dest, tmp):
                         f"https://github.com/{full}.git", d], capture_output=True, text=True, timeout=120, env=env)
     if p.returncode != 0:
         return {"error": "clone: " + (p.stderr or p.stdout)[-300:]}
-    tree = subprocess.run(["git", "-C", d, "ls-tree", "-r", "-l", "HEAD"], capture_output=True, text=True,
-                          timeout=120).stdout.splitlines()
-    paths, sizes = [], {}
-    for line in tree:
-        meta, path = line.split("\t", 1)
-        parts = meta.split()
-        paths.append(path)
-        sizes[path] = int(parts[3]) if parts[3].isdigit() else 0
-    want = [p for p in paths if ROOT_FILES.match(p) and sizes.get(p, 0) <= MAX_FILE]
+    # no -l: blob sizes make git fetch every blob of a blobless clone (the first launch's slowness)
+    paths = subprocess.run(["git", "-C", d, "ls-tree", "-r", "--name-only", "HEAD"], capture_output=True, text=True,
+                           timeout=120).stdout.splitlines()
+    want = [p for p in paths if ROOT_FILES.match(p)]
     os.makedirs(dest, exist_ok=True)
     if want:
         subprocess.run(["git", "-C", d, "checkout", "-q", "HEAD", "--"] + want, capture_output=True, text=True,
@@ -111,7 +106,7 @@ def read_repo(full, dest, tmp):
     files = {}
     for w in want:
         f = os.path.join(d, w)
-        if os.path.isfile(f):
+        if os.path.isfile(f) and os.path.getsize(f) <= MAX_FILE:
             with open(f, "rb") as fh:
                 files[w] = fh.read().decode("utf-8", "replace")
     head = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
