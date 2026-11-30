@@ -77,6 +77,10 @@ class ServiceError(Exception):
     pass
 
 
+class Unresolved(Exception):
+    """An entry's data address (chunk group or chunk) is missing from its store: the entry is not pushed."""
+
+
 class _NetworkOpen:
     """Level 0 closes the network (external hosts are refused even between tests): the client's own requests to the
     service run with the policy suspended, in the main thread, while no test runs."""
@@ -250,9 +254,35 @@ class _Docs:
     def __init__(self, store: dict):
         self.files = store.get("files", [])
         self.sets = store.get("sets", [])
+        # store version 2 (crates/detpy-core/src/datachunks.rs): an entry's data inputs are written as chunk-group
+        # addresses ("g..."), each group a list of chunk addresses, each chunk a list of (path key, dependency) pairs
+        self.chunks: dict = store.get("chunks") or {}
+        self.groups: dict = store.get("groups") or {}
         self.file_id: dict[int, str] = {}
         self.set_id: dict[tuple, str] = {}
         self.docs: dict[str, dict] = {}
+
+    def pairs(self, data) -> list:
+        """An entry's data inputs as the ordered (path key, dependency) pairs the proof checks: group and chunk
+        addresses expanded through the store's own tables (inventory row 20; the Node push does the same). Raises
+        ``Unresolved`` when an address is missing: the entry is then not pushed (fail closed)."""
+        out = []
+        for a in data or []:
+            if not isinstance(a, str):
+                out.append(a)  # already a pair (a store written without chunking)
+                continue
+            if a.startswith("g"):
+                members = self.groups.get(a)
+                if members is None:
+                    raise Unresolved(f"group {a}")
+            else:
+                members = [a]
+            for ca in members:
+                c = self.chunks.get(ca)
+                if c is None:
+                    raise Unresolved(f"chunk {ca}")
+                out.extend(list(p) for p in c)
+        return out
 
     def file(self, fi: int) -> str:
         fid = self.file_id.get(fi)
@@ -278,6 +308,7 @@ class _Docs:
 
     def entry(self, nodeid: str, e: dict) -> dict:
         n = len(self.files)
+        data = self.pairs(e.get("data"))  # first: an unresolved entry adds no file or set document
 
         def members(sid) -> list[str]:
             s = self.sets[sid] if isinstance(sid, int) and 0 <= sid < len(self.sets) else []
@@ -288,7 +319,7 @@ class _Docs:
         ufiles = sorted({f for f, _ in pairs})
         pos = {f: k for k, f in enumerate(ufiles)}
         return {"kind": "entry", "v": DOC_VERSION, "nodeid": nodeid, "proof_key": e.get("key"),
-                "entry": {**{k: e.get(k) for k in _ENTRY_FIELDS},
+                "entry": {**{k: e.get(k) for k in _ENTRY_FIELDS}, "data": data,
                           # what the start-up processes gave back: only on the entries that have it, so the address
                           # of every other entry stays as it was
                           **({"startup": e["startup"]} if e.get("startup") else {})},
@@ -526,8 +557,13 @@ class RemoteCache:
         journal = self._journal() | self.pulled_docs
         ds = _Docs(store)
         entry_docs, rows = {}, []
+        st["push_entries_unresolved"] = 0
         for nid, e in store.get("tests", {}).items():
-            doc = ds.entry(nid, e)
+            try:
+                doc = ds.entry(nid, e)
+            except Unresolved:
+                st["push_entries_unresolved"] += 1  # fail closed: never push addresses a reader cannot resolve
+                continue
             did = doc_id(doc)
             if did in journal:
                 continue
