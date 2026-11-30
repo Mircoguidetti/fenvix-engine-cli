@@ -1,4 +1,42 @@
-docker run -d --label db3=abhinavrathee__RetryRail --name db3-abhinavrathee__retryrail-postgres -e POSTGRES_DB=retryrail_test -e POSTGRES_USER=retryrail -e POSTGRES_PASSWORD=ci-only-password -p 127.0.0.1:5432:5432 postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685 -> 0 cf3141bc64c6d92d078e2a5a10449b7e23c9fa9a7528f54fb6263d24feac0a7c 
+docker run -d --label db3=abhinavrathee__RetryRail --name db3-abhinavrathee__retryrail-postgres -e POSTGRES_DB=retryrail_test -e POSTGRES_USER=retryrail -e POSTGRES_PASSWORD=ci-only-password -p 127.0.0.1:5432:5432 postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685 -> 0 82b9f335a1f9c8eed2420a04dade1537313df0c04d1e4f8de9a6745bd87c4224 Unable to find image 'postgres:16.15-alpine3.24@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685' locally
+docker.io/library/postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685: Pulling from library/postgres
+be6f407f5414: Pulling fs layer
+55afa1ecc21d: Pulling fs layer
+6a47e1b9b254: Pulling fs layer
+7f5de3d007ea: Pulling fs layer
+f0e7204f9584: Pulling fs layer
+8225e2970a7f: Pulling fs layer
+48d0d8b0e136: Pulling fs layer
+27d0ba4f668a: Pulling fs layer
+b053c4426c4a: Pulling fs layer
+5e81018bec01: Pulling fs layer
+19a2a5ab27c1: Pulling fs layer
+c58682903a2d: Download complete
+7dec47ad1967: Download complete
+be6f407f5414: Download complete
+6a47e1b9b254: Download complete
+8225e2970a7f: Download complete
+7f5de3d007ea: Download complete
+48d0d8b0e136: Download complete
+55afa1ecc21d: Download complete
+6a47e1b9b254: Pull complete
+55afa1ecc21d: Pull complete
+b053c4426c4a: Download complete
+5e81018bec01: Download complete
+19a2a5ab27c1: Download complete
+27d0ba4f668a: Download complete
+be6f407f5414: Pull complete
+5e81018bec01: Pull complete
+19a2a5ab27c1: Pull complete
+f0e7204f9584: Download complete
+8225e2970a7f: Pull complete
+7f5de3d007ea: Pull complete
+48d0d8b0e136: Pull complete
+b053c4426c4a: Pull complete
+27d0ba4f668a: Pull complete
+f0e7204f9584: Pull complete
+Digest: sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+Status: Downloaded newer image for postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
 
 $ uv run pytest --cov=retryrail --cov-report=term-missing  --junitxml=/home/user/db3work/junit/abhinavrathee__RetryRail/serial-1.xml
 [1m[33mwarning[39m[0m[1m:[0m [1mThe `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.[0m
@@ -19,8 +57,4 @@ services/api/tests/contracts/test_webhook_fixtures.py [32m.[0m[32m.[0m[32m.
 services/api/tests/detection/test_engine.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                    [ 14%][0m
 services/api/tests/detection/test_evaluation.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                     [ 15%][0m
 services/api/tests/detection/test_runtime_activation.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m             [ 16%][0m
-services/api/tests/detection/test_v2_blind.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                    [ 17%][0m
-services/api/tests/detection/test_v2_blind_reproduction.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m          [ 18%][0m
-services/api/tests/detection/test_v2_candidate.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m             [ 20%][0m
-services/api/tests/detection/test_v2_dataset.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                   [ 21%][0m
-services/api/tests/detection/test_v3_blind.py 
+services/api/tests/detection/test_v2_blind.py [32m.[0m
