@@ -52,6 +52,29 @@ Read of this table (first pass, to be confirmed per test):
   per test. This is the first thing Part A's own runs settle.
 - Speed: engine 2.0-2.6x on 4 repositories, 0.7-1.0x on 4, plain parallel 2.2-3.8x everywhere.
 
+### Engine proof coverage and misses at the P2 baseline (MEASURED: re-read of the stored `verify<i>w4.json.gz`, engine serial trace vs engine parallel trace, 4 workers, engine 6e79a62c)
+| repo | proven identical (stable) per round | not proven + diverged | tests whose outcome differs serial vs parallel | of those marked PROVEN (misses) |
+|---|---|---|---|---|
+| nestjs-pino | 258 / 258 / 258 of 269 (96%) | 11 | 0 | 0 |
+| agentsys | 1542 / 1538 / 1538 of 2224 (69%) | 682-686 | 0 | 0 |
+| alakajam | 0 of 221 | 221 | 11 / 5 / 7 | 0 |
+| agentlang | 0 of 439 | 439 | 0 | 0 |
+| yalc | 0 of 1483 | 1483 | 0 | 0 |
+| ironcurtain | 0 of 7033 | 7033 | 601 / 601 / 600 | 0 |
+| codex-multi-auth | 0 of 8662 | 8662 | 8 / 9 / 17 | 0 |
+| drydock | 0 of 21578 (all `diverged`, reason fs) | 21578 | 5 / 9 / 11 | 0 |
+| lerna-lite | 0 of 107 | 107 | 0 | 0 |
+
+- **0 misses** in 27 verify reports (no test marked proven with a different outcome): the engine never lied.
+- But the engine **proves nothing on 7 of 9 repositories** at this commit (0 tests proven identical); only nestjs-pino
+  (96%) and agentsys (69%) get a proof. On the 3 larger repositories where the speed is (ironcurtain, codex-multi-auth,
+  drydock), the "proven equal to serial" claim is not delivered at 6e79a62c. Whether 028dfbf6 (P2 speed merge) changes
+  this: Part A's own runs on this branch (next).
+- Consequence for margin (c) of candidate 1: "plain parallel wrong, engine caught" needs the engine to flag the
+  difference; today it flags everything as not proven, so a catch is not distinguishable from a blanket "not proven".
+  A (c) event is counted only for a test the engine proves on runs where it is proven and flags where plain parallel
+  is wrong (PREREG 4.3 as written counts "not proven" as caught; this report will print both counts).
+
 $ per run (ESTIMATED from the medians above x DECLARED prices, FIRST PASS prices conflicting, see competitors.csv):
 GitHub 2-core Linux is $0.006 (sales-case review) or $0.008 (search summary of docs.github.com) per minute; Blacksmith
 $0.004 per 2-vCPU minute; Ubicloud $0.0008 or $0.00125 per 2-vCPU minute. On drydock: serial on GitHub 2-core 9.4 min =
