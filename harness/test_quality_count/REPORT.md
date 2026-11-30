@@ -108,18 +108,18 @@ search request, probe or candidate read (no data existed); none changes the deci
 
 ## Decision
 
-**KEEP READING: read 346, running 35, pain yes 13, U_R×N 26325.3, U_P×N 23739.2.**
+**KEEP READING: read 616, running 56, pain yes 17, U_R×N 23721.5, U_P×N 21292.5.**
 
 covered: GitHub Actions, tools stryker (JS/.NET/Scala), mutmut, cosmic-ray, PIT (Maven, Gradle), cargo-mutants, Infection, mutant, go-mutesting, gremlins, Mull, Muter, mutatest; not covered: other CI systems, private repositories, tools not listed.
 
-read 346, running 35, not-running 209, uncertain 102; pain yes 13, unknown 7, no 15; N 58715; U_R 0.44836 (U_R×N 26325.3), U_P 0.40431 (U_P×N 23739.2); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
+read 616, running 56, not-running 391, uncertain 169; pain yes 17, unknown 14, no 25; N 58715; U_R 0.40401 (U_R×N 23721.5), U_P 0.36264 (U_P×N 21292.5); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
 
 ## Discovery
 
 leaves 341, candidates 57499, unread hits on truncated leaves 1216, N 58715.
 DROP reachable via U_P at r >= 11275 (assumes no uncertain or unknown rows).
 
-Observed uncertain share 0.295; DROP still reachable within the frame: no.
+Observed uncertain share 0.274; DROP still reachable within the frame: no.
 
 | query | leaves | total_count | repos | only this query | unread hits | contribution to N | truncated |
 |---|---|---|---|---|---|---|---|
@@ -160,24 +160,25 @@ Truncated leaves: `B infection filename:infection.json` size:371..371 total 1608
 
 ## Funnel
 
-- candidates 57499 -> rows 450 -> excluded 104 (maintainer 2, stale 103) -> read 346
-- has-mutation-job 48, unresolved 8, tool-present-unlinked 87, no-mutation 202, error 1
-- running 35, configured-not-running 7, uncertain with a mutation job 6 (runs cap 4, unsupported 0)
-- duration read 35, duration pain 10
-- pain yes 13, unknown 7, no 15
+- candidates 57499 -> rows 832 -> excluded 216 (maintainer 2, stale 215) -> read 616
+- has-mutation-job 77, unresolved 18, tool-present-unlinked 140, no-mutation 380, error 1
+- running 56, configured-not-running 11, uncertain with a mutation job 10 (runs cap 7, unsupported 1)
+- duration read 53, duration pain 13
+- pain yes 17, unknown 14, no 25
 
-Pain unknown reasons (a repository can have several): 300-request cap 4, another mutation job uncertain 2, history not run 4, history-error 4, issues search not run 4
+Pain unknown reasons (a repository can have several): 300-request cap 7, another mutation job uncertain 3, history not run 7, history-error 5, issues search not run 7, runs cap with < 3 values 1, too_few_runs 3
 
 ## Per tool (running repositories)
 
 | tool | running | every-change | scheduled | manual | other | median duration min (quartiles) | machine min per run (median) | wrapped |
 |---|---|---|---|---|---|---|---|---|
-| stryker | 13 | 4 | 9 | 0 | 0 | 4.2 (Q1 1.1, Q3 21.6) | 4.2 | 1 |
-| mutmut | 5 | 2 | 3 | 0 | 0 | 6.1 (Q1 2.9, Q3 71.0) | 6.1 | 0 |
-| pitest | 2 | 2 | 0 | 0 | 0 | 2.2 (Q1 2.0, Q3 2.5) | 2.2 | 0 |
-| cargo-mutants | 12 | 4 | 6 | 2 | 0 | 28.5 (Q1 22.7, Q3 114.9) | 212.7 | 1 |
-| infection | 4 | 3 | 1 | 0 | 0 | 1.4 (Q1 0.6, Q3 5.9) | 3.1 | 0 |
-| gremlins | 1 | 0 | 1 | 0 | 0 | 8.3 (one value) | 8.3 | 0 |
+| stryker | 23 | 10 | 13 | 0 | 0 | 3.3 (Q1 0.9, Q3 19.6) | 4.2 | 1 |
+| mutmut | 8 | 5 | 3 | 0 | 0 | 8.1 (Q1 2.9, Q3 48.3) | 8.1 | 1 |
+| pitest | 3 | 3 | 0 | 0 | 0 | 1.7 (Q1 1.2, Q3 2.2) | 1.7 | 0 |
+| cargo-mutants | 17 | 9 | 6 | 2 | 0 | 25.9 (Q1 15.5, Q3 114.9) | 165.1 | 1 |
+| infection | 5 | 4 | 1 | 0 | 0 | 2.1 (Q1 0.6, Q3 12.2) | 5.6 | 1 |
+| gremlins | 2 | 1 | 1 | 0 | 0 | 7.1 (Q1 6.5, Q3 7.7) | 7.1 | 0 |
+| uses-action | 2 | 2 | 0 | 0 | 0 | 4.9 (Q1 2.6, Q3 7.2) | 4.9 | 0 |
 
 ## Pain list
 
@@ -187,10 +188,15 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
 | https://github.com/anesis-dev/anesis-cli | cargo-mutants | scheduled | 295.2 | duration | - | median of 8 runs, `.github/workflows/ci.yml` job `mutants` |
 | https://github.com/boredompeaks/perfume-store-backend | mutmut | scheduled | 71.0 | duration | - | median of 3 runs, `.github/workflows/mutation-weekly.yml` job `mutate` |
 | https://github.com/breimanntools/aaanalysis | mutmut | scheduled | 348.2 | duration | - | median of 9 runs, `.github/workflows/mutation_nightly.yml` job `nightly` |
+| https://github.com/chussenot/judgment | cargo-mutants | every-change | 350.3 | duration | - | median of 6 runs, `.github/workflows/mutants.yml` job `weekly` |
 | https://github.com/co3moz/aperio | cargo-mutants | manual | 25.8 | moved-off-change | 2026-08-19 | "Mutation testing is hours across eight runners and is now workflow_dispatch" https://github.com/co3moz/aperio/commit/1b35fd738c175c1d82746eda35e3cb6a8fd56ef1 |
+| https://github.com/dailydevops/healthchecks | stryker | scheduled | 47.0 | duration | - | median of 10 runs, `@remote/dailydevops/pipelines/.github/workflows/mutation-dotnet.yml@32432cc86c19a593e65e891f580902fa83e3028e` job `mutation-testing` |
+| https://github.com/DataDog/dd-license-attribution | mutmut | every-change | 40.8 | duration | - | median of 10 runs, `.github/workflows/mutation-base-cache.yml` job `mutation-base` |
 | https://github.com/drmrd/vernacular | stryker | scheduled | 0.3 | issue | 2026-11-22 | "On PR #1085 the mutation check for the schema commit ran about 18,000 mutants for 25 minutes on a fast local machine, and the CI proof job stopped at its 60-minute limit." https://github.com/drmrd/vernacular/pull/1086 |
 | https://github.com/ext-sakamoro/ALICE-Zip | cargo-mutants | every-change | 38.3 | duration | - | median of 10 runs, `.github/workflows/quality-deep.yml` job `mutants` |
 | https://github.com/JoaoPucci/ani-gui | cargo-mutants, stryker | scheduled | 360.3 | duration | - | median of 10 runs, `.github/workflows/mutation.yml` job `cargo-mutants` |
+| https://github.com/justin13888/cameo | cargo-mutants | every-change | 0.4 | moved-off-change | 2026-11-22 | "**Sharding:** mutants are dealt round-robin (`--shard K/8 --sharding round-robin`) across **8 parallel shard jobs**, each limited to **60 minutes**." https://github.com/justin13888/cameo/commit/78e05f08875a1c27a1d6df388d4df685ea3b98d9 |
+| https://github.com/justin13888/cameo | cargo-mutants | every-change | 0.4 | issue | 2026-11-21 | "**Sharding:** mutants are dealt round-robin (`--shard K/8 --sharding round-robin`) across **8 parallel shard jobs**, each limited to **60 minutes**." https://github.com/justin13888/cameo/pull/191 |
 | https://github.com/lucasreali/hive | cargo-mutants | every-change | 95.8 | duration | - | median of 10 runs, `.github/workflows/mutants-full.yml` job `windows` |
 | https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-20 | "On 2026-11-20, the developer chose to **replace** the advisory workspace-wide sweep with the failing high-risk `examine_globs` subset (faster runs, clear signal)." https://github.com/NotPellew/Thalvi/issues/601 |
 | https://github.com/NotPellew/Thalvi | cargo-mutants | every-change | 26.0 | issue | 2026-11-13 | "PRs get a fast answer. Mutation testing runs on `main`, and a real failure there files one issue for the dispatcher." https://github.com/NotPellew/Thalvi/issues/406 |
@@ -202,7 +208,7 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
 
 ## Information (not pain, not counted)
 
-- complaint-only or timeout texts (hand-read `information`): 56
+- complaint-only or timeout texts (hand-read `information`): 57
   - aeterna-universe/aeterna issue:35: "- **`pr-deep.yml`** — opt-in via `deep` label. tarpaulin coverage + `cargo-mutants --in-diff origin/master`." https://github.com/aeterna-universe/aeterna/pull/35
   - arlol/drifty commit:d6ab3e59dc96512a83698b403213c05fa6845ea1: "Run mutation testing on a schedule, not on every pull request" https://github.com/ArloL/drifty/commit/d6ab3e59dc96512a83698b403213c05fa6845ea1
   - arlol/drifty issue:183: "A run costs about what a native build does and answers nothing about the commit in front of it" https://github.com/ArloL/drifty/pull/183
@@ -252,6 +258,7 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
   - notpellew/thalvi issue:754: "Running these for hours on the owner's main PC competes with training and interactive work." https://github.com/NotPellew/Thalvi/pull/754
   - psyhfm/staff-engagement-poc issue:11: "**Stryker is local-only** (not in CI) for runtime reasons." https://github.com/psyHFM/Staff-Engagement-POC/pull/11
   - psyhfm/staff-engagement-poc issue:28: "Deferred (user-run heavy steps): PITest/JaCoCo on employee (Group 5.4) and local Stryker run (6.6)." https://github.com/psyHFM/Staff-Engagement-POC/pull/28
+  - raschmitt/zapinit issue:156: "Drop the push trigger from ci.yml, so it only runs on pull_request ... No task: project paused, stop automated GitHub Actions runs. (mutation run reduced; stated reason is pausing the project, the time/cost reason given concerns auto-implement, not the mutation job)" https://github.com/raschmitt/zapinit/pull/156
   - sateno/rl_studio issue:2: "uses one mutation worker to avoid parallel-run timeouts" https://github.com/Sateno/rl_studio/pull/2
   - seazn-club/seazn.club.engine issue:14: "The six cancelled legs are being re-run at a 300-minute limit from a throwaway branch; setbased-6 is the one the strict drift check still names, until it is measured." https://github.com/seazn-club/seazn.club.engine/pull/14
   - seazn-club/seazn.club.engine issue:17: "Records the six legs that the 2026-11-01 cold re-measure cancelled at their stale limits." https://github.com/seazn-club/seazn.club.engine/pull/17
@@ -259,28 +266,36 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
   - seazn-club/seazn.club.engine issue:9: "**`stryker-timeouts.json`, core-2**: 183 → **282**, computed as ceil(1.5 × 11,270 / 60), within the 10 to 300 bounds." https://github.com/seazn-club/seazn.club.engine/pull/9
   - teran/mcp-forgejo commit:155be6da719ced8cfc7470d968c54ff8dcc35baf: "baseline suite time, capping reported mutant coverage near 30-35% on this" https://github.com/teran/mcp-forgejo/commit/155be6da719ced8cfc7470d968c54ff8dcc35baf
   - variamosple/variamosadmin issue:154: "The mutation run itself was not launched (it is long); the scheduled Mutation Testing workflow will run it on `main`." https://github.com/variamosple/VariaMosAdmin/pull/154
-- narrowing changes whose text mentions a timeout: 1
+- narrowing changes whose text mentions a timeout: 2
   - Halildeu/platform-web 940c4c4
-- configured-not-running: 7
+  - justin13888/cameo 78e05f0
+- configured-not-running: 11
   - 3rikF/ConsoleProgress
+  - Bebin29/shpysync
   - CPS-IT/bravo-handlebars-content
   - Syavne/d-OAuth-Server
+  - andriy-git/stocksTUI
   - clementefalcone/goya-ledger
+  - impalah/celery-cloud
   - kotteletfisk/mtogo
+  - pvandervelde/release_regent
   - tongxin779977/VectaHub
   - virtengine/bosun
-- uses-action matches: 0
+- uses-action matches: 2
+  - bymaxone/.github: `bymaxone/.github/.github/actions/mutation-inventory@v1`
+  - itdojp/ae-framework: `./.github/actions/mutation-auto-diff`
 - excluded maintainer repositories that run mutation testing in CI: 0
 
 ## Hand check (AC4)
 
-samples: pain-yes 13, running 20, not-running 10, tool-present-unlinked 10, rejected 10, uses-action 0; missing verdicts 63; failures none; rule fix required: no.
+samples: pain-yes 17, running 20, not-running 10, tool-present-unlinked 10, rejected 10, uses-action 2; missing verdicts 69; failures none; rule fix required: no.
 
-- pain-yes: JoaoPucci/ani-gui, NotPellew/Thalvi, adfree-app/adfree, anesis-dev/anesis-cli, boredompeaks/perfume-store-backend, breimanntools/aaanalysis, co3moz/aperio, drmrd/vernacular, ext-sakamoro/ALICE-Zip, lucasreali/hive, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, warpllm/warpllm
-- running: AndreasLohr/mailgun-dotnet, Gusto/baerly-storage, JoaoPucci/ani-gui, Lex-Studios/Stellar-Spend, RoRoche/kstreamsmatchers, SafeVixAI/SafeVixAI, SuarezPM/kitty-code, adfree-app/adfree, aeterna-universe/aeterna, codeigniter4/shield, drmrd/vernacular, erenmeren/alice, ext-sakamoro/ALICE-Zip, lucasreali/hive, manji-0/rdra-ish-dsl, psyHFM/Staff-Engagement-POC, rbeezley/myk9-platform, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, variamosple/VariaMosAdmin
-- not-running: Assyauq26/Gheverhan, Ban-NUE/InformationHeritageGallery, Texarkanine/jekyll-mermaid-prebuild, alexhumphreys/canonical-log, braintrustdata/braintrust-sdk-java, chawdamrunal/runner-lab, dwp/ms-atw-claim, ethanasm/vacation-price-tracker, franBec/springboot-demo-projects, jentic/jentic-one
-- tool-present-unlinked: Canhada-Labs/ceo-orchestration, Raftersecurity/rafter-secrets, TOOleksandr-0101/TeleBlast, TrillionniumFoundation/HeptaKernel, aspectflow/reyta-transfer-protocol, assertpy/assertpy, deniskorbakov/skeleton-php-docker, khedma-sy/khedmah-digital-v1, noam0127/beagu-index, qcom-toolbox/Banana-OS
-- rejected: eventjet/eventjet-json|issue:58, michahoiting/rust-forth-vm|issue:136, michahoiting/rust-forth-vm|issue:162, michahoiting/rust-forth-vm|issue:170, michahoiting/rust-forth-vm|issue:182, psyhfm/staff-engagement-poc|issue:30, ryusoh/networking|issue:89, vadymk95/template-spa-pwa|issue:80, variamosple/variamosadmin|issue:118, yegor256/xembly|issue:225
+- pain-yes: DataDog/dd-license-attribution, JoaoPucci/ani-gui, NotPellew/Thalvi, adfree-app/adfree, anesis-dev/anesis-cli, boredompeaks/perfume-store-backend, breimanntools/aaanalysis, chussenot/judgment, co3moz/aperio, dailydevops/healthchecks, drmrd/vernacular, ext-sakamoro/ALICE-Zip, justin13888/cameo, lucasreali/hive, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, warpllm/warpllm
+- running: DataDog/dd-license-attribution, DhirendraHudda98/ParkIndia, GabrielMacielZavarize/mutation_test, NotPellew/Thalvi, Sateno/rl_studio, Vadymk95/template-spa-pwa, anesis-dev/anesis-cli, bymaxone/.github, co3moz/aperio, coghex/synarchy, eventjet/eventjet-json, itdojp/ae-framework, justin13888/cameo, nao1215/block, nicojs/typed-inject, raschmitt/zapinit, ryusoh/networking, seazn-club/seazn.club.engine, variamosple/VariaMosAdmin, warpllm/warpllm
+- not-running: AppSecureAI/blockchain0x-node, BAECHAN/link-sphere_BE_NEW, acabra85/googleTechDevAlgs, baptistecjn/Projets-scolaires, cropflre/nowen-note, dansantxs/Acordu, gewoehnlich/personal-task-manager, hmcts/idam-web-public, judedanbo/alda, mark-my-work/.github
+- tool-present-unlinked: Canhada-Labs/ceo-orchestration, ZanzyTHEbar/dragonarchy, altrace-dev-role/rashomon, api7/lua-qjson, coreyleavitt/sello, d0ugal/graith, kajisha/quint-tree-sitter, marc88chen/openpilot, omar-y-abdi/furl-ctx, vanitoo/vpn_manager
+- rejected: effortlessmetrics/shiplog|issue:261, eventjet/eventjet-json|issue:58, michahoiting/rust-forth-vm|issue:136, michahoiting/rust-forth-vm|issue:162, michahoiting/rust-forth-vm|issue:182, psyhfm/staff-engagement-poc|issue:30, ryusoh/networking|issue:192, vadymk95/template-spa-pwa|issue:42, vadymk95/template-spa-pwa|issue:74, variamosple/variamosadmin|issue:267
+- uses-action: bymaxone/.github, itdojp/ae-framework
 
 ## Budget
 
@@ -289,6 +304,9 @@ samples: pain-yes 13, running 20, not-running 10, tool-present-unlinked 10, reje
 - chunk 3: 115 candidates, 3856 requests, 33.53 per candidate, 184.9 per running repository, X-RateLimit-Remaining {'core': 4846}, 116.6 min, methods ['GET'], stopped time limit 105.0 min
 - chunk 2: 63 candidates, 1455 requests, 23.1 per candidate, 31.25 per running repository, X-RateLimit-Remaining {'core': 1408}, 20.3 min, methods ['GET'], stopped None
 - chunk 3: 35 candidates, 1640 requests, 46.86 per candidate, 162.75 per running repository, X-RateLimit-Remaining {'core': 3598}, 44.8 min, methods ['GET'], stopped None
+- chunk 4: 144 candidates, 4171 requests, 28.97 per candidate, 160.43 per running repository, X-RateLimit-Remaining {'core': 4977}, 120.2 min, methods ['GET'], stopped time limit 105.0 min
+- chunk 5: 150 candidates, 4637 requests, 30.91 per candidate, 67.33 per running repository, X-RateLimit-Remaining {'core': 612}, 75.7 min, methods ['GET'], stopped None
+- chunk 6: 88 candidates, 2625 requests, 29.83 per candidate, 190.12 per running repository, X-RateLimit-Remaining {'core': 4913}, 105.0 min, methods ['GET'], stopped time limit 105.0 min
 - pool: 58715, requests per candidate observed 24.69, requests per running repository observed 147.55, X-RateLimit-Remaining observed {'core': 118}, fits 24 h: no
 
 ## Limits
