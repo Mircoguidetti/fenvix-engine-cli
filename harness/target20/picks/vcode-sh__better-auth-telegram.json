@@ -1,0 +1,52 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "Release\\ validation / Database\\ adapters"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "adapters",
+   "name": "Database adapters",
+   "postgres": "https://raw.githubusercontent.com/vcode-sh/better-auth-telegram/69146e65fe91750ef07795a683c2b71f2254f130/.github/workflows/ci.yml#L141 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vcode-sh/better-auth-telegram/69146e65fe91750ef07795a683c2b71f2254f130/.github/workflows/ci.yml#L192 step: npm run test:adapters",
+     "https://raw.githubusercontent.com/vcode-sh/better-auth-telegram/69146e65fe91750ef07795a683c2b71f2254f130/package.json#L64 test:adapters: vitest run --config vitest.adapters.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:adapters",
+   "step_env": {
+    "BAT_TEST_POSTGRES_URL": "postgres://bat:bat@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/bat",
+    "BAT_TEST_MYSQL_URL": "mysql://root:bat@127.0.0.1:${{ job.services.mysql.ports['3306'] }}/bat"
+   },
+   "env": {
+    "BAT_TEST_POSTGRES_URL": "postgres://bat:bat@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/bat",
+    "BAT_TEST_MYSQL_URL": "mysql://root:bat@127.0.0.1:${{ job.services.mysql.ports['3306'] }}/bat"
+   },
+   "regex": "Release\\ validation / Database\\ adapters",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vcode-sh/better-auth-telegram/69146e65fe91750ef07795a683c2b71f2254f130/package.json#L64"
+ ]
+}

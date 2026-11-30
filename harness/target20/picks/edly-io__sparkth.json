@@ -1,0 +1,50 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Analytics\\ TimescaleDB\\ Lane"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "analytics-timescale",
+   "name": "Analytics TimescaleDB Lane",
+   "postgres": "https://raw.githubusercontent.com/edly-io/sparkth/489da1c5de5f799ccfbc51cee1949226a925e431/.github/workflows/ci.yml#L124 services.timescaledb.image timescale/timescaledb-ha:pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edly-io/sparkth/489da1c5de5f799ccfbc51cee1949226a925e431/.github/workflows/ci.yml#L162 step: uv run pytest -m pg tests/analytics/pg -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m pg tests/analytics/pg -v",
+   "step_env": {},
+   "env": {
+    "ANALYTICS_TEST_PG_URL": "postgresql://sparkth:sparkth_password@localhost:5432/sparkth_analytics_test",
+    "PGPASSWORD": "sparkth_password"
+   },
+   "regex": "Analytics\\ TimescaleDB\\ Lane",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/edly-io/sparkth/489da1c5de5f799ccfbc51cee1949226a925e431/.github/workflows/ci.yml#L162"
+ ]
+}

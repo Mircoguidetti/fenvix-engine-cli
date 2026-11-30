@@ -1,0 +1,57 @@
+{
+ "workflow_file": "pr-validation.yml",
+ "workflow_path": ".github/workflows/pr-validation.yml",
+ "test_workflow_file": ".github/workflows/pr-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ typecheck,\\ tests\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend typecheck, tests and build",
+   "postgres": "https://raw.githubusercontent.com/DevOps-OTCR/otcr-dashboard/3b31baaca3b32b244ad5a87a59ca1101c2d5467d/.github/workflows/pr-validation.yml#L111 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DevOps-OTCR/otcr-dashboard/3b31baaca3b32b244ad5a87a59ca1101c2d5467d/.github/workflows/pr-validation.yml#L150 step: npm test -- --runInBand --forceExit",
+     "https://raw.githubusercontent.com/DevOps-OTCR/otcr-dashboard/3b31baaca3b32b244ad5a87a59ca1101c2d5467d/backend/package.json#L20 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --runInBand --forceExit",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "CMS_READ_TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci"
+   },
+   "regex": "Backend\\ typecheck,\\ tests\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/DevOps-OTCR/otcr-dashboard/3b31baaca3b32b244ad5a87a59ca1101c2d5467d/backend/package.json#L20"
+ ]
+}

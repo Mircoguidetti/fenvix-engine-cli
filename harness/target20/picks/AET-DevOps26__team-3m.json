@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ai-quality.yml",
+ "caller_job": "ai-quality",
+ "test_job_names": [
+  "ai\\-quality / Lint\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint & Tests",
+   "postgres": "https://raw.githubusercontent.com/AET-DevOps26/team-3m/26818800743ccce3c73c28078609e11ff3b0eb0d/.github/workflows/ai-quality.yml#L17 services.postgres.image pgvector/pgvector:pg18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AET-DevOps26/team-3m/26818800743ccce3c73c28078609e11ff3b0eb0d/.github/workflows/ai-quality.yml#L54 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://kontor_ai:ci@localhost:5432/kontor_ai"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://kontor_ai:ci@localhost:5432/kontor_ai",
+    "DATABASE_URL": "postgresql+asyncpg://kontor_ai:ci@localhost:5432/kontor_ai"
+   },
+   "regex": "ai\\-quality / Lint\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr.yml",
+   ".github/workflows/ai-quality.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AET-DevOps26/team-3m/26818800743ccce3c73c28078609e11ff3b0eb0d/.github/workflows/ai-quality.yml#L54"
+ ]
+}

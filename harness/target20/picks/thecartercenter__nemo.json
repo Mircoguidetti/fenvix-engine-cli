@@ -1,0 +1,56 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/thecartercenter/nemo/93ab431c4b7dcc5609c93dbfde7f2283d78bac14/.github/workflows/tests.yml#L14 services.postgres.image postgres:11",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thecartercenter/nemo/93ab431c4b7dcc5609c93dbfde7f2283d78bac14/.github/workflows/tests.yml#L93 step: yarn run test",
+     "https://raw.githubusercontent.com/thecartercenter/nemo/93ab431c4b7dcc5609c93dbfde7f2283d78bac14/package.json#L5 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn run test",
+   "step_env": {
+    "NEMO_GOOGLE_MAPS_API_KEY": "${{ secrets.NEMO_GOOGLE_MAPS_API_KEY }}",
+    "CI": "1"
+   },
+   "env": {
+    "RAILS_ENV": "test",
+    "POSTGRES_USER": "nemo",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_HOST": "localhost",
+    "NEMO_GOOGLE_MAPS_API_KEY": "${{ secrets.NEMO_GOOGLE_MAPS_API_KEY }}",
+    "CI": "1"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/thecartercenter/nemo/93ab431c4b7dcc5609c93dbfde7f2283d78bac14/package.json#L5"
+ ]
+}

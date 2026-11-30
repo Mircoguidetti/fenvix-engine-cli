@@ -1,0 +1,51 @@
+{
+ "workflow_file": "lint-test.yml",
+ "workflow_path": ".github/workflows/lint-test.yml",
+ "test_workflow_file": ".github/workflows/lint-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/binary-butterfly/ocpdb/c34c8ee904c6c8b222508fa088d138a440a13551/.github/workflows/lint-test.yml#L77 services.postgre.image postgis/postgis:15-3.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/binary-butterfly/ocpdb/c34c8ee904c6c8b222508fa088d138a440a13551/.github/workflows/lint-test.yml#L103 step: uv run python -m pytest tests/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run python -m pytest tests/integration",
+   "step_env": {},
+   "env": {
+    "TZ": "Europe/Berlin"
+   },
+   "regex": "test\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/binary-butterfly/ocpdb/c34c8ee904c6c8b222508fa088d138a440a13551/.github/workflows/lint-test.yml#L103"
+ ]
+}

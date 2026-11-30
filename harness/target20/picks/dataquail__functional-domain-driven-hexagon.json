@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": "integration",
+ "test_job_names": [
+  "Integration / Integration\\ \\(server\\ \\+\\ jobs\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (server + jobs)",
+   "postgres": "https://raw.githubusercontent.com/dataquail/functional-domain-driven-hexagon/ac0398c260c285b36d76fb7ec7de2d47ef2d8a6f/.github/workflows/integration.yml#L18 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dataquail/functional-domain-driven-hexagon/ac0398c260c285b36d76fb7ec7de2d47ef2d8a6f/.github/workflows/integration.yml#L61 step: pnpm test:coverage:integration",
+     "https://raw.githubusercontent.com/dataquail/functional-domain-driven-hexagon/ac0398c260c285b36d76fb7ec7de2d47ef2d8a6f/package.json#L34 test:coverage:integration: TEST_INTEGRATION=true vitest run packages/server/ --coverage --reporter=blob --outputFile.blob=.vitest-reports/integration-server.json && TEST_INTEGRATION=true "
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:coverage:integration",
+   "step_env": {
+    "NODE_OPTIONS": "--max_old_space_size=8192"
+   },
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://postgres:postgres@localhost:5432/effect-monorepo-test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/effect-monorepo-test",
+    "IDENTITY_ISSUER": "http://localhost:3002/api/auth",
+    "IDENTITY_CLIENT_ID": "ci-integration-tests-placeholder",
+    "IDENTITY_CLIENT_SECRET": "ci-integration-tests-placeholder",
+    "SESSION_COOKIE_SECRET": "0",
+    "STRIPE_SECRET_KEY": "sk_test_ci_placeholder",
+    "STRIPE_WEBHOOK_SECRET": "whsec_test_ci_placeholder",
+    "STRIPE_PRICE_ID_DEFAULT": "price_test_ci_placeholder",
+    "NODE_OPTIONS": "--max_old_space_size=8192"
+   },
+   "regex": "Integration / Integration\\ \\(server\\ \\+\\ jobs\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dataquail/functional-domain-driven-hexagon/ac0398c260c285b36d76fb7ec7de2d47ef2d8a6f/package.json#L34"
+ ]
+}

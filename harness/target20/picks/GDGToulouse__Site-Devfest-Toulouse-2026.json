@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ Typecheck\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 Typecheck & Tests",
+   "postgres": "https://raw.githubusercontent.com/GDGToulouse/Site-Devfest-Toulouse-2026/a9e94f4bbbb429fe4904a37bb511da92261b3c9f/.github/workflows/ci.yml#L119 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GDGToulouse/Site-Devfest-Toulouse-2026/a9e94f4bbbb429fe4904a37bb511da92261b3c9f/.github/workflows/ci.yml#L106 step: pnpm test",
+     "https://raw.githubusercontent.com/GDGToulouse/Site-Devfest-Toulouse-2026/a9e94f4bbbb429fe4904a37bb511da92261b3c9f/src/backend/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://devfest:devfest@localhost:5432/devfest_test",
+    "SESSION_SECRET": "ci-test-secret-not-a-real-credential",
+    "UPLOADS_DIR": "${{ github.workspace }}/ci-uploads"
+   },
+   "regex": "Backend\\ \u2014\\ Typecheck\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/GDGToulouse/Site-Devfest-Toulouse-2026/a9e94f4bbbb429fe4904a37bb511da92261b3c9f/src/backend/package.json#L15"
+ ]
+}

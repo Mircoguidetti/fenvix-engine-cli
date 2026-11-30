@@ -1,0 +1,56 @@
+{
+ "workflow_file": "architecture.yml",
+ "workflow_path": ".github/workflows/architecture.yml",
+ "test_workflow_file": ".github/workflows/architecture.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Financial\\ OS\\ Integration\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Financial OS Integration Suite",
+   "postgres": "https://raw.githubusercontent.com/Jakuraa/Satelink_Network/885826d6c4de6171327ce8a80f738ac72699b465/.github/workflows/architecture.yml#L69 services.marker-db.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Jakuraa/Satelink_Network/885826d6c4de6171327ce8a80f738ac72699b465/.github/workflows/architecture.yml#L106 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Jakuraa/Satelink_Network/885826d6c4de6171327ce8a80f738ac72699b465/package.json#L67 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://testuser:testpass@localhost:5432/satelink_test"
+   },
+   "env": {
+    "PGPASSWORD": "testpass",
+    "TEST_DATABASE_URL": "postgresql://testuser:testpass@localhost:5432/satelink_test"
+   },
+   "regex": "Financial\\ OS\\ Integration\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Jakuraa/Satelink_Network/885826d6c4de6171327ce8a80f738ac72699b465/package.json#L67"
+ ]
+}

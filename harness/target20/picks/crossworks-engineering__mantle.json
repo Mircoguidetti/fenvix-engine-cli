@@ -1,0 +1,73 @@
+{
+ "workflow_file": "build-check.yml",
+ "workflow_path": ".github/workflows/build-check.yml",
+ "test_workflow_file": ".github/workflows/build-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/.github/workflows/build-check.yml#L58 services.postgres.image ${{ !(vars.CI_SELF_HOSTED == 'on' && github.event_name == 'push') && 'pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/.github/workflows/build-check.yml#L185 step: pnpm test:node",
+     "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/package.json#L42 test:node: vitest run --config vitest.node.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:node",
+   "step_env": {
+    "MANTLE_TEST_DATABASE_URL": "${{ env.CI_DATABASE_URL }}",
+    "RUNS_TEST_DATABASE_URL": "${{ env.CI_DATABASE_URL }}"
+   },
+   "env": {
+    "CI_DATABASE_URL": "postgres://postgres:postgres@${{ (vars.CI_SELF_HOSTED == 'on' && github.event_name == 'push') && 'pg' || 'localhost' }}:5432/postgres",
+    "PARSER_TESTS_REQUIRE_CAD": "1",
+    "DATABASE_URL": "${{ env.CI_DATABASE_URL }}",
+    "MANTLE_CHECK_FLOOR": "keep",
+    "MANTLE_CHECK_FLOOR_REASON": "CI, the suites set the modes",
+    "MANTLE_TEST_DATABASE_URL": "${{ env.CI_DATABASE_URL }}",
+    "RUNS_TEST_DATABASE_URL": "${{ env.CI_DATABASE_URL }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-contract.yml",
+   ".github/workflows/publish-contract.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/package.json#L42"
+ ]
+}

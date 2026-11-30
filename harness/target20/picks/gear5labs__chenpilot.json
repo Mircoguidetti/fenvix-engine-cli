@@ -1,0 +1,71 @@
+{
+ "workflow_file": "release-gates.yml",
+ "workflow_path": ".github/workflows/release-gates.yml",
+ "test_workflow_file": ".github/workflows/release-gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ compiler\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-health",
+   "name": "Backend compiler and tests",
+   "postgres": "https://raw.githubusercontent.com/gear5labs/chenpilot/891ce1fa0c417ab20f0c8d1c6f1e5da139b6e4fb/.github/workflows/release-gates.yml#L55 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gear5labs/chenpilot/891ce1fa0c417ab20f0c8d1c6f1e5da139b6e4fb/.github/workflows/release-gates.yml#L95 step: npm run test:unit",
+     "https://raw.githubusercontent.com/gear5labs/chenpilot/891ce1fa0c417ab20f0c8d1c6f1e5da139b6e4fb/package.json#L14 test:unit: jest --config=jest.unit.config.js --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:unit",
+   "step_env": {},
+   "env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "test",
+    "DATABASE_PASSWORD": "test",
+    "DATABASE_NAME": "chenpilot_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "chenpilot_test"
+   },
+   "regex": "Backend\\ compiler\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "test-separation.yml",
+   ".github/workflows/test-separation.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/gear5labs/chenpilot/891ce1fa0c417ab20f0c8d1c6f1e5da139b6e4fb/package.json#L14"
+ ]
+}

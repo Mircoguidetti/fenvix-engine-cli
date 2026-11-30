@@ -1,0 +1,56 @@
+{
+ "workflow_file": "docker-publish.yml",
+ "workflow_path": ".github/workflows/docker-publish.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / migrate\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrate-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Public-Vinyl-Radio/groovenet/203966b77c895a9a6a29b758e4e278dd4d9ec2ff/.github/workflows/test.yml#L680 services.postgres.image pgvector/pgvector:pg15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Public-Vinyl-Radio/groovenet/203966b77c895a9a6a29b758e4e278dd4d9ec2ff/.github/workflows/test.yml#L710 step: npm run test:fingerprints",
+     "https://raw.githubusercontent.com/Public-Vinyl-Radio/groovenet/203966b77c895a9a6a29b758e4e278dd4d9ec2ff/my-collection-search/package.json#L25 test:fingerprints: RUN_DB_TESTS=1 vitest run src/server/repositories/__tests__/fingerprintRepository.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:fingerprints",
+   "step_env": {
+    "DATABASE_URL": "postgres://djplaylist:test@localhost:5432/djplaylist"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://djplaylist:test@localhost:5432/djplaylist",
+    "RUN_PLAYER_DB_TESTS": "1"
+   },
+   "regex": "test / migrate\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Public-Vinyl-Radio/groovenet/203966b77c895a9a6a29b758e4e278dd4d9ec2ff/my-collection-search/package.json#L25"
+ ]
+}

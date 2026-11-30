@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "fix/**",
+    "feat/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CACUTECH/CACU/ae60d636be753a4501ad6340358869690056dc6b/.github/workflows/ci.yml#L47 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CACUTECH/CACU/ae60d636be753a4501ad6340358869690056dc6b/.github/workflows/ci.yml#L79 step: uv run --frozen python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen python -m pytest",
+   "step_env": {},
+   "env": {
+    "CACU_AI_TEST_DATABASE_URL": "postgresql://postgres:test-only-password@127.0.0.1:5432/cacu_ai_test",
+    "CACU_SETUP_TEST_DATABASE_URL": "postgresql://postgres:test-only-password@127.0.0.1:5432/cacu_setup_test",
+    "CACU_TEST_DATABASE_URL": "postgresql://postgres:test-only-password@127.0.0.1:5432/cacu_accounting_test"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CACUTECH/CACU/ae60d636be753a4501ad6340358869690056dc6b/.github/workflows/ci.yml#L79"
+ ]
+}

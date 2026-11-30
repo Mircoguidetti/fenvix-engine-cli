@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Integration\\ Tests\\ \\(shard\\ .+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration-tests",
+   "name": "Backend Integration Tests (shard ${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/kenlasko/monize/3cd0d6d801fc6c458dd3c63e056965545efd7dca/.github/workflows/ci.yml#L153 services.postgres.image mirror.gcr.io/library/postgres:18-alpine@sha256:b6972e1115a4ff8eba5d7f7d19184926d1e16d7d1136ae1e1a7ebf286da0f015",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kenlasko/monize/3cd0d6d801fc6c458dd3c63e056965545efd7dca/.github/workflows/ci.yml#L222 step: npm run test:integration -- --shard=\"$SHARD/3\" --cacheDirectory=\"$RUNNER_TEMP/jest-cache\"",
+     "https://raw.githubusercontent.com/kenlasko/monize/3cd0d6d801fc6c458dd3c63e056965545efd7dca/backend/package.json#L26 test:integration: jest --config ./test/jest-integration.json --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration -- --shard=\"$SHARD/3\" --cacheDirectory=\"$RUNNER_TEMP/jest-cache\"",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "monize_test",
+    "DATABASE_USER": "monize_test",
+    "DATABASE_PASSWORD": "test_password",
+    "JWT_SECRET": "test-jwt-secret-for-ci-minimum-32-characters-long",
+    "NODE_ENV": "test",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "Backend\\ Integration\\ Tests\\ \\(shard\\ .+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/kenlasko/monize/3cd0d6d801fc6c458dd3c63e056965545efd7dca/backend/package.json#L26"
+ ]
+}

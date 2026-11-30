@@ -1,0 +1,67 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / build \\(3\\.11\\)",
+  "ci / sentry\\-prerelease"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DIAGNijmegen/rse-django-lambda-tasks/4c3b9f3e7d8f48bb21bc8cade714a7787d7e3e02/.github/workflows/ci.yml#L35 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DIAGNijmegen/rse-django-lambda-tasks/4c3b9f3e7d8f48bb21bc8cade714a7787d7e3e02/.github/workflows/ci.yml#L55 step: uv run pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/",
+   "step_env": {},
+   "env": {},
+   "regex": "ci / build \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sentry-prerelease",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DIAGNijmegen/rse-django-lambda-tasks/4c3b9f3e7d8f48bb21bc8cade714a7787d7e3e02/.github/workflows/ci.yml#L35 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DIAGNijmegen/rse-django-lambda-tasks/4c3b9f3e7d8f48bb21bc8cade714a7787d7e3e02/.github/workflows/ci.yml step: uv run --prerelease=allow --with \"sentry-sdk>=3.0.0b1\"    pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --prerelease=allow --with \"sentry-sdk>=3.0.0b1\"    pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/",
+   "step_env": {},
+   "env": {},
+   "regex": "ci / sentry\\-prerelease",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DIAGNijmegen/rse-django-lambda-tasks/4c3b9f3e7d8f48bb21bc8cade714a7787d7e3e02/.github/workflows/ci.yml#L55"
+ ]
+}

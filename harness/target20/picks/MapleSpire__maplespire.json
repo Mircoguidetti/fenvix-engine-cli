@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Postgres\\ \\+\\ Redis\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests (Postgres + Redis)",
+   "postgres": "https://raw.githubusercontent.com/MapleSpire/maplespire/0b7bde8f4b89290d65d3b3e79d5de21602b05f3f/.github/workflows/ci.yml#L141 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MapleSpire/maplespire/0b7bde8f4b89290d65d3b3e79d5de21602b05f3f/.github/workflows/ci.yml#L231 step: npx vitest run --reporter=default --reporter=json --outputFile.json=reports/vitest-frontend.json --reporter=junit --outputFile.junit=reports/vitest-frontend.jun"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --reporter=default --reporter=json --outputFile.json=reports/vitest-frontend.json --reporter=junit --outputFile.junit=reports/vitest-frontend.junit.xml",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://maplespire:maplespire@localhost:5432/maplespire_ci",
+    "TEST_DATABASE_URL": "postgres://maplespire:maplespire@localhost:5432/maplespire_ci",
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "REQUIRE_DB_TESTS": "1",
+    "REQUIRE_REDIS_TESTS": "1"
+   },
+   "regex": "Tests\\ \\(Postgres\\ \\+\\ Redis\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MapleSpire/maplespire/0b7bde8f4b89290d65d3b3e79d5de21602b05f3f/.github/workflows/ci.yml#L231"
+ ]
+}

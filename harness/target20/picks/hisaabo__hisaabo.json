@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Time\\ zones\\ \\(Asia/Kolkata\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "time-zones",
+   "name": "Time zones (${{ matrix.tz }})",
+   "postgres": "https://raw.githubusercontent.com/hisaabo/hisaabo/a032f9ff6b3995ad849f72f981a9be8700734188/.github/workflows/ci.yml#L144 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hisaabo/hisaabo/a032f9ff6b3995ad849f72f981a9be8700734188/.github/workflows/ci.yml#L257 step: pnpm --filter @hisaabo/shared exec vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @hisaabo/shared exec vitest run",
+   "step_env": {},
+   "env": {
+    "TZ": "${{ matrix.tz }}",
+    "PGTZ": "${{ matrix.tz }}",
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5433/hisaabo_test",
+    "DATABASE_URL": "postgresql://test:test@localhost:5433/hisaabo_test",
+    "API_TEST_WORKERS": "1",
+    "PGPASSWORD": "test"
+   },
+   "regex": "Time\\ zones\\ \\(Asia/Kolkata\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "tz": "Asia/Kolkata"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/hisaabo/hisaabo/a032f9ff6b3995ad849f72f981a9be8700734188/.github/workflows/ci.yml#L257"
+ ]
+}

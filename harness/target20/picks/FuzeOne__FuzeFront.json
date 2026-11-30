@@ -1,0 +1,73 @@
+{
+ "workflow_file": "billing-service-tests.yml",
+ "workflow_path": ".github/workflows/billing-service-tests.yml",
+ "test_workflow_file": ".github/workflows/billing-service-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Billing\\ service\\ DB\\ integration\\ \\+\\ acceptance"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration",
+   "name": "Billing service DB integration + acceptance",
+   "postgres": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/.github/workflows/billing-service-tests.yml#L38 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/.github/workflows/billing-service-tests.yml#L108 step: npx jest tests/integration tests/acceptance --runInBand --verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest tests/integration tests/acceptance --runInBand --verbose",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/fuzefront_platform_test",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/fuzefront_platform_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Billing\\ service\\ DB\\ integration\\ \\+\\ acceptance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "events-py-publish.yml",
+   ".github/workflows/events-py-tests.yml"
+  ],
+  [
+   "events-ts-tests.yml",
+   ".github/workflows/events-ts-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/.github/workflows/billing-service-tests.yml#L108"
+ ]
+}

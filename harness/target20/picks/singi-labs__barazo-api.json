@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/singi-labs/barazo-api/d4b24d39e3ebe6a7d07e6ca5d7d972f63fe4b5f3/.github/workflows/ci.yml#L67 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/singi-labs/barazo-api/d4b24d39e3ebe6a7d07e6ca5d7d972f63fe4b5f3/.github/workflows/ci.yml#L94 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/singi-labs/barazo-api/d4b24d39e3ebe6a7d07e6ca5d7d972f63fe4b5f3/package.json#L25 test:integration: vitest run --config vitest.config.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:integration",
+   "step_env": {
+    "DATABASE_URL": "postgresql://barazo:barazo_dev@localhost:5432/barazo",
+    "VALKEY_URL": "redis://localhost:6379",
+    "TAP_URL": "http://localhost:2480",
+    "TAP_ADMIN_PASSWORD": "tap_dev_secret"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://barazo:barazo_dev@localhost:5432/barazo",
+    "VALKEY_URL": "redis://localhost:6379",
+    "TAP_URL": "http://localhost:2480",
+    "TAP_ADMIN_PASSWORD": "tap_dev_secret"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "copilot-setup-steps.yml",
+   ".github/workflows/copilot-setup-steps.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/singi-labs/barazo-api/d4b24d39e3ebe6a7d07e6ca5d7d972f63fe4b5f3/package.json#L25"
+ ]
+}

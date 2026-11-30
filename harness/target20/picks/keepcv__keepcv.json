@@ -1,0 +1,47 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / Application\\ tests\\ and\\ release\\ packages"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "applications",
+   "name": "Application tests and release packages",
+   "postgres": "https://raw.githubusercontent.com/keepcv/keepcv/acd7add1e1a668c784ca21b6b554b647ba1eae25/.github/workflows/test.yml#L87 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/keepcv/keepcv/acd7add1e1a668c784ca21b6b554b647ba1eae25/.github/workflows/test.yml#L146 step: pnpm exec turbo run test --filter='!@keepcv/db' --concurrency=2",
+     "https://raw.githubusercontent.com/keepcv/keepcv/acd7add1e1a668c784ca21b6b554b647ba1eae25/apps/cli/package.json#L42 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec turbo run test --filter='!@keepcv/db' --concurrency=2",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:keepcv@localhost:5432/keepcv"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:keepcv@localhost:5432/keepcv",
+    "REUSE_PUBLISHED_PACKAGES": "${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}"
+   },
+   "regex": "validate / Application\\ tests\\ and\\ release\\ packages",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/keepcv/keepcv/acd7add1e1a668c784ca21b6b554b647ba1eae25/apps/cli/package.json#L42"
+ ]
+}

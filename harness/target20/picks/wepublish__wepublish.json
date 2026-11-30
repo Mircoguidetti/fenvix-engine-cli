@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ .+?/4"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shard",
+   "name": "Test shard ${{ matrix.shard }}/4",
+   "postgres": "https://raw.githubusercontent.com/wepublish/wepublish/1a35b6437098d2fc40ddca96259ffd15505f5538/.github/workflows/test.yml#L28 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wepublish/wepublish/1a35b6437098d2fc40ddca96259ffd15505f5538/.github/workflows/test.yml#L67 step: pnpm exec vitest run --config \"$lib/vitest.config.ts\" --coverage.enabled --maxWorkers=1 || status=1"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --config \"$lib/vitest.config.ts\" --coverage.enabled --maxWorkers=1 || status=1",
+   "step_env": {},
+   "env": {
+    "NX_SCOPE": "${{ github.event_name == 'pull_request' && (vars.NX_AFFECTED_SCOPE || 'shadow') || 'full' }}",
+    "SHARD_INDEX": "${{ matrix.shard }}",
+    "SHARD_TOTAL": "4",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "JWT_PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIJWbdZ23hpurtFiEpnulSfJ1U4TwbkiDWmbGZSDVx3nR\n-----END PRIVATE KEY-----",
+    "JWT_PUBLIC_KEY": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA93mjXbSful1W9nAVHuYHdRfgKEF+pvkwm4/5P27J4RA=\n-----END PUBLIC KEY-----",
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/wepublish_test?schema=public",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}",
+    "FORK_BRANCH": "${{ github.event.pull_request.head.repo.fork && github.event.pull_request.head.label || '' }}"
+   },
+   "regex": "Test\\ shard\\ .+?/4",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/wepublish/wepublish/1a35b6437098d2fc40ddca96259ffd15505f5538/.github/workflows/test.yml#L67"
+ ]
+}

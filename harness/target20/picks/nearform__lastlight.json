@@ -1,0 +1,47 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / pg\\-integration"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "pg-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/.github/workflows/ci.yml#L71 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/.github/workflows/ci.yml#L111 step: pnpm --filter lastlight-core exec vitest run tests/state/db.pg-server.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter lastlight-core exec vitest run tests/state/db.pg-server.test.ts",
+   "step_env": {
+    "PG_INTEGRATION": "1",
+    "PG_TEST_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "PG_INTEGRATION": "1",
+    "PG_TEST_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "checks / pg\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/.github/workflows/ci.yml#L111"
+ ]
+}

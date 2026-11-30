@@ -1,0 +1,82 @@
+{
+ "workflow_file": "node-client-integration.yml",
+ "workflow_path": ".github/workflows/node-client-integration.yml",
+ "test_workflow_file": ".github/workflows/node-client-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  ".+?\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "lts/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "${{ matrix.database }} integration",
+   "postgres": "https://raw.githubusercontent.com/Open-J-Proxy/ojp/d3b37ea92c219ceb1038cd3d17ac9bfaf52883ba/.github/workflows/node-client-integration.yml#L228 step: docker run -d --name \"$prefix-postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Open-J-Proxy/ojp/d3b37ea92c219ceb1038cd3d17ac9bfaf52883ba/.github/workflows/node-client-integration.yml#L189 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/Open-J-Proxy/ojp/d3b37ea92c219ceb1038cd3d17ac9bfaf52883ba/ojp-node-driver/package.json#L16 test: jest --testPathIgnorePatterns=integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --runInBand",
+   "step_env": {},
+   "env": {
+    "DATABASE": "${{ matrix.database }}",
+    "OJP_ENABLE_INTEGRATION_TESTS": "true",
+    "OJP_ENABLE_MYSQL_TESTS": "true",
+    "OJP_ENABLE_MARIADB_TESTS": "true",
+    "OJP_ENABLE_MYSQL_L7_TESTS": "true",
+    "OJP_ENABLE_MARIADB_L7_TESTS": "true",
+    "OJP_ENABLE_MYSQL_L8_TESTS": "true",
+    "OJP_ENABLE_MARIADB_L8_TESTS": "true",
+    "OJP_ENABLE_MYSQL_L9_TESTS": "true",
+    "OJP_ENABLE_MARIADB_L9_TESTS": "true",
+    "OJP_ENABLE_MYSQL_L10_TESTS": "true",
+    "OJP_ENABLE_MARIADB_L10_TESTS": "true",
+    "OJP_ENABLE_POSTGRES_L7_TESTS": "true",
+    "OJP_ENABLE_POSTGRES_L8_TESTS": "true",
+    "OJP_ENABLE_POSTGRES_L10_TESTS": "true",
+    "OJP_ENABLE_XA_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_AG_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L6_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L5_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L4_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L7_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L8_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_L10_TESTS": "true",
+    "OJP_ENABLE_SQLSERVER_XA_TESTS": "true",
+    "OJP_ENABLE_MULTINODE_FAILOVER_TESTS": "true"
+   },
+   "regex": ".+?\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "database": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Open-J-Proxy/ojp/d3b37ea92c219ceb1038cd3d17ac9bfaf52883ba/ojp-node-driver/package.json#L16"
+ ]
+}

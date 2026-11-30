@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-and\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-and-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TigerAppsOrg/TigerPath/9a11fef1ce181b4c7cac0f29cbe0c02f08a316ea/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TigerAppsOrg/TigerPath/9a11fef1ce181b4c7cac0f29cbe0c02f08a316ea/.github/workflows/ci.yml#L55 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://tigerpath:tigerpath@localhost:5432/tigerpath",
+    "DJANGO_SETTINGS_MODULE": "config.settings.development",
+    "DJANGO_VITE_DEV_MODE": "False",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "regex": "test\\-and\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TigerAppsOrg/TigerPath/9a11fef1ce181b4c7cac0f29cbe0c02f08a316ea/.github/workflows/ci.yml#L55"
+ ]
+}

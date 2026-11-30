@@ -1,0 +1,153 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ suites",
+  "probe\\ fixtures",
+  "known\\-failure\\ baseline",
+  "autonomy\\ guards"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration suites",
+   "postgres": "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L513 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L645 step: npx jest --runTestsByPath \"${SUITES[@]}\" --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB    --verbose --forceExit --json --outputFile=jest-integration.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --runTestsByPath \"${SUITES[@]}\" --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB    --verbose --forceExit --json --outputFile=jest-integration.json",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-not-a-real-secret",
+    "WORKSPACE_POOL_MAX": "2",
+    "WORKSPACE_POOL_MAX_POOLS": "8",
+    "PG_BINDIR": "/usr/lib/postgresql/16/bin"
+   },
+   "regex": "integration\\ suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "probes",
+   "name": "probe fixtures",
+   "postgres": "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L513 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L802 step: npx jest tests/probes --ci --runInBand --verbose --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest tests/probes --ci --runInBand --verbose --forceExit",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "JWT_SECRET": "ci-not-a-real-secret",
+    "WORKSPACE_POOL_MAX": "2",
+    "WORKSPACE_POOL_MAX_POOLS": "8"
+   },
+   "regex": "probe\\ fixtures",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "baseline",
+   "name": "known-failure baseline",
+   "postgres": "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L513 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml step: npx jest --runTestsByPath \"$f\" --ci --runInBand --forceExit      --json --outputFile=\".jest-baseline/$i.json\" || true"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --runTestsByPath \"$f\" --ci --runInBand --forceExit      --json --outputFile=\".jest-baseline/$i.json\" || true",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "JWT_SECRET": "ci-not-a-real-secret",
+    "WORKSPACE_POOL_MAX": "2",
+    "WORKSPACE_POOL_MAX_POOLS": "8"
+   },
+   "regex": "known\\-failure\\ baseline",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "autonomy",
+   "name": "autonomy guards",
+   "postgres": "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L513 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L977 step: npx jest tests/core __tests__/autonomy --ci --runInBand --verbose --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest tests/core __tests__/autonomy --ci --runInBand --verbose --forceExit",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/backenly_test",
+    "JWT_SECRET": "ci-not-a-real-secret",
+    "WORKSPACE_POOL_MAX": "2",
+    "WORKSPACE_POOL_MAX_POOLS": "8",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "autonomy\\ guards",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L645"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/.github/workflows/ci.yml#L27 services.postgres.image pgvector/pgvector:0.8.2-pg16-trixie",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/.github/workflows/ci.yml#L102 step: npm run test:integration:postgres -- apps/core/test/integration/postgres-migration-chain.postgres.integration.test.ts",
+     "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/package.json#L89 test:integration:postgres: node scripts/require-postgres-integration-env.mjs && npm run build:contracts && vitest run -c vitest.integration.postgres.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration:postgres -- apps/core/test/integration/postgres-migration-chain.postgres.integration.test.ts",
+   "step_env": {
+    "GANTRY_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/gantry_test"
+   },
+   "env": {
+    "GANTRY_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/gantry_test"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/package.json#L89"
+ ]
+}

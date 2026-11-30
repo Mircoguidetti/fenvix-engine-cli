@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/replane-dev/replane/9b8506bcdb8032cfb21d322c4bb81eb7e665bfb8/.github/workflows/ci.yml#L76 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/replane-dev/replane/9b8506bcdb8032cfb21d322c4bb81eb7e665bfb8/.github/workflows/ci.yml#L106 step: pnpm test",
+     "https://raw.githubusercontent.com/replane-dev/replane/9b8506bcdb8032cfb21d322c4bb81eb7e665bfb8/package.json#L15 test: dotenv -- vitest run --exclude '**/e2e/**'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/replane_test",
+    "BASE_URL": "http://localhost:8080",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "NEXTAUTH_SECRET": "test-secret-key-for-ci",
+    "NEXTAUTH_URL": "http://localhost:8080"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/replane_test",
+    "BASE_URL": "http://localhost:8080",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "NEXTAUTH_SECRET": "test-secret-key-for-ci",
+    "NEXTAUTH_URL": "http://localhost:8080"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/replane-dev/replane/9b8506bcdb8032cfb21d322c4bb81eb7e665bfb8/package.json#L15"
+ ]
+}

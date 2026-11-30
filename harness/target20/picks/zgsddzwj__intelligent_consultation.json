@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/zgsddzwj/intelligent_consultation/587e24e5bd169fbfcff1b4465d2d02158bb54a91/.github/workflows/ci.yml#L107 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zgsddzwj/intelligent_consultation/587e24e5bd169fbfcff1b4465d2d02158bb54a91/.github/workflows/ci.yml#L157 step: uv run pytest tests/unit/ -v --cov=app --cov-report=xml --cov-report=term --cov-fail-under=40 -n auto --timeout=60"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit/ -v --cov=app --cov-report=xml --cov-report=term --cov-fail-under=40 -n auto --timeout=60",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test_user:test_pass@localhost:5432/test_db",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "ENVIRONMENT": "testing",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "SILICONFLOW_API_KEY": "test-key",
+    "STARTUP_FAIL_FAST": "false",
+    "RATE_LIMIT_ENABLED": "false"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test_user:test_pass@localhost:5432/test_db",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "ENVIRONMENT": "testing",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "SILICONFLOW_API_KEY": "test-key",
+    "STARTUP_FAIL_FAST": "false",
+    "RATE_LIMIT_ENABLED": "false"
+   },
+   "regex": "test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n https://raw.githubusercontent.com/zgsddzwj/intelligent_consultation/587e24e5bd169fbfcff1b4465d2d02158bb54a91/.github/workflows/ci.yml#L157"
+ ]
+}

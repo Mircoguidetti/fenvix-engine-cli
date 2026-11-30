@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-test",
+   "name": "Database tests",
+   "postgres": "https://raw.githubusercontent.com/artifacts-space/artifacts-space/ed0f94d68e8db89aa7478929ad6e1c07ea79a295/.github/workflows/ci.yml#L71 services.postgres.image postgres:17.11-alpine@sha256:3540c0362c809df084ffac0ae69fe794515f9de92692f02178bcdce0ef0302ac",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/artifacts-space/artifacts-space/ed0f94d68e8db89aa7478929ad6e1c07ea79a295/.github/workflows/ci.yml#L100 step: pnpm test:db --reporter=default --reporter=json --outputFile.json=db-test-results.json",
+     "https://raw.githubusercontent.com/artifacts-space/artifacts-space/ed0f94d68e8db89aa7478929ad6e1c07ea79a295/package.json#L39 test:db: node scripts/require-test-database.mts && vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:db --reporter=default --reporter=json --outputFile.json=db-test-results.json",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://ci:ci@localhost:5432/artifacts_test",
+    "DATABASE_URL": "postgres://ci:ci@localhost:5432/artifacts_test"
+   },
+   "regex": "Database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/artifacts-space/artifacts-space/ed0f94d68e8db89aa7478929ad6e1c07ea79a295/package.json#L39"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Agent\\ lint,\\ typecheck,\\ test,\\ build,\\ image",
+  "Agent\\-durable\\ lint,\\ test,\\ image",
+  "Backend\\ pytest\\ \\(.+?/8\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "agent",
+   "name": "Agent lint, typecheck, test, build, image",
+   "postgres": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L827 services.postgres.image mirror.gcr.io/library/postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L605 step: pnpm test",
+     "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/agent/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "SCADBUDDY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/scadbuddy_test",
+    "SCADBUDDY_TEST_TEMPORAL_DEV_SERVER": "${{ runner.temp }}/temporal"
+   },
+   "env": {
+    "TEMPORAL_CLI_VERSION": "1.10.1",
+    "TEMPORAL_CLI_SHA256": "4c1500e2ce2d4de136e5fe8852d9b7f82eb62f19b6b383b3e0c040519a9d20b1",
+    "SCADBUDDY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/scadbuddy_test",
+    "SCADBUDDY_TEST_TEMPORAL_DEV_SERVER": "${{ runner.temp }}/temporal",
+    "SMOKE_CONTAINER": "scadbuddy-playwright-mcp-ci"
+   },
+   "regex": "Agent\\ lint,\\ typecheck,\\ test,\\ build,\\ image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "agent-durable",
+   "name": "Agent-durable lint, test, image",
+   "postgres": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L827 services.postgres.image mirror.gcr.io/library/postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L1133 step: uv run --frozen pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen pytest -v",
+   "step_env": {
+    "SCADBUDDY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/scadbuddy_test"
+   },
+   "env": {
+    "SCADBUDDY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/scadbuddy_test"
+   },
+   "regex": "Agent\\-durable\\ lint,\\ test,\\ image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-pytest",
+   "name": "Backend pytest (${{ matrix.group }}/8)",
+   "postgres": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L827 services.postgres.image mirror.gcr.io/library/postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml step: line=$(docker run --rm -v \"$PWD/results:/results\"    -v \"$PWD/test-fixtures:/app/test-fixtures:ro\"    -w /app/backend scadbuddy:ci-test uv run --frozen --no-syn"
+    ]
+   },
+   "key_env": [],
+   "cmd": "line=$(docker run --rm -v \"$PWD/results:/results\"    -v \"$PWD/test-fixtures:/app/test-fixtures:ro\"    -w /app/backend scadbuddy:ci-test uv run --frozen --no-sync pytest    --collect-only -q --splits 8 --group ${{ matrix.group }} --splitting-algorithm least_duration    --durations-path=/results/durations.json | grep -E '^[0-9]+/[0-9]+ tests collected')",
+   "step_env": {},
+   "env": {
+    "RECORD_HISTORIES": "${{ github.event_name == 'workflow_dispatch' && inputs.record_histories }}"
+   },
+   "regex": "Backend\\ pytest\\ \\(.+?/8\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/agent/package.json#L18"
+ ]
+}

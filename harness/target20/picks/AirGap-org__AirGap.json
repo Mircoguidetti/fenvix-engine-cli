@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AirGap-org/AirGap/0f0b1ad46fa6fe0306648bcb593d934304596d8e/.github/workflows/ci.yml#L49 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AirGap-org/AirGap/0f0b1ad46fa6fe0306648bcb593d934304596d8e/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/AirGap-org/AirGap/0f0b1ad46fa6fe0306648bcb593d934304596d8e/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "NUXT_DATABASE_URL": "postgresql://airgap:airgap123@localhost:5432/airgap_test",
+    "NUXT_APP_SECRET": "fedcba9876543210fedcba9876543210",
+    "ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AirGap-org/AirGap/0f0b1ad46fa6fe0306648bcb593d934304596d8e/package.json#L16"
+ ]
+}

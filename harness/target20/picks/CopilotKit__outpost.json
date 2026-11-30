@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Typecheck\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-typecheck-test",
+   "name": "Lint, Typecheck & Test",
+   "postgres": "https://raw.githubusercontent.com/CopilotKit/outpost/de21fa7fa91eb70d7ad787a00fd7ed2c2a952530/.github/workflows/ci.yml#L48 services.postgres.image postgres:19-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CopilotKit/outpost/de21fa7fa91eb70d7ad787a00fd7ed2c2a952530/.github/workflows/ci.yml#L390 step: pnpm test",
+     "https://raw.githubusercontent.com/CopilotKit/outpost/de21fa7fa91eb70d7ad787a00fd7ed2c2a952530/package.json#L10 test: turbo run test",
+     "https://raw.githubusercontent.com/CopilotKit/outpost/de21fa7fa91eb70d7ad787a00fd7ed2c2a952530/apps/discord-bot/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "OUTPOST_TEST_DATABASE_URL": "postgresql://ci:ci@127.0.0.1:5432/ci",
+    "OUTPOST_REQUIRE_DB_TESTS": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@127.0.0.1:5432/ci",
+    "PGPASSWORD": "ci",
+    "GH_TOKEN": "${{ github.token }}",
+    "REPO": "${{ github.repository }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}",
+    "OUTPOST_TEST_DATABASE_URL": "postgresql://ci:ci@127.0.0.1:5432/ci",
+    "OUTPOST_REQUIRE_DB_TESTS": "1"
+   },
+   "regex": "Lint,\\ Typecheck\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CopilotKit/outpost/de21fa7fa91eb70d7ad787a00fd7ed2c2a952530/apps/discord-bot/package.json#L13"
+ ]
+}

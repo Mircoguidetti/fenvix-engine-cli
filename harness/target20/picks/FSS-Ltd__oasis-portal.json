@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ /\\ Typecheck\\ /\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Lint / Typecheck / Test",
+   "postgres": "https://raw.githubusercontent.com/FSS-Ltd/oasis-portal/4446213dc35c2b957761f07f4537c6e46d05f03d/.github/workflows/ci.yml#L31 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FSS-Ltd/oasis-portal/4446213dc35c2b957761f07f4537c6e46d05f03d/.github/workflows/ci.yml#L88 step: pnpm test",
+     "https://raw.githubusercontent.com/FSS-Ltd/oasis-portal/4446213dc35c2b957761f07f4537c6e46d05f03d/package.json#L17 test: node --test scripts/__tests__/*.test.mjs && turbo run test",
+     "https://raw.githubusercontent.com/FSS-Ltd/oasis-portal/4446213dc35c2b957761f07f4537c6e46d05f03d/apps/api/package.json#L17 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://oasis:oasis@localhost:5432/oasis_test",
+    "DIRECT_URL": "postgres://oasis:oasis@localhost:5432/oasis_test",
+    "OASIS_ENFORCE_2FA": "false",
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}",
+    "TURBO_REMOTE_CACHE_SIGNATURE_KEY": "${{ secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY }}",
+    "OASIS_MIGRATION_SECURITY_TEST": "1",
+    "OASIS_REALTIME_TEST_DATABASE_URL": "postgres://oasis:oasis@localhost:5432/oasis_test"
+   },
+   "regex": "Lint\\ /\\ Typecheck\\ /\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FSS-Ltd/oasis-portal/4446213dc35c2b957761f07f4537c6e46d05f03d/apps/api/package.json#L17"
+ ]
+}

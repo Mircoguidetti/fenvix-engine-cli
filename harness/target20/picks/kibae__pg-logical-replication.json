@@ -1,0 +1,74 @@
+{
+ "workflow_file": "nodejs-pgsql14.yml",
+ "workflow_path": ".github/workflows/nodejs-pgsql14.yml",
+ "test_workflow_file": ".github/workflows/nodejs-pgsql14.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kibae/pg-logical-replication/bbd7a17a8a7a7db52942afe5eb26eb0c8c85acb1/.github/workflows/nodejs-pgsql14.yml#L27 services.postgres.image kibaes/postgres-logical-replication-dev:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kibae/pg-logical-replication/bbd7a17a8a7a7db52942afe5eb26eb0c8c85acb1/.github/workflows/nodejs-pgsql14.yml#L58 step: npm test",
+     "https://raw.githubusercontent.com/kibae/pg-logical-replication/bbd7a17a8a7a7db52942afe5eb26eb0c8c85acb1/package.json#L8 test: npm run typecheck && jest --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {},
+   "regex": "build \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "nodejs-pgsql15.yml",
+   ".github/workflows/nodejs-pgsql15.yml"
+  ],
+  [
+   "nodejs-pgsql16.yml",
+   ".github/workflows/nodejs-pgsql16.yml"
+  ],
+  [
+   "nodejs-pgsql17.yml",
+   ".github/workflows/nodejs-pgsql17.yml"
+  ],
+  [
+   "nodejs-pgsql18.yml",
+   ".github/workflows/nodejs-pgsql18.yml"
+  ],
+  [
+   "npm-publish.yml",
+   ".github/workflows/npm-publish.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/kibae/pg-logical-replication/bbd7a17a8a7a7db52942afe5eb26eb0c8c85acb1/package.json#L8"
+ ]
+}

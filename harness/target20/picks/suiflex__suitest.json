@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-test",
+   "name": "Python tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/suiflex/suitest/7ac792d9a6f80d2d450e7e080afb1eb2300c7f02/.github/workflows/ci.yml#L147 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/suiflex/suitest/7ac792d9a6f80d2d450e7e080afb1eb2300c7f02/.github/workflows/ci.yml#L201 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "SUITEST_DATABASE_URL": "postgresql+asyncpg://suitest:suitest@localhost:5432/suitest",
+    "SUITEST_REDIS_URL": "redis://localhost:6379/0",
+    "SUITEST_AUTH_SECRET": "ci-secret-32-characters-minimum-for-jwt",
+    "SUITEST_ENCRYPTION_KEY": "Y2ktZW5jcnlwdGlvbi1rZXktMzItYnl0ZS1iYXNlNjQ=",
+    "SUITEST_OAUTH_GOOGLE_CLIENT_ID": "ci-client-id",
+    "SUITEST_OAUTH_GOOGLE_CLIENT_SECRET": "ci-client-secret"
+   },
+   "regex": "Python\\ tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/suiflex/suitest/7ac792d9a6f80d2d450e7e080afb1eb2300c7f02/.github/workflows/ci.yml#L201"
+ ]
+}

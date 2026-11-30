@@ -1,0 +1,54 @@
+{
+ "workflow_file": "db-migrations.yml",
+ "workflow_path": ".github/workflows/db-migrations.yml",
+ "test_workflow_file": ".github/workflows/db-migrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "dry\\-run\\ on\\ pgvector/pgvector:pg15"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "dry-run",
+   "name": "dry-run on pgvector/pgvector:pg15",
+   "postgres": "https://raw.githubusercontent.com/superhuman-remote-worker/srw/38b84f9260a7f121fa7b4832abc2aa5c5c2e6240/.github/workflows/db-migrations.yml#L225 services.postgres.image mirror.gcr.io/pgvector/pgvector:pg15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/superhuman-remote-worker/srw/38b84f9260a7f121fa7b4832abc2aa5c5c2e6240/.github/workflows/db-migrations.yml step: pip install --quiet asyncpg cryptography httpx tenacity 'pydantic>=2.10' pytest pytest-asyncio 'testcontainers[postgres]>=4.0'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install --quiet asyncpg cryptography httpx tenacity 'pydantic>=2.10' pytest pytest-asyncio 'testcontainers[postgres]>=4.0'",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "ci",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci_app",
+    "CANVAS_TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci_app"
+   },
+   "regex": "dry\\-run\\ on\\ pgvector/pgvector:pg15",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/superhuman-remote-worker/srw/38b84f9260a7f121fa7b4832abc2aa5c5c2e6240/.github/workflows/db-migrations.yml"
+ ]
+}

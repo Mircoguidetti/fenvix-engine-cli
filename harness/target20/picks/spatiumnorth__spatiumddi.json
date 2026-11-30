@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ Tests\\ \\(shard\\ .+?/12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test-shard",
+   "name": "Backend \u2014 Tests (shard ${{ matrix.shard }}/12)",
+   "postgres": "https://raw.githubusercontent.com/spatiumnorth/spatiumddi/dc12191e57ed660c0a304d0cbc2a1093b47736d0/.github/workflows/ci.yml#L459 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spatiumnorth/spatiumddi/dc12191e57ed660c0a304d0cbc2a1093b47736d0/.github/workflows/ci.yml#L570 step: python -m pytest \"$@\" -n auto --splits 12 --group ${{ matrix.shard }}    --store-durations --clean-durations \"${extra[@]}\" || rc=$?"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest \"$@\" -n auto --splits 12 --group ${{ matrix.shard }}    --store-durations --clean-durations \"${extra[@]}\" || rc=$?",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://spatiumddi:test@localhost:5432/spatiumddi_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://spatiumddi:test@localhost:5432/spatiumddi_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/2",
+    "SECRET_KEY": "ci-test-secret-key-not-for-production",
+    "TESTS": "${{ needs.changes.outputs.tests }}",
+    "EVENT": "${{ github.event_name }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://spatiumddi:test@localhost:5432/spatiumddi_test",
+    "SECRET_KEY": "ci-test-secret-key-not-for-production",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://spatiumddi:test@localhost:5432/spatiumddi_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/2",
+    "TESTS": "${{ needs.changes.outputs.tests }}",
+    "EVENT": "${{ github.event_name }}"
+   },
+   "regex": "Backend\\ \u2014\\ Tests\\ \\(shard\\ .+?/12\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/spatiumnorth/spatiumddi/dc12191e57ed660c0a304d0cbc2a1093b47736d0/.github/workflows/ci.yml#L570"
+ ]
+}

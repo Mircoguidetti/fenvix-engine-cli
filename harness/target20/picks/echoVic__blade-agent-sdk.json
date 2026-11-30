@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ \\(Node\\ 22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify (Node ${{ matrix.node-version }})",
+   "postgres": "https://raw.githubusercontent.com/echoVic/blade-agent-sdk/b6449a98befd028f375155656b27df02b51c36b7/.github/workflows/ci.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/echoVic/blade-agent-sdk/b6449a98befd028f375155656b27df02b51c36b7/.github/workflows/ci.yml#L111 step: pnpm run test",
+     "https://raw.githubusercontent.com/echoVic/blade-agent-sdk/b6449a98befd028f375155656b27df02b51c36b7/package.json#L70 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/blade_agent_test"
+   },
+   "regex": "Verify\\ \\(Node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/echoVic/blade-agent-sdk/b6449a98befd028f375155656b27df02b51c36b7/package.json#L70"
+ ]
+}

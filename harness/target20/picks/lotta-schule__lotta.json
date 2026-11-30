@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/lotta-schule/lotta/c86b4563a5b9dcfda946ed96db09b9e70e38a8a7/.github/workflows/ci.yaml#L94 services.postgres.image postgres:15.1",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lotta-schule/lotta/c86b4563a5b9dcfda946ed96db09b9e70e38a8a7/.github/workflows/ci.yaml#L193 step: bunx nx run-many -t test --configuration=coverage",
+     "https://raw.githubusercontent.com/lotta-schule/lotta/c86b4563a5b9dcfda946ed96db09b9e70e38a8a7/apps/webapp/package.json#L13 nx @lotta-schule/webapp:test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bunx nx run-many -t test --configuration=coverage",
+   "step_env": {
+    "NODE_ENV": "test",
+    "MIX_ENV": "test"
+   },
+   "env": {
+    "TZ": "Europe/Berlin",
+    "LOCALE": "de_DE.UTF-8",
+    "LANGUAGE": "de",
+    "NODE_ENV": "test",
+    "MIX_ENV": "test"
+   },
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lotta-schule/lotta/c86b4563a5b9dcfda946ed96db09b9e70e38a8a7/apps/webapp/package.json#L13"
+ ]
+}

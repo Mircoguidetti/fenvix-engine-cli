@@ -1,0 +1,96 @@
+{
+ "workflow_file": "build-image.yml",
+ "workflow_path": ".github/workflows/build-image.yml",
+ "test_workflow_file": ".github/workflows/build-image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Extension\\-anchor\\ lifecycle\\ DB\\ tests",
+  "Agents\\ integration\\ \u2014\\ gated\\ set\\ \\(\\+\\ full\\-tier\\ report\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "extension-lifecycle-db-tests",
+   "name": "Extension-anchor lifecycle DB tests",
+   "postgres": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml#L666 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml#L718 step: pnpm exec vitest run src/lib/__tests__/integration/demote-optional-extension-anchors.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run src/lib/__tests__/integration/demote-optional-extension-anchors.test.ts",
+   "step_env": {
+    "CINATRA_DB_INTEGRATION_TESTS": "1"
+   },
+   "env": {
+    "CLONE_EXTENSIONS_MODE": "${{ inputs.mode }}",
+    "GIT_HTTP_LOW_SPEED_LIMIT": "1000",
+    "GIT_HTTP_LOW_SPEED_TIME": "60",
+    "CINATRA_DB_INTEGRATION_TESTS": "1",
+    "SUPABASE_SCHEMA": "cinatra_exec_run_seam",
+    "VITEST_MAX_WORKERS": "1"
+   },
+   "regex": "Extension\\-anchor\\ lifecycle\\ DB\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "agents-integration-db",
+   "name": "Agents integration \u2014 gated set (+ full-tier report)",
+   "postgres": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml#L666 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml step: pnpm exec vitest run --config vitest.integration.config.ts --no-coverage --no-file-parallelism --exclude '**/extension-handler.integration.test.ts' --exclude '*"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --config vitest.integration.config.ts --no-coverage --no-file-parallelism --exclude '**/extension-handler.integration.test.ts' --exclude '**/lifecycle-repair-dispatch.integration.test.ts' --exclude '**/lifecycle-repair-successor-batch.integration.test.ts' --exclude '**/store-auth-policy.integration.test.ts' --exclude '**/trigger-gate.integration.test.ts' --exclude '**/trigger-gate-integration.integration.test.ts' --exclude '**/trigger-handlers.integration.test.ts' --exclude '**/trigger-schedule.integration.test.ts' --reporter=default --reporter=json --outputFile \"$RUNNER_TEMP/agents-integration-gated.json\"",
+   "step_env": {},
+   "env": {
+    "SUPABASE_SCHEMA": "cinatra",
+    "CINATRA_TEST_VERDACCIO_REQUIRED": "1"
+   },
+   "regex": "Agents\\ integration\\ \u2014\\ gated\\ set\\ \\(\\+\\ full\\-tier\\ report\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "trusted-read-scale-smoke.yml",
+   ".github/workflows/trusted-read-scale-smoke.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml#L718"
+ ]
+}

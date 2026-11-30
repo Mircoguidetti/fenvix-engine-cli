@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/B3dmar/3ngram/a6a52357e60ac8de021dc9d77e3de010cc8ca586/.github/workflows/ci.yml#L587 services.postgres.image pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/B3dmar/3ngram/a6a52357e60ac8de021dc9d77e3de010cc8ca586/.github/workflows/ci.yml#L744 step: pnpm --filter ${{ matrix.package }} exec vitest run $TEST_FILES --fileParallelism=false --testTimeout=30000"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter ${{ matrix.package }} exec vitest run $TEST_FILES --fileParallelism=false --testTimeout=30000",
+   "step_env": {
+    "TEST_FILES": "${{ matrix.test_files }}"
+   },
+   "env": {
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "DATABASE_URL_UNPOOLED": "postgres://postgres:postgres@localhost:5432/threengram_test",
+    "I_AM_AN_EPHEMERAL_DB": "1",
+    "PGURL": "postgres://postgres:postgres@localhost:5432/threengram_test",
+    "APP_USER_PASSWORD": "app_user",
+    "TEST_FILES": "${{ matrix.test_files }}"
+   },
+   "regex": "integration\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "package": "@3ngram/db",
+     "test_files": "test/integration/migration-roundtrip.int.test.ts test/integration/append-only.int.test.ts test/integration/tenant-isolation.int.test.ts test/integration/with-tenant-discipline.int.test.ts"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/B3dmar/3ngram/a6a52357e60ac8de021dc9d77e3de010cc8ca586/.github/workflows/ci.yml#L744"
+ ]
+}

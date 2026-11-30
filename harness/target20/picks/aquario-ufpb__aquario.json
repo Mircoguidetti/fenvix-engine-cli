@@ -1,0 +1,61 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(Vitest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests (Vitest)",
+   "postgres": "https://raw.githubusercontent.com/aquario-ufpb/aquario/8f9206e3cd5a3cc4fe8bb160f63603cf54ad8c5c/.github/workflows/tests.yml#L62 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aquario-ufpb/aquario/8f9206e3cd5a3cc4fe8bb160f63603cf54ad8c5c/.github/workflows/tests.yml#L115 step: npm run test:integration -- --run --reporter=verbose --exclude src/lib/server/db/implementations/prisma/__tests__/prisma-sigaa-repository.integration.test.ts",
+     "https://raw.githubusercontent.com/aquario-ufpb/aquario/8f9206e3cd5a3cc4fe8bb160f63603cf54ad8c5c/package.json#L19 test:integration: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration -- --run --reporter=verbose --exclude src/lib/server/db/implementations/prisma/__tests__/prisma-sigaa-repository.integration.test.ts",
+   "step_env": {
+    "PLANNER_TEST_DATABASE_URL": "postgresql://postgres:password@localhost:5432/aquario_sigaa_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/aquario_sigaa_test",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-jwt-secret-key-minimum-32-characters-long",
+    "RESEND_API_KEY": "test-resend-api-key",
+    "EMAIL_FROM": "test@example.com",
+    "SIGAA_TEST_DATABASE_URL": "postgresql://postgres:password@localhost:5432/aquario_sigaa_test",
+    "PLANNER_TEST_DATABASE_URL": "postgresql://postgres:password@localhost:5432/aquario_sigaa_test"
+   },
+   "regex": "Integration\\ Tests\\ \\(Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/aquario-ufpb/aquario/8f9206e3cd5a3cc4fe8bb160f63603cf54ad8c5c/package.json#L19"
+ ]
+}

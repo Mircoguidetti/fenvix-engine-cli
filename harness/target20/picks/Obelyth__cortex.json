@@ -1,0 +1,51 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / native"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "native",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Obelyth/cortex/65d449a3275eee51efd6ce0c275572806ee9d553/.github/workflows/ci.yml#L38 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Obelyth/cortex/65d449a3275eee51efd6ce0c275572806ee9d553/.github/workflows/ci.yml#L92 step: npm exec -- vitest run \"${files[@]}\" --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/cortex-native-report.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm exec -- vitest run \"${files[@]}\" --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/cortex-native-report.json\"",
+   "step_env": {},
+   "env": {
+    "CORTEX_NATIVE_PG": "1",
+    "CORTEX_NATIVE_PG_SOCKET": "/tmp/cortex-pg-${{ github.run_id }}-${{ github.run_attempt }}",
+    "CORTEX_QUEUE_TEST_SOCKET": "/tmp/cortex-valkey-${{ github.run_id }}-${{ github.run_attempt }}/valkey.sock",
+    "VALKEY_CONTAINER": "cortex-valkey-${{ github.run_id }}-${{ github.run_attempt }}",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "verify / native",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Obelyth/cortex/65d449a3275eee51efd6ce0c275572806ee9d553/.github/workflows/ci.yml#L92"
+ ]
+}

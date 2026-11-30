@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/braedonsaunders/bidwright/9cc8dfc15601f8470160db7efe3bd434fca9a401/.github/workflows/ci-cd.yml#L47 services.reference-search-db.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/braedonsaunders/bidwright/9cc8dfc15601f8470160db7efe3bd434fca9a401/.github/workflows/ci-cd.yml#L240 step: \"${RUNNER_TEMP}/vision-venv/bin/pip\" install --disable-pip-version-check PyMuPDF numpy opencv-python-headless pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "\"${RUNNER_TEMP}/vision-venv/bin/pip\" install --disable-pip-version-check PyMuPDF numpy opencv-python-headless pytest",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+    "BIDWRIGHT_SEARCH_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+    "PYTHON_PATH": "${{ runner.temp }}/vision-venv/bin/python"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/braedonsaunders/bidwright/9cc8dfc15601f8470160db7efe3bd434fca9a401/.github/workflows/ci-cd.yml#L240"
+ ]
+}

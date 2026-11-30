@@ -1,0 +1,49 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/apache/knox/4952cc2ca2d7eb13873999c4a978a8cfe9f3bd41/.github/workflows/tests.yml#L69 compose step: docker compose -f ./.github/workflows/compose/docker-compose.yml up (postgres image in .github/workflows/compose/docker-compose.knoxidf-ha.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/apache/knox/4952cc2ca2d7eb13873999c4a978a8cfe9f3bd41/.github/workflows/tests.yml step: docker compose    -f ./.github/workflows/compose/docker-compose.yml    -f ./.github/workflows/compose/docker-compose.knoxidf-federation.yml    run --rm tests ba"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose    -f ./.github/workflows/compose/docker-compose.yml    -f ./.github/workflows/compose/docker-compose.knoxidf-federation.yml    run --rm tests bash -c \"pip install -r requirements.txt    && pytest test_knoxidf_federation.py --junitxml=test-results-federation.xml\"",
+   "step_env": {},
+   "env": {},
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/apache/knox/4952cc2ca2d7eb13873999c4a978a8cfe9f3bd41/.github/workflows/tests.yml"
+ ]
+}

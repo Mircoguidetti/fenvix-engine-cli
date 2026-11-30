@@ -508,8 +508,9 @@ class Repo:
                 item["branches"] = br
             events.append(item)
         regs, mats, jobs_out = [], [], []
-        for a in tj:
-            jid, job = a.pop("regex_base")
+        for a0 in tj:
+            a = {k: v for k, v in a0.items() if k != "regex_base"}
+            jid, job = a0["regex_base"]
             rx, mi = self.job_regex(jid, job, prefix)
             regs.append(rx)
             a["regex"] = rx

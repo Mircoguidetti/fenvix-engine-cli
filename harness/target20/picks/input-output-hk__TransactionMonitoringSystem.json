@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Live\\-DB\\ tier\\ \\(ClickHouse\\ 26\\.x\\ \\+\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "live-db",
+   "name": "Live-DB tier (ClickHouse 26.x + Postgres)",
+   "postgres": "https://raw.githubusercontent.com/input-output-hk/TransactionMonitoringSystem/6919bb3da842fc1aaaf41a35e003a709ce9fe380/.github/workflows/ci.yml#L166 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/input-output-hk/TransactionMonitoringSystem/6919bb3da842fc1aaaf41a35e003a709ce9fe380/.github/workflows/ci.yml#L214 step: uv run pytest tests/live_db/ -q --junitxml=junit-live-db.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/live_db/ -q --junitxml=junit-live-db.xml",
+   "step_env": {
+    "TMS_LIVE_DB_TESTS": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "tms_user",
+    "POSTGRES_PASSWORD": "tms_password",
+    "POSTGRES_DB": "tms_db",
+    "CLICKHOUSE_HOST": "localhost",
+    "CLICKHOUSE_PORT": "9000"
+   },
+   "env": {
+    "TMS_LIVE_DB_TESTS": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "tms_user",
+    "POSTGRES_PASSWORD": "tms_password",
+    "POSTGRES_DB": "tms_db",
+    "CLICKHOUSE_HOST": "localhost",
+    "CLICKHOUSE_PORT": "9000",
+    "CLICKHOUSE_HTTP_PORT": "8123",
+    "CLICKHOUSE_USER": "default",
+    "CLICKHOUSE_PASSWORD": "",
+    "CLICKHOUSE_DB": "tms_clustering"
+   },
+   "regex": "Live\\-DB\\ tier\\ \\(ClickHouse\\ 26\\.x\\ \\+\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/input-output-hk/TransactionMonitoringSystem/6919bb3da842fc1aaaf41a35e003a709ce9fe380/.github/workflows/ci.yml#L214"
+ ]
+}

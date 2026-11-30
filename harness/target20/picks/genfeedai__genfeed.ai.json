@@ -1,0 +1,144 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/_ci-validation.yml",
+ "caller_job": "core",
+ "test_job_names": [
+  "Core\\ Validation / Test\\ Workspaces\\ \\(workspaces\\-1/4\\)",
+  "Core\\ Validation / Test\\ API\\ \\(shard\\ .+?/8\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-workspaces",
+   "name": "Test Workspaces (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L810 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L868 step: bunx turbo run test --continue --concurrency=1 ${WORKSPACE_FILTERS}",
+     "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/docs/package.json#L32 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bunx turbo run test --continue --concurrency=1 ${WORKSPACE_FILTERS}",
+   "step_env": {
+    "CI_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base }}",
+    "FORCE_FULL": "${{ fromJSON(steps.start.outputs.plan).force_full }}",
+    "WORKSPACE_FILTERS": "${{ fromJSON(steps.start.outputs.leg).filters }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "KNOWLEDGE_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "WORKFLOW_BILLING_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "BRAND_DELETE_SAFETY_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "CRUN_TEST_REDIS_URL": "redis://localhost:6379",
+    "REDIS_URL": "redis://localhost:6379",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "MERGE_GROUP_BASE_SHA": "${{ github.event.merge_group.base_sha }}",
+    "LEG_KIND": "${{ inputs.kind }}",
+    "LEG_SLOT": "${{ inputs.slot }}",
+    "HEAVY_HINT": "${{ github.event_name == 'merge_group' || inputs.run-heavy == 'true' || contains(github.event.pull_request.labels.*.name, 'full-suite') || steps.trust.outputs.external == 'true' }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "CI_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base }}",
+    "FORCE_FULL": "${{ fromJSON(steps.start.outputs.plan).force_full }}",
+    "WORKSPACE_FILTERS": "${{ fromJSON(steps.start.outputs.leg).filters }}",
+    "UI_SHARD": "${{ fromJSON(steps.start.outputs.leg).ui_shard }}"
+   },
+   "regex": "Core\\ Validation / Test\\ Workspaces\\ \\(workspaces\\-1/4\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "workspaces-1/4",
+     "slot": "1"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-api",
+   "name": "Test API (shard ${{ matrix.shard }}/${{ matrix.total }})",
+   "postgres": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L810 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml step: cd apps/server/api && bunx vitest run --config vitest.config.ts    --maxWorkers=2 \"${SELECTION[@]}\"    --reporter=default    --reporter=github-actions    --repo"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd apps/server/api && bunx vitest run --config vitest.config.ts    --maxWorkers=2 \"${SELECTION[@]}\"    --reporter=default    --reporter=github-actions    --reporter=\"$GITHUB_WORKSPACE/scripts/ci/api-test-timings-reporter.mjs\"",
+   "step_env": {
+    "API_TEST_TIMINGS_OUTPUT": "${{ runner.temp }}/api-test-timings/shard-${{ matrix.shard }}.json",
+    "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET || 'test-better-auth-secret' }}",
+    "CI_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base }}",
+    "FORCE_FULL": "${{ fromJSON(steps.start.outputs.plan).force_full }}",
+    "NODE_ENV": "test",
+    "SHARD": "${{ fromJSON(steps.start.outputs.leg).shard }}",
+    "SHARD_TOTAL": "${{ fromJSON(steps.start.outputs.leg).total }}",
+    "SHARD_ROOT": "apps/server/api",
+    "SHARD_FILE_COUNT": "${{ fromJSON(steps.start.outputs.leg).count }}",
+    "SHARD_FILES": "${{ fromJSON(steps.start.outputs.leg).files }}"
+   },
+   "env": {
+    "KNOWLEDGE_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "WORKFLOW_BILLING_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/test",
+    "CRUN_TEST_REDIS_URL": "redis://localhost:6379",
+    "BILLING_ACCOUNT_SCOPE_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/billing_scope_test",
+    "CREDIT_BALANCE_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/credit_balance_test",
+    "BRAND_DELETE_SAFETY_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/brand_delete_safety_test",
+    "AGENT_MASTER_THREAD_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/agent_master_thread_test",
+    "POST_LINK_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/genfeed_7823_disposable",
+    "PUBLIC_POSTS_ORDER_TEST_DATABASE_URL": "postgresql://genfeed:genfeed_local@localhost:5432/public_posts_order_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "MERGE_GROUP_BASE_SHA": "${{ github.event.merge_group.base_sha }}",
+    "LEG_KIND": "${{ inputs.kind }}",
+    "LEG_SLOT": "${{ inputs.slot }}",
+    "HEAVY_HINT": "${{ github.event_name == 'merge_group' || inputs.run-heavy == 'true' || contains(github.event.pull_request.labels.*.name, 'full-suite') || steps.trust.outputs.external == 'true' }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "PGPASSWORD": "genfeed_local",
+    "API_TEST_TIMINGS_OUTPUT": "${{ runner.temp }}/api-test-timings/shard-${{ matrix.shard }}.json",
+    "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET || 'test-better-auth-secret' }}",
+    "CI_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base }}",
+    "FORCE_FULL": "${{ fromJSON(steps.start.outputs.plan).force_full }}",
+    "NODE_ENV": "test",
+    "SHARD": "${{ fromJSON(steps.start.outputs.leg).shard }}",
+    "SHARD_TOTAL": "${{ fromJSON(steps.start.outputs.leg).total }}",
+    "SHARD_ROOT": "apps/server/api",
+    "SHARD_FILE_COUNT": "${{ fromJSON(steps.start.outputs.leg).count }}",
+    "SHARD_FILES": "${{ fromJSON(steps.start.outputs.leg).files }}"
+   },
+   "regex": "Core\\ Validation / Test\\ API\\ \\(shard\\ .+?/8\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "total": 8
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/docs/package.json#L32"
+ ]
+}

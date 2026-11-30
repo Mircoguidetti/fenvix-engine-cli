@@ -1,0 +1,48 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Atomic\\ writes\\ \\(Postgres\\ 17,\\ UUID\\ and\\ serial\\ IDs\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "atomic-postgres",
+   "name": "Atomic writes (Postgres 17, UUID and serial IDs)",
+   "postgres": "https://raw.githubusercontent.com/delmaredigital/payload-better-auth/28d84f6d49cffe6bcaac3b187ce3c61409f7abb9/.github/workflows/ci.yml#L63 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/delmaredigital/payload-better-auth/28d84f6d49cffe6bcaac3b187ce3c61409f7abb9/.github/workflows/ci.yml#L99 step: pnpm vitest run tests/adapter/atomicPostgres.int.test.ts --reporter=json --outputFile=\"$RUNNER_TEMP/atomic-postgres-results.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run tests/adapter/atomicPostgres.int.test.ts --reporter=json --outputFile=\"$RUNNER_TEMP/atomic-postgres-results.json\"",
+   "step_env": {},
+   "env": {
+    "ATOMIC_PG_URL": "postgres://postgres:postgres@localhost:5432/atomic_test",
+    "PAYLOAD_FORCE_DRIZZLE_PUSH": "true"
+   },
+   "regex": "ci / Atomic\\ writes\\ \\(Postgres\\ 17,\\ UUID\\ and\\ serial\\ IDs\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/delmaredigital/payload-better-auth/28d84f6d49cffe6bcaac3b187ce3c61409f7abb9/.github/workflows/ci.yml#L99"
+ ]
+}

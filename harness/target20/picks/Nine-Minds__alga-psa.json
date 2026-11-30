@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci-safety-gates.yml",
+ "workflow_path": ".github/workflows/ci-safety-gates.yml",
+ "test_workflow_file": ".github/workflows/ci-safety-gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "hot\\-path\\-budget"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "hot-path-budget",
+   "name": "hot-path-budget",
+   "postgres": "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L129 services.postgres.image ${{ needs.images.outputs.pgvector }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L255 step: npm run budget:hot-path",
+     "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/package.json#L41 budget:hot-path: cd server && vitest run src/test/contract/hotPathQueryBudget.db.test.ts --coverage.enabled=false"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run budget:hot-path",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER_ADMIN": "postgres",
+    "DB_PASSWORD_ADMIN": "test_password",
+    "DB_USER_SERVER": "app_user",
+    "DB_PASSWORD_SERVER": "test_password",
+    "TEST_DB_NAME": "hot_path_budget",
+    "APP_ENV": "test",
+    "NODE_ENV": "test",
+    "REQUIRE_DB": "1",
+    "ALGA_USAGE_STATS": "false",
+    "NX_DAEMON": "false",
+    "NODE_OPTIONS": "--max-old-space-size=8192"
+   },
+   "regex": "hot\\-path\\-budget",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/package.json#L41"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "server-ci.yml",
+ "workflow_path": ".github/workflows/server-ci.yml",
+ "test_workflow_file": ".github/workflows/server-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "node"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "node",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mdbase-dev/mdbase-connect/3c73dd453df8d5d6e6153683c455140dc95a4572/.github/workflows/server-ci.yml#L154 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mdbase-dev/mdbase-connect/3c73dd453df8d5d6e6153683c455140dc95a4572/.github/workflows/server-ci.yml#L239 step: pnpm --filter @mdbase/connect-server exec vitest run src/features/next src/features/account/collection-creation.postgres.test.ts src/features/connectors/install"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @mdbase/connect-server exec vitest run src/features/next src/features/account/collection-creation.postgres.test.ts src/features/connectors/installation-pairing.postgres.test.ts src/features/applications/sdk-registration.postgres.test.ts src/features/collections/collection-membership-policy.postgres.test.ts src/features/instance-admin/collection-diagnostics.postgres.test.ts src/features/usage/ops-metrics-push.postgres.test.ts src/migration-lock.postgres.test.ts",
+   "step_env": {
+    "MDBASE_CONNECT_TEST_DATABASE_URL": "postgres://mdbase:mdbase-next-test@127.0.0.1:5432/mdbase_next_test",
+    "MDBASE_CONNECT_DESTRUCTIVE_TEST_APPROVAL": "I APPROVE MDBASE CONNECT DESTRUCTIVE POSTGRES TESTS"
+   },
+   "env": {
+    "CONNECT_ROOT": "${{ inputs.root }}",
+    "GITHUB_TOKEN": "${{ inputs.token }}",
+    "MDBASE_CONNECT_TEST_DATABASE_URL": "postgres://mdbase:mdbase-next-test@127.0.0.1:5432/mdbase_next_test",
+    "MDBASE_CONNECT_DESTRUCTIVE_TEST_APPROVAL": "I APPROVE MDBASE CONNECT DESTRUCTIVE POSTGRES TESTS"
+   },
+   "regex": "node",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mdbase-dev/mdbase-connect/3c73dd453df8d5d6e6153683c455140dc95a4572/.github/workflows/server-ci.yml#L239"
+ ]
+}

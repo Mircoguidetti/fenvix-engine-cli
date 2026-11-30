@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-egress"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-egress",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/duckstring-dev/duckstring/590dbfe6911adf1fa45016071da69e3ab7086f82/.github/workflows/ci.yml#L105 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/duckstring-dev/duckstring/590dbfe6911adf1fa45016071da69e3ab7086f82/.github/workflows/ci.yml#L135 step: pytest tests/test_egress_postgres.py tests/test_egress_file.py tests/test_spout.py tests/test_egress_ducklake.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_egress_postgres.py tests/test_egress_file.py tests/test_spout.py tests/test_egress_ducklake.py",
+   "step_env": {
+    "DUCKSTRING_TEST_PG": "postgres://ds:ds@127.0.0.1:5432/ds",
+    "DUCKSTRING_TEST_S3": "http://127.0.0.1:9000",
+    "DUCKSTRING_TEST_S3_KEY": "duckstringtest",
+    "DUCKSTRING_TEST_S3_SECRET": "duckstringtest"
+   },
+   "env": {
+    "DUCKSTRING_TEST_PG": "postgres://ds:ds@127.0.0.1:5432/ds",
+    "DUCKSTRING_TEST_S3": "http://127.0.0.1:9000",
+    "DUCKSTRING_TEST_S3_KEY": "duckstringtest",
+    "DUCKSTRING_TEST_S3_SECRET": "duckstringtest"
+   },
+   "regex": "postgres\\-egress",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/duckstring-dev/duckstring/590dbfe6911adf1fa45016071da69e3ab7086f82/.github/workflows/ci.yml#L135"
+ ]
+}

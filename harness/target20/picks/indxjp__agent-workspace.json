@@ -1,0 +1,64 @@
+{
+ "workflow_file": "images.yml",
+ "workflow_path": ".github/workflows/images.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / tests\\ \u00b7\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "heavy-checks",
+   "name": "tests \u00b7 ${{ matrix.shard }}",
+   "postgres": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml#L1024 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml#L1322 step: pnpm exec vitest run --project tests tests/load/object-store-round-trip.test.ts    --silent=false --reporter=default --reporter=json --outputFile=\"$report\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --project tests tests/load/object-store-round-trip.test.ts    --silent=false --reporter=default --reporter=json --outputFile=\"$report\"",
+   "step_env": {
+    "AW_LOAD_TESTS": "1"
+   },
+   "env": {
+    "EVENT_NAME": "${{ github.event_name }}",
+    "HEAD_REPO": "${{ github.event.pull_request.head.repo.full_name }}",
+    "BASE_REPO": "${{ github.repository }}",
+    "KIND": "${{ inputs.kind }}",
+    "SERVER": "${{ inputs.server }}",
+    "AUDIENCE": "${{ inputs.audience }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "EMBEDDED": "${{ inputs.embedded }}",
+    "LOCAL": "${{ steps.wait.outputs.local }}",
+    "SHARD_PROJECTS": "${{ matrix.projects }}",
+    "AW_LOAD_TESTS": "1"
+   },
+   "regex": "ci / tests\\ \u00b7\\ .+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-packages.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml#L1322"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/droidsolutions/job-service-typeorm/3e109431fc9adf986c77fdfd6212326c2b159386/.github/workflows/main.yml#L28 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/droidsolutions/job-service-typeorm/3e109431fc9adf986c77fdfd6212326c2b159386/.github/workflows/main.yml#L46 step: npx jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --coverage",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": ""
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": ""
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/droidsolutions/job-service-typeorm/3e109431fc9adf986c77fdfd6212326c2b159386/.github/workflows/main.yml#L46"
+ ]
+}

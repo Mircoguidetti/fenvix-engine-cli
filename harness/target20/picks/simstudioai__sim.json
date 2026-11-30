@@ -1,3 +1,72 @@
 {
- "error": "KeyError('regex_base')"
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / integration\\ \\(push,\\ .*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (${{ matrix.provision }}, ${{ matrix.shard == 'db' && 'db' || format('{0}/8', matrix.shard) }})",
+   "postgres": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml#L97 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml#L166 step: bun run test --mode integration",
+     "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/db/package.json#L58 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test --mode integration",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5433/sim_test",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379/15",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/sim_test",
+    "BETTER_AUTH_SECRET": "oauth-postgres-ci-secret-at-least-32-characters",
+    "NEXT_PUBLIC_APP_URL": "https://test.sim.ai",
+    "ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "TZ": "America/Los_Angeles"
+   },
+   "regex": "checks / integration\\ \\(push,\\ .*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "provision": "push"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "validation.yml",
+   ".github/workflows/checks.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/db/package.json#L58"
+ ]
 }

@@ -1,0 +1,101 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI\\ gate / FastAPI\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ test\\ \\+\\ audit\\)",
+  "CI\\ gate / Fastify\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ test\\ \\+\\ audit\\)",
+  "CI\\ gate / Express\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ build\\ \\+\\ test\\ \\+\\ audit\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fastapi",
+   "name": "FastAPI (format + lint + typecheck + test + audit)",
+   "postgres": "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L130 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L159 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {},
+   "regex": "CI\\ gate / FastAPI\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ test\\ \\+\\ audit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "fastify",
+   "name": "Fastify (format + lint + typecheck + test + audit)",
+   "postgres": "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L130 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L217 step: pnpm exec vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --coverage",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/ci_test",
+    "JWT_SECRET": "test-secret-that-is-at-least-32-bytes-long",
+    "CRED_ENCRYPTION_KEY": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+   },
+   "regex": "CI\\ gate / Fastify\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ test\\ \\+\\ audit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "express",
+   "name": "Express (format + lint + typecheck + build + test + audit)",
+   "postgres": "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L130 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L217 step: pnpm exec vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --coverage",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/ci_test",
+    "JWT_SECRET": "test-secret-that-is-at-least-32-bytes-long",
+    "CRED_ENCRYPTION_KEY": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+   },
+   "regex": "CI\\ gate / Express\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ build\\ \\+\\ test\\ \\+\\ audit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L159"
+ ]
+}

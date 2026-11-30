@@ -1,0 +1,159 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests",
+  "ATProto\\ Compliance",
+  "Pre\\-Deployment\\ Verification"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L109 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L157 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/package.json#L40 test:integration: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:integration",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "chive",
+    "POSTGRES_PASSWORD": "chive_test_password",
+    "POSTGRES_DB": "chive_test",
+    "DATABASE_URL": "postgresql://chive:chive_test_password@localhost:5432/chive_test",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "chive",
+    "PGPASSWORD": "chive_test_password",
+    "PGDATABASE": "chive_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ELASTICSEARCH_URL": "http://localhost:9200",
+    "NEO4J_URI": "bolt://localhost:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "chive_test_password",
+    "ADMIN_DIDS": "did:plc:test-admin-did"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "compliance-tests",
+   "name": "ATProto Compliance",
+   "postgres": "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L109 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L217 step: pnpm test:compliance",
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/package.json#L44 test:compliance: vitest run --config vitest.compliance.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:compliance",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "chive",
+    "POSTGRES_PASSWORD": "chive_test_password",
+    "POSTGRES_DB": "chive_test",
+    "DATABASE_URL": "postgresql://chive:chive_test_password@localhost:5432/chive_test",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "chive",
+    "PGPASSWORD": "chive_test_password",
+    "PGDATABASE": "chive_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ELASTICSEARCH_URL": "http://localhost:9200",
+    "NEO4J_URI": "bolt://localhost:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "chive_test_password",
+    "ADMIN_DIDS": "did:plc:test-admin-did"
+   },
+   "regex": "ATProto\\ Compliance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pre-deployment-tests",
+   "name": "Pre-Deployment Verification",
+   "postgres": "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L109 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/.github/workflows/ci.yml#L589 step: pnpm test:pre-deployment",
+     "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/package.json#L45 test:pre-deployment: vitest run --config vitest.pre-deployment.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:pre-deployment",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "chive",
+    "POSTGRES_PASSWORD": "chive_test_password",
+    "POSTGRES_DB": "chive_test",
+    "DATABASE_URL": "postgresql://chive:chive_test_password@localhost:5432/chive_test",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "chive",
+    "PGPASSWORD": "chive_test_password",
+    "PGDATABASE": "chive_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ELASTICSEARCH_URL": "http://localhost:9200",
+    "NEO4J_URI": "bolt://localhost:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "chive_test_password",
+    "ADMIN_DIDS": "did:plc:test-admin-did"
+   },
+   "regex": "Pre\\-Deployment\\ Verification",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/package.json#L40"
+ ]
+}

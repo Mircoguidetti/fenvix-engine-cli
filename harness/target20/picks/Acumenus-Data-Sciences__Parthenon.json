@@ -1,0 +1,83 @@
+{
+ "workflow_file": "templates.yml",
+ "workflow_path": ".github/workflows/templates.yml",
+ "test_workflow_file": ".github/workflows/templates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\+\\ Test\\ \\(parthenon\\-templates\\)",
+  "Throughput\\ perf\\ \\(parthenon\\-templates,\\ slow\\ lane\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Lint + Test (parthenon-templates)",
+   "postgres": "https://raw.githubusercontent.com/Acumenus-Data-Sciences/Parthenon/408145def1842fda33f0c07739ea6c7033d00d39/.github/workflows/templates.yml#L42 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Acumenus-Data-Sciences/Parthenon/408145def1842fda33f0c07739ea6c7033d00d39/.github/workflows/templates.yml#L131 step: uv run pytest -q --maxfail=1 -m \"not slow\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q --maxfail=1 -m \"not slow\"",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://parthenon:parthenon@localhost:5432/parthenon",
+    "PARTHENON_INTERNAL_TOKEN": "ci-internal-token",
+    "PARTHENON_STORAGE_ROOT": "${{ github.workspace }}/_storage",
+    "PARTHENON_SCISPACY_URL": "http://localhost:5101"
+   },
+   "regex": "Lint\\ \\+\\ Test\\ \\(parthenon\\-templates\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "perf",
+   "name": "Throughput perf (parthenon-templates, slow lane)",
+   "postgres": "https://raw.githubusercontent.com/Acumenus-Data-Sciences/Parthenon/408145def1842fda33f0c07739ea6c7033d00d39/.github/workflows/templates.yml#L42 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Acumenus-Data-Sciences/Parthenon/408145def1842fda33f0c07739ea6c7033d00d39/.github/workflows/templates.yml step: uv run pytest tests/performance/ -v -m slow --maxfail=1    2>&1 | tee _perf/throughput.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/performance/ -v -m slow --maxfail=1    2>&1 | tee _perf/throughput.log",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://parthenon:parthenon@localhost:5432/parthenon",
+    "PARTHENON_INTERNAL_TOKEN": "ci-internal-token",
+    "PARTHENON_STORAGE_ROOT": "${{ github.workspace }}/_storage"
+   },
+   "regex": "Throughput\\ perf\\ \\(parthenon\\-templates,\\ slow\\ lane\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Acumenus-Data-Sciences/Parthenon/408145def1842fda33f0c07739ea6c7033d00d39/.github/workflows/templates.yml#L131"
+ ]
+}

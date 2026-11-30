@@ -1,3 +1,66 @@
 {
- "error": "KeyError('regex_base')"
+ "workflow_file": "ci-main.yaml",
+ "workflow_path": ".github/workflows/ci-main.yaml",
+ "test_workflow_file": ".github/workflows/ci-example-app-hello-world.yaml",
+ "caller_job": "example-app-hello-world",
+ "test_job_names": [
+  "example\\-app\\-hello\\-world / example\\-app\\-hello\\-world"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "example-app-hello-world",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/twentyhq/twenty/6a33ebb2db8f9e13a5d472feb918a07a01e0e403/.github/workflows/ci-example-app-hello-world.yaml#L36 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/twentyhq/twenty/6a33ebb2db8f9e13a5d472feb918a07a01e0e403/.github/workflows/ci-example-app-hello-world.yaml#L91 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run",
+   "step_env": {},
+   "env": {
+    "TWENTY_CLI": "${{ github.workspace }}/packages/twenty-cli/dist/cli.cjs",
+    "TWENTY_API_URL": "http://localhost:3000",
+    "TWENTY_API_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMDIwMjAyMC1lNmI1LTQ2ODAtOGEzMi1iODIwOTczNzE1NmIiLCJ1c2VySWQiOiIyMDIwMjAyMC1lNmI1LTQ2ODAtOGEzMi1iODIwOTczNzE1NmIiLCJ3b3Jrc3BhY2VJZCI6IjIwMjAyMDIwLTFjMjUtNGQwMi1iZjI1LTZhZWNjZjdlYTQxOSIsIndvcmtzcGFjZU1lbWJlcklkIjoiMjAyMDIwMjAtNDYzZi00MzViLTgyOGMtMTA3ZTAwN2EyNzExIiwidXNlcldvcmtzcGFjZUlkIjoiMjAyMDIwMjAtMWU3Yy00M2Q5LWE1ZGItNjg1YjUwNjlkODE2IiwidHlwZSI6IkFDQ0VTUyIsImF1dGhQcm92aWRlciI6InBhc3N3b3JkIiwiaWF0IjoxNzUxMjgxNzA0LCJleHAiOjIwNjY4NTc3MDR9.HMGqCsVlOAPVUBhKSGlD1X86VoHKt4LIUtET3CGIdik"
+   },
+   "regex": "example\\-app\\-hello\\-world / example\\-app\\-hello\\-world",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci-main.yaml",
+   ".github/workflows/ci-example-app-postcard.yaml"
+  ],
+  [
+   "ci-server.yaml",
+   ".github/workflows/ci-server-integration-test.yaml"
+  ],
+  [
+   "ci-zapier.yaml",
+   ".github/workflows/ci-zapier.yaml"
+  ],
+  [
+   "ci-server-integration-test-timings.yaml",
+   ".github/workflows/ci-server-integration-test.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/twentyhq/twenty/6a33ebb2db8f9e13a5d472feb918a07a01e0e403/.github/workflows/ci-example-app-hello-world.yaml#L91"
+ ]
 }

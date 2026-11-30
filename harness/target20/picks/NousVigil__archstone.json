@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build",
+  "postgres\\-compat\\ \\(16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/package.json#L18 test: pnpm run build && pnpm --filter archstone-demo-remote-mcp-worker run build:ir && vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "ARCHSTONE_TEST_PG_URL": "postgres://postgres:archstone-ci@localhost:5432/postgres"
+   },
+   "env": {
+    "ARCHSTONE_TEST_PG_URL": "postgres://postgres:archstone-ci@localhost:5432/postgres"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-compat",
+   "name": "postgres-compat (16)",
+   "postgres": "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/.github/workflows/ci.yml#L121 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/.github/workflows/ci.yml#L147 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/package.json#L19 test:postgres: pnpm run build && vitest run providers/sql/test/postgres packages/runtime/test/verify-sql-isolation.integration packages/cli/test/sql-postgres-e2e packages/cli/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:postgres",
+   "step_env": {
+    "ARCHSTONE_TEST_PG_URL": "postgres://postgres:archstone-ci@localhost:5432/postgres"
+   },
+   "env": {
+    "ARCHSTONE_TEST_PG_URL": "postgres://postgres:archstone-ci@localhost:5432/postgres"
+   },
+   "regex": "postgres\\-compat\\ \\(16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/package.json#L18"
+ ]
+}

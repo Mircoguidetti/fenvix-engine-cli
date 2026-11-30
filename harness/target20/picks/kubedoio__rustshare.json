@@ -1,0 +1,85 @@
+{
+ "workflow_file": "pilot-release.yml",
+ "workflow_path": ".github/workflows/pilot-release.yml",
+ "test_workflow_file": ".github/workflows/pilot-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pilot\\-compose\\-smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pilot-compose-smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kubedoio/rustshare/647ffc7b922c3c58719e4259b2861ba8cf0b3b06/.github/workflows/pilot-release.yml#L478 compose step: docker compose -f docker-compose.yml -f docker-compose.pilot.yml up (postgres image in docker-compose.alpha.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kubedoio/rustshare/647ffc7b922c3c58719e4259b2861ba8cf0b3b06/.github/workflows/pilot-release.yml step: (all(.packages[]; .name != \"vitest\"))'    /tmp/rustshare-pilot-evidence/frontend-production.spdx.json >/dev/null"
+    ]
+   },
+   "key_env": [],
+   "cmd": "(all(.packages[]; .name != \"vitest\"))'    /tmp/rustshare-pilot-evidence/frontend-production.spdx.json >/dev/null",
+   "step_env": {},
+   "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTSHARE_BACKEND_IMAGE": "rustshare-backend:pilot",
+    "RUSTSHARE_BACKEND_PULL_POLICY": "never",
+    "JWT_SECRET": "${{ secrets.CI_JWT_SECRET != '' && secrets.CI_JWT_SECRET || steps.pilot-secrets.outputs.jwt_secret }}",
+    "RUSTSHARE_SECRET_ENCRYPTION_KEY": "${{ secrets.CI_ENCRYPTION_KEY != '' && secrets.CI_ENCRYPTION_KEY || steps.pilot-secrets.outputs.encryption_key }}",
+    "POSTGRES_PASSWORD": "${{ steps.pilot-secrets.outputs.pg_password }}",
+    "DATABASE_URL": "postgres://rustshare:${{ steps.pilot-secrets.outputs.pg_password }}@postgres:5432/rustshare",
+    "RUSTFS_ROOT_USER": "${{ steps.pilot-secrets.outputs.rustfs_root_user }}",
+    "RUSTFS_ROOT_PASSWORD": "${{ steps.pilot-secrets.outputs.rustfs_root_password }}",
+    "AWS_ACCESS_KEY_ID": "${{ steps.pilot-secrets.outputs.rustfs_root_user }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ steps.pilot-secrets.outputs.rustfs_root_password }}",
+    "RUSTSHARE_OBJECT_STORE_AUTO_CREATE_BUCKET": "true",
+    "RUSTSHARE_CHAT_WEBHOOK_SECRET": "${{ steps.pilot-secrets.outputs.chat_webhook_secret }}",
+    "RUSTSHARE_ADMIN_PASSWORD": "${{ steps.pilot-secrets.outputs.admin_password }}",
+    "RUSTSHARE_DEMO_VIEWER_PASSWORD": "${{ steps.pilot-secrets.outputs.demo_viewer_password }}",
+    "TRIVY_IMAGE": "aquasec/trivy@sha256:e2b22eac59c02003d8749f5b8d9bd073b62e30fefaef5b7c8371204e0a4b0c08",
+    "BASE_URL": "http://127.0.0.1",
+    "PILOT_IMAGE_ID": "${{ env.PILOT_IMAGE_ID }}",
+    "ADMIN_EMAIL": "admin@localhost",
+    "ADMIN_PASSWORD": "${{ steps.pilot-secrets.outputs.admin_password }}",
+    "VIEWER_EMAIL": "viewer@localhost",
+    "VIEWER_PASSWORD": "${{ steps.pilot-secrets.outputs.demo_viewer_password }}",
+    "REPORT_DIR": "/tmp/rustshare-pilot-evidence",
+    "PILOT_REPORT_PATH": "/tmp/rustshare-pilot-evidence/persistence.env",
+    "PILOT_MODE": "restart-persistence",
+    "PILOT_PRESERVE_DATA": "1",
+    "PILOT_EXERCISE_USER_LIFECYCLE": "1",
+    "PILOT_SOURCE_SHA": "${{ github.sha }}",
+    "REQUIRE_CHAT": "0",
+    "E2E_BASE_URL": "http://127.0.0.1",
+    "PLAYWRIGHT_JSON_OUTPUT_NAME": "/tmp/rustshare-pilot-evidence/ui-playwright-results.json",
+    "PILOT_ACCEPTANCE_MUTATIONS": "authorized",
+    "PILOT_VERIFY_STATE_FILE": "/tmp/rustshare-pilot-evidence/canonical-smoke.env",
+    "RUSTSHARE_PUBLIC_URL": "http://localhost",
+    "DRILL_REPORT_DIR": "/tmp/rustshare-pilot-evidence",
+    "RESTORE_DRILL_STATE_FILE": "/tmp/rustshare-pilot-evidence/canonical-smoke.env",
+    "RESTORE_DRILL_PILOT_REPORT_PATH": "/tmp/rustshare-pilot-evidence/restore-persistence.env",
+    "PILOT_JOB_STATUS": "${{ job.status }}",
+    "PILOT_SUMMARY_STEP_OUTCOME": "${{ steps.write-pilot-summary.outcome }}"
+   },
+   "regex": "pilot\\-compose\\-smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kubedoio/rustshare/647ffc7b922c3c58719e4259b2861ba8cf0b3b06/.github/workflows/pilot-release.yml"
+ ]
+}

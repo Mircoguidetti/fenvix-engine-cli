@@ -1,0 +1,59 @@
+{
+ "workflow_file": "node-test.yml",
+ "workflow_path": ".github/workflows/node-test.yml",
+ "test_workflow_file": ".github/workflows/node-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(24\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Marvell-Consulting/statswales-backend/ab1f8a9a0acc899a3ca658ad622025f1c187597a/.github/workflows/node-test.yml#L24 services.postgres.image postgres:latest",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marvell-Consulting/statswales-backend/ab1f8a9a0acc899a3ca658ad622025f1c187597a/.github/workflows/node-test.yml#L57 step: npm run test:ci",
+     "https://raw.githubusercontent.com/Marvell-Consulting/statswales-backend/ab1f8a9a0acc899a3ca658ad622025f1c187597a/package.json#L18 test:ci: jest --ci --coverage --config=jest.config.ts --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:ci",
+   "step_env": {
+    "LOG_LEVEL": "error"
+   },
+   "env": {
+    "LOG_LEVEL": "error"
+   },
+   "regex": "build \\(24\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/Marvell-Consulting/statswales-backend/ab1f8a9a0acc899a3ca658ad622025f1c187597a/package.json#L18"
+ ]
+}

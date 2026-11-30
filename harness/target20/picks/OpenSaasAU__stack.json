@@ -1,0 +1,99 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "examples\\-build",
+  "example\\-gates"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "prisma-8"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "examples-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml#L269 services.postgres.image pgvector/pgvector@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml step: turbo run test --filter=./examples/starter --filter=./examples/starter-auth --filter=./examples/custom-field --filter=./examples/composable-dashboard --filter=.",
+     "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/examples/composable-dashboard/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "turbo run test --filter=./examples/starter --filter=./examples/starter-auth --filter=./examples/custom-field --filter=./examples/composable-dashboard --filter=./examples/auth-demo --filter=./examples/json-demo --filter=./examples/tiptap-demo --filter=./examples/file-upload-demo --filter=./examples/rag-ollama-demo --filter=./examples/rag-openai-chatbot",
+   "step_env": {
+    "OPENAI_API_KEY": "sk-testing-key",
+    "BETTER_AUTH_SECRET": "secret-for-testing-in-github-actions-with-numbers1234",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "OPENSAAS_DEV_YES": "1",
+    "OPENAI_API_KEY": "sk-testing-key",
+    "BETTER_AUTH_SECRET": "secret-for-testing-in-github-actions-with-numbers1234",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+   },
+   "regex": "examples\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "example-gates",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml#L269 services.postgres.image pgvector/pgvector@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml#L512 step: turbo run test --filter=./examples/blog",
+     "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/examples/composable-dashboard/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "turbo run test --filter=./examples/blog",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/blog_example",
+    "OPENSAAS_DEV_YES": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/mcp_demo_example",
+    "OPENSAAS_DEV_YES": "1",
+    "BETTER_AUTH_SECRET": "secret-for-testing-in-github-actions-with-numbers1234",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+   },
+   "regex": "example\\-gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/examples/composable-dashboard/package.json#L15"
+ ]
+}

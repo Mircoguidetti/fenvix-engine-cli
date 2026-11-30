@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Checks",
+   "postgres": "https://raw.githubusercontent.com/parallax-monad/parallax/71a658071b3fa1f951f0caa6e4fc3d3a510b58bb/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/parallax-monad/parallax/71a658071b3fa1f951f0caa6e4fc3d3a510b58bb/.github/workflows/ci.yml#L61 step: pnpm test",
+     "https://raw.githubusercontent.com/parallax-monad/parallax/71a658071b3fa1f951f0caa6e4fc3d3a510b58bb/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/parallax_test"
+   },
+   "regex": "Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/parallax-monad/parallax/71a658071b3fa1f951f0caa6e4fc3d3a510b58bb/package.json#L13"
+ ]
+}

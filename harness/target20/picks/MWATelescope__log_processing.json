@@ -1,0 +1,50 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MWATelescope/log_processing/d948e9cac1c5852b5f82c1a33d5ccf5ce40d1f7e/.github/workflows/ci.yml#L14 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MWATelescope/log_processing/d948e9cac1c5852b5f82c1a33d5ccf5ce40d1f7e/.github/workflows/ci.yml#L32 step: pytest --postgresql-password=postgres --postgresql-host=postgres"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --postgresql-password=postgres --postgresql-host=postgres",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy.yml",
+   ".github/workflows/deploy.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MWATelescope/log_processing/d948e9cac1c5852b5f82c1a33d5ccf5ce40d1f7e/.github/workflows/ci.yml#L32"
+ ]
+}

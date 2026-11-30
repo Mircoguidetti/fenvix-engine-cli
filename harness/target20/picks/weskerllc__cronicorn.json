@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/weskerllc/cronicorn/e47a474e1e2f039dc8fb2e8931e9baaec29fafc3/.github/workflows/ci.yml#L55 compose step: docker compose -f docker-compose.dev.yml up (postgres image in docker-compose.dev.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/weskerllc/cronicorn/e47a474e1e2f039dc8fb2e8931e9baaec29fafc3/.github/workflows/ci.yml#L79 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/weskerllc/cronicorn/e47a474e1e2f039dc8fb2e8931e9baaec29fafc3/package.json#L40 test:coverage: dotenv -e .env -- vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:coverage",
+   "step_env": {},
+   "env": {
+    "SKIP_E2E_SETUP": "1"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/weskerllc/cronicorn/e47a474e1e2f039dc8fb2e8931e9baaec29fafc3/package.json#L40"
+ ]
+}

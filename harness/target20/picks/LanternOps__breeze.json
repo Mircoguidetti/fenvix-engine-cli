@@ -1,0 +1,158 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ M365\\ Communications\\ Executor",
+  "Check\\ Migrations",
+  "Integration\\ Tests\\ \\(shard\\ .+?/16\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-m365-communications-executor",
+   "name": "Test M365 Communications Executor",
+   "postgres": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L876 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L915 step: pnpm --filter=@breeze/m365-communications-executor test:run",
+     "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/apps/m365-communications-executor/package.json#L11 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter=@breeze/m365-communications-executor test:run",
+   "step_env": {
+    "M365_COMMS_TOKEN_CACHE_TEST_DSN": "postgresql://comms_cache:comms_cache@localhost:5439/comms_cache_test"
+   },
+   "env": {
+    "M365_COMMS_TOKEN_CACHE_TEST_DSN": "postgresql://comms_cache:comms_cache@localhost:5439/comms_cache_test"
+   },
+   "regex": "Test\\ M365\\ Communications\\ Executor",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "check-migrations",
+   "name": "Check Migrations",
+   "postgres": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L876 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L1061 step: pnpm --filter=@breeze/api test:rls-coverage",
+     "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/apps/api/package.json#L53 test:rls-coverage: vitest run --config vitest.config.rls-coverage.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter=@breeze/api test:rls-coverage",
+   "step_env": {
+    "DATABASE_URL": "postgresql://breeze:breeze@localhost:5434/breeze",
+    "DATABASE_URL_APP": "postgresql://breeze_app:breeze@localhost:5434/breeze",
+    "NODE_ENV": "test",
+    "DB_CONTEXTLESS_WRITE_STRICT": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://breeze:breeze@localhost:5434/breeze",
+    "POSTGRES_PASSWORD": "breeze",
+    "JWT_SECRET": "ci-check-migrations-jwt-secret-not-used-in-prod",
+    "APP_ENCRYPTION_KEY": "ci-check-migrations-app-key-32bytes-padding",
+    "MFA_ENCRYPTION_KEY": "ci-check-migrations-mfa-key-32bytes-padding",
+    "AGENT_ENROLLMENT_SECRET": "ci-check-migrations-agent-enrollment-secret",
+    "MERGE_GROUP_BASE_SHA": "${{ github.event.merge_group.base_sha }}",
+    "DATABASE_URL_APP": "postgresql://breeze_app:breeze@localhost:5434/breeze",
+    "NODE_ENV": "test",
+    "DB_CONTEXTLESS_WRITE_STRICT": "true"
+   },
+   "regex": "Check\\ Migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-test",
+   "name": "Integration Tests (shard ${{ matrix.shard }}/16)",
+   "postgres": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L4212 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.dev.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L4249 step: node .github/scripts/retry-shard.mjs --runner vitest --label integration-${{ matrix.shard }} --budget-minutes 50 --stall-minutes 10 -- pnpm --filter=@breeze/api"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node .github/scripts/retry-shard.mjs --runner vitest --label integration-${{ matrix.shard }} --budget-minutes 50 --stall-minutes 10 -- pnpm --filter=@breeze/api test:integration --shard=${{ matrix.shard }}/16",
+   "step_env": {
+    "DATABASE_URL": "postgresql://breeze_test:breeze_test@localhost:5433/breeze_test",
+    "DATABASE_URL_APP": "postgresql://breeze_app:breeze_test@localhost:5433/breeze_test",
+    "BREEZE_APP_DB_PASSWORD": "breeze_test",
+    "POSTGRES_PASSWORD": "breeze_test",
+    "REDIS_URL": "redis://localhost:6380",
+    "JWT_SECRET": "ci-smoke-k7x9Qm4pR2vL8nW5jT3yF6hB0cA1dE4gI7",
+    "APP_ENCRYPTION_KEY": "ci-smoke-Xz9Lm3Kp7Wn2Qr5Tv8Yb0Hd4Fg6Jc1Ae3",
+    "MFA_ENCRYPTION_KEY": "ci-smoke-Nm4Rp8Ws2Kv6Tq0Yh3Bd7Fg1Jc5Le9Ax2",
+    "NODE_ENV": "test",
+    "DB_CONTEXTLESS_WRITE_STRICT": "true"
+   },
+   "env": {
+    "CI_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}",
+    "BREEZE_INTEGRATION_SUITES": "${{ needs.changes.outputs.integration_suites || 'all' }}",
+    "BREEZE_INTEGRATION_SUITES_MODE": "${{ github.event_name == 'pull_request' && 'enforce' || 'shadow' }}",
+    "DATABASE_URL": "postgresql://breeze_test:breeze_test@localhost:5433/breeze_test",
+    "DATABASE_URL_APP": "postgresql://breeze_app:breeze_test@localhost:5433/breeze_test",
+    "BREEZE_APP_DB_PASSWORD": "breeze_test",
+    "POSTGRES_PASSWORD": "breeze_test",
+    "REDIS_URL": "redis://localhost:6380",
+    "JWT_SECRET": "ci-smoke-k7x9Qm4pR2vL8nW5jT3yF6hB0cA1dE4gI7",
+    "APP_ENCRYPTION_KEY": "ci-smoke-Xz9Lm3Kp7Wn2Qr5Tv8Yb0Hd4Fg6Jc1Ae3",
+    "MFA_ENCRYPTION_KEY": "ci-smoke-Nm4Rp8Ws2Kv6Tq0Yh3Bd7Fg1Jc5Le9Ax2",
+    "NODE_ENV": "test",
+    "DB_CONTEXTLESS_WRITE_STRICT": "true",
+    "AGENT_ENROLLMENT_SECRET": "ci-smoke-agent-enrollment-secret-value",
+    "AUTO_MIGRATE": "true",
+    "API_PORT": "3199",
+    "BREEZE_WORKSPACE_ENABLED": "true"
+   },
+   "regex": "Integration\\ Tests\\ \\(shard\\ .+?/16\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "postgres-compat.yml",
+   ".github/workflows/postgres-compat.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/apps/m365-communications-executor/package.json#L11"
+ ]
+}

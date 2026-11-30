@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/_reusable-test.yml",
+ "caller_job": "test-suite",
+ "test_job_names": [
+  "test\\-suite / Backend\\ integration\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "cursor/*-integration-*",
+    "claude/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": "Backend integration (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L311 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L360 step: npx jest -c jest.config.active.cjs --env=node --runInBand --forceExit test/db"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest -c jest.config.active.cjs --env=node --runInBand --forceExit test/db",
+   "step_env": {
+    "PGUSER": "user",
+    "PGPASSWORD": "password",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "agatha_db",
+    "MIGRATION_LINT_BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "env": {
+    "PGUSER": "user",
+    "PGPASSWORD": "password",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "agatha_db",
+    "APP_ENV": "ci",
+    "MIGRATION_LINT_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "TZ": "Europe/Paris"
+   },
+   "regex": "test\\-suite / Backend\\ integration\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci-full-audit.yml",
+   ".github/workflows/_reusable-test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L360"
+ ]
+}

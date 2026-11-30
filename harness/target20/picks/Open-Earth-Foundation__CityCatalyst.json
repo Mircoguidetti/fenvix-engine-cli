@@ -1,0 +1,87 @@
+{
+ "workflow_file": "climate-advisor-develop.yml",
+ "workflow_path": ".github/workflows/climate-advisor-develop.yml",
+ "test_workflow_file": ".github/workflows/climate-advisor-develop.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Open-Earth-Foundation/CityCatalyst/20692c8e32fe3f84e16a9209de153ca7f4201a5a/.github/workflows/climate-advisor-develop.yml#L46 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Open-Earth-Foundation/CityCatalyst/20692c8e32fe3f84e16a9209de153ca7f4201a5a/.github/workflows/climate-advisor-develop.yml#L99 step: uv run --directory service pytest tests/test_openrouter_key_smoke.py         --junit-xml=test-results-openrouter-smoke.xml         -v --tb=short --color=yes"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "uv run --directory service pytest tests/test_openrouter_key_smoke.py         --junit-xml=test-results-openrouter-smoke.xml         -v --tb=short --color=yes",
+   "step_env": {
+    "OPENROUTER_SMOKE_TEST": "1"
+   },
+   "env": {
+    "OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY_CLIMATE_ADVISOR }}",
+    "CA_LOG_LEVEL": "debug",
+    "CA_CORS_ORIGINS": "*",
+    "CC_BASE_URL": "http://localhost:3000",
+    "CA_DATABASE_URL": "sqlite+aiosqlite:///:memory:",
+    "CNB_TEST_DATABASE_URL": "postgresql://cnb_test:cnb_test@localhost:55432/cnb_test",
+    "OPENROUTER_SMOKE_TEST": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "climate-advisor-tag.yml",
+   ".github/workflows/climate-advisor-tag.yml"
+  ],
+  [
+   "global-api-develop.yml",
+   ".github/workflows/global-api-develop.yml"
+  ],
+  [
+   "web-develop.yml",
+   ".github/workflows/web-develop.yml"
+  ],
+  [
+   "cc-ca-auth-contract.yml",
+   ".github/workflows/cc-ca-auth-contract.yml"
+  ],
+  [
+   "climate-advisor-test.yml",
+   ".github/workflows/climate-advisor-test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Open-Earth-Foundation/CityCatalyst/20692c8e32fe3f84e16a9209de153ca7f4201a5a/.github/workflows/climate-advisor-develop.yml#L99"
+ ]
+}

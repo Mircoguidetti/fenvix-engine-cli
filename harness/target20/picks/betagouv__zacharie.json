@@ -1,0 +1,53 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml#L28 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml#L88 step: npm run vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run vitest",
+   "step_env": {},
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "POSTGRESQL_ADDON_URI": "postgres://postgres:postgres@localhost:5432/zacharietest",
+    "VITEST_DB_URL": "postgres://postgres:postgres@localhost:5432/zacharietest"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml#L88"
+ ]
+}

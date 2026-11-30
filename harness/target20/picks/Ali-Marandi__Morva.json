@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ali-Marandi/Morva/528e946f743e4718225543e7a7883809bcd698ef/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ali-Marandi/Morva/528e946f743e4718225543e7a7883809bcd698ef/.github/workflows/ci.yml#L51 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q",
+   "step_env": {
+    "MORVA_DATABASE_URL": "postgresql+psycopg://morva:morva@localhost:5432/morva",
+    "MORVA_ENV": "test"
+   },
+   "env": {
+    "MORVA_DATABASE_URL": "postgresql+psycopg://morva:morva@localhost:5432/morva",
+    "MORVA_ENV": "test"
+   },
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "m3-34-recovery-gate.yml",
+   ".github/workflows/m3-34-recovery-gate.yml"
+  ],
+  [
+   "m4-80-independent-m4-79-verification.yml",
+   ".github/workflows/m4-80-independent-m4-79-verification.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ali-Marandi/Morva/528e946f743e4718225543e7a7883809bcd698ef/.github/workflows/ci.yml#L51"
+ ]
+}

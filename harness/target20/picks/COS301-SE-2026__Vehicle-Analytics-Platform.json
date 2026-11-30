@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci_pipeline.yml",
+ "workflow_path": ".github/workflows/ci_pipeline.yml",
+ "test_workflow_file": ".github/workflows/ci_pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database_tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database_tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/COS301-SE-2026/Vehicle-Analytics-Platform/9bdd31bd354fcf1c756dfb5b92d644a3b51fa5d3/.github/workflows/ci_pipeline.yml#L99 services.postgres.image timescale/timescaledb-ha:pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/COS301-SE-2026/Vehicle-Analytics-Platform/9bdd31bd354fcf1c756dfb5b92d644a3b51fa5d3/.github/workflows/ci_pipeline.yml#L182 step: npx --no-install jest --ci --runInBand --coverage --coverageDirectory=coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx --no-install jest --ci --runInBand --coverage --coverageDirectory=coverage",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "fleet_analytics_test",
+    "PGUSER": "admin",
+    "PGPASSWORD": "testpassword",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "fleet_analytics_test",
+    "DB_USER": "admin",
+    "DB_PASSWORD": "testpassword"
+   },
+   "regex": "database_tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "full_integration.yml",
+   ".github/workflows/full_integration.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/COS301-SE-2026/Vehicle-Analytics-Platform/9bdd31bd354fcf1c756dfb5b92d644a3b51fa5d3/.github/workflows/ci_pipeline.yml#L182"
+ ]
+}

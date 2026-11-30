@@ -1,0 +1,61 @@
+{
+ "workflow_file": "moodle-ci.yml",
+ "workflow_path": ".github/workflows/moodle-ci.yml",
+ "test_workflow_file": ".github/workflows/moodle-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(8\\.4, main, pgsql, GCL, false\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/maths/moodle-qtype_stack/a82deccfdb80393878a1eb947407a956cd2a20a5/.github/workflows/moodle-ci.yml#L11 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/maths/moodle-qtype_stack/a82deccfdb80393878a1eb947407a956cd2a20a5/.github/workflows/moodle-ci.yml#L270 step: cd plugin/tests/jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd plugin/tests/jest",
+   "step_env": {},
+   "env": {
+    "DB": "${{ matrix.database }}",
+    "MOODLE_BRANCH": "${{ matrix.moodle-branch }}",
+    "MOODLE_APP": "true",
+    "MOODLE_BEHAT_SELENIUM_IMAGE": "selenium/standalone-chrome:145.0-20260222"
+   },
+   "regex": "test \\(8\\.4, main, pgsql, GCL, false\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "php": "8.4",
+     "moodle-branch": "main",
+     "database": "pgsql",
+     "maxima": "GCL",
+     "moodle-app": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/maths/moodle-qtype_stack/a82deccfdb80393878a1eb947407a956cd2a20a5/.github/workflows/moodle-ci.yml#L270"
+ ]
+}

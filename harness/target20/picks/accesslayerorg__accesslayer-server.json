@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "invoice\\-protocol"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "invoice-protocol",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/accesslayerorg/accesslayer-server/13ea59a829630a912be6dab51e5d870599e227e2/.github/workflows/ci.yml#L56 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/accesslayerorg/accesslayer-server/13ea59a829630a912be6dab51e5d870599e227e2/.github/workflows/ci.yml#L86 step: pnpm test --runInBand --testPathPatterns=invoice-protocol --globals='{\"ts-jest\":{\"isolatedModules\":true}}'",
+     "https://raw.githubusercontent.com/accesslayerorg/accesslayer-server/13ea59a829630a912be6dab51e5d870599e227e2/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --runInBand --testPathPatterns=invoice-protocol --globals='{\"ts-jest\":{\"isolatedModules\":true}}'",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://accesslayer:local-test-only@localhost:5432/invoice_protocol_test",
+    "RUN_INVOICE_PROTOCOL_INTEGRATION": "1",
+    "PUPPETEER_SKIP_DOWNLOAD": "1"
+   },
+   "regex": "invoice\\-protocol",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "community-state-tests.yml",
+   ".github/workflows/community-state-tests.yml"
+  ],
+  [
+   "key-state-tests.yml",
+   ".github/workflows/key-state-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/accesslayerorg/accesslayer-server/13ea59a829630a912be6dab51e5d870599e227e2/package.json#L16"
+ ]
+}

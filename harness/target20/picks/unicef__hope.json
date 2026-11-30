@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": "unit-tests",
+ "test_job_names": [
+  "tests / Unit\\ tests\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests (${{ matrix.group }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/unicef/hope/938cd0b2223674f4204af6b55a58934bc766b664/.github/workflows/unit-tests.yml#L50 compose step: docker compose -f development_tools/compose.yml -f development_tools/compose.ci.yml up (postgres image in development_tools/compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unicef/hope/938cd0b2223674f4204af6b55a58934bc766b664/.github/workflows/unit-tests.yml#L114 step: uv run tox -e tests -- pytest ./tests -m unit -q -rfE --no-header --tb=short --no-migrations --randomly-seed=42 --dist=loadgroup --create-db -n auto --splits ${"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run tox -e tests -- pytest ./tests -m unit -q -rfE --no-header --tb=short --no-migrations --randomly-seed=42 --dist=loadgroup --create-db -n auto --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path tests/unit/test_durations.json --cov-report xml:test-coverage/coverage.xml --junit-xml=test-results.xml --cov-config=.coveragerc --cov=hope",
+   "step_env": {},
+   "env": {
+    "DOCKER_DEFAULT_PLATFORM": "linux/amd64",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aurora",
+    "REP_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aurora",
+    "CACHE_LOCATION": "redis://localhost:6379/1",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/0",
+    "CONSTANCE_REDIS_CONNECTION": "redis://localhost:6379/0",
+    "ELASTICSEARCH_HOST": "http://localhost:9200"
+   },
+   "regex": "tests / Unit\\ tests\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci-pr.yml",
+   ".github/workflows/unit-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/unicef/hope/938cd0b2223674f4204af6b55a58934bc766b664/.github/workflows/unit-tests.yml#L114"
+ ]
+}
