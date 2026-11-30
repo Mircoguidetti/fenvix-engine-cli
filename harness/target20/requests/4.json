@@ -1,0 +1,55 @@
+{
+"mode": "B",
+"route": "search",
+"phase1": true,
+"entries": [
+{
+"repo": "outline/outline",
+"sha": "3d607a1f66e4a2cf0e4ae76892b24eb308dbe973",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"test\\-server \\(.+?\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": null,
+"record_all_jobs": true
+},
+{
+"repo": "formbricks/formbricks",
+"sha": "aa4a0a55b26fc7a9fcb745f4d453bca141c270b9",
+"default_branch": "main",
+"workflow_file": "integration-tests.yml",
+"test_workflow_file": ".github/workflows/integration-tests.yml",
+"caller_job": null,
+"test_job_names": [
+"Better\\ Auth\\ integration\\ tests"
+],
+"events": [
+{
+"event": "merge_group",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": null,
+"record_all_jobs": true
+}
+]
+}

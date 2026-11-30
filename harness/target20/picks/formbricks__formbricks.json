@@ -1,0 +1,58 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Better\\ Auth\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Better Auth integration tests",
+   "postgres": "https://raw.githubusercontent.com/formbricks/formbricks/aa4a0a55b26fc7a9fcb745f4d453bca141c270b9/.github/workflows/integration-tests.yml#L45 services.postgres.image pgvector/pgvector@sha256:9ae02a756ba16a2d69dd78058e25915e36e189bb36ddf01ceae86390d7ed786a",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/formbricks/formbricks/aa4a0a55b26fc7a9fcb745f4d453bca141c270b9/.github/workflows/integration-tests.yml step: pnpm --filter @formbricks/database exec vitest run src/scripts/online-upgrade.integration.test.ts src/scripts/migration-runner.integration.test.ts migration/202"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @formbricks/database exec vitest run src/scripts/online-upgrade.integration.test.ts src/scripts/migration-runner.integration.test.ts migration/20261104140000_backfill_matrix_condition_ids/migration.integration.test.ts",
+   "step_env": {
+    "ONLINE_UPGRADE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "POSTGRES_SERVICE_ID": "${{ inputs.postgres }}",
+    "CACHE_SERVICE_ID": "${{ inputs.cache }}",
+    "ONLINE_UPGRADE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "ONLINE_UPGRADE_TEST_REDIS_URL": "redis://localhost:6379/14",
+    "TEST_DB_PROVISIONED": "1"
+   },
+   "regex": "Better\\ Auth\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/formbricks/formbricks/aa4a0a55b26fc7a9fcb745f4d453bca141c270b9/.github/workflows/integration-tests.yml"
+ ]
+}

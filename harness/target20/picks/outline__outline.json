@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-server \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/outline/outline/3d607a1f66e4a2cf0e4ae76892b24eb308dbe973/.github/workflows/ci.yml#L137 step: systemctl start postgresql",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/outline/outline/3d607a1f66e4a2cf0e4ae76892b24eb308dbe973/.github/workflows/ci.yml#L144 step: yarn test:server --maxWorkers=4 --shard=${{ matrix.shard }}/6",
+     "https://raw.githubusercontent.com/outline/outline/3d607a1f66e4a2cf0e4ae76892b24eb308dbe973/package.json#L34 test:server: TZ=UTC vitest run --project \"server*\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:server --maxWorkers=4 --shard=${{ matrix.shard }}/6",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-server \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/outline/outline/3d607a1f66e4a2cf0e4ae76892b24eb308dbe973/package.json#L34"
+ ]
+}
