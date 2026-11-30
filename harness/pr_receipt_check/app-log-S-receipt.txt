@@ -1,0 +1,44 @@
+6fda9aa Remove and delete: report and dialog screenshots
+ed6bf78 Remove a project and delete an account from the console
+62cfe9f Console cleanup: inventory of routes, nav entries and coming-soon items
+4d7a7d6 Console brand-colour kits K0-K4: shots, checks, report, board
+b388dba C1 sending: per-test result chunks spooled before the summary and posted first
+59b3265 C1 app storage: failSeq and rerunAlone of failed tests (migration 0021)
+a4b175b Proof to the customer, part C: real runner proof fixtures and e2e steps 9-11
+b031b6c Proof to the customer, part A: console follow-ups and honest proof words
+3c008b7 Review fixes 2: never green when unsure (malformed proof, unreadable summary, missing exit, contradictory verify), per-test rows raise the run, ranExecuted, one predicate, row counts, compat filters
+8c1f001 Review fixes: 0019 deploy probe, rollout compatibility, N fails closed, malformed proof kept null, one N, search limits, Unknown pill, migration lock timeout, tests
+a4c2c9d Server and database: migration 0019, the not-proven count N, runStatus, proof stored and served, not_proven filters, GET /search
+47b5308 Node runners on our machines: Node 22 in the image, node:test and mocha known, Node summaries rendered
+8d4f15e Rows handed over by P-047: every test runner, defects without an order, each run's language, ownership transfer, invitation refusal
+bb8f8b4 Open rows batch: gzip runner records (G-1739), installation reconcile (G-1746), worker timeout 300 s (G-1747), machine log lines kept (G-1770), dead letters redriven once by the sweep (G-1736); report regenerated
+822f126 G-1631: a project only for those GitHub says can see its repository
+dce1f2a Report: docs/REPORT-our-machines.md (PARTIAL: live run and measurements wait for the founder's deploy and the engine pin; every audit row of the scope)
+fefb31e Project test command reaches the job (G-1732); API suites fail instead of skipping in CI (G-2344); review reports R-012, R-012b, R-014, R-014b, R-016, R-016b, R-018b on main (G-1839)
+6da5aab Service back-end (P-048): defects per test with history, bundles, combined PR comment, replays, API keys, remote MCP
+3ee4fed Shared cache: one organization per repository, not per installation (audit G-0192, G-0193)
+6dfe112 Contract: live test view (live tests, workers, stop, replay, defect occurrences, bundle, divergence events), tagged proposed
+9d8217f Review R-016: failing tests for the dashboard wiring (connect GitHub, billing units, trial, runner records, RLS) and the review draft
+daa9b17 Report: docs/REPORT-dashboard-wiring.md. Real-API screenshots in docs/screenshots-real-api (the mock's screenshot run clears docs/screenshots); the layout check skips visually hidden text; the desktop account button keeps its name for screen readers
+aca94c5 Dashboard on the API: data layer over the generated typed client (openapi-fetch), organizations through the API, mock with the same shapes; Overview shadow trial, Skip with proof audit reruns, Connect with installations and the 9 onboarding states, region in Settings, billing by run units, API keys coming soon, live run view (polling with ETag); old console screenshots and scripts removed
+c52ce1d WIP: API and dashboard work in progress (parallel agents)
+9229faf GitHub App: runner progress, results and explorations accepted (contract in docs/data-contract.md); running run rows with shadow mode during the trial and the organization's region; per-test results, receipts, defects with the runner's replay command and audit reruns applied to runs; language and test runner detected instead of hardcoded; onboarding by repository id through the queue; several installations per organization; region placement. Tests: connect flow end to end with the fake GitHub
+facd891 Shared core: dashboard types re-exported from the generated API schema; run units, shadow trial, audit reruns and billing by units in src/data/ci.ts; row mappers for the new fields
+27136f7 Dashboard API contracts: migration 0014 (old database product removed, fenvix_api role with row level security as a second barrier, region, trial, run units, live progress, audit reruns, runner results staging), OpenAPI description and the generated typed client, local Supabase (Postgres + Auth in Docker)
+02a98e8 Customer mode on phoenixNAP, host side: one Firecracker microVM per job on KVM under the jailer
+45f7c48 Review R-012 (AWS deploy kit): FIX 18, with failing tests
+e2cd1c7 One machine per job (default): workflow_job.queued for a linked installation gets a just-in-time runner (Administration: write) and one EC2 from the prebuilt image (EC2 Image Builder); the machine powers off after its job (terminate), an idle watchdog and a reaper Lambda clean up; fleet limit with queue retry; shared cache service (engine's own, pinned) on a private t4g.nano, write token only for trusted refs. Always-on runner kept as an option, with stop/start scripts; queued jobs wait unbilled while it is stopped. Tests for both modes
+b626c61 github-app: AWS Lambda mode. Webhooks and runner summaries are checked, queued to SQS and answered 202 (no work after the response); a worker Lambda runs them (batch item failures, overflow to S3 above the message size); the sweep is its own handler for a schedule. Secrets from SSM per function (the worker never gets the HTTP secrets). Node server mode unchanged. Tests: queue hand-off end to end; one clock-dependent sweep test now uses times relative to now
+6e7e077 docs/REPORT-github-app.md: session report (Block 4 part 1, GitHub App)
+bc610c1 docs/GITHUB-APP.md: the exact clicks to create the App, permissions (with Workflows: write), events, env variables; data contract: GitHub App records and the runner summary mapping; GITHUB_APP_DATABASE_URL
+f6ad430 github-app: recorded end to end (installation, onboarding PR, merge, three real runner summaries, check runs, one PR comment updated in place), all exchanges checked against GitHub's schemas
+2ef4b5b github-app: run results (check run, PR comment updated in place), ci_runs and usage events, sweep and retry; integration tests
+51de4e7 github-app: fake GitHub checked against GitHub's OpenAPI and webhook schemas; webhook and onboarding integration tests
+aa3cdab github-app: unit tests; real run summaries from runner/fenvix-run as fixtures
+0a4f8ca github-app: GitHub App backend skeleton (webhooks with signature check, onboarding PR, run results, usage events) and migration 0013
+ab7cafb Dashboard as in the landing: project-first navigation (Runs, Defects, Skip with proof, Nightly exploration, Time to green, Settings), latest run with live activity, nightly exploration (explore.json), why tests ran, time to green per commit, the suite as squares; states have an icon and a word
+83700ad README and status colours for the CI dashboard
+5708641 Checks, unit tests and status colours for the CI dashboard; darker hover on the red confirm button keeps 4.5:1
+db255ce Dashboard on the CI domain: projects, runs, receipts, defects, usage, plans; mock from measured shapes
+2eb1701 Supabase: CI dashboard tables with row level security (0011) and their RLS test
+6c82112 Data contract between the fenvix runner and the dashboard
