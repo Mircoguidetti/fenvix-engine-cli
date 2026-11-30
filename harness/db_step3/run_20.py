@@ -79,6 +79,22 @@ def docker(*args, check=True):
     return subprocess.run(["docker", *args], capture_output=True, text=True, check=check)
 
 
+class InfraError(RuntimeError):
+    """Docker daemon unreachable: a fault of this machine, never a does_not_run."""
+
+
+def ensure_docker():
+    for _ in range(3):
+        if subprocess.run(["docker", "info"], capture_output=True).returncode == 0:
+            return
+        subprocess.Popen("setsid nohup dockerd >/home/user/db3work/dockerd.log 2>&1 &", shell=True)
+        for _ in range(30):
+            time.sleep(2)
+            if subprocess.run(["docker", "info"], capture_output=True).returncode == 0:
+                return
+    raise InfraError("docker daemon not reachable")
+
+
 def stop_services(slug):
     ids = docker("ps", "-aq", "--filter", f"label=db3={slug}", check=False).stdout.split()
     if ids:
@@ -96,6 +112,7 @@ def wait_tcp(port, deadline):
 
 
 def start_services(slug, services, log):
+    ensure_docker()
     stop_services(slug)
     for s in services:
         cmd = ["run", "-d", "--label", f"db3={slug}", "--name", f"db3-{slug.lower()}-{s['name']}"]
@@ -371,6 +388,9 @@ def do_repo(cfg_path, args):
             attempts += 1
             try:
                 res = run_one(cfg, slug, clone, run, timeout, outdir)
+            except InfraError as e:
+                print(f"  {run}: infrastructure error, stopping (not a verdict): {e}", flush=True)
+                sys.exit(3)
             except RuntimeError as e:
                 stop_services(slug)
                 print(f"  {run}: harness/setup error: {e}", flush=True)

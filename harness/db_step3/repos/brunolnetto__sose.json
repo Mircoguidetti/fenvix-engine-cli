@@ -1,0 +1,8 @@
+{
+ "repo": "brunolnetto/sose", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml coverage",
+ "services": [{"name": "postgres", "image": "postgres:19", "env": {"POSTGRES_USER": "postgres", "POSTGRES_PASSWORD": "postgres", "POSTGRES_DB": "sose"}, "ports": ["5432:5432"]}],
+ "env": {"SOSE_TEST_POSTGRES_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/sose", "SOSE_RUN_PROCESS_CHAOS": "1", "SOSE_RUN_FENCING_CHAOS": "1", "SOSE_RUN_STORAGE_CHAOS": "1", "SOSE_FULL_CHAOS_CANONICALS": "1", "SOSE_FULL_CHAOS_PHASES": "1", "SOSE_FULL_PROCESS_CHAOS": "1"},
+ "setup": ["uv venv --seed --python 3.14 /home/user/db3work/venvs/brunolnetto__sose", "python -m pip install --upgrade pip && python -m pip install -e '.[dev]' && python -m pip check"],
+ "test": "python -m pytest --cov=sose --cov-branch --cov-report=term-missing --cov-report=json:coverage.json --cov-report=xml:coverage.xml --cov-report=html:htmlcov --cov-fail-under=0 --json-report --json-report-file=pytest-report.json {args}"
+}

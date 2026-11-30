@@ -1,0 +1,8 @@
+{
+ "repo": "MadeByGFK/StackSift", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/tests.yml test",
+ "services": [{"name": "postgres", "image": "postgres:16", "env": {"POSTGRES_USER": "stacksift_test", "POSTGRES_PASSWORD": "local_test_only", "POSTGRES_DB": "stacksift_test"}, "ports": ["5432:5432"]}],
+ "env": {"RUN_AUTH_BROWSER": "1", "TEST_POSTGRES_URL": "postgresql+psycopg2://stacksift_test:local_test_only@localhost:5432/stacksift_test"},
+ "setup": ["uv venv --seed --python 3.12 /home/user/db3work/venvs/MadeByGFK__StackSift", "python -m pip install --upgrade pip && pip install -e '.[dev]' && pip install -r requirements.txt && pip install -r requirements-dev.txt", "python -m playwright install --with-deps chromium"],
+ "test": "python -m pytest tests/ src/web/tests/ -v {args}"
+}

@@ -1,0 +1,9 @@
+{
+ "repo": "zmadon8/Quill", "kind": "django", "wd": "",
+ "job": ".github/workflows/ci.yml test",
+ "services": [{"name": "postgres", "image": "postgres:18", "env": {"POSTGRES_USER": "quill", "POSTGRES_PASSWORD": "quill-test-password", "POSTGRES_DB": "quill_test"}, "ports": ["5432:5432"]}],
+ "env": {"DJANGO_SECRET_KEY": "ci-only-throwaway-key-not-a-secret", "DATABASE_URL": "postgres://quill:quill-test-password@localhost:5432/quill_test"},
+ "setup": ["uv venv --seed --python 3.12 /home/user/db3work/venvs/zmadon8__Quill", "pip install -r requirements.txt && pip install ruff unittest-xml-reporting"],
+ "before_each": ["python manage.py check", "python manage.py makemigrations --check --dry-run"],
+ "test": "python manage.py test --testrunner xmlrunner.extra.djangotestrunner.XMLTestRunner {args}"
+}

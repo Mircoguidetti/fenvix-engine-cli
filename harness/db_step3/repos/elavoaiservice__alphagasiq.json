@@ -1,0 +1,9 @@
+{
+ "repo": "elavoaiservice/alphagasiq", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml backend-tests",
+ "services": [{"name": "postgres", "image": "postgres:16", "env": {"POSTGRES_USER": "alphagasiq_test", "POSTGRES_PASSWORD": "alphagasiq_test", "POSTGRES_DB": "alphagasiq_test"}, "ports": ["5432:5432"]}],
+ "env": {},
+ "setup": ["uv venv --seed --python 3.11 /home/user/db3work/venvs/elavoaiservice__alphagasiq", "pip install -e packages/schemas -e packages/data-sdk -e packages/agent-sdk -e packages/config -e packages/db -e services/data -e services/fundamentals -e services/risk -e services/paper-execution -e services/agents -e services/quant -e services/alpha -e services/enterprise_data -e apps/api", "pip install pytest pytest-asyncio"],
+ "before_each": ["PGPASSWORD=alphagasiq_test psql -h 127.0.0.1 -U alphagasiq_test -d alphagasiq_test -c \"CREATE ROLE alphagasiq_rls_test WITH LOGIN PASSWORD 'alphagasiq_rls_test' NOSUPERUSER NOBYPASSRLS; GRANT ALL PRIVILEGES ON DATABASE alphagasiq_test TO alphagasiq_rls_test; GRANT ALL PRIVILEGES ON SCHEMA public TO alphagasiq_rls_test;\""],
+ "test": "pytest {args}"
+}

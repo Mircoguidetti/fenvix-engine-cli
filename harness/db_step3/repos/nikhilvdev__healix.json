@@ -1,0 +1,8 @@
+{
+ "repo": "nikhilvdev/healix", "kind": "pytest", "wd": "",
+ "job": ".github/workflows/ci.yml test (matrix first entry: python 3.10)",
+ "services": [{"name": "postgres", "image": "postgres:16", "env": {"POSTGRES_USER": "healix", "POSTGRES_PASSWORD": "healix", "POSTGRES_DB": "healix"}, "ports": ["5432:5432"]}],
+ "env": {"HEALIX_TEST_POSTGRES_URL": "postgresql://healix:healix@localhost:5432/healix"},
+ "setup": ["uv venv --seed --python 3.10 /home/user/db3work/venvs/nikhilvdev__healix", "pip install -e '.[dev]'", "playwright install --with-deps chromium"],
+ "test": "pytest --cov {args}"
+}
