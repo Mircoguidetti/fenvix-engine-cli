@@ -27,6 +27,7 @@ if [ "$opt" = base ]; then engine=$BASE_ENGINE; else
   br=$(git -C "$engine" rev-parse --abbrev-ref HEAD)
   [ "$br" = "claude/p3-exp-$opt" ] || { echo "refused: $engine is on $br, not claude/p3-exp-$opt"; exit 2; }
 fi
+mkdir -p "$work/p1/wall" "$work/logs"
 echo "== $step $opt engine $engine @ $(git -C "$engine" log --oneline -1) $(date -u +%T)"
 cd "$here"
 case $step in
