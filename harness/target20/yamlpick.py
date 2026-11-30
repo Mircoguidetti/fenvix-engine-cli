@@ -214,7 +214,7 @@ class Repo:
                 n = json.loads(t).get("name")
             except Exception:
                 continue
-            pat = name.replace("*", ".*").replace("...", "")
+            pat = re.escape(name.replace("...", "")).replace(r"\*", ".*")
             if n and (n == name or re.fullmatch(pat, n) or p.startswith(name.strip("./") + "/")):
                 out.append(os.path.dirname(p) or ".")
         return out
