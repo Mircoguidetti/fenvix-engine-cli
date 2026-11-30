@@ -86,3 +86,12 @@ reasons per engine run. If `fenvix verify` does not accept the traces, that is r
 ## 6. Not changed
 
 No engine code changes in Part A. Harness files only under `harness/python_parallel/`.
+
+## Amendment 2026-11-30 (before any install or timed run)
+
+- Stage 1 reads workflow files with a shallow sparse `git clone` instead of `gh api`: this session's `gh api` reaches
+  only attached repositories (every call answered "GitHub access to this repository is not enabled"; first attempt
+  discarded, `pool/skips.csv` rewritten). The rule itself is unchanged: the word `pytest` in the file, none of the five
+  words in the same file, files read in name order, the first passing file is recorded.
+- Install steps time out at 30 minutes each (`install_failed:<step>:timeout`); `--collect-only` at 30 minutes.
+- Installs may run while other work runs (not timed). `S1` and every timed run wait for a quiet machine (section 1).
