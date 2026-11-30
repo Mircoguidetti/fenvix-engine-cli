@@ -108,11 +108,11 @@ search request, probe or candidate read (no data existed); none changes the deci
 
 ## Decision
 
-**KEEP READING: read 346, running 35, pain yes 13, U_R×N 26325.3, U_P×N 24085.5.**
+**KEEP READING: read 346, running 35, pain yes 13, U_R×N 26325.3, U_P×N 23739.2.**
 
 covered: GitHub Actions, tools stryker (JS/.NET/Scala), mutmut, cosmic-ray, PIT (Maven, Gradle), cargo-mutants, Infection, mutant, go-mutesting, gremlins, Mull, Muter, mutatest; not covered: other CI systems, private repositories, tools not listed.
 
-read 346, running 35, not-running 209, uncertain 102; pain yes 13, unknown 9, no 13; N 58715; U_R 0.44836 (U_R×N 26325.3), U_P 0.41021 (U_P×N 24085.5); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
+read 346, running 35, not-running 209, uncertain 102; pain yes 13, unknown 7, no 15; N 58715; U_R 0.44836 (U_R×N 26325.3), U_P 0.40431 (U_P×N 23739.2); whole frame read: no; truncated leaves: 2; incomplete leaves: 0; hand check: not passed.
 
 ## Discovery
 
@@ -164,9 +164,9 @@ Truncated leaves: `B infection filename:infection.json` size:371..371 total 1608
 - has-mutation-job 48, unresolved 8, tool-present-unlinked 87, no-mutation 202, error 1
 - running 35, configured-not-running 7, uncertain with a mutation job 6 (runs cap 4, unsupported 0)
 - duration read 35, duration pain 10
-- pain yes 13, unknown 9, no 13
+- pain yes 13, unknown 7, no 15
 
-Pain unknown reasons (a repository can have several): 300-request cap 4, another mutation job uncertain 2, candidate not hand-read 1, history not run 4, history-error 4, issues search not run 6
+Pain unknown reasons (a repository can have several): 300-request cap 4, another mutation job uncertain 2, history not run 4, history-error 4, issues search not run 4
 
 ## Per tool (running repositories)
 
@@ -202,7 +202,7 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
 
 ## Information (not pain, not counted)
 
-- complaint-only or timeout texts (hand-read `information`): 55
+- complaint-only or timeout texts (hand-read `information`): 56
   - aeterna-universe/aeterna issue:35: "- **`pr-deep.yml`** — opt-in via `deep` label. tarpaulin coverage + `cargo-mutants --in-diff origin/master`." https://github.com/aeterna-universe/aeterna/pull/35
   - arlol/drifty commit:d6ab3e59dc96512a83698b403213c05fa6845ea1: "Run mutation testing on a schedule, not on every pull request" https://github.com/ArloL/drifty/commit/d6ab3e59dc96512a83698b403213c05fa6845ea1
   - arlol/drifty issue:183: "A run costs about what a native build does and answers nothing about the commit in front of it" https://github.com/ArloL/drifty/pull/183
@@ -258,6 +258,7 @@ Pain unknown reasons (a repository can have several): 300-request cap 4, another
   - seazn-club/seazn.club.engine issue:5: "`stryker-timeouts.json`: regenerated from the sizing test's own hint (1.5 × measured wall). **core-3 goes 18 → 93 minutes**" https://github.com/seazn-club/seazn.club.engine/pull/5
   - seazn-club/seazn.club.engine issue:9: "**`stryker-timeouts.json`, core-2**: 183 → **282**, computed as ceil(1.5 × 11,270 / 60), within the 10 to 300 bounds." https://github.com/seazn-club/seazn.club.engine/pull/9
   - teran/mcp-forgejo commit:155be6da719ced8cfc7470d968c54ff8dcc35baf: "baseline suite time, capping reported mutant coverage near 30-35% on this" https://github.com/teran/mcp-forgejo/commit/155be6da719ced8cfc7470d968c54ff8dcc35baf
+  - variamosple/variamosadmin issue:154: "The mutation run itself was not launched (it is long); the scheduled Mutation Testing workflow will run it on `main`." https://github.com/variamosple/VariaMosAdmin/pull/154
 - narrowing changes whose text mentions a timeout: 1
   - Halildeu/platform-web 940c4c4
 - configured-not-running: 7
@@ -279,7 +280,7 @@ samples: pain-yes 13, running 20, not-running 10, tool-present-unlinked 10, reje
 - running: AndreasLohr/mailgun-dotnet, Gusto/baerly-storage, JoaoPucci/ani-gui, Lex-Studios/Stellar-Spend, RoRoche/kstreamsmatchers, SafeVixAI/SafeVixAI, SuarezPM/kitty-code, adfree-app/adfree, aeterna-universe/aeterna, codeigniter4/shield, drmrd/vernacular, erenmeren/alice, ext-sakamoro/ALICE-Zip, lucasreali/hive, manji-0/rdra-ish-dsl, psyHFM/Staff-Engagement-POC, rbeezley/myk9-platform, sandreialexandru/Smart-Heating-Control, ttu/emergency-supply-tracker, variamosple/VariaMosAdmin
 - not-running: Assyauq26/Gheverhan, Ban-NUE/InformationHeritageGallery, Texarkanine/jekyll-mermaid-prebuild, alexhumphreys/canonical-log, braintrustdata/braintrust-sdk-java, chawdamrunal/runner-lab, dwp/ms-atw-claim, ethanasm/vacation-price-tracker, franBec/springboot-demo-projects, jentic/jentic-one
 - tool-present-unlinked: Canhada-Labs/ceo-orchestration, Raftersecurity/rafter-secrets, TOOleksandr-0101/TeleBlast, TrillionniumFoundation/HeptaKernel, aspectflow/reyta-transfer-protocol, assertpy/assertpy, deniskorbakov/skeleton-php-docker, khedma-sy/khedmah-digital-v1, noam0127/beagu-index, qcom-toolbox/Banana-OS
-- rejected: eventjet/eventjet-json|issue:81, michahoiting/rust-forth-vm|issue:155, michahoiting/rust-forth-vm|issue:182, michahoiting/rust-forth-vm|issue:82, nao1215/block|issue:112, rasuvaeff/understudy-testo|issue:26, saiichihashimoto/zeplo-sdk|issue:24, yegor256/xembly|issue:254, yegor256/xembly|issue:385, zafnok/shuyi-engine|issue:523
+- rejected: eventjet/eventjet-json|issue:58, michahoiting/rust-forth-vm|issue:136, michahoiting/rust-forth-vm|issue:162, michahoiting/rust-forth-vm|issue:170, michahoiting/rust-forth-vm|issue:182, psyhfm/staff-engagement-poc|issue:30, ryusoh/networking|issue:89, vadymk95/template-spa-pwa|issue:80, variamosple/variamosadmin|issue:118, yegor256/xembly|issue:225
 
 ## Budget
 
