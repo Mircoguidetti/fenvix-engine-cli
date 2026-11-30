@@ -4,6 +4,7 @@
 // (vitest, jest, tinypool, ...) are infrastructure and are not recorded, like
 // the pytest/detpy frames in the Python shell.
 const path = require('node:path');
+const PHASES = require('./phases').C; // P2 Phase B counters (written only with DETJS_PHASES=1)
 
 const SHELL_DIR = path.resolve(__dirname) + path.sep; // node/src/
 const INFRA = /[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?(?:vitest|@vitest|vite|vite-node|tinypool|playwright|playwright-core|@playwright|tinyspy|jest-[a-z0-9-]+|@jest|jest|expect|babel-jest|ts-jest|@swc|source-map-support|pretty-format|mocha|tap|@tapjs|tap-parser|tap-yaml|tcompare|async-hook-domain|ava|@ava|emittery|p-map|currently-unhandled|jasmine|jasmine-core|@jasminejs|uvu|sade|kleur)[\\/]/;
@@ -43,6 +44,7 @@ const FRAME = /^\s*at (?:.*? \()?(.+?):(\d+):\d+\)?$/;
 
 /** Source-mapped site for a stack, from the realm's formatted stack (slow path). */
 function resolveFormatted() {
+  PHASES.site_formatted++;
   const E = realmError || Error;
   const prevLimit = E.stackTraceLimit;
   E.stackTraceLimit = 30;
@@ -73,6 +75,113 @@ function resolveFormatted() {
 
 const structured = (_e, cs) => cs;
 
+// P2 D7 = B (founder decision 2026-11-28): the source line of a frame of a module that Vite's module runner evaluated
+// (Vitest), from that module's own source map in the runner's graph (Vitest's worker state `evaluatedModules`, the map
+// Vite's own stack interceptor uses), not through whatever Error.prepareStackTrace the project installed: a setup file
+// that loads ts-node replaces Vite's interceptor with @cspotcode/source-map-support, which has no map for such a module
+// unless an earlier formatting happened to warm its cache (alakajam; node/test/p2-c6-site-map.test.js).
+// Returns { file, line } (absolute file, 1-based line) or undefined when the frame is not such a module's.
+const VITE_MAPS = new WeakMap(); // Vite DecodedMap -> node:module SourceMap
+const PCT = /(?:%[0-9a-f]{2})+/gi;
+// Per module file, the last code (with its inline source map) a node of the runner's graph carried: Vitest's mocker gives
+// a mocked module's node the mock's meta (no code, no map) on the same node vi.importActual evaluated the actual code on,
+// so when the mock's fetch comes last the node no longer carries the map of the code that runs (codex-multi-auth;
+// node/test/p2-c6-vite-map.test.js). Kept from the moment the runner sets the node's meta (watchViteModules).
+const MAP_MARK = 'sourceMappingURL=data:application/json';
+const VITE_CODE = new Map(); // file -> { code, sm: node:module SourceMap | null | undefined (not parsed yet) }
+const WATCHED = new WeakSet(); // EvaluatedModules graphs and their nodes already watched
+function keepCode(node, meta) {
+  if (meta && typeof meta.code === 'string' && meta.code.includes(MAP_MARK)) {
+    const f = node.file || meta.file || node.id;
+    if (typeof f === 'string' && f) VITE_CODE.set(f, { code: meta.code, sm: undefined });
+  }
+}
+function watchNode(node) {
+  if (!node || typeof node !== 'object' || WATCHED.has(node)) return;
+  WATCHED.add(node);
+  let meta = node.meta;
+  keepCode(node, meta);
+  try {
+    Object.defineProperty(node, 'meta', {
+      configurable: true, enumerable: true,
+      get() { return meta; },
+      set(v) { meta = v; keepCode(node, v); },
+    });
+  } catch { /* a frozen node: its current code is kept */ }
+}
+/** Watch the module graph of Vitest's worker state (called once per worker, before test files are imported). */
+function watchViteModules() {
+  const st = globalThis.__vitest_worker__;
+  const em = st && st.evaluatedModules;
+  const m = em && em.idToModuleMap;
+  if (!m || typeof m.set !== 'function' || WATCHED.has(em)) return;
+  WATCHED.add(em);
+  for (const n of m.values()) watchNode(n);
+  const set = m.set;
+  m.set = function setWatched(k, v) { watchNode(v); return set.call(this, k, v); };
+}
+/** The source map of the last code with one that a node of `file` carried (keepCode), parsed once. */
+function keptMap(file) {
+  const k = VITE_CODE.get(file);
+  if (!k) return null;
+  if (k.sm === undefined) {
+    k.sm = null;
+    const i = k.code.lastIndexOf(MAP_MARK);
+    const m = /^sourceMappingURL=data:application\/json[^,]*base64,([A-Za-z0-9+/=]+)/.exec(k.code.slice(i));
+    if (m) { try { k.sm = new (require('node:module').SourceMap)(JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'))); } catch { k.sm = null; } }
+  }
+  return k.sm;
+}
+function viteSource(cs) {
+  const st = globalThis.__vitest_worker__;
+  const em = st && st.evaluatedModules;
+  if (!em || typeof em.getModuleSourceMapById !== 'function') return undefined;
+  const name = cs.getFileName && cs.getFileName();
+  if (!name) return undefined;
+  // Vite's decodeSourceURL: only percent-encoded whitespace is decoded
+  const id = name.replace(PCT, (m) => { try { const d = decodeURIComponent(m); return /^\s+$/.test(d) ? d : m; } catch { return m; } });
+  let dm = null;
+  try { dm = em.getModuleSourceMapById(id); } catch { dm = null; }
+  let sm = null;
+  let base = id;
+  if (dm && dm.map) {
+    sm = VITE_MAPS.get(dm);
+    if (!sm) {
+      try { sm = new (require('node:module').SourceMap)(dm.map); } catch { return undefined; }
+      VITE_MAPS.set(dm, sm);
+    }
+    base = dm.url || id;
+  } else {
+    // the node no longer carries a map (a mocked module's node): the map of the code it carried when it was evaluated
+    sm = keptMap(id);
+    if (!sm) return undefined;
+  }
+  const line = cs.getLineNumber(); const col = cs.getColumnNumber();
+  if (!line || !col) return undefined;
+  let e;
+  try { e = sm.findEntry(line - 1, col - 1); } catch { return undefined; }
+  if (!e || typeof e.originalLine !== 'number' || !e.originalSource) return undefined;
+  // findEntry gives the nearest entry at or before the position, also on an earlier generated line; Vite's lookup
+  // gives none when the line has no entry at or before the column: the decision is then resolveFormatted's (D12 R1)
+  if (e.generatedLine !== line - 1 || e.generatedColumn > col - 1) return undefined;
+  let src = e.originalSource;
+  if (src.startsWith('file://')) { try { src = require('node:url').fileURLToPath(src); } catch { return undefined; } }
+  if (!path.isAbsolute(src)) src = path.resolve(path.dirname(base), src);
+  return { file: src, line: e.originalLine + 1 };
+}
+
+/** The site of a frame of a Vite-evaluated module (viteSource), with resolveFormatted's checks; undefined: not one. */
+function viteSite(cs) {
+  const m = viteSource(cs);
+  if (!m) return undefined;
+  const f = m.file;
+  if (RUNNER_INTERNAL.test(f)) return null;
+  // a mapped path that resolveFormatted would skip: leave the decision to it
+  if (f.startsWith('node:') || f.startsWith('internal/') || f.startsWith(SHELL_DIR) || !f.includes('/')) return undefined;
+  if (INFRA.test(f)) return null;
+  return `${normPath(f)}:${m.line}`;
+}
+
 // Jest words a "module not found" error by listing the siblings of the missing file with `glob` (jest-resolve's
 // findSiblingsWithFileExtension): a package's optional `require` (ws -> bufferutil) then makes glob stat files in the
 // test window. That is the runner's own work (the cache capture already says so), not the test's.
@@ -84,6 +193,7 @@ function runnerLookup() {
   E.prepareStackTrace = structured;
   E.stackTraceLimit = 40;
   const holder = {};
+  PHASES.stack_captures++;
   try {
     E.captureStackTrace(holder, runnerLookup);
     return Array.isArray(holder.stack) && holder.stack.some((cs) => (cs.getFunctionName && cs.getFunctionName()) === 'findSiblingsWithFileExtension');
@@ -114,8 +224,9 @@ function rawFile(cs) {
  */
 function resolve() {
   // undefined = no decision within the captured frames; null = infrastructure.
+  PHASES.resolve_calls++;
   let site = resolveDepth(8);
-  if (site === undefined) site = resolveDepth(30);
+  if (site === undefined) { PHASES.stack_deep++; site = resolveDepth(30); }
   return site === undefined ? '<node>' : site;
 }
 
@@ -129,6 +240,7 @@ function resolveDepth(depth) {
   E.prepareStackTrace = structured;
   E.stackTraceLimit = depth;
   const holder = {};
+  PHASES.stack_captures++;
   try {
     E.captureStackTrace(holder, resolveDepth);
     // eslint-disable-next-line no-unused-expressions
@@ -148,7 +260,8 @@ function resolveDepth(depth) {
     const key = `${f}:${cs.getLineNumber()}:${cs.getColumnNumber()}`;
     let site = CACHE.get(key);
     if (site === undefined) {
-      site = resolveFormatted();
+      site = viteSite(cs);
+      if (site === undefined) site = resolveFormatted();
       if (CACHE.size < CACHE_MAX) CACHE.set(key, site);
     }
     return site;
@@ -176,6 +289,7 @@ function runnerInitiatedAt(limit) {
   E.prepareStackTrace = structured;
   E.stackTraceLimit = limit;
   const holder = {};
+  PHASES.stack_runner++;
   try {
     E.captureStackTrace(holder, runnerInitiated);
     // eslint-disable-next-line no-unused-expressions
@@ -201,4 +315,4 @@ function runnerInitiatedAt(limit) {
   return files.length >= limit ? null : false;
 }
 
-module.exports = { resolve, normPath, setRoot, setRealmError, SHELL_DIR, INFRA, runnerInitiated };
+module.exports = { resolve, watchViteModules, normPath, setRoot, setRealmError, SHELL_DIR, INFRA, runnerInitiated };
