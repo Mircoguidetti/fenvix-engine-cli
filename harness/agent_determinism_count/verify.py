@@ -34,7 +34,9 @@ def _norm(x):
 def check_rows(res: Path) -> list[str]:
     errs = []
     rows = {r["idx"]: r for r in report._jsonl(res / "rows.jsonl")}
-    cands = {c["idx"]: c for c in report._jsonl(res / "candidates.jsonl.gz")}
+    # the full file when present (workflow artifact), else the records each chunk committed, as report.load does
+    cfile = res / "candidates.jsonl.gz" if (res / "candidates.jsonl.gz").exists() else res / "cands_read.jsonl.gz"
+    cands = {c["idx"]: c for c in report._jsonl(cfile)}
     seen = set()
     last_raw = {}  # a candidate read again after a killed job: its last raw record matches its kept row
     for raw in sorted((res / "raw").glob("*.jsonl.gz")) if (res / "raw").exists() else []:
@@ -62,8 +64,10 @@ def check_rows(res: Path) -> list[str]:
     for idx in rows:
         if idx not in seen:
             errs.append(f"row idx {idx}: no raw responses")
+    import chunk as CH
+    # every search record file (session, frozen workflow file, per-chunk gzip parts: CHANGES.md item 24)
+    recs = {(r["repo"].lower(), r["at"]): r for f in CH.search_files(res) for r in report._jsonl(f)}
     for sfx in ("", "_wf"):
-        recs = {(r["repo"].lower(), r["at"]): r for r in report._jsonl(res / f"texts_search{sfx}.jsonl")}
         d = res / f"texts_raw{sfx}"
         for raw in sorted(d.glob("*.jsonl.gz")) if d.exists() else []:
             for rr in report._jsonl(raw):

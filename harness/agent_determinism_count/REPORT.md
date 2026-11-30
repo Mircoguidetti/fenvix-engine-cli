@@ -1,4 +1,4 @@
-NOT DONE
+DONE
 
 # Agent-determinism count: agent repositories with agent-test non-determinism pain
 
@@ -219,19 +219,19 @@ Printed by `report.py` from the committed raw rows; `verify.py` re-derives every
 
 ## Decision
 
-**IN PROGRESS: 5892 read, pain yes 51 (rate 0.0087); projected over the candidate pool 1662.4 (95% 1131.8 to upper 22934.6).**
+**CONTINUE: 51 agent repositories with agent-test non-determinism pain.**
 
-P 51<!--P--> (recording 8<!--P_recording-->, text 43<!--P_text-->); P without the repositories whose only libraries are langchain*/llama-index*/llamaindex: 46<!--P_no_retrieval--> (information; the decision uses P).
+P 51<!--P--> (recording 7<!--P_recording-->, text 44<!--P_text-->); P without the repositories whose only libraries are langchain*/llama-index*/llamaindex: 47<!--P_no_retrieval--> (information; the decision uses P).
 
-read 5892<!--read-->, members 541<!--members-->, pain yes 51<!--yes-->, unknown 296<!--unknown-->, no 194<!--no-->, uncertain 286<!--uncertain-->; bounds S1 1.0<!--B_S1-->, S2 2943332.8<!--B_S2-->, S3 undefined; hand check: not passed.
+read 6026<!--read-->, members 554<!--members-->, pain yes 51<!--yes-->, unknown 302<!--unknown-->, no 201<!--no-->, uncertain 294<!--uncertain-->; bounds S1 1.0<!--B_S1-->, S2 2935191.7<!--B_S2-->, S3 undefined; hand check: pass.
 
-S3 by pool (a check, not a rule; coordinator 2026-11-26 19:10Z): old-pool read 1767<!--S3_old_read-->, pain yes 19<!--S3_old_yes--> (95% 0.0069 to 0.0167); new-pool (the S3 extension) read 1025<!--S3_new_read-->, pain yes 3<!--S3_new_yes--> (95% 0.0010 to 0.0086). The intervals overlap.
+S3 by pool (a check, not a rule; coordinator 2026-11-26 19:10Z): old-pool read 1807<!--S3_old_read-->, pain yes 20<!--S3_old_yes--> (95% 0.0072 to 0.0170); new-pool (the S3 extension) read 1054<!--S3_new_read-->, pain yes 2<!--S3_new_yes--> (95% 0.0005 to 0.0069). **The two intervals do not overlap: the S3 rate differs by pool, read the projection with care.**
 
 | stratum | candidates | N_s | read | A_s | U_s | B_s | how |
 |---|---|---|---|---|---|---|---|
 | S1 | 12<!--cand_S1--> | 12<!--N_S1--> | 6<!--read_S1--> | 1<!--A_S1--> | 0.56351 | 1.0<!--B_S1--> | count |
-| S2 | 113511<!--cand_S2--> | 26212230<!--N_S2--> | 3094<!--read_S2--> | 313<!--A_S2--> | 0.11229 | 2943332.8<!--B_S2--> | wilson |
-| S3 | 80478<!--cand_S3--> | 10478336<!--N_S3--> | 2792<!--read_S3--> | 319<!--A_S3--> | 0.12659 | undefined | undefined |
+| S2 | 113511<!--cand_S2--> | 26212230<!--N_S2--> | 3159<!--read_S2--> | 319<!--A_S2--> | 0.11198 | 2935191.7<!--B_S2--> | wilson |
+| S3 | 80478<!--cand_S3--> | 10478336<!--N_S3--> | 2861<!--read_S3--> | 327<!--A_S3--> | 0.12648 | undefined | undefined |
 
 covered: GitHub Actions, public repositories, libraries ag2, agno, autogen-agentchat, autogen-core, autogen-ext, claude-agent-sdk, crewai, crewai-tools, dspy, dspy-ai, google-adk, haystack-ai, langchain, langgraph, llama-index, openai-agents, phidata, pyautogen, pydantic-ai, pydantic-ai-slim, semantic-kernel, smolagents, strands-agents, langchain-*, langgraph-*, llama-index-* (PyPI); @anthropic-ai/claude-agent-sdk, @mastra/core, @openai/agents, ai, langchain, llamaindex, @langchain/*, @ai-sdk/*, @llamaindex/* (npm), pain visible to code, issue and commit search; not covered: private repositories, other CI systems, pain never written down, pain written in words outside the discovery queries (the frame is pain-first: a DROP bounds the frame, not the population), libraries and hosts not listed, texts in languages other than English, shapes dropped after the probe.
 
@@ -249,6 +249,9 @@ Not covered in detail: unfinished `committer-date:>=2024-01-01 "api costs" test 
 - Reading gap 2026-11-26T22:38:33Z-2026-11-26T22:51:13Z: run 45894243468 read chunk 12 (21:31-22:38Z) but could not push it: results/texts_search_wf.jsonl had reached 106.92 MB, over GitHub's 100 MB file limit, so the 22:31Z checkpoint and all 8 tries of the final commit were refused. The results are in artifact agent-determinism-count-results-45894243468, not in git. Run 45899018197 then began redoing chunk 12 on the same code and was cancelled at 22:51Z; run 45907000824 (fix a3b2dd4d4: search records in per-chunk gzip parts, CHANGES.md item 24) reads chunk 12 again. Lost: chunk 12's 67 minutes of reading, now repeated.
 - Pause 2026-11-27T05:38Z until RESUME (coordinator, founder decision on credits; planned resume 2026-12-01 09:00Z): chunk 17 (run 45929444538) finished and chunk 18 (run 45935380926, started 05:34Z) runs to its end; no further chunk is queued and the chunk 17-18 hand reads wait for RESUME. HARD_STOP 2026-12-14 12:00Z and the decision line are unchanged.
 - Reading gap 2026-11-27T06:41Z-2026-11-27T21:42Z: pause ordered by the coordinator at 05:38Z (founder decision on credits), lifted by RESUME; chunk 18 ran to its end, nothing was queued
+- Stop (2026-11-30): pain yes reached 50 with the chunk 43 second reads (acdp-playground) and the chunk 45 rows; chunks 44-45 were then completed (first and second reads) and the AC4 hand check ran on rows of chunks 1-45. Chunk 46 had been queued before the 2026-11-28 pause and could not be cancelled read-only; its 150 rows are in the read totals but their texts were not hand-read, so none of its members can be pain yes from text (none has a recording yes).
+- Pause gap 2026-11-28 ~09:30Z to 2026-11-30 11:00Z (founder's credit pause, coordinator PAUSE/RESUME); no reading during it.
+- AC4 caveats (information, the decision uses P as defined): rock-solid-sites/ASES and ajhochy/Rhythm count as recording yes from fixtures inside a copied opencode source tree (fork/opencode-src, apps/opencode_fork), which the definition does not exclude; New-user0/orbit is an opencode-derived monorepo. Several text yes are the same upstream commit in non-fork copies: deer-flow (mir-zjy/deer-flow-zjy, pantuwongn/deer-flow-study-old, ordinarytroung/solanna-agent, shaohua-code/sh-deer-flow) and paseo (TED-H-com/bat-cowork, edihasaj/stroll share commit 5fb6e0e). Counting each upstream project once and dropping the two copied-opencode recordings would give 51 - 3 - 1 - 2 = 45.
 
 ## Timing and probes
 
@@ -781,20 +784,20 @@ Zero-count bound for the planned reads (assumes no uncertain or unknown rows): 3
 | stratum | candidates | truncated leaves | incomplete leaves | unread hits | excluded | read | member | no-agent-lib | no-ci-tests | uncertain | yes (recording / text) | unknown | no |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S1 | 12 | 0 | 0 | 0 | 6<!--excl_S1--> | 6 | 2<!--member_S1--> | 3<!--nolib_S1--> | 1<!--noci_S1--> | 0<!--unc_S1--> | 1<!--yes_S1--> (1 / 0) | 0<!--unk_S1--> | 1<!--no_S1--> |
-| S2 | 113511 | 365 | 0 | 26098719 | 504<!--excl_S2--> | 3094 | 320<!--member_S2--> | 2533<!--nolib_S2--> | 148<!--noci_S2--> | 93<!--unc_S2--> | 28<!--yes_S2--> (7 / 21) | 192<!--unk_S2--> | 100<!--no_S2--> |
-| S3 | 80478 | 96 | 12 | 10397858 | 138<!--excl_S3--> | 2792 | 219<!--member_S3--> | 2092<!--nolib_S3--> | 288<!--noci_S3--> | 193<!--unc_S3--> | 22<!--yes_S3--> (0 / 22) | 104<!--unk_S3--> | 93<!--no_S3--> |
+| S2 | 113511 | 365 | 0 | 26098719 | 514<!--excl_S2--> | 3159 | 328<!--member_S2--> | 2587<!--nolib_S2--> | 150<!--noci_S2--> | 94<!--unc_S2--> | 28<!--yes_S2--> (6 / 22) | 197<!--unk_S2--> | 103<!--no_S2--> |
+| S3 | 80478 | 96 | 12 | 10397858 | 144<!--excl_S3--> | 2861 | 224<!--member_S3--> | 2141<!--nolib_S3--> | 296<!--noci_S3--> | 200<!--unc_S3--> | 22<!--yes_S3--> (0 / 22) | 105<!--unk_S3--> | 97<!--no_S3--> |
 
 capped-query (first 1,000 read, rest added to N_s): `committer-date:>=2024-01-01 "non deterministic" anthropic test`; `committer-date:>=2024-01-01 "non deterministic" claude test`; `committer-date:>=2024-01-01 "non-deterministic" anthropic test`; `committer-date:>=2024-01-01 "non-deterministic" claude test`; `committer-date:>=2024-01-01 flakiness agent test`; `committer-date:>=2024-01-01 flakiness anthropic test`; `committer-date:>=2024-01-01 flakiness claude test`; `committer-date:>=2024-01-01 flakiness eval test`; `committer-date:>=2024-01-01 flakiness llm test`; `committer-date:>=2024-01-01 flakiness openai test`; `committer-date:>=2024-01-01 flakiness prompt test`; `committer-date:>=2024-01-01 flaky agent test`; `committer-date:>=2024-01-01 flaky anthropic test`; `committer-date:>=2024-01-01 flaky claude test`; `committer-date:>=2024-01-01 flaky eval test`; `committer-date:>=2024-01-01 flaky llm test`; `committer-date:>=2024-01-01 flaky openai test`; `committer-date:>=2024-01-01 flaky prompt test`; `committer-date:>=2024-01-01 intermittent agent test`; `committer-date:>=2024-01-01 intermittent anthropic test`; `committer-date:>=2024-01-01 intermittent claude test`; `committer-date:>=2024-01-01 intermittent prompt test`; `committer-date:>=2024-01-01 retry anthropic test`; `committer-date:>=2024-01-01 retry claude test`; `committer-date:>=2024-01-01 retry eval test`; `committer-date:>=2024-01-01 retry gemini test`; `committer-date:>=2024-01-01 retry gpt test`; `committer-date:>=2024-01-01 retry llm test`; `committer-date:>=2024-01-01 retry openai test`; `committer-date:>=2024-01-01 retry prompt test`; `committer-date:>=2024-01-01 unstable agent test`; `committer-date:>=2024-01-01 unstable anthropic test`; `committer-date:>=2024-01-01 unstable claude test`; `committer-date:>=2024-01-01 xfail anthropic test`; `committer-date:>=2024-01-01 xfail claude test`; `is:public created:>=2024-01-01 "api costs" test (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "expensive tests" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "live llm" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "llm tests" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "mock llm" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "mock the llm" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "non deterministic" agent test`; `is:public created:>=2024-01-01 "non deterministic" claude test`; `is:public created:>=2024-01-01 "non deterministic" eval test`; `is:public created:>=2024-01-01 "non deterministic" gemini test`; `is:public created:>=2024-01-01 "non deterministic" llm test`; `is:public created:>=2024-01-01 "non deterministic" openai test`; `is:public created:>=2024-01-01 "non deterministic" prompt test`; `is:public created:>=2024-01-01 "non-deterministic" agent test`; `is:public created:>=2024-01-01 "non-deterministic" claude test`; `is:public created:>=2024-01-01 "non-deterministic" eval test`; `is:public created:>=2024-01-01 "non-deterministic" gemini test`; `is:public created:>=2024-01-01 "non-deterministic" llm test`; `is:public created:>=2024-01-01 "non-deterministic" openai test`; `is:public created:>=2024-01-01 "non-deterministic" prompt test`; `is:public created:>=2024-01-01 "real llm" test (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "skip llm" (llm OR openai OR agent)`; `is:public created:>=2024-01-01 "token cost" test (llm OR openai OR agent)`; `is:public created:>=2024-01-01 flakiness agent test`; `is:public created:>=2024-01-01 flakiness claude test`; `is:public created:>=2024-01-01 flakiness eval test`; `is:public created:>=2024-01-01 flakiness llm test`; `is:public created:>=2024-01-01 flakiness prompt test`; `is:public created:>=2024-01-01 flaky "ai sdk" test`; `is:public created:>=2024-01-01 flaky "model output" test`; `is:public created:>=2024-01-01 flaky agent test`; `is:public created:>=2024-01-01 flaky anthropic test`; `is:public created:>=2024-01-01 flaky claude test`; `is:public created:>=2024-01-01 flaky eval test`; `is:public created:>=2024-01-01 flaky gemini test`; `is:public created:>=2024-01-01 flaky gpt test`; `is:public created:>=2024-01-01 flaky langchain test`; `is:public created:>=2024-01-01 flaky llm test`; `is:public created:>=2024-01-01 flaky openai test`; `is:public created:>=2024-01-01 flaky prompt test`; `is:public created:>=2024-01-01 intermittent agent test`; `is:public created:>=2024-01-01 intermittent anthropic test`; `is:public created:>=2024-01-01 intermittent claude test`; `is:public created:>=2024-01-01 intermittent eval test`; `is:public created:>=2024-01-01 intermittent gpt test`; `is:public created:>=2024-01-01 intermittent llm test`; `is:public created:>=2024-01-01 intermittent openai test`; `is:public created:>=2024-01-01 intermittent prompt test`; `is:public created:>=2024-01-01 nondeterministic agent test`; `is:public created:>=2024-01-01 nondeterministic claude test`; `is:public created:>=2024-01-01 nondeterministic prompt test`; `is:public created:>=2024-01-01 rerun "ai sdk" test`; `is:public created:>=2024-01-01 rerun "model output" test`; `is:public created:>=2024-01-01 rerun agent test`; `is:public created:>=2024-01-01 rerun anthropic test`; `is:public created:>=2024-01-01 rerun claude test`; `is:public created:>=2024-01-01 rerun eval test`; `is:public created:>=2024-01-01 rerun gemini test`; `is:public created:>=2024-01-01 rerun gpt test`; `is:public created:>=2024-01-01 rerun llm test`; `is:public created:>=2024-01-01 rerun openai test`; `is:public created:>=2024-01-01 rerun prompt test`; `is:public created:>=2024-01-01 retry "ai sdk" test`; `is:public created:>=2024-01-01 retry "model output" test`; `is:public created:>=2024-01-01 retry agent test`; `is:public created:>=2024-01-01 retry anthropic test`; `is:public created:>=2024-01-01 retry claude test`; `is:public created:>=2024-01-01 retry eval test`; `is:public created:>=2024-01-01 retry gemini test`; `is:public created:>=2024-01-01 retry gpt test`; `is:public created:>=2024-01-01 retry langchain test`; `is:public created:>=2024-01-01 retry langgraph test`; `is:public created:>=2024-01-01 retry llm test`; `is:public created:>=2024-01-01 retry openai test`; `is:public created:>=2024-01-01 retry prompt test`; `is:public created:>=2024-01-01 unstable agent test`; `is:public created:>=2024-01-01 unstable anthropic test`; `is:public created:>=2024-01-01 unstable claude test`; `is:public created:>=2024-01-01 unstable eval test`; `is:public created:>=2024-01-01 unstable gemini test`; `is:public created:>=2024-01-01 unstable gpt test`; `is:public created:>=2024-01-01 unstable llm test`; `is:public created:>=2024-01-01 unstable openai test`; `is:public created:>=2024-01-01 unstable prompt test`; `is:public created:>=2024-01-01 xfail agent test`; `is:public created:>=2024-01-01 xfail claude test`; `is:public created:>=2024-01-01 xfail prompt test`
 
 ## Reading statistics
 
 - requests per candidate: median 4, p90 25, max 300
-- text candidates per member without a recording: median 52, p90 274, max 1118
-- texts first-read per hour: 310.5
+- text candidates per member without a recording: median 51, p90 274, max 1118
+- texts first-read per hour: 153.5
 - search requests per member observed: median 12, p90 12, max 12
 - X-RateLimit-Remaining observed (last chunk): {}
 
-Pain unknown reasons (a member can have several): comments-incomplete 4, not-read 13, recording-capped 13, recording-unread 2, request-cap 4, text-cap 270, text-capped 188, tree-truncated 1, unclear 22
+Pain unknown reasons (a member can have several): comments-incomplete 4, not-read 14, recording-capped 13, recording-handcheck-failed 1, recording-unread 2, request-cap 4, text-cap 277, text-capped 193, texts-missing 1, tree-truncated 1, unclear 24
 
 ## Per agent library
 
@@ -802,71 +805,74 @@ Pain unknown reasons (a member can have several): comments-incomplete 4, not-rea
 |---|---|---|---|---|---|---|
 | @ai-sdk/alibaba | 4 | 4 | 0 | 0 | 2 | 1 |
 | @ai-sdk/amazon-bedrock | 16 | 16 | 0 | 0 | 3 | 11 |
-| @ai-sdk/anthropic | 47 | 46 | 2 | 0 | 6 | 30 |
+| @ai-sdk/anthropic | 49 | 48 | 2 | 0 | 6 | 32 |
 | @ai-sdk/azure | 11 | 11 | 0 | 0 | 3 | 7 |
-| @ai-sdk/cerebras | 4 | 4 | 0 | 0 | 2 | 1 |
+| @ai-sdk/cerebras | 5 | 5 | 0 | 0 | 2 | 2 |
 | @ai-sdk/cohere | 6 | 6 | 0 | 0 | 3 | 2 |
 | @ai-sdk/deepinfra | 4 | 4 | 0 | 0 | 2 | 1 |
-| @ai-sdk/deepseek | 4 | 4 | 0 | 0 | 1 | 1 |
+| @ai-sdk/deepseek | 5 | 5 | 0 | 0 | 1 | 2 |
 | @ai-sdk/devtools | 2 | 2 | 0 | 0 | 0 | 2 |
 | @ai-sdk/fireworks | 2 | 2 | 0 | 0 | 0 | 1 |
 | @ai-sdk/gateway | 9 | 9 | 0 | 0 | 3 | 5 |
-| @ai-sdk/google | 34 | 34 | 0 | 0 | 6 | 22 |
+| @ai-sdk/google | 35 | 35 | 0 | 0 | 6 | 21 |
 | @ai-sdk/google-vertex | 12 | 12 | 0 | 0 | 5 | 5 |
-| @ai-sdk/groq | 8 | 8 | 0 | 0 | 2 | 4 |
+| @ai-sdk/groq | 9 | 9 | 0 | 0 | 2 | 4 |
 | @ai-sdk/harness | 2 | 2 | 0 | 0 | 0 | 2 |
 | @ai-sdk/harness-claude-code | 2 | 2 | 0 | 0 | 0 | 2 |
 | @ai-sdk/harness-codex | 1 | 1 | 0 | 0 | 0 | 1 |
 | @ai-sdk/harness-opencode | 2 | 2 | 0 | 0 | 0 | 2 |
 | @ai-sdk/huggingface | 1 | 1 | 0 | 0 | 0 | 0 |
-| @ai-sdk/mcp | 8 | 8 | 1 | 0 | 1 | 6 |
+| @ai-sdk/mcp | 9 | 9 | 1 | 0 | 1 | 7 |
 | @ai-sdk/mistral | 9 | 9 | 0 | 0 | 2 | 6 |
 | @ai-sdk/moonshotai | 1 | 1 | 0 | 0 | 0 | 0 |
-| @ai-sdk/openai | 63 | 62 | 2 | 0 | 9 | 40 |
+| @ai-sdk/openai | 64 | 63 | 2 | 0 | 9 | 41 |
 | @ai-sdk/openai-compatible | 36 | 32 | 5 | 0 | 5 | 27 |
 | @ai-sdk/otel | 5 | 5 | 0 | 0 | 0 | 5 |
 | @ai-sdk/perplexity | 5 | 5 | 0 | 0 | 3 | 1 |
 | @ai-sdk/provider | 17 | 14 | 5 | 0 | 3 | 13 |
-| @ai-sdk/provider-utils | 18 | 18 | 2 | 0 | 5 | 12 |
-| @ai-sdk/react | 37 | 37 | 0 | 0 | 3 | 28 |
+| @ai-sdk/provider-utils | 19 | 19 | 2 | 0 | 5 | 13 |
+| @ai-sdk/react | 39 | 39 | 0 | 0 | 3 | 30 |
 | @ai-sdk/replicate | 1 | 1 | 0 | 0 | 0 | 0 |
-| @ai-sdk/svelte | 1 | 1 | 0 | 0 | 0 | 1 |
+| @ai-sdk/svelte | 1 | 1 | 0 | 0 | 0 | 0 |
 | @ai-sdk/togetherai | 5 | 4 | 1 | 0 | 2 | 1 |
+| @ai-sdk/typesafe-ai | 1 | 1 | 0 | 0 | 0 | 1 |
 | @ai-sdk/vercel | 5 | 5 | 0 | 0 | 3 | 1 |
 | @ai-sdk/vue | 1 | 1 | 0 | 0 | 0 | 1 |
 | @ai-sdk/workflow | 1 | 1 | 0 | 0 | 0 | 1 |
 | @ai-sdk/xai | 14 | 14 | 0 | 0 | 3 | 9 |
-| @anthropic-ai/claude-agent-sdk | 53 | 49 | 10 | 0 | 6 | 42 |
-| @langchain/anthropic | 14 | 12 | 2 | 1 | 0 | 10 |
-| @langchain/aws | 4 | 3 | 1 | 0 | 0 | 3 |
+| @anthropic-ai/claude-agent-sdk | 55 | 51 | 10 | 0 | 6 | 44 |
+| @langchain/anthropic | 16 | 14 | 2 | 1 | 0 | 12 |
+| @langchain/aws | 5 | 4 | 1 | 0 | 0 | 4 |
 | @langchain/baidu-qianfan | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/classic | 4 | 4 | 0 | 0 | 0 | 3 |
 | @langchain/cloudflare | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/cohere | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/community | 6 | 6 | 0 | 0 | 0 | 5 |
-| @langchain/core | 46 | 45 | 13 | 1 | 5 | 27 |
+| @langchain/core | 48 | 47 | 13 | 1 | 5 | 29 |
 | @langchain/deepseek | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/exa | 3 | 3 | 0 | 0 | 0 | 3 |
-| @langchain/google | 1 | 1 | 0 | 0 | 0 | 1 |
+| @langchain/google | 2 | 2 | 0 | 0 | 0 | 2 |
 | @langchain/google-genai | 9 | 8 | 1 | 0 | 0 | 8 |
 | @langchain/google-vertexai | 3 | 3 | 0 | 0 | 0 | 3 |
-| @langchain/groq | 6 | 6 | 0 | 0 | 0 | 5 |
-| @langchain/langgraph | 28 | 27 | 2 | 1 | 1 | 21 |
+| @langchain/groq | 7 | 7 | 0 | 0 | 0 | 6 |
+| @langchain/langgraph | 30 | 29 | 2 | 1 | 1 | 23 |
 | @langchain/langgraph-checkpoint | 2 | 2 | 1 | 0 | 0 | 2 |
 | @langchain/langgraph-checkpoint-postgres | 3 | 3 | 0 | 0 | 0 | 2 |
-| @langchain/langgraph-checkpoint-sqlite | 1 | 1 | 0 | 0 | 0 | 1 |
+| @langchain/langgraph-checkpoint-sqlite | 2 | 2 | 0 | 0 | 0 | 2 |
 | @langchain/langgraph-cli | 1 | 0 | 1 | 0 | 1 | 0 |
-| @langchain/langgraph-sdk | 8 | 8 | 0 | 0 | 5 | 2 |
-| @langchain/mcp-adapters | 2 | 2 | 0 | 0 | 0 | 2 |
+| @langchain/langgraph-sdk | 9 | 9 | 0 | 0 | 5 | 3 |
+| @langchain/mcp-adapters | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/mistralai | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/mongodb | 3 | 3 | 0 | 0 | 0 | 3 |
 | @langchain/ollama | 5 | 5 | 0 | 0 | 0 | 5 |
-| @langchain/openai | 25 | 24 | 3 | 0 | 0 | 17 |
+| @langchain/openai | 27 | 26 | 3 | 0 | 0 | 19 |
+| @langchain/openrouter | 1 | 1 | 0 | 0 | 0 | 1 |
 | @langchain/pinecone | 3 | 3 | 0 | 0 | 0 | 3 |
+| @langchain/protocol | 1 | 1 | 0 | 0 | 0 | 1 |
 | @langchain/qdrant | 4 | 4 | 0 | 0 | 0 | 3 |
 | @langchain/react | 1 | 1 | 0 | 0 | 0 | 0 |
 | @langchain/redis | 4 | 4 | 0 | 0 | 0 | 4 |
-| @langchain/tavily | 3 | 3 | 0 | 0 | 0 | 3 |
+| @langchain/tavily | 4 | 4 | 0 | 0 | 0 | 4 |
 | @langchain/textsplitters | 6 | 6 | 0 | 0 | 0 | 4 |
 | @langchain/typesafe | 1 | 1 | 0 | 0 | 1 | 0 |
 | @langchain/weaviate | 3 | 3 | 0 | 0 | 0 | 3 |
@@ -875,23 +881,23 @@ Pain unknown reasons (a member can have several): comments-incomplete 4, not-rea
 | @llamaindex/liteparse | 1 | 1 | 0 | 0 | 0 | 1 |
 | @llamaindex/openai | 1 | 1 | 1 | 0 | 0 | 1 |
 | @llamaindex/workflow | 1 | 1 | 0 | 0 | 0 | 1 |
-| @mastra/core | 7 | 7 | 3 | 0 | 0 | 6 |
-| @openai/agents | 8 | 8 | 1 | 0 | 0 | 8 |
+| @mastra/core | 8 | 8 | 3 | 0 | 0 | 7 |
+| @openai/agents | 9 | 9 | 1 | 0 | 0 | 9 |
 | ag2 | 2 | 2 | 0 | 0 | 1 | 1 |
 | agno | 8 | 5 | 0 | 3 | 1 | 6 |
-| ai | 126 | 120 | 18 | 0 | 17 | 84 |
+| ai | 130 | 124 | 18 | 0 | 17 | 86 |
 | autogen-agentchat | 6 | 2 | 2 | 3 | 1 | 4 |
 | autogen-core | 2 | 2 | 0 | 0 | 1 | 1 |
 | autogen-ext | 2 | 1 | 0 | 1 | 0 | 2 |
 | claude-agent-sdk | 33 | 22 | 4 | 11 | 6 | 22 |
-| crewai | 29 | 16 | 1 | 14 | 2 | 19 |
-| crewai-tools | 7 | 4 | 0 | 3 | 0 | 5 |
+| crewai | 30 | 17 | 1 | 14 | 2 | 19 |
+| crewai-tools | 8 | 5 | 0 | 3 | 0 | 5 |
 | dspy | 3 | 3 | 0 | 0 | 0 | 3 |
 | dspy-ai | 2 | 2 | 1 | 1 | 0 | 1 |
 | google-adk | 16 | 11 | 3 | 7 | 1 | 15 |
 | haystack-ai | 3 | 3 | 1 | 1 | 0 | 2 |
-| langchain | 148 | 126 | 13 | 24 | 20 | 67 |
-| langchain-anthropic | 58 | 51 | 1 | 7 | 14 | 25 |
+| langchain | 151 | 129 | 13 | 24 | 19 | 71 |
+| langchain-anthropic | 58 | 51 | 1 | 7 | 13 | 26 |
 | langchain-aws | 6 | 5 | 0 | 2 | 1 | 3 |
 | langchain-azure-ai | 1 | 0 | 0 | 1 | 0 | 1 |
 | langchain-baseten | 1 | 0 | 0 | 1 | 0 | 1 |
@@ -899,8 +905,8 @@ Pain unknown reasons (a member can have several): comments-incomplete 4, not-rea
 | langchain-chroma | 8 | 5 | 1 | 2 | 1 | 3 |
 | langchain-classic | 7 | 6 | 1 | 0 | 1 | 2 |
 | langchain-cohere | 2 | 0 | 0 | 2 | 0 | 2 |
-| langchain-community | 60 | 52 | 2 | 7 | 7 | 22 |
-| langchain-core | 159 | 136 | 10 | 30 | 15 | 73 |
+| langchain-community | 61 | 53 | 2 | 7 | 7 | 23 |
+| langchain-core | 160 | 137 | 10 | 30 | 13 | 76 |
 | langchain-daytona | 1 | 1 | 0 | 0 | 0 | 0 |
 | langchain-deepseek | 12 | 7 | 1 | 5 | 5 | 6 |
 | langchain-docling | 1 | 1 | 0 | 0 | 1 | 0 |
@@ -908,57 +914,57 @@ Pain unknown reasons (a member can have several): comments-incomplete 4, not-rea
 | langchain-experimental | 4 | 3 | 1 | 0 | 0 | 4 |
 | langchain-fireworks | 2 | 1 | 1 | 1 | 0 | 1 |
 | langchain-gigachat | 1 | 1 | 0 | 0 | 0 | 1 |
-| langchain-google-genai | 40 | 35 | 4 | 4 | 7 | 19 |
+| langchain-google-genai | 41 | 36 | 4 | 4 | 7 | 20 |
 | langchain-google-vertexai | 2 | 1 | 0 | 1 | 0 | 2 |
-| langchain-groq | 18 | 17 | 2 | 1 | 3 | 6 |
+| langchain-groq | 19 | 18 | 2 | 1 | 2 | 8 |
 | langchain-huggingface | 6 | 3 | 1 | 3 | 0 | 3 |
 | langchain-ibm | 2 | 1 | 0 | 1 | 1 | 1 |
 | langchain-ivoire | 1 | 0 | 1 | 0 | 0 | 0 |
 | langchain-litellm | 2 | 1 | 0 | 1 | 1 | 1 |
-| langchain-mcp-adapters | 13 | 12 | 0 | 1 | 5 | 6 |
+| langchain-mcp-adapters | 13 | 12 | 0 | 1 | 4 | 7 |
 | langchain-mistralai | 4 | 1 | 1 | 3 | 0 | 4 |
 | langchain-modal | 3 | 3 | 0 | 0 | 0 | 2 |
 | langchain-moonshot | 1 | 1 | 0 | 0 | 0 | 1 |
 | langchain-nimble | 1 | 1 | 0 | 0 | 0 | 1 |
 | langchain-nvidia-ai-endpoints | 3 | 3 | 0 | 1 | 0 | 3 |
-| langchain-ollama | 25 | 17 | 2 | 8 | 5 | 11 |
-| langchain-openai | 119 | 94 | 13 | 20 | 16 | 56 |
+| langchain-ollama | 26 | 18 | 2 | 8 | 5 | 12 |
+| langchain-openai | 122 | 97 | 13 | 20 | 16 | 58 |
 | langchain-openrouter | 1 | 0 | 0 | 1 | 0 | 1 |
 | langchain-openviking | 2 | 2 | 0 | 0 | 2 | 0 |
 | langchain-perplexity | 1 | 0 | 0 | 1 | 0 | 1 |
 | langchain-postgres | 5 | 5 | 0 | 0 | 0 | 3 |
 | langchain-protocol | 11 | 11 | 2 | 0 | 1 | 3 |
-| langchain-qdrant | 3 | 3 | 0 | 0 | 1 | 0 |
+| langchain-qdrant | 3 | 3 | 0 | 0 | 0 | 1 |
 | langchain-runloop | 1 | 1 | 0 | 0 | 0 | 0 |
 | langchain-tavily | 4 | 4 | 0 | 0 | 1 | 3 |
 | langchain-tests | 5 | 0 | 4 | 1 | 0 | 2 |
-| langchain-text-splitters | 46 | 41 | 2 | 5 | 7 | 19 |
+| langchain-text-splitters | 47 | 42 | 2 | 5 | 6 | 20 |
 | langchain-together | 2 | 2 | 0 | 0 | 0 | 1 |
 | langchain-voyageai | 3 | 2 | 1 | 0 | 0 | 1 |
 | langchain-xai | 3 | 1 | 1 | 2 | 0 | 3 |
 | langchain-youdotcom | 1 | 1 | 0 | 0 | 0 | 1 |
-| langgraph | 206 | 172 | 13 | 31 | 22 | 90 |
+| langgraph | 212 | 177 | 13 | 32 | 23 | 93 |
 | langgraph-api | 6 | 5 | 1 | 0 | 4 | 1 |
 | langgraph-checkpoint | 26 | 26 | 3 | 0 | 2 | 10 |
-| langgraph-checkpoint-postgres | 49 | 44 | 0 | 6 | 12 | 15 |
+| langgraph-checkpoint-postgres | 49 | 44 | 0 | 6 | 11 | 15 |
 | langgraph-checkpoint-redis | 1 | 1 | 0 | 0 | 0 | 1 |
-| langgraph-checkpoint-sqlite | 31 | 28 | 1 | 2 | 6 | 11 |
+| langgraph-checkpoint-sqlite | 32 | 28 | 1 | 3 | 6 | 12 |
 | langgraph-cli | 11 | 6 | 3 | 2 | 5 | 2 |
 | langgraph-orchestrator | 1 | 0 | 1 | 0 | 0 | 1 |
 | langgraph-prebuilt | 22 | 21 | 4 | 0 | 2 | 7 |
 | langgraph-runtime-inmem | 5 | 4 | 0 | 1 | 4 | 1 |
-| langgraph-sdk | 30 | 29 | 4 | 0 | 6 | 11 |
-| llama-index | 10 | 7 | 2 | 3 | 1 | 4 |
+| langgraph-sdk | 31 | 30 | 4 | 0 | 6 | 12 |
+| llama-index | 11 | 8 | 2 | 3 | 1 | 5 |
 | llama-index-core | 23 | 14 | 1 | 10 | 2 | 14 |
 | llama-index-embeddings-azure-openai | 1 | 0 | 1 | 0 | 0 | 1 |
 | llama-index-embeddings-nvidia | 1 | 0 | 0 | 1 | 0 | 1 |
 | llama-index-embeddings-ollama | 1 | 1 | 0 | 0 | 0 | 1 |
-| llama-index-embeddings-openai | 3 | 3 | 0 | 0 | 2 | 1 |
+| llama-index-embeddings-openai | 4 | 4 | 0 | 0 | 2 | 2 |
 | llama-index-embeddings-voyageai | 1 | 1 | 0 | 0 | 0 | 0 |
 | llama-index-llms-anthropic | 1 | 1 | 0 | 0 | 0 | 0 |
 | llama-index-llms-azure-openai | 1 | 0 | 1 | 0 | 0 | 1 |
 | llama-index-llms-ollama | 1 | 1 | 0 | 0 | 0 | 1 |
-| llama-index-llms-openai | 5 | 4 | 0 | 1 | 1 | 2 |
+| llama-index-llms-openai | 6 | 5 | 0 | 1 | 1 | 3 |
 | llama-index-llms-openai-like | 2 | 2 | 0 | 0 | 0 | 2 |
 | llama-index-postprocessor-cohere-rerank | 1 | 1 | 0 | 0 | 0 | 0 |
 | llama-index-protocols-ag-ui | 1 | 1 | 0 | 0 | 0 | 1 |
@@ -966,44 +972,48 @@ Pain unknown reasons (a member can have several): comments-incomplete 4, not-rea
 | llama-index-readers-web | 1 | 0 | 1 | 0 | 0 | 1 |
 | llama-index-readers-wikipedia | 1 | 0 | 1 | 0 | 0 | 1 |
 | llama-index-storage-chat-store-redis | 1 | 1 | 0 | 0 | 0 | 1 |
+| llama-index-tools-bing-search | 1 | 1 | 0 | 0 | 0 | 1 |
+| llama-index-tools-duckduckgo | 1 | 1 | 0 | 0 | 0 | 1 |
 | llama-index-tools-wikipedia | 1 | 0 | 1 | 0 | 0 | 1 |
+| llama-index-utils-workflow | 1 | 1 | 0 | 0 | 0 | 1 |
 | llama-index-vector-stores-chroma | 2 | 1 | 0 | 1 | 1 | 1 |
+| llama-index-vector-stores-postgres | 1 | 1 | 0 | 0 | 0 | 1 |
 | llama-index-vector-stores-qdrant | 3 | 3 | 0 | 0 | 0 | 1 |
-| llama-index-workflows | 1 | 1 | 0 | 0 | 0 | 1 |
+| llama-index-workflows | 2 | 2 | 0 | 0 | 0 | 2 |
 | llamaindex | 4 | 4 | 0 | 0 | 0 | 4 |
 | openai-agents | 24 | 13 | 1 | 12 | 3 | 16 |
 | pyautogen | 1 | 1 | 1 | 1 | 0 | 1 |
 | pydantic-ai | 18 | 14 | 1 | 5 | 1 | 12 |
-| pydantic-ai-slim | 38 | 31 | 5 | 11 | 1 | 26 |
+| pydantic-ai-slim | 38 | 31 | 5 | 11 | 1 | 25 |
 | semantic-kernel | 4 | 1 | 0 | 3 | 0 | 3 |
 | smolagents | 4 | 3 | 0 | 1 | 2 | 2 |
 | strands-agents | 13 | 11 | 1 | 4 | 1 | 8 |
-| (total, each repository once) | 541 | | | | 51 | 296 |
+| (total, each repository once) | 554 | | | | 51 | 302 |
 
-Pain yes by kind: recording 8, text 43 (cost 5, provider-errors 6, varying-output 32).
+Pain yes by kind: recording 7, text 44 (cost 6, provider-errors 6, varying-output 32).
 
 ## Candidates and non-members per S2/S3 model term
 
 | model term | candidates | read | non-members |
 |---|---|---|---|
-| llm | 1048 | 976 | 795 |
-| openai | 932 | 838 | 715 |
-| anthropic | 1034 | 954 | 842 |
-| claude | 702 | 675 | 615 |
-| gemini | 1076 | 976 | 803 |
-| gpt | 840 | 762 | 622 |
-| "model output" | 1276 | 1156 | 992 |
-| prompt | 1014 | 941 | 758 |
-| eval | 964 | 878 | 718 |
-| langchain | 506 | 418 | 249 |
-| langgraph | 482 | 448 | 264 |
-| crewai | 108 | 95 | 55 |
-| autogen | 157 | 130 | 104 |
-| llamaindex | 78 | 66 | 31 |
-| "llama-index" | 86 | 64 | 40 |
-| "pydantic-ai" | 297 | 270 | 187 |
-| "ai sdk" | 469 | 421 | 312 |
-| agent | 895 | 861 | 725 |
+| llm | 1062 | 990 | 806 |
+| openai | 955 | 858 | 730 |
+| anthropic | 1058 | 976 | 862 |
+| claude | 729 | 700 | 638 |
+| gemini | 1104 | 1002 | 820 |
+| gpt | 865 | 784 | 640 |
+| "model output" | 1299 | 1176 | 1009 |
+| prompt | 1045 | 970 | 783 |
+| eval | 994 | 901 | 739 |
+| langchain | 516 | 428 | 254 |
+| langgraph | 494 | 459 | 270 |
+| crewai | 109 | 96 | 55 |
+| autogen | 160 | 133 | 107 |
+| llamaindex | 79 | 67 | 32 |
+| "llama-index" | 88 | 65 | 41 |
+| "pydantic-ai" | 302 | 274 | 191 |
+| "ai sdk" | 477 | 429 | 318 |
+| agent | 918 | 883 | 744 |
 
 ## Pain list
 
@@ -1013,7 +1023,6 @@ Pain yes by kind: recording 8, text 43 (cost 5, provider-errors 6, varying-outpu
 | https://github.com/abhaypadmanabhan/autocoach | @ai-sdk/openai, ai, langchain, langchain-community, langchain-core, langchain-openai, langchain-text-splitters | text (varying-output) | 2026-07-20 | The observations CSV is kept — the judge calls cost money and are non-deterministic, so it is the one artifact that cannot be recreated. | https://github.com/abhaypadmanabhan/autocoach/commit/5fc699779ba39d0be4a0939c0a05707d20fb176a |
 | https://github.com/admin-init/uni-dev | langchain, langchain-anthropic, langchain-openai, langgraph | text (cost) | 2026-06-20 | Validate with **real DeepSeek API calls**. Slow, expensive — run manually or on nightly schedule only. | https://github.com/admin-init/uni-dev/issues/36 |
 | https://github.com/agentcontextdistributionprotocol/acdp-playground | crewai, langchain, langchain-anthropic, langchain-openai, langgraph | text (cost) | 2026-10-06 | Double opt-in — skipped unless ACDP_LIVE_STACK=1 and ACDP_LIVE_REAL_LLM=1, so make test-live never spends API credit. | https://github.com/agentcontextdistributionprotocol/acdp-playground/pull/91 |
-| https://github.com/aieng-abdullah/production-rag-assistant | langchain, langchain-community, langchain-core, langchain-groq, langchain-qdrant, langchain-text-splitters | text (varying-output) | 2026-10-08 | test: retry verify-failed generations in eval | https://github.com/aieng-abdullah/production-rag-assistant/commit/a0503da99348dcb1c02331783194b8002255008d |
 | https://github.com/ajhochy/Rhythm | @ai-sdk/alibaba, @ai-sdk/amazon-bedrock, @ai-sdk/anthropic, @ai-sdk/azure, @ai-sdk/cerebras, @ai-sdk/cohere, @ai-sdk/deepinfra, @ai-sdk/gateway, @ai-sdk/google, @ai-sdk/google-vertex, @ai-sdk/groq, @ai-sdk/mistral, @ai-sdk/openai, @ai-sdk/openai-compatible, @ai-sdk/perplexity, @ai-sdk/provider, @ai-sdk/provider-utils, @ai-sdk/togetherai, @ai-sdk/vercel, @ai-sdk/xai, ai | recording (path) | 2026-06-25 | `apps/opencode_fork/packages/llm/test/fixtures/recordings/anthropic-messages-cache/writes-then-reads-cache-control-on-identical-second-call.json` | https://github.com/ajhochy/Rhythm/blob/main/apps/opencode_fork/packages/llm/test/fixtures/recordings/anthropic-messages-cache/writes-then-reads-cache-control-on-identical-second-call.json |
 | https://github.com/auraecosystem/Xprt | @ai-sdk/google, @ai-sdk/google-vertex, @ai-sdk/openai, @ai-sdk/provider-utils, ai | text (varying-output) | 2025-12-08 | This test was inherently flaky because it passed '/mcp list' as a prompt to the LLM ... the LLM would non-deterministically either: | https://github.com/auraecosystem/Xprt/commit/81d79d222c3e0d0352fa522f1feee0c42e9efff5 |
 | https://github.com/buYoung/pi-packages | @anthropic-ai/claude-agent-sdk | text (varying-output) | 2026-07-29 | Asking a model to enumerate its tools was flaky - gemini intermittently summarises and omits custom tools. | https://github.com/buYoung/pi-packages/commit/7c18e88f5675692bcf9e5286b6b08eedc4675d7c |
@@ -1030,9 +1039,9 @@ Pain yes by kind: recording 8, text 43 (cost 5, provider-errors 6, varying-outpu
 | https://github.com/IgorGoncharenko15/ouroboros | claude-agent-sdk | text (provider-errors) | 2026-05-11 | Add `_skip_on_provider_environmental_error()` helper that converts three known non-code provider errors to `pytest.skip()` instead of failure | https://github.com/IgorGoncharenko15/ouroboros/commit/c4f5cc427350f89cf2096c213572d487c3925036 |
 | https://github.com/j7an/nexus-mcp | claude-agent-sdk | text (provider-errors) | 2026-05-30 | `test_run_returns_valid_response` relied on OpenCode's mutable stored default model (`ollama-cloud/kimi-k2.5`), which now returns 403. | https://github.com/j7an/nexus-mcp/pull/204 |
 | https://github.com/jikig-ai/soleur | @anthropic-ai/claude-agent-sdk | text (varying-output) | 2026-06-02 | Downgrade the old soft-assert step to an explicitly informational agent-runtime dump (::notice::, exit 0) so the non-deterministic agent telemetry stays visible without gating CI. | https://github.com/jikig-ai/soleur/commit/fc8d518dfbd4dc2661f7e235a61075e8fe31cc34 |
+| https://github.com/JohnCarl-30/ai_research-assistant | langchain, langchain-community, langchain-openai, langgraph | text (cost) | 2026-08-29 | Growing the question set to 41 made every PR run about four times more expensive ... The judged tier — agent regressions and the four ragas metrics — moves to a nightly schedule and workflow_dispatch. | https://github.com/JohnCarl-30/ai_research-assistant/commit/b80a80230d6d32b789232c7821a4621bb79427d7 |
 | https://github.com/julianblue/geogent | @langchain/langgraph-sdk, langchain, langchain-anthropic, langchain-aws, langchain-classic, langchain-community, langchain-core, langchain-openai, langgraph, langgraph-checkpoint-postgres, langgraph-cli, langgraph-sdk | text (varying-output) | 2026-05-23 | buffer_then_save_eiffel is flaky on gemini-2.5-flash (it sometimes buffers then drops the save), so it carries an xfail reason | https://github.com/julianblue/geogent/commit/d078f8d859a9e222748ebf20418871688de9a6ec |
 | https://github.com/lofeodo/agentic-jev-trader | langchain, langchain-anthropic, langchain-core, langchain-openai, langgraph | recording (path) | 2026-11-20 | `tests/recorded/cassettes/test_recorder_early_check/test_llm_call_hands_back_the_saved_answer.yaml` | https://github.com/lofeodo/agentic-jev-trader/blob/main/tests/recorded/cassettes/test_recorder_early_check/test_llm_call_hands_back_the_saved_answer.yaml |
-| https://github.com/maskentir/fakeyou | langchain, langchain-anthropic, langchain-core, langchain-google-genai, langchain-mcp-adapters, langchain-openai, langgraph, langgraph-checkpoint-postgres | recording (path) | 2026-11-09 | `evals/fixtures/simulator/cassettes/settings.json` | https://github.com/maskentir/fakeyou/blob/main/evals/fixtures/simulator/cassettes/settings.json |
 | https://github.com/MiltonKlun/EvalHarness | langchain, langchain-anthropic, langchain-community, langchain-google-genai, langchain-text-splitters, langgraph | text (varying-output) | 2026-08-29 | 0001 judge never gates a merge (non-deterministic + paid; three-tier CI) | https://github.com/MiltonKlun/EvalHarness/commit/ad8e5adcade3aca971e43ed36b353b40699adb2a |
 | https://github.com/mir-zjy/deer-flow-zjy | @langchain/core, @langchain/langgraph-sdk, ai, langchain, langchain-anthropic, langchain-deepseek, langchain-google-genai, langchain-mcp-adapters, langchain-ollama, langchain-openai, langgraph, langgraph-api, langgraph-checkpoint-postgres, langgraph-checkpoint-sqlite, langgraph-cli, langgraph-runtime-inmem, langgraph-sdk | text (varying-output) | 2026-04-30 | The single intermittent failure in tests/test_client_e2e.py::test_tool_call_produces_events is pre-existing LLM flakiness (the test asserts the model decided to call a tool; reproduces 1/3 on unchange | https://github.com/mir-zjy/deer-flow-zjy/commit/38714b6ceb176de11076ec93b5cdaa4ec1ef9256 |
 | https://github.com/mpaturi/genai-block5-agent | langgraph | text (varying-output) | 2026-07-18 | docs(phase1): note real LLM cost and non-determinism in CI eval runs | https://github.com/mpaturi/genai-block5-agent/commit/876f4253a9c167e35273e3055b96ca1b1607f1fb |
@@ -1054,6 +1063,7 @@ Pain yes by kind: recording 8, text 43 (cost 5, provider-errors 6, varying-outpu
 | https://github.com/sargupta/sahayakai | google-adk | text (provider-errors) | 2026-11-16 | Two live eval cases failed red on "AI service is temporarily overloaded" (a per-minute Vertex limit during the 102-case run). | https://github.com/sargupta/sahayakai/commit/2e4d9b744c8432afb92302992bfc6c39dc21684a |
 | https://github.com/shakacode/react-on-rails-demo-gumroad-rsc | @ai-sdk/react | recording (path) | 2025-07-29 | `spec/support/fixtures/vcr_cassettes/Ai_ProductDetailsGeneratorService/_generate_cover_image/with_valid_product_name/generates_cover_image_successfully.yml` | https://github.com/shakacode/react-on-rails-demo-gumroad-rsc/blob/main/spec/support/fixtures/vcr_cassettes/Ai_ProductDetailsGeneratorService/_generate_cover_image/with_valid_product_name/generates_cover_image_successfully.yml |
 | https://github.com/shaohua-code/sh-deer-flow | @langchain/core, @langchain/langgraph-sdk, ai, langchain, langchain-anthropic, langchain-deepseek, langchain-google-genai, langchain-mcp-adapters, langchain-ollama, langchain-openai, langchain-openviking, langgraph, langgraph-api, langgraph-checkpoint-postgres, langgraph-checkpoint-sqlite, langgraph-cli, langgraph-runtime-inmem, langgraph-sdk | text (varying-output) | 2026-06-08 | the single intermittent failure in tests/test_client_e2e.py::test_tool_call_produces_events is pre-existing LLM flakiness (the test asserts the model decided to call a tool; reproduces 1/3 on unchange | https://github.com/shaohua-code/sh-deer-flow/commit/799bef6d9dbc3a2cb37ce8177eeeabe2a33d8971 |
+| https://github.com/ShwetaChemate/agentic-finance-assistant | langchain-google-genai, langgraph | text (varying-output) | 2026-07-31 | Updates tests to mock the LLM the same way yfinance was already mocked, since real LLM output is non-deterministic and hitting the live API made tests slow (~13s) and dependent on API quota. | https://github.com/ShwetaChemate/agentic-finance-assistant/commit/e1251717f94ab521715292f53d5b6aee3cea6c2b |
 | https://github.com/stephenhuo-code/contexture-omnigent | ai, claude-agent-sdk, openai-agents | text (varying-output) | 2026-06-17 | The native plan-mode session's deliberately under-specified prompt let Claude nondeterministically reach for its built-in AskUserQuestion tool ... test_exit_plan_mode_review_renders_and_approves timed | https://github.com/stephenhuo-code/contexture-omnigent/commit/6003a30795dac6ccc8b98bf78f77fc823e95641c |
 | https://github.com/tarek-gritli/argus | langgraph | text (cost) | 2026-05-09 | Mock _call_claude to exercise the full pipeline without burning API quota. | https://github.com/tarek-gritli/argus/commit/3e86ea73cd587f47904e9ad3ce3925fe02cbf282 |
 | https://github.com/TED-H-com/bat-cowork | @anthropic-ai/claude-agent-sdk, ai | text (varying-output) | 2026-05-09 | Haiku non-deterministically refused or complied. | https://github.com/TED-H-com/bat-cowork/commit/5fb6e0e74d687ae23e880706c3b44b98eeec6cca |
@@ -1063,11 +1073,16 @@ Pain yes by kind: recording 8, text 43 (cost 5, provider-errors 6, varying-outpu
 
 ## Hand reads
 
-first reads 14226<!--first_reads--> (confirmed 46, unclear 21, rejected 14159); second reads 930; both confirmed 43; confirmed first read not confirmed by the second 2; rejected first read labelled confirmed by the second 7.
+first reads 14490<!--first_reads--> (confirmed 47, unclear 22, rejected 14421); second reads 973; both confirmed 44; confirmed first read not confirmed by the second 3; rejected first read labelled confirmed by the second 7.
 
 ## Hand check (AC4)
 
-required yes checks 38, missing 38, failed 0; samples (10 non-members, 10 members with pain no, every recording package hit) done: no.
+required yes checks 37, missing 0, failed 2 (rec:maskentir/fakeyou, text:https://github.com/aieng-abdullah/production-rag-assistant/commit/a0503da99348dcb1c02331783194b8002255008d); samples (10 non-members, 10 members with pain no, every recording package hit) done: yes.
+
+- sample `non_member`: 10 checked, 0 failed: Teaspoon-AI/teaport, lxcin/research_agent, GeiserX/CashPilot-Desktop, li161/ai-grocery-store, mcp-tool-shop-org/reasoning-dataset-lab, jdlien/ak820-pro, MarcelMichau/home-page, akollegger/zebra-space, kaleab-kali/vogon-runtime, 10xdev4u-alt/ghostshell (stored manifests re-read: no agent library; ak820-pro and vogon-runtime have no manifest; research_agent uses litellm only).
+- sample `pain_no`: 10 checked, 0 failed: hmadhe/agentic-customer-support, ajanm007/jevrag, InterfazeAI/langchain-interfaze, rubenalejandrocalderoncorona/ai-multisync-tool, gaya3reddy/guidelinecopilot, anupamking01/Ai-Researcher-Agent, kirby-tools/kirby-content-translator, dunkhong3/long-horizon-agents, nabheet/wiki-on-this-day, darrenCWJ/tribunal (no model-host recording file; candidate texts re-read: fake/mock models from the start, xfails for answer quality or server capability, retries in product code).
+- sample `recording_package`: 1 hit, checked: cendorhq/cendor-sdk declares cendor-cassette in pyproject.toml; it is the package source repository and a non-member (no agent library), so no pain; correct.
+- sample `seed`: random.Random(20261130).sample over rows sorted by idx, chunks <= 45
 
 ## Information
 
