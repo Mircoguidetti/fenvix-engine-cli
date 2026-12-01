@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/guardana/guardana/1d2550bb207b92fe95cf07b22e89b6e875c246bd/.github/workflows/ci.yml#L33 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/guardana/guardana/1d2550bb207b92fe95cf07b22e89b6e875c246bd/.github/workflows/ci.yml#L90 step: uv run pytest --cov --cov-report=term-missing --cov-report=json:.coverage.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov --cov-report=term-missing --cov-report=json:.coverage.json",
+   "step_env": {},
+   "env": {
+    "GUARDANA_TEST_DATABASE_URL": "postgresql://guardana:guardana@127.0.0.1:55439/guardana_test",
+    "GUARDANA_REQUIRE_POSTGRES": "1",
+    "GUARDANA_REQUIRE_PG_TOOLS": "1"
+   },
+   "regex": "test \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/guardana/guardana/1d2550bb207b92fe95cf07b22e89b6e875c246bd/.github/workflows/ci.yml#L90",
+  "https://raw.githubusercontent.com/guardana/guardana/1d2550bb207b92fe95cf07b22e89b6e875c246bd/pyproject.toml",
+  "config without -n"
+ ]
+}

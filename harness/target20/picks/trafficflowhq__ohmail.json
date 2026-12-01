@@ -1,0 +1,133 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "suite\\ \\(.+?\\)",
+  "suite\\ alone\\ \\(.+?\\)",
+  "suite\\ \u00b7\\ sqlite\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "suite",
+   "name": "suite (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L235 services.postgres.image ghcr.io/trafficflowhq/mirror-postgres:16.15@sha256:f1c3376c26f2609ab9f29f71f824103fe2fcd8ee0346485cb6122a4f93df6f94",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L396 step: npx vitest run --reporter=default --reporter=json --outputFile=\"build/ci-suite-$SHARD${SHARD_PART:-}.json\" \"${files[@]}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --reporter=default --reporter=json --outputFile=\"build/ci-suite-$SHARD${SHARD_PART:-}.json\" \"${files[@]}\"",
+   "step_env": {
+    "TF_REQUIRE_DOVECOT": "${{ steps.dovecot.outputs.needed == 'yes' && '1' || '' }}"
+   },
+   "env": {
+    "DATABASE_URL_PG_TEST": "postgres://tf:tf@localhost:5433/trafficflow_test",
+    "IMAP_HOST": "127.0.0.1",
+    "IMAP_PORT": "3143",
+    "TF_REQUIRE_PG": "1",
+    "TF_REQUIRE_GREENMAIL": "1",
+    "TF_REQUIRE_RUSTFS": "1",
+    "SHARD": "${{ matrix.baseShard || matrix.shard }}",
+    "SHARD_PART": "${{ matrix.part }}",
+    "FILES": "${{ matrix.files }}",
+    "DOVECOT": "${{ matrix.dovecot }}",
+    "BROWSER_RUNNER_ENVIRONMENT": "${{ runner.environment }}",
+    "RUSTFS_ACCESS_KEY": "tf-staging",
+    "RUSTFS_SECRET_KEY": "tf-staging-password",
+    "RUSTFS_CHECK_UPDATE": "false",
+    "RUSTFS_CONSOLE_ENABLE": "false",
+    "TF_REQUIRE_DOVECOT": "${{ steps.dovecot.outputs.needed == 'yes' && '1' || '' }}"
+   },
+   "regex": "suite\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "alone",
+   "name": "suite alone (${{ matrix.file }})",
+   "postgres": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L235 services.postgres.image ghcr.io/trafficflowhq/mirror-postgres:16.15@sha256:f1c3376c26f2609ab9f29f71f824103fe2fcd8ee0346485cb6122a4f93df6f94",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L493 step: npx vitest run --reporter=default --reporter=json --outputFile=build/ci-alone.json \"$FILE\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --reporter=default --reporter=json --outputFile=build/ci-alone.json \"$FILE\"",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_PG_TEST": "postgres://tf:tf@localhost:5433/trafficflow_test",
+    "IMAP_HOST": "127.0.0.1",
+    "IMAP_PORT": "3143",
+    "TF_REQUIRE_PG": "1",
+    "TF_REQUIRE_GREENMAIL": "1",
+    "FILE": "${{ matrix.file }}"
+   },
+   "regex": "suite\\ alone\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "file": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sqlite",
+   "name": "suite \u00b7 sqlite (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L235 services.postgres.image ghcr.io/trafficflowhq/mirror-postgres:16.15@sha256:f1c3376c26f2609ab9f29f71f824103fe2fcd8ee0346485cb6122a4f93df6f94",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/.github/workflows/ci.yml#L571 step: npx vitest list --config test/vitest.sqlite.config.ts --filesOnly --json=build/sqlite-files.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest list --config test/vitest.sqlite.config.ts --filesOnly --json=build/sqlite-files.json",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_PG_TEST": "postgres://tf:tf@localhost:5433/trafficflow_test",
+    "IMAP_HOST": "127.0.0.1",
+    "IMAP_PORT": "3143",
+    "TF_REQUIRE_PG": "1",
+    "TF_REQUIRE_GREENMAIL": "1",
+    "SHARD": "${{ matrix.shard }}",
+    "FILES": "${{ matrix.files }}"
+   },
+   "regex": "suite\\ \u00b7\\ sqlite\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/vitest.config.ts#L400",
+  "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/vitest.config.ts#L400",
+  ""
+ ]
+}

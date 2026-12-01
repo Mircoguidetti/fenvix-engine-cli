@@ -1,0 +1,67 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.9\\ \\-\\ Django\\ 4\\.2"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": "Python ${{ matrix.python-version }} - Django ${{ matrix.django-version }}",
+   "postgres": "https://raw.githubusercontent.com/django-control-room/dj-celery-panel/b170fd647ceddf5ed2df62d9436b9276e53b0f05/.github/workflows/test.yml#L53 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-control-room/dj-celery-panel/b170fd647ceddf5ed2df62d9436b9276e53b0f05/.github/workflows/test.yml#L107 step: pytest --cov=dj_celery_panel --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --cov=dj_celery_panel --cov-report=xml",
+   "step_env": {
+    "TEST_DB_BACKEND": "postgresql",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "DB_ENGINE": "postgresql",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "TEST_DB_BACKEND": "postgresql"
+   },
+   "regex": "Python\\ 3\\.9\\ \\-\\ Django\\ 4\\.2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.9",
+     "django-version": "4.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/django-control-room/dj-celery-panel/b170fd647ceddf5ed2df62d9436b9276e53b0f05/.github/workflows/test.yml#L107",
+  "https://raw.githubusercontent.com/django-control-room/dj-celery-panel/b170fd647ceddf5ed2df62d9436b9276e53b0f05/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "Full\\ CI\\ on\\ the\\ release\\ commit / Python\\ Tests\\ \\(3\\.12\\)",
+  "Full\\ CI\\ on\\ the\\ release\\ commit / Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": "Python Tests (${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L55 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L89 step: pytest tests/ -v --cov=panoptis --cov-report=xml --cov-report=html --cov-report=json --cov-report=term-missing --cov-fail-under=70"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -v --cov=panoptis --cov-report=xml --cov-report=html --cov-report=json --cov-report=term-missing --cov-fail-under=70",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://panoptis:panoptis@localhost:5432/panoptis_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "AGENTWATCH_TEST_PG_URL": "postgresql+psycopg://panoptis:panoptis@localhost:5432/panoptis_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://panoptis:panoptis@localhost:5432/panoptis_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "AGENTWATCH_TEST_PG_URL": "postgresql+psycopg://panoptis:panoptis@localhost:5432/panoptis_test"
+   },
+   "regex": "Full\\ CI\\ on\\ the\\ release\\ commit / Python\\ Tests\\ \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L55 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L171 step: pytest tests/integration/ -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/integration/ -v",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://panoptis:panoptis@localhost:5432/panoptis_test",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://panoptis:panoptis@localhost:5432/panoptis_test",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Full\\ CI\\ on\\ the\\ release\\ commit / Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L89",
+  "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/pyproject.toml",
+  "config without -n"
+ ]
+}

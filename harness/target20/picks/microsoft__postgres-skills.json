@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB:\\ SQL\\ syntax\\ \\(PG\\ 14\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sql-validation",
+   "name": "DB: SQL syntax (PG ${{ matrix.pg_version }})",
+   "postgres": "https://raw.githubusercontent.com/microsoft/postgres-skills/b7908c0b53b2a292fb8286d4d4bdba7ea4690291/.github/workflows/ci.yml#L192 compose step: docker compose -f tests/docker-compose.yml up (postgres image in tests/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/microsoft/postgres-skills/b7908c0b53b2a292fb8286d4d4bdba7ea4690291/.github/workflows/ci.yml#L195 step: python -m pytest tests/test_sql_syntax.py -v -m pg"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests/test_sql_syntax.py -v -m pg",
+   "step_env": {},
+   "env": {
+    "PG_VERSION": "${{ matrix.pg_version }}"
+   },
+   "regex": "DB:\\ SQL\\ syntax\\ \\(PG\\ 14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "pg_version": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/microsoft/postgres-skills/b7908c0b53b2a292fb8286d4d4bdba7ea4690291/.github/workflows/ci.yml#L195",
+  "",
+  ""
+ ]
+}

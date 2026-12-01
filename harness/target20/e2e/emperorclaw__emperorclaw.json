@@ -1,0 +1,18 @@
+{
+ "repo": "emperorclaw/emperorclaw",
+ "jobs": [
+  {
+   "job_id": "e2e-ui",
+   "name": "e2e-ui",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/emperorclaw/emperorclaw/c147fea8b12873d9f263e76e228fc183be9026ae/.github/workflows/ci.yml",
+   "regex": "e2e\\-ui( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

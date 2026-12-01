@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "postgres integration tests",
+   "postgres": "https://raw.githubusercontent.com/lexmount/artifact-site/4a433214b4f5fe38513b40cbfbeaaba2b81722c1/.github/workflows/ci.yml#L41 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lexmount/artifact-site/4a433214b4f5fe38513b40cbfbeaaba2b81722c1/.github/workflows/ci.yml#L57 step: npx vitest run test/db-postgres.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run test/db-postgres.integration.test.ts",
+   "step_env": {
+    "ARTIFACT_DATABASE_URL": "postgres://t:t@127.0.0.1:5432/t?sslmode=disable"
+   },
+   "env": {
+    "ARTIFACT_DATABASE_URL": "postgres://t:t@127.0.0.1:5432/t?sslmode=disable",
+    "ARCHIVE_INTEGRATION": "1",
+    "ARTIFACT_DB_DRIVER": "postgres"
+   },
+   "regex": "postgres\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/lexmount/artifact-site/4a433214b4f5fe38513b40cbfbeaaba2b81722c1/vitest.config.ts#L21",
+  "https://raw.githubusercontent.com/lexmount/artifact-site/4a433214b4f5fe38513b40cbfbeaaba2b81722c1/vitest.config.ts#L21",
+  ""
+ ]
+}

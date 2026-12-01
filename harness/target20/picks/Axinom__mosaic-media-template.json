@@ -1,0 +1,52 @@
+{
+ "workflow_file": "pr-build-and-test.yml",
+ "workflow_path": ".github/workflows/pr-build-and-test.yml",
+ "test_workflow_file": ".github/workflows/pr-build-and-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Axinom/mosaic-media-template/628f4fcf0130561b202b5e72f1b1182ea97e8c77/.github/workflows/pr-build-and-test.yml#L76 services.postgres.image postgres:16.14-alpine3.23",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Axinom/mosaic-media-template/628f4fcf0130561b202b5e72f1b1182ea97e8c77/.github/workflows/pr-build-and-test.yml#L119 step: yarn test:ci",
+     "https://raw.githubusercontent.com/Axinom/mosaic-media-template/628f4fcf0130561b202b5e72f1b1182ea97e8c77/package.json#L39 test:ci: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:ci",
+   "step_env": {},
+   "env": {},
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Axinom/mosaic-media-template/628f4fcf0130561b202b5e72f1b1182ea97e8c77/package.json#L39",
+  "https://raw.githubusercontent.com/Axinom/mosaic-media-template/628f4fcf0130561b202b5e72f1b1182ea97e8c77/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

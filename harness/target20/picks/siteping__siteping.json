@@ -1,0 +1,55 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / prisma\\-compat\\ \\(5,\\ postgresql\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "prisma-compat",
+   "name": "prisma-compat (${{ matrix.prisma }}, ${{ matrix.database }})",
+   "postgres": "https://raw.githubusercontent.com/siteping/siteping/c55dd264fc8391a84591f0d020d93ec1a9381e28/.github/workflows/ci.yml#L383 services.postgres.image postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/siteping/siteping/c55dd264fc8391a84591f0d020d93ec1a9381e28/.github/workflows/ci.yml#L447 step: ./node_modules/.bin/vitest run packages/adapter-prisma/__tests__/prisma-conformance.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "./node_modules/.bin/vitest run packages/adapter-prisma/__tests__/prisma-conformance.test.ts",
+   "step_env": {
+    "SITEPING_CONFORMANCE_DATABASE_URL": "${{ matrix.database == 'postgresql' && 'postgresql://postgres:siteping@localhost:5432/siteping' || matrix.database == 'mysql' && 'mysql://root:siteping@127.0.0.1:3306/siteping' || '' }}"
+   },
+   "env": {
+    "PRISMA_MAJOR": "${{ matrix.prisma }}",
+    "SITEPING_CONFORMANCE_DATABASE_URL": "${{ matrix.database == 'postgresql' && 'postgresql://postgres:siteping@localhost:5432/siteping' || matrix.database == 'mysql' && 'mysql://root:siteping@127.0.0.1:3306/siteping' || '' }}"
+   },
+   "regex": "ci / prisma\\-compat\\ \\(5,\\ postgresql\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "prisma": "5",
+     "database": "postgresql"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/siteping/siteping/c55dd264fc8391a84591f0d020d93ec1a9381e28/.github/workflows/ci.yml#L447",
+  "https://raw.githubusercontent.com/siteping/siteping/c55dd264fc8391a84591f0d020d93ec1a9381e28/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

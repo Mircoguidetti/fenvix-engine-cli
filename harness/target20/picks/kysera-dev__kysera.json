@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Multi\\-database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "multi-db",
+   "name": "Multi-database tests",
+   "postgres": "https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/.github/workflows/ci.yml#L80 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/.github/workflows/ci.yml#L159 step: pnpm test:multi-db",
+     "https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/package.json#L13 test:multi-db: turbo run test:multi-db --concurrency=1",
+     "https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/packages/audit/package.json#L28 test:multi-db: vitest run test/multi-db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:multi-db",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES": "false",
+    "TEST_MYSQL": "false",
+    "TEST_MSSQL": "true",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "test",
+    "POSTGRES_PASSWORD": "test",
+    "POSTGRES_DB": "kysera_test",
+    "POSTGRES_DATABASE": "kysera_test",
+    "MYSQL_HOST": "localhost",
+    "MYSQL_PORT": "3306",
+    "MYSQL_USER": "test",
+    "MYSQL_PASSWORD": "test",
+    "MYSQL_DB": "kysera_test",
+    "MYSQL_DATABASE": "kysera_test",
+    "MSSQL_HOST": "localhost",
+    "MSSQL_PORT": "1433",
+    "MSSQL_USER": "sa",
+    "MSSQL_PASSWORD": "Test@12345",
+    "MSSQL_DB": "kysera_test",
+    "PGPASSWORD": "test"
+   },
+   "regex": "Multi\\-database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/packages/audit/package.json#L28",
+  "https://raw.githubusercontent.com/kysera-dev/kysera/e662194feafd941dbd44d77f14d59ce91a153c1d/packages/audit/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

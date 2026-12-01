@@ -1,0 +1,42 @@
+{
+ "repo": "everruns/everruns",
+ "jobs": [
+  {
+   "job_id": "cli-e2e-test",
+   "name": "CLI E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/everruns/everruns/d469cf1928a723410015769b168b3cb6378441b1/.github/workflows/ci.yml",
+   "regex": "CLI\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "ui-e2e",
+   "name": "UI Playwright Smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "apps/ui/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/everruns/everruns/d469cf1928a723410015769b168b3cb6378441b1/apps/ui/playwright.config.ts",
+   "regex": "UI\\ Playwright\\ Smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "ui-budget-e2e",
+   "name": "UI Channel Budget Full-Stack E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "apps/ui/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/everruns/everruns/d469cf1928a723410015769b168b3cb6378441b1/apps/ui/playwright.config.ts",
+   "regex": "UI\\ Channel\\ Budget\\ Full\\-Stack\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

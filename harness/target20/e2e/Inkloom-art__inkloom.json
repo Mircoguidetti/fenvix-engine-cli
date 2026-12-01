@@ -1,0 +1,18 @@
+{
+ "repo": "Inkloom-art/inkloom",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end tests (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/Inkloom-art/inkloom/0674a155abd0258f33c1d85334c7f59f8d423f7a/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ tests\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ],
+ "other_workflows": []
+}

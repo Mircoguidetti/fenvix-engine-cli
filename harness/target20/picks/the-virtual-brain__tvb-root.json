@@ -1,0 +1,47 @@
+{
+ "workflow_file": "pg-tests.yml",
+ "workflow_path": ".github/workflows/pg-tests.yml",
+ "test_workflow_file": ".github/workflows/pg-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Frw\\-Tests\\ \\(3\\.13\\ PG\\-SQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Frw-Tests (3.13 PG-SQL)",
+   "postgres": "https://raw.githubusercontent.com/the-virtual-brain/tvb-root/4c0bcc71b21ad73f8bb74e36b4992b8bc628b8c0/.github/workflows/pg-tests.yml#L11 services.postgres.image postgres:11",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-virtual-brain/tvb-root/4c0bcc71b21ad73f8bb74e36b4992b8bc628b8c0/.github/workflows/pg-tests.yml#L78 step: pytest tvb/tests/framework --profile=TEST_POSTGRES_PROFILE"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tvb/tests/framework --profile=TEST_POSTGRES_PROFILE",
+   "step_env": {},
+   "env": {},
+   "regex": "Frw\\-Tests\\ \\(3\\.13\\ PG\\-SQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/the-virtual-brain/tvb-root/4c0bcc71b21ad73f8bb74e36b4992b8bc628b8c0/.github/workflows/pg-tests.yml#L78",
+  "",
+  ""
+ ]
+}

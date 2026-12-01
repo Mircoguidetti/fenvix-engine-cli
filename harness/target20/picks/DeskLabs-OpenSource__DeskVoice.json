@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db",
+  "simulated\\-call"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "db",
+   "postgres": "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/.github/workflows/ci.yml#L127 services.postgres.image postgres:17.12-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/.github/workflows/ci.yml#L148 step: pnpm test:db",
+     "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/package.json#L18 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:db",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/deskvoice_test",
+    "PGPASSWORD": "postgres",
+    "SETUP_OUTCOME": "${{ inputs.setup-outcome }}",
+    "WHEN_PR": "${{ inputs.when-pr }}",
+    "WHEN_HOUSE": "${{ inputs.when-house }}"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "simulated-call",
+   "name": "simulated-call",
+   "postgres": "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/.github/workflows/ci.yml#L127 services.postgres.image postgres:17.12-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/.github/workflows/ci.yml#L205 step: pnpm vitest run --project db apps/voice/src/simulated-call.db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run --project db apps/voice/src/simulated-call.db.test.ts",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/deskvoice_test",
+    "SETUP_OUTCOME": "${{ inputs.setup-outcome }}",
+    "WHEN_PR": "${{ inputs.when-pr }}",
+    "WHEN_HOUSE": "${{ inputs.when-house }}"
+   },
+   "regex": "simulated\\-call",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/vitest.config.ts#L10",
+  "https://raw.githubusercontent.com/DeskLabs-OpenSource/DeskVoice/a4b601ab8c9e2322bdd81dc69e4c68954ecf0d83/vitest.config.ts#L10",
+  ""
+ ]
+}

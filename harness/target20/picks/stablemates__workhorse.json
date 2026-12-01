@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ .+?\\ \\(postgres\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python ${{ matrix.python }} (postgres ${{ matrix.postgres }})",
+   "postgres": "https://raw.githubusercontent.com/stablemates/workhorse/6c74be15c23b51f2a097eb18235080329060017d/.github/workflows/ci.yml#L350 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stablemates/workhorse/6c74be15c23b51f2a097eb18235080329060017d/.github/workflows/ci.yml#L448 step: pnpm python:test",
+     "https://raw.githubusercontent.com/stablemates/workhorse/6c74be15c23b51f2a097eb18235080329060017d/package.json#L132 python:test: tsx scripts/with-env.ts uv run --project python pytest python/tests --numprocesses 2 --dist loadgroup"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm python:test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgres://workhorse:workhorse@localhost:5432/workhorse_test",
+    "WORKHORSE_REQUIRE_DATABASE": "1",
+    "UV_PYTHON": "${{ matrix.python }}"
+   },
+   "regex": "Python\\ .+?\\ \\(postgres\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest --numprocesses 2 https://raw.githubusercontent.com/stablemates/workhorse/6c74be15c23b51f2a097eb18235080329060017d/package.json#L132",
+  "",
+  ""
+ ]
+}

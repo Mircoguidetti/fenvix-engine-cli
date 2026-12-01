@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/lihor-hub/news-dashboard/827655196feff200347f05dcb8cfb4ba5bd73a05/.github/workflows/ci.yml#L229 services.postgres.image pgvector/pgvector:pg16@sha256:a36250871de0833b8757561c72f2477ef1ddd1101afa4e617fb552e0de514c6b",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lihor-hub/news-dashboard/827655196feff200347f05dcb8cfb4ba5bd73a05/.github/workflows/ci.yml#L259 step: pytest -v --cov --cov-report=term-missing --cov-report=xml --durations=20 -o faulthandler_timeout=120 -o faulthandler_exit_on_timeout=true"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -v --cov --cov-report=term-missing --cov-report=xml --durations=20 -o faulthandler_timeout=120 -o faulthandler_exit_on_timeout=true",
+   "step_env": {
+    "DATABASE_URL": "postgresql://news_dashboard:news_dashboard@127.0.0.1:5432/news_dashboard",
+    "TEST_DATABASE_URL": "postgresql://news_dashboard:news_dashboard@127.0.0.1:5432/news_dashboard"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://news_dashboard:news_dashboard@127.0.0.1:5432/news_dashboard",
+    "TEST_DATABASE_URL": "postgresql://news_dashboard:news_dashboard@127.0.0.1:5432/news_dashboard"
+   },
+   "regex": "Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr-timing.yml",
+   ".github/workflows/pr-timing.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/lihor-hub/news-dashboard/827655196feff200347f05dcb8cfb4ba5bd73a05/pyproject.toml#L109",
+  "https://raw.githubusercontent.com/lihor-hub/news-dashboard/827655196feff200347f05dcb8cfb4ba5bd73a05/pyproject.toml#L109",
+  ""
+ ]
+}

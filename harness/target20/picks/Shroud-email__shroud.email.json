@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Shroud-email/shroud.email/f71aa9eb76612c2ca0265c497d2c8dfd0ed88250/.github/workflows/ci.yml#L79 services.postgres.image index.docker.io/library/postgres@sha256:c4c7a1585974706b5f72b8ab595e47399b23b2e03d93bbf75c1b0904be1803dc",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shroud-email/shroud.email/f71aa9eb76612c2ca0265c497d2c8dfd0ed88250/.github/workflows/ci.yml#L104 step: npm test",
+     "https://raw.githubusercontent.com/Shroud-email/shroud.email/f71aa9eb76612c2ca0265c497d2c8dfd0ed88250/shroud.email/assets/package.json#L3 test: node --test js/*_test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "MIX_ENV": "test",
+    "LOOPS_API_KEY": "secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Shroud-email/shroud.email/f71aa9eb76612c2ca0265c497d2c8dfd0ed88250/shroud.email/assets/package.json#L3",
+  "",
+  ""
+ ]
+}

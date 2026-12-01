@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/AyinkxLab/ai-code-assistant/d4ba79fb7973c4d5d78eb3f386eed1470fc03906/.github/workflows/ci.yml#L291 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AyinkxLab/ai-code-assistant/d4ba79fb7973c4d5d78eb3f386eed1470fc03906/.github/workflows/ci.yml step: pytest tests/test_chat.py tests/test_chat_api.py tests/test_chat_attachments.py tests/test_chat_cancel_generation.py tests/test_chat_settings.py tests/test_chat"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_chat.py tests/test_chat_api.py tests/test_chat_attachments.py tests/test_chat_cancel_generation.py tests/test_chat_settings.py tests/test_chat_audit.py tests/test_chat_onboarding.py tests/test_chat_project_files.py tests/test_chat_coverage.py tests/test_llm_cache.py tests/test_token_usage.py tests/test_api_keys.py tests/test_providers.py tests/test_crypto.py tests/test_models.py --cov=app.chat --cov=app.models.message --cov=app.models.conversation --cov=app.services.llm_cache --cov-report=term-missing --cov-fail-under=85",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "TEST_DATABASE_URL": "postgresql://aica:aica@localhost:5432/aica_test"
+   },
+   "regex": "Tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AyinkxLab/ai-code-assistant/d4ba79fb7973c4d5d78eb3f386eed1470fc03906/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/AyinkxLab/ai-code-assistant/d4ba79fb7973c4d5d78eb3f386eed1470fc03906/pyproject.toml",
+  "config without -n"
+ ]
+}

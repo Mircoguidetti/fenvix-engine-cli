@@ -1,0 +1,54 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/microsoft/duroxide-python/4b0dd602947e6ef6fb1011140bb68eb2384935c4/.github/workflows/build.yml#L18 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/microsoft/duroxide-python/4b0dd602947e6ef6fb1011140bb68eb2384935c4/.github/workflows/build.yml#L47 step: .venv/bin/python -m pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": ".venv/bin/python -m pytest -v",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/duroxide"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/microsoft/duroxide-python/4b0dd602947e6ef6fb1011140bb68eb2384935c4/.github/workflows/build.yml#L47",
+  "https://raw.githubusercontent.com/microsoft/duroxide-python/4b0dd602947e6ef6fb1011140bb68eb2384935c4/pyproject.toml",
+  "config without -n"
+ ]
+}

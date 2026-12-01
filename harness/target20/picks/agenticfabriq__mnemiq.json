@@ -1,0 +1,63 @@
+{
+ "workflow_file": "postgres-keys.yml",
+ "workflow_path": ".github/workflows/postgres-keys.yml",
+ "test_workflow_file": ".github/workflows/postgres-keys.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-keys"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-keys",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/agenticfabriq/mnemiq/5cc0d1c51e70ccbef78a52f5d929d87d38f3b267/.github/workflows/postgres-keys.yml#L23 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agenticfabriq/mnemiq/5cc0d1c51e70ccbef78a52f5d929d87d38f3b267/.github/workflows/postgres-keys.yml#L54 step: uv run pytest -q -ra tests/test_pg_declared_keys.py tests/test_pg_declared_keys_statement.py tests/test_joins.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -ra tests/test_pg_declared_keys.py tests/test_pg_declared_keys_statement.py tests/test_joins.py",
+   "step_env": {
+    "MNEMIQ_TEST_PG_KEYS_DSN": "postgresql://postgres@127.0.0.1:5432/postgres",
+    "MNEMIQ_TEST_PG_KEYS_REQUIRED": "1"
+   },
+   "env": {
+    "MNEMIQ_TEST_PG_KEYS_DSN": "postgresql://postgres@127.0.0.1:5432/postgres",
+    "MNEMIQ_TEST_PG_KEYS_REQUIRED": "1"
+   },
+   "regex": "postgres\\-keys",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "superset-build-store.yml",
+   ".github/workflows/superset-build-store.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agenticfabriq/mnemiq/5cc0d1c51e70ccbef78a52f5d929d87d38f3b267/.github/workflows/postgres-keys.yml#L54",
+  "https://raw.githubusercontent.com/agenticfabriq/mnemiq/5cc0d1c51e70ccbef78a52f5d929d87d38f3b267/pyproject.toml",
+  "config without -n"
+ ]
+}

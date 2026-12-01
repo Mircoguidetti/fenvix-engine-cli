@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/Metron-Project/metron/a106ec9605005bf3ded6cbc8db469e64fa434ad7/.github/workflows/ci.yml#L32 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Metron-Project/metron/a106ec9605005bf3ded6cbc8db469e64fa434ad7/.github/workflows/ci.yml#L98 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-secret-key-not-for-production",
+    "DEBUG": "True",
+    "ALLOWED_HOSTS": "localhost,127.0.0.1",
+    "DB_NAME": "metron_test",
+    "DB_USER": "metron",
+    "DB_PASSWORD": "metron",
+    "DB_HOST": "localhost",
+    "REDIS_URL": "redis://localhost:6379",
+    "THUMBNAIL_REDIS_HOST": "localhost",
+    "EMAIL_BACKEND": "django.core.mail.backends.console.EmailBackend",
+    "EMAIL_HOST": "localhost",
+    "EMAIL_USER": "test@example.com",
+    "EMAIL_PASSWORD": "dummy",
+    "PUSHOVER_TOKEN": "dummy",
+    "PUSHOVER_USER_KEY": "dummy",
+    "HCAPTCHA_SECRET_KEY": "dummy",
+    "USERCHECK_API_KEY": "dummy",
+    "OPENCOLLECTIVE_API_KEY": "dummy",
+    "STATIC_ROOT": "/tmp/static",
+    "MEDIA_ROOT": "/tmp/media"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/Metron-Project/metron/a106ec9605005bf3ded6cbc8db469e64fa434ad7/pytest.ini#L8",
+  "https://raw.githubusercontent.com/Metron-Project/metron/a106ec9605005bf3ded6cbc8db469e64fa434ad7/pytest.ini#L8",
+  ""
+ ]
+}

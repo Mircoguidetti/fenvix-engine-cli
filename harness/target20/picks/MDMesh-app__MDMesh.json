@@ -1,0 +1,93 @@
+{
+ "workflow_file": "t0-fast.yml",
+ "workflow_path": ".github/workflows/t0-fast.yml",
+ "test_workflow_file": ".github/workflows/t0-fast.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server",
+  "arm64\\ server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/.github/workflows/t0-fast.yml#L98 services.postgres.image ${{ (matrix.name == 'server' && (needs.paths.outputs.all == 'true' || fromJSON(needs.paths.outputs.matched).server)) && 'postgres:14' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/.github/workflows/t0-fast.yml#L158 step: npm test",
+     "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/web/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "SUP_IMG": "mdmesh-supervisor:ci-${{ github.run_id }}-${{ github.run_attempt }}",
+    "WEB_IMG": "mdmesh-web:ci-${{ github.run_id }}-${{ github.run_attempt }}",
+    "MDMESH_TEST_UBUNTU_MIRROR": "${{ !vars.CI_RUNNER && 'http://azure.archive.ubuntu.com/ubuntu/' || '' }}",
+    "MDMESH_TEST_PG_URL": "jdbc:postgresql://localhost:${{ job.services.postgres.ports['5432'] }}/mdmesh_test",
+    "MDMESH_TEST_PG_USER": "mdmesh_test",
+    "MDMESH_TEST_PG_PASSWORD": "mdmesh_test",
+    "MDMESH_TEST_PG_REQUIRED": "true",
+    "BASE": "${{ github.event.pull_request.base.sha || github.event.before }}"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "server"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "arm64",
+   "name": "arm64 ${{ matrix.image }}",
+   "postgres": "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/.github/workflows/t0-fast.yml#L368 compose step: docker compose --env-file docker/dev.env up (postgres image in docker-compose.release.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/.github/workflows/t0-fast.yml#L381 step: docker run --rm -w /app \"$IMG\" node --test test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm -w /app \"$IMG\" node --test test.js",
+   "step_env": {},
+   "env": {
+    "IMG": "mdmesh-${{ matrix.image }}:ci-arm64-${{ github.run_id }}-${{ github.run_attempt }}",
+    "IMAGE": "${{ matrix.image }}"
+   },
+   "regex": "arm64\\ server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "image": "server"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/web/package.json#L15",
+  "https://raw.githubusercontent.com/MDMesh-app/MDMesh/7994bd71df67a286f9d83da12432f885e0d17c06/web/vite.config.ts",
+  "config without a serial key"
+ ]
+}

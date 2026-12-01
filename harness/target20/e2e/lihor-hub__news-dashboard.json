@@ -1,0 +1,18 @@
+{
+ "repo": "lihor-hub/news-dashboard",
+ "jobs": [
+  {
+   "job_id": "test-a11y",
+   "name": "Accessibility tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/lihor-hub/news-dashboard/827655196feff200347f05dcb8cfb4ba5bd73a05/playwright.config.ts",
+   "regex": "Accessibility\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

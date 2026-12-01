@@ -1,0 +1,53 @@
+{
+ "workflow_file": "copilot-setup-steps.yml",
+ "workflow_path": ".github/workflows/copilot-setup-steps.yml",
+ "test_workflow_file": ".github/workflows/copilot-setup-steps.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "copilot\\-setup\\-steps"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "copilot-setup-steps",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/.github/workflows/copilot-setup-steps.yml#L29 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/.github/workflows/copilot-setup-steps.yml#L62 step: CI=true npm test",
+     "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/package.json#L16 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "CI=true npm test",
+   "step_env": {},
+   "env": {},
+   "regex": "copilot\\-setup\\-steps",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/package.json#L16",
+  "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

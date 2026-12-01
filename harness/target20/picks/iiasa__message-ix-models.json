@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pytest.yaml",
+ "workflow_path": ".github/workflows/pytest.yaml",
+ "test_workflow_file": ".github/workflows/pytest.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "macos\\-15\\-intel\\-py.*?\\-upstream\\-.*?"
+ ],
+ "events": [
+  {
+   "event": "pull_request_target",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "migrate**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "${{ matrix.os }}-py${{ matrix.version.python }}-upstream-${{ matrix.version.upstream }}",
+   "postgres": "https://raw.githubusercontent.com/iiasa/message-ix-models/dec434187474b61d1c6995bf82b090b2dd74df3a/.github/workflows/pytest.yaml#L204 action ikalnytskyi/action-setup-postgres@v9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iiasa/message-ix-models/dec434187474b61d1c6995bf82b090b2dd74df3a/.github/workflows/pytest.yaml step: pytest message_ix_models    -m \"not (ece_db or snapshot)\"    --color=yes --durations=20 -rA --verbose    --cov-report=term-missing --cov-report=xml    --numproc"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest message_ix_models    -m \"not (ece_db or snapshot)\"    --color=yes --durations=20 -rA --verbose    --cov-report=term-missing --cov-report=xml    --numprocesses=2 --dist=loadscope    ${{ steps.extra.outputs.pytest-args }}    --jvmargs=\"-Xmx6G\" --local-cache",
+   "step_env": {},
+   "env": {},
+   "regex": "macos\\-15\\-intel\\-py.*?\\-upstream\\-.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "macos-15-intel",
+     "version": {
+      "upstream": "v3.8.0",
+      "python": "3.11"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/iiasa/message-ix-models/dec434187474b61d1c6995bf82b090b2dd74df3a/.github/workflows/pytest.yaml",
+  "https://raw.githubusercontent.com/iiasa/message-ix-models/dec434187474b61d1c6995bf82b090b2dd74df3a/pyproject.toml",
+  "config without -n"
+ ]
+}

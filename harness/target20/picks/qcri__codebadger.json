@@ -1,0 +1,52 @@
+{
+ "workflow_file": "mcp-contract.yml",
+ "workflow_path": ".github/workflows/mcp-contract.yml",
+ "test_workflow_file": ".github/workflows/mcp-contract.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/.github/workflows/mcp-contract.yml#L30 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/.github/workflows/mcp-contract.yml step: docker run --rm --network host -v \"$PWD:/workspace\" -v /var/run/docker.sock:/var/run/docker.sock -w /workspace -e CODEBADGER_LIVE_JOERN=1 -e DATABASE_URL=postgr"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm --network host -v \"$PWD:/workspace\" -v /var/run/docker.sock:/var/run/docker.sock -w /workspace -e CODEBADGER_LIVE_JOERN=1 -e DATABASE_URL=postgresql://codebadger:codebadger@127.0.0.1:55432/codebadger_test -e CODEBADGER_TEST_PG_DSN=postgresql://codebadger:codebadger@127.0.0.1:55432/codebadger_test -e CODEBADGER_TEST_REDIS_URL=redis://127.0.0.1:56379/0 codebadger-mcp:latest pytest -q tests/integration tests/test_detectors_live.py tests/test_coordination.py tests/test_durable_queue.py tests/test_health.py tests/test_pool_store_redis.py tests/test_postgres_db_manager.py tests/test_postgres_job_store.py",
+   "step_env": {},
+   "env": {},
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/.github/workflows/mcp-contract.yml",
+  "https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/pytest.ini",
+  "config without -n"
+ ]
+}

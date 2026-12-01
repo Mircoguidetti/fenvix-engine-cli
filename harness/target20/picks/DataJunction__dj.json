@@ -1,0 +1,87 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.11, client\\)",
+  "coverage\\-shard \\(.+?, tests/api\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DataJunction/dj/695bce70d82158dab9d42a6a4e1a019f1b01afa0/.github/workflows/test.yml#L63 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataJunction/dj/695bce70d82158dab9d42a6a4e1a019f1b01afa0/.github/workflows/test.yml#L163 step: uv run pytest ${{ (matrix.library == 'server' || matrix.library == 'client') && '-n auto --dist=loadscope' || '' }} $COV_ARGS -vv tests/ --doctest-modules $MODU"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest ${{ (matrix.library == 'server' || matrix.library == 'client') && '-n auto --dist=loadscope' || '' }} $COV_ARGS -vv tests/ --doctest-modules $MODULE --without-integration --without-slow-integration --ignore=datajunction_server/alembic/env.py",
+   "step_env": {},
+   "env": {},
+   "regex": "build \\(3\\.11, client\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "library": "client"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "coverage-shard",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DataJunction/dj/695bce70d82158dab9d42a6a4e1a019f1b01afa0/.github/workflows/test.yml#L63 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataJunction/dj/695bce70d82158dab9d42a6a4e1a019f1b01afa0/.github/workflows/test.yml step: uv run pytest -n auto --dist=loadscope    --cov=datajunction_server --cov-report=    -q ${{ matrix.paths }}    --without-integration --without-slow-integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n auto --dist=loadscope    --cov=datajunction_server --cov-report=    -q ${{ matrix.paths }}    --without-integration --without-slow-integration",
+   "step_env": {
+    "COVERAGE_FILE": ".cov-shard${{ matrix.shard }}"
+   },
+   "env": {
+    "COVERAGE_FILE": ".cov-shard${{ matrix.shard }}"
+   },
+   "regex": "coverage\\-shard \\(.+?, tests/api\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "paths": "tests/api"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DataJunction/dj/695bce70d82158dab9d42a6a4e1a019f1b01afa0/.github/workflows/test.yml#L163",
+  "",
+  ""
+ ]
+}

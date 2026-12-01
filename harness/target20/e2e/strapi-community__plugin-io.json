@@ -1,0 +1,31 @@
+{
+ "repo": "strapi-community/plugin-io",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "boot",
+   "name": "Strapi app e2e on Node ${{ matrix.node }}",
+   "file": ".github/workflows/canary.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/.github/workflows/canary.yml",
+   "regex": "Strapi\\ app\\ e2e\\ on\\ Node\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}

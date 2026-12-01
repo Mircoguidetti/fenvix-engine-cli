@@ -1,0 +1,55 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ tier"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL tier",
+   "postgres": "https://raw.githubusercontent.com/webtech-network/autograder/d938283bd657d9ebcaab21f44b4ef1819a665a69/.github/workflows/verify.yml#L51 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/webtech-network/autograder/d938283bd657d9ebcaab21f44b4ef1819a665a69/.github/workflows/verify.yml#L76 step: make test-postgres",
+     "https://raw.githubusercontent.com/webtech-network/autograder/d938283bd657d9ebcaab21f44b4ef1819a665a69/Makefile#L46 make test-postgres"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-postgres",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+asyncpg://autograder:local-test-only@127.0.0.1:5432/autograder"
+   },
+   "regex": "PostgreSQL\\ tier",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/webtech-network/autograder/d938283bd657d9ebcaab21f44b4ef1819a665a69/Makefile#L46",
+  "https://raw.githubusercontent.com/webtech-network/autograder/d938283bd657d9ebcaab21f44b4ef1819a665a69/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/.github/workflows/ci.yml#L161 services.postgres.image postgres:17.7",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/.github/workflows/ci.yml step: docker run    --rm    --entrypoint \"/bin/bash\"    --volumes-from test-results-volume    --add-host=host.docker.internal:${HOST_IP}    -e DATABASE_URL=postgresql"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run    --rm    --entrypoint \"/bin/bash\"    --volumes-from test-results-volume    --add-host=host.docker.internal:${HOST_IP}    -e DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5432/relay_test    -e PHONES_ENABLED=1    fx-private-relay:backend    -c 'mkdir -p /tmp/test-results/backend-coverage &&        /app/.local/bin/pytest          --cov=.          --cov-config=.coveragerc          --cov-report=term-missing          --cov-report=xml          --cov-fail-under=60          --cov-branch          --junitxml=/tmp/test-results/pytest-results.xml          . &&        mv coverage.xml /tmp/test-results/backend-coverage/coverage.xml &&        mv .coverage /tmp/test-results/backend-coverage/.coverage'",
+   "step_env": {},
+   "env": {},
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "python-checks.yml",
+   ".github/workflows/python-checks.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/pyproject.toml",
+  "config without -n"
+ ]
+}

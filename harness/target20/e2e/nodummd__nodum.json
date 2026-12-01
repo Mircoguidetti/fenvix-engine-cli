@@ -1,0 +1,18 @@
+{
+ "repo": "nodummd/nodum",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright (full stack)",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nodummd/nodum/a8258b195c41c72ec4f8901e9fab5ee2176902dc/.github/workflows/ci-e2e.yml",
+   "regex": "Playwright\\ \\(full\\ stack\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

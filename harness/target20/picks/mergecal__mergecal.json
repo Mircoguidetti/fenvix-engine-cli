@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mergecal/mergecal/1f4af3baeff350af5a919f4bdaafe632370093e0/.github/workflows/ci.yml#L46 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mergecal/mergecal/1f4af3baeff350af5a919f4bdaafe632370093e0/.github/workflows/ci.yml#L76 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mergecal/mergecal/1f4af3baeff350af5a919f4bdaafe632370093e0/.github/workflows/ci.yml#L76",
+  "https://raw.githubusercontent.com/mergecal/mergecal/1f4af3baeff350af5a919f4bdaafe632370093e0/pytest.ini",
+  "config without -n"
+ ]
+}

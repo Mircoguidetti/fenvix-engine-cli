@@ -1,0 +1,18 @@
+{
+ "repo": "siteping/siteping",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/siteping/siteping/c55dd264fc8391a84591f0d020d93ec1a9381e28/.github/workflows/ci.yml",
+   "regex": "ci / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

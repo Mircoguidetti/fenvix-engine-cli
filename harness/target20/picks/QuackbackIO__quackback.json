@@ -1,0 +1,92 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(.+?/4\\)",
+  "live\\-api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "test (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml#L73 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml#L102 step: bun run test --run --shard=${{ matrix.shard }}/4 --reporter=dot --reporter=github-actions",
+     "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/package.json#L38 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test --run --shard=${{ matrix.shard }}/4 --reporter=dot --reporter=github-actions",
+   "step_env": {},
+   "env": {
+    "CIMD_TRANSPORT_EXPECT_BUN": "1"
+   },
+   "regex": "test\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "live-api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml#L73 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml step: if ! (cd apps/web && bunx vitest run --config vitest.config.ts    src/lib/server/domains/api/__tests__/api-integration.test.ts); then"
+    ]
+   },
+   "key_env": [],
+   "cmd": "if ! (cd apps/web && bunx vitest run --config vitest.config.ts    src/lib/server/domains/api/__tests__/api-integration.test.ts); then",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "SECRET_KEY": "live-api-secret-key-for-ci-only-at-least-32-characters",
+    "BASE_URL": "http://acme.localhost:3000",
+    "API_BASE_URL": "http://acme.localhost:3000/api/v1",
+    "REQUIRE_LIVE_API": "true"
+   },
+   "regex": "live\\-api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "assistant-evals.yml",
+   ".github/workflows/assistant-evals.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/package.json#L38",
+  "",
+  ""
+ ]
+}

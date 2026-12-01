@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Lint\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Lint & Tests",
+   "postgres": "https://raw.githubusercontent.com/beyonders-studio/initiative/957e10dfcbaec528f2e99a2555f68964d7e3d29a/.github/workflows/ci.yml#L344 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/beyonders-studio/initiative/957e10dfcbaec528f2e99a2555f68964d7e3d29a/.github/workflows/ci.yml#L465 step: uv run python -m pytest app/ alembic/ -n auto --tb=short --durations=15 --testmon-noselect      | tee \"$RUNNER_TEMP/pytest.log\" || status=$?"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run python -m pytest app/ alembic/ -n auto --tb=short --durations=15 --testmon-noselect      | tee \"$RUNNER_TEMP/pytest.log\" || status=$?",
+   "step_env": {
+    "MODE": "${{ needs.changes.outputs.backend_mode || 'full' }}",
+    "COVERAGE_CORE": "ctrace"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://app_provisioner:app_provisioner@localhost:5432/initiative_test",
+    "DATABASE_URL_APP": "postgresql+asyncpg://app_user:app_user@localhost:6432/initiative_test",
+    "DATABASE_URL_ADMIN": "postgresql+asyncpg://app_admin:app_admin@localhost:6432/initiative_test",
+    "SECRET_KEY": "3b9c63094f48ae5b21e23a9d6d34a8e6f1f1f24cb0a44c84a25e36c9d4a7f1d2",
+    "DEV": "${{ inputs.dev }}",
+    "BASE_REF": "origin/${{ github.base_ref }}",
+    "PGPASSWORD": "initiative",
+    "DATABASE_URL_BOOTSTRAP": "postgresql+asyncpg://initiative:initiative@localhost:5432/initiative_test",
+    "GH_TOKEN": "${{ github.token }}",
+    "MODE": "${{ needs.changes.outputs.backend_mode || 'full' }}",
+    "COVERAGE_CORE": "ctrace"
+   },
+   "regex": "Backend\\ Lint\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "nightly.yml",
+   ".github/workflows/nightly.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/beyonders-studio/initiative/957e10dfcbaec528f2e99a2555f68964d7e3d29a/.github/workflows/ci.yml#L465",
+  "",
+  ""
+ ]
+}

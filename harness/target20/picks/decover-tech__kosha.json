@@ -1,0 +1,55 @@
+{
+ "workflow_file": "conformance.yml",
+ "workflow_path": ".github/workflows/conformance.yml",
+ "test_workflow_file": ".github/workflows/conformance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "BM25\\ \\+\\ filters"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "conformance",
+   "name": "BM25 + filters",
+   "postgres": "https://raw.githubusercontent.com/decover-tech/kosha/609b229bd45fe8d0384e1f5982ced3723e5551ce/.github/workflows/conformance.yml#L29 compose step: docker-compose.conformance.yml up (postgres image in deploy/selfhost/compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decover-tech/kosha/609b229bd45fe8d0384e1f5982ced3723e5551ce/.github/workflows/conformance.yml#L59 step: .venv-legacy-off/bin/pip install --quiet -e clients/python pytest pyyaml numpy requests  # pyyaml: tests/test_dsl_registry.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": ".venv-legacy-off/bin/pip install --quiet -e clients/python pytest pyyaml numpy requests  # pyyaml: tests/test_dsl_registry.py",
+   "step_env": {},
+   "env": {
+    "KOSHA_TEST_HOST": "http://localhost:8080",
+    "KOSHA_TEST_API_KEY": "sk-kosha-dev"
+   },
+   "regex": "BM25\\ \\+\\ filters",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/decover-tech/kosha/609b229bd45fe8d0384e1f5982ced3723e5551ce/.github/workflows/conformance.yml#L59",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "bemmoly/bemmoly",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end tests (${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/bemmoly/bemmoly/4e46bdda188d28ccc050e615cf45e272bbeea49f/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ tests\\ \\(.*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "work-e2e",
+   "name": "Work end to end",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bemmoly/bemmoly/4e46bdda188d28ccc050e615cf45e272bbeea49f/.github/workflows/ci.yml",
+   "regex": "Work\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

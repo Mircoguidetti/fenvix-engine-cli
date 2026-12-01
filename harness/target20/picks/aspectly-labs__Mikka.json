@@ -1,0 +1,98 @@
+{
+ "workflow_file": "schema-drift-report.yml",
+ "workflow_path": ".github/workflows/schema-drift-report.yml",
+ "test_workflow_file": ".github/workflows/schema-drift-report.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migration\\ result\\ vs\\ schema\\.ts\\ report"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "report",
+   "name": "Migration result vs schema.ts report",
+   "postgres": "https://raw.githubusercontent.com/aspectly-labs/Mikka/03ae6c78332b1d0f710d6b9e1d466dc6f3574117/.github/workflows/schema-drift-report.yml#L41 services.app-postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aspectly-labs/Mikka/03ae6c78332b1d0f710d6b9e1d466dc6f3574117/.github/workflows/schema-drift-report.yml#L80 step: pnpm test:schema-drift",
+     "https://raw.githubusercontent.com/aspectly-labs/Mikka/03ae6c78332b1d0f710d6b9e1d466dc6f3574117/package.json#L29 test:schema-drift: node --test scripts/schema-drift-report.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:schema-drift",
+   "step_env": {},
+   "env": {
+    "MIKKA_DATABASE_URL": "postgresql://e2e:e2e-local-only@127.0.0.1:5432/mikka_app_e2e",
+    "DATABASE_URL": "postgresql://e2e:e2e-local-only@127.0.0.1:5433/mikka_workspace_e2e",
+    "MIGRATE": "1",
+    "INSTALL_PROFILE": "${{ inputs.profile }}",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "${{ inputs.skip-electron == 'true' && '1' || env.ELECTRON_SKIP_BINARY_DOWNLOAD || '' }}",
+    "SKIP_ELECTRON": "${{ inputs.skip-electron }}",
+    "FFMPEG_GITHUB_TOKEN": "${{ inputs.ffmpeg-github-token }}"
+   },
+   "regex": "Migration\\ result\\ vs\\ schema\\.ts\\ report",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "ui-policy.yml",
+   ".github/workflows/ui-policy.yml"
+  ],
+  [
+   "ui-policy.yml",
+   ".github/workflows/desktop.yml"
+  ],
+  [
+   "ui-policy.yml",
+   ".github/workflows/local-device-node22.yml"
+  ],
+  [
+   "ci-merge-candidate.yml",
+   ".github/workflows/cloud-computer.yml"
+  ],
+  [
+   "ci-merge-candidate.yml",
+   ".github/workflows/credential-vault.yml"
+  ],
+  [
+   "ci-merge-candidate.yml",
+   ".github/workflows/read-cache.yml"
+  ],
+  [
+   "ci-merge-candidate.yml",
+   ".github/workflows/site-search.yml"
+  ],
+  [
+   "ci-merge-candidate.yml",
+   ".github/workflows/ssh-device-backend.yml"
+  ],
+  [
+   "subagents.yml",
+   ".github/workflows/subagents.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/aspectly-labs/Mikka/03ae6c78332b1d0f710d6b9e1d466dc6f3574117/package.json#L29",
+  "",
+  ""
+ ]
+}

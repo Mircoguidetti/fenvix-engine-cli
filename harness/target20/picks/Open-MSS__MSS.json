@@ -1,0 +1,62 @@
+{
+ "workflow_file": "testing-all-oses.yml",
+ "workflow_path": ".github/workflows/testing-all-oses.yml",
+ "test_workflow_file": ".github/workflows/testing-all-oses.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-mscolab\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "stable",
+    "GSOC**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-mscolab-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Open-MSS/MSS/d67c69aa394031636faf7452e9dbf5f1de324a24/.github/workflows/testing-all-oses.yml#L84 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Open-MSS/MSS/d67c69aa394031636faf7452e9dbf5f1de324a24/.github/workflows/testing-all-oses.yml#L110 step: pixi run -e mscolab env QT_QPA_PLATFORM=offscreen pytest -v -n logical --durations=20 tests/_test_mscolab"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pixi run -e mscolab env QT_QPA_PLATFORM=offscreen pytest -v -n logical --durations=20 tests/_test_mscolab",
+   "step_env": {
+    "MSCOLAB_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432",
+    "PGOPTIONS": "-c lock_timeout=60s"
+   },
+   "env": {
+    "MSCOLAB_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432",
+    "PGOPTIONS": "-c lock_timeout=60s"
+   },
+   "regex": "test\\-mscolab\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n logical https://raw.githubusercontent.com/Open-MSS/MSS/d67c69aa394031636faf7452e9dbf5f1de324a24/.github/workflows/testing-all-oses.yml#L110",
+  "",
+  ""
+ ]
+}

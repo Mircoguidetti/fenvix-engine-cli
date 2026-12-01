@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "kafka\\-ingest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "kafka-ingest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ratel-ai/ratel/0d09a16dd5d14537379ecbfca2d2b88790046797/.github/workflows/ci.yml#L214 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ratel-ai/ratel/0d09a16dd5d14537379ecbfca2d2b88790046797/.github/workflows/ci.yml#L249 step: pnpm --filter @ratel/platform exec tsx --no-wasm-code-gc --test --test-force-exit --test-concurrency=1 \"src/lib/ingest/queue/kafka/*.integration.test.ts\" src/li"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @ratel/platform exec tsx --no-wasm-code-gc --test --test-force-exit --test-concurrency=1 \"src/lib/ingest/queue/kafka/*.integration.test.ts\" src/lib/ingest/queue/ingest-replay-race.test.ts",
+   "step_env": {
+    "TEST_KAFKA_BROKERS": "localhost:9092",
+    "TEST_POSTGRES_URL": "postgres://ratel@localhost:5432/ratel"
+   },
+   "env": {
+    "TEST_KAFKA_BROKERS": "localhost:9092",
+    "TEST_POSTGRES_URL": "postgres://ratel@localhost:5432/ratel"
+   },
+   "regex": "kafka\\-ingest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/ratel-ai/ratel/0d09a16dd5d14537379ecbfca2d2b88790046797/.github/workflows/ci.yml#L249",
+  "",
+  ""
+ ]
+}

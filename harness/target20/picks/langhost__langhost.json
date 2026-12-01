@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/.github/workflows/ci.yml#L108 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/.github/workflows/ci.yml step: uv run --no-build --no-sync pytest    libs/langgraph-runtime-pg/tests/test_interface.py    libs/langgraph-runtime-pg/tests/test_queue.py    libs/langhost/tests "
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-build --no-sync pytest    libs/langgraph-runtime-pg/tests/test_interface.py    libs/langgraph-runtime-pg/tests/test_queue.py    libs/langhost/tests    -o \"timeout=30\"  # NOSONAR \u2014 pytest from locked env",
+   "step_env": {},
+   "env": {
+    "N_JOBS_PER_WORKER": "2",
+    "FF_OPTIMIZED_STREAMING": "true",
+    "LANGGRAPH_ALLOW_BLOCKING": "true",
+    "LANGGRAPH_AUTH_TYPE": "noop",
+    "LG_BG_JOB_HEARTBEAT": "5",
+    "LANGGRAPH_INTEGRATION_URL": "http://127.0.0.1:2024",
+    "PYTHONUNBUFFERED": "1",
+    "PYTEST_ADDOPTS": "-vv --tb=short --timeout=60 --timeout-method=signal"
+   },
+   "regex": "CI / Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/pyproject.toml",
+  "config without -n"
+ ]
+}

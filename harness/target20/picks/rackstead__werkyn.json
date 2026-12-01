@@ -1,0 +1,60 @@
+{
+ "workflow_file": "docker-image.yml",
+ "workflow_path": ".github/workflows/docker-image.yml",
+ "test_workflow_file": ".github/workflows/docker-image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Tests and build",
+   "postgres": "https://raw.githubusercontent.com/rackstead/werkyn/19ec9f2923b137dc3d9823fc020becc3024f8a25/.github/workflows/docker-image.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rackstead/werkyn/19ec9f2923b137dc3d9823fc020becc3024f8a25/.github/workflows/docker-image.yml#L61 step: MIGRATION_TEST_DATABASE_URL=\"postgresql://audit:ci-disposable-only@127.0.0.1:${POSTGRES_PORT}/werkyn_ci_account_links_upgrade\"    pnpm --filter @pm/backend exec"
+    ]
+   },
+   "key_env": [],
+   "cmd": "MIGRATION_TEST_DATABASE_URL=\"postgresql://audit:ci-disposable-only@127.0.0.1:${POSTGRES_PORT}/werkyn_ci_account_links_upgrade\"    pnpm --filter @pm/backend exec node --import tsx --test tests/migrations/account-link-hashes.test.mjs",
+   "step_env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}"
+   },
+   "env": {
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "Tests\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/rackstead/werkyn/19ec9f2923b137dc3d9823fc020becc3024f8a25/.github/workflows/docker-image.yml#L61",
+  "",
+  ""
+ ]
+}

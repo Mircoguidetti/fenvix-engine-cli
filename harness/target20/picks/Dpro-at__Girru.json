@@ -1,0 +1,58 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Type\\-check\\ and\\ test\\ suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Type-check and test suites",
+   "postgres": "https://raw.githubusercontent.com/Dpro-at/Girru/ca4773cd2d99fcba947e352b28f0e242f4d53127/.github/workflows/tests.yml#L59 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Dpro-at/Girru/ca4773cd2d99fcba947e352b28f0e242f4d53127/.github/workflows/tests.yml#L91 step: node --test scripts/dependency-snapshot.test.cjs scripts/audit-gate.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/dependency-snapshot.test.cjs scripts/audit-gate.test.cjs",
+   "step_env": {},
+   "env": {
+    "PUPPETEER_SKIP_DOWNLOAD": "true",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "npm_config_fund": "false",
+    "npm_config_audit": "false",
+    "DPRO_ENC_PG_URL": "postgres://girru:girru-ci-only@127.0.0.1:5432/girru_enc_final_ci"
+   },
+   "regex": "Type\\-check\\ and\\ test\\ suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Dpro-at/Girru/ca4773cd2d99fcba947e352b28f0e242f4d53127/.github/workflows/tests.yml#L91",
+  "",
+  ""
+ ]
+}

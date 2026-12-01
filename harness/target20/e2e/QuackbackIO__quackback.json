@@ -1,0 +1,126 @@
+{
+ "repo": "QuackbackIO/quackback",
+ "jobs": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "e2e-smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-full",
+   "name": "e2e-full (${{ matrix.shard }}/6)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "e2e\\-full\\ \\(.*?/6\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "e2e-full-report",
+   "name": "e2e-full-report",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "e2e\\-full\\-report( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-quarantine",
+   "name": "e2e-quarantine",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "e2e\\-quarantine( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "support-smoke",
+   "name": "support-smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "support\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "support-core",
+   "name": "support-core (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "support\\-core\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "support-isolated",
+   "name": "support-isolated",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "support\\-isolated( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "product-smoke",
+   "name": "product-smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "product\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "product-core",
+   "name": "product-core (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "product\\-core\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "product-isolated",
+   "name": "product-isolated",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/QuackbackIO/quackback/895ab983aa43d44cabf6b2c4e964b910332cf9f5/.github/workflows/ci.yml",
+   "regex": "product\\-isolated( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

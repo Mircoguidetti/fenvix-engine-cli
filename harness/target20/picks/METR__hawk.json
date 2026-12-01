@@ -1,0 +1,61 @@
+{
+ "workflow_file": "middleman-ci.yml",
+ "workflow_path": ".github/workflows/middleman-ci.yml",
+ "test_workflow_file": ".github/workflows/middleman-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "middleman\\-test\\ \\(parallel\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "middleman-test",
+   "name": "middleman-test (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/METR/hawk/c001acc6517db77bda2081471e1a5c47d07acd5d/.github/workflows/middleman-ci.yml#L80 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/METR/hawk/c001acc6517db77bda2081471e1a5c47d07acd5d/.github/workflows/middleman-ci.yml#L115 step: pytest ${{ matrix.pytest-args }}"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest ${{ matrix.pytest-args }}",
+   "step_env": {
+    "GOOGLE_CLOUD_PROJECT_FOR_PUBLIC_MODELS": "test-google-cloud-project"
+   },
+   "env": {
+    "MIDDLEMAN_TEST_VALKEY_URL": "redis://127.0.0.1:6379/15",
+    "MIDDLEMAN_TEST_DATABASE_URL": "postgresql+asyncpg://middleman_test:middleman_test@127.0.0.1:5432/middleman_priority_test",
+    "GOOGLE_CLOUD_PROJECT_FOR_PUBLIC_MODELS": "test-google-cloud-project"
+   },
+   "regex": "middleman\\-test\\ \\(parallel\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "parallel",
+     "pytest-args": "-n logical -m \"not wall_clock\""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/METR/hawk/c001acc6517db77bda2081471e1a5c47d07acd5d/.github/workflows/middleman-ci.yml#L115",
+  "https://raw.githubusercontent.com/METR/hawk/c001acc6517db77bda2081471e1a5c47d07acd5d/middleman/pyproject.toml",
+  "config without -n"
+ ]
+}

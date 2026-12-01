@@ -1,0 +1,59 @@
+{
+ "workflow_file": "continuous-integration.yml",
+ "workflow_path": ".github/workflows/continuous-integration.yml",
+ "test_workflow_file": ".github/workflows/continuous-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Test\\ Suite\\ \\(shard\\ .+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test_backend",
+   "name": "Backend Test Suite (shard ${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/MozillaFoundation/foundation.mozilla.org/8e699d8898adfbcf48b49e0155ce853b777df403/.github/workflows/continuous-integration.yml#L87 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MozillaFoundation/foundation.mozilla.org/8e699d8898adfbcf48b49e0155ce853b777df403/.github/workflows/continuous-integration.yml#L138 step: cd foundation_cms && pytest --reuse-db -n ${{ steps.workers.outputs.count }} --splits ${{ strategy.job-total }} --group ${{ matrix.shard }} -v --ds=foundation_c"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd foundation_cms && pytest --reuse-db -n ${{ steps.workers.outputs.count }} --splits ${{ strategy.job-total }} --group ${{ matrix.shard }} -v --ds=foundation_cms.settings.test --cov=foundation_cms --cov-report=",
+   "step_env": {
+    "COVERAGE_FILE": ".coverage.${{ matrix.shard }}"
+   },
+   "env": {
+    "COVERALLS_REPO_TOKEN": "${{ secrets.COVERALLS_REPO_TOKEN }}",
+    "COVERAGE_FILE": ".coverage.${{ matrix.shard }}"
+   },
+   "regex": "Backend\\ Test\\ Suite\\ \\(shard\\ .+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/MozillaFoundation/foundation.mozilla.org/8e699d8898adfbcf48b49e0155ce853b777df403/.github/workflows/continuous-integration.yml#L138",
+  "",
+  ""
+ ]
+}

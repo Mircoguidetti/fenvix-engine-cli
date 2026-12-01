@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "jest",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/TheOdinProject/odin-bot-v2/3e1d9dc8666b05b75c757198dcc3edb0f1b600e0/.github/workflows/test.yml#L16 services.postgresql.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheOdinProject/odin-bot-v2/3e1d9dc8666b05b75c757198dcc3edb0f1b600e0/.github/workflows/test.yml#L40 step: npm run test",
+     "https://raw.githubusercontent.com/TheOdinProject/odin-bot-v2/3e1d9dc8666b05b75c757198dcc3edb0f1b600e0/package.json#L10 test: NODE_OPTIONS=--experimental-vm-modules jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://workflow_user:workflow_password@localhost:5432/odinbot_test?sslmode=disable"
+   },
+   "env": {
+    "PGPASSWORD": "workflow_password",
+    "TEST_DATABASE_URL": "postgresql://workflow_user:workflow_password@localhost:5432/odinbot_test?sslmode=disable"
+   },
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/TheOdinProject/odin-bot-v2/3e1d9dc8666b05b75c757198dcc3edb0f1b600e0/package.json#L10",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ storage\\ contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres storage contract",
+   "postgres": "https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/d629be745c9a35577fb1f0f9b9ac7dd1adad08b9/.github/workflows/ci.yml#L704 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/d629be745c9a35577fb1f0f9b9ac7dd1adad08b9/.github/workflows/ci.yml#L716 step: python -m pip install -e \".[signer,postgres]\" pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install -e \".[signer,postgres]\" pytest",
+   "step_env": {},
+   "env": {
+    "TRACEKIT_TEST_PG_DSN": "postgresql://postgres:tk@localhost:5432/tracekit"
+   },
+   "regex": "Postgres\\ storage\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/d629be745c9a35577fb1f0f9b9ac7dd1adad08b9/.github/workflows/ci.yml#L716",
+  "https://raw.githubusercontent.com/Cygnux-Labs/Tracekit/d629be745c9a35577fb1f0f9b9ac7dd1adad08b9/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "cloud\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cloud-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OrgoAI/bops/ed9deecbcd671f24b74e4cd08e1481c24d1c5651/.github/workflows/ci.yml#L45 services.postgres.image postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OrgoAI/bops/ed9deecbcd671f24b74e4cd08e1481c24d1c5651/.github/workflows/ci.yml#L82 step: node --test --test-concurrency=1 \"cloud/test/core-*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test --test-concurrency=1 \"cloud/test/core-*.test.ts\"",
+   "step_env": {
+    "BOPS_TEST_DATABASE_URL": "postgres://bops_app:bops-local@127.0.0.1:5432/orgo_core"
+   },
+   "env": {
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "PG": "${{ job.services.postgres.id }}",
+    "BOPS_TEST_DATABASE_URL": "postgres://bops_app:bops-local@127.0.0.1:5432/orgo_edge"
+   },
+   "regex": "cloud\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/OrgoAI/bops/ed9deecbcd671f24b74e4cd08e1481c24d1c5651/.github/workflows/ci.yml#L82",
+  "",
+  ""
+ ]
+}

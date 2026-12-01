@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(unit\\ \\+\\ integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests (unit + integration)",
+   "postgres": "https://raw.githubusercontent.com/nodummd/nodum/a8258b195c41c72ec4f8901e9fab5ee2176902dc/.github/workflows/ci-backend.yml#L67 services.postgres.image pgvector/pgvector:0.8.0-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nodummd/nodum/a8258b195c41c72ec4f8901e9fab5ee2176902dc/.github/workflows/ci-backend.yml#L146 step: uv run pytest tests/unit -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit -q",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "nodum",
+    "POSTGRES_PASSWORD": "nodum",
+    "POSTGRES_DB": "nodum",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "S3_ENDPOINT_URL": "http://localhost:9000",
+    "S3_PUBLIC_URL": "http://localhost:9000",
+    "S3_ACCESS_KEY": "minioadmin",
+    "S3_SECRET_KEY": "minioadmin"
+   },
+   "regex": "Tests\\ \\(unit\\ \\+\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nodummd/nodum/a8258b195c41c72ec4f8901e9fab5ee2176902dc/.github/workflows/ci-backend.yml#L146",
+  "https://raw.githubusercontent.com/nodummd/nodum/a8258b195c41c72ec4f8901e9fab5ee2176902dc/back/pyproject.toml",
+  "config without -n"
+ ]
+}

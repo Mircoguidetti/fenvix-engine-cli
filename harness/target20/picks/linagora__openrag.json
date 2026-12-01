@@ -1,0 +1,143 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-tests",
+  "api\\-tests\\-postgres\\-fences",
+  "postgres\\-ray\\-integration",
+  "milvus\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L317 compose step: docker compose up (postgres image in docs/assets/compose_linux_gpu.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L311 step: pip install pytest httpx pytest-timeout"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest httpx pytest-timeout",
+   "step_env": {},
+   "env": {
+    "OPENRAG_API_URL": "http://localhost:8080",
+    "AUTH_TOKEN": "test-admin-token"
+   },
+   "regex": "api\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api-tests-postgres-fences",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L317 compose step: docker compose up (postgres image in docs/assets/compose_linux_gpu.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L311 step: pip install pytest httpx pytest-timeout"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest httpx pytest-timeout",
+   "step_env": {},
+   "env": {
+    "FILE_FENCES": "postgres",
+    "OPENRAG_API_URL": "http://localhost:8080",
+    "AUTH_TOKEN": "test-admin-token"
+   },
+   "regex": "api\\-tests\\-postgres\\-fences",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-ray-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L409 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml step: uv run pytest tests/integration/repos/test_workspace_repo.py tests/integration/repos/test_workspace_deletion.py tests/integration/repos/test_document_repo.py -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration/repos/test_workspace_repo.py tests/integration/repos/test_workspace_deletion.py tests/integration/repos/test_document_repo.py -v --tb=short",
+   "step_env": {
+    "POSTGRES_TEST_ADMIN_DSN": "postgresql://root:root_password@localhost:5432/postgres"
+   },
+   "env": {
+    "POSTGRES_TEST_ADMIN_DSN": "postgresql://root:root_password@localhost:5432/postgres"
+   },
+   "regex": "postgres\\-ray\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "milvus-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L462 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L528 step: uv run pytest tests/integration/repos/ -v --tb=short -rs --junitxml=integration-results.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration/repos/ -v --tb=short -rs --junitxml=integration-results.xml",
+   "step_env": {
+    "OPENRAG_TEST_VDB_HOST": "localhost",
+    "OPENRAG_TEST_VDB_PORT": "19530",
+    "POSTGRES_TEST_ADMIN_DSN": "postgresql://root:root_password@localhost:5432/postgres"
+   },
+   "env": {
+    "OPENRAG_TEST_VDB_HOST": "localhost",
+    "OPENRAG_TEST_VDB_PORT": "19530",
+    "POSTGRES_TEST_ADMIN_DSN": "postgresql://root:root_password@localhost:5432/postgres"
+   },
+   "regex": "milvus\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L311",
+  "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/pyproject.toml",
+  "config without -n"
+ ]
+}

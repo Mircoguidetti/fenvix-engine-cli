@@ -1,0 +1,201 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / core\\ \\(pytest\\)",
+  "test / alembic\\ \\(fresh\\ upgrade\\)",
+  "test / goatlib\\ \\(pytest\\)",
+  "test / workflow\\ chains\\ \\(pytest\\)",
+  "test / assistant\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core",
+   "name": "core (pytest)",
+   "postgres": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L144 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L198 step: uv run --no-sync pytest tests/ -n 4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/ -n 4",
+   "step_env": {},
+   "env": {
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_USER": "rds",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "goat",
+    "POSTGRES_PORT": "5432",
+    "AUTH": "False",
+    "ENVIRONMENT": "dev",
+    "S3_ACCESS_KEY_ID": "test",
+    "S3_SECRET_ACCESS_KEY": "test",
+    "S3_ENDPOINT_URL": "http://127.0.0.1:1",
+    "S3_FORCE_PATH_STYLE": "true",
+    "AWS_MAX_ATTEMPTS": "1"
+   },
+   "regex": "test / core\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "alembic",
+   "name": "alembic (fresh upgrade)",
+   "postgres": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L144 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L271 step: uv run --no-sync pytest tests/test_db_grants.py -v -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/test_db_grants.py -v -p no:cacheprovider",
+   "step_env": {
+    "ASSISTANT_TEST_ROLES": "1",
+    "ASSISTANT_GRANTS_CHECK_DSN": "postgresql://rds:postgres@localhost:5432/goat"
+   },
+   "env": {
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_USER": "rds",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "goat",
+    "POSTGRES_PORT": "5432",
+    "AUTH": "False",
+    "ENVIRONMENT": "dev",
+    "ASSISTANT_TEST_ROLES": "1",
+    "ASSISTANT_GRANTS_CHECK_DSN": "postgresql://rds:postgres@localhost:5432/goat"
+   },
+   "regex": "test / alembic\\ \\(fresh\\ upgrade\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "goatlib",
+   "name": "goatlib (pytest)",
+   "postgres": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L144 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml step: uv run --no-sync pytest tests/unit tests/utils tests/io tests/test_compute_rollup.py tests/test_credit_reset.py tests/test_traffic_rollup.py -n 4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/unit tests/utils tests/io tests/test_compute_rollup.py tests/test_credit_reset.py tests/test_traffic_rollup.py -n 4",
+   "step_env": {},
+   "env": {
+    "GH_TOKEN": "${{ github.token }}",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "rds",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "goat"
+   },
+   "regex": "test / goatlib\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "workflow-chains",
+   "name": "workflow chains (pytest)",
+   "postgres": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L144 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L434 step: uv run --no-sync pytest tests/integration/tools/chains tests/integration/tools/test_geometry_only_chain.py -v --durations=10"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/integration/tools/chains tests/integration/tools/test_geometry_only_chain.py -v --durations=10",
+   "step_env": {
+    "DUCKLAKE_DATA_DIR": "${{ runner.temp }}/ducklake",
+    "TILES_DATA_DIR": "${{ runner.temp }}/tiles"
+   },
+   "env": {
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "rds",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "goat_chains_test",
+    "DUCKLAKE_DATA_DIR": "${{ runner.temp }}/ducklake",
+    "TILES_DATA_DIR": "${{ runner.temp }}/tiles"
+   },
+   "regex": "test / workflow\\ chains\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "assistant",
+   "name": "assistant (pytest)",
+   "postgres": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L144 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L198 step: uv run --no-sync pytest tests/ -n 4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/ -n 4",
+   "step_env": {},
+   "env": {
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_USER": "rds",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "goat",
+    "POSTGRES_PORT": "5432",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "AUTH": "False",
+    "ASSISTANT_TEST_ROLES": "1"
+   },
+   "regex": "test / assistant\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L198",
+  "",
+  ""
+ ]
+}

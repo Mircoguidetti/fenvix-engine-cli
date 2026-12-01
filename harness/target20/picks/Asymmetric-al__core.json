@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci-integration.yml",
+ "workflow_path": ".github/workflows/ci-integration.yml",
+ "test_workflow_file": ".github/workflows/ci-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/.github/workflows/ci-integration.yml#L36 services.postgres.image ghcr.io/asymmetric-al/core-ci-postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/.github/workflows/ci-integration.yml#L92 step: bun x vitest run tests/unit/acceptance/issue-2067/reader-role.integration.acceptance.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun x vitest run tests/unit/acceptance/issue-2067/reader-role.integration.acceptance.test.ts",
+   "step_env": {
+    "DOCUMENT_CUTOVER_IT_ADMIN_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/asymmetrical_test",
+    "PAYLOAD_DATABASE_URI": "postgresql://postgres:postgres@localhost:5432/asymmetrical_test",
+    "PAYLOAD_SECRET": "ci-payload-secret",
+    "SKIP_ENV_VALIDATION": "1",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://example.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "example-anon-key",
+    "DOCUMENT_CUTOVER_IT_ADMIN_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "TENANT_GUARD_IT_ADMIN_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "RELEASE_IT_ADMIN_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "PAYLOAD_QUALIFICATION_ADMIN_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "migrate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "local-supabase.yml",
+   ".github/workflows/local-supabase.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/.github/workflows/ci-integration.yml#L92",
+  "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

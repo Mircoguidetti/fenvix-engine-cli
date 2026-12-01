@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-test \\(3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/discord/access/51c10c70a11c2bf8501b340bdb017964b26c8f3b/.github/workflows/ci.yml#L24 services.postgres.image postgres:18.6@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/discord/access/51c10c70a11c2bf8501b340bdb017964b26c8f3b/.github/workflows/ci.yml#L71 step: uv run pytest -s --cov --cov-report="
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -s --cov --cov-report=",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URI": "postgresql+asyncpg://postgres:postgres@localhost:5432",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "python\\-test \\(3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/discord/access/51c10c70a11c2bf8501b340bdb017964b26c8f3b/.github/workflows/ci.yml#L71",
+  "https://raw.githubusercontent.com/discord/access/51c10c70a11c2bf8501b340bdb017964b26c8f3b/pyproject.toml",
+  "config without -n"
+ ]
+}

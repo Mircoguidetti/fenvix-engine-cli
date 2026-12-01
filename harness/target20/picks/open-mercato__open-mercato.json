@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "documents\\-multi\\-instance"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/v*",
+    "feat/wms",
+    "stabilize/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "documents-multi-instance",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/.github/workflows/ci.yml#L1381 services.webhook_postgres.image ${{ needs.prepare.outputs.run_documents_multi_instance != 'false' && 'postgres:16' || '' }}",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/.github/workflows/ci.yml#L1475 step: yarn workspace @open-mercato/documents test:multi-instance",
+     "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/documents/package.json#L11 test:multi-instance: cross-env OM_DOCUMENTS_MULTI_INSTANCE_INTEGRATION=1 jest --config jest.config.cjs --runInBand collabMultiInstance.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn workspace @open-mercato/documents test:multi-instance",
+   "step_env": {},
+   "env": {
+    "IN_SCOPE": "${{ needs.prepare.outputs.run_documents_multi_instance != 'false' }}",
+    "SCOPE_REASON": "${{ needs.prepare.outputs.documents_multi_instance_reason }}",
+    "OM_WEBHOOKS_TEST_DATABASE_URL": "postgresql://webhook_durability:webhook_durability@127.0.0.1:${{ job.services.webhook_postgres.ports[5432] }}/webhook_durability",
+    "OM_QUEUE_TEST_REDIS_URL": "redis://127.0.0.1:${{ job.services.webhook_redis.ports[6379] }}"
+   },
+   "regex": "documents\\-multi\\-instance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/documents/package.json#L11",
+  "",
+  ""
+ ]
+}

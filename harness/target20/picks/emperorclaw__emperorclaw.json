@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/emperorclaw/emperorclaw/c147fea8b12873d9f263e76e228fc183be9026ae/.github/workflows/ci.yml#L273 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/emperorclaw/emperorclaw/c147fea8b12873d9f263e76e228fc183be9026ae/.github/workflows/ci.yml#L305 step: npm run test:integration",
+     "https://raw.githubusercontent.com/emperorclaw/emperorclaw/c147fea8b12873d9f263e76e228fc183be9026ae/package.json#L31 test:integration: npx tsx --test --test-concurrency=1 --test-timeout=180000 tests/integration/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {
+    "POSTGRES_CONNECTION_STRING": "postgres://emperor:emperor@localhost:5432/emperor_test"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/emperorclaw/emperorclaw/c147fea8b12873d9f263e76e228fc183be9026ae/package.json#L31",
+  "",
+  ""
+ ]
+}

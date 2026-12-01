@@ -1,0 +1,53 @@
+{
+ "workflow_file": "unit_tests.yml",
+ "workflow_path": ".github/workflows/unit_tests.yml",
+ "test_workflow_file": ".github/workflows/unit_tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-unit-tests",
+   "name": "Backend Checks",
+   "postgres": "https://raw.githubusercontent.com/Metaculus/metaculus/a1a26a9a121a4434c9d5d6ff9b9901e5af8c34a3/.github/workflows/unit_tests.yml#L29 services.db.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Metaculus/metaculus/a1a26a9a121a4434c9d5d6ff9b9901e5af8c34a3/.github/workflows/unit_tests.yml#L70 step: uv run pytest ./tests/unit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest ./tests/unit",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/test_metaculus"
+   },
+   "regex": "Backend\\ Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Metaculus/metaculus/a1a26a9a121a4434c9d5d6ff9b9901e5af8c34a3/.github/workflows/unit_tests.yml#L70",
+  "https://raw.githubusercontent.com/Metaculus/metaculus/a1a26a9a121a4434c9d5d6ff9b9901e5af8c34a3/pytest.ini",
+  "config without -n"
+ ]
+}

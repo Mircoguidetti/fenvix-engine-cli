@@ -1,0 +1,78 @@
+{
+ "workflow_file": "retrieval-validation.yaml",
+ "workflow_path": ".github/workflows/retrieval-validation.yaml",
+ "test_workflow_file": ".github/workflows/retrieval-validation.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IDinsight/ask-a-question/be03886d35cbf747c7a561e73613e7583bd6eb06/.github/workflows/retrieval-validation.yaml#L24 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IDinsight/ask-a-question/be03886d35cbf747c7a561e73613e7583bd6eb06/.github/workflows/retrieval-validation.yaml#L80 step: python -m pytest core_backend/validation/retrieval/validate_retrieval.py    --validation_data_path      ${{ secrets.VALIDATION_DATA_S3_PATH }}    --content_data"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "python -m pytest core_backend/validation/retrieval/validate_retrieval.py    --validation_data_path      ${{ secrets.VALIDATION_DATA_S3_PATH }}    --content_data_path      ${{ secrets.CONTENT_DATA_S3_PATH }}    --validation_data_question_col      ${{ vars.VALIDATION_DATA_QUESTION_COL }}    --validation_data_label_col      ${{ vars.VALIDATION_DATA_LABEL_COL }}    --content_data_label_col      ${{ vars.CONTENT_DATA_LABEL_COL }}    --content_data_text_col      ${{ vars.CONTENT_DATA_TEXT_COL }}    --notification_topic      arn:aws:sns:${{ secrets.AWS_REGION }}:${{ secrets.AWS_ACCOUNT_ID }}:aaq-validation-topic    -n auto -s",
+   "step_env": {
+    "N_TOP_CONTENT": "10",
+    "PROMETHEUS_MULTIPROC_DIR": "/tmp",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "REPO": "${{ github.repository }}",
+    "BRANCH_NAME": "${{ github.head_ref || github.ref_name }}",
+    "HASH": "${{ github.sha }}",
+    "REF": "${{ github.ref }}",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_USER": "${{ env.POSTGRES_USER }}",
+    "POSTGRES_PASSWORD": "${{ env.POSTGRES_PASSWORD }}",
+    "POSTGRES_DB": "${{ env.POSTGRES_DB }}"
+   },
+   "env": {
+    "N_TOP_CONTENT": "10",
+    "PROMETHEUS_MULTIPROC_DIR": "/tmp",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "REPO": "${{ github.repository }}",
+    "BRANCH_NAME": "${{ github.head_ref || github.ref_name }}",
+    "HASH": "${{ github.sha }}",
+    "REF": "${{ github.ref }}",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_USER": "${{ env.POSTGRES_USER }}",
+    "POSTGRES_PASSWORD": "${{ env.POSTGRES_PASSWORD }}",
+    "POSTGRES_DB": "${{ env.POSTGRES_DB }}"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yaml",
+   ".github/workflows/tests.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IDinsight/ask-a-question/be03886d35cbf747c7a561e73613e7583bd6eb06/.github/workflows/retrieval-validation.yaml#L80",
+  "https://raw.githubusercontent.com/IDinsight/ask-a-question/be03886d35cbf747c7a561e73613e7583bd6eb06/pyproject.toml",
+  "config without -n"
+ ]
+}

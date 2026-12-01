@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testing"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "Testing",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/varfish-org/mehari/dff04fff22c94ccc61e9ab482f3bc4cb71879ebc/.github/workflows/ci.yml#L81 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/varfish-org/mehari/dff04fff22c94ccc61e9ab482f3bc4cb71879ebc/.github/workflows/ci.yml#L158 step: uv run pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/ -v",
+   "step_env": {
+    "MATURIN_PEP517_ARGS": "--profile dev"
+   },
+   "env": {
+    "VERSION": "${{ steps.pinned.outputs.version }}",
+    "MATURIN_PEP517_ARGS": "--profile dev"
+   },
+   "regex": "Testing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/varfish-org/mehari/dff04fff22c94ccc61e9ab482f3bc4cb71879ebc/.github/workflows/ci.yml#L158",
+  "",
+  ""
+ ]
+}

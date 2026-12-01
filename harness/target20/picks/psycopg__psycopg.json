@@ -1,0 +1,67 @@
+{
+ "workflow_file": "3rd-party-tests.yml",
+ "workflow_path": ".github/workflows/3rd-party-tests.yml",
+ "test_workflow_file": ".github/workflows/3rd-party-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "sqlalchemy \\(3\\.14, git_main, c\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sqlalchemy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/psycopg/psycopg/dbceb9815f1e7ca6fe00e01276b33b69ac06dd38/.github/workflows/3rd-party-tests.yml#L54 services.postgresql.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/psycopg/psycopg/dbceb9815f1e7ca6fe00e01276b33b69ac06dd38/.github/workflows/3rd-party-tests.yml step: pytest -n 8 -q --dburi $URL --dropfirst --color=yes test/dialect/test_suite.py test/dialect/postgresql/ test/ext/asyncio"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -n 8 -q --dburi $URL --dropfirst --color=yes test/dialect/test_suite.py test/dialect/postgresql/ test/ext/asyncio",
+   "step_env": {
+    "URL": "postgresql+psycopg://postgres:password@127.0.0.1/test"
+   },
+   "env": {
+    "PSYCOPG_IMPL": "${{ matrix.impl }}",
+    "DEPS": "./psycopg pytest pytest-xdist greenlet",
+    "PGPASSWORD": "password",
+    "URL": "postgresql+psycopg://postgres:password@127.0.0.1/test"
+   },
+   "regex": "sqlalchemy \\(3\\.14, git_main, c\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.14",
+     "sqlalchemy_label": "git_main",
+     "impl": "c"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "packages-pool.yml",
+   ".github/workflows/packages-pool.yml"
+  ],
+  [
+   "packages-src.yml",
+   ".github/workflows/packages-src.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 8 https://raw.githubusercontent.com/psycopg/psycopg/dbceb9815f1e7ca6fe00e01276b33b69ac06dd38/.github/workflows/3rd-party-tests.yml",
+  "",
+  ""
+ ]
+}

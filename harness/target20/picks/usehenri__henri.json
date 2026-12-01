@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Live\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Live PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/usehenri/henri/6dcf283bd08e4c36dc9f00da3bb71b70f1c96077/.github/workflows/ci.yml#L81 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usehenri/henri/6dcf283bd08e4c36dc9f00da3bb71b70f1c96077/.github/workflows/ci.yml#L114 step: pnpm test:sql",
+     "https://raw.githubusercontent.com/usehenri/henri/6dcf283bd08e4c36dc9f00da3bb71b70f1c96077/package.json#L23 test:sql: vitest run --project sequelize --project mysql --project postgresql --project mssql --project drizzle --project jobs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:sql",
+   "step_env": {
+    "NODE_ENV": "test",
+    "HENRI_TEST_POSTGRES_URL": "postgres://henri:henri@127.0.0.1:5432/henri_test"
+   },
+   "env": {
+    "MONGOMS_DISABLE_POSTINSTALL": "1",
+    "NODE_ENV": "test",
+    "HENRI_TEST_POSTGRES_URL": "postgres://henri:henri@127.0.0.1:5432/henri_test"
+   },
+   "regex": "Live\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/usehenri/henri/6dcf283bd08e4c36dc9f00da3bb71b70f1c96077/package.json#L23",
+  "https://raw.githubusercontent.com/usehenri/henri/6dcf283bd08e4c36dc9f00da3bb71b70f1c96077/vitest.config.mjs",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-suite",
+  "postgres\\-cutover\\-floor"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-suite",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/.github/workflows/ci.yml#L80 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/.github/workflows/ci.yml#L73 step: pnpm test",
+     "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/package.json#L30 test: turbo run test",
+     "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/apps/webapp/package.json#L33 test: vitest run --mode=jsdom && vitest run --mode=node --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "BYLINE_CLI_POSTGRES_ADMIN_URL": "postgres://byline:byline@127.0.0.1:5432/postgres",
+    "BYLINE_CLI_MYSQL_ADMIN_URL": "mysql://root:test@127.0.0.1:3306/mysql",
+    "BYLINE_DB_POSTGRES_CONNECTION_STRING": "postgres://byline:byline@127.0.0.1:5432/byline_test",
+    "BYLINE_DB_MYSQL_CONNECTION_STRING": "mysql://byline:byline@127.0.0.1:3306/byline_test",
+    "BYLINE_S3_TEST_ENDPOINT": "http://127.0.0.1:9100",
+    "BYLINE_S3_TEST_ACCESS_KEY": "byline",
+    "BYLINE_S3_TEST_SECRET_KEY": "byline-test-secret",
+    "TZ": "Asia/Kathmandu"
+   },
+   "regex": "test\\-suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-cutover-floor",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/.github/workflows/ci.yml#L241 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/.github/workflows/ci.yml#L264 step: pnpm --filter @byline/cli exec vitest run --mode=integration tests/postgres-coexistence.integration.test.ts tests/postgres-inspection.integration.test.ts tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @byline/cli exec vitest run --mode=integration tests/postgres-coexistence.integration.test.ts tests/postgres-inspection.integration.test.ts tests/postgres-operations.integration.test.ts tests/postgres-online.integration.test.ts tests/postgres-startup.integration.test.ts",
+   "step_env": {},
+   "env": {
+    "BYLINE_CLI_POSTGRES_ADMIN_URL": "postgres://byline:byline@127.0.0.1:5432/postgres"
+   },
+   "regex": "postgres\\-cutover\\-floor",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/apps/webapp/package.json#L33",
+  "https://raw.githubusercontent.com/Byline-CMS/bylinecms.dev/3ade628a57a413dc19ed64853ac6a0e1d4ea995a/apps/webapp/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

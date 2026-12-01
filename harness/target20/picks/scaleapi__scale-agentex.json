@@ -1,0 +1,62 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Integration\\ Tests\\ \\-\\ .*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-integration-tests",
+   "name": "Run Integration Tests - ${{ matrix.agent.agent_name }}",
+   "postgres": "https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L183 compose step: docker compose -f docker-compose.yml up (postgres image in agentex/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L411 step: docker exec \"${CONTAINER_NAME}\" pytest tests/test_agent.py -v"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "docker exec \"${CONTAINER_NAME}\" pytest tests/test_agent.py -v",
+   "step_env": {
+    "OPENAI_API_KEY": "${{ secrets.TUTORIAL_SMIG_API_KEY }}",
+    "OPENAI_BASE_URL": "${{ secrets.TUTORIAL_OPENAI_BASE_URL }}"
+   },
+   "env": {
+    "OPENAI_API_KEY": "${{ secrets.TUTORIAL_SMIG_API_KEY }}",
+    "OPENAI_BASE_URL": "${{ secrets.TUTORIAL_OPENAI_BASE_URL }}"
+   },
+   "regex": "Run\\ Integration\\ Tests\\ \\-\\ .*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "agent": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/scaleapi/scale-agentex/f3197b03a1f62368233ffc2ce37fedd6c1b5d46c/.github/workflows/integration-tests.yml#L411",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "push.yml",
+ "workflow_path": ".github/workflows/push.yml",
+ "test_workflow_file": ".github/workflows/push.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438\\ main"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 main",
+   "postgres": "https://raw.githubusercontent.com/hexlet-volunteers/runit/ee0f3473efc9de6733828cdc1942916a17b4beea/.github/workflows/push.yml#L15 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hexlet-volunteers/runit/ee0f3473efc9de6733828cdc1942916a17b4beea/.github/workflows/push.yml#L47 step: npm test",
+     "https://raw.githubusercontent.com/hexlet-volunteers/runit/ee0f3473efc9de6733828cdc1942916a17b4beea/package.json#L26 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://runit:runit@localhost:5432/runit"
+   },
+   "regex": "\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0438\\ main",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pull-request.yml",
+   ".github/workflows/pull-request.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/hexlet-volunteers/runit/ee0f3473efc9de6733828cdc1942916a17b4beea/package.json#L26",
+  "https://raw.githubusercontent.com/hexlet-volunteers/runit/ee0f3473efc9de6733828cdc1942916a17b4beea/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

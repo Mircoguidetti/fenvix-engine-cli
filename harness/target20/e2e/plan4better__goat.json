@@ -1,0 +1,30 @@
+{
+ "repo": "plan4better/goat",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "playwright",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: os.cpus().length",
+   "evidence": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/playwright.config.ts",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "routing",
+   "name": "workflow chains (routing)",
+   "file": ".github/workflows/workflow-chains.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: os.cpus().length",
+   "evidence": "https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/playwright.config.ts",
+   "regex": "workflow\\ chains\\ \\(routing\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

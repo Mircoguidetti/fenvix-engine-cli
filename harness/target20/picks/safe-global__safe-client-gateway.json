@@ -1,0 +1,112 @@
+{
+ "workflow_file": "devstaging.yml",
+ "workflow_path": ".github/workflows/devstaging.yml",
+ "test_workflow_file": ".github/workflows/_ci-node.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / unit\\-tests",
+  "ci / integration\\-tests\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/.github/workflows/_ci-node.yml#L124 services.postgres.image postgres:16.13-alpine3.23",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/.github/workflows/_ci-node.yml#L156 step: yarn run test:unit:cov",
+     "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/package.json#L24 test:unit:cov: TZ=UTC node --env-file-if-exists=./.env.test ./node_modules/.bin/vitest run --project unit --project unit-isolated --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn run test:unit:cov",
+   "step_env": {
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SAFE_CONFIG_BASE_URI": "${{ secrets.SAFE_CONFIG_BASE_URI }}",
+    "LOG_SILENT": "True"
+   },
+   "env": {
+    "POSTGRES_TEST_DB": "test-db",
+    "POSTGRES_TEST_USER": "postgres",
+    "POSTGRES_TEST_PASSWORD": "postgres",
+    "POSTGRES_TEST_PORT": "5433",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SAFE_CONFIG_BASE_URI": "${{ secrets.SAFE_CONFIG_BASE_URI }}",
+    "LOG_SILENT": "True"
+   },
+   "regex": "ci / unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": "integration-tests (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/.github/workflows/_ci-node.yml#L124 services.postgres.image postgres:16.13-alpine3.23",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/.github/workflows/_ci-node.yml#L233 step: yarn run test:integration:cov --shard=${{ matrix.shard }}/3",
+     "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/package.json#L26 test:integration:cov: TZ=UTC node --env-file-if-exists=./.env.test ./node_modules/.bin/vitest run --project integration --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn run test:integration:cov --shard=${{ matrix.shard }}/3",
+   "step_env": {
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SAFE_CONFIG_BASE_URI": "${{ secrets.SAFE_CONFIG_BASE_URI }}",
+    "LOG_SILENT": "True"
+   },
+   "env": {
+    "POSTGRES_TEST_DB": "test-db",
+    "POSTGRES_TEST_USER": "postgres",
+    "POSTGRES_TEST_PASSWORD": "postgres",
+    "POSTGRES_TEST_PORT": "5433",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SAFE_CONFIG_BASE_URI": "${{ secrets.SAFE_CONFIG_BASE_URI }}",
+    "LOG_SILENT": "True"
+   },
+   "regex": "ci / integration\\-tests\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pull-request.yml",
+   ".github/workflows/_ci-node.yml"
+  ],
+  [
+   "production.yml",
+   ".github/workflows/_ci-node.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/package.json#L24",
+  "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

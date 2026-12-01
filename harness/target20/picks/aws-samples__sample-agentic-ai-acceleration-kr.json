@@ -1,0 +1,60 @@
+{
+ "workflow_file": "awsome-ai-gateway-ci.yml",
+ "workflow_path": ".github/workflows/awsome-ai-gateway-ci.yml",
+ "test_workflow_file": ".github/workflows/awsome-ai-gateway-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \u00b7\\ \uc2e4\\ PostgreSQL\\ \uc99d\uba85\\ \\(PROOF_DSN\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-proof",
+   "name": "pytest \u00b7 \uc2e4 PostgreSQL \uc99d\uba85 (PROOF_DSN)",
+   "postgres": "https://raw.githubusercontent.com/aws-samples/sample-agentic-ai-acceleration-kr/3ef6f50f10a038819faa5d8d7b801a3569a83635/.github/workflows/awsome-ai-gateway-ci.yml#L165 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aws-samples/sample-agentic-ai-acceleration-kr/3ef6f50f10a038819faa5d8d7b801a3569a83635/.github/workflows/awsome-ai-gateway-ci.yml step: uv run pytest -q -p no:cacheprovider    tests/regression/test_high_nonsargable_period_filter.py    tests/regression/test_high_duplicate_active_config.py    test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -p no:cacheprovider    tests/regression/test_high_nonsargable_period_filter.py    tests/regression/test_high_duplicate_active_config.py    tests/regression/test_high_model_registry_claude5.py    tests/regression/test_high_model_registry_0041.py    tests/regression/test_high_model_registry_0042.py    tests/regression/test_high_analytics_seed_reconciliation.py    tests/regression/test_high_productivity_idempotency.py    tests/regression/test_high_budget_redis_clobber.py    tests/regression/test_high_init_sql_matches_orm.py    tests/regression/test_high_aws_price_sync_real_db.py    tests/regression/test_high_aws_account_registry_real_db.py    tests/regression/test_high_model_account_selection_real_db.py    tests/regression/test_high_console_contract_real_db.py    tests/regression/test_high_rate_limit_live_usage_real_redis.py    tests/regression/test_high_rate_limit_invalidate_after_commit_real.py    tests/regression/test_high_my_budget_gateway_parity_real.py    tests/regression/test_high_seed_spent_total_real.py    tests/regression/test_high_db_pool_pre_ping_real.py    > /tmp/proof.txt 2>&1",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "proof",
+    "PROOF_DB": "gwproof_ci",
+    "PROOF_DSN": "postgresql+asyncpg://postgres:proof@127.0.0.1:5432/gwproof_ci",
+    "REDIS_PROOF_URL": "redis://127.0.0.1:6379/0",
+    "DB_URL": "postgresql+asyncpg://postgres:proof@127.0.0.1:5432/gwproof_ci"
+   },
+   "regex": "pytest\\ \u00b7\\ \uc2e4\\ PostgreSQL\\ \uc99d\uba85\\ \\(PROOF_DSN\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/aws-samples/sample-agentic-ai-acceleration-kr/3ef6f50f10a038819faa5d8d7b801a3569a83635/.github/workflows/awsome-ai-gateway-ci.yml",
+  "",
+  ""
+ ]
+}

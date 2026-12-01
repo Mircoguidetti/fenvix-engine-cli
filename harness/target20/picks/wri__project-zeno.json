@@ -1,0 +1,104 @@
+{
+ "workflow_file": "tools-tests.yml",
+ "workflow_path": ".github/workflows/tools-tests.yml",
+ "test_workflow_file": ".github/workflows/tools-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wri/project-zeno/3dbe31e74fb2b913ad1f63a698bc57028f1ea354/.github/workflows/tools-tests.yml#L19 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wri/project-zeno/3dbe31e74fb2b913ad1f63a698bc57028f1ea354/.github/workflows/tools-tests.yml#L75 step: uv run pytest tests/tools tests/agent -v --reruns 2 --reruns-delay 5"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "GOOGLE_API_KEY"
+   ],
+   "cmd": "uv run pytest tests/tools tests/agent -v --reruns 2 --reruns-delay 5",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/zeno-data",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/zeno-data",
+    "AOI_PICK_AOI_FIXTURES_MODE": "replay",
+    "AOI_PICK_AOI_FIXTURES_PATH": "tests/fixtures/aoi_pick_aoi_v2.json",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
+    "GOOGLE_API_KEY": "${{ secrets.GOOGLE_API_KEY }}",
+    "MODEL": "gemini-flash",
+    "SMALL_MODEL": "gemini-flash",
+    "LLM_MAX_RETRIES": "3",
+    "CODING_MODEL": "gemini-3-flash-preview",
+    "MAPBOX_API_TOKEN": "${{ secrets.MAPBOX_API_TOKEN }}",
+    "WRI_API_KEY": "${{ secrets.WRI_API_KEY }}",
+    "WRI_BEARER_TOKEN": "${{ secrets.WRI_BEARER_TOKEN }}",
+    "GFW_DATA_API_KEY": "${{ secrets.GFW_DATA_API_KEY }}",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "API_BASE_URL": "http://localhost:8000",
+    "LOCAL_API_BASE_URL": "http://localhost:8000",
+    "COOKIE_SIGNER_SECRET_KEY": "fake-cookie-key",
+    "EOAPI_BASE_URL": "https://eoapi.globalnaturewatch.org"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/zeno-data",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/zeno-data",
+    "AOI_PICK_AOI_FIXTURES_MODE": "replay",
+    "AOI_PICK_AOI_FIXTURES_PATH": "tests/fixtures/aoi_pick_aoi_v2.json",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
+    "GOOGLE_API_KEY": "${{ secrets.GOOGLE_API_KEY }}",
+    "MODEL": "gemini-flash",
+    "SMALL_MODEL": "gemini-flash",
+    "LLM_MAX_RETRIES": "3",
+    "CODING_MODEL": "gemini-3-flash-preview",
+    "MAPBOX_API_TOKEN": "${{ secrets.MAPBOX_API_TOKEN }}",
+    "WRI_API_KEY": "${{ secrets.WRI_API_KEY }}",
+    "WRI_BEARER_TOKEN": "${{ secrets.WRI_BEARER_TOKEN }}",
+    "GFW_DATA_API_KEY": "${{ secrets.GFW_DATA_API_KEY }}",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "API_BASE_URL": "http://localhost:8000",
+    "LOCAL_API_BASE_URL": "http://localhost:8000",
+    "COOKIE_SIGNER_SECRET_KEY": "fake-cookie-key",
+    "EOAPI_BASE_URL": "https://eoapi.globalnaturewatch.org"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "unit-tests.yml",
+   ".github/workflows/unit-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/wri/project-zeno/3dbe31e74fb2b913ad1f63a698bc57028f1ea354/.github/workflows/tools-tests.yml#L75",
+  "https://raw.githubusercontent.com/wri/project-zeno/3dbe31e74fb2b913ad1f63a698bc57028f1ea354/pyproject.toml",
+  "config without -n"
+ ]
+}

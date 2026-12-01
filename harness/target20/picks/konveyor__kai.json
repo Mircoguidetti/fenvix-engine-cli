@@ -1,0 +1,63 @@
+{
+ "workflow_file": "stress-test-mcp-server.yml",
+ "workflow_path": ".github/workflows/stress-test-mcp-server.yml",
+ "test_workflow_file": ".github/workflows/stress-test-mcp-server.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Stress\\ Test\\ with\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stress-test-postgres",
+   "name": "Stress Test with PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/konveyor/kai/1a47a4d529313a7fdb5ed0e07c2c88d06bd51a1a/.github/workflows/stress-test-mcp-server.yml#L28 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/konveyor/kai/1a47a4d529313a7fdb5ed0e07c2c88d06bd51a1a/.github/workflows/stress-test-mcp-server.yml#L94 step: make test-stress",
+     "https://raw.githubusercontent.com/konveyor/kai/1a47a4d529313a7fdb5ed0e07c2c88d06bd51a1a/kai_mcp_solution_server/Makefile#L115 make test-stress"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-stress",
+   "step_env": {
+    "KAI_DB_DSN": "postgresql+asyncpg://kai_user:kai_password@localhost:5432/kai_test_db",
+    "KAI_LLM_PARAMS": "{\"model\": \"fake\", \"responses\": [\"Test response\"]}",
+    "MCP_SERVER_URL": "http://localhost:8000",
+    "NUM_CONCURRENT_CLIENTS": "${{ github.event.inputs.num_clients || '200' }}"
+   },
+   "env": {
+    "KAI_DB_DSN": "postgresql+asyncpg://kai_user:kai_password@localhost:5432/kai_test_db",
+    "KAI_LLM_PARAMS": "{\"model\": \"fake\", \"responses\": [\"Test response\"]}",
+    "MCP_SERVER_URL": "http://localhost:8000",
+    "NUM_CONCURRENT_CLIENTS": "${{ github.event.inputs.num_clients || '200' }}"
+   },
+   "regex": "Stress\\ Test\\ with\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/konveyor/kai/1a47a4d529313a7fdb5ed0e07c2c88d06bd51a1a/kai_mcp_solution_server/Makefile#L115",
+  "",
+  ""
+ ]
+}

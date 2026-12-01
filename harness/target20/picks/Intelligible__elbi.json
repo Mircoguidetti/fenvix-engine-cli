@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Intelligible/elbi/f53ee531bfc6fc7e5a3015afff4fcb18ef42560c/.github/workflows/ci.yml#L313 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Intelligible/elbi/f53ee531bfc6fc7e5a3015afff4fcb18ef42560c/.github/workflows/ci.yml step: uv run pytest -v packages/elbi/tests/test_db.py::test_concurrent_migrate_on_postgres_does_not_race packages/elbi/tests/test_db.py::test_migrating_an_older_postg"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v packages/elbi/tests/test_db.py::test_concurrent_migrate_on_postgres_does_not_race packages/elbi/tests/test_db.py::test_migrating_an_older_postgres_database_forward packages/elbi/tests/test_db.py::test_deleting_a_conversation_on_postgres_where_the_key_is_enforced packages/elbi/tests/test_models_api.py::test_promoting_on_a_real_postgres_registry",
+   "step_env": {
+    "TEST_POSTGRES_URI": "postgres://postgres:test@127.0.0.1:5432/elbi"
+   },
+   "env": {
+    "TEST_POSTGRES_URI": "postgres://postgres:test@127.0.0.1:5432/elbi"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Intelligible/elbi/f53ee531bfc6fc7e5a3015afff4fcb18ef42560c/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Intelligible/elbi/f53ee531bfc6fc7e5a3015afff4fcb18ef42560c/pyproject.toml",
+  "config without -n"
+ ]
+}

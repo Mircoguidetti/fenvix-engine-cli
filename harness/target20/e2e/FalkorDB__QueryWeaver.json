@@ -1,0 +1,18 @@
+{
+ "repo": "FalkorDB/QueryWeaver",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FalkorDB/QueryWeaver/cdfabfeebc1eedf9eba07c1f2db2b5cf17fcc0db/playwright.config.ts",
+   "regex": "test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

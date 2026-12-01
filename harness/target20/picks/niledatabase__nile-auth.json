@@ -1,0 +1,60 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/.github/workflows/build.yml#L20 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/.github/workflows/build.yml#L53 step: yarn test:sql",
+     "https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/package.json#L11 test:sql: yarn workspace @nile-auth/server test:sql",
+     "https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/apps/server/package.json#L13 test:sql: yarn build && jest --config jest.sql.config.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:sql",
+   "step_env": {
+    "SQL_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "SQL_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/apps/server/jest.sql.config.js#L11",
+  "https://raw.githubusercontent.com/niledatabase/nile-auth/eb41bf273cdda2a152ba2874dda2b78893aea468/apps/server/jest.sql.config.js#L11",
+  ""
+ ]
+}

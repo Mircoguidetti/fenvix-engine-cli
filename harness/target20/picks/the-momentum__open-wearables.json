@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/the-momentum/open-wearables/99ee4e25572983a84455b962a33abf04d000b4fb/.github/workflows/ci.yml#L119 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-momentum/open-wearables/99ee4e25572983a84455b962a33abf04d000b4fb/.github/workflows/ci.yml#L156 step: uv run pytest --cov=app --cov-report=xml --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov=app --cov-report=xml --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "ENV": "test",
+    "TEST_DATABASE_URL": "postgresql+psycopg://open-wearables:open-wearables@localhost:5432/open_wearables_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/0",
+    "SECRET_KEY": "test-secret-key-for-ci-at-least-32-chars",
+    "MASTER_KEY": "dGVzdC1tYXN0ZXIta2V5LWZvci10ZXN0aW5nLW9ubHk="
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/the-momentum/open-wearables/99ee4e25572983a84455b962a33abf04d000b4fb/backend/pyproject.toml#L133",
+  "https://raw.githubusercontent.com/the-momentum/open-wearables/99ee4e25572983a84455b962a33abf04d000b4fb/backend/pyproject.toml#L133",
+  ""
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "repo": "Asymmetric-al/core",
+ "jobs": [
+  {
+   "job_id": "test-e2e-smoke",
+   "name": "test-e2e-smoke",
+   "file": ".github/workflows/ci-integration.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: getWorkerCount()",
+   "evidence": "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/playwright.config.ts",
+   "regex": "test\\-e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-e2e",
+   "name": "test-e2e",
+   "file": ".github/workflows/ci-integration.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: getWorkerCount()",
+   "evidence": "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/playwright.config.ts",
+   "regex": "test\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-smoke-gate",
+   "name": "e2e-smoke-gate",
+   "file": ".github/workflows/ci-integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-slim",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/.github/workflows/ci-integration.yml",
+   "regex": "e2e\\-smoke\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-gate",
+   "name": "e2e-gate",
+   "file": ".github/workflows/ci-integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Asymmetric-al/core/5f8e14063bf7c3c441036422025d4bb3084e6399/.github/workflows/ci-integration.yml",
+   "regex": "e2e\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

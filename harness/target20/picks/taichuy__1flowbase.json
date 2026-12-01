@@ -1,0 +1,51 @@
+{
+ "workflow_file": "ai-gateway-concurrency.yml",
+ "workflow_path": ".github/workflows/ai-gateway-concurrency.yml",
+ "test_workflow_file": ".github/workflows/gateway-resource-evidence.yml",
+ "caller_job": "resource-comparison",
+ "test_job_names": [
+  "resource\\-comparison / source\\-acceptance"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "source-acceptance",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/taichuy/1flowbase/0e85f44d2730db491bbad43bfbfedbd63f84ec94/.github/workflows/gateway-resource-evidence.yml#L52 services.postgres.image postgres:18.4",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taichuy/1flowbase/0e85f44d2730db491bbad43bfbfedbd63f84ec94/.github/workflows/gateway-resource-evidence.yml#L225 step: node --test scripts/node/ai-gateway-concurrency/resource-benchmark/_tests/*.test.cjs > \"$evidence/node.log\" 2>&1"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/node/ai-gateway-concurrency/resource-benchmark/_tests/*.test.cjs > \"$evidence/node.log\" 2>&1",
+   "step_env": {},
+   "env": {
+    "API_DATABASE_URL": "postgres://postgres:fixture-only@127.0.0.1:5432/gateway_tests",
+    "DATABASE_URL": "postgres://postgres:fixture-only@127.0.0.1:5432/gateway_tests"
+   },
+   "regex": "resource\\-comparison / source\\-acceptance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "gateway-target-handoff.yml",
+   ".github/workflows/gateway-target-handoff.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/taichuy/1flowbase/0e85f44d2730db491bbad43bfbfedbd63f84ec94/.github/workflows/gateway-resource-evidence.yml#L225",
+  "",
+  ""
+ ]
+}

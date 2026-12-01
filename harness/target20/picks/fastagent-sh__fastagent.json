@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(Node\\ 24\\.15\\.0\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (Node 24.15.0)",
+   "postgres": "https://raw.githubusercontent.com/fastagent-sh/fastagent/8b6592ede725924e6bc1c3105ed328cc126530f7/.github/workflows/ci.yml#L65 services.postgres.image postgres:18@sha256:2ea8630df176ad090ec92136dee850397c5af8781e4bcf2e4162593691c61bbc",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fastagent-sh/fastagent/8b6592ede725924e6bc1c3105ed328cc126530f7/.github/workflows/ci.yml#L92 step: npm run test:integration -- --reporter=default --reporter=json --outputFile.json=test-reports/integration.json",
+     "https://raw.githubusercontent.com/fastagent-sh/fastagent/8b6592ede725924e6bc1c3105ed328cc126530f7/package.json#L22 test:integration: npm run build && vitest --run --project integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration -- --reporter=default --reporter=json --outputFile.json=test-reports/integration.json",
+   "step_env": {
+    "FASTAGENT_TEST_POSTGRES_URL": "postgres://postgres:fastagent@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "FASTAGENT_TEST_POSTGRES_URL": "postgres://postgres:fastagent@127.0.0.1:5432/postgres"
+   },
+   "regex": "Integration\\ \\(Node\\ 24\\.15\\.0\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/fastagent-sh/fastagent/8b6592ede725924e6bc1c3105ed328cc126530f7/package.json#L22",
+  "https://raw.githubusercontent.com/fastagent-sh/fastagent/8b6592ede725924e6bc1c3105ed328cc126530f7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

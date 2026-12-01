@@ -1,0 +1,69 @@
+{
+ "workflow_file": "goat-ci.yml",
+ "workflow_path": ".github/workflows/goat-ci.yml",
+ "test_workflow_file": ".github/workflows/goat-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  ".*?"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "goat/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "${{ (github.event.action != 'labeled' || startsWith(github.event.label.name, 'ci:')) && (github.event.action != 'edited' || github.event.changes.base.ref.from != '') && format('goat-{0}', matrix.title) || 'goat-ci (event ignored)' }}",
+   "postgres": "https://raw.githubusercontent.com/goat-si/goat/06effa0b5031fe3553055ca7942ba9cfe5d3474b/.github/workflows/goat-ci.yml#L283 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/goat-si/goat/06effa0b5031fe3553055ca7942ba9cfe5d3474b/.github/workflows/goat-ci.yml#L386 step: node --test \"${node_files[@]}\" || status=$?"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test \"${node_files[@]}\" || status=$?",
+   "step_env": {
+    "ALCHEMY_TEST_DEV": "true",
+    "CHANGED_TESTS": "${{ needs.scope.outputs.changed_tests }}",
+    "CHANGED_NODE_TESTS": "${{ needs.scope.outputs.changed_node_tests }}",
+    "CHANGED_TESTS_NETNS": "${{ needs.scope.outputs.changed_tests_netns }}",
+    "VITEST_PW_DEBUG": "1"
+   },
+   "env": {
+    "TASK": "${{ matrix.task }}",
+    "ALCHEMY_TEST_DEV": "true",
+    "VITEST_PW_DEBUG": "1",
+    "CHANGED_TESTS": "${{ needs.scope.outputs.changed_tests }}",
+    "CHANGED_NODE_TESTS": "${{ needs.scope.outputs.changed_node_tests }}",
+    "CHANGED_TESTS_NETNS": "${{ needs.scope.outputs.changed_tests_netns }}",
+    "VITEST_MAX_WORKERS": "${{ runner.environment == 'self-hosted' && '8' || '2' }}",
+    "PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "SERVER_FILES": "${{ needs.scope.outputs.server_files }}",
+    "GOAT_MEMORY_GROWTH": "1"
+   },
+   "regex": ".*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/goat-si/goat/06effa0b5031fe3553055ca7942ba9cfe5d3474b/.github/workflows/goat-ci.yml#L386",
+  "",
+  ""
+ ]
+}

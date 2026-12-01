@@ -1,0 +1,103 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pg\\-real\\ \\(.+?/3\\)",
+  "tool\\-pg"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-real",
+   "name": "pg-real (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/start-postgres/action.yml#L21 step: docker run -d --name ci-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/workflows/ci.yml#L301 step: npm run test:pg -- --shard=\"$SHARD/3\"",
+     "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/package.json#L36 test:pg: vitest run --project pg-real"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:pg -- --shard=\"$SHARD/3\"",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PGPASSWORD": "postgres",
+    "PG_REAL_WORKERS": "4",
+    "PGOPTIONS": "-c search_path=\"$user\",public",
+    "SHARD": "${{ matrix.shard }}",
+    "JOB_STATUS": "${{ job.status }}"
+   },
+   "regex": "pg\\-real\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tool-pg",
+   "name": "tool-pg",
+   "postgres": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/start-postgres/action.yml#L21 step: docker run -d --name ci-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/workflows/ci.yml#L407 step: npm run test:tools",
+     "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/package.json#L38 test:tools: TOOL_PG_REST_URL=${TOOL_PG_REST_URL:-http://127.0.0.1:54330} vitest run --project tool-pg"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:tools",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TOOL_PG_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TOOL_PG_REST_URL": "http://127.0.0.1:3000",
+    "PGPASSWORD": "postgres",
+    "JOB_STATUS": "${{ job.status }}"
+   },
+   "regex": "tool\\-pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "nightly.yml",
+   ".github/workflows/nightly.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/package.json#L36",
+  "",
+  ""
+ ]
+}

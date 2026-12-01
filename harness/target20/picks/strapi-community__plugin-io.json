@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/.github/workflows/ci.yml#L40 services.postgres.image postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/.github/workflows/ci.yml#L74 step: npm test",
+     "https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/package.json#L54 test: node --test \"tests/**/*.test.{js,mjs}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "IO_TEST_PG_URL": "postgres://io:io-ci-only@127.0.0.1:5432/io_test"
+   },
+   "env": {
+    "IO_TEST_PG_URL": "postgres://io:io-ci-only@127.0.0.1:5432/io_test"
+   },
+   "regex": "verify \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "canary.yml",
+   ".github/workflows/canary.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/strapi-community/plugin-io/c193c9ba14d80099d6ab6888919aad0ac8463ffa/package.json#L54",
+  "",
+  ""
+ ]
+}

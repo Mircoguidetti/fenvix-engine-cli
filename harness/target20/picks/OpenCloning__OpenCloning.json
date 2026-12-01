@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(lock\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "pytest (${{ matrix.mode }})",
+   "postgres": "https://raw.githubusercontent.com/OpenCloning/OpenCloning/662b70ec273e731b6f839e750917cbc63b07abf8/.github/workflows/ci.yml#L100 compose step: docker compose -f docker/docker-compose.postgres.yml up (postgres image in .devcontainer/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenCloning/OpenCloning/662b70ec273e731b6f839e750917cbc63b07abf8/.github/workflows/ci.yml step: uv run pytest --tb=short -v --cov=packages/opencloning/src --cov=packages/opencloning-db/src --cov=packages/opencloning-mcp/src --cov-report term --cov-report x"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --tb=short -v --cov=packages/opencloning/src --cov=packages/opencloning-db/src --cov=packages/opencloning-mcp/src --cov-report term --cov-report xml:coverage.xml",
+   "step_env": {
+    "PYTHONUNBUFFERED": "1",
+    "NCBI_API_KEY": "${{ secrets.NCBI_API_KEY }}",
+    "ADDGENE_TOKEN": "${{ secrets.ADDGENE_TOKEN }}"
+   },
+   "env": {
+    "OPENCLONING_TEST_DATABASE_URL": "postgresql+psycopg://dbuser:dbpassword@localhost:5432/opencloning_test",
+    "OPENCLONING_DB_URL": "postgresql+psycopg://dbuser:dbpassword@localhost:5432/opencloning_e2e",
+    "PYTHONUNBUFFERED": "1",
+    "NCBI_API_KEY": "${{ secrets.NCBI_API_KEY }}",
+    "ADDGENE_TOKEN": "${{ secrets.ADDGENE_TOKEN }}",
+    "OPENCLONING_TESTING": "1",
+    "OIDC_ISSUER_URL": "http://dummy.value.test"
+   },
+   "regex": "pytest\\ \\(lock\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "mode": "lock"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenCloning/OpenCloning/662b70ec273e731b6f839e750917cbc63b07abf8/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/OpenCloning/OpenCloning/662b70ec273e731b6f839e750917cbc63b07abf8/python/pyproject.toml",
+  "config without -n"
+ ]
+}

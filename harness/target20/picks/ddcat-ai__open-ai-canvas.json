@@ -1,0 +1,53 @@
+{
+ "workflow_file": "publish-images.yml",
+ "workflow_path": ".github/workflows/publish-images.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "Quality\\ checks / Backend\\ tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend tests (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/ddcat-ai/open-ai-canvas/f16676c300416aa296594f0f5bc4e6d41f85a171/.github/workflows/quality.yml#L60 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ddcat-ai/open-ai-canvas/f16676c300416aa296594f0f5bc4e6d41f85a171/.github/workflows/quality.yml#L91 step: node --test *.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test *.test.mjs",
+   "step_env": {},
+   "env": {
+    "CANVAS_TEST_POSTGRES_DSN": "postgres://postgres:canvas_test@127.0.0.1:5432/canvas_test?sslmode=disable",
+    "SHARD": "${{ matrix.shard }}",
+    "APP_SHARDS": "4"
+   },
+   "regex": "Quality\\ checks / Backend\\ tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/ddcat-ai/open-ai-canvas/f16676c300416aa296594f0f5bc4e6d41f85a171/.github/workflows/quality.yml#L91",
+  "",
+  ""
+ ]
+}

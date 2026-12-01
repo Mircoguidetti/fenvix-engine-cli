@@ -1,0 +1,70 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Exhibitors\\ Plugin\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Exhibitors Plugin Tests",
+   "postgres": "https://raw.githubusercontent.com/fossasia/eventyay-exhibition/4a6b8a6908fc5ee4b80e7d5529ec6909a491f62b/.github/workflows/tests.yml#L20 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fossasia/eventyay-exhibition/4a6b8a6908fc5ee4b80e7d5529ec6909a491f62b/.github/workflows/tests.yml#L84 step: pytest tests --reruns 3"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests --reruns 3",
+   "step_env": {
+    "EVY_RUNNING_ENVIRONMENT": "testing",
+    "EVY_POSTGRES_HOST": "localhost",
+    "EVY_POSTGRES_PORT": "5432",
+    "EVY_POSTGRES_USER": "postgres",
+    "EVY_POSTGRES_PASSWORD": "postgres",
+    "EVY_POSTGRES_DB": "eventyay-db"
+   },
+   "env": {
+    "EVY_RUNNING_ENVIRONMENT": "testing",
+    "EVY_POSTGRES_HOST": "localhost",
+    "EVY_POSTGRES_PORT": "5432",
+    "EVY_POSTGRES_USER": "postgres",
+    "EVY_POSTGRES_PASSWORD": "postgres",
+    "EVY_POSTGRES_DB": "eventyay-db"
+   },
+   "regex": "Exhibitors\\ Plugin\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fossasia/eventyay-exhibition/4a6b8a6908fc5ee4b80e7d5529ec6909a491f62b/.github/workflows/tests.yml#L84",
+  "https://raw.githubusercontent.com/fossasia/eventyay-exhibition/4a6b8a6908fc5ee4b80e7d5529ec6909a491f62b/pyproject.toml",
+  "config without -n"
+ ]
+}

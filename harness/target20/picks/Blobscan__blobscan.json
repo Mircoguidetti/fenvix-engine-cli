@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Blobscan/blobscan/328708ba23e7bf627af9960b0911a16ea5fe8746/.github/workflows/ci.yml#L38 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Blobscan/blobscan/328708ba23e7bf627af9960b0911a16ea5fe8746/.github/workflows/ci.yml#L153 step: pnpm coverage",
+     "https://raw.githubusercontent.com/Blobscan/blobscan/328708ba23e7bf627af9960b0911a16ea5fe8746/package.json#L24 coverage: pnpm with-env:test vitest --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm coverage",
+   "step_env": {
+    "VITEST_MAINNET_FORK_URL": "${{ secrets.VITEST_MAINNET_FORK_URL }}"
+   },
+   "env": {
+    "DATABASE_URL": "${{ inputs.database-url }}",
+    "DIRECT_URL": "${{ inputs.direct-url }}",
+    "EXPORT_ENV": "${{ inputs.export-env }}",
+    "VITEST_MAINNET_FORK_URL": "${{ secrets.VITEST_MAINNET_FORK_URL }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Blobscan/blobscan/328708ba23e7bf627af9960b0911a16ea5fe8746/package.json#L24",
+  "https://raw.githubusercontent.com/Blobscan/blobscan/328708ba23e7bf627af9960b0911a16ea5fe8746/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

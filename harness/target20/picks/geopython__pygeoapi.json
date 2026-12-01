@@ -1,0 +1,60 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "main \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "main",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/geopython/pygeoapi/3a2f601b7107b2aef651aa1c7f6d7017a4451f49/.github/workflows/main.yml#L31 services.postgres.image postgis/postgis:14-3.2",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/geopython/pygeoapi/3a2f601b7107b2aef651aa1c7f6d7017a4451f49/.github/workflows/main.yml#L150 step: pytest tests/api --ignore-glob='*_live.py'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/api --ignore-glob='*_live.py'",
+   "step_env": {},
+   "env": {
+    "PYGEOAPI_CONFIG": "$(pwd)/pygeoapi-config.yml",
+    "DOCKER_API_VERSION": "1.44",
+    "POSTGRESQL_PASSWORD": "${{ secrets.DatabasePassword || 'postgres' }}"
+   },
+   "regex": "main \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/geopython/pygeoapi/3a2f601b7107b2aef651aa1c7f6d7017a4451f49/.github/workflows/main.yml#L150",
+  "https://raw.githubusercontent.com/geopython/pygeoapi/3a2f601b7107b2aef651aa1c7f6d7017a4451f49/pytest.ini",
+  "config without -n"
+ ]
+}

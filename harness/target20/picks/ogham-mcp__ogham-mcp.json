@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ogham-mcp/ogham-mcp/452b94397ccd28e491fcdacd269854f82b6fb8fb/.github/workflows/ci.yml#L117 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ogham-mcp/ogham-mcp/452b94397ccd28e491fcdacd269854f82b6fb8fb/.github/workflows/ci.yml#L207 step: uv run pytest tests/ -m postgres_integration -q"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "uv run pytest tests/ -m postgres_integration -q",
+   "step_env": {
+    "DATABASE_URL": "postgresql://ogham:ogham_test@localhost:5432/ogham_scratch",
+    "DATABASE_BACKEND": "postgres",
+    "EMBEDDING_DIM": "512",
+    "EMBEDDING_PROVIDER": "openai",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "DEFAULT_PROFILE": "default"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ogham:ogham_test@localhost:5432/ogham_scratch",
+    "DATABASE_BACKEND": "postgres",
+    "EMBEDDING_DIM": "512",
+    "EMBEDDING_PROVIDER": "openai",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "DEFAULT_PROFILE": "default"
+   },
+   "regex": "postgres\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ogham-mcp/ogham-mcp/452b94397ccd28e491fcdacd269854f82b6fb8fb/.github/workflows/ci.yml#L207",
+  "https://raw.githubusercontent.com/ogham-mcp/ogham-mcp/452b94397ccd28e491fcdacd269854f82b6fb8fb/pyproject.toml",
+  "config without -n"
+ ]
+}

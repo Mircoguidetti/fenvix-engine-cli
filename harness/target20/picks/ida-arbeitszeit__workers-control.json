@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci-checks.yml",
+ "workflow_path": ".github/workflows/ci-checks.yml",
+ "test_workflow_file": ".github/workflows/ci-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unittests\\-pip"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unittests-pip",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ida-arbeitszeit/workers-control/e615dc15447b23820364f009716e3d2d349bf3b9/.github/workflows/ci-checks.yml#L44 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ida-arbeitszeit/workers-control/e615dc15447b23820364f009716e3d2d349bf3b9/.github/workflows/ci-checks.yml#L82 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {
+    "WOCO_TEST_DB": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "WOCO_TEST_DB": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "unittests\\-pip",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ida-arbeitszeit/workers-control/e615dc15447b23820364f009716e3d2d349bf3b9/.github/workflows/ci-checks.yml#L82",
+  "",
+  ""
+ ]
+}

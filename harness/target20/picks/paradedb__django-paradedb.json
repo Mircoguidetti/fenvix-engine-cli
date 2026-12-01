@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ .*?\\ /\\ Django\\ .*?\\ /\\ PG\\ 15"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "matrix-tests",
+   "name": "Python ${{ matrix.runtime.python-version }} / Django ${{ matrix.runtime.django-version }} / PG ${{ matrix.postgres-version }}",
+   "postgres": "https://raw.githubusercontent.com/paradedb/django-paradedb/95ff8f6dd7489dbc8b3955d7aeadad50428da180/.github/workflows/ci.yml#L104 services.paradedb.image paradedb/paradedb:0.27.0-pg${{ matrix.postgres-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/paradedb/django-paradedb/95ff8f6dd7489dbc8b3955d7aeadad50428da180/.github/workflows/ci.yml#L144 step: uv run --with \"${DJANGO_SPEC}\" pytest --cov=paradedb --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --with \"${DJANGO_SPEC}\" pytest --cov=paradedb --cov-report=xml",
+   "step_env": {},
+   "env": {
+    "PARADEDB_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PGPASSWORD": "postgres",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PYTHONPATH": "${{ github.workspace }}",
+    "DJANGO_SPEC": "Django~=${{ matrix.runtime.django-version }}.0",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "Python\\ .*?\\ /\\ Django\\ .*?\\ /\\ PG\\ 15",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-version": "15",
+     "runtime": {
+      "django-version": "4.2",
+      "python-version": "3.11"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/paradedb/django-paradedb/95ff8f6dd7489dbc8b3955d7aeadad50428da180/.github/workflows/ci.yml#L144",
+  "https://raw.githubusercontent.com/paradedb/django-paradedb/95ff8f6dd7489dbc8b3955d7aeadad50428da180/pyproject.toml",
+  "config without -n"
+ ]
+}

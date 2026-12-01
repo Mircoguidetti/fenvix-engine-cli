@@ -1,0 +1,18 @@
+{
+ "repo": "MozillaFoundation/foundation.mozilla.org",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "visual_regression_tests",
+   "name": "Percy CI - Legacy",
+   "file": ".github/workflows/visual-regression-testing-legacy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/MozillaFoundation/foundation.mozilla.org/8e699d8898adfbcf48b49e0155ce853b777df403/.github/workflows/visual-regression-testing-legacy.yml",
+   "regex": "Percy\\ CI\\ \\-\\ Legacy( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

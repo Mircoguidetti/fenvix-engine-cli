@@ -1,0 +1,50 @@
+{
+ "workflow_file": "pipeline.yml",
+ "workflow_path": ".github/workflows/pipeline.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / integration \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/blurifycom/openora/d6a3c6c37bfe2abc74eb9b5bfbea038cb7ffbfe0/.github/workflows/ci.yml#L67 services.postgres.image postgres:18.7-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blurifycom/openora/d6a3c6c37bfe2abc74eb9b5bfbea038cb7ffbfe0/.github/workflows/ci.yml#L204 step: pnpm exec turbo run test:integration -- --shard=${{ matrix.shard }}/4",
+     "https://raw.githubusercontent.com/blurifycom/openora/d6a3c6c37bfe2abc74eb9b5bfbea038cb7ffbfe0/packages/core/package.json#L829 test:integration: vitest run --config vitest.integration.config.ts --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec turbo run test:integration -- --shard=${{ matrix.shard }}/4",
+   "step_env": {},
+   "env": {},
+   "regex": "ci / integration \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/blurifycom/openora/d6a3c6c37bfe2abc74eb9b5bfbea038cb7ffbfe0/packages/core/package.json#L829",
+  "",
+  ""
+ ]
+}

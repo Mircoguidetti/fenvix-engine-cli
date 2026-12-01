@@ -1,0 +1,42 @@
+{
+ "repo": "github-copilot-resources/copilot-metrics-viewer",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: isCI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/playwright.config.ts",
+   "regex": "test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-docker-playwright",
+   "name": "test-docker-playwright",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: isCI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/playwright.config.ts",
+   "regex": "test\\-docker\\-playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-storage-pipeline",
+   "name": "test-storage-pipeline",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: isCI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/github-copilot-resources/copilot-metrics-viewer/a367fcd744a8c7e5e510a8c822a4d4533a01803c/playwright.config.ts",
+   "regex": "test\\-storage\\-pipeline( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

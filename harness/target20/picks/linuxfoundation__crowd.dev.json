@@ -1,0 +1,57 @@
+{
+ "workflow_file": "server-tests.yml",
+ "workflow_path": ".github/workflows/server-tests.yml",
+ "test_workflow_file": ".github/workflows/server-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linuxfoundation/crowd.dev/e4e33060b83a0c7e8f2c3f73f6164297cdd3c0a1/.github/workflows/server-tests.yml#L32 services.postgres.image postgres:14-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linuxfoundation/crowd.dev/e4e33060b83a0c7e8f2c3f73f6164297cdd3c0a1/.github/workflows/server-tests.yml#L82 step: pnpm test:server",
+     "https://raw.githubusercontent.com/linuxfoundation/crowd.dev/e4e33060b83a0c7e8f2c3f73f6164297cdd3c0a1/package.json#L10 test:server: vitest run --project server"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:server",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "example",
+    "SKIP_FLYWAY_BUILD": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/linuxfoundation/crowd.dev/e4e33060b83a0c7e8f2c3f73f6164297cdd3c0a1/package.json#L10",
+  "https://raw.githubusercontent.com/linuxfoundation/crowd.dev/e4e33060b83a0c7e8f2c3f73f6164297cdd3c0a1/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

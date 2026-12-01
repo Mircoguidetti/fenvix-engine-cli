@@ -1,0 +1,87 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-serial",
+  "test\\-parallel \\(dao, tests/app/dao\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-serial",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/.github/workflows/test.yaml#L145 services.postgres.image postgres:16-bookworm@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/.github/workflows/test.yaml#L205 step: if ! poetry run pytest --version >/dev/null 2>&1; then"
+    ]
+   },
+   "key_env": [],
+   "cmd": "if ! poetry run pytest --version >/dev/null 2>&1; then",
+   "step_env": {},
+   "env": {
+    "CYPRESS_USER_PW_SECRET": "${{ secrets.CYPRESS_USER_PW_SECRET }}",
+    "POETRY_VIRTUALENVS_IN_PROJECT": "True",
+    "POETRY_VERSION": "1.7.1"
+   },
+   "regex": "test\\-serial",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-parallel",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/.github/workflows/test.yaml#L145 services.postgres.image postgres:16-bookworm@sha256:e8a07d2c7579b038938cdba6c539e580e5001caf9ea203d397b5cc83e76bd938",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/.github/workflows/test.yaml#L205 step: if ! poetry run pytest --version >/dev/null 2>&1; then"
+    ]
+   },
+   "key_env": [],
+   "cmd": "if ! poetry run pytest --version >/dev/null 2>&1; then",
+   "step_env": {},
+   "env": {
+    "CYPRESS_USER_PW_SECRET": "${{ secrets.CYPRESS_USER_PW_SECRET }}",
+    "POETRY_VIRTUALENVS_IN_PROJECT": "True",
+    "POETRY_VERSION": "1.7.1"
+   },
+   "regex": "test\\-parallel \\(dao, tests/app/dao\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "dao",
+     "test-args": "tests/app/dao"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test_production_ff.yaml",
+   ".github/workflows/test_production_ff.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest addopts -n 1 https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/pytest.ini#L27",
+  "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/pytest.ini#L27",
+  ""
+ ]
+}

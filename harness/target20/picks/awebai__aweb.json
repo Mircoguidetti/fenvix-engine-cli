@@ -1,0 +1,66 @@
+{
+ "workflow_file": "library-ci.yml",
+ "workflow_path": ".github/workflows/library-ci.yml",
+ "test_workflow_file": ".github/workflows/library-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "naapp\\-lib\\ lint\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "naapp-lib",
+   "name": "naapp-lib lint and tests",
+   "postgres": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/library-ci.yml#L154 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/library-ci.yml#L226 step: python3 ../scripts/test-egress/native.py -- uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python3 ../scripts/test-egress/native.py -- uv run pytest -q",
+   "step_env": {
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "NAAPP_REQUIRE_TEST_DATABASE": "1",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "naapp\\-lib\\ lint\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "logs-ci.yml",
+   ".github/workflows/logs-ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/library-ci.yml#L226",
+  "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/naapp-lib/pyproject.toml",
+  "config without -n"
+ ]
+}

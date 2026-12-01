@@ -1,0 +1,30 @@
+{
+ "repo": "seethroughlab/familiar",
+ "jobs": [
+  {
+   "job_id": "site-test",
+   "name": "Site Test",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(vars.CI_LINUX_RUNNER || '[\"ubuntu-24.04\"]') }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/.github/workflows/ci.yml",
+   "regex": "Site\\ Test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-test",
+   "name": "E2E Tests (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(vars.CI_LINUX_RUNNER || '[\"ubuntu-24.04\"]') }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

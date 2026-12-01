@@ -1,0 +1,63 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test\\ Python\\ wrapper \\(linux\\-aarch64, 3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-py",
+   "name": "Build and test Python wrapper",
+   "postgres": "https://raw.githubusercontent.com/openwallet-foundation/askar/49983e6b2eb53a22cf257e324de15d016d6941f4/.github/workflows/build.yml#L97 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openwallet-foundation/askar/49983e6b2eb53a22cf257e324de15d016d6941f4/.github/workflows/build.yml#L283 step: poetry run pytest --log-cli-level=WARNING -k \"not contention\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest --log-cli-level=WARNING -k \"not contention\"",
+   "step_env": {
+    "no_proxy": "*",
+    "RUST_BACKTRACE": "full"
+   },
+   "env": {
+    "no_proxy": "*",
+    "RUST_BACKTRACE": "full"
+   },
+   "regex": "Build\\ and\\ test\\ Python\\ wrapper \\(linux\\-aarch64, 3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "architecture": "linux-aarch64",
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/openwallet-foundation/askar/49983e6b2eb53a22cf257e324de15d016d6941f4/.github/workflows/build.yml#L283",
+  "https://raw.githubusercontent.com/openwallet-foundation/askar/49983e6b2eb53a22cf257e324de15d016d6941f4/wrappers/python/pyproject.toml",
+  "config without -n"
+ ]
+}

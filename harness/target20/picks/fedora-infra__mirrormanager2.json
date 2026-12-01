@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci \\(fedora/fedora:latest, sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "production",
+    "staging",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fedora-infra/mirrormanager2/9064684875d622c481fbf8891c9ab42d7342c23d/.github/workflows/ci.yml#L41 services.postgres.image registry.access.redhat.com/hi/postgresql:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fedora-infra/mirrormanager2/9064684875d622c481fbf8891c9ab42d7342c23d/.github/workflows/ci.yml#L57 step: dnf install -y python-pyrpmmd python-tox git rsync poetry",
+     "https://raw.githubusercontent.com/fedora-infra/mirrormanager2/9064684875d622c481fbf8891c9ab42d7342c23d/tox.ini#L10 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "dnf install -y python-pyrpmmd python-tox git rsync poetry",
+   "step_env": {},
+   "env": {
+    "MM2_TEST_DB_URL": "${{ matrix.database == 'postgresql' && 'postgresql://postgres:test_password@postgres:5432/postgres' || '' }}"
+   },
+   "regex": "ci \\(fedora/fedora:latest, sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "container": "fedora/fedora:latest",
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fedora-infra/mirrormanager2/9064684875d622c481fbf8891c9ab42d7342c23d/tox.ini#L10",
+  "",
+  ""
+ ]
+}

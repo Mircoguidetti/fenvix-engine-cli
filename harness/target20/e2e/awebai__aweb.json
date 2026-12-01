@@ -1,0 +1,55 @@
+{
+ "repo": "awebai/aweb",
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint, test, and real-stack e2e",
+   "file": ".github/workflows/library-ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/library-ci.yml",
+   "regex": "Lint,\\ test,\\ and\\ real\\-stack\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "cli-e2e",
+   "name": "CLI real-stack e2e",
+   "file": ".github/workflows/cli-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/cli-e2e.yml",
+   "regex": "CLI\\ real\\-stack\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "federation-e2e",
+   "name": "OSS federation real-stack e2e",
+   "file": ".github/workflows/federation-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/federation-e2e.yml",
+   "regex": "OSS\\ federation\\ real\\-stack\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "quality",
+   "name": "Folio lint, test, and real-stack e2e",
+   "file": ".github/workflows/folio-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/.github/workflows/folio-ci.yml",
+   "regex": "Folio\\ lint,\\ test,\\ and\\ real\\-stack\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

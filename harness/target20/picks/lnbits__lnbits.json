@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/migration.yml",
+ "caller_job": "migration",
+ "test_job_names": [
+  "migration / migration\\ \\(.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "make",
+   "name": "migration (${{ inputs.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/.github/workflows/migration.yml#L20 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/.github/workflows/migration.yml#L37 step: make test-migration",
+     "https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/Makefile#L89 make test-migration",
+     "https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/Makefile#L71 make test-api"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-migration",
+   "step_env": {},
+   "env": {},
+   "regex": "migration / migration\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os-version": "ubuntu-24.04"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/Makefile#L71",
+  "https://raw.githubusercontent.com/lnbits/lnbits/d73cc663b9a0063f7533adcb4d7f6ed5d065bc56/pyproject.toml",
+  "config without -n"
+ ]
+}

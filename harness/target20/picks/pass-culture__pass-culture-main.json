@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci_sub_test_changes.yml",
+ "workflow_path": ".github/workflows/ci_sub_test_changes.yml",
+ "test_workflow_file": ".github/workflows/ci_sub_test_backend.yml",
+ "caller_job": "test-backend",
+ "test_job_names": [
+  "Backend / Pytest\\ .*?\\ :\\ .+?/4"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "Pytest ${{ matrix.pytest_args.description }} : ${{ matrix.group }}/4",
+   "postgres": "https://raw.githubusercontent.com/pass-culture/pass-culture-main/891c2c3bd5af4f4d6edfcd8c257e3e8b868ab7b1/.github/workflows/ci_sub_test_backend.yml#L76 services.postgres.image postgis/postgis:18-3.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pass-culture/pass-culture-main/891c2c3bd5af4f4d6edfcd8c257e3e8b868ab7b1/.github/workflows/ci_sub_test_backend.yml step: pytest $COLLECTION      --splits 4 --group $GROUP      --store-durations --durations-path /tests/.test_durations --clean-durations      --durations=10 --junitxm"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest $COLLECTION      --splits 4 --group $GROUP      --store-durations --durations-path /tests/.test_durations --clean-durations      --durations=10 --junitxml=\"/tests/junit.xml\"      -q --color=yes",
+   "step_env": {
+    "WORKSPACE": "${{ runner.workspace }}",
+    "NETWORK": "${{ job.container.network }}",
+    "IMAGE_NAME": "${{ steps.load-docker-image.outputs.image-name }}",
+    "COLLECTION": "${{ matrix.pytest_args.collection }}",
+    "GROUP": "${{ matrix.group }}"
+   },
+   "env": {
+    "RUN_ENV": "tests",
+    "DATABASE_URL_TEST": "postgresql://pytest:pytest@postgres:5432/pass_culture",
+    "REDIS_URL": "redis://redis:6379",
+    "NETWORK": "${{ job.container.network }}",
+    "IMAGE_NAME": "${{ steps.load-docker-image.outputs.image-name }}",
+    "WORKSPACE": "${{ runner.workspace }}",
+    "COLLECTION": "${{ matrix.pytest_args.collection }}",
+    "GROUP": "${{ matrix.group }}"
+   },
+   "regex": "Backend / Pytest\\ .*?\\ :\\ .+?/4",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {
+     "pytest_args": {
+      "collection": "--ignore=tests/routes/backoffice",
+      "description": "(without BO)"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/pass-culture/pass-culture-main/891c2c3bd5af4f4d6edfcd8c257e3e8b868ab7b1/.github/workflows/ci_sub_test_backend.yml",
+  "",
+  ""
+ ]
+}

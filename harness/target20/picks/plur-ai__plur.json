@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/plur-ai/plur/b3d8337eae33d714c6b415548afb80be6d03e3a8/.github/workflows/ci.yml#L81 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plur-ai/plur/b3d8337eae33d714c6b415548afb80be6d03e3a8/.github/workflows/ci.yml#L132 step: pnpm test",
+     "https://raw.githubusercontent.com/plur-ai/plur/b3d8337eae33d714c6b415548afb80be6d03e3a8/package.json#L6 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "PLUR_TEST_POSTGRES_URL": "postgres://plur_test:plur_test_only@127.0.0.1:5432/plur_test"
+   },
+   "env": {
+    "PLUR_TEST_POSTGRES_URL": "postgres://plur_test:plur_test_only@127.0.0.1:5432/plur_test"
+   },
+   "regex": "test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/plur-ai/plur/b3d8337eae33d714c6b415548afb80be6d03e3a8/vitest.config.ts#L82",
+  "https://raw.githubusercontent.com/plur-ai/plur/b3d8337eae33d714c6b415548afb80be6d03e3a8/vitest.config.ts#L82",
+  ""
+ ]
+}

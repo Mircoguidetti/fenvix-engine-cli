@@ -1,0 +1,76 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Stripe\\ Plugin\\ Tests\\ \\(stripe\\ 11\\.3\\.\\*\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Stripe Plugin Tests (stripe ${{ matrix.stripe }})",
+   "postgres": "https://raw.githubusercontent.com/fossasia/eventyay-stripe/c7a2f49768c70cc96666f170c2b7467448ad5bbc/.github/workflows/tests.yml#L28 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fossasia/eventyay-stripe/c7a2f49768c70cc96666f170c2b7467448ad5bbc/.github/workflows/tests.yml#L97 step: pytest tests eventyay_stripe/tests --reruns 3"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests eventyay_stripe/tests --reruns 3",
+   "step_env": {
+    "EVY_RUNNING_ENVIRONMENT": "testing",
+    "EVY_POSTGRES_HOST": "localhost",
+    "EVY_POSTGRES_PORT": "5432",
+    "EVY_POSTGRES_USER": "postgres",
+    "EVY_POSTGRES_PASSWORD": "postgres",
+    "EVY_POSTGRES_DB": "eventyay-db",
+    "DJANGO_SETTINGS_MODULE": "eventyay.config.settings",
+    "PYTHONPATH": "${{ github.workspace }}/../eventyay/app"
+   },
+   "env": {
+    "EVY_RUNNING_ENVIRONMENT": "testing",
+    "EVY_POSTGRES_HOST": "localhost",
+    "EVY_POSTGRES_PORT": "5432",
+    "EVY_POSTGRES_USER": "postgres",
+    "EVY_POSTGRES_PASSWORD": "postgres",
+    "EVY_POSTGRES_DB": "eventyay-db",
+    "DJANGO_SETTINGS_MODULE": "eventyay.config.settings",
+    "PYTHONPATH": "${{ github.workspace }}/../eventyay/app"
+   },
+   "regex": "Stripe\\ Plugin\\ Tests\\ \\(stripe\\ 11\\.3\\.\\*\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "stripe": "11.3.*"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fossasia/eventyay-stripe/c7a2f49768c70cc96666f170c2b7467448ad5bbc/.github/workflows/tests.yml#L97",
+  "https://raw.githubusercontent.com/fossasia/eventyay-stripe/c7a2f49768c70cc96666f170c2b7467448ad5bbc/pyproject.toml",
+  "config without -n"
+ ]
+}

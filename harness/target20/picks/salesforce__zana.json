@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Connect\\ on\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "connect-postgres",
+   "name": "Connect on Postgres",
+   "postgres": "https://raw.githubusercontent.com/salesforce/zana/b8018e4b36a0b8bc5d004c1a9885a1be774cd2e8/.github/workflows/ci.yml#L190 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/salesforce/zana/b8018e4b36a0b8bc5d004c1a9885a1be774cd2e8/.github/workflows/ci.yml#L221 step: pnpm exec vitest run website/connect/postgres.test.ts website/connect/machines.postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run website/connect/postgres.test.ts website/connect/machines.postgres.test.ts",
+   "step_env": {
+    "ZCC_CONNECT_TEST_DATABASE_URL": "postgres://postgres:connect@127.0.0.1:5432/connect"
+   },
+   "env": {
+    "ZCC_CONNECT_TEST_DATABASE_URL": "postgres://postgres:connect@127.0.0.1:5432/connect"
+   },
+   "regex": "Connect\\ on\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/salesforce/zana/b8018e4b36a0b8bc5d004c1a9885a1be774cd2e8/vitest.config.ts#L110",
+  "https://raw.githubusercontent.com/salesforce/zana/b8018e4b36a0b8bc5d004c1a9885a1be774cd2e8/vitest.config.ts#L110",
+  ""
+ ]
+}

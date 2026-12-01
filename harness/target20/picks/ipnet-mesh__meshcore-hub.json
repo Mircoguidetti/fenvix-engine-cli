@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/ipnet-mesh/meshcore-hub/9724e24279368a5b41cea542c728e172f963f750/.github/workflows/ci.yml#L87 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ipnet-mesh/meshcore-hub/9724e24279368a5b41cea542c728e172f963f750/.github/workflows/ci.yml#L129 step: pytest -nauto --cov=meshcore_hub --cov-report=xml --cov-report=term-missing --junitxml=junit.xml -o junit_family=legacy"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -nauto --cov=meshcore_hub --cov-report=xml --cov-report=term-missing --junitxml=junit.xml -o junit_family=legacy",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg2://meshcorehub:meshcorehub-test@localhost:5432/meshcorehub_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg2://meshcorehub:meshcorehub-test@localhost:5432/meshcorehub_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/ipnet-mesh/meshcore-hub/9724e24279368a5b41cea542c728e172f963f750/.github/workflows/ci.yml#L129",
+  "",
+  ""
+ ]
+}
