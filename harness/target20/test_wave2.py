@@ -1,0 +1,456 @@
+"""Wave 2 tests (plan `main-eng-review-target20-wider-20261201.md`, section 5, W1-W14, plus W15 for the founder's
+pays-for-CI requirement): `python3 -m unittest -v test_n1 test_wave2` in harness/target20/. No network.
+
+Founder decisions (2026-12-01, in chat): T3 confirmed (no category race, stop at 20 + 5 spares, rank by DECLARED);
+`PAYS_FOR_CI_ROLE = filter` (a repository counts only if it has the problem AND already pays for CI).
+
+Each test carries a card: protects / fails_when / fails first because / no_claim.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ["T20_CACHE"] = tempfile.mkdtemp(prefix="t20-cache-")
+sys.path.insert(0, HERE)
+import yamlpick as Y  # noqa: E402
+import pipeline as P  # noqa: E402
+import rules as RL  # noqa: E402
+import reader as R  # noqa: E402
+import report as REP  # noqa: E402
+
+SHA = "0" * 40
+WF = ".github/workflows/ci.yml"
+
+
+def card(protects, fails_when, first, no_claim):
+    return f"protects: {protects}; fails_when: {fails_when}; fails first because: {first}; no_claim: {no_claim}"
+
+
+def cell(ok=True):
+    return {"pass": ok, "evidence": "https://example.invalid/e", "note": ""}
+
+
+class Stub(Y.Repo):
+    def __init__(self, files, repo="o/r"):
+        super().__init__(repo, SHA, sorted(files))
+        self.files = files
+
+    def get(self, path):
+        return self.files.get(path)
+
+
+def wf(runs_on, matrix=None, run="npx jest"):
+    l = ["name: ci", "on:", "  push:", "    branches: [main]", "jobs:", "  test:", f"    runs-on: {runs_on}"]
+    if matrix:
+        l += ["    strategy:", "      matrix:"] + [f"        {k}: {v}" for k, v in matrix.items()]
+    l += ["    services:", "      postgres:", "        image: postgres:16", "    steps:", "      - uses: actions/checkout@v4",
+          f"      - run: {run}"]
+    return "\n".join(l) + "\n"
+
+
+class World:
+    """Temporary pipeline world (like test_n1.World) with A0 request numbers, read_at and pays-for-CI picks."""
+
+    def __init__(self):
+        self.tmp = tempfile.mkdtemp(prefix="t20-w2-")
+        self.A, self.A0, self.B, self.picks = {}, {}, {}, {}
+        self.k3dir, self.pardir = os.path.join(self.tmp, "k3"), os.path.join(self.tmp, "parallel")
+        self.paydir = os.path.join(self.tmp, "pays")
+        for d in (self.k3dir, self.pardir, self.paydir):
+            os.makedirs(d)
+        self.cf = os.path.join(self.tmp, "canary_failed.json")
+        self.hits = []
+
+    def add(self, i, par="no", k3=None, b=None, runner="jest", wave=2, pays="yes", a=None, stars=None, a0=None):
+        r = f"o/r{i:03d}"
+        self.hits.append(r)
+        self.A0[r] = dict({"repo": r, "status": 200, "full_name": r, "owner_type": "Organization",
+                           "stars": stars if stars is not None else 10000 - i, "pushed_at": "2026-11-29T00:00:00Z",
+                           "fork": False, "archived": False, "default_branch": "main", "description": "",
+                           "topics": [], "is_template": False, "url": f"https://api.github.com/repos/{r}",
+                           "read_at": "2026-12-02T00:00:00Z", "_request": 30 if wave == 2 else 10}, **(a0 or {}))
+        self.A[r] = dict({"repo": r, "sha": SHA, "tree": {"status": 200, "kept": [], "n_kept": 0},
+                          "commits": {"last_commit": {"sha": SHA, "date": "2026-11-28T00:00:00Z", "url": "u"},
+                                      "urls": ["u"], "agent": []},
+                          "contributors": {"status": 200, "url": "u", "n_humans": 3},
+                          "closed": {"status": 200, "n": 9, "url": "u", "route": "search"},
+                          "read_at": "2026-12-02T00:00:00Z", "_request": 31 if wave == 2 else 11}, **(a or {}))
+        self.picks[r] = {"workflow_file": "ci.yml", "workflow_path": WF, "test_workflow_file": WF, "caller_job": None,
+                         "test_job_names": ["test"], "events": [{"event": "push"}], "runner": runner,
+                         "jobs": [{"job_id": "test", "postgres": "u services.postgres", "runner": runner,
+                                   "evidence": {"runner": ["u step: npx jest"]}}], "ci_parallel": ["no", "x"]}
+        json.dump({"value": par, "evidence": f"e{i}", "config_url": "", "note": ""},
+                  open(os.path.join(self.pardir, r.replace("/", "__") + ".json"), "w"))
+        if pays is not None:
+            json.dump({"value": pays, "kind": {"yes": "self-hosted", "no": "github-hosted"}.get(pays, "unknown"),
+                       "label": "x", "evidence": "u#L7"},
+                      open(os.path.join(self.paydir, r.replace("/", "__") + ".json"), "w"))
+        if k3 is not None:
+            json.dump(k3, open(os.path.join(self.k3dir, r.replace("/", "__") + ".json"), "w"))
+        if b is not None:
+            self.B[r] = dict(b, repo=r, sha=SHA)
+        return r
+
+    def __enter__(self):
+        res = {"A": self.A, "A0": self.A0, "B": self.B}
+        self.patches = [mock.patch.object(P, "results", lambda mode: res[mode]),
+                        mock.patch.object(P, "hits_repos", lambda: list(self.hits)),
+                        mock.patch.object(P, "load_pick", lambda r: self.picks.get(r)),
+                        mock.patch.object(P, "pending_b", lambda: set()),
+                        mock.patch.object(P, "K3DIR", self.k3dir),
+                        mock.patch.object(P, "PARDIR", self.pardir),
+                        mock.patch.object(P, "PAYDIR", self.paydir, create=True),
+                        mock.patch.object(P, "CANARY_FAILED", self.cf),
+                        mock.patch.object(RL, "raw", lambda *a, **k: None),
+                        mock.patch.object(RL, "http_json", lambda u: {"status": 404, "data": None}),
+                        mock.patch.object(RL, "real_app", lambda *a, **k: cell()),
+                        mock.patch.object(RL, "agents", lambda *a, **k: cell())]
+        for x in self.patches:
+            x.start()
+        return self
+
+    def __exit__(self, *a):
+        for x in self.patches:
+            x.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+
+K3_NO = {"k3": "no", "route": "search", "canary": {"url": "https://api.github.com/search/code?q=c"}, "hits": []}
+
+
+def read(mins, n=5):
+    return {"k3": K3_NO, "category": "K1",
+            "runs": {"chosen_event": "push", "declared_min": mins, "n": n, "runs": [{"api_url": "u", "label": None}]}}
+
+
+def rows_by_repo():
+    return {x["url"].split("github.com/")[1]: x for x in P.evaluate()}
+
+
+# --------------------------------------------------------------------------- W1, W2: names
+class Names(unittest.TestCase):
+    def test_W1_dedupe_lowercase_and_a0_index(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "hits"))
+            open(os.path.join(tmp, "hits", "q1.jsonl"), "w").write(json.dumps({"repo": "Foo/Bar"}) + "\n"
+                                                                    + json.dumps({"repo": "a/old"}) + "\n")
+            open(os.path.join(tmp, "hits", "q7.jsonl"), "w").write(json.dumps({"repo": "foo/bar"}) + "\n"
+                                                                    + json.dumps({"repo": "a/new"}) + "\n")
+            with mock.patch.object(P, "HITS", os.path.join(tmp, "hits"), create=True):
+                self.assertEqual(P.hits_repos(), ["Foo/Bar", "a/old", "a/new"])
+            a0 = {"Foo/Bar": {"repo": "Foo/Bar", "status": 200, "full_name": "Foo/Bar"},
+                  "a/old": {"repo": "a/old", "status": 200, "full_name": "a/new"},
+                  "a/new": {"repo": "a/new", "status": 200, "full_name": "a/new"}}
+            idx = P.a0_index(a0)
+            self.assertIs(idx["a/old"], a0["a/old"])
+            self.assertEqual(idx["a/new"]["full_name"], "a/new")
+            self.assertEqual(idx["foo/bar"]["full_name"], "Foo/Bar")
+            base = {"owner_type": "Organization", "stars": 1, "pushed_at": "2026-11-29T00:00:00Z", "fork": False,
+                    "archived": False, "default_branch": "main", "_request": 10}
+            for v in a0.values():
+                v.update(base)
+            with mock.patch.object(P, "results", lambda m: a0), \
+                    mock.patch.object(P, "hits_repos", lambda: ["Foo/Bar", "a/old", "a/new"]):
+                self.assertEqual(sorted(d["full_name"] for d in P.prefiltered()), ["Foo/Bar", "a/new"])
+        finally:
+            shutil.rmtree(tmp)
+    test_W1_dedupe_lowercase_and_a0_index.__doc__ = card(
+        "one A0 entry keyed Foo/Bar; one pre-filtered row a/new", "two entries/rows, or key lowercased",
+        "exact-string dedupe", "transfers after A0")
+
+    def test_W2_renamed_repo_pick_and_b_entry(self):
+        with World() as w:
+            r = w.add(1, k3=K3_NO)
+            w.A0["o/old"] = dict(w.A0.pop(r), repo="o/old", default_branch="trunk")
+            w.hits = ["o/old"]
+            self.assertEqual(P.a0_of(r, P.a0_index(w.A0))["default_branch"], "trunk")
+            ent = P.plan_b(50)[0]
+            self.assertEqual([e["repo"] for e in ent], [r])
+            self.assertEqual(ent[0]["default_branch"], "trunk")
+    test_W2_renamed_repo_pick_and_b_entry.__doc__ = card(
+        "plan_b entry for a renamed repo (A0 requested as o/old, full_name o/r001) has A0's default_branch",
+        "KeyError or no entry", "`a0[r]` lookups by full_name", "pick quality")
+
+
+# --------------------------------------------------------------------------- W3, W8, W9: entries
+class Entries(unittest.TestCase):
+    def test_W3_wave1_rows_not_reread_9f_entries(self):
+        with World() as w:
+            for i in range(60):  # K3 at 60 screened: the old stop rule would skip it
+                w.add(300 + i, b=dict(read(12.0), category="K3"), wave=1)
+            old = w.add(1, b=read(42.0), wave=1)
+            skipped = w.add(2, b={"k3": dict(K3_NO, k3="K3"), "category": "K3",
+                                  "runs": {"skipped": "category K3 has stopped counting"}}, wave=1)
+            ent = P.plan_b(50)[0]
+            self.assertEqual([e["repo"] for e in ent if e["repo"] in (old, skipped)], [skipped])
+            self.assertIn("n1_9f", ent[0])
+            self.assertEqual(rows_by_repo()[old]["DECLARED_min"], 42.0)
+    test_W3_wave1_rows_not_reread_9f_entries.__doc__ = card(
+        "no new entry for a wave-1 row read by B; a K3 row skipped by the old stop rule gets a 9f entry although K3 "
+        "stopped at 60", "new entry, changed cell, or no 9f entry", "caps stop K3 (still_counting)", "DECLARED values")
+
+    def test_W8_wave2_c10_drop_before_k3(self):
+        with World() as w:
+            r2 = w.add(1, par="yes", wave=2)
+            r1 = w.add(2, par="yes", k3=K3_NO, wave=1)
+            ent, todo = P.plan_b(50, dry=True)[:2]
+            self.assertEqual(todo, [])
+            self.assertEqual(ent, [])
+            rows = rows_by_repo()
+            self.assertEqual(rows[r2]["decision"], "dropped")
+            self.assertEqual(rows[r2]["category"], "not checked (wave 2 C10 drop)")
+            self.assertEqual(rows[r1]["category"], "K1")
+    test_W8_wave2_c10_drop_before_k3.__doc__ = card(
+        "wave-2 parallel row: dropped, category 'not checked', no K3 to-do; wave-1 dropped row keeps its category",
+        "row in k3_todo or wave-1 category lost", "K3 to-do before the drop", "K3 class of dropped rows")
+
+    def test_W9_run_for_all_categories(self):
+        with World() as w:
+            for i in range(60):  # K2 at 60 screened: old run_for = counting categories leaves K2 out
+                w.add(300 + i, b=dict(read(12.0), category="K2"), runner="pytest", wave=1)
+            w.add(1, k3=K3_NO, runner="pytest")
+            w.add(2, k3=K3_NO, runner="jest")
+            ent = P.plan_b(50)[0]
+            self.assertEqual(len(ent), 2)
+            self.assertTrue(all(e["run_for"] == ["K1", "K2", "K3"] for e in ent))
+    test_W9_run_for_all_categories.__doc__ = card(
+        "B entries with run_for = all three categories", "no entry or runs skipped", "run_for = counting",
+        "qualify status")
+
+
+# --------------------------------------------------------------------------- W4: pool import
+class Pool(unittest.TestCase):
+    def test_W4_import_pool_rows(self):
+        import import_pool as IP
+        rows = [{"repo": "A/one", "pairs": ["postgres x manage.py"], "paths": [WF]},
+                {"repo": "A/two", "pairs": ["postgres x yarn test"], "paths": [WF]},
+                {"repo": "A/three", "pairs": ["mysql x pytest"], "paths": [WF]},
+                {"repo": "Seen/Repo", "pairs": ["postgres x pytest"], "paths": [WF]}]
+        out = IP.select(rows, {"seen/repo"})
+        self.assertEqual([d["repo"] for d in out], ["A/two"])
+        self.assertEqual(out[0]["source"], "dbsc@85b36b24")
+    test_W4_import_pool_rows.__doc__ = card(
+        "only the postgres x yarn test row in q7, dbsc spelling", "any other", "script new", "dbsc completeness")
+
+
+# --------------------------------------------------------------------------- W5: A0 batch
+class Batch(unittest.TestCase):
+    def test_W5_a0_3000(self):
+        R.check_batch("A0", 3000)
+        with self.assertRaises(AssertionError):
+            R.check_batch("A0", 3001)
+    test_W5_a0_3000.__doc__ = card("a 3,000-entry A0 request is accepted", "assert error", "caps A0 300",
+                                   "REST budget")
+
+
+# --------------------------------------------------------------------------- W6, W7: stop rule and ranking
+def qrow(i, mins, cat="K1"):
+    return {"url": f"https://github.com/o/q{i:03d}", "category": cat, "decision": "qualifies", "DECLARED_min": mins,
+            "n": 5, "event": "push", "ci_parallel": "no", "declared_api_url": "u", "pays_for_ci": "yes"}
+
+
+class StopRank(unittest.TestCase):
+    def test_W6_stop_rule(self):
+        rows = [qrow(i, 40 if i < 2 else 12) for i in range(24)]
+        self.assertFalse(P.t3_stop(rows)[0])
+        self.assertTrue(P.t3_stop(rows + [qrow(99, 11)])[0])
+        rows1 = [qrow(i, 40 if i < 1 else 12) for i in range(25)]
+        self.assertFalse(P.t3_stop(rows1)[0])
+    test_W6_stop_rule.__doc__ = card(
+        "24 qualifying (2 >= 30): continue; +1: stop; 25 with 1 >= 30: continue", "wrong stop", "caps/direction gate",
+        "spares order")
+
+    def test_W7_rank_t3(self):
+        rows = [qrow(0, 12, "K1"), qrow(1, 40, "K2"), qrow(2, 31, "K3")] + [qrow(10 + i, 20 - i * 0.1) for i in range(20)]
+        st, twenty, spares, line = REP.rank_t3(rows)
+        self.assertEqual(st, "DONE")
+        self.assertEqual([r["DECLARED_min"] for r in twenty[:2]], [40, 31])
+        self.assertEqual(len(twenty), 20)
+        self.assertEqual(len(spares), 3)
+        self.assertIn("spares: 3 of 5", line)
+        st, twenty, spares, line = REP.rank_t3(rows[:19])
+        self.assertEqual(st, "NOT DONE")
+        self.assertIn("the dbsc frame ran out", line)
+    test_W7_rank_t3.__doc__ = card(
+        "23 qualifying in K1/K2/K3: DONE, order by DECLARED, 'spares: 3 of 5'; 19: NOT DONE 'the dbsc frame ran out'",
+        "direction filter or wrong order", "report.py direction rule", "near-miss list")
+
+
+# --------------------------------------------------------------------------- W10-W13: read errors
+class ReadErrors(unittest.TestCase):
+    def test_W10_A_errors_unknown_then_retry(self):
+        with World() as w:
+            r = w.add(1, b=read(15.0), k3=K3_NO,
+                      a={"contributors": {"status": 403, "url": "u", "n_humans": None},
+                         "commits": {"last_commit": None, "urls": ["u"], "agent": [], "head_status": 404},
+                         "closed": {"status": 502, "n": None, "url": "u", "route": "search"}})
+            self.assertEqual(P.a_retry_todo(), [r])
+            x = rows_by_repo()[r]
+            self.assertEqual((x["humans"], x["last_commit"], x["closed_90d"]), ("unknown", "unknown", "unknown"))
+            self.assertNotEqual(x["decision"], "fail")
+            w.A[r]["retry"] = True
+            self.assertEqual(P.a_retry_todo(), [])
+            x = rows_by_repo()[r]
+            self.assertTrue(x["decision"].startswith("unknown: read error"), x["decision"])
+            self.assertIn("contributors 403", x["decision"])
+    test_W10_A_errors_unknown_then_retry.__doc__ = card(
+        "contributors 403, head commit 404, closed 502: cells unknown, retry entry, then 'unknown: read error ...'",
+        "rule fail", "no read-error path", "spec text")
+
+    def test_W10_reader_head_status(self):
+        class C:
+            def pages(self, path, params=None, **k):
+                yield 1, [], 200, "u"
+
+            def get(self, path, params=None):
+                if path.endswith("/contributors"):
+                    return 200, [], {}, "u"
+                if path.startswith("search/"):
+                    return 200, {"total_count": 3}, {}, "u"
+                return 404, {"message": "x"}, {}, "u"
+        with mock.patch.object(R, "fetch_tree", lambda c, r, s: ([], {"status": 200})):
+            out = R.mode_a(C(), {"repo": "o/r", "sha": SHA, "default_branch": "main"}, "search")
+        self.assertEqual(out["commits"]["head_status"], 404)
+    test_W10_reader_head_status.__doc__ = card("head-commit read status recorded (cm.head_status)", "absent",
+                                               "status not recorded", "other paths")
+
+    def test_W11_commits_page2_error(self):
+        A = {"tree": {"kept": []}, "commits": {"urls": ["u1", "u2"], "agent": [], "status": 502, "complete": False,
+                                               "last_commit": {"sha": SHA, "date": "2026-11-28T00:00:00Z", "url": "u"}}}
+        with mock.patch.object(RL, "raw_url", lambda *a: "x"):
+            c = RL.agents("o/r", SHA, A)
+        self.assertIsNone(c["pass"])
+        self.assertIn("502", c["note"])
+        prof = RL.professional({"owner_type": "Organization", "stars": 1, "url": "u"}, A,
+                               now=RL.iso("2026-12-01T00:00:00Z"))
+        self.assertTrue(prof["last_commit"]["pass"])
+    test_W11_commits_page2_error.__doc__ = card(
+        "commits page 2 = 502, no agent file: agents unknown; last_commit as read from page 1",
+        "agents fail or last_commit changed", "cm.status ignored", "page-1 errors")
+
+    def test_W12_B_errors(self):
+        with World() as w:
+            r0 = w.add(1, k3=K3_NO, b={"k3": K3_NO, "category": "K1", "runs": {
+                "chosen_event": None, "n": 0, "events": [{"event": "push", "list_status": 500, "list_urls": ["u"],
+                                                          "examined": [], "qualifying": []}]}})
+            r1 = w.add(2, k3=K3_NO, b={"k3": K3_NO, "category": "K1", "runs": {
+                "chosen_event": None, "n": 1, "events": [{"event": "push", "list_urls": ["u"], "qualifying": [{}],
+                                                          "examined": [{"reason": "jobs not read"}]}]}})
+            r4 = w.add(3, k3=K3_NO, b={"k3": K3_NO, "category": "K1", "runs": {
+                "chosen_event": "push", "n": 4, "declared_min": 14.0, "runs": [{"api_url": "u", "label": None}],
+                "events": [{"event": "push", "list_urls": ["u"], "qualifying": [{}] * 4,
+                            "examined": [{"reason": "jobs not read"}]}]}})
+            rows = rows_by_repo()
+            self.assertEqual(rows[r0]["long"], "unknown")
+            self.assertEqual(rows[r1]["long"], "unknown")
+            self.assertIn("n < 5 after read error", rows[r4]["n_label"])
+            self.assertEqual(sorted(e["repo"] for e in P.plan_b(50)[0]), sorted([r0, r1, r4]))
+            self.assertTrue(all(e.get("retry") for e in P.plan_b(50)[0]))
+    test_W12_B_errors.__doc__ = card(
+        "runs list 500 n=0 and jobs not read n=1: long unknown; n=4 after a read error labelled; each re-requested once",
+        "long fail, or unlabelled n=4", "evaluate() has no read-error path", "rows without errors")
+
+    def test_W13_a0_and_k3_errors(self):
+        with World() as w:
+            r = w.add(1)
+            w.A0["o/bad"] = {"repo": "o/bad", "status": 429, "url": "u", "_request": 30}
+            w.hits.append("o/bad")
+            todo = P.a0_todo()
+            self.assertIn({"repo": "o/bad", "retry": True}, todo)
+            self.assertNotIn(r, [e["repo"] for e in todo])
+            w.A0["o/bad"]["retry"] = True
+            self.assertEqual(P.a0_todo(), [])
+
+        class C:
+            def get(self, path, params=None):
+                if "filename:" in params["q"]:
+                    return 200, {"total_count": 1, "items": []}, {}, "u"
+                return 502, {"message": "bad gateway"}, {}, "u"
+        out = R.k3_check(C(), {"repo": "o/r", "sha": SHA, "test_workflow_file": WF}, "search")
+        self.assertEqual((out["k3"], out["reason"]), ("unknown", "search error"))
+        import k3session as KS
+        tmp = tempfile.mkdtemp()
+        try:
+            json.dump({"k3": "unknown", "reason": "search error"}, open(os.path.join(tmp, "o__a.json"), "w"))
+            json.dump({"k3": "unknown", "reason": "search error", "retried": True}, open(os.path.join(tmp, "o__b.json"), "w"))
+            json.dump({"k3": "no"}, open(os.path.join(tmp, "o__c.json"), "w"))
+            with mock.patch.object(KS, "OUT", tmp):
+                self.assertEqual(KS.redo_errors(["o/a", "o/b", "o/c"]), ["o/a"])
+        finally:
+            shutil.rmtree(tmp)
+    test_W13_a0_and_k3_errors.__doc__ = card(
+        "A0 429 re-requested once (listed); K3 term 502 x4 with no hits = k3 unknown 'search error'; --redo-errors "
+        "re-runs once", "silently absent; k3 = no", "prefiltered drops non-200 silently; k3_check sets 'no'",
+        "grep fallback")
+
+
+# --------------------------------------------------------------------------- W14, W15: time base, pays for CI
+class TimePays(unittest.TestCase):
+    def test_W14_time_base(self):
+        with World() as w:
+            r = w.add(1, b=read(15.0), k3=K3_NO,
+                      a0={"read_at": "2026-12-20T00:00:00Z", "pushed_at": "2026-11-25T00:00:00Z"},
+                      a={"read_at": "2026-12-20T00:00:00Z",
+                         "commits": {"last_commit": {"sha": SHA, "date": "2026-11-15T00:00:00Z", "url": "u"},
+                                     "urls": ["u"], "agent": []}})
+            self.assertEqual([d["full_name"] for d in P.prefiltered()], [r])
+            self.assertEqual(rows_by_repo()[r]["last_commit"], "fail")
+    test_W14_time_base.__doc__ = card(
+        "wave-2 A0 read_at 12-20, pushed_at 11-25: pre-filter pass; A last commit 11-15: last_commit fail",
+        "reverse time result", "fixed NOW", "wave-1 rows keep 11-30")
+
+    def test_W14_pays_for_ci_labels(self):
+        import paysci as PC
+        want = [("blacksmith-4vcpu-ubuntu-2404", None, ("yes", "third-party:blacksmith")),
+                ("[self-hosted, linux]", None, ("yes", "self-hosted")),
+                ("ubuntu-latest-8-cores", None, ("yes", "larger-or-self-hosted (custom label)")),
+                ("${{ matrix.os }}", None, ("unknown", "expression")),
+                ("${{ matrix.os }}", {"os": "[blacksmith-8vcpu-ubuntu-2204]"}, ("yes", "third-party:blacksmith")),
+                ("ubuntu-latest", None, ("no", "github-hosted")),
+                ('"runs-on=${{ github.run_id }}/runner=4cpu-linux-x64"', None, ("yes", "third-party:runs-on")),
+                ("warp-ubuntu-latest-x64-4x", None, ("yes", "third-party:warp"))]
+        for label, matrix, (val, kind) in want:
+            text = wf(label, matrix)
+            rp = Stub({WF: text})
+            p = rp.pick("main")
+            d = PC.pays_for_ci(rp, p)
+            self.assertEqual((d["value"], d["kind"]), (val, kind), label)
+            line = next(i for i, x in enumerate(text.splitlines(), 1) if "runs-on:" in x)
+            self.assertEqual(d["evidence"], f"{Y.raw_url('o/r', SHA, WF)}#L{line}", label)
+    test_W14_pays_for_ci_labels.__doc__ = card(
+        "pays_for_ci: blacksmith = third-party, [self-hosted, linux] = self-hosted, ubuntu-latest-8-cores = larger, "
+        "${{ matrix.os }} = unknown (literal matrix resolved), ubuntu-latest = github-hosted, runs-on.com and warp = "
+        "third-party; evidence raw URL#L<runs-on line>", "wrong label or evidence", "no column",
+        "GitHub larger vs self-hosted (static YAML cannot tell them apart)")
+
+    def test_W15_pays_for_ci_is_a_requirement(self):
+        with World() as w:
+            paid = w.add(1, b=read(15.0), k3=K3_NO, pays="yes")
+            free = w.add(2, b=read(15.0), k3=K3_NO, pays="no")
+            unk = w.add(3, b=read(15.0), k3=K3_NO, pays="unknown")
+            rows = rows_by_repo()
+            self.assertEqual(rows[paid]["decision"], "qualifies")
+            self.assertEqual(rows[free]["decision"], "fail")
+            self.assertIn("pays_for_ci", rows[free]["reason"])
+            self.assertTrue(rows[unk]["decision"].startswith("unknown: pays_for_ci"), rows[unk]["decision"])
+        with World() as w:
+            w.add(4, pays="no")
+            w.add(5, pays="yes")
+            ent, todo = P.plan_b(50, dry=True)[:2]
+            self.assertEqual(todo, ["o/r005"])
+    test_W15_pays_for_ci_is_a_requirement.__doc__ = card(
+        "founder 2026-12-01: pays_for_ci = yes required; no = fail 'pays_for_ci'; unknown = excluded, not a fail; a "
+        "wave-2 row that does not pay gets no K3 search and no B read", "a non-paying row qualifies or is read",
+        "no pays_for_ci rule", "who pays (org vs vendor credits)")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
