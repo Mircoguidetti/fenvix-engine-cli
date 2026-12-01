@@ -117,3 +117,9 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
 
 - GitHub-side numbers (G, n, sources) are DECLARED by the coordinator's table and were not re-read from the GitHub API.
 - Runner vCPU is missing for every app of batch 1: GitHub core-minutes are UNKNOWN.
+- Messages to the coordinator were not delivered. `send_message` to `session_01YAF6Dk3MuVG5ESbTWZbniq` and to
+  `session_01YAF6Dj15U62RHPrep1bCKU` (the address of amendment A2's address change) returns, every time: "Nothing was
+  sent or changed for that session. The server cannot tell which conversation this session belongs to ... Do not
+  retry." Not retried beyond one try per required message. Undelivered so far: "Fixtures ready:
+  harness/light_measure/FIXTURES.md on claude/light-measure 5b8a82c: F6 PASS, F7 PASS, F8 PASS". The commits on
+  `claude/light-measure` carry the same information.
