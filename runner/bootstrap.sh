@@ -60,6 +60,8 @@ install_tools() {
   log "tools: git, curl, strace (child processes of tests are followed with strace), uv, Rust"
   local missing=()
   for c in git curl tar strace; do need_cmd "$c" || missing+=("$c"); done
+  # database lanes (runner/dblanes.py, E6): psql, and pg_dump / pg_dumpall / pg_restore for R2.6 and R9
+  need_cmd psql || missing+=("postgresql-client")
   if ((${#missing[@]})); then
     if need_cmd apt-get; then
       local sudo=""; [ "$(id -u)" = 0 ] || sudo="sudo"
@@ -91,6 +93,7 @@ build_engine() {
     rm -f "$FENVIX_HOME"/wheels/fenvix-*.whl
     cp "$d"/wheels/fenvix-*.whl "$FENVIX_HOME/wheels/"
     install -m 755 "$HERE/fenvix-run" "$FENVIX_HOME/bin/fenvix-run"
+    install -m 644 "$HERE/dblanes.py" "$FENVIX_HOME/bin/dblanes.py"
     log "engine: $(cat "$d/VERSION") -> $(ls "$FENVIX_HOME"/wheels/fenvix-*.whl)"
     return
   fi
@@ -104,6 +107,7 @@ build_engine() {
   (cd "$ENGINE_SRC" && "$venv/bin/maturin" build --release -o "$FENVIX_HOME/wheels" >&2)
   ls "$FENVIX_HOME"/wheels/fenvix-*.whl >/dev/null || die "wheel not built"
   install -m 755 "$HERE/fenvix-run" "$FENVIX_HOME/bin/fenvix-run"
+  install -m 644 "$HERE/dblanes.py" "$FENVIX_HOME/bin/dblanes.py"
   log "engine: $(ls "$FENVIX_HOME"/wheels/fenvix-*.whl)"
   build_detjs
 }

@@ -1364,3 +1364,395 @@ def undo_restore(p: Prepared) -> R9Result:
     if s0["parameter_acl"] != s2["parameter_acl"]:
         why.append("pg_parameter_acl changed (no undo stated)")
     return R9Result(not why, "; ".join(why), done)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The run: R1 -> R2 -> lanes (R3, R4, R10) -> R5/R8/R10/R12 -> R11 chains or R6 -> R7
+
+DET_OWN = re.compile(r"^--det-(trace|compare|order|outcomes|workers|plan|cache|cache-verify|cache-real-clock|cache-receipts|"
+                     r"cache-summary|cache-max-age|isolate)(=|$)")
+
+
+def _cpus() -> int:
+    try:
+        return max(1, len(os.sched_getaffinity(0)))
+    except (AttributeError, OSError):
+        return max(1, os.cpu_count() or 1)
+
+
+def worker_count(v: str) -> int | None:
+    """node/src/parallel.js workerCount: N, N% (of the CPUs) or auto."""
+    s = str(v).strip()
+    if s == "auto":
+        return _cpus()
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)%", s)
+    if m:
+        return max(1, int(_cpus() * float(m.group(1)) // 100))
+    try:
+        n = float(s)
+    except ValueError:
+        return None
+    return int(n) if n >= 1 else None
+
+
+def lanes_for(runner: str, args: list[str]) -> tuple[int | None, str]:
+    """E1: the lane count detjs will use (node/src/parallel.js resolveWorkers, precedence order), read from the
+    arguments; None when the arguments do not settle it (the job then keeps one lane as today)."""
+    def val(names):
+        for i, a in enumerate(args):
+            for n in names:
+                if a.startswith(n + "="):
+                    return a.split("=", 1)[1]
+                if a == n and i + 1 < len(args):
+                    return args[i + 1]
+        return None
+    if any(a.startswith("--det-isolate") or a.startswith("--det-plan") for a in args):
+        return None, "E1: --det-isolate or --det-plan given"
+    w = val(["--det-workers"])
+    if w is not None:
+        return worker_count(w), "--det-workers"
+    if runner == "jest":
+        if any(a in ("--runInBand", "-i", "--runInBand=true") for a in args):
+            return 1, "--runInBand"
+        w = val(["--maxWorkers", "--max-workers", "-w"])
+        if w is not None:
+            return worker_count(w), "--maxWorkers"
+    elif runner == "vitest":
+        if any(a in ("--no-file-parallelism", "--fileParallelism=false", "--file-parallelism=false") for a in args):
+            return 1, "--no-file-parallelism"
+        w = val(["--maxWorkers", "--max-workers"])
+        if w is not None:
+            return worker_count(w), "--maxWorkers"
+        if any(a.startswith("--fileParallelism") or a.startswith("--file-parallelism") for a in args):
+            return None, "E1: --fileParallelism without --maxWorkers (Vitest's own default count)"
+    elif runner == "node-test":
+        w = val(["--test-concurrency"])
+        if w is not None:
+            return worker_count(w), "--test-concurrency"
+    return _cpus(), "this machine's CPUs"
+
+
+def file_of(nodeid: str) -> str:
+    return str(nodeid).split("::", 1)[0].split("@@", 1)[0]
+
+
+def label_file(label: str) -> str:
+    s = str(label)
+    return s.split("|", 1)[1] if "|" in s else s
+
+
+PASSED = ("passed", "skipped", "todo")
+
+
+def failed_by_label(res: dict, labels: list[str]) -> dict[str, list[str]]:
+    """Failed records (any outcome other than passed/skipped/todo) per file label."""
+    out: dict[str, list[str]] = {lb: [] for lb in labels}
+    by_file: dict[str, list[str]] = {}
+    for lb in labels:
+        by_file.setdefault(label_file(lb), []).append(lb)
+    for nid, o in (res.get("outcomes") or {}).items():
+        if o in PASSED:
+            continue
+        for lb in by_file.get(file_of(nid), []):
+            out[lb].append(nid)
+    return out
+
+
+def assertion_only(res: dict, label: str, failed: list[str]) -> bool:
+    """R10 Proven: every failed record is an assertion failure by error class, from the repro side data (exceptions
+    [id][0]; file_error[0]): AssertionError, or a recorded constructor name JestAssertionError (review Q1). No recorded
+    exception: not an assertion (fail safe)."""
+    exc = res.get("exceptions") or {}
+    def ok(e):
+        return isinstance(e, list) and bool(e) and (e[0] == "AssertionError" or (len(e) > 4 and e[4] == "JestAssertionError"))
+    fe = (res.get("file_errors") or {}).get(label_file(label))
+    if fe is not None and not ok(fe):
+        return False
+    return all(ok(exc.get(n)) for n in failed)
+
+
+@dataclass
+class Judged:
+    kind: str                      # "lanes" (report the lane run), "chains" (R11), "r6"
+    cause: str = ""
+    r9: bool = False
+    s3: bool = False
+    proven: dict = field(default_factory=dict)
+    rw: dict = field(default_factory=dict)
+    wr: dict = field(default_factory=dict)
+    chains: list = field(default_factory=list)
+    unproven: list = field(default_factory=list)
+    order: list = field(default_factory=list)
+    marks: R8Marks | None = None
+
+
+def _db_meta(meta: dict):
+    par = meta.get("parallel") if isinstance(meta, dict) else None
+    db = par.get("db") if isinstance(par, dict) else None
+    plan = par.get("plan") if isinstance(par, dict) else None
+    if not isinstance(db, dict) or not isinstance(plan, dict) or not isinstance(plan.get("lanes"), list):
+        return None, None, None
+    return par, db, plan["lanes"]
+
+
+def _measurements(p: Prepared, lanes, db, dbs, after):
+    meas, windows = {}, {}
+    for k, files in enumerate(lanes):
+        name = dbs[k] if k < len(dbs) else None
+        base = p.baselines.get(name)
+        ms = [base[0] if base else None]
+        wfiles = []
+        for f in files:
+            d = (db.get("files") or {}).get(f)
+            ok = isinstance(d, dict) and d.get("db") == name and isinstance(d.get("m"), str)
+            ms.append(d["m"] if ok else None)
+            if ok and isinstance(d.get("at"), (int, float)):
+                wfiles.append((f, d["at"] / 1000.0, (d.get("end") or d["at"]) / 1000.0))
+            else:
+                wfiles.append((f, float("-inf"), float("inf")))  # no window: any line of the lane is its
+        ms.append(after.get(name, (None, 0))[0])
+        meas[k] = ms
+        if name:
+            windows[name] = {"baseline": base[1] if base else float("-inf"), "files": wfiles,
+                             "after": after.get(name, (None, float("inf")))[1]}
+    return meas, windows
+
+
+def judge(p: Prepared, meta: dict, res: dict, code: int, incomplete: str | None, after: dict, log_text: str) -> Judged:
+    """R5 first, then R10 (with R8's marks) and R12 on the lane run."""
+    if meta.get("hazard_rerun") is not None:
+        return Judged("r6", "a trunk hazard re-run happened (R5)")
+    if incomplete:
+        return Judged("r6", f"the proof is incomplete ({incomplete}) (R5)")
+    chk = run_checks(p)
+    if not chk.ok:
+        return Judged("r6", f"{chk.why} (R5)", r9=True, s3=chk.restarted)
+    lines = parse_log(log_text)
+    par, db, lanes = _db_meta(meta)
+    if db is None:
+        return Judged("r6", "the lane run recorded no database measurements (R10)")
+    order = [f for f in (db.get("order") or [])]
+    lane = {f: k for k, fs in enumerate(lanes) for f in fs}
+    if sorted(order) != sorted(lane) or len(lanes) > len(p.lane_dbs):
+        return Judged("r6", "the lane run's files differ from its plan (R10)")
+    meas, windows = _measurements(p, lanes, db, p.lane_dbs, after)
+    marks = r8(lines, p.run, windows, p.job)
+    if marks.refused:
+        ln = marks.refused[0]
+        return Judged("r6", f"a refused connection to the locked database {ln.d} from {ln.h} (R8)", marks=marks)
+    rw = lane_rw(lanes, meas)
+    for f in marks.touch_all:
+        rw[f] = ({ALL}, {ALL})
+    failed = failed_by_label(res, order)
+    unproven = set(marks.unproven)
+    for f in order:
+        d = (db.get("files") or {}).get(f)
+        if failed[f] and isinstance(d, dict) and d.get("connect_service") and not assertion_only(res, f, failed[f]):
+            unproven.add(f)
+    proven, wr = prove(order, lane, rw, unproven)
+    j = Judged("lanes", proven=proven, rw=rw, wr=wr, order=order, marks=marks,
+               unproven=[f for f in order if not proven[f]])
+    red_proven = [f for f in order if proven[f] and failed[f]]
+    if red_proven:
+        j.cause = f"a proven file failed ({red_proven[0]}): red at once (R12)"
+        return j
+    if code != 0:
+        return Judged("r6", f"lane exit {code} and every failed record belongs to unproven files, or none (R12)",
+                      marks=marks)
+    if not j.unproven:
+        return j
+    if db.get("coverage"):
+        return Judged("r6", "coverage on with unproven files (R12)", marks=marks)
+    j.kind = "chains"
+    j.chains = chains(order, rw, wr, proven)
+    return j
+
+
+def recheck_chains(p: Prepared, j: Judged, meta: dict, res: dict, code: int, incomplete: str | None, after: dict,
+                   log_text: str) -> str | None:
+    """R11's re-run held to R5 (S, template1, R8 window, hazards, R12) and R10 (rule.recheck). None: holds."""
+    if meta.get("hazard_rerun") is not None:
+        return "a trunk hazard re-run happened in the chain run (R5)"
+    if incomplete:
+        return f"the chain run's proof is incomplete ({incomplete}) (R5)"
+    chk = run_checks(p)
+    if not chk.ok:
+        return f"chain run: {chk.why} (R5)"
+    par, db, lanes = _db_meta(meta)
+    if db is None:
+        return "the chain run recorded no database measurements (R10)"
+    if [list(x) for x in lanes] != [list(c) for c in j.chains]:
+        return f"the chain run's lanes {lanes} differ from the chains {j.chains} (R11)"
+    meas, windows = _measurements(p, lanes, db, p.chain_dbs, after)
+    marks = r8(parse_log(log_text), p.run, windows, p.job)
+    if marks.refused:
+        return "a refused connection during the chain run (R8)"
+    if marks.unproven or marks.touch_all:
+        return f"R8 marked chain files ({', '.join(sorted(marks.unproven | marks.touch_all))}) (R8: in a chain re-run, R6)"
+    rw_re = lane_rw(lanes, meas)
+    for c in j.chains:
+        ok, why = recheck(j.order, c, rw_re, j.wr)
+        if not ok:
+            return f"chain {','.join(c)}: {why} (R11)"
+    targets = set(j.unproven)
+    failed = failed_by_label(res, [f for c in j.chains for f in c])
+    # R10 Proven on the chain run (held to R10 and R12): a failed record of a file that connected to the service and
+    # is not an assertion failure is not shown to be the serial outcome (T19: two chains creating one role)
+    for f in sorted(targets):
+        d = (db.get("files") or {}).get(f)
+        if failed[f] and isinstance(d, dict) and d.get("connect_service") and not assertion_only(res, f, failed[f]):
+            return f"chain target {f} failed without an assertion failure (R10, R12)"
+    if code != 0 and not any(failed[f] for f in targets):
+        return f"chain run exit {code} without a failed record of a chain target (R12)"
+    if code == 2:
+        return "chain run exit 2 (R12)"
+    return None
+
+
+def write_config(path: Path, p: Prepared, dbs: list[str], env: dict) -> None:
+    cfg = {"version": 1, "run": p.run, "service_key": p.e.service_key, "psql": tool("psql"),
+           "admin": {"host": p.admin.host, "port": p.admin.port, "user": p.admin.user, "password": p.admin.password},
+           "lanes": [{"db": d, "env": lane_env(env, p.job, d)} for d in dbs],
+           "act_sql": ACT_SQL, "measure_sql": MEASURE_SQL}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as fh:
+        json.dump(cfg, fh)
+
+
+def chain_args(runner: str, args: list[str], labels: list[str], project: Path) -> list[str]:
+    """The chain run's runner arguments: the job's options (no file selection: the chain files are the arguments, as
+    node/src/parallel-rerun.js builds them), no wrapper-owned or lane options."""
+    keep, skip = [], False
+    for a in args:
+        if skip:
+            skip = False
+            continue
+        if DET_OWN.match(a):
+            if "=" not in a and a in ("--det-trace", "--det-compare", "--det-order", "--det-outcomes", "--det-workers",
+                                      "--det-plan", "--det-cache", "--det-cache-receipts", "--det-cache-summary",
+                                      "--det-cache-max-age"):
+                skip = True
+            continue
+        if a.startswith("-"):
+            keep.append(a)
+    paths = list(dict.fromkeys(str(project / label_file(lb)) for lb in labels))
+    if runner == "jest":
+        return [*keep, "--runTestsByPath", *paths]
+    if runner == "vitest":
+        return ["run", *[k for k in keep if k not in ("run",)], *paths]
+    return [*keep, *paths]
+
+
+def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str], project: Path, out: Path,
+             outputs: tuple[Path, Path], run_detjs, read_lane, proof_of, merge, log, docker: str = "docker"):
+    """The database-lane run of one `fenvix-run node` job. Returns (code, info), or (None, info) when the job keeps
+    trunk behaviour (not eligible, or R2 failed and was cleaned up). run_detjs(args, env) -> code; read_lane(outcomes,
+    trace) -> (meta, res, footer); proof_of(meta, footer, res) -> incomplete field or None; merge(...) -> error or None."""
+    import secrets
+    info: dict = {"used": False}
+    n, why_n = lanes_for(runner, runner_args)
+    if not n or n <= 1:
+        info["reason"] = why_n if not n else f"E1: {n} lane ({why_n})"
+        return None, info
+    e = eligible(env, runner, n, docker=docker)
+    if not e.ok:
+        info["reason"] = e.reason
+        if not e.reason.startswith("E2: GITHUB_") and not e.reason.startswith("E1"):
+            log(f"database lanes: not used ({e.reason}); the job runs as today")
+        return None, info
+    run_id = secrets.token_hex(5)
+    t0 = time.monotonic()
+    try:
+        p = prepare(e, n, run_id)
+    except NotPrepared as x:
+        info["reason"] = f"R2: {x}"
+        log(f"database lanes: not prepared ({x}); the job runs as today")
+        return None, info
+    on_signals(p)
+    log(f"database lanes: {n} copies of {e.job.db} (run {run_id}) in {time.monotonic() - t0:.2f} s")
+    info.update({"used": True, "run": run_id, "lanes": n, "job_database": e.job.db, "service_key": e.service_key,
+                 "prepare_seconds": round(time.monotonic() - t0, 3)})
+    outcomes_p, trace_p = outputs
+    work = out / "dblanes"
+    work.mkdir(parents=True, exist_ok=True)
+    s3 = None
+    judged: Judged | None = None
+    try:
+        cfg = work / "lanes.json"
+        write_config(cfg, p, p.lane_dbs, env)
+        a2 = list(args) + ([] if any(x.startswith("--det-workers") for x in args) else [f"--det-workers={n}"])
+        code = run_detjs(a2, {**env, "DETJS_DB_LANES": str(cfg)})
+        after = {d: (measure(p.admin, d), time.time()) for d in p.lane_dbs}
+        meta, res, footer = read_lane(outcomes_p, trace_p)
+        judged = judge(p, meta, res, code, proof_of(meta, footer, res), after, p.read_log())
+        info["proven"] = sorted(f for f, ok in judged.proven.items() if ok)
+        info["unproven"] = judged.unproven
+        if judged.marks:
+            info["r8"] = [f"{kind} {ln.e} d={ln.d}: {', '.join(fs)}" for ln, kind, fs in judged.marks.lines][:50]
+        if judged.kind == "chains":
+            info["chains"] = judged.chains
+            dbs = p.make_chains(len(judged.chains))
+            cfg2 = work / "chains.json"
+            write_config(cfg2, p, dbs, env)
+            plan = work / "chain-plan.json"
+            plan.write_text(json.dumps({"lanes": judged.chains}))
+            t_c, o_c = work / "chain-trace.jsonl", work / "chain-outcomes.json"
+            for x in (t_c, o_c):
+                x.unlink(missing_ok=True)
+            labels = [f for c in judged.chains for f in c]
+            ca = ["--det", f"--det-trace={t_c}", f"--det-outcomes={o_c}", f"--det-plan={plan}",
+                  *chain_args(runner, runner_args, labels, project)]
+            if runner == "vitest":
+                ca = ["--det", f"--det-trace={t_c}", f"--det-outcomes={o_c}", f"--det-plan={plan}",
+                      *chain_args(runner, runner_args, labels, project)]
+            code_c = run_detjs(ca, {**env, "DETJS_DB_LANES": str(cfg2)})
+            after_c = {d: (measure(p.admin, d), time.time()) for d in p.chain_dbs}
+            meta_c, res_c, footer_c = read_lane(o_c, t_c)
+            why = recheck_chains(p, judged, meta_c, res_c, code_c, proof_of(meta_c, footer_c, res_c), after_c, p.read_log())
+            if why is None:
+                err = merge(trace_p, t_c, outcomes_p, o_c, [label_file(f) for f in judged.unproven],
+                            {"run": run_id, "chains": judged.chains, "unproven": judged.unproven})
+                if err:
+                    why = f"the merge of the chain records failed: {err} (R12)"
+            if why:
+                judged = Judged("r6", why, r9=not run_checks(p).ok, marks=judged.marks)
+            else:
+                info["result"] = "lanes + chains"
+                code = merged_code(outcomes_p)
+        elif judged.kind == "lanes":
+            info["result"] = "lanes" + (f" ({judged.cause})" if judged.cause else "")
+            if judged.cause and code == 0:
+                code = 1
+        if judged.kind == "r6" and judged.r9:
+            r = undo_restore(p)
+            info["r9"] = {"equal": r.equal, "why": r.why}
+            if not r.equal:
+                s3 = r.why
+    finally:
+        faults = p.cleanup()
+        for f in faults:
+            log(f"database lanes: ENGINE FAULT {f}")
+        info["cleanup_faults"] = faults
+    if judged is not None and judged.kind == "r6":
+        info["result"] = f"one lane ({judged.cause})"
+        log(f"database lanes: {judged.cause}; ran one lane")
+        for x in outputs:
+            x.unlink(missing_ok=True)
+        a1 = [x for x in args if not x.startswith("--det-workers")] + ["--det-workers=1"]
+        code = run_detjs(a1, env)
+        if judged.s3 or s3:
+            info["not_proven"] = s3 or judged.cause
+            log(f"database lanes: NOT PROVEN (S3): {s3 or judged.cause}")
+            code = max(code, 1)
+    info["seconds"] = round(time.monotonic() - t0, 3)
+    return code, info
+
+
+def merged_code(outcomes_p: Path) -> int:
+    try:
+        res = json.loads(Path(outcomes_p).read_text())
+    except (OSError, ValueError):
+        return 1
+    o = res.get("outcomes") or {}
+    return 1 if not o or any(v not in PASSED for v in o.values()) else 0

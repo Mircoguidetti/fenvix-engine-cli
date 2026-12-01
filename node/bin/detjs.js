@@ -36,6 +36,8 @@ async function main(argv) {
   if (cmd === 'deno-test') return require('../src/runners/deno').main(rest);
   if (cmd === 'node-test') return require('../src/nodetest/cli').main(rest);
   if (cmd === 'mocha') return require('../src/mocha/cli').main(rest);
+  // database lanes R12 (runner/dblanes.py): the chain records merged into the lane run's trace and outcomes
+  if (cmd === 'db-lanes-merge') return require('../src/dblanes-merge').main(rest);
   if (RUNNER_SHELLS.has(cmd)) return require(`../src/runners/${cmd}`).main(rest);
   if (cmd === 'verify') {
     const native = require('../src/native');

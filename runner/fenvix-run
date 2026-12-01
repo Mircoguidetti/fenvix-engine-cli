@@ -777,9 +777,10 @@ def node_proof(meta: dict, footer: dict | None, outcomes: dict, reused_outcomes:
 # The trace does not show them, so a proof under any of them is not given. DETJS_HAZARD_RECURSIVE and
 # DETJS_HAZARD_SHARED_SERVICE switch hazard kinds off for measurement only (spec parallel-proof-gaps, gate note 9): any
 # value, 1 included, gives no proof (fail closed: the switch has no job outside a measurement).
+# DETJS_DB_LANES (database lanes, R4): the runner's own channel to detjs (runner/dblanes.py), never a job variable.
 PROOF_ENV = ("DETJS_FOOTPRINT_SKIP_DIRS", "DETJS_CACHE_SKIP_DIRS", "DETJS_HAZARD_RERUN", "DETJS_HAZARD_PASS",
              "DETJS_EPOCH_RUN", "DETJS_ISOLATE_CHILD", "DETJS_DIR", "DETJS_DISABLE",
-             "DETJS_HAZARD_RECURSIVE", "DETJS_HAZARD_SHARED_SERVICE")
+             "DETJS_HAZARD_RECURSIVE", "DETJS_HAZARD_SHARED_SERVICE", "DETJS_DB_LANES")
 
 
 def proof_env(env: dict) -> str | None:
@@ -972,6 +973,65 @@ def _runner_args(runner: str, extra: list[str]) -> list[str]:
     return list(extra)
 
 
+def run_with_db_lanes(detjs, runner, args, runner_args, project, out, env, outcomes_p, trace_p, receipts):
+    """The detjs run of a job, with database lanes (runner/dblanes.py) when the job is eligible (R1); otherwise
+    exactly as before (one run_detjs). Returns (code, wall seconds, database-lane info)."""
+    t0 = time.monotonic()
+    if os.environ.get("DETJS_DB_LANES"):
+        code, _ = run_detjs(detjs, runner, args, project, env)  # a job-set channel: trunk run, and no proof (PROOF_ENV)
+        return code, time.monotonic() - t0, {"used": False, "reason": "DETJS_DB_LANES set by the job"}
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import dblanes
+    except ImportError as e:
+        log(f"database lanes: not available ({e})")
+        code, _ = run_detjs(detjs, runner, args, project, env)
+        return code, time.monotonic() - t0, {"used": False, "reason": f"dblanes not importable: {e}"}
+
+    def run(a, e):
+        return run_detjs(detjs, runner, a, project, e)[0]
+
+    def read_lane(o_p, t_p):
+        try:
+            res = json.loads(Path(o_p).read_text())
+        except (OSError, ValueError):
+            res = {}
+        return trace_header(Path(t_p)), res if isinstance(res, dict) else {}, read_footer(Path(t_p))
+
+    def proof_of(meta, footer, res):
+        reused = {}
+        for r in read_receipts(receipts):
+            if r.get("reused") and r.get("kind") != "file" and "::" in r.get("nodeid", ""):
+                nid = outcome_id(r["nodeid"], res.get("outcomes") or {})
+                if nid:
+                    reused[nid] = r.get("outcome")
+        if not isinstance(meta.get("parallel"), dict):
+            return "parallel"
+        return node_proof(meta, footer, res.get("outcomes") or {}, reused)[1]
+
+    def merge(lane_trace, chain_trace, lane_outcomes, chain_outcomes, files, info):
+        spec = out / "dblanes" / "merge.json"
+        spec.write_text(json.dumps({"lane_trace": str(lane_trace), "chain_trace": str(chain_trace),
+                                    "lane_outcomes": str(lane_outcomes), "chain_outcomes": str(chain_outcomes),
+                                    "files": files, "info": info}))
+        cmd = [*detjs, "db-lanes-merge", str(spec)]
+        log("$ " + " ".join(shlex.quote(c) for c in cmd))
+        r = subprocess.run(cmd, cwd=project, env=env, capture_output=True, text=True)
+        sys.stderr.write(r.stderr)
+        try:
+            rep = json.loads(r.stdout.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            rep = {"ok": False, "why": f"exit {r.returncode}: {r.stdout[-300:]}"}
+        return None if rep.get("ok") else rep.get("why", "merge failed")
+
+    code, info = dblanes.run_node(env=env, runner=runner, args=args, runner_args=runner_args, project=project, out=out,
+                                  outputs=(outcomes_p, trace_p), run_detjs=run, read_lane=read_lane, proof_of=proof_of,
+                                  merge=merge, log=log)
+    if code is None:
+        code, _ = run_detjs(detjs, runner, args, project, env)
+    return code, time.monotonic() - t0, info
+
+
 def write_node_step_summary(s: dict, title: str | None) -> None:
     write_step_summary(s, title or f"fenvix · {s['test_runner']}", runner_label=f"detjs {s['test_runner']}")
 
@@ -1015,7 +1075,8 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
             f"--det-outcomes={outcomes_p}", f"--det-trace={trace_p}", *runner_args]
     log(f"project {project} @ {git_head(project)[:12]}; runner {runner}; cache {cache} "
         f"({'warm' if had_cache else 'cold'})")
-    code, wall = run_detjs(detjs, runner, args, project, env)
+    code, wall, dbl = run_with_db_lanes(detjs, runner, args, runner_args, project, out, env, outcomes_p, trace_p,
+                                        receipts)
 
     try:
         res = json.loads(outcomes_p.read_text())
@@ -1170,6 +1231,10 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
     }
     if proof is not None:
         summary["proof"] = proof
+    if dbl.get("used"):
+        summary["database_lanes"] = dbl
+        if dbl.get("not_proven"):
+            summary["not_proven"] = max(summary["not_proven"] or 0, 1)
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     write_node_step_summary(summary, a.title)
     log(f"tests {tests}, reused with proof {summary['reused_with_proof']}, ran {summary['ran']}, saved {fmt_s(saved)} "
