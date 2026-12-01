@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+filename%3Aactions-gcp.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 10,
+"n_paths": 10,
+"test_paths": [
+"versions/tests/test_ai_tasks.py",
+"core/tests/test_popular_search_terms.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aboostorg%2Fwebsite-v2+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "versions/tests/test_ai_tasks.py",
+"url": "https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/versions/tests/test_ai_tasks.py"
+},
+{
+"term": "openai",
+"path": "core/tests/test_popular_search_terms.py",
+"url": "https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/core/tests/test_popular_search_terms.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T22:49:36Z"
+}

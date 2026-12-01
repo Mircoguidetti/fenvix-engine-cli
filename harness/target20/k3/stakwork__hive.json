@@ -1,0 +1,861 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 74,
+"n_paths": 74,
+"test_paths": [
+"src/__tests__/unit/lib/ai/models.test.ts",
+"src/__tests__/integration/api/llm-models.test.ts",
+"src/__tests__/unit/lib/utils/eval-source.test.ts",
+"src/__tests__/unit/components/ModelPicker.test.tsx",
+"src/__tests__/unit/components/ProtectPage.test.tsx",
+"src/__tests__/support/factories/llm-model.factory.ts",
+"src/__tests__/unit/lib/utils/agent-log-pairing.test.ts",
+"src/__tests__/unit/components/LogDetailDialog.test.tsx",
+"src/__tests__/unit/services/protect.test.ts",
+"src/__tests__/integration/api/workflow-request-steps.test.ts",
+"src/__tests__/unit/lib/run-report/redact.test.ts",
+"src/__tests__/unit/api/workflow-request-steps.test.ts",
+"src/__tests__/unit/services/strut-jobs.test.ts",
+"src/__tests__/integration/api/admin/llm-models.test.ts",
+"src/__tests__/unit/services/bifrost/orchestrator.test.ts",
+"src/__tests__/unit/components/TaskDetailsModal.test.tsx",
+"src/__tests__/unit/lib/strut-jobs.test.ts",
+"src/__tests__/unit/lib/ai/llm-model-sync.test.ts",
+"src/__tests__/integration/api/workspaces/protect.test.ts",
+"src/__tests__/unit/workflow-benchmarks/corpus.test.ts",
+"src/__tests__/unit/lib/utils/agent-log-stats.test.ts",
+"src/__tests__/unit/scripts/generate-workflow-benchmark-tasks.test.ts",
+"src/__tests__/unit/components/workflow-benchmarks/WorkflowBenchmarksPanel.test.tsx",
+"src/__tests__/unit/api/cron/llm-model-sync.test.ts",
+"src/__tests__/unit/services/legal-benchmark-eval.test.ts",
+"src/__tests__/unit/services/bifrost/reconciler.test.ts",
+"src/__tests__/unit/api/legal-benchmark.test.ts",
+"src/__tests__/unit/workflow-benchmarks/security.test.ts",
+"src/__tests__/unit/components/PlanStartInput.test.tsx",
+"src/__tests__/unit/services/workflow-editor-trigger.test.ts",
+"src/__tests__/unit/workflow-benchmarks/rubrics-route.test.ts",
+"src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx",
+"src/__tests__/unit/services/bifrost/BifrostClient.test.ts",
+"src/__tests__/unit/api/legal-benchmarks-strut.test.ts",
+"src/__tests__/unit/components/plan/PlanChatView.test.tsx",
+"src/__tests__/integration/api/evals-trigger-run.test.ts",
+"src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx",
+"src/__tests__/unit/components/LogDetailContent.test.tsx",
+"src/__tests__/integration/services/strut-hive-key-reconcile.test.ts",
+"src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx",
+"src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx",
+"src/__tests__/unit/workflow-benchmarks/dispatch-route.test.ts",
+"src/__tests__/integration/services/bifrost/reconciler.integration.test.ts",
+"src/__tests__/unit/components/workflow/StepDetailsModal.test.tsx",
+"src/__tests__/unit/components/features/CompactTasksList.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 138,
+"n_paths": 138,
+"test_paths": [
+"src/__tests__/support/helpers/service-mocks/anthropic-mocks.ts",
+"src/__tests__/integration/api/mock/anthropic/messages.test.ts",
+"src/__tests__/unit/lib/ai/models.test.ts",
+"src/__tests__/integration/api/llm-models.test.ts",
+"src/__tests__/unit/lib/utils/eval-source.test.ts",
+"src/__tests__/unit/components/ModelPicker.test.tsx",
+"src/__tests__/unit/components/ProtectPage.test.tsx",
+"src/__tests__/unit/services/protect.test.ts",
+"src/__tests__/unit/services/legal-benchmark-eval.test.ts",
+"src/__tests__/unit/lib/ai/publicChatBudget.test.ts",
+"src/__tests__/unit/services/bifrost/BifrostClient.test.ts",
+"src/__tests__/support/helpers/service-mocks/ask-api-mocks.ts",
+"src/__tests__/unit/services/strut-runs/legal-benchmark.test.ts",
+"src/__tests__/unit/api/workflow-request-steps.test.ts",
+"src/__tests__/unit/services/automation-dispatcher.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts",
+"src/__tests__/unit/components/TaskDetailsModal.test.tsx",
+"src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts",
+"src/__tests__/unit/lib/ai/llm-model-sync.test.ts",
+"src/__tests__/integration/api/workspaces/protect.test.ts",
+"src/__tests__/unit/components/legal/LegalBenchmarkResults-breakdown.test.tsx",
+"src/__tests__/unit/services/workflow-editor-trigger.test.ts",
+"src/__tests__/unit/services/canvas-turn-enrichments.test.ts",
+"src/__tests__/unit/components/PlanStartInput.test.tsx",
+"src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx",
+"src/__tests__/integration/api/admin/llm-models.test.ts",
+"src/__tests__/unit/services/bifrost/orchestrator.test.ts",
+"src/__tests__/integration/services/bifrost/reconciler.integration.test.ts",
+"src/__tests__/unit/api/agent-logs-eval-capture.test.ts",
+"src/__tests__/unit/api/cron/llm-model-sync.test.ts",
+"src/__tests__/integration/api/ask/sync.test.ts",
+"src/__tests__/integration/api/gateway-evals.test.ts",
+"src/__tests__/unit/services/bifrost/reconciler.test.ts",
+"src/__tests__/unit/api/legal-benchmark.test.ts",
+"src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx",
+"src/__tests__/unit/lib/ai/askTools.test.ts",
+"src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts",
+"src/__tests__/unit/lib/ai/message-sanitizer.test.ts",
+"src/__tests__/unit/lib/utils/agent-log-stats.test.ts",
+"src/__tests__/integration/api/ask/quick.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts",
+"src/__tests__/unit/lib/proposals/handleApproval-scans.test.ts",
+"src/__tests__/integration/api/evals-trigger-run.test.ts",
+"src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts",
+"src/__tests__/integration/api/agent-logs-webhook.test.ts",
+"src/__tests__/unit/api/legal-benchmark-eval-route.test.ts",
+"src/__tests__/unit/services/strut-orchestrator-wake.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts",
+"src/__tests__/unit/services/strut-orchestrator.test.ts",
+"src/__tests__/unit/api/legal-benchmarks-strut.test.ts",
+"src/__tests__/unit/services/initiative-mock-jobs.test.ts",
+"src/__tests__/unit/components/plan/PlanChatView.test.tsx",
+"src/__tests__/unit/lib/constants/canvas-scope-hint.test.ts",
+"src/__tests__/integration/api/workflow-request-steps.test.ts",
+"src/__tests__/unit/components/BenchmarkRunsHistory.test.tsx",
+"src/__tests__/unit/services/deferred-chat-action-dispatcher.test.ts",
+"src/__tests__/unit/services/bifrost/strut-delegation.test.ts",
+"src/__tests__/integration/api/github/webhook-workspaceId.test.ts",
+"src/__tests__/unit/components/LegalBenchmarkResults.test.tsx",
+"src/__tests__/unit/components/agent-logs/MessageBubble.test.tsx",
+"src/__tests__/unit/components/LogDetailContent.test.tsx",
+"src/__tests__/unit/lib/streaming/useStreamProcessor.test.ts",
+"src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx",
+"src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx",
+"src/__tests__/unit/components/features/CompactTasksList.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 22,
+"n_paths": 22,
+"test_paths": [
+"src/__tests__/unit/lib/ai/externalMcpTools.test.ts",
+"src/__tests__/integration/api/agent.test.ts",
+"src/__tests__/unit/lib/ai/repoAgentCancel.test.ts",
+"src/__tests__/unit/lib/ai/askTools.test.ts",
+"src/__tests__/unit/lib/ai/askToolsMulti.test.ts",
+"src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 59,
+"n_paths": 59,
+"test_paths": [
+"src/__tests__/unit/lib/ai/endMarker.test.ts",
+"src/__tests__/unit/lib/ai/resolveMessageAttachments.test.ts",
+"src/__tests__/unit/lib/ai/filterReadonly.test.ts",
+"src/__tests__/unit/lib/ai/demoteCallerSystemMessages.test.ts",
+"src/__tests__/unit/lib/ai/streamTextAbortContract.test.ts",
+"src/__tests__/unit/lib/ai/toolLoopTwoStep.test.ts",
+"src/__tests__/unit/lib/ai/message-sanitizer.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts",
+"src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts",
+"src/__tests__/unit/services/canvas-turn-enrichments.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts",
+"src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Astakwork%2Fhive+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/ai/models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/models.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/api/llm-models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/llm-models.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/utils/eval-source.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/utils/eval-source.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/ModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/ProtectPage.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/ProtectPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/support/factories/llm-model.factory.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/support/factories/llm-model.factory.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/utils/agent-log-pairing.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/utils/agent-log-pairing.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/LogDetailDialog.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LogDetailDialog.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/protect.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/protect.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/api/workflow-request-steps.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/workflow-request-steps.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/run-report/redact.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/run-report/redact.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/api/workflow-request-steps.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/workflow-request-steps.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/strut-jobs.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/strut-jobs.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/api/admin/llm-models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/admin/llm-models.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/bifrost/orchestrator.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/orchestrator.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/TaskDetailsModal.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/TaskDetailsModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/strut-jobs.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/strut-jobs.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/ai/llm-model-sync.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/llm-model-sync.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/api/workspaces/protect.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/workspaces/protect.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/workflow-benchmarks/corpus.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/workflow-benchmarks/corpus.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/lib/utils/agent-log-stats.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/utils/agent-log-stats.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/scripts/generate-workflow-benchmark-tasks.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/scripts/generate-workflow-benchmark-tasks.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/workflow-benchmarks/WorkflowBenchmarksPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/workflow-benchmarks/WorkflowBenchmarksPanel.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/api/cron/llm-model-sync.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/cron/llm-model-sync.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/legal-benchmark-eval.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/legal-benchmark-eval.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/bifrost/reconciler.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/reconciler.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/api/legal-benchmark.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/legal-benchmark.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/workflow-benchmarks/security.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/workflow-benchmarks/security.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/PlanStartInput.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/PlanStartInput.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/workflow-editor-trigger.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/workflow-editor-trigger.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/workflow-benchmarks/rubrics-route.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/workflow-benchmarks/rubrics-route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/services/bifrost/BifrostClient.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/BifrostClient.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/api/legal-benchmarks-strut.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/legal-benchmarks-strut.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/plan/PlanChatView.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/plan/PlanChatView.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/api/evals-trigger-run.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/evals-trigger-run.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/LogDetailContent.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LogDetailContent.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/services/strut-hive-key-reconcile.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/services/strut-hive-key-reconcile.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/workflow-benchmarks/dispatch-route.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/workflow-benchmarks/dispatch-route.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/integration/services/bifrost/reconciler.integration.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/services/bifrost/reconciler.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/workflow/StepDetailsModal.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/workflow/StepDetailsModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "src/__tests__/unit/components/features/CompactTasksList.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/features/CompactTasksList.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/support/helpers/service-mocks/anthropic-mocks.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/support/helpers/service-mocks/anthropic-mocks.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/mock/anthropic/messages.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/mock/anthropic/messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/llm-models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/llm-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/utils/eval-source.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/utils/eval-source.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/ModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/ProtectPage.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/ProtectPage.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/protect.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/protect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/legal-benchmark-eval.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/legal-benchmark-eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/publicChatBudget.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/publicChatBudget.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/bifrost/BifrostClient.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/BifrostClient.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/support/helpers/service-mocks/ask-api-mocks.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/support/helpers/service-mocks/ask-api-mocks.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/strut-runs/legal-benchmark.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/strut-runs/legal-benchmark.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/workflow-request-steps.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/workflow-request-steps.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/automation-dispatcher.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/automation-dispatcher.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/TaskDetailsModal.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/TaskDetailsModal.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/llm-model-sync.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/llm-model-sync.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/workspaces/protect.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/workspaces/protect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/legal/LegalBenchmarkResults-breakdown.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/legal/LegalBenchmarkResults-breakdown.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/workflow-editor-trigger.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/workflow-editor-trigger.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/canvas-turn-enrichments.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/canvas-turn-enrichments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/PlanStartInput.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/PlanStartInput.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LegalBenchmarksPanel.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/admin/llm-models.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/admin/llm-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/bifrost/orchestrator.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/orchestrator.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/services/bifrost/reconciler.integration.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/services/bifrost/reconciler.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/agent-logs-eval-capture.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/agent-logs-eval-capture.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/cron/llm-model-sync.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/cron/llm-model-sync.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/ask/sync.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/ask/sync.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/gateway-evals.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/gateway-evals.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/bifrost/reconciler.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/reconciler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/legal-benchmark.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/legal-benchmark.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/agent-logs/RunConfigPanel.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/askTools.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/askTools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/message-sanitizer.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/message-sanitizer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/utils/agent-log-stats.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/utils/agent-log-stats.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/ask/quick.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/ask/quick.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/proposals/handleApproval-scans.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/proposals/handleApproval-scans.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/evals-trigger-run.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/evals-trigger-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/agent-logs-webhook.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/agent-logs-webhook.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/legal-benchmark-eval-route.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/legal-benchmark-eval-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/strut-orchestrator-wake.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/strut-orchestrator-wake.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/strut-orchestrator.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/strut-orchestrator.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/api/legal-benchmarks-strut.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/api/legal-benchmarks-strut.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/initiative-mock-jobs.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/initiative-mock-jobs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/plan/PlanChatView.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/plan/PlanChatView.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/constants/canvas-scope-hint.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/constants/canvas-scope-hint.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/workflow-request-steps.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/workflow-request-steps.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/BenchmarkRunsHistory.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/BenchmarkRunsHistory.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/deferred-chat-action-dispatcher.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/deferred-chat-action-dispatcher.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/services/bifrost/strut-delegation.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/bifrost/strut-delegation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/integration/api/github/webhook-workspaceId.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/github/webhook-workspaceId.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/LegalBenchmarkResults.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LegalBenchmarkResults.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/agent-logs/MessageBubble.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/agent-logs/MessageBubble.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/LogDetailContent.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/LogDetailContent.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/lib/streaming/useStreamProcessor.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/streaming/useStreamProcessor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/evals/FlagRunEvalModal.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/app/admin/components/LlmModelsTable.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "src/__tests__/unit/components/features/CompactTasksList.test.tsx",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/components/features/CompactTasksList.test.tsx"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/unit/lib/ai/externalMcpTools.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/externalMcpTools.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/integration/api/agent.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/integration/api/agent.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/unit/lib/ai/repoAgentCancel.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/repoAgentCancel.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/unit/lib/ai/askTools.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/askTools.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/unit/lib/ai/askToolsMulti.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/askToolsMulti.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/sessionIngestTurns.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/endMarker.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/endMarker.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/resolveMessageAttachments.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/resolveMessageAttachments.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/filterReadonly.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/filterReadonly.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/demoteCallerSystemMessages.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/demoteCallerSystemMessages.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/streamTextAbortContract.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/streamTextAbortContract.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/toolLoopTwoStep.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/toolLoopTwoStep.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/message-sanitizer.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/message-sanitizer.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-web-fetch.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/stripBogusWorkspacePrefix.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/services/canvas-turn-enrichments.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/services/canvas-turn-enrichments.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-timing.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-graph-write-gate.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-abnormal-finish.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts",
+"url": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/src/__tests__/unit/lib/ai/runCanvasAgent-bifrost-web-shims.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T23:45:30Z"
+}

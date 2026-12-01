@@ -1,0 +1,1790 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+filename%3Ascoreboard-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 823,
+"n_paths": 823,
+"test_paths": [
+"docs/spec/2026-08-17-OME-864-direct-openai-provider.md",
+"docs/spec/2026-08-19-OME-884-openai-global-cache-projection.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/00-overview.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/docs.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/streaming.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/erd.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/contracts.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/chat-completion.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/review-round-2.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/tool-calls.md",
+"docs/spec/2026-10-16-input-modalities.md",
+"docs/spec/2026-10-20-harden-file-intake.md",
+"docs/spec/2026-10-15-provider-native-media.md",
+"docs/spec/2026-10-01-coconot-verdict-grades.md",
+"docs/spec/2026-08-12-OME-797-unify-web-search.md",
+"docs/spec/2026-11-19-futurex-judge-temperature.md",
+"docs/spec/2026-09-11-OME-1181-model-identities.md",
+"docs/spec/2026-10-07-OME-1492-pr3-hand-built-provenance.md",
+"docs/spec/2026-10-20-image-token-accounting.md",
+"docs/spec/2026-11-18-sdk-model-inference/prd/endpoint-bridge.md",
+"docs/spec/2026-09-29-studio-models-unmock.md",
+"docs/spec/benchmark-catalog-summary/evidence/server_timings.py",
+"docs/spec/2026-11-18-sdk-model-inference/prd/model-inference.md",
+"docs/spec/2026-10-01-studio-compose-fusion-run.md",
+"docs/spec/2026-07-26-url4-cloud-model-catalog-spec.md",
+"apps/aigateway/tests/unit/openai/test_openai_route_global_cache_modifier.py",
+"apps/aigateway/tests/unit/remote_endpoint/test_policy.py",
+"apps/screamingface-engine/tests/unit/test_chat_sse_sdk.py",
+"apps/aigateway/tests/unit/test_codex_https_only_route.py",
+"apps/screamingface-studio/frontend/src/lib/model-store.test.ts",
+"apps/aigateway/tests/unit/test_chat_modality_backstop_route.py",
+"apps/scoreboard/tests/unit/test_migration_0025_score_regraded_from.py",
+"apps/screamingface-engine/tests/integration/test_chat_completions_sdk.py",
+"apps/scoreboard/tests/unit/scores/test_glm_openness.py",
+"apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s13.url4",
+"packages/screamingface/tests/data/fusion_docs/readme-528-rank-by-field.url4",
+"packages/screamingface/tests/data/fusion_docs/readme-514-ranked.url4",
+"apps/screamingface-engine/tests/unit/data/gate_contract/d5_steer_answer_cascade.url4",
+"packages/screamingface/tests/data/fusion_docs/readme-293-by-confidence-weighted.url4",
+"packages/screamingface/tests/test_report_panel.py",
+"apps/aigateway/tests/unit/antigravity/test_antigravity_parameter_projection.py",
+"apps/aigateway/tests/unit/upstream_attempts/litellm_seam.py",
+"apps/aigateway/tests/unit/codex/test_codex_auth.py",
+"apps/screamingface-engine/tests/unit/run_registry_support.py",
+"apps/scoreboard/tests/portal/board-url.test.js",
+"apps/scoreboard/tests/unit/classification/test_route_selectors.py",
+"apps/aigateway/tests/unit/openrouter/test_openrouter_standard_parameter_projection.py",
+"apps/scoreboard/tests/unit/test_leaderboard_revisions_route.py",
+"apps/aigateway/tests/unit/remote_endpoint/test_definitions.py",
+"apps/aigateway/tests/unit/codex/test_codex_live_models.py",
+"apps/screamingface-engine/tests/unit/test_chat_review2_results.py",
+"apps/screamingface-engine/tests/unit/test_terminal_error_detail.py",
+"apps/screamingface-engine/tests/unit/test_local_model_overlay.py",
+"apps/screamingface-engine/tests/unit/test_classification_world.py",
+"apps/aigateway/tests/unit/openrouter/test_openrouter_dispatch_projection.py",
+"apps/screamingface-engine/tests/unit/test_run_registry_driving.py",
+"apps/screamingface-engine/tests/unit/test_routing_dynamic_config.py",
+"apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_overlay.py",
+"apps/screamingface-engine/tests/integration/test_chat_stream_disconnect.py",
+"apps/aigateway/tests/unit/core/provider_access/test_pair_admin_mutations.py",
+"apps/aigateway/tests/integration/test_cache_snapshot_merge_same_key_postgres.py",
+"packages/screamingface/tests/e2e/fixtures/failures/judge_cutoff.tape.json",
+"packages/screamingface/tests/e2e/fixtures/failures/rate_limit_429.tape.json",
+"packages/screamingface/tests/e2e/fixtures/failures/blank_completion.tape.json",
+"apps/scoreboard/tests/fixtures/engine_catalog.json",
+"docs/spec/2026-11-18-sdk-model-inference/contracts.md",
+"docs/spec/2026-08-24-OME-971-gdpval-text-subset.md",
+"docs/spec/2026-07-21-url4-cloud.md",
+"docs/spec/2026-10-12-OME-1476-arc-agi-2.md",
+"docs/spec/2026-08-16-OME-775-flat-benchmark-registration.md",
+"docs/spec/2026-10-22-e4c-routers-cascades/prd/selectors.md",
+"docs/spec/2026-11-16-router-recipe-extension/contracts.md",
+"docs/spec/2026-08-05-OME-480-model-parameters.md",
+"apps/aigateway/tests/unit/openai/test_openai_keyed_max_tokens.py",
+"apps/aigateway/tests/unit/openai/test_openai_api_key_validation.py",
+"packages/screamingface/tests/test_model_inference_openai_dropin_limits.py",
+"docs/spec/2026-11-18-sdk-model-inference/test-plan.md",
+"apps/aigateway-ui/src/lib/aigateway/client.test.ts",
+"apps/aigateway/tests/unit/upstream_attempts/conftest.py",
+"apps/aigateway/tests/unit/core/test_model_capabilities.py",
+"apps/screamingface-engine/tests/unit/test_runner_config.py",
+"apps/screamingface-engine/tests/unit/test_chat_docs_page.py",
+"apps/aigateway/tests/unit/upstream_attempts/test_send_paths.py",
+"apps/aigateway/tests/unit/core/test_models_route_live_catalog.py",
+"apps/aigateway/tests/unit/huggingface/test_huggingface_settings.py",
+"apps/aigateway/tests/unit/core/test_modality_backstop.py",
+"apps/aigateway/tests/unit/core/test_nested_request_shape_hardening.py",
+"apps/screamingface-engine/tests/unit/inspect/test_case_sources.py",
+"packages/screamingface/tests/test_chat_completion_types.py",
+"packages/screamingface/tests/data/fusion_docs/readme-290-fixed-weights.url4",
+"packages/screamingface/tests/paid/test_signal_sources_paid.py",
+"apps/aigateway/tests/unit/huggingface/test_huggingface_logprobs_constraints.py",
+"apps/screamingface-engine/tests/unit/test_layering_chat.py",
+"apps/aigateway/tests/unit/openrouter/test_openrouter_global_cache_participation.py",
+"apps/scoreboard/tests/unit/test_credit_metadata_email_keys.py",
+"apps/screamingface-engine/tests/unit/inspect/test_judge_shape.py",
+"apps/aigateway/tests/unit/huggingface/test_api_key_validation.py",
+"apps/scoreboard/tests/unit/scores/test_schemas.py",
+"apps/scoreboard/tests/unit/scores/test_idempotency_postgres.py",
+"apps/aigateway/tests/unit/test_auth_routes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=8",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+openai&per_page=100&page=9"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 742,
+"n_paths": 742,
+"test_paths": [
+"docs/spec/2026-10-20-harden-file-intake.md",
+"docs/spec/2026-10-20-image-token-accounting.md",
+"docs/spec/2026-08-12-OME-797-unify-web-search.md",
+"docs/spec/2026-08-17-OME-849-run-cost-openrouter.md",
+"docs/spec/2026-11-16-ome-1138-leftover-profile-wording.md",
+"docs/spec/2026-10-26-openrouter-pre-output-refusal-zero.md",
+"docs/spec/2026-10-16-input-modalities.md",
+"docs/spec/2026-09-30-e4a-deterministic-combine/prd/samples.md",
+"docs/spec/2026-10-15-provider-native-media.md",
+"docs/spec/2026-08-17-OME-859-declared-model-world.md",
+"docs/spec/2026-09-29-studio-models-unmock.md",
+"docs/spec/2026-09-30-e4a-deterministic-combine/prd/rank-keep-k.md",
+"docs/spec/2026-10-21-OME-1715-e5-history-cleanup.md",
+"docs/spec/2026-10-15-community-cache.md",
+"docs/spec/2026-09-09-OME-1138-converge-connections.md",
+"docs/spec/2026-07-26-url4-cloud-model-catalog-spec.md",
+"docs/spec/2026-08-19-OME-884-openai-global-cache-projection.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/tool-calls.md",
+"apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_overlay.py",
+"apps/aigateway/tests/unit/test_config_retry.py",
+"apps/screamingface-engine/tests/unit/test_protocol.py",
+"apps/scoreboard/tests/unit/scores/test_glm_openness.py",
+"apps/aigateway/tests/unit/upstream_attempts/conftest.py",
+"apps/aigateway/tests/unit/test_model_parameters_route.py",
+"apps/aigateway/tests/unit/openrouter/projection_harness.py",
+"packages/screamingface/tests/test_answer_seed_report.py",
+"apps/aigateway/tests/unit/test_chat_split_characterization.py",
+"apps/screamingface-engine/tests/unit/test_run_cost_capture.py",
+"apps/aigateway/tests/unit/upstream_attempts/litellm_seam.py",
+"apps/aigateway/tests/unit/usage_accounting/test_value_bounds.py",
+"apps/aigateway/tests/unit/test_chat_request_cache.py",
+"packages/screamingface/tests/data/fusion_docs/readme-514-ranked.url4",
+"apps/aigateway/tests/unit/test_chat_global_cache_effective_request.py",
+"apps/aigateway/tests/unit/test_request_cache_metadata_store.py",
+"packages/screamingface/tests/test_progress.py",
+"apps/screamingface-engine/tests/unit/_fakes.py",
+"packages/screamingface/tests/data/fusion_docs/readme-528-rank-by-field.url4",
+"apps/aigateway/tests/unit/usage_accounting/test_lifespan_and_correlation.py",
+"apps/aigateway/tests/unit/test_tracing.py",
+"apps/aigateway/tests/unit/core/provider_access/test_provider_access_shims.py",
+"apps/aigateway/tests/unit/remote_endpoint/test_policy.py",
+"apps/aigateway/tests/unit/core/provider_access/test_writer_floor_refresh_revision.py",
+"packages/screamingface/tests/data/fusion_docs/readme-293-by-confidence-weighted.url4",
+"apps/aigateway/tests/unit/core/provider_access/test_writer_floor_error_marks.py",
+"apps/screamingface-engine/tests/unit/test_pre_output_refusal_pricing.py",
+"apps/aigateway/tests/unit/usage_accounting/test_openrouter_pre_output_refusal_notice.py",
+"apps/aigateway/tests/unit/test_migration_0016_forget_migration_note.py",
+"apps/scoreboard/tests/unit/classification/test_route_selectors.py",
+"apps/aigateway/tests/integration/test_tortoise_migration_smoke.py",
+"apps/aigateway/tests/unit/core/test_blob_refs.py",
+"apps/screamingface-engine/tests/unit/test_url4_executor.py",
+"apps/aigateway/tests/integration/test_migration_0016_forget_migration_note_postgres.py",
+"apps/aigateway/tests/unit/test_migration_0009_global_request_cache.py",
+"apps/aigateway/tests/unit/test_cache_entry_metadata_none_space.py",
+"apps/aigateway/tests/unit/test_community_cache_loader.py",
+"apps/screamingface-engine/tests/unit/test_attempt_observer.py",
+"apps/screamingface-engine/tests/unit/test_image_token_forwarding.py",
+"apps/aigateway/tests/unit/usage_accounting/test_render.py",
+"apps/aigateway/tests/unit/upstream_attempts/test_app_accounting_agreement.py",
+"apps/screamingface-engine/tests/unit/test_candidate_input.py",
+"apps/screamingface-engine/tests/unit/test_run_path_fixes.py",
+"apps/aigateway/tests/unit/test_chat_modality_backstop_route.py",
+"apps/aigateway/tests/unit/test_global_cache_registry_conformance.py",
+"apps/screamingface-engine/tests/unit/test_classification_world.py",
+"apps/aigateway/tests/unit/remote_endpoint/test_definitions.py",
+"apps/screamingface-engine/tests/unit/test_cache_readback.py",
+"apps/aigateway/tests/unit/openrouter/test_operational_outcome_routes.py",
+"apps/aigateway/tests/unit/core/provider_access/test_compatibility_paths_retired.py",
+"apps/screamingface-engine/tests/unit/test_runner_io_concurrency.py",
+"apps/screamingface-engine/tests/unit/test_answer_seed_threading.py",
+"apps/aigateway/tests/unit/openrouter/test_openrouter_routing_policy.py",
+"apps/aigateway/tests/unit/core/provider_access/test_pair_admin_mutations.py",
+"apps/aigateway/tests/unit/core/provider_access/test_connection_backed_native_routes.py",
+"apps/aigateway/tests/unit/openrouter/test_openrouter_standard_parameter_projection.py",
+"docs/spec/2026-07-21-url4-cloud.md",
+"docs/spec/2026-09-12-answer-seeds-spec.md",
+"docs/spec/2026-10-29-ome-1138-closeout.md",
+"docs/spec/2026-10-12-OME-1476-arc-agi-2.md",
+"docs/spec/2026-10-29-local-engine-effective-row.md",
+"docs/spec/2026-10-16-OME-1535-file-input-execution.md",
+"docs/spec/2026-11-23-gateway-code-provenance.md",
+"docs/spec/2026-10-19-OME-1642-all-case-denominator.md",
+"docs/spec/2026-08-11-OME-777-cacheable-web-search.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/00-overview.md",
+"docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/chat-completion.md",
+"apps/aigateway/tests/unit/anthropic/test_anthropic_system_media.py",
+"apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_projection.py",
+"apps/aigateway/tests/unit/anthropic/test_anthropic_dispatch_composition.py",
+"apps/aigateway/tests/unit/anthropic/test_api_key_validation.py",
+"packages/url4/tests/unit/test_usage_cost_fields.py",
+"packages/screamingface/tests/test_connections.py",
+"apps/aigateway/tests/unit/core/test_model_capabilities.py",
+"apps/aigateway/tests/unit/test_api_key_connection_races.py",
+"apps/aigateway/tests/unit/test_credential_strategy_cache.py",
+"apps/aigateway/tests/unit/test_api_key_validation_routes.py",
+"apps/aigateway/tests/unit/upstream_attempts/test_send_paths.py",
+"apps/aigateway/tests/unit/test_chat_global_cache_key_parity.py",
+"packages/url4/tests/unit/test_usage_response_model.py",
+"apps/aigateway/tests/unit/test_chat_profile_default_validation.py",
+"apps/aigateway/tests/unit/core/test_auth_applicability_contract.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+anthropic&per_page=100&page=8"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"docs/spec/2026-11-18-sdk-model-inference/prd/endpoint-bridge.md",
+"docs/spec/2026-11-18-sdk-model-inference/00-overview.md"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AScreamingFace%2Fscreamingface+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "docs/spec/2026-08-17-OME-864-direct-openai-provider.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-17-OME-864-direct-openai-provider.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-19-OME-884-openai-global-cache-projection.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-19-OME-884-openai-global-cache-projection.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/00-overview.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/00-overview.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/docs.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/docs.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/streaming.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/streaming.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/erd.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/erd.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/contracts.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/contracts.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/chat-completion.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/chat-completion.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/review-round-2.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/review-round-2.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/tool-calls.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/prd/tool-calls.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-16-input-modalities.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-16-input-modalities.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-20-harden-file-intake.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-20-harden-file-intake.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-15-provider-native-media.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-15-provider-native-media.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-01-coconot-verdict-grades.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-01-coconot-verdict-grades.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-12-OME-797-unify-web-search.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-12-OME-797-unify-web-search.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-19-futurex-judge-temperature.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-19-futurex-judge-temperature.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-09-11-OME-1181-model-identities.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-09-11-OME-1181-model-identities.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-07-OME-1492-pr3-hand-built-provenance.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-07-OME-1492-pr3-hand-built-provenance.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-20-image-token-accounting.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-20-image-token-accounting.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-18-sdk-model-inference/prd/endpoint-bridge.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-18-sdk-model-inference/prd/endpoint-bridge.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-09-29-studio-models-unmock.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-09-29-studio-models-unmock.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/benchmark-catalog-summary/evidence/server_timings.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/benchmark-catalog-summary/evidence/server_timings.py"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-18-sdk-model-inference/prd/model-inference.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-18-sdk-model-inference/prd/model-inference.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-01-studio-compose-fusion-run.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-01-studio-compose-fusion-run.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-07-26-url4-cloud-model-catalog-spec.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-07-26-url4-cloud-model-catalog-spec.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_route_global_cache_modifier.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_route_global_cache_modifier.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/remote_endpoint/test_policy.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/remote_endpoint/test_policy.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_sse_sdk.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_sse_sdk.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_codex_https_only_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_codex_https_only_route.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-studio/frontend/src/lib/model-store.test.ts",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-studio/frontend/src/lib/model-store.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_chat_modality_backstop_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_chat_modality_backstop_route.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_migration_0025_score_regraded_from.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_migration_0025_score_regraded_from.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/integration/test_chat_completions_sdk.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/integration/test_chat_completions_sdk.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/scores/test_glm_openness.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/scores/test_glm_openness.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s13.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s13.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-528-rank-by-field.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-528-rank-by-field.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-514-ranked.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-514-ranked.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/gate_contract/d5_steer_answer_cascade.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/gate_contract/d5_steer_answer_cascade.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-293-by-confidence-weighted.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-293-by-confidence-weighted.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_report_panel.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_report_panel.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/antigravity/test_antigravity_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/antigravity/test_antigravity_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/litellm_seam.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/litellm_seam.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/codex/test_codex_auth.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/codex/test_codex_auth.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/run_registry_support.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/run_registry_support.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/board-url.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/board-url.test.js"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/classification/test_route_selectors.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/classification/test_route_selectors.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_standard_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_standard_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_leaderboard_revisions_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_leaderboard_revisions_route.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/remote_endpoint/test_definitions.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/remote_endpoint/test_definitions.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/codex/test_codex_live_models.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/codex/test_codex_live_models.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_review2_results.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_review2_results.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_terminal_error_detail.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_terminal_error_detail.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_local_model_overlay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_local_model_overlay.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_classification_world.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_classification_world.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_dispatch_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_dispatch_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_run_registry_driving.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_run_registry_driving.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_routing_dynamic_config.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_routing_dynamic_config.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_overlay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_overlay.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/integration/test_chat_stream_disconnect.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/integration/test_chat_stream_disconnect.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/provider_access/test_pair_admin_mutations.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/provider_access/test_pair_admin_mutations.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/integration/test_cache_snapshot_merge_same_key_postgres.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/integration/test_cache_snapshot_merge_same_key_postgres.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/fixtures/failures/judge_cutoff.tape.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/fixtures/failures/judge_cutoff.tape.json"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/fixtures/failures/rate_limit_429.tape.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/fixtures/failures/rate_limit_429.tape.json"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/fixtures/failures/blank_completion.tape.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/fixtures/failures/blank_completion.tape.json"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/fixtures/engine_catalog.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/fixtures/engine_catalog.json"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-18-sdk-model-inference/contracts.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-18-sdk-model-inference/contracts.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-24-OME-971-gdpval-text-subset.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-24-OME-971-gdpval-text-subset.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-07-21-url4-cloud.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-07-21-url4-cloud.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-12-OME-1476-arc-agi-2.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-12-OME-1476-arc-agi-2.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-16-OME-775-flat-benchmark-registration.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-16-OME-775-flat-benchmark-registration.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-22-e4c-routers-cascades/prd/selectors.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-22-e4c-routers-cascades/prd/selectors.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-16-router-recipe-extension/contracts.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-16-router-recipe-extension/contracts.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-05-OME-480-model-parameters.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-05-OME-480-model-parameters.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_keyed_max_tokens.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_keyed_max_tokens.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_api_key_validation.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_api_key_validation.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_openai_dropin_limits.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_openai_dropin_limits.py"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-18-sdk-model-inference/test-plan.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-18-sdk-model-inference/test-plan.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway-ui/src/lib/aigateway/client.test.ts",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway-ui/src/lib/aigateway/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/conftest.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/conftest.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_model_capabilities.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_model_capabilities.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_runner_config.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_runner_config.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_docs_page.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_docs_page.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/test_send_paths.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/test_send_paths.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_models_route_live_catalog.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_models_route_live_catalog.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_settings.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_settings.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_modality_backstop.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_modality_backstop.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_nested_request_shape_hardening.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_nested_request_shape_hardening.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_case_sources.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_case_sources.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_chat_completion_types.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_chat_completion_types.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-290-fixed-weights.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-290-fixed-weights.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/paid/test_signal_sources_paid.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/paid/test_signal_sources_paid.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_logprobs_constraints.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_logprobs_constraints.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_layering_chat.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_layering_chat.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_global_cache_participation.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_global_cache_participation.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_credit_metadata_email_keys.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_credit_metadata_email_keys.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_judge_shape.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_judge_shape.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_api_key_validation.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_api_key_validation.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/scores/test_schemas.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/scores/test_schemas.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/scores/test_idempotency_postgres.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/scores/test_idempotency_postgres.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_auth_routes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_auth_routes.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-397-judge-weighted-block.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-397-judge-weighted-block.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/workbench/test_image_url4.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/workbench/test_image_url4.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/live/test_provider_matrix.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/live/test_provider_matrix.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/anthropic/test_anthropic_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_pinned_cache_same_owner_race.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_pinned_cache_same_owner_race.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/codex/test_codex_refusal_provenance.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/codex/test_codex_refusal_provenance.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_retire_benchmark.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_retire_benchmark.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_discovery_parsers.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_discovery_parsers.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_backend_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_backend_route.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_publication_classifier_review.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_publication_classifier_review.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/test_correlation_chain.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/test_correlation_chain.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_credit_metadata_review_round1.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_credit_metadata_review_round1.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_local_task_air_bench.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_local_task_air_bench.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_local_task_healthbench_scoring.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_local_task_healthbench_scoring.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/public_surface_snapshot.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/public_surface_snapshot.json"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/fixtures/candidate_runs/capture.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/fixtures/candidate_runs/capture.json"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/fixtures/draco_reference_cases.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/fixtures/draco_reference_cases.json"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-09-12-answer-seeds-spec.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-09-12-answer-seeds-spec.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-08-17-OME-859-declared-model-world.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-08-17-OME-859-declared-model-world.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-29-ome-1138-closeout.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-29-ome-1138-closeout.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-16-OME-1535-file-input-execution.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-16-OME-1535-file-input-execution.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-16-router-recipe-extension/contracts-replay.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-16-router-recipe-extension/contracts-replay.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_dispatch.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_dispatch.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_persistence.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_persistence.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/conftest.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/conftest.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_openai_shape.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_openai_shape.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/ambient_state.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/ambient_state.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_recipes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_recipes.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/_fusion_doc_examples.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/_fusion_doc_examples.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/live/test_local_provider_live.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/live/test_local_provider_live.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_main.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_main.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/classification/test_openness.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/classification/test_openness.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_model_registry.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_model_registry.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_live_models_port.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_live_models_port.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_export_private_submissions.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_export_private_submissions.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_fetch_pins.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_fetch_pins.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_chat_remote_media_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_chat_remote_media_route.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/test_app_placement.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/test_app_placement.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_runs_wire_p2.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_runs_wire_p2.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_review2_ci_paths.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_review2_ci_paths.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_docs_snippets.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_docs_snippets.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_candidate_model_route_planning.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_candidate_model_route_planning.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_executable_model_routes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_executable_model_routes.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/ollama/test_ollama_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/ollama/test_ollama_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_docs_max_retries.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_docs_max_retries.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-fusions-24-synth.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-fusions-24-synth.url4"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_migration_0026_score_graded_questions.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_migration_0026_score_graded_questions.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_judge_param_support.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_judge_param_support.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-index-27-overview.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-index-27-overview.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s14.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s14.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-158-samples-vote.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-158-samples-vote.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_runner_result_sink.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_runner_result_sink.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-424-cheapest-block.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-424-cheapest-block.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_model_seeds.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_model_seeds.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_score_paper_url.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_score_paper_url.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_review2_openapi_followup.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_review2_openapi_followup.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-428-merged.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-428-merged.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/test_harness_contracts.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/test_harness_contracts.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_declared_models_match_aigateway.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_declared_models_match_aigateway.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_sse.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_sse.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_public_score_read.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_public_score_read.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/test_failures.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/test_failures.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_native_media_adapters.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_native_media_adapters.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/harness/fake_gateway.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/harness/fake_gateway.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_review2_openapi.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_review2_openapi.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/gemini/test_gemini_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/gemini/test_gemini_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_credit_metadata_review_round2.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_credit_metadata_review_round2.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_global_cache_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_global_cache_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_provider_error_body_and_status.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_provider_error_body_and_status.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_routing_policy_wire.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_routing_policy_wire.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/remote_endpoint/test_app_classification.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/remote_endpoint/test_app_classification.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_local_task_futurex_past.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_local_task_futurex_past.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/integration/test_cache_snapshot_entry_metadata_postgres.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/integration/test_cache_snapshot_entry_metadata_postgres.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/router_record_cases.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/router_record_cases.json"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/fixtures/replay_reference_twins/twins.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/fixtures/replay_reference_twins/twins.json"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-18-sdk-model-inference/00-overview.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-18-sdk-model-inference/00-overview.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-09-10-OME-1177-litellm-callback-fields.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-09-10-OME-1177-litellm-callback-fields.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-04-byom-routing-pilot.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-04-byom-routing-pilot.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-15-e4b-signal-sources/contracts.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-15-e4b-signal-sources/contracts.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-09-30-OME-1273-task-replay-import.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-09-30-OME-1273-task-replay-import.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-22-e4c-routers-cascades/prd/guards.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-22-e4c-routers-cascades/prd/guards.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/live/test_openai_live.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/live/test_openai_live.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_provider.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_provider.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_gateway_acceptance.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_gateway_acceptance.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/__init__.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/__init__.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/dispatch_harness.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/dispatch_harness.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_route_global_cache_key_material.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_route_global_cache_key_material.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_errors.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_errors.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_codex_namespace_guard.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_codex_namespace_guard.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/test_app_replay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/test_app_replay.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_docs_max_retries.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_docs_max_retries.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/integration/test_chat_tools_sdk.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/integration/test_chat_tools_sdk.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_docs_candidate_url4.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_docs_candidate_url4.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_completions_openapi.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_completions_openapi.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_declared_input_modalities_boundaries.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_declared_input_modalities_boundaries.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_signal_recipes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_signal_recipes.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-studio/frontend/src/lib/provider-presentation.test.ts",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-studio/frontend/src/lib/provider-presentation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-fusions-36-nested.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-fusions-36-nested.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_media_intake.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_media_intake.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s15.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s15.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-57-frontier-pair.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-57-frontier-pair.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s16.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s16.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_recipe_check.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_recipe_check.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-304-by-cost-block.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-304-by-cost-block.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_parameter_overlay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_parameter_overlay.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway-ui/src/app/accounts/[id]/detail.test.tsx",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway-ui/src/app/accounts/[id]/detail.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-418-pick-confidence.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-418-pick-confidence.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_dispatch_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_dispatch_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_publication_review.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_publication_review.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_frozen_copy_replay_reference.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_frozen_copy_replay_reference.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_migration_0008_visibility.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_migration_0008_visibility.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/anthropic/test_anthropic_standard_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/anthropic/test_anthropic_standard_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_call_parts.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_call_parts.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_codex_plan_unsupported.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_codex_plan_unsupported.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_openrouter_parameter_overlay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_openrouter_parameter_overlay.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/graded-note.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/graded-note.test.js"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_panels_opt_out_of_maths.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_panels_opt_out_of_maths.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_engine_contract.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_engine_contract.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_score_metadata_patch.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_score_metadata_patch.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/test_replay_plumbing.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/test_replay_plumbing.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_runtime_guard.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_runtime_guard.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_multiple_authors.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_multiple_authors.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/_chat_app.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/_chat_app.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_leaderboard_routes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_leaderboard_routes.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_scores_routes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_scores_routes.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/benchmark-chart-isolation.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/benchmark-chart-isolation.test.js"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_unreadable_served_costs.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_unreadable_served_costs.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/external-results.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/external-results.test.js"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/provider_access/test_effective_connection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/provider_access/test_effective_connection.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_chat_media_admission_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_chat_media_admission_route.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_score_credit_metadata.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_score_credit_metadata.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/local_provider/test_dispatch.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/local_provider/test_dispatch.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/codex/test_codex_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/codex/test_codex_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/usage_accounting/test_handler.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/usage_accounting/test_handler.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/workbench/build_notebooks.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/workbench/build_notebooks.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/integration/test_cache_snapshot_upload_postgres.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/integration/test_cache_snapshot_upload_postgres.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_attachment_parts.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_attachment_parts.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/gemini/test_gemini_dispatch_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/gemini/test_gemini_dispatch_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_capture.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_capture.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_inspect_frontierscience_benchmark.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_inspect_frontierscience_benchmark.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/remote_endpoint/test_classification_definitions.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/remote_endpoint/test_classification_definitions.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_judged_benchmark_assembly.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_judged_benchmark_assembly.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_completions_boundary.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_completions_boundary.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/inspect/test_local_task_frames.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/inspect/test_local_task_frames.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/e2e/fixtures/snapshots/synthetic.tape.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/e2e/fixtures/snapshots/synthetic.tape.json"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/surface_parity.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/surface_parity.json"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/fixtures/candidate_runs/cache_hit.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/fixtures/candidate_runs/cache_hit.json"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/fixtures/gateway_error_codes/codes.json",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/fixtures/gateway_error_codes/codes.json"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-10-16-OME-1499-local-model-fusion.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-10-16-OME-1499-local-model-fusion.md"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-11-attachment-blob-refs.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-11-attachment-blob-refs.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_runtime_guard.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_runtime_guard.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_dispatch_wire.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_dispatch_wire.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openai/test_openai_runtime_modifier.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openai/test_openai_runtime_modifier.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_model_inference_openai_dropin.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_model_inference_openai_dropin.py"
+},
+{
+"term": "openai",
+"path": "docs/spec/2026-11-17-engine-openai-chat-endpoint/test-plan.md",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/docs/spec/2026-11-17-engine-openai-chat-endpoint/test-plan.md"
+},
+{
+"term": "openai",
+"path": "apps/aigateway-ui/src/app/actions.test.ts",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway-ui/src/app/actions.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_live_models_parse.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_live_models_parse.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_wire.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_wire.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_legacy_profile_routes_retired.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_legacy_profile_routes_retired.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_web_search_routing.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_web_search_routing.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_dispatch.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_dispatch.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_e4c_docs_recipes_run.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_e4c_docs_recipes_run.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_e4c_docs_fixtures.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_e4c_docs_fixtures.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-529-joined.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-529-joined.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/upstream_attempts/test_plugin_transports.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/upstream_attempts/test_plugin_transports.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-260-by-vote.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-260-by-vote.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway-ui/src/components/ui.test.tsx",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway-ui/src/components/ui.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_request_body_release.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_request_body_release.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-fusions-17-pair.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-fusions-17-pair.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-first-fusion-15.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-first-fusion-15.url4"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s12.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/data/combine_contract/recipe_s12.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/docs-quickstart-233-trio.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/docs-quickstart-233-trio.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-339-by-label.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-339-by-label.url4"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/huggingface/test_huggingface_parameter_projection.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/huggingface/test_huggingface_parameter_projection.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_executable_catalog_route_encoding.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_executable_catalog_route_encoding.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-134-constraint-aware.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-134-constraint-aware.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/data/fusion_docs/readme-345-by-scores.url4",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/data/fusion_docs/readme-345-by-scores.url4"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_surface_parity.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_surface_parity.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_provider_media_refusal.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_provider_media_refusal.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/codex/test_codex_error_relay.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/codex/test_codex_error_relay.py"
+},
+{
+"term": "openai",
+"path": "packages/screamingface/tests/test_catalog_discovery.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/packages/screamingface/tests/test_catalog_discovery.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/usage_accounting/test_classify.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/usage_accounting/test_classify.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_provider_error_text.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_provider_error_text.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_frontier_route.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_frontier_route.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/reproduce-button.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/reproduce-button.test.js"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/remote_endpoint/test_composition.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/remote_endpoint/test_composition.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/test_submit_claims_copy.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/test_submit_claims_copy.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_chat_cache_write_eligibility.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_chat_cache_write_eligibility.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/integration/test_cache_snapshot_export_postgres.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/integration/test_cache_snapshot_export_postgres.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_routing_config.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_routing_config.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/unit/scores/test_frontier_openness.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/unit/scores/test_frontier_openness.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/core/test_provider_contract_conformance.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/core/test_provider_contract_conformance.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_chat_completions_run.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_chat_completions_run.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_aigateway_connector.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_aigateway_connector.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/openrouter/test_chat_debug_control_strip.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/openrouter/test_chat_debug_control_strip.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_model_parameters_proxy.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_model_parameters_proxy.py"
+},
+{
+"term": "openai",
+"path": "apps/screamingface-engine/tests/unit/test_catalog_traceparent.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/screamingface-engine/tests/unit/test_catalog_traceparent.py"
+},
+{
+"term": "openai",
+"path": "apps/aigateway/tests/unit/test_oauth_connections_routes.py",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/aigateway/tests/unit/test_oauth_connections_routes.py"
+},
+{
+"term": "openai",
+"path": "apps/scoreboard/tests/portal/benchmark-revision-switch.test.js",
+"url": "https://raw.githubusercontent.com/ScreamingFace/screamingface/ef11678cb4e1c3e319e369ae4d14d0501583b938/apps/scoreboard/tests/portal/benchmark-revision-switch.test.js"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T22:39:38Z"
+}
