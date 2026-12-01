@@ -508,8 +508,78 @@
     "toolchain": {
      "node": "v22.23.5"
     }
+   },
+   {
+    "attempt": 4,
+    "commands": {
+     "noiso-d0": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "noiso-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d0": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs"
+    },
+    "commit": "c3fd74317bbf20c9e2e150b408910d1bf826b884",
+    "detail": {
+     "expected": "amendment A1 (coordinator, 2026-12-01): removable(1000) - removable(0) = 4.0 s (3.6-4.4)",
+     "isolated_walls_d0": [
+      1.4557603429999944,
+      1.4053535989999943,
+      1.4084534450000064
+     ],
+     "isolated_walls_d1000": [
+      7.684980292000006,
+      6.478041813999994,
+      6.379174718000002
+     ],
+     "noiso_walls_d0": [
+      0.6528279970000028,
+      0.7034258929999879,
+      0.7036447799999905
+     ],
+     "noiso_walls_d1000": [
+      1.7076014499999985,
+      1.8087657020000023,
+      1.7579127019999987
+     ],
+     "removable_d0": 0.7050275520000184,
+     "removable_d1000": 4.720129111999995,
+     "removable_delta": 4.015101559999977
+    },
+    "exits": {
+     "noiso-d0": [
+      0,
+      0,
+      0
+     ],
+     "noiso-d1000": [
+      0,
+      0,
+      0
+     ],
+     "serial-d0": [
+      0,
+      0,
+      0
+     ],
+     "serial-d1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "bc598c49-7434-492e-8a4d-998fe6f99958",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473216,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "3.2.7",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
    }
   ],
-  "pass": false
+  "pass": true
  }
 }

@@ -1,8 +1,6 @@
-# Fixtures: 4 of 5 PASS
+# Fixtures: 5 of 5 PASS
 
 All values MEASURED with the harness of `claude/light-measure` (engine not used); medians of 3 runs; each fixture ran through `measure.py` (`test_command_run`, the same pinned-command, reporter and phase path as an app). Raw run files: `fixtures/runs/<F>/attempt-<n>/`; summary: `fixtures/results.json`.
-
-Note on the `commit` field: it reads `028dfbf6` (the branch base) because the harness was not committed yet when the fixtures ran; the measured code is the harness first committed on `claude/light-measure`. Between attempt 1 of F1-F5 and attempts 2-3 of F5, `measure.py` gained the app orchestration and the fixture report; the fixture path (`test_command_run`, `pinned`, `parse_*`, the reporters) did not change.
 
 ## Environment checks (Part 1, addendum 8)
 
@@ -11,13 +9,17 @@ Note on the `commit` field: it reads `028dfbf6` (the branch base) because the ha
 - Local Postgres binaries present: `/usr/lib/postgresql/16/bin` (initdb, ...). `apt-cache policy` candidates: `postgresql-16` 16.15-0ubuntu0.24.04.1 only; `postgresql-14/15/17`, `postgresql-16-postgis-3`, `postgresql-16-pgvector` have no candidate (apt.postgresql.org is not configured).
 - Field names verified against the installed runners: Vitest 3.2.7 `ModuleDiagnostic` = environmentSetupDuration, prepareDuration, collectDuration, setupDuration, duration (mapping in `vitest_reporter.mjs`); Jest 30.5.2 perfStats = start, end, runtime, loadTestEnvironmentStart/End, setupFilesStart/End, setupAfterEnvStart/End; `runtime` = end - start, where start is taken after the environment is loaded and before setupFiles, so runtime covers setupFiles and setupAfterEnv (not environment load); jest-circus 30 does not time beforeAll/afterAll, and assertion durations include beforeEach/afterEach. xdist 3.8.0 hook `pytest_xdist_node_collection_finished(node, ids)` exists (`xdist/newhooks.py:89`).
 
-## F5 diagnosis (no harness defect found; method, tolerance and expected value unchanged)
+## F5: amendment A1 (coordinator, 2026-12-01)
 
-The per-file attribution is as designed: collectDuration is ~1.01 s in each of the 5 isolated files and in only the first `--no-isolate` file (the other four: 4-8 ms). The removable wall also contains the per-file worker start of isolation (Vitest 3 default `forks` pool), which `--no-isolate` removes too. Diagnostic run (not an attempt, same commands, LM_DELAY_MS=0): isolated walls 1.255 / 1.355 / 1.204 s (median 1.255), no-isolate 0.703 / 0.653 / 0.703 s (median 0.703): 0.55 s of the removable is not import time. Attempts 2 and 3 were re-runs without a harness change, because no defect was found. Doubt sent to the coordinator; until answered, every Vitest s3 is UNKNOWN "fixture F5 FAIL" (Part 1 step 4).
+The coordinator answered the F5 doubt with reading (b), recorded as eng review / spec amendment A1: F5 is checked as a difference of medians with and without the delay, removable(LM_DELAY_MS=1000) minus removable(LM_DELAY_MS=0), each the median of 3 isolated vs 3 `--no-isolate` runs; expected 4.0 s, tolerance 3.6-4.4 s. The Vitest s3 formula for apps does not change (isolated wall minus no-isolate wall). Attempt 4 applies A1: removable(1000) 4.720 s - removable(0) 0.705 s = 4.015 s, PASS. Attempt 4 ran on a later boot (the container was restarted between Part 1 and the answer); every value of one attempt comes from one boot. Attempts 1-3 below are kept as they ran (FAIL under the original check).
+
+## F5 diagnosis of attempts 1-3 (no harness defect found; method, tolerance and expected value unchanged)
+
+The per-file attribution is as designed: collectDuration is ~1.01 s in each of the 5 isolated files and in only the first `--no-isolate` file (the other four: 4-8 ms). The removable wall also contains the per-file worker start of isolation (Vitest 3 default `forks` pool), which `--no-isolate` removes too. Diagnostic run (not an attempt, same commands, LM_DELAY_MS=0): isolated walls 1.255 / 1.355 / 1.204 s (median 1.255), no-isolate 0.703 / 0.653 / 0.703 s (median 0.703): 0.55 s of the removable is not import time. Attempts 2 and 3 were re-runs without a harness change, because no defect was found. Doubt sent to the coordinator; answered by amendment A1 above.
 
 ## Unit tests
 
-`python3 -m pytest harness/light_measure/test_light_measure.py -q` -> `1 failed, 12 passed`, exit 1; the failure is `test_fixture_acceptance` on F5 (the read-back of this file's results); the 12 formula / table tests pass.
+`python3 -m pytest harness/light_measure/test_light_measure.py -q` (after amendment A1) -> `13 passed in 0.04s`, exit 0 (12 formula/table tests + the fixture acceptance read-back).
 
 
 ## F1: PASS (1 attempt(s))
@@ -284,7 +286,7 @@ The per-file attribution is as designed: collectDuration is ~1.01 s in each of t
 }
 ```
 
-## F5: FAIL (3 attempt(s))
+## F5: PASS (4 attempt(s))
 
 ### attempt 1: FAIL
 
@@ -358,6 +360,45 @@ The per-file attribution is as designed: collectDuration is ~1.01 s in each of t
   1.7068811660000165
  ],
  "removable_median": 4.717404524000017
+}
+```
+
+### attempt 4: PASS
+
+- machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, MemTotal 16473216 kB, host vm, boot bc598c49-7434-492e-8a4d-998fe6f99958; commit c3fd74317bbf; engine not used
+- tool versions: runner 3.2.7, toolchain {"node": "v22.23.5"}
+- command `noiso-d0` (env LM_DELAY_MS per tag): `/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs`; exits [0, 0, 0]
+- command `noiso-d1000` (env LM_DELAY_MS per tag): `/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs`; exits [0, 0, 0]
+- command `serial-d0` (env LM_DELAY_MS per tag): `/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs`; exits [0, 0, 0]
+- command `serial-d1000` (env LM_DELAY_MS per tag): `/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs`; exits [0, 0, 0]
+- expected / tolerance: amendment A1 (coordinator, 2026-12-01): removable(1000) - removable(0) = 4.0 s (3.6-4.4)
+- values:
+
+```json
+{
+ "isolated_walls_d0": [
+  1.4557603429999944,
+  1.4053535989999943,
+  1.4084534450000064
+ ],
+ "isolated_walls_d1000": [
+  7.684980292000006,
+  6.478041813999994,
+  6.379174718000002
+ ],
+ "noiso_walls_d0": [
+  0.6528279970000028,
+  0.7034258929999879,
+  0.7036447799999905
+ ],
+ "noiso_walls_d1000": [
+  1.7076014499999985,
+  1.8087657020000023,
+  1.7579127019999987
+ ],
+ "removable_d0": 0.7050275520000184,
+ "removable_d1000": 4.720129111999995,
+ "removable_delta": 4.015101559999977
 }
 ```
 

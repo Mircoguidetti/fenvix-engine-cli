@@ -385,7 +385,8 @@ def fixture_runs(name):
         "F2": [("serial", 0), ("serial", 2000)],
         "F3": [("serial", 0), ("serial", 2000)],
         "F4": [("trunc", 0), ("trunc", 2000), ("collect", 0), ("collect", 2000)],
-        "F5": [("serial", 1000), ("noiso", 1000)],
+        # amendment A1 (coordinator, 2026-12-01): F5 is a difference of medians with and without the delay
+        "F5": [("serial", 1000), ("noiso", 1000), ("serial", 0), ("noiso", 0)],
     }[name]
 
 
@@ -465,11 +466,18 @@ def check_fixture(name, recs):
                     "trunc_exits": [r["exit"] for r in recs["trunc-d2000"] + recs["trunc-d0"]],
                     "expected": "T_last grows by 1.8-2.2 s (not 8 s); 0 < removable_wall < 2.0 s"}
     if name == "F5":
+        # amendment A1 (coordinator, 2026-12-01): removable(delay 1000) - removable(delay 0), each a difference of
+        # medians of 3 isolated vs 3 --no-isolate runs; expected 4.0 s, tolerance 3.6-4.4 s
         iso = [r["test_wall_s"] for r in recs["serial-d1000"]]
         no = [r["test_wall_s"] for r in recs["noiso-d1000"]]
-        rem = M(iso) - M(no)
-        return 3.6 <= rem <= 4.4, {"isolated_walls": iso, "noiso_walls": no, "removable_median": rem,
-                                   "expected": "Vitest removable = 4.0 s (3.6-4.4)"}
+        iso0 = [r["test_wall_s"] for r in recs["serial-d0"]]
+        no0 = [r["test_wall_s"] for r in recs["noiso-d0"]]
+        rem1, rem0 = M(iso) - M(no), M(iso0) - M(no0)
+        d = rem1 - rem0
+        return 3.6 <= d <= 4.4, {"isolated_walls_d1000": iso, "noiso_walls_d1000": no, "removable_d1000": rem1,
+                                 "isolated_walls_d0": iso0, "noiso_walls_d0": no0, "removable_d0": rem0,
+                                 "removable_delta": d,
+                                 "expected": "amendment A1 (coordinator, 2026-12-01): removable(1000) - removable(0) = 4.0 s (3.6-4.4)"}
     raise ValueError(name)
 
 
