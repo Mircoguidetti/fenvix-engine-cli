@@ -768,6 +768,7 @@ def evaluate():
                 row["event"] += " (some runs: base unverified (fork PR))"
             e2 = runs.get("e2e") or {}
             if e2.get("n"):
+                row["e2e_sum_min"], row["e2e_wall_min"] = e2["sum_min"], e2["wall_min"]
                 row["e2e_min"] = (f"DECLARED job sum {e2['sum_min']} min, wall {e2['wall_min']} min "
                                   f"(median of {e2['n']} runs, up to {e2['jobs']} jobs; {','.join(e2['conclusions'])})")
             elif e2:
