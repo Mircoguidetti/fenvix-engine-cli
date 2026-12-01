@@ -1,0 +1,84 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+filename%3Adb-contract.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 16,
+"n_paths": 16,
+"test_paths": [
+"tests/shadow-hardening/public-coverage.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 15,
+"n_paths": 15,
+"test_paths": [
+"src/lib/wolfpack-assistant/intent-mapper/__tests__/llm-tiebreaker.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Athe-wolfpack-agency%2Fwolfpack-auto+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/shadow-hardening/public-coverage.spec.ts",
+"url": "https://raw.githubusercontent.com/the-wolfpack-agency/wolfpack-auto/9c0afbb2b5a6de44b80bc3aa4b0a42f1b9189a7c/tests/shadow-hardening/public-coverage.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "src/lib/wolfpack-assistant/intent-mapper/__tests__/llm-tiebreaker.test.ts",
+"url": "https://raw.githubusercontent.com/the-wolfpack-agency/wolfpack-auto/9c0afbb2b5a6de44b80bc3aa4b0a42f1b9189a7c/src/lib/wolfpack-assistant/intent-mapper/__tests__/llm-tiebreaker.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T08:54:22Z"
+}
