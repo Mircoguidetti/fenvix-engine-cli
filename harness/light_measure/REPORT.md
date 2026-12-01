@@ -1,4 +1,4 @@
-DONE: 2 measured, 0 failed of 3 apps
+DONE: 3 measured, 0 failed of 3 apps
 
 # light-measure report
 
@@ -69,6 +69,23 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 234.847 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
 
+### langwatch__langwatch
+
+- **app:** `langwatch/langwatch@68899439176f`
+- **runner and version:** pytest 9.1.1
+- **files and tests (serial median run):** files -; tests 972: passed 970 / failed 2 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit a4f9adbb62a1, engine not used)
+- **GitHub duration:** 705.00 s DECLARED (n=3, runs 46589398155, 46568142036, 46468544215 (11.75 min)); runner UNKNOWN (UNKNOWN vCPU)
+- **G used:** 705.00 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 10.86 | 2 prepare 0.00 | 3 runner start-up 34.40 | 4 per-file setup 13.10 | 5 test bodies 124.24 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit a4f9adbb62a1, engine not used)
+- **phase 3 sub-columns (s):** start-up 27.44 | in-runner DB setup 0 | session fixtures 0.05 | rest 6.74
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** none
+- **s3 (Python):** 0.085 MEASURED [7.815 / 92.381]; T_last 21.37 s, T_single 13.56 s (serial launch-to-collection 27.44 s), removable_wall 7.815 MEASURED [21.374 - 13.559], W 92.381 MEASURED [median par test-command wall]; par rule: ok
+- **core-seconds (Python, ESTIMATED):** 40.676 ESTIMATED [(4 - 1) x 13.559]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 6.829 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 7.328 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 12.092 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
+
 ### Values the gate will use (listing only, no outcome)
 
 **node_test**
@@ -84,8 +101,9 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | app | s3 | R0 | R3 | notes |
 |---|---|---|---|---|
 | Sefaria__Sefaria-Project | 0.011 MEASURED [11.666 / 1045.005] | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| langwatch__langwatch | 0.085 MEASURED [7.815 / 92.381] | 6.829 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 7.328 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
+counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
 
 <!-- table:end -->
 
