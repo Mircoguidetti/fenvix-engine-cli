@@ -1,3 +1,62 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint\\ \\&\\ PostgreSQL\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build, Lint & PostgreSQL Tests",
+   "postgres": "https://raw.githubusercontent.com/se3003-team-rezervation/reservation-system-app/76c11837a1ea4dcd1aef077ccd7af9b9e17867bd/.github/workflows/ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/se3003-team-rezervation/reservation-system-app/76c11837a1ea4dcd1aef077ccd7af9b9e17867bd/.github/workflows/ci.yml#L52 step: npm test",
+     "https://raw.githubusercontent.com/se3003-team-rezervation/reservation-system-app/76c11837a1ea4dcd1aef077ccd7af9b9e17867bd/package.json#L10 test: node --test --experimental-strip-types tests/**/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/dormdine_test",
+    "DORMDINE_STORAGE": "postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/dormdine_test",
+    "DORMDINE_STORAGE": "postgres"
+   },
+   "regex": "Build,\\ Lint\\ \\&\\ PostgreSQL\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/se3003-team-rezervation/reservation-system-app/76c11837a1ea4dcd1aef077ccd7af9b9e17867bd/package.json#L10"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

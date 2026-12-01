@@ -1,0 +1,446 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 25,
+"n_paths": 25,
+"test_paths": [
+"services/rag/tests/test_embeddings.py",
+"services/rag/tests/test_query.py",
+"services/ingestion/tests/test_ingestion.py",
+"services/rag/tests/test_llm_client.py",
+"services/rag/tests/test_visa_integration.py",
+"services/rag/tests/test_faq_integration.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 91,
+"n_paths": 91,
+"test_paths": [
+"services/rag/tests/conftest.py",
+"services/rag/tests/test_query.py",
+"services/rag/tests/test_llm_client.py",
+"services/orchestration/tests/conftest.py",
+"services/orchestration/test_monkeypatch.py",
+"services/writing/tests/unit/test_vision.py",
+"services/rag/tests/test_checklists.py",
+"services/orchestration/tests/test_facts_live.py",
+"services/orchestration/tests/test_agentrouter.py",
+"services/orchestration/tests/test_provider_switchback.py",
+"services/writing/tests/evaluation/test_golden_accuracy.py",
+"services/writing/tests/unit/test_goa030_timeout_default.py",
+"services/rag/tests/test_visa_integration.py",
+"services/rag/tests/test_checklists_integration.py",
+"services/writing/tests/unit/test_cv_processor.py",
+"services/ingestion/tests/test_visa_adapter.py",
+"services/rag/tests/test_faq_integration.py",
+"services/orchestration/tests/test_exam_context.py",
+"services/frontend/test/journeys/journey-3-essay.spec.ts",
+"services/ingestion/tests/test_visa_supervisor.py",
+"services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 30,
+"n_paths": 30,
+"test_paths": [
+"services/ingestion/tests/test_chunker.py",
+"services/orchestration/test_monkeypatch.py",
+"services/ingestion/tests/test_ingestion.py",
+"services/orchestration/tests/test_provider_switchback.py",
+"services/orchestration/tests/test_exam_context.py",
+"services/orchestration/tests/conftest.py",
+"services/orchestration/tests/test_agentrouter.py",
+"services/rag/tests/test_query.py",
+"services/ingestion/tests/test_uk_visa_extraction.py",
+"services/rag/tests/test_llm_client.py",
+"services/rag/tests/test_checklists.py",
+"services/orchestration/tests/test_integration.py",
+"services/orchestration/tests/test_supervisor.py",
+"services/rag/tests/test_visa_integration.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [
+"services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml",
+"services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml",
+"services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AITI-OpenSource-Alex%2FDalil+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "services/rag/tests/test_embeddings.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_embeddings.py"
+},
+{
+"term": "openai",
+"path": "services/rag/tests/test_query.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_query.py"
+},
+{
+"term": "openai",
+"path": "services/ingestion/tests/test_ingestion.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_ingestion.py"
+},
+{
+"term": "openai",
+"path": "services/rag/tests/test_llm_client.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_llm_client.py"
+},
+{
+"term": "openai",
+"path": "services/rag/tests/test_visa_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_visa_integration.py"
+},
+{
+"term": "openai",
+"path": "services/rag/tests/test_faq_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_faq_integration.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_query.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_query.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_llm_client.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_llm_client.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/test_monkeypatch.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/test_monkeypatch.py"
+},
+{
+"term": "anthropic",
+"path": "services/writing/tests/unit/test_vision.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/writing/tests/unit/test_vision.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_checklists.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_checklists.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/test_facts_live.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_facts_live.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/test_agentrouter.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_agentrouter.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/test_provider_switchback.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_provider_switchback.py"
+},
+{
+"term": "anthropic",
+"path": "services/writing/tests/evaluation/test_golden_accuracy.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/writing/tests/evaluation/test_golden_accuracy.py"
+},
+{
+"term": "anthropic",
+"path": "services/writing/tests/unit/test_goa030_timeout_default.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/writing/tests/unit/test_goa030_timeout_default.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_visa_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_visa_integration.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_checklists_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_checklists_integration.py"
+},
+{
+"term": "anthropic",
+"path": "services/writing/tests/unit/test_cv_processor.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/writing/tests/unit/test_cv_processor.py"
+},
+{
+"term": "anthropic",
+"path": "services/ingestion/tests/test_visa_adapter.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_visa_adapter.py"
+},
+{
+"term": "anthropic",
+"path": "services/rag/tests/test_faq_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_faq_integration.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/test_exam_context.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_exam_context.py"
+},
+{
+"term": "anthropic",
+"path": "services/frontend/test/journeys/journey-3-essay.spec.ts",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/frontend/test/journeys/journey-3-essay.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "services/ingestion/tests/test_visa_supervisor.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_visa_supervisor.py"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml"
+},
+{
+"term": "anthropic",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml"
+},
+{
+"term": "langchain",
+"path": "services/ingestion/tests/test_chunker.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_chunker.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/test_monkeypatch.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/test_monkeypatch.py"
+},
+{
+"term": "langchain",
+"path": "services/ingestion/tests/test_ingestion.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_ingestion.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/test_provider_switchback.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_provider_switchback.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/test_exam_context.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_exam_context.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/conftest.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/test_agentrouter.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_agentrouter.py"
+},
+{
+"term": "langchain",
+"path": "services/rag/tests/test_query.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_query.py"
+},
+{
+"term": "langchain",
+"path": "services/ingestion/tests/test_uk_visa_extraction.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/ingestion/tests/test_uk_visa_extraction.py"
+},
+{
+"term": "langchain",
+"path": "services/rag/tests/test_llm_client.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_llm_client.py"
+},
+{
+"term": "langchain",
+"path": "services/rag/tests/test_checklists.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_checklists.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/test_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_integration.py"
+},
+{
+"term": "langchain",
+"path": "services/orchestration/tests/test_supervisor.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/test_supervisor.py"
+},
+{
+"term": "langchain",
+"path": "services/rag/tests/test_visa_integration.py",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/rag/tests/test_visa_integration.py"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_structured_output_returns_intentresult_instance.yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[speaking].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-visa].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[cv-review].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[rag-bands].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[opportunity].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[writing-smoke].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_routing_is_unaffected_by_the_presence_of_facts.yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_agentrouter/test_all_five_intents_classify_correctly[fallback-general].yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_u27_facts_do_not_leak_into_an_unrelated_question.yaml"
+},
+{
+"term": "ai-sdk",
+"path": "services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml",
+"url": "https://raw.githubusercontent.com/ITI-OpenSource-Alex/Dalil/38b24b7899ffbe512dfd0358b8b424437920154f/services/orchestration/tests/cassettes/test_facts_live/test_u28_an_implicit_question_is_resolved_from_stored_facts.yaml"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T08:32:48Z"
+}

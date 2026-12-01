@@ -1,3 +1,92 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check",
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/.github/workflows/ci.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/.github/workflows/ci.yml#L99 step: pnpm test",
+     "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/package.json#L21 test: node --test --experimental-strip-types 'src/**/!(*.db).test.ts' 'bin/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://artbucket:artbucket@localhost:5432/smoke",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "artbucket",
+    "S3_ACCESS_KEY_ID": "artbucket",
+    "S3_SECRET_ACCESS_KEY": "artbucket",
+    "S3_FORCE_PATH_STYLE": "true",
+    "APP_URL": "http://localhost:3000",
+    "BETTER_AUTH_SECRET": "ci-only-secret-not-for-anything-real-0123456789",
+    "UPGRADE_URL": "postgres://artbucket:artbucket@localhost:5432/upgrade"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/.github/workflows/ci.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/.github/workflows/ci.yml#L143 step: pnpm test:db",
+     "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/package.json#L22 test:db: node --test --experimental-transform-types --no-warnings --import ./src/test/db.ts 'src/**/*.db.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:db",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://artbucket:artbucket@localhost:5432/artbucket"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/package.json#L21"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

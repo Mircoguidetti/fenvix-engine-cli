@@ -1,3 +1,57 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-api \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vada-hq/vada/a5be6d16e5fdf9731bd34e5bcf55c11cad2cbc91/.github/workflows/ci.yml#L59 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vada-hq/vada/a5be6d16e5fdf9731bd34e5bcf55c11cad2cbc91/.github/workflows/ci.yml#L86 step: pnpm exec tsx --test --test-shard=${{ matrix.shard }}/4 \"src/**/*.test.ts\" \"scripts/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec tsx --test --test-shard=${{ matrix.shard }}/4 \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://vada:vada@localhost:5432/vada"
+   },
+   "regex": "test\\-api \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/vada-hq/vada/a5be6d16e5fdf9731bd34e5bcf55c11cad2cbc91/.github/workflows/ci.yml#L86"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

@@ -1,3 +1,56 @@
 {
- "none": true
+ "workflow_file": "ipollowork-integrations.yml",
+ "workflow_path": ".github/workflows/ipollowork-integrations.yml",
+ "test_workflow_file": ".github/workflows/ipollowork-integrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Devin-AXIS/iPolloWork/596ae8ebf366103374f28770cde67f76766132df/.github/workflows/ipollowork-integrations.yml#L16 services.postgres.image postgres:17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Devin-AXIS/iPolloWork/596ae8ebf366103374f28770cde67f76766132df/.github/workflows/ipollowork-integrations.yml#L33 step: npm test",
+     "https://raw.githubusercontent.com/Devin-AXIS/iPolloWork/596ae8ebf366103374f28770cde67f76766132df/package.json#L18 test: node --test integrations/tooling/tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:fixture-only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/ipollowork_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Devin-AXIS/iPolloWork/596ae8ebf366103374f28770cde67f76766132df/package.json#L18"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

@@ -1,3 +1,59 @@
 {
- "none": true
+ "workflow_file": "build.yaml",
+ "workflow_path": ".github/workflows/build.yaml",
+ "test_workflow_file": ".github/workflows/build.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build",
+   "postgres": "https://raw.githubusercontent.com/elmohq/elmo/2576440d84d3d1e42e31816748f7cfb8fdf9abd3/.github/workflows/build.yaml#L44 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elmohq/elmo/2576440d84d3d1e42e31816748f7cfb8fdf9abd3/.github/workflows/build.yaml#L109 step: pnpm test:scripts",
+     "https://raw.githubusercontent.com/elmohq/elmo/2576440d84d3d1e42e31816748f7cfb8fdf9abd3/package.json#L33 test:scripts: node --test 'scripts/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:scripts",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/elmo_test",
+    "TZ": "America/Los_Angeles"
+   },
+   "regex": "Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/elmohq/elmo/2576440d84d3d1e42e31816748f7cfb8fdf9abd3/package.json#L33"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

@@ -1,3 +1,56 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ \\(typecheck,\\ tests\\ \\+\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server (typecheck, tests + Postgres)",
+   "postgres": "https://raw.githubusercontent.com/seriousSigitovich/ear-warrior/52e75c6b4f0f8dc1d6af5dda7afe366b48bb9072/.github/workflows/ci.yml#L33 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seriousSigitovich/ear-warrior/52e75c6b4f0f8dc1d6af5dda7afe366b48bb9072/.github/workflows/ci.yml#L26 step: npm test",
+     "https://raw.githubusercontent.com/seriousSigitovich/ear-warrior/52e75c6b4f0f8dc1d6af5dda7afe366b48bb9072/server/package.json#L13 test: tsx --test --test-concurrency=1 src/social/*.test.ts src/routes/*.test.ts src/challenges/*.test.ts src/auth/*.test.ts src/progress/*.test.ts src/publish/*.test."
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://ear_warrior:ear_warrior@localhost:5432/ear_warrior"
+   },
+   "regex": "Server\\ \\(typecheck,\\ tests\\ \\+\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/seriousSigitovich/ear-warrior/52e75c6b4f0f8dc1d6af5dda7afe366b48bb9072/server/package.json#L13"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

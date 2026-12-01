@@ -1,3 +1,75 @@
 {
- "none": true
+ "workflow_file": "map-cardinality-fullstack.yml",
+ "workflow_path": ".github/workflows/map-cardinality-fullstack.yml",
+ "test_workflow_file": ".github/workflows/map-cardinality-fullstack.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ \u2192\\ API\\ BBOX\\ \u2192\\ Chromium\\ 1k/10k/100k"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-api-browser",
+   "name": "PostgreSQL \u2192 API BBOX \u2192 Chromium 1k/10k/100k",
+   "postgres": "https://raw.githubusercontent.com/heimgewebe/commonthing/e1ca285cf6293a7069392e2bcaa6b7f52d339830/.github/workflows/map-cardinality-fullstack.yml#L68 services.postgres.image postgres:16@sha256:be01cf82fc7dbba824acf0a82e150b4b360f3ff93c6631d7844af431e841a95c",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/heimgewebe/commonthing/e1ca285cf6293a7069392e2bcaa6b7f52d339830/.github/workflows/map-cardinality-fullstack.yml#L209 step: pnpm test:map-cardinality-fullstack-evidence",
+     "https://raw.githubusercontent.com/heimgewebe/commonthing/e1ca285cf6293a7069392e2bcaa6b7f52d339830/apps/web/package.json#L86 test:map-cardinality-fullstack-evidence: node --test scripts/map-cardinality-fullstack-evidence.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:map-cardinality-fullstack-evidence",
+   "step_env": {},
+   "env": {
+    "PROOF_DATABASE_NAME": "commonthing_map_cardinality_fullstack",
+    "PROOF_DATABASE_AUTHORITY": "postgres://postgres:postgres@127.0.0.1:5432",
+    "MAP_CARDINALITY_FULLSTACK_API_BASE": "http://127.0.0.1:8787",
+    "HEADLESS": "1",
+    "NPM_CONFIG_AUDIT": "false",
+    "NPM_CONFIG_FUND": "false",
+    "PLAYWRIGHT_HTML_REPORT": "playwright-report/p3a-webkit",
+    "API_BIND": "127.0.0.1:8787",
+    "WELTGEWEBE_DOMAIN_READ_SOURCE": "postgres",
+    "WELTGEWEBE_DOMAIN_ACCOUNT_WRITE_SOURCE": "postgres",
+    "WELTGEWEBE_API_STARTUP_MIGRATIONS": "run",
+    "WELTGEWEBE_SEARCH_OLLAMA_URL": "http://127.0.0.1:9/",
+    "APP_CONFIG_PATH": "${{ github.workspace }}/configs/app.defaults.yml",
+    "AUTH_DEV_LOGIN": "1",
+    "AUTH_COOKIE_SECURE": "0",
+    "CSRF_ALLOWED_ORIGINS": "http://127.0.0.1:5173",
+    "P3A_FULLSTACK_PROOF": "1",
+    "P3A_FULLSTACK_BROWSER": "webkit"
+   },
+   "regex": "PostgreSQL\\ \u2192\\ API\\ BBOX\\ \u2192\\ Chromium\\ 1k/10k/100k",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/heimgewebe/commonthing/e1ca285cf6293a7069392e2bcaa6b7f52d339830/apps/web/package.json#L86"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

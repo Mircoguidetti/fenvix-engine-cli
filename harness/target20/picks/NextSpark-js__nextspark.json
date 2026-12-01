@@ -1,3 +1,63 @@
 {
- "none": true
+ "workflow_file": "generated-projects.yml",
+ "workflow_path": ".github/workflows/generated-projects.yml",
+ "test_workflow_file": ".github/workflows/generated-projects.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "template\\-build\\ \\(starter,\\ node\\ 22\\.14\\.0.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "template-build",
+   "name": "template-build (${{ matrix.theme }}, node ${{ matrix.node }}${{ matrix.locales && format(', {0}', matrix.locales) || '' }})",
+   "postgres": "https://raw.githubusercontent.com/NextSpark-js/nextspark/70bfc1df1d1c8d25d25b2578a1f0a0934b3fecf1/.github/workflows/generated-projects.yml#L95 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NextSpark-js/nextspark/70bfc1df1d1c8d25d25b2578a1f0a0934b3fecf1/.github/workflows/generated-projects.yml#L185 step: PATH=\"$PATH:/usr/lib/postgresql/16/bin\" NEXTSPARK_PACKED_PROJECT=\"$PROJECT/app\" pnpm exec tsx --test packages/cli/tests/worker-packaged-project.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "PATH=\"$PATH:/usr/lib/postgresql/16/bin\" NEXTSPARK_PACKED_PROJECT=\"$PROJECT/app\" pnpm exec tsx --test packages/cli/tests/worker-packaged-project.test.ts",
+   "step_env": {},
+   "env": {
+    "CYPRESS_INSTALL_BINARY": "0",
+    "NEXTSPARK_AUTH_RUNTIME_ONLY": "email,google"
+   },
+   "regex": "template\\-build\\ \\(starter,\\ node\\ 22\\.14\\.0.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "theme": "starter",
+     "preset": "saas",
+     "page": "/",
+     "node": "22.14.0"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/NextSpark-js/nextspark/70bfc1df1d1c8d25d25b2578a1f0a0934b3fecf1/.github/workflows/generated-projects.yml#L185"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

@@ -1,3 +1,56 @@
 {
- "none": true
+ "workflow_file": "application.yml",
+ "workflow_path": ".github/workflows/application.yml",
+ "test_workflow_file": ".github/workflows/application.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Install,\\ typecheck,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application",
+   "name": "Install, typecheck, test, build",
+   "postgres": "https://raw.githubusercontent.com/FutureROI-DevTeam/Future-ROI/5f52416a49fbe908d0536b47277426682bb03e21/.github/workflows/application.yml#L53 services.postgres.image postgres:18.6-trixie",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FutureROI-DevTeam/Future-ROI/5f52416a49fbe908d0536b47277426682bb03e21/.github/workflows/application.yml#L76 step: node .github/scripts/ci-report.mjs run diagnostic-tests -- node --test .github/scripts/ci-report.test.mjs .github/scripts/deploy-gate.test.mjs .github/scripts/p"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node .github/scripts/ci-report.mjs run diagnostic-tests -- node --test .github/scripts/ci-report.test.mjs .github/scripts/deploy-gate.test.mjs .github/scripts/production-switch.test.mjs .github/scripts/smoke-deployment.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://futureroi:ci-only-placeholder@127.0.0.1:5432/futureroi",
+    "E2E_DATABASE_URL": "postgres://futureroi:ci-only-placeholder@127.0.0.1:5432/futureroi"
+   },
+   "regex": "Install,\\ typecheck,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FutureROI-DevTeam/Future-ROI/5f52416a49fbe908d0536b47277426682bb03e21/.github/workflows/application.yml#L76"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

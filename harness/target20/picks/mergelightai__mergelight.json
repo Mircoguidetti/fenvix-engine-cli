@@ -1,3 +1,55 @@
 {
- "none": true
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mergelightai/mergelight/4d0c5535366b160d1cd3c252258711fff9adc58b/.github/workflows/ci.yml#L19 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mergelightai/mergelight/4d0c5535366b160d1cd3c252258711fff9adc58b/.github/workflows/ci.yml#L57 step: npm run test:browser",
+     "https://raw.githubusercontent.com/mergelightai/mergelight/4d0c5535366b160d1cd3c252258711fff9adc58b/site/package.json#L10 test:browser: npm test && node test/browser/run.mjs",
+     "https://raw.githubusercontent.com/mergelightai/mergelight/4d0c5535366b160d1cd3c252258711fff9adc58b/site/package.json#L9 test: node --experimental-strip-types --disable-warning=ExperimentalWarning --test test/unit/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:browser",
+   "step_env": {
+    "CHROME_PATH": "/usr/bin/google-chrome"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "CHROME_PATH": "/usr/bin/google-chrome"
+   },
+   "regex": "tests / tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mergelightai/mergelight/4d0c5535366b160d1cd3c252258711fff9adc58b/site/package.json#L9"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

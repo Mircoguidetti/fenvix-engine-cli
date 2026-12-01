@@ -1,3 +1,68 @@
 {
- "none": true
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/.github/workflows/test.yml#L15 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/.github/workflows/test.yml#L113 step: npm test",
+     "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/package.json#L21 test: node --test apps/gsmlg_admin_web/assets/js/*.test.js apps/gsmlg_admin_web/assets/js/hooks/*.test.js apps/gsmlg_admin_web/assets/js/custom_elements/*.test.js app"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "gsmlg_test",
+    "POSTGRES_PASSWORD": "gsmlg_test",
+    "POSTGRES_DB": "gsmlg_test",
+    "AWS_ACCESS_KEY_ID": "minioadmin",
+    "AWS_SECRET_ACCESS_KEY": "minioadmin",
+    "AWS_ENDPOINT_URL": "http://localhost:9000",
+    "AWS_REGION": "us-east-1",
+    "ESS_CONTAINER": "${{ job.services.ess.id }}",
+    "MIX_ENV": "test",
+    "SKIP_SANDBOX_POOL": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/package.json#L21"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

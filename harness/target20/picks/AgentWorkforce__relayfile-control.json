@@ -1,3 +1,56 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AgentWorkforce/relayfile-control/ba985b9c7f1512690428d208fa7c919bbbe90291/.github/workflows/ci.yml#L15 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgentWorkforce/relayfile-control/ba985b9c7f1512690428d208fa7c919bbbe90291/.github/workflows/ci.yml#L34 step: npm test",
+     "https://raw.githubusercontent.com/AgentWorkforce/relayfile-control/ba985b9c7f1512690428d208fa7c919bbbe90291/package.json#L19 test: node --import tsx --test --test-force-exit --test-concurrency=1 'test/**/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "RELAYFILE_CONTROL_PG_TEST_URL": "postgres://rfc:rfc-ci-only@127.0.0.1:5432/rfc_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/AgentWorkforce/relayfile-control/ba985b9c7f1512690428d208fa7c919bbbe90291/package.json#L19"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

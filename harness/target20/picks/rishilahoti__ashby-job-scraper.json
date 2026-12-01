@@ -1,3 +1,58 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scraper"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scraper",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rishilahoti/ashby-job-scraper/3baf6be29400d58c86165412612d88074395d286/.github/workflows/ci.yml#L56 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rishilahoti/ashby-job-scraper/3baf6be29400d58c86165412612d88074395d286/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/rishilahoti/ashby-job-scraper/3baf6be29400d58c86165412612d88074395d286/package.json#L10 test: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "scraper",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/rishilahoti/ashby-job-scraper/3baf6be29400d58c86165412612d88074395d286/package.json#L10"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

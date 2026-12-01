@@ -150,6 +150,59 @@ def cmd_pick():
         print(r, "->", p.get("workflow_file"), p.get("test_workflow_file"), p.get("runner"), p.get("error", ""))
 
 
+def node_test_pick(p):
+    """Amendment N1 item 5: a pick is kept on re-pick only if a test job runs node:test or its runner evidence has a
+    `node --run` hop."""
+    return any(j.get("runner") == "node:test" or any(" node --run " in x for x in j["evidence"].get("runner", []))
+               for j in p.get("jobs") or [])
+
+
+def cmd_repick_n1():
+    """Amendment N1 item 5: re-pick only the `Duration rule 1/3` rows (pick `none`/`error`); other pick files stay."""
+    A, a0 = results("A"), results("A0")
+    out_f = os.path.join(HERE, "n1", "repick.json")
+    os.makedirs(os.path.dirname(out_f), exist_ok=True)
+    done = json.load(open(out_f)) if os.path.exists(out_f) else {"rows": {}}
+    rows = done["rows"]
+    files = sorted(glob.glob(os.path.join(PICKS, "*.json")))
+    before = [f for f in files if (lambda q: q.get("none") or q.get("error"))(json.load(open(f)))]
+    done.setdefault("n_before", len(before))
+    done.setdefault("head_before", subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
+                                                  text=True, cwd=HERE).stdout.strip())
+    for f in before:
+        old = json.load(open(f))
+        r = next((x for x in A if x.replace("/", "__") + ".json" == os.path.basename(f)), None)
+        if r is None or r in rows:
+            continue
+        a = A[r]
+        try:
+            rp = Y.Repo(r, a["sha"], a["tree"]["kept"])
+            p = rp.pick(a0[r]["default_branch"])
+        except Exception as e:
+            p = {"error": repr(e)[:300]}
+        if p is None:
+            outcome = "none"
+        elif p.get("error"):
+            outcome = "error: " + p["error"][:200]
+        elif node_test_pick(p):
+            outcome = "node:test"
+            p["ci_parallel"] = Y.parallel_of(p, rp)
+            p["n1_repick"] = {"before": "none" if old.get("none") else "error: " + str(old.get("error"))[:200]}
+            json.dump(p, open(f, "w"), indent=1, default=str)
+        else:
+            outcome = f"other runner ({p.get('runner')}, {p.get('test_workflow_file')})"
+        rows[r] = outcome
+        json.dump(done, open(out_f, "w"), indent=1)
+        print(r, "->", outcome, flush=True)
+    c = {}
+    for v in rows.values():
+        k = v.split(" ")[0].rstrip(":")
+        c[k] = c.get(k, 0) + 1
+    done["counts"] = c
+    json.dump(done, open(out_f, "w"), indent=1)
+    print("N before:", done["n_before"], "at", done["head_before"], "outcomes:", c)
+
+
 def base_category(p):
     return "K2" if p.get("runner") == "pytest" else "K1"
 
@@ -243,7 +296,7 @@ def evaluate():
             continue
         if p.get("none") or p.get("error"):
             row.update(category="", postgres="fail", runner="fail", decision="fail",
-                       reason="Duration rule 1/3: no test job that starts Postgres and runs pytest/jest/vitest (not e2e)"
+                       reason="Duration rule 1/3: no test job that starts Postgres and runs pytest/jest/vitest/node:test (not e2e)"
                        + (f" ({p.get('error')})" if p.get("error") else ""))
             rows.append(row)
             continue
@@ -371,6 +424,8 @@ if __name__ == "__main__":
         cmd_next_a(int(sys.argv[2]))
     elif c == "pick":
         cmd_pick()
+    elif c == "repick-n1":
+        cmd_repick_n1()
     elif c == "next-b":
         cmd_next_b(int(sys.argv[2]))
     elif c == "build":

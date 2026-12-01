@@ -1,0 +1,26 @@
+# test_n1 against yamlpick.py at 8331e2f (before items 1-3), 2026-12-01T08:37:19Z
+`node --test-concurrency=1 --test test/` = ci_parallel no, evidence .github/workflows/ci.y ... FAIL
+`node --test-concurrency="1" --test test/` = ci_parallel no, evidence .github/workflows/ci ... FAIL
+`node --test-concurrency 1 --test` = ci_parallel no, evidence .github/workflows/ci.yml#L<s ... FAIL
+`node --test-isolation=none --test test/` = ci_parallel no, evidence .github/workflows/ci. ... FAIL
+`node --test-isolation none --test test/` = ci_parallel no, evidence .github/workflows/ci. ... FAIL
+`node --test` = ci_parallel yes, evidence .github/workflows/ci.yml#L<step line>; fails_whe ... FAIL
+`node --test --test-shard=${{ matrix.shard }}/4` with matrix {'shard': '[1, 2, 3, 4]'} = c ... FAIL
+`node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/4` with matrix {'shard' ... FAIL
+`node --test --test-shard=${{ matrix.idx }}/4` with matrix {'idx': '[1, 2, 3, 4]'} = ci_pa ... FAIL
+P1 `node --test --test-reporter=spec test/db/` = runner node:test, evidence .github/workfl ... FAIL
+P2 `node --experimental-test-coverage --test 'src/**/*.test.js'` = runner node:test, evide ... FAIL
+P3 `tsx --test src/**/*.test.ts` = runner node:test, evidence .github/workflows/ci.yml#L<s ... FAIL
+P4 `node --import tsx --test test/*.test.ts` = runner node:test, evidence .github/workflow ... FAIL
+P5a `find test -name '*.test.mjs' | xargs node --test` = runner node:test, evidence .githu ... FAIL
+P5b `glob -c "node --test" "test/**/*.test.js"` = runner node:test, evidence .github/workf ... FAIL
+P8a `node --test-concurrency 1 --test` = runner node:test, evidence .github/workflows/ci.y ... FAIL
+P8b `node --test-reporter spec --test` = runner node:test, evidence .github/workflows/ci.y ... FAIL
+P8c `tsx --tsconfig x.json --test` = runner node:test, evidence .github/workflows/ci.yml#L ... FAIL
+P8d `node --watch-path src --test` = runner node:test, evidence .github/workflows/ci.yml#L ... FAIL
+N1 script `cargo test --test db_integration` is not node:test (regression guard, passes be ... ok
+N2 `node scripts/seed.js --test` is not node:test (regression guard, passes before N1 by d ... ok
+P6 step `pnpm test`, script test = `node --test` = node:test; trail = step + package.json# ... FAIL
+P7 step `node --run test`, script test = `node --test` = node:test; trail hop `node --run  ... FAIL
+Ran 23 tests in 0.025s
+FAILED (failures=21)

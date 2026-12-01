@@ -11,7 +11,8 @@ import sys
 import time
 
 QUERIES = ["postgres services pytest", "postgres services jest", "postgres services vitest",
-           'postgres services "npm test"', 'postgres services "pnpm test"']
+           'postgres services "npm test"', 'postgres services "pnpm test"',
+           'postgres services "node --test"']  # query 6: Amendment N1 item 4 (q1-q5 are not re-run: .done markers)
 SUFFIX = " language:YAML path:.github/workflows"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "hits")

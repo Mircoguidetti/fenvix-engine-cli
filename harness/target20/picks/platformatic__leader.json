@@ -1,3 +1,58 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\-\\ node\\ 22"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test - node ${{ matrix.node }}",
+   "postgres": "https://raw.githubusercontent.com/platformatic/leader/83f445368b01aaae92a119aa9dfca2609d07d15b/.github/workflows/ci.yml#L27 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/platformatic/leader/83f445368b01aaae92a119aa9dfca2609d07d15b/.github/workflows/ci.yml#L51 step: npm test",
+     "https://raw.githubusercontent.com/platformatic/leader/83f445368b01aaae92a119aa9dfca2609d07d15b/package.json#L8 test: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "CONNECTION_STRING": "postgres://postgres:postgres@localhost:5432/leader_test"
+   },
+   "regex": "test\\ \\-\\ node\\ 22",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/platformatic/leader/83f445368b01aaae92a119aa9dfca2609d07d15b/package.json#L8"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }

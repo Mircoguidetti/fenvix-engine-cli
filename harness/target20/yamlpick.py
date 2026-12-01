@@ -22,7 +22,16 @@ os.makedirs(CACHE, exist_ok=True)
 
 RUNNER_RX = {"pytest": re.compile(r"(^|[\s/;&|(\"'`=])(py\.test|pytest)(\s|$|[;&|)\"'`])"),
              "jest": re.compile(r"(^|[\s/;&|(\"'`=@])jest(\s|$|[;&|)\"'`])"),
-             "vitest": re.compile(r"(^|[\s/;&|(\"'`=@])vitest(\s|$|[;&|)\"'`])")}
+             "vitest": re.compile(r"(^|[\s/;&|(\"'`=@])vitest(\s|$|[;&|)\"'`])"),
+             # Amendment N1 item 1, verbatim
+             "node:test": re.compile(
+                 r"""(^|[\s/;&|("'`=])(node|tsx)((\s+(--import|--require|-r|--loader|--experimental-loader|--env-file|"""
+                 r"""--test-concurrency|--test-reporter-destination|--test-reporter|--test-name-pattern|--test-skip-pattern|"""
+                 r"""--test-shard|--test-timeout|--conditions|-C|--tsconfig|--test-coverage-include|--test-coverage-exclude|"""
+                 r"""--test-coverage-lines|--test-coverage-branches|--test-coverage-functions|--watch-path|--input-type|"""
+                 r"""--stack-size|--title|--test-isolation|--experimental-test-isolation|--disable-warning|"""
+                 r"""--env-file-if-exists|--test-global-setup|--localstorage-file)\s+("[^"]*"|'[^']*'|[^\s"'-]\S*))|"""
+                 r"""(\s+-\S+))*?\s+--test(?=$|[\s;&|)"'`])""")}
 PG_IMAGE = re.compile(r"(postgres|postgis|pgvector|timescaledb)", re.I)
 PG_STEP = re.compile(r"devservices\s+up|pg_ctl(cluster)?\b|docker\s+run\b[^\n]*postgres|service\s+postgresql\s+start|"
                      r"systemctl\s+start\s+postgresql|supabase\s+(db\s+)?start", re.I)
@@ -86,7 +95,9 @@ def on_of(wf):
 
 
 def runner_in(s):
-    found = [n for n, rx in RUNNER_RX.items() if rx.search(s)]
+    # node:test only: each ${{ ... }} is replaced by EXPR first (Amendment N1 item 1)
+    found = [n for n, rx in RUNNER_RX.items()
+             if rx.search(re.sub(r"\$\{\{.*?\}\}", "EXPR", s) if n == "node:test" else s)]
     return found
 
 
@@ -119,6 +130,17 @@ class Repo:
             return r[0], trail
         if depth >= 2:
             return None, trail
+        # node --run <script> (Node 22) resolves like npm run <script> (Amendment N1 item 1)
+        m = re.search(r"(^|[\s/;&|(\"'`=])node\s+--run[ =](\S+)", cmd)
+        if m:
+            script = m.group(2).strip("'\"")
+            p, scripts, t = self.pkg_scripts(cwd)
+            if scripts and script in scripts:
+                body = scripts[script]
+                r2, tr = self.resolve_cmd(body, cwd, depth + 1, trail + [
+                    ev(self.repo, self.sha, p, t, f'"{script}"') + f" node --run {script}: {body[:160]}"])
+                if r2:
+                    return r2, tr
         # npm/yarn/pnpm scripts
         m = re.search(r"\b(npm|yarn|pnpm|bun)\b(.*)", cmd)
         if m:
@@ -408,7 +430,7 @@ class Repo:
         cmd_shard = False
         sjob = json.dumps(job)
         for k in list(first):
-            if re.search(rf"--(shard|splits)[ =]?[^\s\"]*matrix\.{re.escape(k)}", sjob):
+            if re.search(rf"--(test-shard|shard|splits)[ =]?[^\s\"]*?(\$\{{\{{\s*)?matrix\.{re.escape(k)}\b", sjob):
                 shard_axes.add(k)
                 cmd_shard = True
 
@@ -527,7 +549,7 @@ def parallel_of(pick, repo):
         cmd = (j.get("cmd") or "") + " " + " ".join(x.split(" ", 1)[-1] for x in j["evidence"].get("runner", []))
         envs = " ".join(f"{k}={v}" for k, v in (j.get("env") or {}).items())
         ev0 = j["evidence"]["runner"][-1].split(" ")[0]
-        if j["matrix"]["shard_axes"] or re.search(r"--shard|--splits", cmd):
+        if j["matrix"]["shard_axes"] or re.search(r"--shard|--splits|--test-shard", cmd):
             return "yes", f"sharding ({', '.join(j['matrix']['shard_axes']) or '--shard'}) {ev0}"
         if re.search(r"(^|\s)(-n|--numprocesses)[ =]?\S+|-n\d|-nauto", cmd + " " + envs):
             return "yes", f"pytest -n {ev0}"
@@ -537,7 +559,13 @@ def parallel_of(pick, repo):
             return ("no" if v in ("1",) else "yes"), f"--maxWorkers={v} {ev0}"
         if re.search(r"--runInBand|(^|\s)-i(\s|$)|--no-file-parallelism|--fileParallelism[ =]false|--pool[ =]?forks.*singleFork", cmd):
             return "no", f"--runInBand / no file parallelism {ev0}"
+        if j["runner"] == "node:test":  # Amendment N1 item 3 (iv)
+            m = re.search(r"--test-concurrency[ =][\"']?1\b|--(experimental-)?test-isolation[ =][\"']?none\b", cmd)
+            if m:
+                return "no", f"node:test {m.group(0)} {ev0}"
         if j["runner"] == "pytest":
             return "no", f"pytest without -n {ev0}"
+        if j["runner"] == "node:test":
+            return "yes", f"node:test default concurrency {ev0}"
         return "yes", f"{j['runner']} default workers (no --runInBand) {ev0}"
     return "no", "no test job"

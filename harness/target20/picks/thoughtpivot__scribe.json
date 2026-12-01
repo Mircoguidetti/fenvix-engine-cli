@@ -1,3 +1,99 @@
 {
- "none": true
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Node\\ 20,\\ Postgres\\ 12\\)",
+  "Test\\ \\(Bun,\\ Postgres\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Node ${{ matrix.node-version }}, Postgres ${{ matrix.postgres-version }})",
+   "postgres": "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/.github/workflows/ci.yml#L33 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/.github/workflows/ci.yml#L79 step: npm test",
+     "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/package.json#L34 test: npm run build && node_modules/.bin/tsc --project tsconfig.test.json && cp ./src/default.table.schema.json ./dist-test/default.table.schema.json && node --test d"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "SCRIBE_APP_DB_HOST": "127.0.0.1",
+    "SCRIBE_APP_DB_PORT": "5432",
+    "SCRIBE_APP_DB_USER": "postgres",
+    "SCRIBE_APP_DB_PASS": "postgres",
+    "SCRIBE_APP_DB_NAME": "test",
+    "SCRIBE_APP_REDIS_HOST": "127.0.0.1",
+    "SCRIBE_APP_REDIS_PORT": "6379"
+   },
+   "regex": "Test\\ \\(Node\\ 20,\\ Postgres\\ 12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "20",
+     "postgres-version": "12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-bun",
+   "name": "Test (Bun, Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/.github/workflows/ci.yml#L86 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/.github/workflows/ci.yml#L134 step: npm run test:bun",
+     "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/package.json#L35 test:bun: bun test --timeout 30000 src/routes.test.ts src/schema-discovery.test.ts src/migrations.test.ts src/bun",
+     "https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/package.json#L34 test: npm run build && node_modules/.bin/tsc --project tsconfig.test.json && cp ./src/default.table.schema.json ./dist-test/default.table.schema.json && node --test d"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:bun",
+   "step_env": {},
+   "env": {
+    "SCRIBE_APP_DB_HOST": "127.0.0.1",
+    "SCRIBE_APP_DB_PORT": "5432",
+    "SCRIBE_APP_DB_USER": "postgres",
+    "SCRIBE_APP_DB_PASS": "postgres",
+    "SCRIBE_APP_DB_NAME": "test",
+    "SCRIBE_APP_REDIS_HOST": "127.0.0.1",
+    "SCRIBE_APP_REDIS_PORT": "6379"
+   },
+   "regex": "Test\\ \\(Bun,\\ Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/thoughtpivot/scribe/3c54c7eb8d69e67823b6821fef0a0deb6c9d5c64/package.json#L34"
+ ],
+ "n1_repick": {
+  "before": "none"
+ }
 }
