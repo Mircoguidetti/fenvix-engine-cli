@@ -1,0 +1,54 @@
+{
+ "workflow_file": "db-contract.yml",
+ "workflow_path": ".github/workflows/db-contract.yml",
+ "test_workflow_file": ".github/workflows/db-contract.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "SQL\\ against\\ a\\ real\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-contract",
+   "name": "SQL against a real Postgres",
+   "postgres": "https://raw.githubusercontent.com/the-wolfpack-agency/wolfpack-auto/9c0afbb2b5a6de44b80bc3aa4b0a42f1b9189a7c/.github/workflows/db-contract.yml#L29 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-wolfpack-agency/wolfpack-auto/9c0afbb2b5a6de44b80bc3aa4b0a42f1b9189a7c/.github/workflows/db-contract.yml#L48 step: npx jest --testPathPatterns \"\\.db\\.test\\.ts$\" --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --testPathPatterns \"\\.db\\.test\\.ts$\" --runInBand",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auto_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auto_test"
+   },
+   "regex": "SQL\\ against\\ a\\ real\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/the-wolfpack-agency/wolfpack-auto/9c0afbb2b5a6de44b80bc3aa4b0a42f1b9189a7c/.github/workflows/db-contract.yml#L48"
+ ]
+}

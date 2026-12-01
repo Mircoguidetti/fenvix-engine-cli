@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Typecheck,\\ Test\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Lint, Typecheck, Test & Build",
+   "postgres": "https://raw.githubusercontent.com/E310-Tech-Team/DAIH-main/db8eaed3ca7bd27701efc1c3e9c4959a08653494/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/E310-Tech-Team/DAIH-main/db8eaed3ca7bd27701efc1c3e9c4959a08653494/.github/workflows/ci.yml#L88 step: pnpm test",
+     "https://raw.githubusercontent.com/E310-Tech-Team/DAIH-main/db8eaed3ca7bd27701efc1c3e9c4959a08653494/package.json#L15 test: turbo run test",
+     "https://raw.githubusercontent.com/E310-Tech-Team/DAIH-main/db8eaed3ca7bd27701efc1c3e9c4959a08653494/apps/api/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5433/daih_db?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-super-secret-jwt-key-min-32-chars-long",
+    "JWT_REFRESH_SECRET": "ci-super-secret-refresh-key-min-32-chars-long",
+    "TOKEN_ENCRYPTION_KEY": "ci-super-secret-encryption-key-min-32-chars",
+    "QR_SIGNING_SECRET": "ci-qr-signing-key-1234567890"
+   },
+   "regex": "Lint,\\ Typecheck,\\ Test\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/E310-Tech-Team/DAIH-main/db8eaed3ca7bd27701efc1c3e9c4959a08653494/apps/api/package.json#L14"
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Smoke\\ \u2014\\ DB\\ \\+\\ Redis\\ suites\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ usecases\\ \\[a\\-d\\]\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ usecases\\ \\[e\\-h\\]\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ src/app\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ usecases\\ \\[i\\-r\\]\\ \\+\\ DB\\-gated\\ outliers\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ usecases\\ \\[s\\-z\\]\\ \\(Postgres\\ container\\)",
+  "Smoke\\ \u2014\\ usecases\\ \\[st\\]\\ \\(Postgres\\ container\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "smoke-db",
+   "name": "Smoke \u2014 DB + Redis suites (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L354 step: ./node_modules/.bin/vitest run --reporter=default --reporter=json --outputFile=vitest-results-scripts.json --testTimeout=30000 --exclude '**/scripts/__tests__/r"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "cmd": "./node_modules/.bin/vitest run --reporter=default --reporter=json --outputFile=vitest-results-scripts.json --testTimeout=30000 --exclude '**/scripts/__tests__/rules-reference.test.ts' scripts/__tests__",
+   "step_env": {},
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "SCHEDULING_AI_BASE_URL": "http://127.0.0.1:4319",
+    "AI_FIXTURE_PORT": "4319",
+    "ANTHROPIC_API_KEY": "sk-ant-ci-smoke-fixture",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY }}",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_smoke",
+    "USECASES_EXCLUDE": "**/server/usecases/**/*.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-smoke-secret",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Smoke\\ \u2014\\ DB\\ \\+\\ Redis\\ suites\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-ad",
+   "name": "Smoke \u2014 usecases [a-d] (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases-ad.json --exclude \"$USECASES_EXCLUDE\" src/server/usecas",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases-ad.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+   "step_env": {
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-smoke-secret"
+   },
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "SCHEDULING_AI_BASE_URL": "http://127.0.0.1:4319",
+    "AI_FIXTURE_PORT": "4319",
+    "ANTHROPIC_API_KEY": "sk-ant-ci-smoke-fixture",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY }}",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_smoke",
+    "USECASES_EXCLUDE": "**/server/usecases/**/[!a-d]*.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-smoke-secret"
+   },
+   "regex": "Smoke\\ \u2014\\ usecases\\ \\[a\\-d\\]\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-app",
+   "name": "Smoke \u2014 usecases [e-h] (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+   "step_env": {
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-app-secret",
+    "SCHEDULING_AI_BASE_URL": "http://127.0.0.1:4319",
+    "AI_FIXTURE_PORT": "4319",
+    "ANTHROPIC_API_KEY": "sk-ant-ci-smoke-fixture",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY }}",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_smoke"
+   },
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "USECASES_EXCLUDE": "**/server/usecases/**/[!e-h]*.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-app-secret",
+    "SCHEDULING_AI_BASE_URL": "http://127.0.0.1:4319",
+    "AI_FIXTURE_PORT": "4319",
+    "ANTHROPIC_API_KEY": "sk-ant-ci-smoke-fixture",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY }}",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_smoke"
+   },
+   "regex": "Smoke\\ \u2014\\ usecases\\ \\[e\\-h\\]\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-src-app",
+   "name": "Smoke \u2014 src/app (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-app.json src/app",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-app.json src/app",
+   "step_env": {},
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NODE_AUTH_TOKEN": "${{ github.token }}"
+   },
+   "regex": "Smoke\\ \u2014\\ src/app\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-outliers",
+   "name": "Smoke \u2014 usecases [i-r] + DB-gated outliers (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+   "step_env": {
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-outliers-secret"
+   },
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "USECASES_EXCLUDE": "**/server/usecases/**/[!i-r]*.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-outliers-secret"
+   },
+   "regex": "Smoke\\ \u2014\\ usecases\\ \\[i\\-r\\]\\ \\+\\ DB\\-gated\\ outliers\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-usecases",
+   "name": "Smoke \u2014 usecases [s-z] (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+   "step_env": {
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-usecases-secret"
+   },
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "USECASES_EXCLUDE": "**/server/usecases/**/{[!s-z]*,st*}.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-usecases-secret"
+   },
+   "regex": "Smoke\\ \u2014\\ usecases\\ \\[s\\-z\\]\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke-db-st",
+   "name": "Smoke \u2014 usecases [st] (Postgres container)",
+   "postgres": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L909 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L1180 step: npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases-st.json --exclude \"$USECASES_EXCLUDE\" src/server/usecas",
+     "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace apps/web -- --reporter=default --reporter=json --outputFile=vitest-results-usecases-st.json --exclude \"$USECASES_EXCLUDE\" src/server/usecases",
+   "step_env": {
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-st-secret"
+   },
+   "env": {
+    "LOG_LEVEL": "error",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_SSL": "disable",
+    "AUTH_SECRET": "ci-only-insecure-secret-please-change-in-prod-0123456789",
+    "DEVICE_LINK_KEK": "0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "LICHESS_TOKEN_KEK": "9a8b7c6d5e4f30211203f4e5d6c7b8a99a8b7c6d5e4f30211203f4e5d6c7b8a9",
+    "NEXT_PUBLIC_SUPABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "USECASES_EXCLUDE": "**/server/usecases/**/{[!s]*,s[!t]*}.test.*",
+    "NODE_AUTH_TOKEN": "${{ github.token }}",
+    "PLACEMENT_SERVICE_HOST": "localhost:50051",
+    "PLACEMENT_SERVICE_SECRET": "ci-st-secret"
+   },
+   "regex": "Smoke\\ \u2014\\ usecases\\ \\[st\\]\\ \\(Postgres\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml#L354"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wrfcoin/backend/0a9061fd9523d5367a09e285f93298198790b448/.github/workflows/ci.yml#L53 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wrfcoin/backend/0a9061fd9523d5367a09e285f93298198790b448/.github/workflows/ci.yml step: npx jest --config __tests__/jest.standalone.cjs    --runTestsByPath __tests__/chain-role-reward-index.test.ts    --runInBand --json --outputFile=\"$RUNNER_TEMP/c"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --config __tests__/jest.standalone.cjs    --runTestsByPath __tests__/chain-role-reward-index.test.ts    --runInBand --json --outputFile=\"$RUNNER_TEMP/chain-rewards-pg.json\"",
+   "step_env": {
+    "BACKFILL_TEST_PG_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/backend_ci",
+    "ACHIEVEMENT_PAYOUT_REQUIRE_PG": "1",
+    "CHAIN_REWARD_TEST_PORT": "${{ job.services.postgres.ports['5432'] }}"
+   },
+   "env": {
+    "ONNXRUNTIME_NODE_INSTALL": "skip",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "BACKFILL_TEST_PG_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/backend_ci",
+    "ACHIEVEMENT_PAYOUT_REQUIRE_PG": "1",
+    "MOBILE_STATION_PG_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/backend_ci",
+    "MOBILE_STATION_REQUIRE_PG": "1",
+    "CHAIN_REWARD_TEST_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "BACKFILL_REQUIRE_PG": "1"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/wrfcoin/backend/0a9061fd9523d5367a09e285f93298198790b448/.github/workflows/ci.yml"
+ ]
+}

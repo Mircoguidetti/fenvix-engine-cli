@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "backend",
+   "postgres": "https://raw.githubusercontent.com/Renest-It/App/929341dda874c39d6927dea020eabe4adc31f798/.github/workflows/ci.yml#L14 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Renest-It/App/929341dda874c39d6927dea020eabe4adc31f798/.github/workflows/ci.yml#L45 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://renest_test:renest_test@localhost:5432/renest_test",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "SUPABASE_URL": "https://ci.supabase.co",
+    "SUPABASE_ANON_KEY": "ci-key",
+    "SUPABASE_SERVICE_ROLE_KEY": "ci-service-key"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://renest_test:renest_test@localhost:5432/renest_test",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "SUPABASE_URL": "https://ci.supabase.co",
+    "SUPABASE_ANON_KEY": "ci-key",
+    "SUPABASE_SERVICE_ROLE_KEY": "ci-service-key"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Renest-It/App/929341dda874c39d6927dea020eabe4adc31f798/.github/workflows/ci.yml#L45"
+ ]
+}

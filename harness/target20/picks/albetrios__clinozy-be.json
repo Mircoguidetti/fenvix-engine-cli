@@ -1,0 +1,85 @@
+{
+ "workflow_file": "post-merge-ci.yml",
+ "workflow_path": ".github/workflows/post-merge-ci.yml",
+ "test_workflow_file": ".github/workflows/reusable-vitest-postgres-redis.yml",
+ "caller_job": "matrix-tests",
+ "test_job_names": [
+  "Matrix\\ Tests / .*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run",
+   "name": "${{ matrix.shard.name }}",
+   "postgres": "https://raw.githubusercontent.com/albetrios/clinozy-be/e17961b7ce9cdacb5a0490a8f8888b9ae020d8b0/.github/workflows/reusable-vitest-postgres-redis.yml#L78 services.postgres.image postgres:17.10-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/albetrios/clinozy-be/e17961b7ce9cdacb5a0490a8f8888b9ae020d8b0/.github/workflows/reusable-vitest-postgres-redis.yml step: pnpm exec vitest run    --coverage    --coverage.thresholds.lines=0    --coverage.thresholds.functions=0    --coverage.thresholds.statements=0    --coverage.thr"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run    --coverage    --coverage.thresholds.lines=0    --coverage.thresholds.functions=0    --coverage.thresholds.statements=0    --coverage.thresholds.branches=0    --passWithNoTests    --exclude 'src/tests/security/rls/**'    --reporter=default --reporter=github-actions    --reporter=json --outputFile.json=\"test-results/${SHARD_ID}.json\"    ${{ matrix.shard.projects }}",
+   "step_env": {
+    "VITEST_DOMAIN_FILTER": "${{ matrix.shard.domain_filter }}",
+    "VITEST_SECURITY_SLICE": "${{ matrix.shard.security_slice }}",
+    "SHARD_ID": "${{ matrix.shard.id }}"
+   },
+   "env": {
+    "NODE_ENV": "development",
+    "LOG_LEVEL": "warn",
+    "HOST": "0.0.0.0",
+    "PORT": "3000",
+    "DATABASE_URL": "postgresql://clinozy:clinozy@localhost:5432/clinozy",
+    "DATABASE_MAINTENANCE_URL": "postgresql://clinozy:clinozy@localhost:5432/clinozy",
+    "REDIS_URL": "redis://localhost:6379",
+    "RATE_LIMIT_MAX": "1000",
+    "RATE_LIMIT_WINDOW_MS": "60000",
+    "RUN_DB_TESTS": "1",
+    "RUN_REDIS_TESTS": "1",
+    "ENABLE_MCP_SERVER": "true",
+    "ALLOWED_ORIGINS_INPUT": "${{ inputs.allowed-origins }}",
+    "RATE_LIMIT_MAX_INPUT": "${{ inputs.rate-limit-max }}",
+    "RATE_LIMIT_WINDOW_MS_INPUT": "${{ inputs.rate-limit-window-ms }}",
+    "POSTGRES_CONTAINER": "${{ inputs.container }}",
+    "POSTGRES_SUPERUSER": "${{ inputs.user }}",
+    "VITEST_DOMAIN_FILTER": "${{ matrix.shard.domain_filter }}",
+    "VITEST_SECURITY_SLICE": "${{ matrix.shard.security_slice }}",
+    "SHARD_ID": "${{ matrix.shard.id }}"
+   },
+   "regex": "Matrix\\ Tests / .*?",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pr-ci.yml",
+   ".github/workflows/pr-ci.yml"
+  ],
+  [
+   "pr-ci.yml",
+   ".github/workflows/reusable-vitest-postgres-redis.yml"
+  ],
+  [
+   "scheduled-chaos.yml",
+   ".github/workflows/reusable-chaos-toxiproxy.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/albetrios/clinozy-be/e17961b7ce9cdacb5a0490a8f8888b9ae020d8b0/.github/workflows/reusable-vitest-postgres-redis.yml"
+ ]
+}

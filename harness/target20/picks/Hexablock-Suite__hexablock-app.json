@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract",
+   "name": "contract",
+   "postgres": "https://raw.githubusercontent.com/Hexablock-Suite/hexablock-app/b804af32cbf0ef584abc14a453528eb91caf680f/.github/workflows/ci.yml#L50 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hexablock-Suite/hexablock-app/b804af32cbf0ef584abc14a453528eb91caf680f/.github/workflows/ci.yml#L172 step: pnpm exec jest --selectProjects contract test/contract/bundled-levels-sync.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec jest --selectProjects contract test/contract/bundled-levels-sync.test.ts",
+   "step_env": {
+    "BUNDLED_LEVELS_LIVE": "1"
+   },
+   "env": {
+    "VP_GIT_HOOKS": "0",
+    "PACT_DO_NOT_TRACK": "true",
+    "PORT": "3000",
+    "BACKEND_URL": "${{ env.PROVIDER_URL }}",
+    "PROVIDER_URL": "http://localhost:3001",
+    "DATABASE_URL": "postgres://hexablock:hexablock@localhost:5432/hexablock",
+    "BUNDLED_LEVELS_LIVE": "1"
+   },
+   "regex": "contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Hexablock-Suite/hexablock-app/b804af32cbf0ef584abc14a453528eb91caf680f/.github/workflows/ci.yml#L172"
+ ]
+}

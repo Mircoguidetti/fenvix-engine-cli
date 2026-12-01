@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ Lint,\\ Migrate,\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Typecheck, Lint, Migrate, Test",
+   "postgres": "https://raw.githubusercontent.com/Tunaxa/tunaxa-crm/3c14a52a0d3b64d7e83b1f8dc3e9503354fef53e/.github/workflows/ci.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tunaxa/tunaxa-crm/3c14a52a0d3b64d7e83b1f8dc3e9503354fef53e/.github/workflows/ci.yml#L98 step: npm test",
+     "https://raw.githubusercontent.com/Tunaxa/tunaxa-crm/3c14a52a0d3b64d7e83b1f8dc3e9503354fef53e/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "CI": "True",
+    "NODE_ENV": "test",
+    "REDIS_URL": "",
+    "REDIS_ENABLED": "false"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "ci-test-password",
+    "PGDATABASE": "tunaxa",
+    "REDIS_URL": "",
+    "CI": "True",
+    "NODE_ENV": "test",
+    "REDIS_ENABLED": "false"
+   },
+   "regex": "Typecheck,\\ Lint,\\ Migrate,\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Tunaxa/tunaxa-crm/3c14a52a0d3b64d7e83b1f8dc3e9503354fef53e/package.json#L18"
+ ]
+}

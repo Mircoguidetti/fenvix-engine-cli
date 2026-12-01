@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \u2192\\ Build\\ \u2192\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint \u2192 Build \u2192 Test",
+   "postgres": "https://raw.githubusercontent.com/quant-code-cpx/server-code/b769b7f583fcb76b67c59a43232f1a9c5b8acaef/.github/workflows/ci.yml#L59 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/quant-code-cpx/server-code/b769b7f583fcb76b67c59a43232f1a9c5b8acaef/.github/workflows/ci.yml#L145 step: pnpm run test:integration:gates:check",
+     "https://raw.githubusercontent.com/quant-code-cpx/server-code/b769b7f583fcb76b67c59a43232f1a9c5b8acaef/package.json#L40 test:integration:gates:check: jest scripts/support/test/ci-integration-gates.spec.ts --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:integration:gates:check",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "ci_test_password",
+    "PRISMA_SHADOW_DATABASE_URL": "postgresql://postgres:ci_test_password@localhost:5432/quant_shadow",
+    "AGENT_PERF_MODE": "baseline",
+    "AGENT_PERF_REPORT": "true"
+   },
+   "regex": "Lint\\ \u2192\\ Build\\ \u2192\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/quant-code-cpx/server-code/b769b7f583fcb76b67c59a43232f1a9c5b8acaef/package.json#L40"
+ ]
+}

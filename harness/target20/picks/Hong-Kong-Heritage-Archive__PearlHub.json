@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "PostgreSQL integration tests",
+   "postgres": "https://raw.githubusercontent.com/Hong-Kong-Heritage-Archive/PearlHub/78753bba0bd0801dde07ca6b5735ac410dd714a3/.github/workflows/ci.yml#L41 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hong-Kong-Heritage-Archive/PearlHub/78753bba0bd0801dde07ca6b5735ac410dd714a3/.github/workflows/ci.yml#L69 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Hong-Kong-Heritage-Archive/PearlHub/78753bba0bd0801dde07ca6b5735ac410dd714a3/package.json#L13 test:integration: vitest run tests/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://pearlhub:pearlhub_test_only@localhost:5432/pearlhub_test"
+   },
+   "regex": "PostgreSQL\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Hong-Kong-Heritage-Archive/PearlHub/78753bba0bd0801dde07ca6b5735ac410dd714a3/package.json#L13"
+ ]
+}

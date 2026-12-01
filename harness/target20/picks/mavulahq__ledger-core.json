@@ -1,0 +1,60 @@
+{
+ "workflow_file": "guardian.yml",
+ "workflow_path": ".github/workflows/guardian.yml",
+ "test_workflow_file": ".github/workflows/guardian.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "guardian"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "guardian",
+   "name": "guardian",
+   "postgres": "https://raw.githubusercontent.com/mavulahq/ledger-core/b480fe69d34d24342195635a7985d0495b180d45/.github/workflows/guardian.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mavulahq/ledger-core/b480fe69d34d24342195635a7985d0495b180d45/.github/workflows/guardian.yml#L68 step: pnpm test:all",
+     "https://raw.githubusercontent.com/mavulahq/ledger-core/b480fe69d34d24342195635a7985d0495b180d45/package.json#L21 test:all: node scripts/check-no-console.js && NODE_OPTIONS=--experimental-vm-modules jest --runInBand && NODE_OPTIONS=--experimental-vm-modules jest --config jest.e2e.con"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:all",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ledger_core_app:mavula_ledger_ci_password@127.0.0.1:5432/mavula?schema=public&connection_limit=1",
+    "LEDGER_CORE_MIGRATION_DATABASE_URL": "postgresql://mavula:mavula_dev@127.0.0.1:5432/mavula?schema=public",
+    "LEDGER_CORE_DATABASE_ROLE_PASSWORD": "mavula_ledger_ci_password",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "OIDC_ISSUER": "https://identity.example.test",
+    "OIDC_AUTHORIZATION_ENDPOINT": "https://identity.example.test/auth",
+    "OIDC_AUDIENCE": "urn:mavula:ledger-core",
+    "OIDC_JWKS_URI": "https://identity.example.test/jwks"
+   },
+   "regex": "guardian",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/mavulahq/ledger-core/b480fe69d34d24342195635a7985d0495b180d45/package.json#L21"
+ ]
+}

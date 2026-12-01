@@ -1,0 +1,54 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / back\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "back-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vantan-production/blazeApp/758dc2e10f520a60916618820530f5c706b79927/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vantan-production/blazeApp/758dc2e10f520a60916618820530f5c706b79927/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/vantan-production/blazeApp/758dc2e10f520a60916618820530f5c706b79927/back/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://test:test@localhost:5433/test_db",
+    "REDIS_URL": "redis://localhost:6380",
+    "NODE_ENV": "test",
+    "AWS_REGION": "ap-northeast-1",
+    "AWS_ACCESS_KEY_ID": "test",
+    "AWS_SECRET_ACCESS_KEY": "test",
+    "AWS_S3_BUCKET": "test-bucket"
+   },
+   "regex": "ci / back\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vantan-production/blazeApp/758dc2e10f520a60916618820530f5c706b79927/back/package.json#L10"
+ ]
+}

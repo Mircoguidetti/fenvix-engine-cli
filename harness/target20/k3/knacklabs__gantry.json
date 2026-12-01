@@ -1,0 +1,1835 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 215,
+"n_paths": 215,
+"test_paths": [
+"apps/core/test/unit/adapters/openai-memory-llm-client.test.ts",
+"apps/core/test/unit/memory/extractor-llm-openai-route.test.ts",
+"apps/core/test/unit/cli/config.test.ts",
+"apps/core/test/unit/cli/memory-command.test.ts",
+"apps/core/test/unit/jobs/model-resolution.test.ts",
+"apps/core/test/unit/cli/model-preview-format.test.ts",
+"apps/core/test/unit/memory/memory-embeddings.test.ts",
+"apps/core/test/unit/runtime/model-status-output.test.ts",
+"apps/core/test/unit/control/memory-model-preview.test.ts",
+"apps/core/test/unit/shared/model-execution-route.test.ts",
+"apps/core/test/unit/control/llm-request-validator.test.ts",
+"apps/core/test/unit/adapters/chat-batch-transports.test.ts",
+"apps/core/test/unit/cli/doctor.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway-token.test.ts",
+"apps/core/test/unit/cli/memory-embeddings-backfill.test.ts",
+"apps/core/test/unit/control/model-agent-preview.test.ts",
+"apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway-routing.test.ts",
+"apps/core/test/unit/shared/model-visible-input-tokens.test.ts",
+"apps/core/test/unit/adapters/memory-gateway-injection.test.ts",
+"apps/core/test/unit/memory/app-memory-embedding-status.test.ts",
+"apps/core/test/unit/cli/model-command-storage-lifecycle.test.ts",
+"apps/core/test/unit/adapters/deepagents-runner-controls.test.ts",
+"apps/core/test/unit/memory/memory-route-scope-isolation.test.ts",
+"apps/core/test/unit/brain/brain-runtime-storage-lifecycle.test.ts",
+"apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts",
+"apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts",
+"apps/core/test/unit/adapters/route-aware-memory-llm-client.test.ts",
+"apps/core/test/unit/cli/setup-credentials.test.ts",
+"apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts",
+"apps/core/test/unit/runtime/group-initial-execution-provider.test.ts",
+"apps/core/test/unit/cli/credentials-model-live-verify.test.ts",
+"apps/core/test/unit/adapters/deepagents-credential-validation.test.ts",
+"apps/core/test/unit/core/model-provider-registry.test.ts",
+"apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts",
+"apps/core/test/unit/memory/memory-embedding-broker-storage-scope.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts",
+"apps/core/test/unit/adapters/model-provider-credential-validation.test.ts",
+"apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts",
+"apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts",
+"apps/core/test/unit/cli/model-command.test.ts",
+"apps/core/test/unit/core/tool-diagnostic-payload-limits.test.ts",
+"apps/core/test/unit/control/llm-routes.test.ts",
+"apps/core/test/integration/chat-batches.postgres.integration.test.ts",
+"apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"apps/core/test/unit/application/required-model-credential-providers.test.ts",
+"apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts",
+"apps/core/test/unit/cli/model-credential-verify.test.ts",
+"apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts",
+"apps/core/test/unit/models/model-catalog.test.ts",
+"apps/core/test/integration/memory-embedding-backfill.postgres.integration.test.ts",
+"apps/core/test/unit/core/logger.test.ts",
+"apps/core/test/unit/cli/setup-flow-memory-step.test.ts",
+"scripts/tests/test_check_architecture.py",
+"apps/core/test/unit/jobs/execution-diagnostics.test.ts",
+"apps/core/test/unit/cli/model-command-runtime-home.test.ts",
+"packages/contracts/test/unit/index.test.ts",
+"apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts",
+"apps/core/test/unit/jobs/observer-digest-registration.test.ts",
+"apps/core/test/unit/cli/setup-flow-model-step.test.ts",
+"apps/core/test/unit/adapters/deepagents-stream-normalizer.test.ts",
+"apps/core/test/unit/runtime/gantry-tools-in-run.test.ts",
+"apps/core/test/unit/domain/canonical-domain.test.ts",
+"apps/core/test/unit/control/openapi.test.ts",
+"apps/core/test/unit/runtime/agent-spawn.test.ts",
+"apps/core/test/unit/jobs/system-jobs.test.ts",
+"apps/core/test/unit/cli/index-local-routing.test.ts",
+"apps/core/test/unit/config/runtime-settings.test.ts",
+"apps/core/test/unit/memory/app-memory-backfill.test.ts",
+"apps/core/test/unit/adapters/deepagents-inline-lane.test.ts",
+"apps/core/test/unit/application/control-plane-storage-model.test.ts",
+"apps/core/test/unit/memory/app-memory-service.test.ts",
+"apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts",
+"apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts",
+"apps/core/test/unit/memory/chat-batch-state-machine.test.ts",
+"apps/core/test/unit/channels/permission-interaction.test.ts",
+"apps/core/test/unit/storage/postgres-migration-journal.test.ts",
+"apps/core/test/integration/observer-control-routes.integration.test.ts",
+"apps/core/test/integration/observer-preview-control.postgres.integration.test.ts",
+"apps/core/test/unit/application/provider-conversation-control-use-cases.test.ts",
+"apps/core/test/unit/config/memory-model-config.test.ts",
+"apps/core/test/unit/core/agent-credential-service.test.ts",
+"apps/core/test/unit/config/observer-activation.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway.test.ts",
+"apps/core/test/unit/core/observability-genai-spans.test.ts",
+"apps/core/test/unit/control/server-auth.test.ts",
+"apps/core/test/integration/inline-agent-runtime.integration.test.ts",
+"apps/core/test/e2e/observer-control-api.postgres.e2e.test.ts",
+"apps/core/test/unit/runtime/ipc-interaction-handler.test.ts",
+"apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts",
+"apps/core/test/integration/domain-repositories.postgres.integration.test.ts",
+"apps/core/test/integration/memory-recall-explain.postgres.integration.test.ts",
+"apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 386,
+"n_paths": 386,
+"test_paths": [
+"apps/core/test/unit/adapters/anthropic-execution-adapter.test.ts",
+"apps/core/test/unit/cli/config.test.ts",
+"apps/core/test/unit/cli/group-engine.test.ts",
+"apps/core/test/unit/runner/runtime-env.test.ts",
+"apps/core/test/unit/shared/agent-engine.test.ts",
+"apps/core/test/unit/runner/model-config.test.ts",
+"apps/core/test/e2e/runtime-setup-doctor.e2e.test.ts",
+"apps/core/test/unit/runtime/agent-spawn-host.test.ts",
+"apps/core/test/unit/cli/model-preview-format.test.ts",
+"apps/core/test/unit/control/credentials-routes.test.ts",
+"apps/core/test/unit/control/memory-model-preview.test.ts",
+"apps/core/test/unit/runtime/agent-spawn-prompt.test.ts",
+"apps/core/test/unit/runner/tool-capability-safety.test.ts",
+"apps/core/test/unit/adapters/chat-batch-transports.test.ts",
+"apps/core/test/unit/adapters/model-preset-preflight.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway-routing.test.ts",
+"apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts",
+"apps/core/test/unit/runtime/agent-output-callbacks.test.ts",
+"apps/core/test/agent-e2e/scenarios/haiku-turn.agent-e2e.test.ts",
+"apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts",
+"apps/core/test/unit/application/llm-profile-resolution-service.test.ts",
+"scripts/tests/test_check_architecture.py",
+"apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts",
+"apps/core/test/unit/adapters/model-provider-credential-validation.test.ts",
+"packages/contracts/test/unit/index.test.ts",
+"apps/core/test/unit/cli/credentials-capability.test.ts",
+"apps/core/test/unit/runtime/prompt-profile-locked.test.ts",
+"apps/core/test/unit/models/model-catalog.test.ts",
+"apps/core/test/unit/cli/setup-flow-simplified.test.ts",
+"apps/core/test/e2e/fixtures/worker-claim-process.ts",
+"apps/core/test/unit/jobs/execution.test.ts",
+"apps/core/test/unit/runner/agent-model-selection.test.ts",
+"apps/core/test/unit/runtime/egress-gateway.test.ts",
+"apps/core/test/unit/cli/model-credential-verify.test.ts",
+"apps/core/test/unit/core/gantry-model-gateway-token.test.ts",
+"apps/core/test/unit/adapters/claude-inline-lane.test.ts",
+"apps/core/test/unit/runtime/agent-spawn.test.ts",
+"apps/core/test/unit/runtime/prompt-profile.test.ts",
+"apps/core/test/unit/runner/agent-capabilities.test.ts",
+"apps/core/test/unit/runtime/deepagents-shell-filesystem-guard.test.ts",
+"apps/core/test/unit/storage/postgres-migration-journal.test.ts",
+"apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts",
+"apps/core/test/unit/bootstrap/live-recovery-coordinator.test.ts",
+"apps/core/test/unit/adapters/deepagents-credential-validation.test.ts",
+"apps/core/test/unit/config/settings-import-service.test.ts",
+"apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"apps/core/test/integration/memory-lifecycle.postgres.integration.test.ts",
+"apps/core/test/integration/live-horizontal-execution.integration.test.ts",
+"apps/core/test/integration/delegated-answer-and-parent-wakeup.postgres.integration.test.ts",
+"apps/core/test/integration/live-admission-work-items.postgres.integration.test.ts",
+"apps/core/test/unit/adapters/anthropic-memory-query.test.ts",
+"apps/core/test/unit/adapters/anthropic-autonomous-permission-recovery.test.ts",
+"apps/core/test/unit/runner/job-heartbeat.test.ts",
+"apps/core/test/unit/jobs/model-resolution.test.ts",
+"apps/core/test/unit/cli/setup-credentials.test.ts",
+"apps/core/test/unit/runtime/model-status-store.test.ts",
+"apps/core/test/unit/cli/doctor.test.ts",
+"apps/core/test/unit/control/model-agent-preview.test.ts",
+"apps/core/test/unit/domain/execution-provider-id.test.ts",
+"apps/core/test/unit/shared/model-execution-route.test.ts",
+"apps/core/test/unit/runner/mcp-server-validation.test.ts",
+"apps/core/test/unit/core/model-credential-service.test.ts",
+"apps/core/test/unit/runner/query-loop-error-usage.test.ts",
+"apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts",
+"apps/core/test/unit/config/runtime-limits-settings.test.ts",
+"apps/core/test/unit/runtime/ipc-shell-command-prefix.test.ts",
+"apps/core/test/unit/shared/model-visible-input-tokens.test.ts",
+"apps/core/test/unit/models/model-catalog-availability.test.ts",
+"apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"apps/core/test/unit/application/control-plane-storage-model.test.ts",
+"apps/core/test/unit/application/control-plane-pending-access.test.ts",
+"apps/core/test/unit/runner/permission-callback.test.ts",
+"apps/core/test/unit/core/model-provider-registry.test.ts",
+"apps/core/test/unit/adapters/storage/postgres/llm-profile-schema.test.ts",
+"apps/core/test/unit/control/llm-request-validator.test.ts",
+"apps/core/test/unit/domain/canonical-domain.test.ts",
+"apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts",
+"apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts",
+"apps/core/test/unit/memory/extractor-llm-openai-route.test.ts",
+"apps/core/test/unit/adapters/remote-mcp-provider-proxy.test.ts",
+"apps/core/test/integration/usage.postgres.integration.test.ts",
+"apps/core/test/unit/runner/tool-gate-core.test.ts",
+"apps/core/test/unit/runner/protected-capability-hook.test.ts",
+"apps/core/test/unit/runner/agent-runner-ipc.test.ts",
+"apps/core/test/unit/shared/family-rule-synthesis.test.ts",
+"apps/core/test/integration/permission-approval-ipc.integration.test.ts",
+"apps/core/test/unit/config/runtime-settings.test.ts",
+"apps/core/test/unit/application/jobperm-ask-and-wait.test.ts",
+"apps/core/test/unit/runner/permission-suggestions.test.ts",
+"apps/core/test/integration/run-sandbox-policy-lifetime.postgres.integration.test.ts",
+"apps/core/test/unit/runtime/session-resume-runtime.test.ts",
+"apps/core/test/unit/bootstrap/runtime-services.test.ts",
+"apps/core/test/unit/memory/chat-batch-state-machine.test.ts",
+"apps/core/test/unit/adapters/openai-memory-llm-client.test.ts",
+"apps/core/test/e2e/mention-group-follows-conversation.postgres.e2e.test.ts",
+"apps/core/test/unit/adapters/deepagents-third-party-mcp-gate.test.ts",
+"apps/core/test/agent-e2e/scenarios/job-lifecycle.agent-e2e.test.ts",
+"apps/core/test/integration/session-continuity.postgres.integration.test.ts",
+"apps/core/test/integration/domain-repositories.postgres.integration.test.ts",
+"apps/core/test/integration/jobs-runs-memory-flow.postgres.integration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+anthropic&per_page=100&page=4"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 144,
+"n_paths": 144,
+"test_paths": [
+"apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts",
+"apps/core/test/unit/shared/agent-engine.test.ts",
+"apps/core/test/unit/jobs/model-resolution.test.ts",
+"apps/core/test/unit/cli/model-preview-format.test.ts",
+"apps/core/test/unit/control/run-event-projection.test.ts",
+"apps/core/test/unit/shared/model-execution-route.test.ts",
+"apps/core/test/unit/adapters/deepagents-prompt-cache.test.ts",
+"apps/core/test/unit/control/model-agent-preview.test.ts",
+"apps/core/test/unit/adapters/deepagents-cache-control.test.ts",
+"apps/core/test/unit/adapters/deepagents-memory-context.test.ts",
+"apps/core/test/unit/runtime/group-session-command-state.test.ts",
+"apps/core/test/unit/adapters/deepagents-checkpoint-setup.test.ts",
+"apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts",
+"apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts",
+"apps/core/test/unit/runtime/group-initial-execution-provider.test.ts",
+"apps/core/test/unit/adapters/deepagents-provider-async-bridge.test.ts",
+"apps/core/test/unit/application/llm-profile-resolution-service.test.ts",
+"apps/core/test/unit/adapters/deepagents-runner-controls.test.ts",
+"apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts",
+"apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts",
+"apps/core/test/unit/adapters/deepagents-raw-authority-denial.test.ts",
+"apps/core/test/unit/application/agent-execution-adapter-registry.test.ts",
+"apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts",
+"apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts",
+"apps/core/test/unit/bootstrap/runtime-services-async-task-recovery.test.ts",
+"apps/core/test/unit/runtime/callable-agent-projection-lanes.test.ts",
+"apps/core/test/unit/bootstrap/live-execution.test.ts",
+"apps/core/test/unit/adapters/deepagents-job-heartbeat.test.ts",
+"apps/core/test/integration/runner-diagnostics.integration.test.ts",
+"apps/core/test/unit/core/model-provider-registry.test.ts",
+"apps/core/test/unit/runtime/agent-spawn-startup-diagnostic.test.ts",
+"apps/core/test/unit/adapters/deepagents-mcp-tools.test.ts",
+"apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"packages/contracts/test/unit/index.test.ts",
+"apps/core/test/unit/runtime/gantry-tools-in-run.test.ts",
+"apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts",
+"apps/core/test/unit/runtime/agent-spawn.test.ts",
+"apps/core/test/unit/adapters/deepagents-session-store.test.ts",
+"apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"apps/core/test/unit/models/model-catalog.test.ts",
+"apps/core/test/unit/adapters/deepagents-stream-normalizer.test.ts",
+"apps/core/test/unit/adapters/deepagents-live-control.test.ts",
+"apps/core/test/unit/adapters/deepagents-inline-lane.test.ts",
+"apps/core/test/unit/control/server-auth.test.ts",
+"apps/core/test/unit/adapters/deepagents-gantry-mcp-env.test.ts",
+"apps/core/test/unit/runner/permission-ipc-client.test.ts",
+"apps/core/test/unit/runner/gantry-agent-system-prompt.test.ts",
+"apps/core/test/unit/adapters/network-destination-addresses.test.ts",
+"apps/core/test/unit/adapters/deepagents-credential-validation.test.ts",
+"apps/core/test/unit/adapters/deepagents-async-subagent-sentinel.test.ts",
+"apps/core/test/unit/application/jobperm-edges.test.ts",
+"apps/core/test/unit/adapters/deepagents-gantry-shell-tool.test.ts",
+"apps/core/test/unit/adapters/deepagents-skill-projection.test.ts",
+"apps/core/test/unit/runtime/session-resume-runtime.test.ts",
+"apps/core/test/unit/adapters/deepagents-third-party-mcp-gate.test.ts",
+"apps/core/test/unit/adapters/deepagents-gantry-facade-tools.test.ts",
+"apps/core/test/integration/inline-agent-runtime.integration.test.ts",
+"apps/core/test/integration/deepagents-checkpoint.postgres.integration.test.ts",
+"apps/core/test/integration/postgres-hot-path-explain.postgres.integration.test.ts",
+"apps/core/test/integration/worker-coordination.postgres.integration.test.ts",
+"apps/core/test/integration/permission-decision-chain.postgres.integration.test.ts",
+"apps/core/test/integration/conversation-install-settings.postgres.integration.test.ts",
+"apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+langchain&per_page=100&page=2"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aknacklabs%2Fgantry+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/openai-memory-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/openai-memory-llm-client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/extractor-llm-openai-route.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/extractor-llm-openai-route.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/config.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/memory-command.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/memory-command.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/jobs/model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/model-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/model-preview-format.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-preview-format.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/memory-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/memory-embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/model-status-output.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/model-status-output.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/memory-model-preview.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/memory-model-preview.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/shared/model-execution-route.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/model-execution-route.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/llm-request-validator.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/llm-request-validator.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/chat-batch-transports.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/chat-batch-transports.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/doctor.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/gantry-model-gateway-token.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-token.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/memory-embeddings-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/memory-embeddings-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/model-agent-preview.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/model-agent-preview.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-model-factory.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/gantry-model-gateway-routing.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-routing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/shared/model-visible-input-tokens.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/model-visible-input-tokens.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/memory-gateway-injection.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/memory-gateway-injection.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/app-memory-embedding-status.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/app-memory-embedding-status.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/model-command-storage-lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-command-storage-lifecycle.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-runner-controls.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-runner-controls.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/memory-route-scope-isolation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/memory-route-scope-isolation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/brain/brain-runtime-storage-lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/brain/brain-runtime-storage-lifecycle.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/route-aware-memory-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/route-aware-memory-llm-client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/setup-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/group-initial-execution-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-initial-execution-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/credentials-model-live-verify.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/credentials-model-live-verify.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-credential-validation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-credential-validation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/model-provider-registry.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/model-provider-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/memory-embedding-broker-storage-scope.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/memory-embedding-broker-storage-scope.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/model-provider-credential-validation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/model-provider-credential-validation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/model-command.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-command.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/tool-diagnostic-payload-limits.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/tool-diagnostic-payload-limits.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/llm-routes.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/llm-routes.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/chat-batches.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/chat-batches.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/application/required-model-credential-providers.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/required-model-credential-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/model-credential-verify.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-credential-verify.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/models/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/models/model-catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/memory-embedding-backfill.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/memory-embedding-backfill.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/logger.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/logger.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/setup-flow-memory-step.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-flow-memory-step.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/tests/test_check_architecture.py",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/scripts/tests/test_check_architecture.py"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/jobs/execution-diagnostics.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/execution-diagnostics.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/model-command-runtime-home.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-command-runtime-home.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/test/unit/index.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/packages/contracts/test/unit/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/jobs/observer-digest-registration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/observer-digest-registration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/setup-flow-model-step.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-flow-model-step.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-stream-normalizer.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-stream-normalizer.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/gantry-tools-in-run.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/domain/canonical-domain.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/domain/canonical-domain.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/openapi.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/openapi.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/agent-spawn.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/jobs/system-jobs.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/system-jobs.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/cli/index-local-routing.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/index-local-routing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/config/runtime-settings.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/runtime-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/app-memory-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/app-memory-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/deepagents-inline-lane.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-inline-lane.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/application/control-plane-storage-model.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/control-plane-storage-model.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/app-memory-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/app-memory-service.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/memory/chat-batch-state-machine.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/chat-batch-state-machine.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/channels/permission-interaction.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/channels/permission-interaction.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/storage/postgres-migration-journal.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/storage/postgres-migration-journal.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/observer-control-routes.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/observer-control-routes.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/observer-preview-control.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/observer-preview-control.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/application/provider-conversation-control-use-cases.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/provider-conversation-control-use-cases.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/config/memory-model-config.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/memory-model-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/agent-credential-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/agent-credential-service.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/config/observer-activation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/observer-activation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/gantry-model-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/core/observability-genai-spans.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/observability-genai-spans.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/control/server-auth.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/server-auth.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/inline-agent-runtime.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/inline-agent-runtime.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/e2e/observer-control-api.postgres.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/e2e/observer-control-api.postgres.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/unit/runtime/ipc-interaction-handler.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/ipc-interaction-handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/domain-repositories.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/domain-repositories.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/memory-recall-explain.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/memory-recall-explain.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/anthropic-execution-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/anthropic-execution-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/config.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/group-engine.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/group-engine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/runtime-env.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/runtime-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/shared/agent-engine.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/agent-engine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/model-config.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/model-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/e2e/runtime-setup-doctor.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/e2e/runtime-setup-doctor.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/agent-spawn-host.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn-host.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/model-preview-format.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-preview-format.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/credentials-routes.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/credentials-routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/memory-model-preview.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/memory-model-preview.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/agent-spawn-prompt.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn-prompt.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/tool-capability-safety.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/tool-capability-safety.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/chat-batch-transports.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/chat-batch-transports.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/model-preset-preflight.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/model-preset-preflight.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/gantry-model-gateway-routing.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-routing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn-runtime-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/agent-output-callbacks.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-output-callbacks.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/agent-e2e/scenarios/haiku-turn.agent-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/agent-e2e/scenarios/haiku-turn.agent-e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/permission-classifier-llm-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/llm-profile-resolution-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/llm-profile-resolution-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/tests/test_check_architecture.py",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/scripts/tests/test_check_architecture.py"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-tracing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/model-provider-credential-validation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/model-provider-credential-validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/contracts/test/unit/index.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/packages/contracts/test/unit/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/credentials-capability.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/credentials-capability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/prompt-profile-locked.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/prompt-profile-locked.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/models/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/models/model-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/setup-flow-simplified.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-flow-simplified.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/e2e/fixtures/worker-claim-process.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/e2e/fixtures/worker-claim-process.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/execution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/execution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/agent-model-selection.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/agent-model-selection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/egress-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/egress-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/model-credential-verify.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-credential-verify.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/gantry-model-gateway-token.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway-token.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/claude-inline-lane.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/claude-inline-lane.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/agent-spawn.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/prompt-profile.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/prompt-profile.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/agent-capabilities.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/agent-capabilities.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/deepagents-shell-filesystem-guard.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/deepagents-shell-filesystem-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/storage/postgres-migration-journal.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/storage/postgres-migration-journal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/storage/postgres/credential-secret-crypto.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/bootstrap/live-recovery-coordinator.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/live-recovery-coordinator.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/deepagents-credential-validation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-credential-validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/config/settings-import-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/settings-import-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-model-factory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/memory-lifecycle.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/memory-lifecycle.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/live-horizontal-execution.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/live-horizontal-execution.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/delegated-answer-and-parent-wakeup.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/delegated-answer-and-parent-wakeup.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/live-admission-work-items.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/live-admission-work-items.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/anthropic-memory-query.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/anthropic-memory-query.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/anthropic-autonomous-permission-recovery.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/anthropic-autonomous-permission-recovery.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/job-heartbeat.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/job-heartbeat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/model-resolution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/setup-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-credentials.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/model-status-store.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/model-status-store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/doctor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/model-agent-preview.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/model-agent-preview.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/domain/execution-provider-id.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/domain/execution-provider-id.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/shared/model-execution-route.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/model-execution-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/mcp-server-validation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/mcp-server-validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/model-credential-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/model-credential-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/query-loop-error-usage.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/query-loop-error-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/config/runtime-limits-settings.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/runtime-limits-settings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/ipc-shell-command-prefix.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/ipc-shell-command-prefix.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/shared/model-visible-input-tokens.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/model-visible-input-tokens.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/models/model-catalog-availability.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/models/model-catalog-availability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/control-plane-storage-model.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/control-plane-storage-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/control-plane-pending-access.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/control-plane-pending-access.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/permission-callback.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/permission-callback.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/model-provider-registry.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/model-provider-registry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/storage/postgres/llm-profile-schema.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/storage/postgres/llm-profile-schema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/llm-request-validator.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/llm-request-validator.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/domain/canonical-domain.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/domain/canonical-domain.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/credentials/env-runtime-secret-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/async-command-sandbox-runner.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/memory/extractor-llm-openai-route.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/extractor-llm-openai-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/remote-mcp-provider-proxy.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/remote-mcp-provider-proxy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/usage.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/usage.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/tool-gate-core.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/tool-gate-core.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/protected-capability-hook.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/protected-capability-hook.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/agent-runner-ipc.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/agent-runner-ipc.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/shared/family-rule-synthesis.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/family-rule-synthesis.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/permission-approval-ipc.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/permission-approval-ipc.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/config/runtime-settings.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/runtime-settings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/jobperm-ask-and-wait.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/jobperm-ask-and-wait.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/permission-suggestions.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/permission-suggestions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/run-sandbox-policy-lifetime.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/run-sandbox-policy-lifetime.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/session-resume-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/session-resume-runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/bootstrap/runtime-services.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/runtime-services.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/memory/chat-batch-state-machine.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/chat-batch-state-machine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/openai-memory-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/openai-memory-llm-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/e2e/mention-group-follows-conversation.postgres.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/e2e/mention-group-follows-conversation.postgres.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/deepagents-third-party-mcp-gate.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-third-party-mcp-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/agent-e2e/scenarios/job-lifecycle.agent-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/agent-e2e/scenarios/job-lifecycle.agent-e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/session-continuity.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/session-continuity.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/domain-repositories.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/domain-repositories.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/jobs-runs-memory-flow.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/jobs-runs-memory-flow.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/route-integrity-corrupt-state.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/route-integrity-corrupt-state.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/permission-decision-chain.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/permission-decision-chain.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/anthropic-model-config.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/anthropic-model-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/anthropic-terminal-denial-guards.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/anthropic-terminal-denial-guards.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/query-loop.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/query-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/claude-logging.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/claude-logging.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/filesystem-sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/filesystem-sandbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/tool-search-decision.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/tool-search-decision.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/setup-flow-memory-step.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/setup-flow-memory-step.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/steering-delivery-gate.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/steering-delivery-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/agent-credential-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/agent-credential-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/credentials-model-live-verify.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/credentials-model-live-verify.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/protected-capability-guard.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/protected-capability-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/gantry-agent-system-prompt.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/gantry-agent-system-prompt.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/config/public-runtime-settings.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/config/public-runtime-settings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/cli/model-command.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-command.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/model-defaults-patch-preset.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/model-defaults-patch-preset.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/memory/memory-route-scope-isolation.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/memory/memory-route-scope-isolation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/llm-routes.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/llm-routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/route-aware-memory-llm-client.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/route-aware-memory-llm-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/bootstrap/live-execution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/live-execution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/claude-inline-lane-error-usage.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/claude-inline-lane-error-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/callable-agent-projection-lanes.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/callable-agent-projection-lanes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/group-initial-execution-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-initial-execution-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/execution-lease.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/execution-lease.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/agent-execution-adapter-registry.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/agent-execution-adapter-registry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/repo/package-hygiene.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/repo/package-hygiene.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/runtime-host-child-process.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/runtime-host-child-process.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/required-model-credential-providers.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/required-model-credential-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/bootstrap/runtime-app-clear-session-references.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/runtime-app-clear-session-references.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/runner-diagnostics.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/runner-diagnostics.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/bash-trust-env.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/bash-trust-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/setup-credential-verification.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/setup-credential-verification.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/failover-eligibility.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/failover-eligibility.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/gantry-tools-in-run.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/claude-config-materializer.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/claude-config-materializer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/openapi.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/openapi.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/jobperm-edges.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/jobperm-edges.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/model-status-output.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/model-status-output.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/gantry-model-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/gantry-model-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/session/session-commands.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/session/session-commands.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/job-trigger.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/job-trigger.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/core/observability-genai-spans.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/observability-genai-spans.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/group-session-command-state.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-session-command-state.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runner/tool-permission-gate.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/tool-permission-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/deepagents-live-control.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-live-control.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/control/server-auth.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/server-auth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/execution-diagnostics.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/execution-diagnostics.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/inline-agent-runtime.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/inline-agent-runtime.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/jobs/execution-finalization.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/execution-finalization.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/application/sessions/session-interaction-module.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/sessions/session-interaction-module.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/permission-classifier.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/permission-classifier.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/runtime/group-agent-runner-context-ceiling.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-agent-runner-context-ceiling.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/e2e/claim-protocol-two-process.postgres.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/e2e/claim-protocol-two-process.postgres.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/claude-agent-sdk-boundary.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/claude-agent-sdk-boundary.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/sandbox/runner-sandbox-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/sandbox/runner-sandbox-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/agent-e2e/scenarios/coordinator-authority.agent-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/agent-e2e/scenarios/coordinator-authority.agent-e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/worker-coordination.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/worker-coordination.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/application-services.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/application-services.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/job-lifecycle.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/job-lifecycle.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/unit/adapters/storage/postgres/canonical-ops-repo.postgres.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/storage/postgres/canonical-ops-repo.postgres.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/control-plane-repository.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/control-plane-repository.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/postgres-hot-path-explain.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/postgres-hot-path-explain.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/thread-follow-up-sender-allowlist.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/thread-follow-up-sender-allowlist.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/provider-session-context-high-water-mark.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/deepagents-langchain-boundary.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/shared/agent-engine.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/agent-engine.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/jobs/model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/jobs/model-resolution.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/cli/model-preview-format.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/cli/model-preview-format.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/control/run-event-projection.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/run-event-projection.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/shared/model-execution-route.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/shared/model-execution-route.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-prompt-cache.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-prompt-cache.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/control/model-agent-preview.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/control/model-agent-preview.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-cache-control.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-cache-control.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-memory-context.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-memory-context.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/group-session-command-state.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-session-command-state.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-checkpoint-setup.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-checkpoint-setup.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-runner-error-frame.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-terminal-denial-turn.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/group-initial-execution-provider.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/group-initial-execution-provider.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-provider-async-bridge.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-provider-async-bridge.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/application/llm-profile-resolution-service.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/llm-profile-resolution-service.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-runner-controls.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-runner-controls.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-startup-diagnostic.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-inline-lane-error-usage.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-raw-authority-denial.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-raw-authority-denial.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/application/agent-execution-adapter-registry.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/application/agent-execution-adapter-registry.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deep-agent-runner-startup-diagnostic.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-execution-adapter.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/bootstrap/runtime-services-async-task-recovery.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/runtime-services-async-task-recovery.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/callable-agent-projection-lanes.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/callable-agent-projection-lanes.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/bootstrap/live-execution.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/bootstrap/live-execution.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-job-heartbeat.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-job-heartbeat.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/integration/runner-diagnostics.integration.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/integration/runner-diagnostics.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/core/model-provider-registry.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/core/model-provider-registry.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/agent-spawn-startup-diagnostic.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn-startup-diagnostic.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-mcp-tools.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-mcp-tools.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/inline-gantry-tools-in-run.test.ts"
+},
+{
+"term": "langchain",
+"path": "packages/contracts/test/unit/index.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/packages/contracts/test/unit/index.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/gantry-tools-in-run.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/gantry-tools-in-run.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runner/gantry-mcp-tool-surface.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/runtime/agent-spawn.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/runtime/agent-spawn.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-session-store.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-session-store.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/adapters/deepagents-model-factory.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/adapters/deepagents-model-factory.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/core/test/unit/models/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/knacklabs/gantry/1aedb735575ad7f014ca8f3eae73e7f255dee6ed/apps/core/test/unit/models/model-catalog.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T07:10:56Z"
+}

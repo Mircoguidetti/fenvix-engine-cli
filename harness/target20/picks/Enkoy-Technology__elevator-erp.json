@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Enkoy-Technology/elevator-erp/8510df5d41581678d3a32275c5f1687cbde6a6ea/.github/workflows/ci.yml#L11 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Enkoy-Technology/elevator-erp/8510df5d41581678d3a32275c5f1687cbde6a6ea/.github/workflows/ci.yml#L35 step: pnpm test",
+     "https://raw.githubusercontent.com/Enkoy-Technology/elevator-erp/8510df5d41581678d3a32275c5f1687cbde6a6ea/package.json#L24 test: sh -c 'jest --config jest.unit.config.js --passWithNoTests \"$@\" && jest --config jest.web.config.js --passWithNoTests \"$@\" && NODE_OPTIONS=--experimental-vm-mod"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_ADMIN_URL": "postgresql://postgres:postgres@localhost:5434/elevator_erp",
+    "DATABASE_URL": "postgresql://app_user:app_password@localhost:5434/elevator_erp",
+    "JWT_SECRET": "ci-only-secret-not-used-in-any-deployment"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Enkoy-Technology/elevator-erp/8510df5d41581678d3a32275c5f1687cbde6a6ea/package.json#L24"
+ ]
+}

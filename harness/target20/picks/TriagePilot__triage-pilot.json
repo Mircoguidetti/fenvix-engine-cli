@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TriagePilot/triage-pilot/764fae0229b2032be9b314ab58bcd1fbcc82ff87/.github/workflows/ci.yml#L15 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TriagePilot/triage-pilot/764fae0229b2032be9b314ab58bcd1fbcc82ff87/.github/workflows/ci.yml#L41 step: pnpm test",
+     "https://raw.githubusercontent.com/TriagePilot/triage-pilot/764fae0229b2032be9b314ab58bcd1fbcc82ff87/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "TRIAGEPILOT_UPGRADE_PREVIOUS_RELEASE_COMMIT": "9d58fcffb04b381293c4730f947f7d7a4fad4782",
+    "TEST_DATABASE_URL": "postgres://triagepilot:triagepilot@localhost:5432/triagepilot",
+    "DATABASE_URL": "postgres://triagepilot:triagepilot@localhost:5432/triagepilot"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TriagePilot/triage-pilot/764fae0229b2032be9b314ab58bcd1fbcc82ff87/package.json#L17"
+ ]
+}

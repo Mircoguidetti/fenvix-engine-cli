@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-lock"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-lock",
+   "name": "postgres-lock",
+   "postgres": "https://raw.githubusercontent.com/Hexablock-Suite/hexablock-api/d3a60f51fae04849f845af424613aefb002f3531/.github/workflows/ci.yml#L47 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hexablock-Suite/hexablock-api/d3a60f51fae04849f845af424613aefb002f3531/.github/workflows/ci.yml#L67 step: pnpm exec vitest run test/integration/drizzle-progress-repository.concurrency.spec.ts test/integration/drizzle-level-repository.concurrency.spec.ts --no-file-pa"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run test/integration/drizzle-progress-repository.concurrency.spec.ts test/integration/drizzle-level-repository.concurrency.spec.ts --no-file-parallelism --reporter=default --reporter=json --outputFile=postgres-lock.json",
+   "step_env": {},
+   "env": {
+    "HB_TEST_PG_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "regex": "postgres\\-lock",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Hexablock-Suite/hexablock-api/d3a60f51fae04849f845af424613aefb002f3531/.github/workflows/ci.yml#L67"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/EasySolve-by-Nexora/easysolve/0e6c0ac589786de3aa9f91d422c8adbb4d1cbb3e/.github/workflows/ci.yml#L12 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EasySolve-by-Nexora/easysolve/0e6c0ac589786de3aa9f91d422c8adbb4d1cbb3e/.github/workflows/ci.yml#L42 step: npm test",
+     "https://raw.githubusercontent.com/EasySolve-by-Nexora/easysolve/0e6c0ac589786de3aa9f91d422c8adbb4d1cbb3e/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://easysolve:ci-disposable-password@localhost:5432/easysolve",
+    "APP_URL": "http://localhost:3000",
+    "AI_PROVIDER": "deepseek",
+    "DEEPSEEK_API_KEY": "ci-mocked-provider-key",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "TRUST_PROXY": "true",
+    "RESEND_API_KEY": "ci-stubbed-resend-key",
+    "NODE_OPTIONS": "--import ./tests/browser/stub-resend.mjs",
+    "AUTH_IP_LIMIT_PER_MINUTE": "1000",
+    "AUTH_ACCOUNT_LIMIT_PER_15_MINUTES": "1000",
+    "RECOVERY_IP_LIMIT_PER_MINUTE": "1000",
+    "RECOVERY_ACCOUNT_LIMIT_PER_HOUR": "1000"
+   },
+   "regex": "application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/EasySolve-by-Nexora/easysolve/0e6c0ac589786de3aa9f91d422c8adbb4d1cbb3e/package.json#L12"
+ ]
+}

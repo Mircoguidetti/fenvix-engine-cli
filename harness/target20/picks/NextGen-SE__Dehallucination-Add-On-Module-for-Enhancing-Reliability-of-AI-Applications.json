@@ -1,0 +1,52 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(Python\\ 3\\.11,\\ PostgreSQL\\ 15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "pytest (Python 3.11, PostgreSQL 15)",
+   "postgres": "https://raw.githubusercontent.com/NextGen-SE/Dehallucination-Add-On-Module-for-Enhancing-Reliability-of-AI-Applications/58ddd6a722d0b3b57eefc1f24f2808de87d74aa8/.github/workflows/backend-tests.yml#L31 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NextGen-SE/Dehallucination-Add-On-Module-for-Enhancing-Reliability-of-AI-Applications/58ddd6a722d0b3b57eefc1f24f2808de87d74aa8/.github/workflows/backend-tests.yml#L72 step: python -m pytest -ra"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -ra",
+   "step_env": {},
+   "env": {
+    "TRUTHLAYER_TEST_DATABASE_URL": "postgresql+psycopg://truthlayer:truthlayer-ci-only@localhost:5432/truthlayer_test"
+   },
+   "regex": "pytest\\ \\(Python\\ 3\\.11,\\ PostgreSQL\\ 15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NextGen-SE/Dehallucination-Add-On-Module-for-Enhancing-Reliability-of-AI-Applications/58ddd6a722d0b3b57eefc1f24f2808de87d74aa8/.github/workflows/backend-tests.yml#L72"
+ ]
+}

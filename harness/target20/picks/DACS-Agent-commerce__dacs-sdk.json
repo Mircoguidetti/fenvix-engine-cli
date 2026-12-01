@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ wallet\\ authority\\ \\(node\\ 20\\.19\\.0,\\ postgres\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-wallet-authority",
+   "name": "PostgreSQL wallet authority (node 20.19.0, postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/DACS-Agent-commerce/dacs-sdk/68e9505f7b24a7146b01844fec40edb53ef49fd9/.github/workflows/ci.yml#L474 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DACS-Agent-commerce/dacs-sdk/68e9505f7b24a7146b01844fec40edb53ef49fd9/.github/workflows/ci.yml#L499 step: npm run host:test:postgres",
+     "https://raw.githubusercontent.com/DACS-Agent-commerce/dacs-sdk/68e9505f7b24a7146b01844fec40edb53ef49fd9/package.json#L120 host:test:postgres: npm run test:postgres --workspace @kynesyslabs/dacs-node",
+     "https://raw.githubusercontent.com/DACS-Agent-commerce/dacs-sdk/68e9505f7b24a7146b01844fec40edb53ef49fd9/packages/dacs-node/package.json#L69 test:postgres: vitest run --config vitest.postgres.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run host:test:postgres",
+   "step_env": {
+    "DACS_TEST_POSTGRES_URL": "postgresql://dacs_test:dacs-test-only-password@127.0.0.1:5432/dacs_test"
+   },
+   "env": {
+    "DACS_TEST_POSTGRES_URL": "postgresql://dacs_test:dacs-test-only-password@127.0.0.1:5432/dacs_test"
+   },
+   "regex": "PostgreSQL\\ wallet\\ authority\\ \\(node\\ 20\\.19\\.0,\\ postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DACS-Agent-commerce/dacs-sdk/68e9505f7b24a7146b01844fec40edb53ef49fd9/packages/dacs-node/package.json#L69"
+ ]
+}

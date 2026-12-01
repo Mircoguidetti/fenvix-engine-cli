@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(unit\\ \\+\\ integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (unit + integration)",
+   "postgres": "https://raw.githubusercontent.com/wrzonance/SpecR/5f0e9ea93faf0eea87320ea271add793e01f6abc/.github/workflows/ci.yml#L69 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wrzonance/SpecR/5f0e9ea93faf0eea87320ea271add793e01f6abc/.github/workflows/ci.yml#L112 step: pnpm test --reporter=verbose",
+     "https://raw.githubusercontent.com/wrzonance/SpecR/5f0e9ea93faf0eea87320ea271add793e01f6abc/package.json#L21 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --reporter=verbose",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://specr:specr@localhost:5432/specr_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Test\\ \\(unit\\ \\+\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/wrzonance/SpecR/5f0e9ea93faf0eea87320ea271add793e01f6abc/package.json#L21"
+ ]
+}

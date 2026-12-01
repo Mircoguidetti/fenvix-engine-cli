@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-shard",
+   "name": "test (${{ matrix.part == 'sim' && 'scenarios' || format('shard {0} of 6', matrix.part) }})",
+   "postgres": "https://raw.githubusercontent.com/unfoldingWord/uw-platform/135b292e6cd73d1821f29200cf4fa719fcaeb96b/.github/workflows/ci.yml#L86 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unfoldingWord/uw-platform/135b292e6cd73d1821f29200cf4fa719fcaeb96b/.github/workflows/ci.yml#L110 step: pnpm test --shard=${{ matrix.part }}/6",
+     "https://raw.githubusercontent.com/unfoldingWord/uw-platform/135b292e6cd73d1821f29200cf4fa719fcaeb96b/package.json#L28 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --shard=${{ matrix.part }}/6",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "test\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/unfoldingWord/uw-platform/135b292e6cd73d1821f29200cf4fa719fcaeb96b/package.json#L28"
+ ]
+}

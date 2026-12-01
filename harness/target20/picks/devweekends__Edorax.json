@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \u2014\\ typecheck,\\ lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "API \u2014 typecheck, lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/devweekends/Edorax/4917931e7b8049e0b9767b8e81121ec017f8aa42/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/devweekends/Edorax/4917931e7b8049e0b9767b8e81121ec017f8aa42/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/devweekends/Edorax/4917931e7b8049e0b9767b8e81121ec017f8aa42/server/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://buildment:buildment@localhost:5432/buildment",
+    "APP_URL": "http://localhost:3000"
+   },
+   "regex": "API\\ \u2014\\ typecheck,\\ lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/devweekends/Edorax/4917931e7b8049e0b9767b8e81121ec017f8aa42/server/package.json#L18"
+ ]
+}

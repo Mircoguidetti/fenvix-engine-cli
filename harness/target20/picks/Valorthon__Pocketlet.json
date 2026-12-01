@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Web\\ App"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "stag-test",
+    "prod-test"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Web App",
+   "postgres": "https://raw.githubusercontent.com/Valorthon/Pocketlet/15623bbf2beda8b193f2c3eee7afc7d13307d789/.github/workflows/ci.yml#L52 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Valorthon/Pocketlet/15623bbf2beda8b193f2c3eee7afc7d13307d789/.github/workflows/ci.yml#L92 step: pnpm run test",
+     "https://raw.githubusercontent.com/Valorthon/Pocketlet/15623bbf2beda8b193f2c3eee7afc7d13307d789/apps/web/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://pocketlet:pocketlet@localhost:5432/pocketlet"
+   },
+   "regex": "Web\\ App",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Valorthon/Pocketlet/15623bbf2beda8b193f2c3eee7afc7d13307d789/apps/web/package.json#L14"
+ ]
+}

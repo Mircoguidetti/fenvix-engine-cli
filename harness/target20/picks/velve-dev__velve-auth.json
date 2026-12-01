@@ -1,0 +1,63 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/velve-dev/velve-auth/62c5b36c0dd8de90e1d323cbff5abee2e7555748/.github/workflows/publish.yml#L65 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/velve-dev/velve-auth/62c5b36c0dd8de90e1d323cbff5abee2e7555748/.github/workflows/publish.yml#L94 step: pnpm test:release",
+     "https://raw.githubusercontent.com/velve-dev/velve-auth/62c5b36c0dd8de90e1d323cbff5abee2e7555748/package.json#L92 test:release: vitest run --project release"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:release",
+   "step_env": {},
+   "env": {
+    "VELVE_TEST_DATABASE_URL": "postgres://velve:velve@localhost:5432/velve_test",
+    "VERSION": "${{ needs.decide.outputs.version }}",
+    "DIST_TAG": "${{ needs.decide.outputs.dist_tag }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release-tier.yml",
+   ".github/workflows/release-tier.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/velve-dev/velve-auth/62c5b36c0dd8de90e1d323cbff5abee2e7555748/package.json#L92"
+ ]
+}

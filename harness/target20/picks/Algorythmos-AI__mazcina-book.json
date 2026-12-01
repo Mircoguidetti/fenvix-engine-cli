@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Algorythmos-AI/mazcina-book/79c88a44d8889ca09da79e15fad3baadface304c/.github/workflows/ci.yml#L29 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Algorythmos-AI/mazcina-book/79c88a44d8889ca09da79e15fad3baadface304c/.github/workflows/ci.yml#L50 step: npm run test:db",
+     "https://raw.githubusercontent.com/Algorythmos-AI/mazcina-book/79c88a44d8889ca09da79e15fad3baadface304c/package.json#L15 test:db: TEST_DB=1 vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:db",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/kitchen",
+    "TEST_DB_DRIVER": "pg"
+   },
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Algorythmos-AI/mazcina-book/79c88a44d8889ca09da79e15fad3baadface304c/package.json#L15"
+ ]
+}

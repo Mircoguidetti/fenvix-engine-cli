@@ -1,0 +1,59 @@
+{
+ "workflow_file": "g20-gmail-provider.yml",
+ "workflow_path": ".github/workflows/g20-gmail-provider.yml",
+ "test_workflow_file": ".github/workflows/g20-gmail-provider.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 18\\.6\\ Gmail\\ migration\\ and\\ invariants"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "g20-production",
+   "name": "PostgreSQL 18.6 Gmail migration and invariants",
+   "postgres": "https://raw.githubusercontent.com/miki-labs/lunowa/a1518b31ab198fa808ff46ff73943a437f2368ae/.github/workflows/g20-gmail-provider.yml#L34 services.postgres.image postgres:18.6",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/miki-labs/lunowa/a1518b31ab198fa808ff46ff73943a437f2368ae/.github/workflows/g20-gmail-provider.yml#L74 step: pnpm test:gmail-provider",
+     "https://raw.githubusercontent.com/miki-labs/lunowa/a1518b31ab198fa808ff46ff73943a437f2368ae/package.json#L28 test:gmail-provider: vitest run tests/gmail-provider.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:gmail-provider",
+   "step_env": {},
+   "env": {
+    "G20_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:55420/lunowa_g20_clean"
+   },
+   "regex": "PostgreSQL\\ 18\\.6\\ Gmail\\ migration\\ and\\ invariants",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "g31-responsibility-reducer.yml",
+   ".github/workflows/g31-responsibility-reducer.yml"
+  ],
+  [
+   "g32-temporal.yml",
+   ".github/workflows/g32-temporal.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/miki-labs/lunowa/a1518b31ab198fa808ff46ff73943a437f2368ae/package.json#L28"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Team-Zero-DSM/GreenER/b09615a60a27f1a74917fe912f8dc5655e17e2e2/.github/workflows/ci.yml#L27 services.postgres.image postgres:17-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Team-Zero-DSM/GreenER/b09615a60a27f1a74917fe912f8dc5655e17e2e2/.github/workflows/ci.yml#L81 step: npm test --if-present",
+     "https://raw.githubusercontent.com/Team-Zero-DSM/GreenER/b09615a60a27f1a74917fe912f8dc5655e17e2e2/backend/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --if-present",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/greener_test",
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/greener_test",
+    "JWT_SECRET": "segredo-so-para-ci",
+    "NODE_ENV": "test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Team-Zero-DSM/GreenER/b09615a60a27f1a74917fe912f8dc5655e17e2e2/backend/package.json#L17"
+ ]
+}

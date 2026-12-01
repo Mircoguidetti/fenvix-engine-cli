@@ -1,0 +1,56 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/.github/workflows/check.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/.github/workflows/check.yml#L91 step: node .github/ci/ci.mjs run test -- pnpm test",
+     "https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/package.json#L23 test: turbo run test",
+     "https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/apps/web/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node .github/ci/ci.mjs run test -- pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "PGAPPNAME": "collabtime:ci:test",
+    "GITLEAKS_VERSION": "8.30.1",
+    "GITLEAKS_SHA256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+    "ZIZMOR_VERSION": "1.31.1",
+    "ZIZMOR_SHA256": "d185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/apps/web/package.json#L16"
+ ]
+}

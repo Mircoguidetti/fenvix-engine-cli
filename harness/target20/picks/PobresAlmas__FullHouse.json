@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PobresAlmas/FullHouse/c1cca32711e733ed48ab21c2b12639fb200ec41d/.github/workflows/ci.yml#L12 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PobresAlmas/FullHouse/c1cca32711e733ed48ab21c2b12639fb200ec41d/.github/workflows/ci.yml#L52 step: pnpm test",
+     "https://raw.githubusercontent.com/PobresAlmas/FullHouse/c1cca32711e733ed48ab21c2b12639fb200ec41d/backend/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://fullhouse:fullhouse_dev_only@localhost:5432/fullhouse?schema=public",
+    "TEST_DATABASE_URL": "postgresql://fullhouse:fullhouse_dev_only@localhost:5432/fullhouse?schema=public",
+    "JWT_SECRET": "ci-only-secret",
+    "JWT_EXPIRES_IN": "1d",
+    "MINIO_ENDPOINT": "http://localhost:9000",
+    "MINIO_ACCESS_KEY": "fullhouse",
+    "MINIO_SECRET_KEY": "fullhouse_minio_dev_only",
+    "MINIO_BUCKET": "fullhouse",
+    "MINIO_REGION": "us-east-1",
+    "FRONTEND_ORIGIN": "http://localhost:3001"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PobresAlmas/FullHouse/c1cca32711e733ed48ab21c2b12639fb200ec41d/backend/package.json#L21"
+ ]
+}

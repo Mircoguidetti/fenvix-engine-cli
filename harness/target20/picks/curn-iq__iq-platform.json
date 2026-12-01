@@ -1,0 +1,61 @@
+{
+ "workflow_file": "dataiq-backend.yml",
+ "workflow_path": ".github/workflows/dataiq-backend.yml",
+ "test_workflow_file": ".github/workflows/dataiq-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Estilo\\ y\\ pruebas"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Estilo y pruebas",
+   "postgres": "https://raw.githubusercontent.com/curn-iq/iq-platform/d8150ad003999a7fd64775a08c065c9adb47da0f/.github/workflows/dataiq-backend.yml#L31 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/curn-iq/iq-platform/d8150ad003999a7fd64775a08c065c9adb47da0f/.github/workflows/dataiq-backend.yml#L55 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://dataiq:dataiq@localhost:5432/dataiq"
+   },
+   "regex": "Estilo\\ y\\ pruebas",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "simiq3d-backend.yml",
+   ".github/workflows/simiq3d-backend.yml"
+  ],
+  [
+   "sivri-backend.yml",
+   ".github/workflows/sivri-backend.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/curn-iq/iq-platform/d8150ad003999a7fd64775a08c065c9adb47da0f/.github/workflows/dataiq-backend.yml#L55"
+ ]
+}

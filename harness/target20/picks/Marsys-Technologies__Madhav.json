@@ -1,0 +1,787 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "K\u0101la\\ DB\\ Tests\\ \\(throwaway\\ Postgres\\)",
+  "K3\\ sealed\\ negative\\-space\\ contract\\ \\(throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/4\\ \u2014\\ DB\\ Integration\\ Tests\\ \\(SAM\u012aK\u1e62\u0100,\\ throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/4\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ a\\ rebuild\\ replaces\\ the\\ whole\\ candidate\\ chain\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "Gochara\\ A5\\.5f\\ \\-\\ test\\-slice\\ transitions\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown,\\ round\\ 2\\ \\(ownership,\\ end\\ state,\\ rehearsal\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/2\\ \u2014\\ Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown,\\ round\\ 3\\ \\(real\\ catalog\\ foreign\\ keys,\\ lock\\ race,\\ interrupted\\ replacement\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "Gochara\\ measuring\\ build\\ \\-\\ horizon,\\ basis,\\ state\\ guard,\\ fired\\ cap\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+  "J5S\\ full\\-class\\ independent\\ verifier\\ and\\ approved\\ seal\\ \\(local\\ fixture\\)",
+  "Gochara\\ C37\\ \\-\\ the\\ small\\-test\\ dispatch\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+  "Gochara\\ P06\\ \\-\\ G12\\ mutations\\ \\(throwaway\\ Postgres\\) \\(.+?\\)",
+  "Gochara\\ P06\\ \\-\\ final\\ rules,\\ census,\\ snapshot\\ and\\ storage\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+  "Gochara\\ P06\\ \\-\\ legacy\\ ports\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ test\\-slice\\ round\\ 2\\ and\\ the\\ real\\ runner\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ verifier\\ fixes\\ \\(P1\\ exclusion,\\ member\\ geometry,\\ graze\\ interim\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+  "PRATIJ\u00d1\u0100\\ v4\\ Fixture\\ Property\\ Tests\\ \\(Lane\\ B3\\)",
+  "Governance\\ Tool\\ Tests\\ shard\\ .+?/5",
+  "Governance\\ Gochara\\ readback\\ tests\\ \\(throwaway\\ Postgres\\)",
+  "Unit\\ DB\\ contracts\\ \\(throwaway\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "shad-darshana/integration",
+    "parishkara/integration"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "kala-db-tests",
+   "name": "K\u0101la DB Tests (throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L515 step: python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest kala-db-tests-5-0 -- -q -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest kala-db-tests-5-0 -- -q -rs -p no:cacheprovider",
+   "step_env": {
+    "KALA_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "KALA_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "KALA_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "KALA_REQUIRE_DB": "1"
+   },
+   "regex": "K\u0101la\\ DB\\ Tests\\ \\(throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "k3-sealed-db-tests",
+   "name": "K3 sealed negative-space contract (throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L515 step: python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest k3-sealed-db-tests-all -- -q -rs -p no:cacheprovider --basetemp=\"$RUNNER_TEMP/k"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest k3-sealed-db-tests-all -- -q -rs -p no:cacheprovider --basetemp=\"$RUNNER_TEMP/k3-sealed-pytest\"",
+   "step_env": {},
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "KALA_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "KALA_REQUIRE_DB": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "EXPECTED_SHA": "${{ inputs.sha }}"
+   },
+   "regex": "K3\\ sealed\\ negative\\-space\\ contract\\ \\(throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "db-integration-tests",
+   "name": "DB shard ${{ matrix.shard }}/4 \u2014 DB Integration Tests (SAM\u012aK\u1e62\u0100, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest db-integration-tests-4-0 -- --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest db-integration-tests-4-0 -- --reporter=verbose",
+   "step_env": {
+    "NIRMANA_L0_FLOOR_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_floor_test"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "db-integration-tests",
+    "CI_DB_SHARD": "${{ matrix.shard }}/4",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "NODE_ENV": "test",
+    "SAMIKSHA_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/samiksha_test",
+    "SAMIKSHA_E2E_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/samiksha_e2e",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PGPASSWORD": "postgres",
+    "NIRMANA_L0_FLOOR_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_floor_test",
+    "GOCHARA_A51_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/gochara_a51_test",
+    "GOCHARA_REQUIRE_DB": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "KALA_VIEW_DB_TESTS": "1",
+    "MCP_RATE_LIMIT_DB_TEST": "1",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/p3c_persistence_test",
+    "F152_AUDIT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/f152_audit_test",
+    "M1211_AUDIT_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1211_audit_grant_test",
+    "M1225_AV_GATES_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1225_av_gates_grant_test",
+    "M1231_RESONANCE_MAP_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1231_resonance_map_grant_test",
+    "M1237_WINDOWS_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1237_windows_grant_test",
+    "M1238_WINDOWS_V2_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1238_windows_v2_grant_test",
+    "M1239_OVERLAY_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1239_overlay_grant_test",
+    "M1216_GOCHARA_GRANT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1216_gochara_grant_test",
+    "M1220_GOCHARA_FN_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/m1220_gochara_fn_execute_test",
+    "C7_BUILDER_ROLE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/c7_builder_role_test",
+    "GA4_MOON_SIGN_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/ga4_moon_sign_test",
+    "KARAKA_READER_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/karaka_reader_test",
+    "GOCHARA_WP10_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_WP10_REQUIRE_DB": "1",
+    "VICHARA_DIGEST_DSN": "postgresql://postgres:postgres@localhost:5432/vichara_digest_test",
+    "NIRMANA_T0_DAG_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_t0_dag_test",
+    "NIRMANA_L0_DIGEST_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_digest_test",
+    "NIRMANA_FORMULA_CONSTANTS_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_formula_constants_test",
+    "NIRMANA_L0_REGISTRY_SCOPE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_registry_scope_test",
+    "NIRMANA_SKY_CALENDAR_FLOOR_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_sky_calendar_floor_test",
+    "NIRMANA_L0_WAVE0_INTEGRITY_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_wave0_integrity_test",
+    "NIRMANA_BG_REFERENCE_INTEGRITY_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_bg_reference_integrity_test",
+    "NIRMANA_BG_REMEDIES_INTEGRITY_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_bg_remedies_integrity_test",
+    "NIRMANA_L0_DIGEST_REVISION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_digest_revision_test",
+    "NIRMANA_BG_TEXTS_INTEGRITY_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_bg_texts_integrity_test",
+    "NIRMANA_L0_STATIC_INTEGRITY_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_static_integrity_test",
+    "NIRMANA_L0_VASTU_MEDICAL_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_vastu_medical_integrity_test",
+    "NIRMANA_L0_TRANSIT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_transit_integrity_test",
+    "NIRMANA_L0_GHATANA_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_ghatana_integrity_test",
+    "NIRMANA_L0_GOVERNANCE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_governance_integrity_test",
+    "NIRMANA_L0_PRASHNA_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_prashna_integrity_test",
+    "NIRMANA_L0_TEXT_INDEX_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_text_index_integrity_test",
+    "NIRMANA_L0_RULES_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_rules_integrity_test",
+    "NIRMANA_L0_WAVE0_REMAINING_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_wave0_remaining_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_wave0_remaining_test",
+    "NIRMANA_MONITOR_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_monitor_test",
+    "NIRMANA_L0_WAVE1_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_wave1_test",
+    "NIRMANA_L0_GOCHARA_CITATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_l0_gochara_citation_test",
+    "DOWNSTREAM_DEPENDENTS_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/downstream_dependents_test",
+    "PARIPRASHNA_STORE_DB_TEST": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/4\\ \u2014\\ DB\\ Integration\\ Tests\\ \\(SAM\u012aK\u1e62\u0100,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-replace-chain",
+   "name": "DB shard ${{ matrix.shard }}/4 \u2014 Gochara A5.5f - a rebuild replaces the whole candidate chain (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-replace-chain-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-replace-chain-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "CI_REPLACE_CHAIN_SUBSTRATE": "${{ runner.temp }}/replace-chain-substrate",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "gochara-a55-replace-chain",
+    "CI_DB_SHARD": "${{ matrix.shard }}/4",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CI_REPLACE_CHAIN_SUBSTRATE": "${{ runner.temp }}/replace-chain-substrate",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/4\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ a\\ rebuild\\ replaces\\ the\\ whole\\ candidate\\ chain\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-slice-transitions",
+   "name": "Gochara A5.5f - test-slice transitions (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-slice-transitions-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-slice-transitions-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ A5\\.5f\\ \\-\\ test\\-slice\\ transitions\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-teardown",
+   "name": "DB shard ${{ matrix.shard }}/3 \u2014 Gochara C38 - the small-test teardown (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "gochara-a55-teardown",
+    "CI_DB_SHARD": "${{ matrix.shard }}/3",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-teardown-round2",
+   "name": "Gochara C38 - the small-test teardown, round 2 (ownership, end state, rehearsal) (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round2-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round2-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown,\\ round\\ 2\\ \\(ownership,\\ end\\ state,\\ rehearsal\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-teardown-round3",
+   "name": "DB shard ${{ matrix.shard }}/2 \u2014 Gochara C38 - the small-test teardown, round 3 (real catalog foreign keys, lock race, interrupted replacement) (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round3-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round3-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "gochara-a55-teardown-round3",
+    "CI_DB_SHARD": "${{ matrix.shard }}/2",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/2\\ \u2014\\ Gochara\\ C38\\ \\-\\ the\\ small\\-test\\ teardown,\\ round\\ 3\\ \\(real\\ catalog\\ foreign\\ keys,\\ lock\\ race,\\ interrupted\\ replacement\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-measuring-build",
+   "name": "Gochara measuring build - horizon, basis, state guard, fired cap (real runner, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-measuring-build-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-measuring-build-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_EVAL_TEST_ADMIN_DSN": "postgresql://postgres:postgres@/postgres?host=/var/run/postgresql"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_EVAL_TEST_ADMIN_DSN": "postgresql://postgres:postgres@/postgres?host=/var/run/postgresql"
+   },
+   "regex": "Gochara\\ measuring\\ build\\ \\-\\ horizon,\\ basis,\\ state\\ guard,\\ fired\\ cap\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-j5s-full-class-seal",
+   "name": "J5S full-class independent verifier and approved seal (local fixture)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-j5s-full-class-seal -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-j5s-full-class-seal -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "J5S\\ full\\-class\\ independent\\ verifier\\ and\\ approved\\ seal\\ \\(local\\ fixture\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-dispatch",
+   "name": "Gochara C37 - the small-test dispatch (real runner, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-dispatch-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-dispatch-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ C37\\ \\-\\ the\\ small\\-test\\ dispatch\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-g12-mutations",
+   "name": "Gochara P06 - G12 mutations (throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-g12-mutations-p06 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-g12-mutations-p06 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ P06\\ \\-\\ G12\\ mutations\\ \\(throwaway\\ Postgres\\) \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "slice"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-final-rules",
+   "name": "Gochara P06 - final rules, census, snapshot and storage (real runner, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-final-rules-p06 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-final-rules-p06 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_A25_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A25_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_A25_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A25_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ P06\\ \\-\\ final\\ rules,\\ census,\\ snapshot\\ and\\ storage\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-p06-legacy",
+   "name": "Gochara P06 - legacy ports (real runner, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-p06-legacy-p06 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-p06-legacy-p06 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "WP6_LEDGER_DSN": "postgresql://wp6:local@localhost:5432/wp6",
+    "GOCHARA_P06_LEGACY_REQUIRE_DB": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://wp6:local@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "WP6_LEDGER_DSN": "postgresql://wp6:local@localhost:5432/wp6",
+    "GOCHARA_P06_LEGACY_REQUIRE_DB": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://wp6:local@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "Gochara\\ P06\\ \\-\\ legacy\\ ports\\ \\(real\\ runner,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-round2-runner",
+   "name": "DB shard ${{ matrix.shard }}/3 \u2014 Gochara A5.5f - test-slice round 2 and the real runner (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-round2-runner-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-round2-runner-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "gochara-a55-round2-runner",
+    "CI_DB_SHARD": "${{ matrix.shard }}/3",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ test\\-slice\\ round\\ 2\\ and\\ the\\ real\\ runner\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gochara-a55-verifier-fixes",
+   "name": "DB shard ${{ matrix.shard }}/3 \u2014 Gochara A5.5f - verifier fixes (P1 exclusion, member geometry, graze interim) (real writer, throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-verifier-fixes-1-9 -- -q --tb=short -rs -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-verifier-fixes-1-9 -- -q --tb=short -rs -p no:cacheprovider",
+   "step_env": {
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_A51_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/gochara_a51_test",
+    "GOCHARA_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CI_DB_SHARD_JOB": "gochara-a55-verifier-fixes",
+    "CI_DB_SHARD": "${{ matrix.shard }}/3",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_A51_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/gochara_a51_test",
+    "GOCHARA_REQUIRE_DB": "1"
+   },
+   "regex": "DB\\ shard\\ .+?/3\\ \u2014\\ Gochara\\ A5\\.5f\\ \\-\\ verifier\\ fixes\\ \\(P1\\ exclusion,\\ member\\ geometry,\\ graze\\ interim\\)\\ \\(real\\ writer,\\ throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pratijna-v4-fixture-property-tests",
+   "name": "PRATIJ\u00d1\u0100 v4 Fixture Property Tests (Lane B3)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest pratijna-v4-fixture-property-tests-5-0 -- -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest pratijna-v4-fixture-property-tests-5-0 -- -v --tb=short",
+   "step_env": {},
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/pratijna_v4_fixture",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "PRATIJ\u00d1\u0100\\ v4\\ Fixture\\ Property\\ Tests\\ \\(Lane\\ B3\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "governance-tool-tests-shard",
+   "name": "Governance Tool Tests shard ${{ matrix.shard }}/5",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L3343 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L3278 step: pip install pyyaml pytest 'jsonschema>=4.22.0,<5'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pyyaml pytest 'jsonschema>=4.22.0,<5'",
+   "step_env": {},
+   "env": {
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DATABASE_URL": "",
+    "PGHOST": "",
+    "PYTHONPATH": "platform/scripts/governance",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "TMPDIR": "${{ runner.temp }}",
+    "KALA_REQUIRE_DB": "1",
+    "KALA_ADMIN_DSN": "postgresql://postgres@127.0.0.1:55433/postgres",
+    "GOCHARA_A53_REQUIRE_DB": "1",
+    "GOCHARA_A53_ADMIN_DSN": "postgresql://postgres@127.0.0.1:55433/postgres"
+   },
+   "regex": "Governance\\ Tool\\ Tests\\ shard\\ .+?/5",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "governance-readback-tests",
+   "name": "Governance Gochara readback tests (throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L456 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L3443 step: python -m pip install pytest 'psycopg[binary]'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install pytest 'psycopg[binary]'",
+   "step_env": {},
+   "env": {
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DATABASE_URL": "",
+    "PGHOST": "",
+    "GOCHARA_A51_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:55433/postgres",
+    "GOCHARA_REQUIRE_DB": "1"
+   },
+   "regex": "Governance\\ Gochara\\ readback\\ tests\\ \\(throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "unit-db-tests",
+   "name": "Unit DB contracts (throwaway Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L4320 services.postgres.image mirror.gcr.io/library/postgres:15.18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L402 step: python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest unit-tests-protected-window -- --no-cache"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest unit-tests-protected-window -- --no-cache",
+   "step_env": {
+    "KALA_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "KALA_REQUIRE_DB": "1"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "CI_PR_DB_PROFILES": "${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && needs.changes.outputs.db_profiles || '' }}",
+    "EXPECTED_SHA": "${{ inputs.sha }}",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "KALA_ADMIN_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "KALA_REQUIRE_DB": "1",
+    "PGPASSWORD": "postgres",
+    "NIRMANA_ELEVATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_elevation_test",
+    "NIRMANA_EVIDENCE_EXECUTOR_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_evidence_executor_test",
+    "NIRMANA_EVIDENCE_PREFLIGHT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nirmana_evidence_preflight_test"
+   },
+   "regex": "Unit\\ DB\\ contracts\\ \\(throwaway\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/ci.yml#L515"
+ ]
+}

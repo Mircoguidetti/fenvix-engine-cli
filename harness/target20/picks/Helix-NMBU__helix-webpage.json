@@ -1,0 +1,53 @@
+{
+ "workflow_file": "finance-postgres.yml",
+ "workflow_path": ".github/workflows/finance-postgres.yml",
+ "test_workflow_file": ".github/workflows/finance-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "finance\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "finance-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Helix-NMBU/helix-webpage/f0dafc25a283a2b29163ba00acc039099874039c/.github/workflows/finance-postgres.yml#L17 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Helix-NMBU/helix-webpage/f0dafc25a283a2b29163ba00acc039099874039c/.github/workflows/finance-postgres.yml step: npx vitest run test/api/_lib/finance-concurrency.postgres.test.ts test/api/_lib/finance-threshold-retirement.postgres.test.ts test/api/_lib/finance-invoices.pos"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run test/api/_lib/finance-concurrency.postgres.test.ts test/api/_lib/finance-threshold-retirement.postgres.test.ts test/api/_lib/finance-invoices.postgres.test.ts test/api/_lib/project-budget --maxWorkers=1",
+   "step_env": {
+    "FINANCE_TEST_POSTGRES_URL": "postgresql://postgres:finance-ci-only@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "FINANCE_TEST_POSTGRES_URL": "postgresql://postgres:finance-ci-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "finance\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/Helix-NMBU/helix-webpage/f0dafc25a283a2b29163ba00acc039099874039c/.github/workflows/finance-postgres.yml"
+ ]
+}

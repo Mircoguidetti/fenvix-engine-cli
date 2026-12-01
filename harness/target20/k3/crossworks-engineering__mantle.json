@@ -1,0 +1,1196 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+filename%3Abuild-check.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 277,
+"n_paths": 277,
+"test_paths": [
+"packages/voice/src/adapters/openai-compat.test.ts",
+"packages/voice/src/adapters/openai-embedding.test.ts",
+"packages/voice/src/voice.test.ts",
+"server/web/lib/onboarding-steps.test.ts",
+"packages/voice-client/src/catalog.test.ts",
+"packages/std/src/provider-answers.test.ts",
+"packages/tracing/src/model-context.test.ts",
+"server/api/src/agent/telegram/voice.test.ts",
+"packages/tools/src/builtins-terminal.test.ts",
+"packages/tools/src/builtins-curation.test.ts",
+"packages/voice/src/adapters/adapters.test.ts",
+"packages/embeddings/src/provider-error.test.ts",
+"server/web/app/api/models/models-route.test.ts",
+"packages/std/src/http.test.ts",
+"packages/runtime/src/agent/chat-archive.test.ts",
+"server/web/app/api/models/models-keys.db.test.ts",
+"packages/tools/src/builtins-image-params.test.ts",
+"server/web/server/w7a-fix5.db.test.ts",
+"packages/voice/src/adapters/finish-reason.test.ts",
+"packages/voice/src/adapters/registry-wired.test.ts",
+"packages/tools/src/builtins-model-call.test.ts",
+"packages/mcp-core/src/register/zod-schema.test.ts",
+"packages/api-keys/src/anthropic-workspace.db.test.ts",
+"server/web/app/api/keys/keys-workspace-route.test.ts",
+"packages/voice/src/adapters/catalog-consistency.test.ts",
+"packages/voice/src/adapters/openrouter-embedding.test.ts",
+"packages/tools/src/builtins-embed-provider-error.test.ts",
+"packages/db/src/scan-reader-lab-model-migration.db.test.ts",
+"server/web/server/w7a-fix4.db.test.ts",
+"packages/runtime/src/agent/tool-loop/cache-fingerprint.test.ts",
+"packages/client-types/src/model-pools.test.ts",
+"server/web/lib/maintenance/curate-pools.test.ts",
+"server/web/lib/maintenance/spend-backfill.test.ts",
+"packages/voice/src/adapters/local-chat.test.ts",
+"packages/voice/src/adapters/chat-stream.test.ts",
+"server/web/lib/push/needs-you.test.ts",
+"packages/voice/src/adapters/new-providers.test.ts",
+"packages/runtime/src/agent/spend-budget.db.test.ts",
+"packages/mcp-core/src/register/tool-input-errors.test.ts",
+"packages/db/src/narrow-row-rules.db.test.ts",
+"server/web/lib/mcp-connector-flow.db.test.ts",
+"server/web/lib/system-manifest/worker-route.test.ts",
+"server/web/server/narrow-area-sweep.db.test.ts",
+"packages/voice/src/adapters/openrouter-decision.test.ts",
+"packages/voice/src/adapters/tool-translation.test.ts",
+"packages/runtime/src/agent/chat-failover.test.ts",
+"server/web/lib/maintenance/spend-backfill.db.test.ts",
+"packages/config/src/policy.test.ts",
+"packages/tracing/src/pricing.test.ts",
+"server/web/lib/model-explorer.test.ts",
+"packages/tracing/src/spend.test.ts",
+"server/web/lib/embedding-backup.test.ts",
+"packages/embeddings/src/rate-limit.test.ts",
+"packages/voice-client/src/providers.test.ts",
+"packages/tools/src/provider-error-gap.test.ts",
+"packages/tools/src/dispatch-model-key.test.ts",
+"server/web/lib/embedding-config-retry.test.ts",
+"packages/std/src/provider-error.test.ts",
+"packages/tools/src/schema-provider-compat.test.ts",
+"packages/voice/src/adapters/deepseek-chat.test.ts",
+"packages/tools/src/builtins-workers.route.test.ts",
+"packages/voice/src/adapters/chat-adapters.test.ts",
+"packages/tools/src/dispatch-provider-error.test.ts",
+"packages/voice/src/adapters/tts-params.test.ts",
+"packages/voice/src/adapters/custom-chat.test.ts",
+"packages/db/src/translator-lab-models-migration.db.test.ts",
+"packages/tools/src/builtins-workers.provider-error.test.ts",
+"server/web/server/w7-int-fix.db.test.ts",
+"packages/tools/src/builtins-media.test.ts",
+"packages/voice/src/adapters/copilot-chat.test.ts",
+"packages/db/src/fail-closed.db.test.ts",
+"packages/tools/src/builtins-ai-workers.test.ts",
+"packages/voice/src/adapters/foundry-chat.test.ts",
+"packages/db/src/provider-alerts.db.test.ts",
+"server/web/lib/maintenance/pinned-model-drift.test.ts",
+"packages/tools/src/errors.test.ts",
+"server/web/lib/system-manifest/priced-defaults.test.ts",
+"server/api/src/agent/provider-circuit.test.ts",
+"packages/embeddings/src/failover.test.ts",
+"packages/config/src/env-coverage.test.ts",
+"packages/voice/src/adapters/mammouth-chat.test.ts",
+"server/web/server/w7a-fix3.db.test.ts",
+"server/web/lib/system-manifest/recall-maps.test.ts",
+"server/api/src/bench/bench.test.ts",
+"packages/voice/src/adapters/openrouter-av.test.ts",
+"packages/runtime/src/agent/messages.test.ts",
+"packages/tools/src/builtins-curation-write.test.ts",
+"server/api/src/agent/telegram-turn.test.ts",
+"packages/mcp-core/src/call-log.test.ts",
+"packages/tools/src/builtins-curation-catalog.test.ts",
+"server/api/src/bench/plant/plant.test.ts",
+"packages/runtime/src/agent/spend-recording.test.ts",
+"packages/db/src/control-center.test.ts",
+"packages/voice/src/adapters/openrouter-chat.test.ts",
+"packages/db/src/narrow-allowlist.db.test.ts",
+"server/web/app/api/assistant/transcribe/transcribe-route.test.ts",
+"server/web/lib/control/control.db.test.ts",
+"packages/api-keys/src/provider-key-lookups.test.ts",
+"server/api/src/agent/background-prompts.test.ts",
+"server/web/server/a6b-exit-sweep.db.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 217,
+"n_paths": 217,
+"test_paths": [
+"packages/api-keys/src/anthropic-workspace.db.test.ts",
+"packages/voice/src/adapters/anthropic-headers.test.ts",
+"server/web/lib/model-combos.test.ts",
+"server/web/lib/model-explorer.test.ts",
+"packages/tracing/src/spend.test.ts",
+"packages/std/src/provider-answers.test.ts",
+"packages/voice/src/adapters/retry.test.ts",
+"packages/tracing/src/model-context.test.ts",
+"server/web/lib/maintenance/pool-fit.test.ts",
+"packages/runtime/src/agent/messages.test.ts",
+"server/web/lib/model-context-window.test.ts",
+"server/api/src/agent/extractor-chat.test.ts",
+"packages/voice/src/adapters/live-ids.test.ts",
+"packages/voice/src/catalog-drift.test.ts",
+"packages/tools/src/fleet-default-model.test.ts",
+"server/web/app/api/models/models-route.test.ts",
+"packages/voice/src/adapters/route-base.test.ts",
+"packages/tools/src/ai-workers-model-fit.test.ts",
+"packages/voice/src/adapters/chat-stream.test.ts",
+"packages/runtime/src/agent/chat-failover.test.ts",
+"server/web/app/api/models/models-keys.db.test.ts",
+"packages/std/src/provider-error.test.ts",
+"packages/voice/src/adapters/new-providers.test.ts",
+"packages/voice/src/adapters/finish-reason.test.ts",
+"packages/tools/src/schema-provider-compat.test.ts",
+"packages/voice/src/adapters/chat-deadlines.test.ts",
+"packages/tools/src/builtins-model-call.test.ts",
+"packages/voice/src/adapters/reasoning-accum.test.ts",
+"server/web/app/api/keys/keys-workspace-shape.test.ts",
+"server/web/app/api/keys/keys-workspace-route.test.ts",
+"packages/voice/src/adapters/reasoning-replay.test.ts",
+"server/web/lib/maintenance/pinned-model-drift.test.ts",
+"packages/voice/src/adapters/openrouter-discover.test.ts",
+"packages/db/src/translator-lab-models-migration.db.test.ts",
+"server/web/lib/system-manifest/config-diff.test.ts",
+"server/web/lib/maintenance/curate-pools.test.ts",
+"packages/voice/src/adapters/vision-images.test.ts",
+"packages/voice/src/adapters/openrouter-vision-discover.test.ts",
+"packages/tools/src/builtins-curation-catalog.test.ts",
+"packages/voice/src/adapters/tool-translation.test.ts",
+"server/web/lib/assistant/turn-stage-delegation.test.ts",
+"packages/db/src/control-center.test.ts",
+"server/web/lib/assistant/turn-stage.test.ts",
+"server/web/lib/agent-clone.test.ts",
+"server/web/server/w7a-fix5.db.test.ts",
+"packages/runtime/src/assistant/stage-label.test.ts",
+"server/web/lib/control/control.db.test.ts",
+"packages/mcp-core/src/build-server.test.ts",
+"server/web/lib/maintenance/spend-backfill.test.ts",
+"packages/runtime/src/assistant/run-sim-turn.test.ts",
+"server/api/src/agent/extractor-parse.test.ts",
+"packages/api-keys/src/provider-key-lookups.test.ts",
+"packages/tools/src/fleet-default-model.db.test.ts",
+"server/web/lib/system-manifest/priced-defaults.test.ts",
+"server/api/src/agent/telegram-turn.test.ts",
+"packages/content/src/persona-notes-journal.test.ts",
+"packages/voice/src/adapters/model-policy.test.ts",
+"packages/runtime/src/agent/tool-loop.test.ts",
+"packages/runtime/src/agent/spend-recording.test.ts",
+"packages/runtime/src/assistant/turn-input.test.ts",
+"server/web/lib/maintenance/spend-backfill.db.test.ts",
+"server/web/server/narrow-area-sweep.db.test.ts",
+"packages/runtime/src/agent/tool-loop.abort.test.ts",
+"packages/tools/src/circuit-trace/check.test.ts",
+"server/api/src/workflows/runs-worker-turn.test.ts",
+"server/web/lib/system-manifest/manifest.test.ts",
+"packages/runtime/src/assistant/responder-loop.test.ts",
+"packages/runtime/src/agent/tool-loop/model-caller.test.ts",
+"packages/tools/src/vault-keys.test.ts",
+"packages/tracing/src/pricing.test.ts",
+"server/web/lib/metrics-context.test.ts",
+"packages/tools/src/selection/loading.test.ts",
+"packages/tools/src/dispatch-model-key.test.ts",
+"packages/voice/src/adapters/chat-adapters.test.ts",
+"packages/tools/src/builtins-curation-write.test.ts",
+"packages/voice-client/src/provider-credential.test.ts",
+"packages/config/src/policy.test.ts",
+"server/web/lib/embedding-config-retry.test.ts",
+"packages/voice/src/adapters/openrouter-chat.test.ts",
+"server/web/lib/control/key-status.db.test.ts",
+"packages/runtime/src/assistant/assemble-turn.test.ts",
+"server/web/app/api/keys/keys-create-route.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 10,
+"n_paths": 10,
+"test_paths": [
+"packages/voice/src/adapters/google-thinking.test.ts",
+"packages/voice/src/adapters/finish-reason.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acrossworks-engineering%2Fmantle+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openai-compat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openai-compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openai-embedding.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openai-embedding.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/voice.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/voice.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/onboarding-steps.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/onboarding-steps.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice-client/src/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice-client/src/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/std/src/provider-answers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/std/src/provider-answers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tracing/src/model-context.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/model-context.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/agent/telegram/voice.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/telegram/voice.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-terminal.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-terminal.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-curation.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-curation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/adapters.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/adapters.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/embeddings/src/provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/embeddings/src/provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/app/api/models/models-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/models/models-route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/std/src/http.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/std/src/http.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/chat-archive.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/chat-archive.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/app/api/models/models-keys.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/models/models-keys.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-image-params.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-image-params.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/w7a-fix5.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/w7a-fix5.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/finish-reason.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/finish-reason.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/registry-wired.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/registry-wired.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-model-call.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-model-call.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/mcp-core/src/register/zod-schema.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/mcp-core/src/register/zod-schema.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api-keys/src/anthropic-workspace.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/api-keys/src/anthropic-workspace.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/app/api/keys/keys-workspace-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/keys/keys-workspace-route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/catalog-consistency.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/catalog-consistency.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openrouter-embedding.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-embedding.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-embed-provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-embed-provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/scan-reader-lab-model-migration.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/scan-reader-lab-model-migration.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/w7a-fix4.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/w7a-fix4.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/tool-loop/cache-fingerprint.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/tool-loop/cache-fingerprint.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/client-types/src/model-pools.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/client-types/src/model-pools.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/maintenance/curate-pools.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/curate-pools.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/maintenance/spend-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/spend-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/local-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/local-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/chat-stream.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/chat-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/push/needs-you.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/push/needs-you.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/new-providers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/new-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/spend-budget.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/spend-budget.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/mcp-core/src/register/tool-input-errors.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/mcp-core/src/register/tool-input-errors.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/narrow-row-rules.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/narrow-row-rules.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/mcp-connector-flow.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/mcp-connector-flow.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/system-manifest/worker-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/worker-route.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/narrow-area-sweep.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/narrow-area-sweep.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openrouter-decision.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-decision.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/tool-translation.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/tool-translation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/chat-failover.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/chat-failover.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/maintenance/spend-backfill.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/spend-backfill.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config/src/policy.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/config/src/policy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tracing/src/pricing.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/pricing.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/model-explorer.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/model-explorer.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tracing/src/spend.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/spend.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/embedding-backup.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/embedding-backup.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/embeddings/src/rate-limit.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/embeddings/src/rate-limit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice-client/src/providers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice-client/src/providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/provider-error-gap.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/provider-error-gap.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/dispatch-model-key.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/dispatch-model-key.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/embedding-config-retry.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/embedding-config-retry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/std/src/provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/std/src/provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/schema-provider-compat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/schema-provider-compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/deepseek-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/deepseek-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-workers.route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-workers.route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/chat-adapters.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/chat-adapters.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/dispatch-provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/dispatch-provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/tts-params.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/tts-params.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/custom-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/custom-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/translator-lab-models-migration.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/translator-lab-models-migration.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-workers.provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-workers.provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/w7-int-fix.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/w7-int-fix.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-media.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-media.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/copilot-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/copilot-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/fail-closed.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/fail-closed.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-ai-workers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-ai-workers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/foundry-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/foundry-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/provider-alerts.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/provider-alerts.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/maintenance/pinned-model-drift.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/pinned-model-drift.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/errors.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/errors.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/system-manifest/priced-defaults.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/priced-defaults.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/agent/provider-circuit.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/provider-circuit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/embeddings/src/failover.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/embeddings/src/failover.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/config/src/env-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/config/src/env-coverage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/mammouth-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/mammouth-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/w7a-fix3.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/w7a-fix3.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/system-manifest/recall-maps.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/recall-maps.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/bench/bench.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/bench/bench.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openrouter-av.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-av.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/messages.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/messages.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-curation-write.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-curation-write.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/agent/telegram-turn.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/telegram-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/mcp-core/src/call-log.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/mcp-core/src/call-log.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/tools/src/builtins-curation-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-curation-catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/bench/plant/plant.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/bench/plant/plant.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/runtime/src/agent/spend-recording.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/spend-recording.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/control-center.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/control-center.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/voice/src/adapters/openrouter-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-chat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/db/src/narrow-allowlist.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/narrow-allowlist.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/app/api/assistant/transcribe/transcribe-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/assistant/transcribe/transcribe-route.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/control/control.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/control/control.db.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api-keys/src/provider-key-lookups.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/api-keys/src/provider-key-lookups.test.ts"
+},
+{
+"term": "openai",
+"path": "server/api/src/agent/background-prompts.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/background-prompts.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/server/a6b-exit-sweep.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/a6b-exit-sweep.db.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/lib/system-manifest/manifest.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/manifest.test.ts"
+},
+{
+"term": "openai",
+"path": "server/web/app/api/ai-workers/ai-workers-bridge.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/ai-workers/ai-workers-bridge.db.test.ts"
+},
+{
+"term": "openai",
+"path": "eslint-rules/spend-recording.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/eslint-rules/spend-recording.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/api-keys/src/anthropic-workspace.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/api-keys/src/anthropic-workspace.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/anthropic-headers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/anthropic-headers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/model-combos.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/model-combos.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/model-explorer.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/model-explorer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tracing/src/spend.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/spend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/std/src/provider-answers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/std/src/provider-answers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/retry.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/retry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tracing/src/model-context.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/model-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/maintenance/pool-fit.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/pool-fit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/messages.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/model-context-window.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/model-context-window.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/api/src/agent/extractor-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/extractor-chat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/live-ids.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/live-ids.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/catalog-drift.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/catalog-drift.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/fleet-default-model.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/fleet-default-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/app/api/models/models-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/models/models-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/route-base.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/route-base.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/ai-workers-model-fit.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/ai-workers-model-fit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/chat-stream.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/chat-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/chat-failover.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/chat-failover.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/app/api/models/models-keys.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/models/models-keys.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/std/src/provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/std/src/provider-error.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/new-providers.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/new-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/finish-reason.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/finish-reason.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/schema-provider-compat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/schema-provider-compat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/chat-deadlines.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/chat-deadlines.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/builtins-model-call.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-model-call.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/reasoning-accum.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/reasoning-accum.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/app/api/keys/keys-workspace-shape.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/keys/keys-workspace-shape.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/app/api/keys/keys-workspace-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/keys/keys-workspace-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/reasoning-replay.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/reasoning-replay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/maintenance/pinned-model-drift.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/pinned-model-drift.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/openrouter-discover.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-discover.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/db/src/translator-lab-models-migration.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/translator-lab-models-migration.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/system-manifest/config-diff.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/config-diff.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/maintenance/curate-pools.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/curate-pools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/vision-images.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/vision-images.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/openrouter-vision-discover.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-vision-discover.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/builtins-curation-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-curation-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/tool-translation.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/tool-translation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/assistant/turn-stage-delegation.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/assistant/turn-stage-delegation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/db/src/control-center.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/db/src/control-center.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/assistant/turn-stage.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/assistant/turn-stage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/agent-clone.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/agent-clone.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/server/w7a-fix5.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/w7a-fix5.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/assistant/stage-label.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/assistant/stage-label.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/control/control.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/control/control.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/mcp-core/src/build-server.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/mcp-core/src/build-server.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/maintenance/spend-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/spend-backfill.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/assistant/run-sim-turn.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/assistant/run-sim-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/api/src/agent/extractor-parse.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/extractor-parse.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/api-keys/src/provider-key-lookups.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/api-keys/src/provider-key-lookups.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/fleet-default-model.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/fleet-default-model.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/system-manifest/priced-defaults.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/priced-defaults.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/api/src/agent/telegram-turn.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/agent/telegram-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/content/src/persona-notes-journal.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/content/src/persona-notes-journal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/model-policy.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/model-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/tool-loop.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/tool-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/spend-recording.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/spend-recording.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/assistant/turn-input.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/assistant/turn-input.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/maintenance/spend-backfill.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/maintenance/spend-backfill.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/server/narrow-area-sweep.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/server/narrow-area-sweep.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/tool-loop.abort.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/tool-loop.abort.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/circuit-trace/check.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/circuit-trace/check.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/api/src/workflows/runs-worker-turn.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/api/src/workflows/runs-worker-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/system-manifest/manifest.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/system-manifest/manifest.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/assistant/responder-loop.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/assistant/responder-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/agent/tool-loop/model-caller.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/agent/tool-loop/model-caller.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/vault-keys.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/vault-keys.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tracing/src/pricing.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tracing/src/pricing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/metrics-context.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/metrics-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/selection/loading.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/selection/loading.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/dispatch-model-key.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/dispatch-model-key.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/chat-adapters.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/chat-adapters.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/tools/src/builtins-curation-write.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/tools/src/builtins-curation-write.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice-client/src/provider-credential.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice-client/src/provider-credential.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/config/src/policy.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/config/src/policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/embedding-config-retry.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/embedding-config-retry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/voice/src/adapters/openrouter-chat.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/openrouter-chat.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/lib/control/key-status.db.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/lib/control/key-status.db.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/runtime/src/assistant/assemble-turn.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/runtime/src/assistant/assemble-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "server/web/app/api/keys/keys-create-route.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/server/web/app/api/keys/keys-create-route.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/voice/src/adapters/google-thinking.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/google-thinking.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/voice/src/adapters/finish-reason.test.ts",
+"url": "https://raw.githubusercontent.com/crossworks-engineering/mantle/090e00d0cdbf98475f1ec42e35a12f34f0ae46b1/packages/voice/src/adapters/finish-reason.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T07:17:26Z"
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ CI\\ \\(API\\ \\&\\ TypeORM\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-ci",
+   "name": "Backend CI (API & TypeORM)",
+   "postgres": "https://raw.githubusercontent.com/MSU-Students/msu-lalan/19d2242d3afdf67b67a93939e76b2b1ed6fbfc70/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MSU-Students/msu-lalan/19d2242d3afdf67b67a93939e76b2b1ed6fbfc70/.github/workflows/ci.yml#L46 step: npm run test:api",
+     "https://raw.githubusercontent.com/MSU-Students/msu-lalan/19d2242d3afdf67b67a93939e76b2b1ed6fbfc70/package.json#L19 test:api: npm run test --workspace=api",
+     "https://raw.githubusercontent.com/MSU-Students/msu-lalan/19d2242d3afdf67b67a93939e76b2b1ed6fbfc70/api/package.json#L13 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:api",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "lalan_test_user",
+    "DB_PASSWORD": "lalan_test_password",
+    "DB_DATABASE": "msu_lalan_test_db",
+    "JWT_SECRET": "ci_test_jwt_secret_key_12345",
+    "GOOGLE_CLIENT_ID": "test_client_id",
+    "GOOGLE_CLIENT_SECRET": "test_client_secret"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "lalan_test_user",
+    "DB_PASSWORD": "lalan_test_password",
+    "DB_DATABASE": "msu_lalan_test_db",
+    "JWT_SECRET": "ci_test_jwt_secret_key_12345",
+    "GOOGLE_CLIENT_ID": "test_client_id",
+    "GOOGLE_CLIENT_SECRET": "test_client_secret"
+   },
+   "regex": "Backend\\ CI\\ \\(API\\ \\&\\ TypeORM\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/MSU-Students/msu-lalan/19d2242d3afdf67b67a93939e76b2b1ed6fbfc70/api/package.json#L13"
+ ]
+}

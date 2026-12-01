@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/friends-innovation-lab/qori-slack/2c5460c1f67ad3dadb5a53b99ccd5ca3b43a2872/.github/workflows/ci.yml#L15 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/friends-innovation-lab/qori-slack/2c5460c1f67ad3dadb5a53b99ccd5ca3b43a2872/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/friends-innovation-lab/qori-slack/2c5460c1f67ad3dadb5a53b99ccd5ca3b43a2872/backend/package.json#L22 test: NODE_ENV=test jest --config jest.config.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "qori_test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "qori_test",
+    "DB_DIALECT": "postgres",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "qori_test",
+    "TEST_DB_PASSWORD": "test",
+    "TEST_DB_NAME": "qori_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/friends-innovation-lab/qori-slack/2c5460c1f67ad3dadb5a53b99ccd5ca3b43a2872/backend/package.json#L22"
+ ]
+}

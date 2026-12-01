@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci_backend.yaml",
+ "workflow_path": ".github/workflows/ci_backend.yaml",
+ "test_workflow_file": ".github/workflows/ci_backend.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NascentCore/inty/5e4b6cbd2c4ba1369ee168b5751e644cec0d8fe8/.github/workflows/ci_backend.yaml#L62 services.pgsql.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NascentCore/inty/5e4b6cbd2c4ba1369ee168b5751e644cec0d8fe8/.github/workflows/ci_backend.yaml#L193 step: python -m pytest -m \"not noci\" -v -s \"${PYTEST_TARGETS[@]}\" --capture=fd --show-capture=no"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -m \"not noci\" -v -s \"${PYTEST_TARGETS[@]}\" --capture=fd --show-capture=no",
+   "step_env": {
+    "INTY_LOGGING_LEVEL": "INFO",
+    "INTY_CONSOLE_LOGGING_LEVEL": "INFO",
+    "UVICORN_LOG_LEVEL": "warning"
+   },
+   "env": {
+    "PYTHONPATH": ".",
+    "INTY_CONFIG_YAML": "devops/config.yaml.test",
+    "INTY_LOGGING_LEVEL": "INFO",
+    "INTY_CONSOLE_LOGGING_LEVEL": "INFO",
+    "UVICORN_LOG_LEVEL": "warning"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NascentCore/inty/5e4b6cbd2c4ba1369ee168b5751e644cec0d8fe8/.github/workflows/ci_backend.yaml#L193"
+ ]
+}

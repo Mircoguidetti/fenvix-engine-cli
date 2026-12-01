@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(PostgreSQL\\ migrations\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Test (PostgreSQL migrations)",
+   "postgres": "https://raw.githubusercontent.com/Brunova-Engineering/brunova-openwa/6e414111869390b2276fb0201f1aa863474de394/.github/workflows/ci.yml#L196 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Brunova-Engineering/brunova-openwa/6e414111869390b2276fb0201f1aa863474de394/.github/workflows/ci.yml#L243 step: npx jest --runInBand src/database/migrations/__tests__/1782400000000-AddMessagesFts.pg.spec.ts src/database/migrations/__tests__/pg-boot-migrations.pg.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --runInBand src/database/migrations/__tests__/1782400000000-AddMessagesFts.pg.spec.ts src/database/migrations/__tests__/pg-boot-migrations.pg.spec.ts",
+   "step_env": {
+    "DATABASE_TYPE": "postgres",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USERNAME": "openwa",
+    "DATABASE_PASSWORD": "openwa",
+    "DATABASE_NAME": "openwa"
+   },
+   "env": {
+    "DATABASE_TYPE": "postgres",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USERNAME": "openwa",
+    "DATABASE_PASSWORD": "openwa",
+    "DATABASE_NAME": "openwa"
+   },
+   "regex": "Test\\ \\(PostgreSQL\\ migrations\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Brunova-Engineering/brunova-openwa/6e414111869390b2276fb0201f1aa863474de394/.github/workflows/ci.yml#L243"
+ ]
+}

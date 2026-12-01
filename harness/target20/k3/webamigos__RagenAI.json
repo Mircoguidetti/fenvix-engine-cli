@@ -1,0 +1,627 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 274,
+"n_paths": 274,
+"test_paths": [
+"apps/api/src/common/utils/openai-format.spec.ts",
+"apps/api/src/common/filters/openai-exception.filter.spec.ts",
+"apps/api/src/files/files.mapper.spec.ts",
+"apps/api/src/models/models.mapper.spec.ts",
+"apps/api/src/models/models.service.spec.ts",
+"apps/api/src/chains/moderation-instance.spec.ts",
+"apps/api/src/files/files.service.spec.ts",
+"apps/api/src/chains/basic-rag/initialize-basic-rag.service.spec.ts",
+"apps/api/src/chat-completions/dto/create-chat-completion.dto.spec.ts",
+"apps/api/src/llm/native-models.spec.ts",
+"apps/api/src/threads/messages.service.spec.ts",
+"apps/api/src/security/tool-arg-inspector.spec.ts",
+"apps/api/src/chat-completions/chat-completions.service.spec.ts",
+"apps/api/src/threads/messages.mapper.spec.ts",
+"apps/api/src/assistants/assistants.mapper.spec.ts",
+"apps/admin/src/lib/__tests__/audit.test.ts",
+"packages/env/src/__tests__/fragments.test.ts",
+"packages/llm-gateway/src/__tests__/probe.test.ts",
+"packages/create-ragen-app/src/__tests__/args.test.ts",
+"packages/llm-gateway/src/__tests__/availability.test.ts",
+"packages/create-ragen-app/src/__tests__/appliance.test.ts",
+"packages/llm-gateway/src/__tests__/described-models.test.ts",
+"packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"apps/web/src/app/lib/services/__tests__/moderation-instance.test.ts",
+"packages/create-ragen-app/src/__tests__/cli.test.ts",
+"apps/web/src/app/api/threads/services/__tests__/model-not-configured.test.ts",
+"apps/web/src/features/guardrails/__tests__/moderation-evaluator.test.ts",
+"tests/architecture/the-appliance-route-table-covers-every-default-model.test.ts",
+"apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts",
+"apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts",
+"packages/platform-contracts/src/__tests__/redaction.test.ts",
+"apps/api/src/guardrails/run-input-guardrails.service.spec.ts",
+"apps/api/src/assistants/assistants.service.spec.ts",
+"apps/api/src/audit-logs/audit-log.service.spec.ts",
+"apps/api/src/organizations/organization-settings.service.spec.ts",
+"apps/api/src/threads/threads.mapper.spec.ts",
+"apps/web/src/libs/speech/__tests__/openai-provider.test.ts",
+"tests/scripts/appliance-egress-check.test.ts",
+"packages/llm-gateway/src/__tests__/embeddings.test.ts",
+"packages/llm-gateway/src/__tests__/behaviours.test.ts",
+"packages/llm-gateway/src/__tests__/resolve-model.test.ts",
+"packages/llm-gateway/src/__tests__/missing-models.test.ts",
+"packages/create-ragen-app/src/__tests__/manual-setup.test.ts",
+"packages/create-ragen-app/src/__tests__/llm-provider.test.ts",
+"packages/llm-gateway/src/__tests__/structured-outputs.test.ts",
+"packages/llm-gateway/src/__tests__/credentials-from-env.test.ts",
+"apps/web/src/features/setup/__tests__/inspect-environment.test.ts",
+"packages/guardrails/src/__tests__/provider-error.test.ts",
+"tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"packages/llm-gateway/src/__tests__/route-table.test.ts",
+"packages/ragen-cli/src/__tests__/api.test.ts",
+"apps/worker/src/config/__tests__/env.spec.ts",
+"packages/platform-contracts/src/__tests__/model-catalog.test.ts",
+"apps/web/src/features/ai-usage/services/commands/__tests__/create-ai-usage-command.test.ts",
+"apps/worker/src/services/llm/__tests__/provider.test.ts",
+"apps/web/src/libs/ragen-api-client/__tests__/client.test.ts",
+"apps/mcp/src/client/__tests__/ragen-api-client.test.ts",
+"apps/web/src/libs/chains/basic-rag/__tests__/chain-guardrail-source.test.ts",
+"packages/guardrails/src/__tests__/input-stage.test.ts",
+"apps/worker/src/activities/documents/__tests__/score-document-for-rag.test.ts",
+"apps/web/src/app/components/MyProfile/ChatInstanceSettings/__tests__/actions.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 86,
+"n_paths": 86,
+"test_paths": [
+"apps/api/src/models/models.mapper.spec.ts",
+"apps/api/src/security/tool-arg-inspector.spec.ts",
+"apps/api/src/organizations/organization-settings.service.spec.ts",
+"packages/llm-gateway/src/__tests__/embeddings.test.ts",
+"packages/create-ragen-app/src/__tests__/manual-setup.test.ts",
+"packages/create-ragen-app/src/__tests__/llm-provider.test.ts",
+"packages/create-ragen-app/src/__tests__/args.test.ts",
+"packages/llm-gateway/src/__tests__/credentials-from-env.test.ts",
+"tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"packages/llm-gateway/src/__tests__/route-table.test.ts",
+"packages/llm-gateway/src/__tests__/availability.test.ts",
+"packages/env/src/__tests__/fragments.test.ts",
+"apps/worker/src/config/__tests__/env.spec.ts",
+"apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts",
+"packages/create-ragen-app/src/__tests__/cli.test.ts",
+"packages/platform-contracts/src/__tests__/model-catalog.test.ts",
+"apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts",
+"apps/web/src/features/setup/__tests__/inspect-environment.test.ts",
+"packages/platform-contracts/src/__tests__/redaction.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 72,
+"n_paths": 72,
+"test_paths": [
+"apps/api/src/mcp/connect-is-guarded.spec.ts",
+"apps/api/src/chains/basic-rag/operations-section-selection.spec.ts",
+"apps/api/src/chains/basic-rag/operations.spec.ts",
+"apps/api/src/connectors/connectors.service.spec.ts",
+"apps/web/src/libs/chains/basic-rag/__tests__/operations-section-selection-call.test.ts",
+"packages/connector-guard/src/__tests__/guarded-mcp-transport.test.ts",
+"apps/web/src/libs/mcp/__tests__/connect-is-guarded.test.ts",
+"packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"apps/web/src/libs/chains/basic-rag/__tests__/operations.test.ts",
+"apps/web/src/features/brain-assistant/__tests__/run-turn.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awebamigos%2FRagenAI+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/api/src/common/utils/openai-format.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/common/utils/openai-format.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/common/filters/openai-exception.filter.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/common/filters/openai-exception.filter.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/files/files.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/files/files.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/models/models.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/models/models.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/models/models.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/models/models.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/chains/moderation-instance.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chains/moderation-instance.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/files/files.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/files/files.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/chains/basic-rag/initialize-basic-rag.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chains/basic-rag/initialize-basic-rag.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/chat-completions/dto/create-chat-completion.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chat-completions/dto/create-chat-completion.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/llm/native-models.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/llm/native-models.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/threads/messages.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/threads/messages.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/security/tool-arg-inspector.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/security/tool-arg-inspector.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/chat-completions/chat-completions.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chat-completions/chat-completions.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/threads/messages.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/threads/messages.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/assistants/assistants.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/assistants/assistants.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/admin/src/lib/__tests__/audit.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/admin/src/lib/__tests__/audit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/env/src/__tests__/fragments.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/env/src/__tests__/fragments.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/probe.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/probe.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-ragen-app/src/__tests__/args.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/args.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/availability.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/availability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-ragen-app/src/__tests__/appliance.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/appliance.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/described-models.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/described-models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/native-chat-model.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/app/lib/services/__tests__/moderation-instance.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/app/lib/services/__tests__/moderation-instance.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-ragen-app/src/__tests__/cli.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/cli.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/app/api/threads/services/__tests__/model-not-configured.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/app/api/threads/services/__tests__/model-not-configured.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/guardrails/__tests__/moderation-evaluator.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/features/guardrails/__tests__/moderation-evaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/architecture/the-appliance-route-table-covers-every-default-model.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/tests/architecture/the-appliance-route-table-covers-every-default-model.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/platform-contracts/src/__tests__/redaction.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/platform-contracts/src/__tests__/redaction.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/guardrails/run-input-guardrails.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/guardrails/run-input-guardrails.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/assistants/assistants.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/assistants/assistants.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/audit-logs/audit-log.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/audit-logs/audit-log.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/organizations/organization-settings.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/organizations/organization-settings.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/src/threads/threads.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/threads/threads.mapper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/libs/speech/__tests__/openai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/speech/__tests__/openai-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/scripts/appliance-egress-check.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/tests/scripts/appliance-egress-check.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/behaviours.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/behaviours.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/resolve-model.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/resolve-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/missing-models.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/missing-models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-ragen-app/src/__tests__/manual-setup.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/manual-setup.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-ragen-app/src/__tests__/llm-provider.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/llm-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/structured-outputs.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/structured-outputs.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/credentials-from-env.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/credentials-from-env.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/setup/__tests__/inspect-environment.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/features/setup/__tests__/inspect-environment.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/guardrails/src/__tests__/provider-error.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/guardrails/src/__tests__/provider-error.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/tests/architecture/model-providers-are-reached-through-the-gateway.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-gateway/src/__tests__/route-table.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/route-table.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ragen-cli/src/__tests__/api.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/ragen-cli/src/__tests__/api.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/src/config/__tests__/env.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/worker/src/config/__tests__/env.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/platform-contracts/src/__tests__/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/platform-contracts/src/__tests__/model-catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/ai-usage/services/commands/__tests__/create-ai-usage-command.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/features/ai-usage/services/commands/__tests__/create-ai-usage-command.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/src/services/llm/__tests__/provider.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/worker/src/services/llm/__tests__/provider.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/libs/ragen-api-client/__tests__/client.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/ragen-api-client/__tests__/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/mcp/src/client/__tests__/ragen-api-client.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/mcp/src/client/__tests__/ragen-api-client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/libs/chains/basic-rag/__tests__/chain-guardrail-source.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/chains/basic-rag/__tests__/chain-guardrail-source.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/guardrails/src/__tests__/input-stage.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/guardrails/src/__tests__/input-stage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/src/activities/documents/__tests__/score-document-for-rag.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/worker/src/activities/documents/__tests__/score-document-for-rag.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/app/components/MyProfile/ChatInstanceSettings/__tests__/actions.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/app/components/MyProfile/ChatInstanceSettings/__tests__/actions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/api/src/models/models.mapper.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/models/models.mapper.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/api/src/security/tool-arg-inspector.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/security/tool-arg-inspector.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/api/src/organizations/organization-settings.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/organizations/organization-settings.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-gateway/src/__tests__/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/embeddings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/create-ragen-app/src/__tests__/manual-setup.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/manual-setup.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/create-ragen-app/src/__tests__/llm-provider.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/llm-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/create-ragen-app/src/__tests__/args.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/args.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-gateway/src/__tests__/credentials-from-env.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/credentials-from-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/tests/architecture/model-providers-are-reached-through-the-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/native-chat-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-gateway/src/__tests__/route-table.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/route-table.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/llm-gateway/src/__tests__/availability.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/availability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/env/src/__tests__/fragments.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/env/src/__tests__/fragments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/src/config/__tests__/env.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/worker/src/config/__tests__/env.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/security/__tests__/tool-arg-inspector.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/create-ragen-app/src/__tests__/cli.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/create-ragen-app/src/__tests__/cli.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/platform-contracts/src/__tests__/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/platform-contracts/src/__tests__/model-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/admin/src/app/(dashboard)/models/__tests__/actions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/web/src/features/setup/__tests__/inspect-environment.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/features/setup/__tests__/inspect-environment.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/platform-contracts/src/__tests__/redaction.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/platform-contracts/src/__tests__/redaction.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/api/src/mcp/connect-is-guarded.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/mcp/connect-is-guarded.spec.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/api/src/chains/basic-rag/operations-section-selection.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chains/basic-rag/operations-section-selection.spec.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/api/src/chains/basic-rag/operations.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/chains/basic-rag/operations.spec.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/api/src/connectors/connectors.service.spec.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/api/src/connectors/connectors.service.spec.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/web/src/libs/chains/basic-rag/__tests__/operations-section-selection-call.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/chains/basic-rag/__tests__/operations-section-selection-call.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/connector-guard/src/__tests__/guarded-mcp-transport.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/connector-guard/src/__tests__/guarded-mcp-transport.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/web/src/libs/mcp/__tests__/connect-is-guarded.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/mcp/__tests__/connect-is-guarded.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/llm-gateway/src/__tests__/native-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/packages/llm-gateway/src/__tests__/native-chat-model.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/architecture/model-providers-are-reached-through-the-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/tests/architecture/model-providers-are-reached-through-the-gateway.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/web/src/libs/chains/basic-rag/__tests__/operations.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/libs/chains/basic-rag/__tests__/operations.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/web/src/features/brain-assistant/__tests__/run-turn.test.ts",
+"url": "https://raw.githubusercontent.com/webamigos/RagenAI/2ce2bd68294dba06d62c321a129b7acb1238747f/apps/web/src/features/brain-assistant/__tests__/run-turn.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T07:23:56Z"
+}

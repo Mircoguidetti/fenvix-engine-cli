@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ on\\ Postgres,\\ with\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "tests on Postgres, with coverage",
+   "postgres": "https://raw.githubusercontent.com/StateousLabs/stateous/b3bfb8323b3fd4385906df143a4877ba28228d53/.github/workflows/ci.yml#L35 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StateousLabs/stateous/b3bfb8323b3fd4385906df143a4877ba28228d53/.github/workflows/ci.yml#L53 step: uv run coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run coverage run -m pytest",
+   "step_env": {},
+   "env": {
+    "STATEOUS_TEST_POSTGRES": "postgresql://stateous:stateous@localhost:5432/postgres",
+    "COVERAGE_FILE": "${{ github.workspace }}/.coverage"
+   },
+   "regex": "tests\\ on\\ Postgres,\\ with\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/StateousLabs/stateous/b3bfb8323b3fd4385906df143a4877ba28228d53/.github/workflows/ci.yml#L53"
+ ]
+}

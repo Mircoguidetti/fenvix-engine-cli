@@ -1,0 +1,84 @@
+{
+ "workflow_file": "database-bootstrap.yml",
+ "workflow_path": ".github/workflows/database-bootstrap.yml",
+ "test_workflow_file": ".github/workflows/database-bootstrap.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "fresh\\-bootstrap"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fresh-bootstrap",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SKYNET-Thesis/se/cd73462dd8ef89a4649dc1bd2a803116ed87c096/.github/workflows/database-bootstrap.yml#L42 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SKYNET-Thesis/se/cd73462dd8ef89a4649dc1bd2a803116ed87c096/.github/workflows/database-bootstrap.yml#L197 step: npx jest --runInBand --testPathPatterns '(db|int)\\.spec' --json --outputFile=\"$RUNNER_TEMP/db-tests.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --runInBand --testPathPatterns '(db|int)\\.spec' --json --outputFile=\"$RUNNER_TEMP/db-tests.json\"",
+   "step_env": {
+    "DATABASE_URL": "${{ env.MAIN_DB_URL }}?schema=public",
+    "DIRECT_URL": "${{ env.MAIN_DB_URL }}?schema=public",
+    "RUN_POSTGRES_INTEGRATION": "1",
+    "RUN_RUNTIME_ROLE_SECURITY": "1",
+    "RUN_LOCAL_S3_INTEGRATION": "1",
+    "RUN_IOT_FEEDBACK_INTEGRATION": "1",
+    "VISTA_INTEGRATION_DATABASE_URL": "${{ env.MAIN_DB_URL }}",
+    "AWS_REGION": "us-east-1",
+    "AWS_ACCESS_KEY_ID": "vista_media_test",
+    "AWS_SECRET_ACCESS_KEY": "vista_media_test_only_password",
+    "LEARNING_MEDIA_S3_ACCESS_KEY": "vista_media_test",
+    "LEARNING_MEDIA_S3_SECRET_KEY": "vista_media_test_only_password"
+   },
+   "env": {
+    "PGPASSWORD": "ci-disposable-local-only",
+    "VISTA_DATABASE_PROJECT_REF": "vista-course-builder-test",
+    "POSTGRES_SERVICE_PORT": "${{ job.services.postgres.ports[5432] }}",
+    "S3_SERVICE_PORT": "${{ job.services.s3.ports[9000] }}",
+    "VISTA_RUNNER_TEST_DATABASE_URL": "${{ env.SECOND_DB_URL }}?sslmode=disable",
+    "VISTA_BOOTSTRAP_VERIFY_DATABASE_URL": "${{ env.MAIN_DB_URL }}",
+    "VISTA_D03_MIGRATION_TEST_URL": "${{ env.MAIN_DB_URL }}",
+    "VISTA_STAGED_M_DATABASE_URL": "${{ env.MAIN_DB_URL }}",
+    "DATABASE_URL": "${{ env.MAIN_DB_URL }}?schema=public",
+    "DIRECT_URL": "${{ env.MAIN_DB_URL }}?schema=public",
+    "RUN_POSTGRES_INTEGRATION": "1",
+    "RUN_RUNTIME_ROLE_SECURITY": "1",
+    "RUN_LOCAL_S3_INTEGRATION": "1",
+    "RUN_IOT_FEEDBACK_INTEGRATION": "1",
+    "VISTA_INTEGRATION_DATABASE_URL": "${{ env.MAIN_DB_URL }}",
+    "AWS_REGION": "us-east-1",
+    "AWS_ACCESS_KEY_ID": "vista_media_test",
+    "AWS_SECRET_ACCESS_KEY": "vista_media_test_only_password",
+    "LEARNING_MEDIA_S3_ACCESS_KEY": "vista_media_test",
+    "LEARNING_MEDIA_S3_SECRET_KEY": "vista_media_test_only_password"
+   },
+   "regex": "fresh\\-bootstrap",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/SKYNET-Thesis/se/cd73462dd8ef89a4649dc1bd2a803116ed87c096/.github/workflows/database-bootstrap.yml#L197"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\uff08pytest\\ \\+\\ \u771f\\ PG\uff09",
+  "integration\uff08Redis=redis:7\\-alpine\uff09"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test\uff08pytest + \u771f PG\uff09",
+   "postgres": "https://raw.githubusercontent.com/LKM-AHZ/LKM-service/7a1a69f0615387d21d4e684033f9e16e1582a1fb/.github/workflows/ci.yml#L82 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LKM-AHZ/LKM-service/7a1a69f0615387d21d4e684033f9e16e1582a1fb/.github/workflows/ci.yml step: uv run pytest -q    --cov --cov-report=term-missing:skip-covered    --cov-report=xml:coverage.xml    --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q    --cov --cov-report=term-missing:skip-covered    --cov-report=xml:coverage.xml    --cov-fail-under=80",
+   "step_env": {},
+   "env": {
+    "LKM_DB_PASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}",
+    "LKM_AUTH_DB_PASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}",
+    "PGPASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}"
+   },
+   "regex": "test\uff08pytest\\ \\+\\ \u771f\\ PG\uff09",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "integration\uff08Redis=${{ matrix.redis_image }}\uff09",
+   "postgres": "https://raw.githubusercontent.com/LKM-AHZ/LKM-service/7a1a69f0615387d21d4e684033f9e16e1582a1fb/.github/workflows/ci.yml#L82 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LKM-AHZ/LKM-service/7a1a69f0615387d21d4e684033f9e16e1582a1fb/.github/workflows/ci.yml#L183 step: uv run --with 'testcontainers[postgres,redis]==4.15.0' pytest -m integration -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --with 'testcontainers[postgres,redis]==4.15.0' pytest -m integration -q",
+   "step_env": {},
+   "env": {
+    "LKM_IT_USE_TESTCONTAINERS": "1",
+    "LKM_IT_REDIS_IMAGE": "${{ matrix.redis_image }}",
+    "LKM_DB_PASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}",
+    "LKM_AUTH_DB_PASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}",
+    "PGPASSWORD": "${{ vars.CI_POSTGRES_PASSWORD || 'postgres' }}"
+   },
+   "regex": "integration\uff08Redis=redis:7\\-alpine\uff09",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "redis_image": "redis:7-alpine"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LKM-AHZ/LKM-service/7a1a69f0615387d21d4e684033f9e16e1582a1fb/.github/workflows/ci.yml"
+ ]
+}

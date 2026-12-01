@@ -1,0 +1,60 @@
+{
+ "workflow_file": "engine-ci.yml",
+ "workflow_path": ".github/workflows/engine-ci.yml",
+ "test_workflow_file": ".github/workflows/engine-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lifecycle\\-postgres \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lifecycle-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MaraClaw/MaraClaw/930bdf628f4e4d75d1cb7981efe8c91b2823f943/.github/workflows/engine-ci.yml#L179 services.postgres.image postgres:18.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MaraClaw/MaraClaw/930bdf628f4e4d75d1cb7981efe8c91b2823f943/.github/workflows/engine-ci.yml step: uv run --no-sync python -m pytest -p scripts.pytest_shard --test-shard-index=${{ matrix.shard }} --test-shard-count=8 -q -x --tb=short --durations=20"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync python -m pytest -p scripts.pytest_shard --test-shard-index=${{ matrix.shard }} --test-shard-count=8 -q -x --tb=short --durations=20",
+   "step_env": {},
+   "env": {
+    "AGENT_SETUP_TEST_DATABASE_URL": "postgresql://lifecycle_qa:lifecycle_qa@localhost:5432/lifecycle_qa",
+    "AGENT_SETUP_TEST_DATABASE_DISPOSABLE": "1",
+    "MARACLAW_TEST_POSTGRES_DSN": "postgresql://lifecycle_qa:lifecycle_qa@localhost:5432/lifecycle_qa",
+    "CHAT_SUBMISSION_TEST_DATABASE_URL": "postgresql://lifecycle_qa:lifecycle_qa@localhost:5432/lifecycle_qa",
+    "BOOTSTRAP_TEST_DATABASE_URL": "postgresql://lifecycle_qa:lifecycle_qa@localhost:5432/lifecycle_qa",
+    "MARACLAW_TEST_REDIS_URL": "redis://localhost:6379/0",
+    "AUTH_EMAIL_TEST_REDIS_URL": "redis://localhost:6379/1"
+   },
+   "regex": "lifecycle\\-postgres \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/MaraClaw/MaraClaw/930bdf628f4e4d75d1cb7981efe8c91b2823f943/.github/workflows/engine-ci.yml"
+ ]
+}

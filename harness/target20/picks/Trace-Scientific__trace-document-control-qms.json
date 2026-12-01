@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Demo\\ fixture\\ PostgreSQL\\ integration",
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "demo_fixture_integration",
+   "name": "Demo fixture PostgreSQL integration",
+   "postgres": "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L36 step: npx vitest run src/lib/documents/demo-fixture-postgres.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run src/lib/documents/demo-fixture-postgres.integration.test.ts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://trace_qms_test:local_integration_test_only@127.0.0.1:5433/trace_qms_integration_test?schema=public",
+    "RUN_DEMO_FIXTURE_INTEGRATION": "1"
+   },
+   "regex": "Demo\\ fixture\\ PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L120 step: npm test",
+     "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/trace_qms_restore",
+    "APP_RELEASE_VERSION": "0.1.0-rc.9",
+    "APP_RELEASE_SHA": "${{ github.sha }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "demo-fixture-migrated-schema.yml",
+   ".github/workflows/demo-fixture-migrated-schema.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L36"
+ ]
+}

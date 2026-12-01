@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck,\\ lint,\\ unit\\ tests,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "typecheck, lint, unit tests, build",
+   "postgres": "https://raw.githubusercontent.com/VTKLeuven/dopl/8462cc58ce05ad8ed2a4bb3dd2157a0e2d82f3b7/.github/workflows/ci.yml#L23 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VTKLeuven/dopl/8462cc58ce05ad8ed2a4bb3dd2157a0e2d82f3b7/.github/workflows/ci.yml#L46 step: pnpm test",
+     "https://raw.githubusercontent.com/VTKLeuven/dopl/8462cc58ce05ad8ed2a4bb3dd2157a0e2d82f3b7/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://dopl:dopl@localhost:54320/dopl",
+    "DATABASE_URL_TEST": "postgresql://dopl:dopl@localhost:54320/dopl_test"
+   },
+   "regex": "typecheck,\\ lint,\\ unit\\ tests,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VTKLeuven/dopl/8462cc58ce05ad8ed2a4bb3dd2157a0e2d82f3b7/package.json#L15"
+ ]
+}

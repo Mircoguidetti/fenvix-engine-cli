@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \u306e\u30c6\u30b9\u30c8\uff08.+?/4\uff09"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "API \u306e\u30c6\u30b9\u30c8\uff08${{ matrix.shard }}/4\uff09",
+   "postgres": "https://raw.githubusercontent.com/takumi-okuya-dev/meguru-app/4807113fd9e21f4358da473a3146e9836b5788ca/.github/workflows/ci.yml#L81 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/takumi-okuya-dev/meguru-app/4807113fd9e21f4358da473a3146e9836b5788ca/.github/workflows/ci.yml#L122 step: pnpm --filter ./apps/api exec vitest run --shard=\"$SHARD/4\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter ./apps/api exec vitest run --shard=\"$SHARD/4\"",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "API\\ \u306e\u30c6\u30b9\u30c8\uff08.+?/4\uff09",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/takumi-okuya-dev/meguru-app/4807113fd9e21f4358da473a3146e9836b5788ca/.github/workflows/ci.yml#L122"
+ ]
+}

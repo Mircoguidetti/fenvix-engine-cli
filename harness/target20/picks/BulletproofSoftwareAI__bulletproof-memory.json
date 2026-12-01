@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-schema"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-schema",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-memory/5e26dd26f6c03e5f11f943cc11a067cfc0625255/.github/workflows/ci.yml#L78 step: pg_ctlcluster",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-memory/5e26dd26f6c03e5f11f943cc11a067cfc0625255/.github/workflows/ci.yml#L119 step: npx vitest run tests/memory-migration/store-init --reporter=default --reporter=json --outputFile.json=store-init.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run tests/memory-migration/store-init --reporter=default --reporter=json --outputFile.json=store-init.json",
+   "step_env": {
+    "BPM_INIT_IT_PG_HOST": "127.0.0.1",
+    "BPM_INIT_IT_PG_PORT": "5432",
+    "BPM_INIT_IT_PG_SUPERUSER": "memory",
+    "BPM_INIT_IT_PG_SUPERPASS": "memory"
+   },
+   "env": {
+    "CLAUDE_MEMORY_PG_HOST": "127.0.0.1",
+    "CLAUDE_MEMORY_PG_PORT": "5432",
+    "CLAUDE_MEMORY_PG_USER": "memory",
+    "CLAUDE_MEMORY_PG_DB": "memory",
+    "CLAUDE_MEMORY_PG_PASSWORD": "memory",
+    "PGPASSWORD": "memory",
+    "BPM_INIT_IT_PG_HOST": "127.0.0.1",
+    "BPM_INIT_IT_PG_PORT": "5432",
+    "BPM_INIT_IT_PG_SUPERUSER": "memory",
+    "BPM_INIT_IT_PG_SUPERPASS": "memory"
+   },
+   "regex": "postgres\\-schema",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/BulletproofSoftwareAI/bulletproof-memory/5e26dd26f6c03e5f11f943cc11a067cfc0625255/.github/workflows/ci.yml#L119"
+ ]
+}

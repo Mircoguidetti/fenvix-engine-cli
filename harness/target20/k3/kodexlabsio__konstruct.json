@@ -1,0 +1,102 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+filename%3Abuild-and-test.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [
+"tests/test_registry.py",
+"tests/fixtures/odcs/odcs-json-schema-v3.2.0.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [
+"tests/test_answer_benchmark.py",
+"tests/test_toolkit.py",
+"tests/test_commit_message.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Akodexlabsio%2Fkonstruct+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_registry.py",
+"url": "https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/tests/test_registry.py"
+},
+{
+"term": "openai",
+"path": "tests/fixtures/odcs/odcs-json-schema-v3.2.0.json",
+"url": "https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/tests/fixtures/odcs/odcs-json-schema-v3.2.0.json"
+},
+{
+"term": "anthropic",
+"path": "tests/test_answer_benchmark.py",
+"url": "https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/tests/test_answer_benchmark.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_toolkit.py",
+"url": "https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/tests/test_toolkit.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_commit_message.py",
+"url": "https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/tests/test_commit_message.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T07:29:34Z"
+}

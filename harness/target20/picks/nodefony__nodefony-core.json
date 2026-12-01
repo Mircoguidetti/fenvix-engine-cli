@@ -1,0 +1,128 @@
+{
+ "workflow_file": "node.js.yml",
+ "workflow_path": ".github/workflows/node.js.yml",
+ "test_workflow_file": ".github/workflows/node.js.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ int\u00e9gration\\ \\(ubuntu\\-latest\\ /\\ Node\\ 24\\.x\\ /\\ development\\)",
+  "D\u00e9cor\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Tests int\u00e9gration (${{ matrix.os }} / Node ${{ matrix.node-version }} / ${{ matrix.mode }})",
+   "postgres": "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/.github/workflows/node.js.yml#L1187 compose step: docker compose -f docker/docker-compose.yml --profile keycloak up (postgres image in docker/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/.github/workflows/node.js.yml#L1221 step: node scripts/ci/run-watched.mjs npm run test:integration",
+     "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/package.json#L84 test:integration: node scripts/repo/turbo.mjs run build && node scripts/repo/turbo.mjs run test:integration --continue && npm run test:integration:exclusive --workspace @nodefony",
+     "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/src/packages/%40nodefony/http/package.json#L29 test:integration:exclusive: vitest run --config vitest.exclusive.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node scripts/ci/run-watched.mjs npm run test:integration",
+   "step_env": {},
+   "env": {
+    "NF_WITH_DEV_MODULES": "1",
+    "NF__SECURITY__RATELIMIT__ENABLED": "true",
+    "NF__SECURITY__ALLOWINSECURECREDENTIALS": "true",
+    "NF_KEYCLOAK_ISSUER": "${{ matrix.os == 'ubuntu-latest' && 'https://localhost:8444/realms/nodefony' || '' }}",
+    "NF_KEYCLOAK_CLIENT_ID": "${{ matrix.os == 'ubuntu-latest' && 'nodefony-dev' || '' }}",
+    "NF_KEYCLOAK_CLIENT_SECRET": "${{ matrix.os == 'ubuntu-latest' && 'nodefony-dev-keycloak-secret' || '' }}",
+    "NF_GATES_ALLOW": "${{ matrix.os != 'ubuntu-latest' && 'NF_KEYCLOAK_ISSUER,grpcurl' || '' }}",
+    "IDENTIFIANT": "${{ inputs.username }}",
+    "JETON": "${{ inputs.token }}",
+    "NODE_ENV": "production",
+    "NF_CI_MODE": "${{ inputs.mode }}",
+    "NF_CI_LOG": "${{ inputs.log-file }}",
+    "NF_CI_ENV": "${{ inputs.env }}",
+    "NF_CI_NODE_ARGS": "${{ inputs.node-args }}",
+    "NF_CI_HEALTH": "${{ inputs.health-url }}",
+    "NF_CI_READY": "${{ inputs.ready-url }}",
+    "NF_GATES_EXPECT": "backoff NIST,NIST PARTAG\u00c9"
+   },
+   "regex": "Tests\\ int\u00e9gration\\ \\(ubuntu\\-latest\\ /\\ Node\\ 24\\.x\\ /\\ development\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "node-version": "24.x",
+     "mode": "development"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-decors",
+   "name": "D\u00e9cor (${{ matrix.decor }})",
+   "postgres": "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/.github/workflows/node.js.yml#L1376 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/.github/workflows/node.js.yml#L1465 step: npx vitest run -c vitest.decors.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run -c vitest.decors.config.ts",
+   "step_env": {},
+   "env": {
+    "NF__SECURITY__RATELIMIT__ENABLED": "false",
+    "IDENTIFIANT": "${{ inputs.username }}",
+    "JETON": "${{ inputs.token }}",
+    "NF_MONGO_IMAGE": "${{ inputs.image }}",
+    "NF_MONGO_REPLSET": "${{ inputs.replset }}",
+    "NF_MONGO_PORT": "${{ inputs.port }}",
+    "NF_MONGO_NAME": "${{ inputs.name }}",
+    "NF_CI_MODE": "${{ inputs.mode }}",
+    "NF_CI_LOG": "${{ inputs.log-file }}",
+    "NF_CI_ENV": "${{ inputs.env }}",
+    "NF_CI_NODE_ARGS": "${{ inputs.node-args }}",
+    "NF_CI_HEALTH": "${{ inputs.health-url }}",
+    "NF_CI_READY": "${{ inputs.ready-url }}",
+    "NF_PROXY_NGINX_URL": "http://localhost:8080",
+    "NF_PROXY_NGINX_EDGE_CSP_URL": "http://localhost:8082",
+    "NF_PROXY_HAPROXY_URL": "http://localhost:8081",
+    "NF_PROXY_HAPROXY_TLS_URL": "https://nodefony.com:8443"
+   },
+   "regex": "D\u00e9cor\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "decor": "postgres",
+     "database-url": "postgres://nodefony:nodefony-dev@127.0.0.1:5432/nodefony"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "orm.yml",
+   ".github/workflows/orm.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/src/packages/%40nodefony/http/package.json#L29"
+ ]
+}

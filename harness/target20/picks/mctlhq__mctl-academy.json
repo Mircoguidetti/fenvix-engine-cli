@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Client\\ build\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "client",
+   "name": "Client build and tests",
+   "postgres": "https://raw.githubusercontent.com/mctlhq/mctl-academy/f528d1fcdf9b271495206da4bd3efafb863b4c91/.github/workflows/ci.yml#L127 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mctlhq/mctl-academy/f528d1fcdf9b271495206da4bd3efafb863b4c91/.github/workflows/ci.yml#L183 step: npm run test",
+     "https://raw.githubusercontent.com/mctlhq/mctl-academy/f528d1fcdf9b271495206da4bd3efafb863b4c91/client/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mctl_academy_ci",
+    "BETTER_AUTH_SECRET": "ci-test-secret-not-used-in-production",
+    "GITHUB_CLIENT_ID": "ci-dummy-client-id",
+    "GITHUB_CLIENT_SECRET": "ci-dummy-client-secret",
+    "GITHUB_PACKAGES_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "Client\\ build\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mctlhq/mctl-academy/f528d1fcdf9b271495206da4bd3efafb863b4c91/client/package.json#L14"
+ ]
+}

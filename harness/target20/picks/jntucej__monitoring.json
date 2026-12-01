@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Typecheck,\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build, Typecheck, Test",
+   "postgres": "https://raw.githubusercontent.com/jntucej/monitoring/94da373cf030dc98ae1c0b5438d5dd91780d2615/.github/workflows/ci.yml#L26 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jntucej/monitoring/94da373cf030dc98ae1c0b5438d5dd91780d2615/.github/workflows/ci.yml#L72 step: npx jest --config tests/gate/jest.config.mjs --selectProjects node --ci --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --config tests/gate/jest.config.mjs --selectProjects node --ci --coverage",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:ci_dummy_postgres_password_123@localhost:5432/gate_monitor"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:ci_dummy_postgres_password_123@localhost:5432/gate_monitor"
+   },
+   "regex": "Build,\\ Typecheck,\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/jntucej/monitoring/94da373cf030dc98ae1c0b5438d5dd91780d2615/.github/workflows/ci.yml#L72"
+ ]
+}

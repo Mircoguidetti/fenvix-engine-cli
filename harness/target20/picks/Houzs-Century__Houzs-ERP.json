@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Houzs-Century/Houzs-ERP/cd36fcfe7cc15949db8ba774c70e5178c42845c5/.github/workflows/ci.yml#L803 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Houzs-Century/Houzs-ERP/cd36fcfe7cc15949db8ba774c70e5178c42845c5/.github/workflows/ci.yml#L828 step: npm run test:pg",
+     "https://raw.githubusercontent.com/Houzs-Century/Houzs-ERP/cd36fcfe7cc15949db8ba774c70e5178c42845c5/backend/package.json#L13 test:pg: vitest run --config vitest.pg.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:pg",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/houzs_test"
+   },
+   "regex": "backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Houzs-Century/Houzs-ERP/cd36fcfe7cc15949db8ba774c70e5178c42845c5/backend/package.json#L13"
+ ]
+}

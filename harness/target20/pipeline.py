@@ -180,9 +180,11 @@ def cmd_next_b(n):
         if q["mode"] == "B" and not q.get("phase1") and not os.path.exists(stem + ".jsonl") \
                 and not os.path.exists(stem + ".error.log"):
             pending |= {e["repo"] for e in q["entries"]}
-    _, _, counting = counting_state()
+    screened, charged, counting = counting_state()
     ent = []
     for d in prefiltered():
+        if not counting:
+            break
         r = d["full_name"]
         if r in B or r in pending or r not in A:
             continue
@@ -199,6 +201,12 @@ def cmd_next_b(n):
         kf = os.path.join(HERE, "k3", r.replace("/", "__") + ".json")
         if os.path.exists(kf):
             ent[-1]["k3"] = json.load(open(kf))
+            # the category is known before the read: count it now, so no category passes 60 screened inside a batch
+            cat = "K3" if ent[-1]["k3"].get("k3") == "K3" else base_category(p)
+            if cat in counting:
+                screened[cat] += 1
+                charged[cat] += 1
+                counting = [k for k in ("K1", "K2", "K3") if screened[k] < 60 and charged[k] < 300]
         if len(ent) >= n:
             break
     if ent:
