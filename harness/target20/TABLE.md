@@ -1,4 +1,4 @@
-# Target 20 — table (built at 16275a06e)
+# Target 20 — table (built at a8a58a16b)
 
 Durations are DECLARED: the median of per-run job sums over the qualifying runs of the repository's own CI (Actions API URLs in REPORT.md). E2E minutes come from the same runs, the same method and the same n.
 

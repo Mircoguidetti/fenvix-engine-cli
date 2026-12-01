@@ -243,6 +243,48 @@ def cmd_next_h(n):
     print("H entries:", len(ent))
 
 
+E_EVENTS = ("push", "merge_group", "pull_request")
+
+
+def e_entry(r, e2e, branch, event, test_measured):
+    """Mode E entry: one item per workflow file whose e2e jobs are not measured yet (the test workflow's only when its
+    B read has no e2e record), the unit job's chosen event first."""
+    by = {}
+    src = list(e2e.get("other_workflows") or []) + ([] if test_measured else list(e2e.get("jobs") or []))
+    for j in src:
+        f = j["file"].split("/")[-1]
+        by.setdefault(f, [])
+        if j["regex"] not in by[f]:
+            by[f].append(j["regex"])
+    evs = [event] + [x for x in E_EVENTS if x != event] if event else list(E_EVENTS)
+    return {"repo": r, "default_branch": branch, "workflows": [
+        {"file": f, "job_names": rx, "events": [{"event": x} for x in evs]} for f, rx in by.items()]}
+
+
+def cmd_next_e(n):
+    """Mode E for qualifying rows and rows open only on company_product, longest DECLARED first."""
+    have = results("E")
+    a0 = a0_index()
+    rows = [x for x in evaluate() if x.get("decision") == "qualifies"
+            or str(x.get("decision", "")).startswith("unknown: company_product")]
+    rows.sort(key=lambda x: -float(x.get("DECLARED_min") or 0))
+    ent = []
+    for row in rows:
+        r = row["url"].split("github.com/")[1]
+        e2 = load_e2e(r)
+        if r in have or not e2:
+            continue
+        e = e_entry(r, e2, (a0_of(r, a0) or {}).get("default_branch") or "main", (row.get("event") or "").split(" ")[0],
+                    test_measured=bool(row.get("e2e_min")))
+        if e["workflows"]:
+            ent.append(e)
+        if len(ent) >= n:
+            break
+    if ent:
+        write_req({"mode": "E", "entries": ent})
+    print("E entries:", len(ent))
+
+
 def homepage_of(r):
     return results("H").get(r)
 PARDIR = os.path.join(HERE, "parallel")
@@ -616,7 +658,7 @@ COLS = ["url", "sha", "stars", "owner_type", "wave", "language", "category", "ba
         "humans_evidence", "last_commit", "last_commit_evidence", "closed_90d", "closed_90d_evidence", "org_or_50",
         "org_or_50_evidence", "agents", "agents_evidence", "postgres", "postgres_evidence", "runner", "runner_evidence",
         "long", "long_evidence", "k3_eligible", "company_product", "company_product_evidence", "pays_for_ci",
-        "pays_for_ci_evidence", "e2e_jobs", "e2e_min", "decision", "reason"]
+        "pays_for_ci_evidence", "e2e_jobs", "e2e_min", "e2e_other_min", "decision", "reason"]
 
 NR = "not read (N1 C10 drop)"
 
@@ -773,6 +815,21 @@ def evaluate():
                                   f"(median of {e2['n']} runs, up to {e2['jobs']} jobs; {','.join(e2['conclusions'])})")
             elif e2:
                 row["e2e_min"] = "UNKNOWN: e2e jobs not found in the qualifying runs"
+            ee = results("E").get(r)
+            if ee and not ee.get("error"):
+                cells = []
+                for w in ee.get("workflows") or []:
+                    x = w.get("runs") or {}
+                    if x.get("chosen_event"):
+                        cells.append(f"{w['file']}: DECLARED job sum {x['declared_min']} min (n={x['n']}, {x['chosen_event']})")
+                        row["e2e_max_min"] = max(float(row.get("e2e_max_min") or 0), x["declared_min"])
+                    else:
+                        cells.append(f"{w['file']}: UNKNOWN (fewer than 3 qualifying runs)")
+                row["e2e_other_min"] = "; ".join(cells)
+            elif ee:
+                row["e2e_other_min"] = "UNKNOWN: read error " + str(ee.get("error"))[:80]
+            if row.get("e2e_sum_min") is not None:
+                row["e2e_max_min"] = max(float(row.get("e2e_max_min") or 0), row["e2e_sum_min"])
             if berr and runs["n"] < 5:
                 row["n_label"] = f"n < 5 after read error {', '.join(berr)}"
         else:
@@ -860,6 +917,8 @@ if __name__ == "__main__":
         cmd_k3_todo(int(sys.argv[2]))
     elif c == "extras-all":
         cmd_extras_all()
+    elif c == "next-e":
+        cmd_next_e(int(sys.argv[2]))
     elif c == "next-h":
         cmd_next_h(int(sys.argv[2]))
     elif c == "next-b":

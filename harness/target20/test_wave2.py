@@ -100,7 +100,7 @@ class World:
         return r
 
     def __enter__(self):
-        res = {"A": self.A, "A0": self.A0, "B": self.B, "H": {}}
+        res = {"A": self.A, "A0": self.A0, "B": self.B, "H": {}, "E": {}}
         self.patches = [mock.patch.object(P, "results", lambda mode: res[mode]),
                         mock.patch.object(P, "hits_repos", lambda: list(self.hits)),
                         mock.patch.object(P, "load_pick", lambda r: self.picks.get(r)),
@@ -575,6 +575,43 @@ class E2E(unittest.TestCase):
         "or by default Playwright workers, serial for Cypress or workers 1 on CI; minutes = DECLARED median over the "
         "same qualifying runs (job sum 18, wall 10)", "e2e job missed, test job counted as e2e, or wrong minutes",
         "no e2e record", "e2e jobs in other workflows; Playwright default worker count on the runner")
+
+
+class E2EOther(unittest.TestCase):
+    def test_W19_e2e_other_workflow_minutes(self):
+        e = P.e_entry("o/r", {"jobs": [{"file": ".github/workflows/ci.yml", "regex": "e2e( \\(.*\\))?"}],
+                              "other_workflows": [{"file": ".github/workflows/pw.yml", "regex": "Playwright( \\(.*\\))?"},
+                                                  {"file": ".github/workflows/pw.yml", "regex": "Cypress( \\(.*\\))?"}]},
+                      "main", "pull_request", test_measured=True)
+        self.assertEqual([w["file"] for w in e["workflows"]], ["pw.yml"])
+        self.assertEqual(e["workflows"][0]["job_names"], ["Playwright( \\(.*\\))?", "Cypress( \\(.*\\))?"])
+        self.assertEqual([x["event"] for x in e["workflows"][0]["events"]], ["pull_request", "push", "merge_group"])
+        e2 = P.e_entry("o/r", {"jobs": [{"file": ".github/workflows/ci.yml", "regex": "e2e"}], "other_workflows": []},
+                       "main", "push", test_measured=False)
+        self.assertEqual([w["file"] for w in e2["workflows"]], ["ci.yml"])
+
+        class C:
+            def pages(self, path, params=None, max_pages=None, key=None):
+                if path.endswith("/runs"):
+                    yield 1, [{"id": i, "created_at": "2099-01-01T00:00:00Z", "status": "completed", "conclusion": "success",
+                               "head_sha": "x", "html_url": "u", "pull_requests": [{"base": {"ref": "main"}}]}
+                              for i in range(5)], 200, "u"
+                else:
+                    yield 1, [{"name": "Playwright (1)", "conclusion": "success", "started_at": "2099-01-01T00:00:00Z",
+                               "completed_at": "2099-01-01T00:20:00Z"},
+                              {"name": "Cypress", "conclusion": "success", "started_at": "2099-01-01T00:00:00Z",
+                               "completed_at": "2099-01-01T00:15:00Z"}], 200, "u"
+        with mock.patch.object(R, "D90", R.iso("2000-01-01T00:00:00Z")):
+            out = R.mode_e(C(), e)
+        w = out["workflows"][0]
+        self.assertEqual((w["file"], w["runs"]["declared_min"], w["runs"]["n"], w["runs"]["chosen_event"]),
+                         ("pw.yml", 35.0, 5, "pull_request"))
+        self.assertEqual(R.CAPS["E"], 50)
+    test_W19_e2e_other_workflow_minutes.__doc__ = card(
+        "coordinator e2e addition: e2e jobs in other push/PR workflows (and the test workflow's, when its B read "
+        "predates e2e support) are measured from that workflow's own runs, same method and n, unit event first",
+        "other-workflow e2e never measured or measured with a different method", "no mode E / e_entry",
+        "e2e workflows triggered only by schedule or dispatch")
 
 
 if __name__ == "__main__":

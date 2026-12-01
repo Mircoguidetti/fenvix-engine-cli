@@ -437,7 +437,18 @@ def mode_b(c, e, route):
     return out
 
 
-CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300}  # wave 2 item 8: A0 300 -> 3,000
+def mode_e(c, e):
+    """E2E jobs of other push/PR workflows (or of the test workflow when its B read predates e2e support), measured
+    from that workflow's own runs with the B method: all e2e jobs success, median of per-run job sums over 5 (or 3)."""
+    out = {"repo": e["repo"], "workflows": []}
+    for w in e["workflows"]:
+        runs = runs_b(c, {"repo": e["repo"], "default_branch": e["default_branch"], "workflow_file": w["file"],
+                          "test_job_names": w["job_names"], "events": w["events"]})
+        out["workflows"].append({"file": w["file"], "job_names": w["job_names"], "runs": runs})
+    return out
+
+
+CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300, "E": 50}  # wave 2 item 8: A0 300 -> 3,000
 
 
 def check_batch(mode, n):
@@ -459,7 +470,8 @@ def main():
         t0 = time.time()
         try:
             res = {"R": lambda: mode_r(c, e), "A0": lambda: mode_a0(c, e), "A": lambda: mode_a(c, e, route),
-                   "B": lambda: mode_b(c, e, route), "H": lambda: mode_h(e)}[mode]()
+                   "B": lambda: mode_b(c, e, route), "H": lambda: mode_h(e),
+                   "E": lambda: mode_e(c, e)}[mode]()
         except Exception as ex:  # one entry's crash is recorded, the batch goes on
             res = {"repo": e["repo"], "error": repr(ex)[:500]}
         res["mode"] = mode

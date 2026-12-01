@@ -126,9 +126,9 @@ def engine_note(r):
     if d is not None and d >= 30:
         wins.append(">= 30 min: the largest headroom")
     risks = []
-    e2 = num(r.get("e2e_sum_min"))
+    e2 = num(r.get("e2e_max_min"))
     if e2 is not None and d is not None and e2 > d:
-        risks.append(f"e2e jobs take longer ({e2} min DECLARED job sum) and are not the Postgres test job")
+        risks.append(f"e2e jobs take longer ({e2} min DECLARED job sum, longest e2e workflow) and are not the Postgres test job")
     if r.get("pays_for_ci") == "yes":
         risks.append("already on a paid runner (" + short(r.get("pays_for_ci_evidence"), 60).split(" http")[0] + ")")
     if d is not None and d < 15:
@@ -146,9 +146,10 @@ def e2e_cell(r):
     if r.get("e2e_jobs") in (None, "", "not computed"):
         return "not computed"
     if r["e2e_jobs"] == "none in the test workflow":
-        return "none in the test workflow"
+        return "none in the test workflow" + (f"; other workflows: {r['e2e_other_min']}" if r.get("e2e_other_min") else "")
     par = "parallel" if ", yes:" in r["e2e_jobs"] else ("serial" if ", no:" in r["e2e_jobs"] else "unknown")
-    return f"{r.get('e2e_min') or 'not measured'}; {par}"
+    out = f"{r.get('e2e_min') or 'not measured'}; {par}"
+    return out + (f"; other workflows: {r['e2e_other_min']}" if r.get("e2e_other_min") else "")
 
 
 def main():
@@ -182,8 +183,8 @@ def main():
     T += ([hdr] + [row_line(i + 21, r) for i, r in enumerate(spares)]) if spares else ["None."]
     open(os.path.join(HERE, "TABLE.md"), "w").write("\n".join(T) + "\n")
 
-    e2_known = [r for r in twenty if num(r.get("e2e_sum_min")) is not None]
-    e2_longer = [r for r in e2_known if num(r["e2e_sum_min"]) > dec(r)]
+    e2_known = [r for r in twenty if num(r.get("e2e_max_min")) is not None]
+    e2_longer = [r for r in e2_known if num(r["e2e_max_min"]) > dec(r)]
     e2_none = [r for r in twenty if r.get("e2e_jobs") == "none in the test workflow"]
 
     R = [status, "", f"# Target 20 — report (built at {head}, branch claude/target-20)", "",
@@ -193,7 +194,7 @@ def main():
          "No category race: all categories ranked together by DECLARED, longest first.", "",
          f"**{status}: {tline}.**", ""]
     R += ["## E2E jobs against the Postgres test job", "",
-          f"- E2E jobs measured in the test workflow's runs: {len(e2_known)} of {len(twenty)}.",
+          f"- E2E jobs measured (test workflow's runs, or the e2e workflow's own runs, same method and n): {len(e2_known)} of {len(twenty)}.",
           f"- E2E longer than the Postgres unit-test job (DECLARED job sums): **{len(e2_longer)} of {len(twenty)}**"
           + (" — " + ", ".join(link(r) for r in e2_longer) if e2_longer else "") + ".",
           f"- No e2e job in the test workflow: {len(e2_none)} (e2e jobs in other push/PR workflows are listed per app).", ""]
@@ -216,7 +217,8 @@ def main():
               f"- E2E jobs: {short(r.get('e2e_jobs') or 'not computed', 600)}; minutes: {r.get('e2e_min') or 'not measured'}.",
               "- E2E in other push/PR workflows: " + ("; ".join(f"{x['file']} job {x['job_id']} [{x['tool']}, "
                                                                   f"{x['parallel']}, {x.get('runs_on')}]"
-                                                                  for x in e.get("other_workflows") or []) or "none") + ".",
+                                                                  for x in e.get("other_workflows") or []) or "none")
+              + (f"; minutes from their own runs: {r['e2e_other_min']}" if r.get("e2e_other_min") else "") + ".",
               f"- Engine should win: {win}.", f"- Engine may not win (assessment, not measured): {risk}.", ""]
     R += ["## Search, pool and reads", "",
           f"- Wave 1 (q1-q6 search, commit 94ed5371f): rows {waves.get(1, 0)}; its report is in that commit.",

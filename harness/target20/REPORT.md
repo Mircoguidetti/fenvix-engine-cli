@@ -1,6 +1,6 @@
 NOT DONE
 
-# Target 20 — report (built at 16275a06e, branch claude/target-20)
+# Target 20 — report (built at a8a58a16b, branch claude/target-20)
 
 Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30 min; serial today; Postgres in the test job; Jest, Vitest, node:test or pytest; a real, active application with human contributors; the app is a company's product (Organization owner + a paid offer, evidence URL). Pays-for-CI is information only. No category race: all categories ranked together by DECLARED, longest first.
 
@@ -8,7 +8,7 @@ Rules: DECLARED >= 10 min in the repository's own CI, at least 2 of the 20 >= 30
 
 ## E2E jobs against the Postgres test job
 
-- E2E jobs measured in the test workflow's runs: 0 of 2.
+- E2E jobs measured (test workflow's runs, or the e2e workflow's own runs, same method and n): 0 of 2.
 - E2E longer than the Postgres unit-test job (DECLARED job sums): **0 of 2**.
 - No e2e job in the test workflow: 1 (e2e jobs in other push/PR workflows are listed per app).
 

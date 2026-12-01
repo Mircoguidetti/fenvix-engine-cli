@@ -415,7 +415,7 @@ class World:
         return r
 
     def __enter__(self):
-        res = {"A": self.A, "A0": self.A0, "B": self.B, "H": {}}
+        res = {"A": self.A, "A0": self.A0, "B": self.B, "H": {}, "E": {}}
         self.patches = [mock.patch.object(P, "results", lambda mode: res[mode]),
                         mock.patch.object(P, "prefiltered", lambda: list(self.pre)),
                         mock.patch.object(P, "load_pick", lambda r: self.picks.get(r)),

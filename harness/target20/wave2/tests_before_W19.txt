@@ -1,0 +1,12 @@
+E
+======================================================================
+ERROR: test_W19_e2e_other_workflow_minutes (test_wave2.E2EOther.test_W19_e2e_other_workflow_minutes)
+protects: coordinator e2e addition: e2e jobs in other push/PR workflows (and the test workflow's, when its B read predates e2e support) are measured from that workflow's own runs, same method and n, unit event first; fails_when: other-workflow e2e never measured or measured with a different method; fails first because: no mode E / e_entry; no_claim: e2e workflows triggered only by schedule or dispatch
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/target20/test_wave2.py", line 582, in test_W19_e2e_other_workflow_minutes
+    e = P.e_entry("o/r", {"jobs": [{"file": ".github/workflows/ci.yml", "regex": "e2e( \\(.*\\))?"}],
+        ^^^^^^^^^
+AttributeError: module 'pipeline' has no attribute 'e_entry'. Did you mean: 'b_entry'?
+
+----------------------------------------------------------------------
