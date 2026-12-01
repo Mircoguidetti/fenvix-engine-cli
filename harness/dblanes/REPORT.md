@@ -1,4 +1,4 @@
-NOT DONE
+DONE
 
 # DB lanes v1: report
 
@@ -7,15 +7,15 @@ Sources: spec `gstack/projects/Mircoguidetti-fenvix-engine-cli/specs/20261201-db
 `gstack/projects/Mircoguidetti-new-brain/main-eng-review-dbl-v1-20261201.md`, probes `.../dbl/probes/` (new-brain `main`,
 read only, attached with `add_repo` after the founder authorized it).
 
-**Why NOT DONE.** Everything is built and every test T1-T24 passes on this branch. But one T14 card condition is not met
-on one path, and that path needs a decision the review does not make (section "Open point", item 1). One part is BLOCKED:
-database lanes for container jobs (item 2). Nothing else is open.
+**Status.** Everything is built and every test T1-T24 passes on this branch. The two points the first report left open
+(38ca83f, NOT DONE) were answered by the founder and written into the review as "Amendment after the build" (A1, A2);
+both are now applied (section "Amendment after the build"). Nothing is open.
 
 ## Acceptance criteria
 
 | # | Criterion | Result |
 |---|---|---|
-| 1 | T1-T24 written first, failing on 028dfbf6, then passing, with cards | Met, except the T14 card on the R12 red-at-once path (open point 1). Failing first: `harness/dblanes/evidence/{unit-before,seams-before,e2e-trunk-028dfbf6}.txt`. Final run on this branch: section "Final run" |
+| 1 | T1-T24 written first, failing on 028dfbf6, then passing, with cards | Met, including T14 on the R12 red-at-once path (A1: `test_t14_chains_red_at_once`, failing first in `harness/dblanes/evidence/a1-t14-before.txt`). Failing first: `harness/dblanes/evidence/{unit-before,seams-before,e2e-trunk-028dfbf6}.txt`. Final run on this branch: section "Final run" |
 | 2 | T21 founder rule as a real Vitest suite | Met: `test_t21_founder_rule_vitest`. Lanes on one shared db go red (trunk path); with v1, every reported outcome equals the serial run |
 | 3 | Probes P1-P20 covered give the same verdicts | Met: `python3 harness/dblanes/probe_parity.py <new-brain>/gstack/projects/Mircoguidetti-new-brain/dbl/probes` → `measure.sql: 7 statements, port: 7; identical: True`, `touched: 2000 random pairs, differences: 0`, `widen/prove/chains/recheck: 2000 random plans, differences: 0`, `PARITY OK` (MEASURED, this branch). P17/P19 shapes against a live server: T12 and T13 |
 | 4 | A job outside E1-E9 behaves exactly as trunk | Met. `run_with_db_lanes` calls trunk's `run_detjs` unchanged when `eligible()` says no, and sets no env. Shown by the Python runner tests (same counts on both trees, below), T7 (no services, Redis, matrix → no lanes), and T21's shared-db run (same red as trunk) |
@@ -40,12 +40,15 @@ and `runner/bootstrap.sh`.
 
 ## Final run on this branch
 
-At commit 259e993 (the code is unchanged by the report commit). MEASURED, this branch:
+At commit 8e7df33 (A1 applied; the report commit after it changes no code). MEASURED, this branch:
 
-- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `50 passed in 496.15s`
-  (34 unit, 16 E2E).
+- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `51 passed in 552.21s`
+  (34 unit, 17 E2E: the 16 before plus `test_t14_chains_red_at_once`).
 - `cd node && node --test test/dblanes-seams.test.js` → tests 5, pass 5, fail 0.
 - `python3 harness/dblanes/probe_parity.py .../dbl/probes` → `PARITY OK`, exit 0.
+- Python runner tests (criterion 5 command) at 8e7df33 → `1 failed, 161 passed, 1 skipped`, the same failing test as on
+  trunk. The node suite was not re-run after A1, because A1 changes only `runner/dblanes.py` and that suite does not
+  load it.
 
 ## Tests (each keeps its card in the docstring or comment: `protects`, `fails_when`, `no_claim`)
 
@@ -57,7 +60,7 @@ At commit 259e993 (the code is unchanged by the report commit). MEASURED, this b
 | T9, T11 | `node/test/dblanes-seams.test.js` (hazards unit; Vitest and Jest integration with a fake `psql`) | pass |
 | T10 | `tests/test_dblanes_e2e.py` (Vitest, Jest, node:test) | pass |
 | T12, T13 | `tests/test_dblanes.py` (P17 cases against the server; P19 rule) | pass |
-| T14 | `tests/test_dblanes_e2e.py` (`--det-workers=7`, one file per lane) | pass; card gap on one path, open point 1 |
+| T14 | `tests/test_dblanes_e2e.py`: `test_t14_chains` (`--det-workers=7`, one file per lane) and `test_t14_chains_red_at_once` (A1: P19 plus a proven red file, `--det-workers=8`) | pass |
 | T15, T16 | `tests/test_dblanes.py` (log fixtures; live self-test) | pass |
 | T17 | `tests/test_dblanes.py` (P9/P11 undo/restore; restart reported) | pass |
 | T18, T19 | `tests/test_dblanes_e2e.py` | pass |
@@ -73,22 +76,25 @@ Failing first (MEASURED, trunk 028dfbf6):
 
 The two seam tests that pass on trunk are the "without database lanes" controls.
 
-## Open point (needs a decision; not invented)
+## Amendment after the build (review section of that name; founder "Si")
 
-1. **R12 red at once vs T14's card.** When a *proven* file is red, R12 ends the job red at once, with no chain re-run. The
-   review does not say what is reported for the *unproven* files in that case. Today their lane-run records stay in the
-   report, so an unproven file can show as passed while it fails in a serial run. The job is red, so there is no false
-   green. But T14's `fails_when` ("a reported outcome differs from serial") holds on that path. Each option is a mechanism
-   the review does not state:
-   - re-run the chains anyway;
-   - mark those files "not proven" in the report;
-   - drop their records.
+1. **A1, R12 red at once.** When R5 holds and a proven file is red, the job is red, and the unproven files' chains (R11)
+   still run before the report. Every reported outcome is then a proven lane outcome or a chain outcome (C12). Built in
+   `runner/dblanes.py`:
+   - `judge()`: a proven red no longer returns before the chains when unproven files exist;
+   - `run_node()`: after a merged chain run, the exit code stays at least 1 (the job's colour does not change);
+   - the summary's `database_lanes.result` reads `lanes + chains (a proven file failed (...): red at once (R12))`.
 
-   So I left it as is. T14 runs with `--det-workers=7` (one file per lane), so the test exercises R11 independently of
-   the planner's placement. With fewer lanes, a placement that puts B in A's lane takes this path.
-2. **BLOCKED: E7 for container jobs.** R8's Docker log discovery for a job that runs in a container needs the job
-   network's name. The review does not state it. Such jobs get no database lanes (fail closed, as the spec's O2 note
-   asks), and they run as trunk.
+   A failed chain check still goes to R6 as before. On this path R12's existing "coverage on with unproven files → R6"
+   rule also applies before the chains, as it does without a proven red. That is not a new rule.
+
+   Test first: `test_t14_chains_red_at_once` (card: protects R11 + R12 red at once; fails_when an unproven file's
+   reported outcome is its lane outcome, the chains do not run, or the job is not red). On the code before A1, it
+   failed with `result: "lanes (a proven file failed (tests/7_r.test.js): red at once (R12))"`, and 2_b and 5_h were
+   reported `passed` while the serial run has them `failed`. After A1 it passes (MEASURED, this branch).
+2. **A2, container jobs: known limit.** R8's log discovery for a job that runs in a `container:` needs the job network's
+   name, which the review does not specify. Such a job fails E7 and runs one lane, as today. No build change. It is to
+   be measured with O2 on a fenvix machine.
 
 ## Where the implementation reads the review or goes beyond the spec's file table
 
@@ -147,6 +153,7 @@ file be proven.
 | Engine seams (R3, R4, the R10 channel, `exceptionOf`) with T9, T11 | ~1 h |
 | `fenvix-run` orchestration (R11, R12, R5, R6), `db-lanes-merge`, E2E T8, T10, T14, T18, T19, T21-T24 | ~2.5 h |
 | Regression runs trunk vs branch, parity check, report | ~2 h, mostly waiting for suites |
+| Amendment A1 (test first, fix, final re-run) and A2 (report) | ~0.5 h |
 
 ## Rollback
 
