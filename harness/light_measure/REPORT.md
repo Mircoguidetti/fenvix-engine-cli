@@ -29,30 +29,31 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 ## 2. Per-app table
 
 <!-- table:start -->
-### Mircoguidetti__fenvix-app
+### Sefaria__Sefaria-Project
 
-- **app:** `Mircoguidetti/fenvix-app@1542d564ddc6`
-- **runner and version:** other (node:test) {"node": "declared 22 (env.NODE_VERSION), used v22.23.5 (latest 22.x on nodejs.org)", "npm": "bundled with that node", "python3": "system python3 (cfn-lint step; the workflow declares none)"}
-- **files and tests (serial median run):** UNKNOWN (runner not covered: no per-test reporter); test-command exits per run [0, 0, 0] — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit 33910020435e, engine not used)
-- **GitHub duration:** UNKNOWN (G missing (UNKNOWN in the coordinator's table)); runner ubuntu-24.04 (vCPU not given) (UNKNOWN vCPU)
-- **G used:** UNKNOWN (G missing)
-- **phases (median of 3, s, cold install):** 1 install 21.49 | 2 prepare 23.32 | test-command total 253.57 (phases 3-5 not split: runner not covered) | 5 test bodies - — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit 33910020435e, engine not used)
-- **phase 3 sub-columns (s):** start-up - | in-runner DB setup - | session fixtures - | rest -
+- **app:** `Sefaria/Sefaria-Project@9f05fbbcf685`
+- **runner and version:** pytest 7.4.4
+- **files and tests (serial median run):** files -; tests 3065: passed 2996 / failed 3 / skipped 66 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit ce611d34e29c, engine not used)
+- **GitHub duration:** 2533.80 s DECLARED (n=4, jobs API of runs 46390191015, 46384020689, 45769216864, 45639620416 (sum of the 4 test jobs, 42.23 min)); runner UNKNOWN (UNKNOWN vCPU)
+- **G used:** 2533.80 s (summed); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 513.97 | 2 prepare 402.97 | 3 runner start-up 168.31 | 4 per-file setup 1299.44 | 5 test bodies 1138.01 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit ce611d34e29c, engine not used)
+- **phase 3 sub-columns (s):** start-up 137.17 | in-runner DB setup 7.51 | session fixtures 0.00 | rest 23.80
 - **isolation (phase 4 minus first file's, information):** -
-- **prepare per step (s, median):** `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color` 2.31; `node infra/bootstrap/build.mjs --check` 0.05; `python3 -m venv "$RUNNER_TEMP/cfn-lint" / "$RUNNER_TEMP/cfn-lint/bin/pip" install ` ... 10.96; `docker run -d --name scratch-pg -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:` ... 9.94
-- **test-command steps (s, median; exits of the 3 runs):** GitHub App and dashboard API (typecheck, unit, integration): 117.57 (exits [0, 0, 0]); Row level security: 3.31 (exits [0, 0, 0]); Infrastructure (CDK synth, cdk-nag, policies): 76.76 (exits [0, 0, 0]); Deploy steps (migrations, secrets, DNS): 39.05 (exits [0, 0, 0]); Dashboard (contract check, typecheck, build, unit): 14.29 (exits [0, 0, 0])
-- **s3:** UNKNOWN (runner not covered)
-- **R0 / R3 (ESTIMATED):** R0 UNKNOWN (runner not covered); R3 UNKNOWN (runner not covered); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
-- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 19.892 ESTIMATED [4 x (I + P + Rep)]
-- **flags:** our own app, not a customer; runner not covered (node:test): s3 UNKNOWN until the node:test amendment; workflow runs parallel: node:test default concurrency in the unit steps; integration, infra and deploy steps use --test-concurrency=1; timeout: G missing, 90 min; missing in table: GitHub duration, runner vCPU, S_E, per-step times
+- **prepare per step (s, median):** `bash build/ci/prepare-pytest-runner.sh` 0.05; `bash build/ci/restore-test-mongo.sh` 402.72
+- **sub-jobs (median s: test command / install / prepare; exits of the 3 runs):** pytest-no-mongo-job: 486.13 / 130.58 / 0.05 (exits [1, 1, 1]); pytest-job: 626.40 / 125.39 / 0.10 (exits [0, 0, 0]); pytest-linker-job: 26.63 / 118.09 / 0.05 (exits [0, 0, 0]); pytest-corpus-job: 1457.99 / 113.84 / 402.77 (exits [1, 1, 1])
+- **s3 (Python):** UNKNOWN (T_last or T_single missing); T_last 110.43 s, T_single - s (serial launch-to-collection 137.17 s), removable_wall UNKNOWN (T_last or T_single missing), W 1045.005 MEASURED [median par test-command wall]; par rule: ok
+- **core-seconds (Python, ESTIMATED):** UNKNOWN (T_single missing)
+- **R0 / R3 (ESTIMATED, the gate values):** R0 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 UNKNOWN (T_last or T_single missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 234.847 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
 
 ### Values the gate will use (listing only, no outcome)
 
-**other**
+**pytest**
 
-| app | s3 | R0 | R3 |
-|---|---|---|---|
-| Mircoguidetti__fenvix-app | UNKNOWN (runner not covered) | UNKNOWN (runner not covered) | UNKNOWN (runner not covered) |
+| app | s3 | R0 | R3 | notes |
+|---|---|---|---|---|
+| Sefaria__Sefaria-Project | UNKNOWN (T_last or T_single missing) | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | UNKNOWN (T_last or T_single missing) | - |
 
 counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
 
@@ -83,7 +84,11 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
 - Sefaria/Sefaria-Project (coordinator batch 1: the 4 test jobs one after the other, summed): every serial run reproduces
   each of the 4 GitHub jobs in full (fresh tree and venv, cold pip install, its Postgres 18 service, its prepare, its
   pytest command), because G sums 4 jobs that each install; phases, collection times and T_last are summed over the
-  sub-jobs. collect/importtime runs skip the corpus job's Mongo restore (collection does not query Mongo).
+  sub-jobs. collect/importtime runs start the services and the service prepare steps only for a sub-job marked
+  `collect_needs_services` (the corpus job: its conftest connects to Mongo at import). A first set of collect-1..3 and
+  importtime-1 ran the corpus job without the Mongo restore and its collection exited 4 (Mongo connection refused at
+  127.0.0.1:27017), so T_single was missing; those records are kept in `runs/Sefaria__Sefaria-Project/collect-no-mongo/`
+  and the collect/importtime runs were measured again with the restore.
 - langwatch/langwatch: `uv run pytest` is pinned as `<venv>/bin/python -m pytest` on the same uv-synced environment
   (`UV_PROJECT_ENVIRONMENT` = the per-app venv). pytest-xdist goes in with `uv pip install --python <venv python>` when
   the venv has no pip (uv-synced venvs have none), with the same `-c` constraint file pinning pytest.

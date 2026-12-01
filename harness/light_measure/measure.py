@@ -1003,7 +1003,8 @@ def _measure_multi(app, job, target, P, have):
                     else:
                         I = Pw = None
                         psteps = []
-                        steps = [s for s in v.get("prepare", []) if kind not in ("collect", "importtime") or not (isinstance(s, dict) and s.get("service_step"))]
+                        keep_svc = kind not in ("collect", "importtime") or sj.get("collect_needs_services")
+                        steps = [s for s in v.get("prepare", []) if keep_svc or not (isinstance(s, dict) and s.get("service_step"))]
                         _, psteps, bad = run_steps(steps, P["src"], ctx["env"], os.path.join(P["logs"], f"{kind}-{k}.log"))
                         if bad:
                             raise AppFailed("prepare fails", bad["cmd"])
@@ -1015,7 +1016,7 @@ def _measure_multi(app, job, target, P, have):
                     return r
                 finally:
                     cleanup(v, P, ctx, f"{kind}-{k}-{sj['name']}")
-            if kind in ("collect", "importtime"):
+            if kind in ("collect", "importtime") and not sj.get("collect_needs_services"):
                 r = body([])
             else:
                 r = with_services(v, P, f"{kind}-{k}-{sj['name']}", body)

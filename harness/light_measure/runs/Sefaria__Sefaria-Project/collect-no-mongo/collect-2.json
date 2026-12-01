@@ -1,0 +1,161 @@
+{
+ "app": "Sefaria__Sefaria-Project",
+ "cache": "warm (reuses serial-3 environment)",
+ "cmd": "[pytest-no-mongo-job] /root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and not needs_mongo and not needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by ./semantic_search scripts/test_impact scripts/pytest_minimal_dataset -p light_measure_plugin ; [pytest-job] /root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and needs_mongo and not needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin ; [pytest-linker-job] /root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin ; [pytest-corpus-job] /root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m needs_corpus and not deep and not failing ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin",
+ "commit": "ac46a2e0a9868cf4666ab6257c9d04603123d5b4",
+ "engine": "not used",
+ "exit": 4,
+ "files": [],
+ "k": 2,
+ "kind": "collect",
+ "log_tail": "\n$ /root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m needs_corpus and not deep and not failing ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin\n{\"event\": \"Remote config cache priming failed; will retry lazily.\", \"exc_info\": [\"<class 'django.db.utils.OperationalError'>\", \"OperationalError('connection to server at \\\"localhost\\\" (127.0.0.1), port 5432 failed: Connection refused\\\\n\\\\tIs the server running on that host and accepting TCP/IP connections?\\\\n')\", \"<traceback object at 0x7f7b950d9940>\"]}\n/root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ServerSelectionTimeoutError: 127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 60.0s, Topology Description: <TopologyDescription id: 6b0ea91e73f765d38bb1dd11, topology_type: Unknown, servers: [<ServerDescription ('127.0.0.1', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]> (from /root/lm/Sefaria__Sefaria-Project/src/reader/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/root/lm/Sefaria__Sefaria-Project/src/reader/conftest.py'.\nreader/conftest.py:10: in <module>\n    from sefaria.helper.library_assistant import SETTING_KEY\nsefaria/helper/library_assistant.py:37: in <module>\n    from sefaria.model.user_profile import UserProfile\nsefaria/model/__init__.py:14: in <module>\n    from . import abstract\nsefaria/model/abstract.py:18: in <module>\n    from sefaria.system.database import db\nsefaria/system/database.py:231: in <module>\n    db = connect_to_db(TEST_DB)\nsefaria/system/database.py:170: in connect_to_db\n    if not check_db_exists(db_name):\nsefaria/system/database.py:165: in check_db_exists\n    dbnames = client.list_database_names()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2387: in list_database_names\n    res = self._list_databases(session, nameOnly=True, comment=comment)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2327: in _list_databases\n    res = admin._retryable_read_command(cmd, session=session, operation=_Op.LIST_DATABASES)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/database.py:1072: in _retryable_read_command\n    return self._client._retryable_read(_cmd, read_preference, session, operation)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2047: in _retryable_read\n    return self._retry_internal(\n../venv/lib/python3.12/site-packages/pymongo/_csot.py:125: in csot_wrapper\n    return func(self, *args, **kwargs)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2014: in _retry_internal\n    ).run()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2765: in run\n    return self._read() if self._is_read else self._write()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2910: in _read\n    self._server = self._get_server()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2858: in _get_server\n    return self._client._select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:1833: in _select_server\n    server = topology.select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:409: in select_server\n    server = self._select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:387: in _select_server\n    servers = self.select_servers(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:294: in select_servers\n    server_descriptions = self._select_servers_loop(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:344: in _select_servers_loop\n    raise ServerSelectionTimeoutError(\nE   pymongo.errors.ServerSelectionTimeoutError: 127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 60.0s, Topology Description: <TopologyDescription id: 6b0ea91e73f765d38bb1dd11, topology_type: Unknown, servers: [<ServerDescription ('127.0.0.1', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>\n",
+ "machine": {
+  "boot_id": "f15223c3-71f2-45b6-9eb0-c2d3764b3d3a",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "host": "vm",
+  "mem_total_kb": 16473216,
+  "nproc": 4
+ },
+ "phases": {
+  "install": null,
+  "isolation": null,
+  "p3": {
+   "in_runner_db_setup": 0.0,
+   "launch_to_collection_finished": null,
+   "rest": null,
+   "session_fixtures": 0.0,
+   "startup_to_first_file": null,
+   "total": 109.05700817300021
+  },
+  "p4": 0.0,
+  "p5": 0.0,
+  "prepare": null,
+  "prepare_steps": []
+ },
+ "postgres": {
+  "mode": "docker",
+  "services": [],
+  "version": "postgres:18 (service image)"
+ },
+ "pytest_version": null,
+ "runner_version": null,
+ "started_at": "2026-12-01T11:01:02Z",
+ "subjobs": [
+  {
+   "cmd": "/root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and not needs_mongo and not needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by ./semantic_search scripts/test_impact scripts/pytest_minimal_dataset -p light_measure_plugin",
+   "collected": 2687,
+   "exit": 0,
+   "log_tail": "../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.analytics')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(parent)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.cloud')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    _UTC_EPOCH = datetime.datetime.utcfromtimestamp(0).replace(tzinfo=pytz.utc)\n\nsefaria/search.py:21\n  /root/lm/Sefaria__Sefaria-Project/src/sefaria/search.py:21: DeprecationWarning: Importing from the 'elasticsearch.client' module is deprecated. Instead use 'elasticsearch' module for importing the client.\n    from elasticsearch.client import IndicesClient\n\n../venv/lib/python3.12/site-packages/django/test/utils.py:462\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/django/test/utils.py:462: PytestCollectionWarning: cannot collect 'testing_settings' because it is not a function.\n    def __call__(self, decorated):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n",
+   "name": "pytest-no-mongo-job",
+   "phases": {
+    "install": null,
+    "isolation": null,
+    "p3": {
+     "in_runner_db_setup": 0,
+     "launch_to_collection_finished": 12.825238159,
+     "rest": 2.603283567000327,
+     "session_fixtures": 0,
+     "startup_to_first_file": 12.825238159,
+     "total": 15.428521726000326
+    },
+    "p4": 0,
+    "p5": 0,
+    "prepare": null,
+    "prepare_steps": []
+   },
+   "test_wall_s": 15.428521726000326,
+   "timed_out": false,
+   "xdist_last_collected_s": null,
+   "xdist_nodes": []
+  },
+  {
+   "cmd": "/root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and needs_mongo and not needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin",
+   "collected": 63,
+   "exit": 0,
+   "log_tail": "../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.analytics')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(parent)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.cloud')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    _UTC_EPOCH = datetime.datetime.utcfromtimestamp(0).replace(tzinfo=pytz.utc)\n\nsefaria/search.py:21\n  /root/lm/Sefaria__Sefaria-Project/src/sefaria/search.py:21: DeprecationWarning: Importing from the 'elasticsearch.client' module is deprecated. Instead use 'elasticsearch' module for importing the client.\n    from elasticsearch.client import IndicesClient\n\n../venv/lib/python3.12/site-packages/django/test/utils.py:462\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/django/test/utils.py:462: PytestCollectionWarning: cannot collect 'testing_settings' because it is not a function.\n    def __call__(self, decorated):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n",
+   "name": "pytest-job",
+   "phases": {
+    "install": null,
+    "isolation": null,
+    "p3": {
+     "in_runner_db_setup": 0,
+     "launch_to_collection_finished": 12.523815957,
+     "rest": 3.0029956079996616,
+     "session_fixtures": 0,
+     "startup_to_first_file": 12.523815957,
+     "total": 15.526811564999662
+    },
+    "p4": 0,
+    "p5": 0,
+    "prepare": null,
+    "prepare_steps": []
+   },
+   "test_wall_s": 15.526811564999662,
+   "timed_out": false,
+   "xdist_last_collected_s": null,
+   "xdist_nodes": []
+  },
+  {
+   "cmd": "/root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m not deep and not failing and needs_linker and not needs_corpus ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin",
+   "collected": 89,
+   "exit": 0,
+   "log_tail": "../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.analytics')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2317: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(parent)\n\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n../venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/pkg_resources/__init__.py:2832: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google.cloud')`.\n  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages\n    declare_namespace(pkg)\n\n../venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/google/api_core/datetime_helpers.py:26: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n    _UTC_EPOCH = datetime.datetime.utcfromtimestamp(0).replace(tzinfo=pytz.utc)\n\nsefaria/search.py:21\n  /root/lm/Sefaria__Sefaria-Project/src/sefaria/search.py:21: DeprecationWarning: Importing from the 'elasticsearch.client' module is deprecated. Instead use 'elasticsearch' module for importing the client.\n    from elasticsearch.client import IndicesClient\n\n../venv/lib/python3.12/site-packages/django/test/utils.py:462\n  /root/lm/Sefaria__Sefaria-Project/venv/lib/python3.12/site-packages/django/test/utils.py:462: PytestCollectionWarning: cannot collect 'testing_settings' because it is not a function.\n    def __call__(self, decorated):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n",
+   "name": "pytest-linker-job",
+   "phases": {
+    "install": null,
+    "isolation": null,
+    "p3": {
+     "in_runner_db_setup": 0,
+     "launch_to_collection_finished": 12.600775386,
+     "rest": 2.7394921360004307,
+     "session_fixtures": 0,
+     "startup_to_first_file": 12.600775386,
+     "total": 15.340267522000431
+    },
+    "p4": 0,
+    "p5": 0,
+    "prepare": null,
+    "prepare_steps": []
+   },
+   "test_wall_s": 15.340267522000431,
+   "timed_out": false,
+   "xdist_last_collected_s": null,
+   "xdist_nodes": []
+  },
+  {
+   "cmd": "/root/lm/Sefaria__Sefaria-Project/venv/bin/python -m pytest --collect-only -q -q --reuse-db -m needs_corpus and not deep and not failing ./sefaria ./sso ./reader ./powered_by -p light_measure_plugin",
+   "collected": null,
+   "exit": 4,
+   "log_tail": "    from sefaria.model.user_profile import UserProfile\nsefaria/model/__init__.py:14: in <module>\n    from . import abstract\nsefaria/model/abstract.py:18: in <module>\n    from sefaria.system.database import db\nsefaria/system/database.py:231: in <module>\n    db = connect_to_db(TEST_DB)\nsefaria/system/database.py:170: in connect_to_db\n    if not check_db_exists(db_name):\nsefaria/system/database.py:165: in check_db_exists\n    dbnames = client.list_database_names()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2387: in list_database_names\n    res = self._list_databases(session, nameOnly=True, comment=comment)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2327: in _list_databases\n    res = admin._retryable_read_command(cmd, session=session, operation=_Op.LIST_DATABASES)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/database.py:1072: in _retryable_read_command\n    return self._client._retryable_read(_cmd, read_preference, session, operation)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2047: in _retryable_read\n    return self._retry_internal(\n../venv/lib/python3.12/site-packages/pymongo/_csot.py:125: in csot_wrapper\n    return func(self, *args, **kwargs)\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2014: in _retry_internal\n    ).run()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2765: in run\n    return self._read() if self._is_read else self._write()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2910: in _read\n    self._server = self._get_server()\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:2858: in _get_server\n    return self._client._select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py:1833: in _select_server\n    server = topology.select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:409: in select_server\n    server = self._select_server(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:387: in _select_server\n    servers = self.select_servers(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:294: in select_servers\n    server_descriptions = self._select_servers_loop(\n../venv/lib/python3.12/site-packages/pymongo/synchronous/topology.py:344: in _select_servers_loop\n    raise ServerSelectionTimeoutError(\nE   pymongo.errors.ServerSelectionTimeoutError: 127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 60.0s, Topology Description: <TopologyDescription id: 6b0ea91e73f765d38bb1dd11, topology_type: Unknown, servers: [<ServerDescription ('127.0.0.1', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:27017: [Errno 111] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>\n",
+   "name": "pytest-corpus-job",
+   "phases": {
+    "install": null,
+    "isolation": null,
+    "p3": {
+     "in_runner_db_setup": 0,
+     "launch_to_collection_finished": null,
+     "rest": null,
+     "session_fixtures": 0,
+     "startup_to_first_file": null,
+     "total": 62.761407359999794
+    },
+    "p4": 0,
+    "p5": 0,
+    "prepare": null,
+    "prepare_steps": []
+   },
+   "test_wall_s": 62.761407359999794,
+   "timed_out": false,
+   "xdist_last_collected_s": null,
+   "xdist_nodes": []
+  }
+ ],
+ "test_wall_s": 109.05700817300021,
+ "tests": {},
+ "timed_out": false,
+ "toolchain": {
+  "python": "declared 3.12 (actions/setup-python), used Python 3.12.3 (/usr/bin/python3.12, same minor)"
+ },
+ "wall_s": 109.05700817300021,
+ "xdist_last_collected_s": null
+}

@@ -4,14 +4,39 @@
  "workflow": ".github/workflows/continuous.yaml",
  "job": "pytest-no-mongo-job, pytest-job, pytest-linker-job, pytest-corpus-job (one after the other, summed; coordinator batch 1)",
  "matrix_entry": null,
- "toolchain": {"python": "declared 3.12 (actions/setup-python), used Python 3.12.3 (/usr/bin/python3.12, same minor)"},
- "services": [{"name": "postgres", "kind": "postgres", "image": "postgres:18", "env": {"POSTGRES_PASSWORD": "postgres"}, "ports": ["5432:5432"]}],
+ "toolchain": {
+  "python": "declared 3.12 (actions/setup-python), used Python 3.12.3 (/usr/bin/python3.12, same minor)"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "postgres:18",
+   "env": {
+    "POSTGRES_PASSWORD": "postgres"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
  "postgres_mode": "docker",
  "pg_version": "postgres:18 (service image)",
- "env_names": ["PYTEST_POSTGRES_HOST", "SEFARIA_MOCK_MONGO", "SEFARIA_TEST_MONGO", "LOCAL_TEST_MONGO_PORT", "CFLAGS", "WORK"],
+ "env_names": [
+  "PYTEST_POSTGRES_HOST",
+  "SEFARIA_MOCK_MONGO",
+  "SEFARIA_TEST_MONGO",
+  "LOCAL_TEST_MONGO_PORT",
+  "CFLAGS",
+  "WORK"
+ ],
  "secrets_emptied": [],
- "install": ["pip install -r requirements.txt"],
- "prepare": ["bash build/ci/prepare-pytest-runner.sh"],
+ "install": [
+  "pip install -r requirements.txt"
+ ],
+ "prepare": [
+  "bash build/ci/prepare-pytest-runner.sh"
+ ],
  "workflow_test_cmd": "python -m pytest -q --reuse-db -m <per sub-job marker expression> <per sub-job paths> (4 sub-jobs)",
  "pinned_test_cmd": "per sub-job: python -m pytest <the workflow's arguments> -p light_measure_plugin --durations=0 (no -n: xdist not installed; par: -n 4)",
  "dropped_flags": [],
@@ -21,24 +46,103 @@
  "python_bin": "/usr/bin/python3.12",
  "xdist_installed": false,
  "needs_docker": true,
- "env": {"PYTEST_POSTGRES_HOST": "localhost", "CFLAGS": "-Wno-error=incompatible-pointer-types", "GITHUB_SHA": "9f05fbbcf685b98dbc06d8a7c0b9676f26d50466", "CI": "true"},
- "env_paths": {"WORK": "test-mongo"},
- "cleanup": ["bash /home/user/fenvix-engine-cli/harness/light_measure/apps/Sefaria__Sefaria-Project/cleanup.sh"],
+ "env": {
+  "PYTEST_POSTGRES_HOST": "localhost",
+  "CFLAGS": "-Wno-error=incompatible-pointer-types",
+  "GITHUB_SHA": "9f05fbbcf685b98dbc06d8a7c0b9676f26d50466",
+  "CI": "true"
+ },
+ "env_paths": {
+  "WORK": "test-mongo"
+ },
+ "cleanup": [
+  "bash /home/user/fenvix-engine-cli/harness/light_measure/apps/Sefaria__Sefaria-Project/cleanup.sh"
+ ],
  "subjobs": [
-  {"name": "pytest-no-mongo-job",
-   "env": {"SEFARIA_MOCK_MONGO": "1", "SEFARIA_TEST_MONGO": "1", "LOCAL_TEST_MONGO_PORT": "27099"},
-   "test_args": ["-q", "--reuse-db", "-m", "not deep and not failing and not needs_mongo and not needs_linker and not needs_corpus", "./sefaria", "./sso", "./reader", "./powered_by", "./semantic_search", "scripts/test_impact", "scripts/pytest_minimal_dataset"]},
-  {"name": "pytest-job",
-   "env": {"SEFARIA_MOCK_MONGO": "1", "SEFARIA_TEST_MONGO": "1", "LOCAL_TEST_MONGO_PORT": "27099"},
-   "test_args": ["-q", "--reuse-db", "-m", "not deep and not failing and needs_mongo and not needs_linker and not needs_corpus", "./sefaria", "./sso", "./reader", "./powered_by"]},
-  {"name": "pytest-linker-job",
-   "env": {"SEFARIA_MOCK_MONGO": "1", "SEFARIA_TEST_MONGO": "1", "LOCAL_TEST_MONGO_PORT": "27099"},
-   "test_args": ["-q", "--reuse-db", "-m", "not deep and not failing and needs_linker and not needs_corpus", "./sefaria", "./sso", "./reader", "./powered_by"]},
-  {"name": "pytest-corpus-job",
-   "env": {"SEFARIA_TEST_MONGO": "1", "LOCAL_TEST_MONGO_PORT": "27017"},
-   "prepare": ["bash build/ci/prepare-pytest-runner.sh", {"run": "bash build/ci/restore-test-mongo.sh", "service_step": true}],
-   "test_args": ["-q", "--reuse-db", "-m", "needs_corpus and not deep and not failing", "./sefaria", "./sso", "./reader", "./powered_by"]}
+  {
+   "name": "pytest-no-mongo-job",
+   "env": {
+    "SEFARIA_MOCK_MONGO": "1",
+    "SEFARIA_TEST_MONGO": "1",
+    "LOCAL_TEST_MONGO_PORT": "27099"
+   },
+   "test_args": [
+    "-q",
+    "--reuse-db",
+    "-m",
+    "not deep and not failing and not needs_mongo and not needs_linker and not needs_corpus",
+    "./sefaria",
+    "./sso",
+    "./reader",
+    "./powered_by",
+    "./semantic_search",
+    "scripts/test_impact",
+    "scripts/pytest_minimal_dataset"
+   ]
+  },
+  {
+   "name": "pytest-job",
+   "env": {
+    "SEFARIA_MOCK_MONGO": "1",
+    "SEFARIA_TEST_MONGO": "1",
+    "LOCAL_TEST_MONGO_PORT": "27099"
+   },
+   "test_args": [
+    "-q",
+    "--reuse-db",
+    "-m",
+    "not deep and not failing and needs_mongo and not needs_linker and not needs_corpus",
+    "./sefaria",
+    "./sso",
+    "./reader",
+    "./powered_by"
+   ]
+  },
+  {
+   "name": "pytest-linker-job",
+   "env": {
+    "SEFARIA_MOCK_MONGO": "1",
+    "SEFARIA_TEST_MONGO": "1",
+    "LOCAL_TEST_MONGO_PORT": "27099"
+   },
+   "test_args": [
+    "-q",
+    "--reuse-db",
+    "-m",
+    "not deep and not failing and needs_linker and not needs_corpus",
+    "./sefaria",
+    "./sso",
+    "./reader",
+    "./powered_by"
+   ]
+  },
+  {
+   "name": "pytest-corpus-job",
+   "collect_needs_services": true,
+   "env": {
+    "SEFARIA_TEST_MONGO": "1",
+    "LOCAL_TEST_MONGO_PORT": "27017"
+   },
+   "prepare": [
+    "bash build/ci/prepare-pytest-runner.sh",
+    {
+     "run": "bash build/ci/restore-test-mongo.sh",
+     "service_step": true
+    }
+   ],
+   "test_args": [
+    "-q",
+    "--reuse-db",
+    "-m",
+    "needs_corpus and not deep and not failing",
+    "./sefaria",
+    "./sso",
+    "./reader",
+    "./powered_by"
+   ]
+  }
  ],
  "flags": [],
- "notes": "Each sub-job is reproduced in full on every serial run (fresh tree and venv, cold pip install, its Postgres 18 service, its prepare, its pytest command), as the 4 GitHub jobs each do; phases are summed and each sub-job is recorded. Steps after each test command (check_fixtures.py, ci_parity.py, git diff) are ignored (spec: steps after the test command). The corpus job's prepare restores Sefaria's public dump_small into mongo:4.4 (build/ci/restore-test-mongo.sh, WORK under /root/lm). Extra runs (collect, importtime, par, trunc) reuse serial-3's venv; collect/importtime skip the Mongo restore (collection does not query Mongo)."
+ "notes": "Each sub-job is reproduced in full on every serial run (fresh tree and venv, cold pip install, its Postgres 18 service, its prepare, its pytest command), as the 4 GitHub jobs each do; phases are summed and each sub-job is recorded. Steps after each test command (check_fixtures.py, ci_parity.py, git diff) are ignored (spec: steps after the test command). The corpus job's prepare restores Sefaria's public dump_small into mongo:4.4 (build/ci/restore-test-mongo.sh, WORK under /root/lm). Extra runs (collect, importtime, par, trunc) reuse serial-3's venv; collect/importtime skip the Mongo restore (collection does not query Mongo). pytest-xdist 3.8.0 installed by the harness for par/trunc.",
+ "xdist_version": "3.8.0"
 }
