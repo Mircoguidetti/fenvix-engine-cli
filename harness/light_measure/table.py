@@ -102,6 +102,22 @@ def summarize(app, runs, job, target, status):
             for st in r["phases"].get("prepare_steps") or []:
                 steps.setdefault(st["cmd"], []).append(st["wall_s"])
         s["prepare_steps"] = {k: M(v) for k, v in steps.items()}
+        ts = {}
+        for r in serial:
+            for st in r.get("test_steps") or []:
+                ts.setdefault(st["name"], {"walls": [], "exits": []})
+                ts[st["name"]]["walls"].append(st["wall_s"])
+                ts[st["name"]]["exits"].append(st["exit"])
+        s["test_steps"] = ts
+        sj = {}
+        for r in serial:
+            for x in r.get("subjobs") or []:
+                d = sj.setdefault(x["name"], {"walls": [], "exits": [], "install": [], "prepare": []})
+                d["walls"].append(x["test_wall_s"])
+                d["exits"].append(x["exit"])
+                d["install"].append(x["phases"].get("install"))
+                d["prepare"].append(x["phases"].get("prepare"))
+        s["subjobs"] = sj
         mt = F.med_tests([r["tests"] for r in serial])
         s["counts"] = {o: sum(1 for v in mt.values() if v == o) for o in ("passed", "failed", "skipped", "error")}
         s["total"] = len(mt)
@@ -242,7 +258,12 @@ def row(s):
             + f" | 5 test bodies {fmt(s['p5'])}" + (" (ESTIMATED)" if j.get("runner") == "jest" else "") + f" — {meas}")
         add("phase 3 sub-columns (s)", f"start-up {fmt(s['p3_startup'])} | in-runner DB setup {fmt(s['p3_db'])} | session fixtures {fmt(s['p3_sess'])} | rest {fmt(s['p3_rest'])}")
         add("isolation (phase 4 minus first file's, information)", fmt(s["isolation"]))
-        add("prepare per step (s, median)", "; ".join(f"`{k}` {fmt(v)}" for k, v in s["prepare_steps"].items()) or "none")
+        add("prepare per step (s, median)", "; ".join(f"`{k[:80]}`{' ...' if len(k) > 80 else ''} {fmt(v)}" for k, v in s["prepare_steps"].items()) or "none")
+        if s.get("test_steps"):
+            add("test-command steps (s, median; exits of the 3 runs)", "; ".join(f"{k}: {fmt(M(v['walls']))} (exits {v['exits']})" for k, v in s["test_steps"].items()))
+        if s.get("subjobs"):
+            add("sub-jobs (median s: test command / install / prepare; exits of the 3 runs)",
+                "; ".join(f"{k}: {fmt(M(v['walls']))} / {fmt(M(v['install']))} / {fmt(M(v['prepare']))} (exits {v['exits']})" for k, v in s["subjobs"].items()))
     runner = j.get("runner")
     if runner == "vitest":
         add("s3 (Vitest)", f"{flab(s.get('s3'))}; isolated median {fmt(s.get('Rep'))} s, no-isolate median {fmt(s.get('noiso_med'))} s")

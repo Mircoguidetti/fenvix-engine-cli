@@ -313,9 +313,11 @@ def test_command_run(job, ctx, kind, k, timeout_s, rundir, extra_env=None, tag=N
     env.update(extra_env or {})
     env["LM_OUT"] = out
     env["LM_GS_OUT"] = gs
+    runner = job["runner"]
+    if runner not in ("vitest", "jest", "pytest") and job.get("test_steps"):
+        return other_steps_run(job, ctx, env, timeout_s, logp)
     shell = isinstance(cmd, str)
     r = run_detached(cmd, ctx["cwd"], env, timeout_s, logp, shell=shell)
-    runner = job["runner"]
     if runner == "vitest":
         parsed = parse_vitest(out, gs if ctx.get("wrapper", True) else None, r["launch_ns"], r["wall_s"])
     elif runner == "jest":
@@ -328,6 +330,28 @@ def test_command_run(job, ctx, kind, k, timeout_s, rundir, extra_env=None, tag=N
            "test_wall_s": r["wall_s"], "log_tail": tail(logp), "log_path": logp}
     rec.update(parsed)
     return rec
+
+
+def other_steps_run(job, ctx, env, timeout_s, logp):
+    """Other runners (spec: phases 1-2 and the test-command total only): the job's test steps in order, each timed;
+    the test-command wall is their sum. Every step runs (a failing step is recorded with its exit code)."""
+    steps, total, t_end = [], 0.0, time.monotonic() + timeout_s
+    timed_out = False
+    for st in job["test_steps"]:
+        left = t_end - time.monotonic()
+        if left <= 0:
+            timed_out = True
+            break
+        wd = os.path.join(ctx["root"], st.get("cwd", ""))
+        r = run_detached(["bash", "-eo", "pipefail", "-c", st["run"]], wd, env, left, logp)
+        total += r["wall_s"]
+        steps.append({"name": st["name"], "cmd": st["run"], "cwd": st.get("cwd", ""), "wall_s": r["wall_s"],
+                      "exit": r["exit"], "timed_out": r["timed_out"], "runs_tests": st.get("runs_tests", True)})
+        timed_out |= r["timed_out"]
+    ex = next((x["exit"] for x in steps if x["exit"] != 0), 0)
+    return {"cmd": " ; ".join(f"[{x['name']}] {x['run']}" for x in job["test_steps"]), "exit": ex, "timed_out": timed_out,
+            "test_wall_s": total, "log_tail": tail(logp), "log_path": logp, "test_steps": steps,
+            "phases": {"p3": {"total": total}, "p4": None, "p5": None}, "files": [], "tests": {}}
 
 
 def finalize(rec, app, kind, k, ctx):
@@ -686,7 +710,12 @@ def fail_line(logp):
 def app_ctx(job, P, cache_tag):
     env, cache = build_env(job, P, cache_tag)
     cwd = os.path.join(P["src"], job.get("workdir", ""))
-    ctx = {"cwd": cwd, "env": env, "cache": "cold", "wrapper": job.get("wrapper", True),
+    rt = os.path.join(P["base"], "runner_temp")
+    os.makedirs(rt, exist_ok=True)
+    env.setdefault("RUNNER_TEMP", rt)
+    for k2, v2 in (job.get("env_paths") or {}).items():
+        env[k2] = os.path.join(P["base"], v2)
+    ctx = {"cwd": cwd, "root": P["src"], "env": env, "cache": "cold", "wrapper": job.get("wrapper", True),
            "toolchain": job.get("toolchain", {}), "cache_dir": cache}
     if job.get("python_minor"):
         ctx["python"] = os.path.join(P["venv"], "bin", "python")
@@ -723,6 +752,13 @@ def install_and_prepare(job, P, ctx, kind, k, timed):
             raise AppFailed("prepare fails twice", fail_line(logp))
 
 
+def cleanup(job, P, ctx, tag):
+    """The job's own clean-up commands (containers or processes its prepare steps start), before and after a run;
+    their exit codes are ignored (nothing to clean is not an error)."""
+    for c in job.get("cleanup", []):
+        run_detached(["bash", "-c", c], P["src"], ctx["env"], 300, os.path.join(P["logs"], f"cleanup-{tag}.log"))
+
+
 def timeout_serial(target):
     G = (target or {}).get("G_s")
     return max(3 * G, 1800) if G else 5400
@@ -755,7 +791,8 @@ def cmd_app(app):
     P = app_paths(app)
     P["app"] = app
     job = read_json(P["job"])
-    target = read_json(P["target"], {})
+    target = read_json(P["target"]) or next((a for a in (read_json(os.path.join(HERE, "apps", "TARGET20.json"), {}) or {}).get("apps", [])
+                                             if a["app"] == app), {})
     os.makedirs(P["logs"], exist_ok=True)
     os.makedirs(P["runs"], exist_ok=True)
     boot = machine.record()["boot_id"]
@@ -771,6 +808,9 @@ def cmd_app(app):
     if st.get("failed") and st.get("boot_id") == boot:
         log(f"{app}: already failed on this boot: {st['reason']}")
         return
+    if job.get("needs_docker") and not docker_ok():
+        write_status(P, True, "docker daemon cannot start", tail("/root/dockerd.log", 3).strip(), {"boot_id": boot})
+        return
     try:
         _measure_app(app, job, target, P, have)
         write_status(P, False, extra={"boot_id": boot})
@@ -784,7 +824,147 @@ def glob_runs(P):
     return [p for p in glob.glob(os.path.join(P["runs"], "*.json")) if not p.endswith("STATUS.json")]
 
 
+def sub_view(job, sj):
+    """The job as one of its sub-jobs sees it (a workflow whose G sums several test jobs, coordinator batch 1)."""
+    v = dict(job)
+    v["env"] = {**(job.get("env") or {}), **(sj.get("env") or {})}
+    for key in ("services", "prepare", "test_args", "cleanup", "install"):
+        if key in sj:
+            v[key] = sj[key]
+    v["subjobs"] = None
+    return v
+
+
+def merge_sub(recs, names):
+    """One run record from the sub-jobs' records of one run: phases, walls and collection times summed; tests merged
+    (ids prefixed with the sub-job); every sub-job's record kept under `subjobs`."""
+    out = {"subjobs": [], "tests": {}, "files": []}
+    keys_p = ("install", "prepare", "p4", "p5")
+    keys_p3 = ("total", "startup_to_first_file", "launch_to_collection_finished", "in_runner_db_setup", "session_fixtures", "rest")
+    ph = {k: 0.0 for k in keys_p}
+    p3 = {k: 0.0 for k in keys_p3}
+    steps, wall, test_wall, xlast, ex, to = [], 0.0, 0.0, 0.0, 0, False
+    for name, r in zip(names, recs):
+        for k in keys_p:
+            v = r["phases"].get(k)
+            ph[k] = None if (v is None or ph[k] is None) else ph[k] + v
+        for k in keys_p3:
+            v = (r["phases"].get("p3") or {}).get(k)
+            p3[k] = None if (v is None or p3[k] is None) else p3[k] + v
+        steps += [dict(s, subjob=name) for s in r["phases"].get("prepare_steps") or []]
+        test_wall += r["test_wall_s"]
+        wall += r.get("wall_s") or r["test_wall_s"]
+        x = r.get("xdist_last_collected_s")
+        xlast = None if (x is None or xlast is None) else xlast + x
+        ex = ex or r["exit"]
+        to = to or r.get("timed_out")
+        out["tests"].update({f"[{name}] {i}": o for i, o in r["tests"].items()})
+        out["subjobs"].append({"name": name, "cmd": r["cmd"], "exit": r["exit"], "timed_out": r.get("timed_out"),
+                               "test_wall_s": r["test_wall_s"], "phases": r["phases"],
+                               "xdist_last_collected_s": x, "xdist_nodes": r.get("xdist_nodes"),
+                               "collected": r.get("collected"), "log_tail": tail(r["log_path"], 40)})
+    ph["prepare_steps"] = steps
+    ph["p3"] = p3
+    ph["isolation"] = None
+    last = recs[-1]
+    out.update({"phases": ph, "cmd": " ; ".join(f"[{n}] {r['cmd']}" for n, r in zip(names, recs)), "exit": ex,
+                "timed_out": to, "test_wall_s": test_wall, "wall_s": wall, "xdist_last_collected_s": xlast,
+                "log_tail": last["log_tail"], "pytest_version": last.get("pytest_version"),
+                "runner_version": last.get("runner_version"), "started_at": recs[0].get("started_at")})
+    return out
+
+
+def _measure_multi(app, job, target, P, have):
+    """A test command made of several sub-jobs run one after the other (each a full reproduction of its GitHub job:
+    fresh tree, cold install, its services, its prepare, its pinned test command)."""
+    T_serial = timeout_serial(target)
+    subs = job["subjobs"]
+    names = [s["name"] for s in subs]
+
+    def one(kind, k, timeout_s, full):
+        recs, t_end = [], time.monotonic() + timeout_s
+        ctx = None
+        for sj in subs:
+            v = sub_view(job, sj)
+            ctx = app_ctx(v, P, f"{kind}-{k}-{sj['name']}" if full else "serial-3")
+            if full:
+                reset_tree(v, P, ctx["cache_dir"])
+            started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+            def body(infos, v=v, ctx=ctx, sj=sj):
+                ctx["postgres"] = {"mode": v.get("postgres_mode"), "version": v.get("pg_version"), "services": infos}
+                cleanup(v, P, ctx, f"{kind}-{k}-{sj['name']}")
+                try:
+                    if full:
+                        I, Pw, psteps = install_and_prepare(v, P, ctx, kind, k, True)
+                    else:
+                        I = Pw = None
+                        psteps = []
+                        steps = [s for s in v.get("prepare", []) if kind not in ("collect", "importtime") or not (isinstance(s, dict) and s.get("service_step"))]
+                        _, psteps, bad = run_steps(steps, P["src"], ctx["env"], os.path.join(P["logs"], f"{kind}-{k}.log"))
+                        if bad:
+                            raise AppFailed("prepare fails", bad["cmd"])
+                    left = max(t_end - time.monotonic(), 1)
+                    r = test_command_run(v, ctx, kind, k, left, P["logs"], tag=f"{kind}-{sj['name']}")
+                    r["phases"].update({"install": I, "prepare": Pw, "prepare_steps": psteps if full else []})
+                    r["wall_s"] = (I or 0) + (Pw or 0) + r["test_wall_s"]
+                    r["started_at"] = started
+                    return r
+                finally:
+                    cleanup(v, P, ctx, f"{kind}-{k}-{sj['name']}")
+            if kind in ("collect", "importtime"):
+                r = body([])
+            else:
+                r = with_services(v, P, f"{kind}-{k}-{sj['name']}", body)
+            recs.append(r)
+            if r["timed_out"]:
+                break
+        rec = merge_sub(recs, names[:len(recs)])
+        if not full:
+            rec["wall_s"] = rec["test_wall_s"]
+        ctx["cache"] = "cold" if full else "warm (reuses serial-3 environment)"
+        return save(P, kind, k, rec, ctx), ctx
+
+    serial_recs = []
+    for k in (1, 2, 3):
+        if ("serial", k) in have:
+            serial_recs.append(read_json(os.path.join(P["runs"], f"serial-{k}.json")))
+            continue
+        rec, _ = one("serial", k, T_serial, True)
+        if rec["timed_out"]:
+            raise AppFailed(f"serial run exceeds its timeout ({T_serial:.0f} s)", "")
+        if not rec["tests"]:
+            raise AppFailed("runner cannot start", rec["log_tail"].strip().splitlines()[-1][:300] if rec["log_tail"].strip() else "")
+        serial_recs.append(rec)
+    walls = [r["test_wall_s"] for r in serial_recs]
+    mt = F.med_tests([r["tests"] for r in serial_recs])
+    failed = sum(1 for v in mt.values() if v in ("failed", "error"))
+    if F.too_many_failed(failed, len(mt)):
+        raise AppFailed(f"serial suite does not pass here ({failed} of {len(mt)})", "")
+
+    def extra(kind, k, timeout_s):
+        if (kind, k) in have:
+            return read_json(os.path.join(P["runs"], f"{kind}-{k}.json"))
+        return one(kind, k, timeout_s, False)[0]
+
+    t_coll = max(3 * F.med([r["phases"]["p3"]["launch_to_collection_finished"] or 0 for r in serial_recs]), 600)
+    coll = [extra("collect", k, t_coll) for k in (1, 2, 3)]
+    extra("importtime", 1, t_coll)
+    if job.get("xdist_incompatible"):
+        return
+    ensure_xdist(job, P, app_ctx(job, P, "serial-3"))
+    par = [extra("par", k, 2 * F.med(walls)) for k in (1, 2, 3)]
+    ref = F.reference_set([r["tests"] for r in serial_recs])
+    ok, _ = F.par_ok(ref, [r["tests"] for r in par], [r["test_wall_s"] for r in par], walls,
+                     killed=any(r.get("timed_out") for r in par))
+    if not ok:
+        for k in (1, 2, 3):
+            extra("trunc", k, max(3 * F.med([r["test_wall_s"] for r in coll]), 600))
+
+
 def _measure_app(app, job, target, P, have):
+    if job.get("subjobs"):
+        return _measure_multi(app, job, target, P, have)
     T_serial = timeout_serial(target)
     serial_recs = [read_json(os.path.join(P["runs"], f"serial-{k}.json")) for k in (1, 2, 3) if ("serial", k) in have]
     for k in (1, 2, 3):
@@ -796,6 +976,13 @@ def _measure_app(app, job, target, P, have):
 
         def body(infos, k=k, ctx=ctx):
             ctx["postgres"] = {"mode": job.get("postgres_mode"), "version": job.get("pg_version"), "services": infos}
+            cleanup(job, P, ctx, f"serial-{k}")
+            try:
+                return body2(infos, k, ctx)
+            finally:
+                cleanup(job, P, ctx, f"serial-{k}")
+
+        def body2(infos, k, ctx):
             I, Pw, psteps = install_and_prepare(job, P, ctx, "serial", k, True)
             rec = None
             for attempt in (1, 2):
@@ -869,7 +1056,9 @@ def ensure_xdist(job, P, ctx):
     with open(cons, "w") as f:
         f.write(f"pytest=={pv}\n")
     logp = os.path.join(P["logs"], "xdist-install.log")
-    rr = run_detached([py, "-m", "pip", "install", "pytest-xdist", "-c", cons], P["src"], ctx["env"], 1800, logp)
+    has_pip = subprocess.run([py, "-m", "pip", "--version"], capture_output=True, env=ctx["env"]).returncode == 0
+    inst = [py, "-m", "pip", "install"] if has_pip else ["uv", "pip", "install", "--python", py]   # uv-synced venvs have no pip
+    rr = run_detached(inst + ["pytest-xdist", "-c", cons], P["src"], ctx["env"], 1800, logp)
     if rr["exit"] != 0:
         job["xdist_incompatible"] = f"xdist incompatible with pytest {pv}"
         with open(P["job"], "w") as f:
