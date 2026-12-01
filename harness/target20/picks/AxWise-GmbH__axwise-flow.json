@@ -1,0 +1,66 @@
+{
+ "workflow_file": "workflow-v2-preview-gates.yml",
+ "workflow_path": ".github/workflows/workflow-v2-preview-gates.yml",
+ "test_workflow_file": ".github/workflows/workflow-v2-preview-gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pure\\ engine,\\ real\\ PostgreSQL,\\ UI\\ and\\ immutable\\ builds"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "preview-gates",
+   "name": "Pure engine, real PostgreSQL, UI and immutable builds",
+   "postgres": "https://raw.githubusercontent.com/AxWise-GmbH/axwise-flow/e360a7a226a6d8b79c77c0aa3fdccac968dce344/.github/workflows/workflow-v2-preview-gates.yml#L153 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AxWise-GmbH/axwise-flow/e360a7a226a6d8b79c77c0aa3fdccac968dce344/.github/workflows/workflow-v2-preview-gates.yml#L182 step: node --test ../../scripts/agent-evaluations/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ../../scripts/agent-evaluations/*.test.mjs",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "preview_test_only",
+    "VITE_CLERK_PUBLISHABLE_KEY": "pk_test_ci_placeholder",
+    "VITE_ORQALY_API_URL": "https://orqaly-v2-api-preview.example.invalid",
+    "WORKFLOW_V2_TEST_DATABASE_URL": "postgresql://postgres:preview_test_only@127.0.0.1:5432/workflow_v2_structural",
+    "WORKFLOW_V2_APPLY_BASELINE": "1",
+    "WORKFLOW_V2_API_TEST_DATABASE_URL": "postgresql://postgres:preview_test_only@127.0.0.1:5432/workflow_v2_api",
+    "WORKFLOW_V2_E2E_DATABASE_URL": "postgresql://postgres:preview_test_only@127.0.0.1:5432/workflow_v2_e2e_advanced",
+    "WORKFLOW_V2_E2E_MODE": "advanced"
+   },
+   "regex": "Pure\\ engine,\\ real\\ PostgreSQL,\\ UI\\ and\\ immutable\\ builds",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "workflow-v2.yml",
+   ".github/workflows/workflow-v2.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AxWise-GmbH/axwise-flow/e360a7a226a6d8b79c77c0aa3fdccac968dce344/.github/workflows/workflow-v2-preview-gates.yml#L182",
+  "",
+  ""
+ ]
+}

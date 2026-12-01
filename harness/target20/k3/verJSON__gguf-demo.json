@@ -1,0 +1,77 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"tests/test_dependency_parity.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AverJSON%2Fgguf-demo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "langchain",
+"path": "tests/test_dependency_parity.py",
+"url": "https://raw.githubusercontent.com/verJSON/gguf-demo/98263d54475e6218ef37d823b3b252a4a0da5b56/tests/test_dependency_parity.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T08:59:40Z"
+}

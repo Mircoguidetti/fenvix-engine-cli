@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/synrise25/rss-pod/02db7efa4b77207a5e345706a46b4348878d23d2/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/synrise25/rss-pod/02db7efa4b77207a5e345706a46b4348878d23d2/.github/workflows/ci.yml#L45 step: node --test web/tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test web/tests/*.test.cjs",
+   "step_env": {},
+   "env": {
+    "RSS_POD_TEST_DATABASE_URL": "postgres://postgres:test-only@localhost:5432/rsspod_test?sslmode=disable"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/synrise25/rss-pod/02db7efa4b77207a5e345706a46b4348878d23d2/.github/workflows/ci.yml#L45",
+  "",
+  ""
+ ]
+}

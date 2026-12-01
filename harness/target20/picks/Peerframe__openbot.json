@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "TS\\ control\\ and\\ persisted\\ authority\\ \\(Linux\\ amd64\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "control-runtime",
+   "name": "TS control and persisted authority (Linux amd64)",
+   "postgres": "https://raw.githubusercontent.com/Peerframe/openbot/9814cf1398d5ebec2e04c15fd0349d65673c616a/.github/workflows/ci.yml#L369 services.postgres-dev.image postgres:17.11-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Peerframe/openbot/9814cf1398d5ebec2e04c15fd0349d65673c616a/.github/workflows/ci.yml#L394 step: npm run test:control:ts",
+     "https://raw.githubusercontent.com/Peerframe/openbot/9814cf1398d5ebec2e04c15fd0349d65673c616a/package.json#L65 test:control:ts: npm exec -- turbo run build --filter=@openbot/server --filter=@openbot/db --filter=@openbot/node && npm exec -- vitest run --config scripts/vitest.integration.c"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:control:ts",
+   "step_env": {},
+   "env": {
+    "OPENBOT_DEV_SMOKE_DATABASE_URL": "postgres://openbot:openbot-ci-only@127.0.0.1:5545/openbot_python_dev_smoke"
+   },
+   "regex": "TS\\ control\\ and\\ persisted\\ authority\\ \\(Linux\\ amd64\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Peerframe/openbot/9814cf1398d5ebec2e04c15fd0349d65673c616a/package.json#L65",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "workflow_file": "frontend-quality.yml",
+ "workflow_path": ".github/workflows/frontend-quality.yml",
+ "test_workflow_file": ".github/workflows/frontend-quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database_integration",
+   "name": "Database integration tests",
+   "postgres": "https://raw.githubusercontent.com/Closure-RIIC/RIIC-Web/e47305ce7004f9aa14e7d92fd5940db98d63ad69/.github/workflows/frontend-quality.yml#L275 services.postgres.image postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Closure-RIIC/RIIC-Web/e47305ce7004f9aa14e7d92fd5940db98d63ad69/.github/workflows/frontend-quality.yml#L366 step: npm run test:auth-integration",
+     "https://raw.githubusercontent.com/Closure-RIIC/RIIC-Web/e47305ce7004f9aa14e7d92fd5940db98d63ad69/package.json#L60 test:auth-integration: node --test --experimental-strip-types --import ./scripts/register-hooks.mjs apps/arknights/src/server/auth/postgres.integration.test.mjs apps/arknights/src/ser"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:auth-integration",
+   "step_env": {},
+   "env": {},
+   "regex": "Database\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Closure-RIIC/RIIC-Web/e47305ce7004f9aa14e7d92fd5940db98d63ad69/package.json#L60",
+  "",
+  ""
+ ]
+}

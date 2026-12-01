@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Hono\\ \\(apps/api\\)",
+  "Worker\\ Python \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "hono-test",
+   "name": "Hono (apps/api)",
+   "postgres": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/workflows/ci.yml#L590 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/workflows/ci.yml#L642 step: npm run test:unit --workspace @videoq/api -- --maxWorkers=2",
+     "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/package.json#L11 test:unit: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:unit --workspace @videoq/api -- --maxWorkers=2",
+   "step_env": {},
+   "env": {
+    "QUOTA_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PERSISTENCE_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "EMBEDDING_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "LMS_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "LTI_BROWSER_TESTS": "1",
+    "PACKAGE_MANAGER": "${{ inputs.manager }}",
+    "DATABASE_URL": "${{ env.QUOTA_TEST_DATABASE_URL }}"
+   },
+   "regex": "Hono\\ \\(apps/api\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "worker-test",
+   "name": "Worker Python",
+   "postgres": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/workflows/ci.yml#L590 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/workflows/ci.yml#L734 step: python -m pytest tests/ -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests/ -q",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PACKAGE_MANAGER": "${{ inputs.manager }}"
+   },
+   "regex": "Worker\\ Python \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/onprem-validation.yml"
+  ],
+  [
+   "operations.yml",
+   ".github/workflows/onprem-validation.yml"
+  ],
+  [
+   "onprem-build-comparison.yml",
+   ".github/workflows/onprem-validation.yml"
+  ],
+  [
+   "onprem-paired-builds.yml",
+   ".github/workflows/onprem-paired-builds.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/package.json#L11",
+  "",
+  ""
+ ]
+}

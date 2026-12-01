@@ -1,0 +1,61 @@
+{
+ "workflow_file": "agent-ci.yml",
+ "workflow_path": ".github/workflows/agent-ci.yml",
+ "test_workflow_file": ".github/workflows/agent-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "cpu"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cpu",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/xxPcy/PharmaLLM-Agent/392e7a7cea5562ad90387c3b80144242d3775bda/.github/workflows/agent-ci.yml#L13 services.db.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xxPcy/PharmaLLM-Agent/392e7a7cea5562ad90387c3b80144242d3775bda/.github/workflows/agent-ci.yml#L46 step: node --test tests/web_ui.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/web_ui.test.cjs",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "test",
+    "DATABASE_URL": "postgresql+psycopg://pharma:ci-only-password@127.0.0.1:5433/pharma_agent_test",
+    "TEST_DATABASE_URL": "postgresql+psycopg://pharma:ci-only-password@127.0.0.1:5433/pharma_agent_test",
+    "REDIS_URL": "redis://127.0.0.1:6380/15",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6380/15",
+    "JWT_SECRET": "ci-only-secret-never-use-in-real-deployment-0000000000000000",
+    "MODEL_MODE": "fake",
+    "ENABLE_FAULTS": "true"
+   },
+   "regex": "cpu",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/xxPcy/PharmaLLM-Agent/392e7a7cea5562ad90387c3b80144242d3775bda/.github/workflows/agent-ci.yml#L46",
+  "",
+  ""
+ ]
+}

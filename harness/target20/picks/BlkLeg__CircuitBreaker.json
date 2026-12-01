@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Fresh\\-install\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fresh-install-migrations",
+   "name": "Fresh-install migrations",
+   "postgres": "https://raw.githubusercontent.com/BlkLeg/CircuitBreaker/c5d4fe7030eea7b1ce38a0b52b79e6e6529e6f37/.github/workflows/ci.yml#L358 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BlkLeg/CircuitBreaker/c5d4fe7030eea7b1ce38a0b52b79e6e6529e6f37/.github/workflows/ci.yml step: PYTHONPATH=src ../../.venv/bin/pytest    ../../tests/integration/test_fresh_install_migration_chain.py    --junitxml=\"${GITHUB_WORKSPACE}/artifacts/junit/fresh-"
+    ]
+   },
+   "key_env": [],
+   "cmd": "PYTHONPATH=src ../../.venv/bin/pytest    ../../tests/integration/test_fresh_install_migration_chain.py    --junitxml=\"${GITHUB_WORKSPACE}/artifacts/junit/fresh-install-migrations.xml\"    -p no:cacheprovider    2>&1 | tee \"${GITHUB_WORKSPACE}/artifacts/logs/fresh-install-migrations.log\"",
+   "step_env": {
+    "CB_TEST_DB_URL": "postgresql://cb_ci:cb_ci@127.0.0.1:5432/cb_ci",
+    "CB_ALLOW_DEGRADED_DEPENDENCIES": "true",
+    "CB_ALLOW_DIRECT_EGRESS": "true"
+   },
+   "env": {
+    "CB_TEST_DB_URL": "postgresql://cb_ci:cb_ci@127.0.0.1:5432/cb_ci",
+    "CB_ALLOW_DEGRADED_DEPENDENCIES": "true",
+    "CB_ALLOW_DIRECT_EGRESS": "true",
+    "PGPASSWORD": "cb_ci"
+   },
+   "regex": "Fresh\\-install\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "dev-ci.yml",
+   ".github/workflows/dev-ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BlkLeg/CircuitBreaker/c5d4fe7030eea7b1ce38a0b52b79e6e6529e6f37/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/BlkLeg/CircuitBreaker/c5d4fe7030eea7b1ce38a0b52b79e6e6529e6f37/pytest.ini",
+  "config without -n"
+ ]
+}

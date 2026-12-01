@@ -1,0 +1,52 @@
+{
+ "workflow_file": "stack-tests.yml",
+ "workflow_path": ".github/workflows/stack-tests.yml",
+ "test_workflow_file": ".github/workflows/stack-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Supabase\\ stack\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stack",
+   "name": "Supabase stack integration tests",
+   "postgres": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/.github/workflows/stack-tests.yml#L64 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/.github/workflows/stack-tests.yml#L110 step: npx vitest run src/__tests__/integration/*.supabase.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run src/__tests__/integration/*.supabase.test.ts",
+   "step_env": {},
+   "env": {},
+   "regex": "Supabase\\ stack\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/vitest.config.mts#L25",
+  "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/vitest.config.mts#L25",
+  "config not literal"
+ ]
+}

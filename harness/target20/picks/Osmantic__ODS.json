@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test-linux.yml",
+ "workflow_path": ".github/workflows/test-linux.yml",
+ "test_workflow_file": ".github/workflows/test-linux.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "token\\-spy\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "token-spy-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Osmantic/ODS/cc2dd82f73eba9fbf29c0297e2b1f6f6f6280334/.github/workflows/test-linux.yml#L157 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Osmantic/ODS/cc2dd82f73eba9fbf29c0297e2b1f6f6f6280334/.github/workflows/test-linux.yml#L193 step: python -m pytest tests/test_recent_events_cursor_postgres.py -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests/test_recent_events_cursor_postgres.py -v",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "tokenspy",
+    "DB_USER": "tokenspy",
+    "DB_PASSWORD": "testpass"
+   },
+   "regex": "token\\-spy\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Osmantic/ODS/cc2dd82f73eba9fbf29c0297e2b1f6f6f6280334/.github/workflows/test-linux.yml#L193",
+  "",
+  ""
+ ]
+}

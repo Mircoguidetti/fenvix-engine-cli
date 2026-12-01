@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Billing\\ cancellation\\ native\\ PostgreSQL15"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "billing-native-postgres",
+   "name": "Billing cancellation native PostgreSQL${{ matrix.postgres }}",
+   "postgres": "https://raw.githubusercontent.com/xiufengsun/TokenTracker/2febc51c91dddbfcfc51f8d7a757d5461df26749/.github/workflows/ci.yml#L311 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xiufengsun/TokenTracker/2febc51c91dddbfcfc51f8d7a757d5461df26749/.github/workflows/ci.yml#L337 step: node --test --test-timeout=120000 test/native/cloud-order-cancellation-postgres.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test --test-timeout=120000 test/native/cloud-order-cancellation-postgres.test.cjs",
+   "step_env": {
+    "TOKENTRACKER_NATIVE_POSTGRES": "1",
+    "TOKENTRACKER_TEST_PGMAJOR": "${{ matrix.postgres }}",
+    "TOKENTRACKER_TEST_PGPORT": "${{ job.services.postgres.ports[5432] }}",
+    "PGPASSWORD": "native-fixture-only"
+   },
+   "env": {
+    "TOKENTRACKER_NATIVE_POSTGRES": "1",
+    "TOKENTRACKER_TEST_PGMAJOR": "${{ matrix.postgres }}",
+    "TOKENTRACKER_TEST_PGPORT": "${{ job.services.postgres.ports[5432] }}",
+    "PGPASSWORD": "native-fixture-only"
+   },
+   "regex": "Billing\\ cancellation\\ native\\ PostgreSQL15",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": 15
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/xiufengsun/TokenTracker/2febc51c91dddbfcfc51f8d7a757d5461df26749/.github/workflows/ci.yml#L337",
+  "",
+  ""
+ ]
+}

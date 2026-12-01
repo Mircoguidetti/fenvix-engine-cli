@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ shard\\ .+?/.+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-shard",
+   "name": "test shard ${{ matrix.shard }}/${{ matrix.count }}",
+   "postgres": "https://raw.githubusercontent.com/Xcy8010/Chevoink/2de62e63c1314b7c1148b7fe726434a419a26c0f/.github/workflows/ci.yml#L137 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Xcy8010/Chevoink/2de62e63c1314b7c1148b7fe726434a419a26c0f/.github/workflows/ci.yml step: npx vitest run --shard=${{ matrix.shard }}/${{ matrix.count }} --config=./scripts/ci-vitest.config.ts --reporter=default --reporter=blob --reporter=./scripts/ci"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --shard=${{ matrix.shard }}/${{ matrix.count }} --config=./scripts/ci-vitest.config.ts --reporter=default --reporter=blob --reporter=./scripts/ci-test-reporter.ts --coverage --coverage.thresholds.statements=0 --coverage.thresholds.branches=0 --coverage.thresholds.functions=0 --coverage.thresholds.lines=0 --no-file-parallelism",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "test\\ shard\\ .+?/.+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (--shard) https://raw.githubusercontent.com/Xcy8010/Chevoink/2de62e63c1314b7c1148b7fe726434a419a26c0f/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

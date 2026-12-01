@@ -1,0 +1,52 @@
+{
+ "workflow_file": "test-backend-next-replication.yml",
+ "workflow_path": ".github/workflows/test-backend-next-replication.yml",
+ "test_workflow_file": ".github/workflows/test-backend-next-replication.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "replication"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "replication",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tiramiss-community/tiramiss/161e8bb8f7d74a5fc976a34bc6188820314a9b02/.github/workflows/test-backend-next-replication.yml#L39 compose step: docker compose -p backend-next-replication -f packages/backend-next/compose.test.yml -f packages/backend-next/compose.replication.test.yml up (postgres image in .devcontainer/compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tiramiss-community/tiramiss/161e8bb8f7d74a5fc976a34bc6188820314a9b02/.github/workflows/test-backend-next-replication.yml#L41 step: pnpm --filter backend-next exec vitest run --config vitest.replication.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter backend-next exec vitest run --config vitest.replication.config.ts",
+   "step_env": {},
+   "env": {},
+   "regex": "replication",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/tiramiss-community/tiramiss/161e8bb8f7d74a5fc976a34bc6188820314a9b02/.github/workflows/test-backend-next-replication.yml#L41",
+  "",
+  ""
+ ]
+}

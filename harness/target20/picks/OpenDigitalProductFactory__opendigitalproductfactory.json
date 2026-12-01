@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Tests\\ \\(web\\ shard\\ .+?/4\\)",
+  "Unit\\ Tests\\ \\(packages\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-web",
+   "name": "Unit Tests (web shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml#L608 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml#L640 step: pnpm --filter web exec vitest run --shard=${{ matrix.shard }}/4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter web exec vitest run --shard=${{ matrix.shard }}/4",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://dpf:ci_test_password@localhost:5432/dpf",
+    "ADMIN_PASSWORD": "ci_admin_changeme",
+    "DPF_INGESTION_SCALE_QUALIFICATION": "1",
+    "DPF_INGESTION_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "NODE_OPTIONS": "--max-old-space-size=4096"
+   },
+   "regex": "Unit\\ Tests\\ \\(web\\ shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "test-packages",
+   "name": "Unit Tests (packages)",
+   "postgres": "https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml#L608 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml step: node --test packages/db/scripts/workroom-activity-migration-recovery.test.mjs packages/db/scripts/workroom-activity-ingestion-recovery.postgres.test.mjs package"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test packages/db/scripts/workroom-activity-migration-recovery.test.mjs packages/db/scripts/workroom-activity-ingestion-recovery.postgres.test.mjs packages/db/scripts/workroom-activity-recovery-prisma.postgres.test.mjs",
+   "step_env": {
+    "DPF_INGESTION_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://dpf:ci_test_password@localhost:5432/dpf",
+    "ADMIN_PASSWORD": "ci_admin_changeme",
+    "DPF_INGESTION_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "Unit\\ Tests\\ \\(packages\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml#L640",
+  "",
+  ""
+ ]
+}

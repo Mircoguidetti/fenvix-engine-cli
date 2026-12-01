@@ -1,0 +1,47 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / test\\ \\(node\\ 22\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/platformatic/platformatic-world/dec6cac54a902916c01b8925af24c63a63c4bf86/.github/workflows/ci.yml#L57 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/platformatic/platformatic-world/dec6cac54a902916c01b8925af24c63a63c4bf86/.github/workflows/ci.yml#L110 step: node --test packages/world/test/client.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test packages/world/test/client.test.ts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://wf:wf@localhost:5434/workflow"
+   },
+   "regex": "ci / test\\ \\(node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/platformatic/platformatic-world/dec6cac54a902916c01b8925af24c63a63c4bf86/.github/workflows/ci.yml#L110",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**",
+    "feature/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/guacsec/trustify/adb7a5871c340d0f91f69f47dfe0bd55425655e0/.github/workflows/ci.yaml#L127 compose step: docker compose -f etc/deploy/compose/compose-s3mock.yaml up (postgres image in etc/deploy/compose/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/guacsec/trustify/adb7a5871c340d0f91f69f47dfe0bd55425655e0/.github/workflows/ci.yaml#L161 step: node --test ui/scripts/install-dependencies.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ui/scripts/install-dependencies.test.mjs",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "RUST_LOG": "info,sqlx=error,sea_orm=error",
+    "TRUSTIFY_S3_AWS_REGION": "eu-west-1",
+    "TRUSTIFY_S3_AWS_BUCKET": "guacsec-migration-dumps",
+    "TRUSTIFY_MIGRATION_BRANCH": "${{ github.base_ref || github.ref_name }}",
+    "TMPDIR": "/mnt/trustify"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/guacsec/trustify/adb7a5871c340d0f91f69f47dfe0bd55425655e0/.github/workflows/ci.yaml#L161",
+  "",
+  ""
+ ]
+}

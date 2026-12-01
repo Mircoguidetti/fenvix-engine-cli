@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "http\\-idempotency"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "http-idempotency",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gntik-ai/falcone/eabbbb0143c3e02fe4c26a8e4648ccd24a93beb3/.github/workflows/ci.yml#L318 services.postgres.image docker.io/library/postgres:17.2-alpine@sha256:7e5df973a74872482e320dcbdeb055e178d6f42de0558b083892c50cda833c96",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gntik-ai/falcone/eabbbb0143c3e02fe4c26a8e4648ccd24a93beb3/.github/workflows/ci.yml#L348 step: node --test tests/integration/http-idempotency-postgres.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/integration/http-idempotency-postgres.test.mjs",
+   "step_env": {},
+   "env": {
+    "HTTP_IDEMPOTENCY_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "HTTP_IDEMPOTENCY_TEST_REQUIRED": "1",
+    "LLM_CONNECTIONS_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "LLM_CONNECTIONS_TEST_REQUIRED": "1",
+    "EMBEDDING_CONNECTIONS_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "EMBEDDING_CONNECTIONS_TEST_REQUIRED": "1",
+    "LLM_BATCHES_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "LLM_BATCHES_TEST_REQUIRED": "1",
+    "LLM_COST_LEDGER_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "LLM_COST_LEDGER_TEST_REQUIRED": "1",
+    "FLOW_CREDENTIALS_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "FLOW_CREDENTIALS_TEST_REQUIRED": "1",
+    "QUOTA_OVERRIDES_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "QUOTA_OVERRIDES_TEST_REQUIRED": "1",
+    "STORAGE_BUCKET_LIST_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres",
+    "STORAGE_BUCKET_LIST_TEST_REQUIRED": "1"
+   },
+   "regex": "http\\-idempotency",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gntik-ai/falcone/eabbbb0143c3e02fe4c26a8e4648ccd24a93beb3/.github/workflows/ci.yml#L348",
+  "",
+  ""
+ ]
+}

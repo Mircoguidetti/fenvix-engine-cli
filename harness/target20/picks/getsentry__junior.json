@@ -1,0 +1,107 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ /\\ junior\\ unit",
+  "test\\ /\\ Workspace\\ snapshot\\ lifecycle"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "core-next"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "junior-tests",
+   "name": "test / junior ${{ matrix.suite }}",
+   "postgres": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L251 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L295 step: pnpm --filter @sentry/junior exec vitest run --project \"$SUITE\" --maxWorkers=\"$MAX_WORKERS\" --testTimeout=\"$TEST_TIMEOUT\" --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @sentry/junior exec vitest run --project \"$SUITE\" --maxWorkers=\"$MAX_WORKERS\" --testTimeout=\"$TEST_TIMEOUT\" --coverage",
+   "step_env": {
+    "SUITE": "${{ matrix.suite }}",
+    "MAX_WORKERS": "${{ matrix.max_workers }}",
+    "TEST_TIMEOUT": "${{ matrix.test_timeout }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://junior:junior@localhost:5432/junior",
+    "REDIS_URL": "redis://localhost:6379",
+    "SUITE": "${{ matrix.suite }}",
+    "MAX_WORKERS": "${{ matrix.max_workers }}",
+    "TEST_TIMEOUT": "${{ matrix.test_timeout }}"
+   },
+   "regex": "test\\ /\\ junior\\ unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "unit",
+     "max_workers": 4,
+     "test_timeout": 5000
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "workspace-snapshot-lifecycle",
+   "name": "test / Workspace snapshot lifecycle",
+   "postgres": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L251 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L386 step: pnpm --filter @sentry/junior exec vitest run tests/integration/workspace-snapshot-lifecycle.test.ts tests/integration/sandbox-egress-trace-headers.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @sentry/junior exec vitest run tests/integration/workspace-snapshot-lifecycle.test.ts tests/integration/sandbox-egress-trace-headers.test.ts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://junior:junior@localhost:5432/junior",
+    "REDIS_URL": "redis://localhost:6379",
+    "VERCEL_TOKEN": "${{ secrets.VERCEL_TOKEN }}",
+    "VERCEL_TEAM_ID": "${{ secrets.VERCEL_TEAM_ID }}",
+    "VERCEL_PROJECT_ID": "${{ secrets.VERCEL_PROJECT_ID }}"
+   },
+   "regex": "test\\ /\\ Workspace\\ snapshot\\ lifecycle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "prompt-tokens.yml",
+   ".github/workflows/prompt-tokens.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "unknown",
+  "--maxWorkers=$MAX_WORKERS https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L295",
+  "",
+  "command-line --maxWorkers value not literal"
+ ]
+}

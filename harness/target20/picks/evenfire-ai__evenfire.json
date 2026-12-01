@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci-public.yml",
+ "workflow_path": ".github/workflows/ci-public.yml",
+ "test_workflow_file": ".github/workflows/ci-public.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\ Postgres\\ integration\\ \\(Postgres\\ 16\\)",
+  "Registry\\ contract\\ \\(consumer\\ \u2192\\ registry\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "control-api-migration",
+   "name": "Real Postgres integration (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L433 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L476 step: node --test scripts/tests/password-recovery-suite-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/tests/password-recovery-suite-contract.test.mjs",
+   "step_env": {
+    "CODEX_SCRATCH_ROOT": "${{ runner.temp }}"
+   },
+   "env": {
+    "CODEX_SCRATCH_ROOT": "${{ runner.temp }}",
+    "CONTROL_API_REAL_PG_ADMIN_URL": "postgresql://postgres@127.0.0.1:15433/postgres",
+    "CONTROL_API_REAL_PG_REQUIRED": "1",
+    "FORCE_COLOR": "0",
+    "NO_COLOR": "1"
+   },
+   "regex": "Real\\ Postgres\\ integration\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "registry-contract",
+   "name": "Registry contract (consumer \u2192 registry)",
+   "postgres": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L433 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L736 step: npm test -- --run test/integration/clerumRegistryClient.test.ts",
+     "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --run test/integration/clerumRegistryClient.test.ts",
+   "step_env": {
+    "TEST_REGISTRY_URL": "http://127.0.0.1:18085"
+   },
+   "env": {
+    "CROSS_REPO_READ_TOKEN": "${{ secrets.CROSS_REPO_READ_TOKEN }}",
+    "TEST_REGISTRY_URL": "http://127.0.0.1:18085"
+   },
+   "regex": "Registry\\ contract\\ \\(consumer\\ \u2192\\ registry\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L476",
+  "",
+  ""
+ ]
+}

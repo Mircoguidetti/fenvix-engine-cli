@@ -1,0 +1,108 @@
+{
+ "workflow_file": "car-tests.yml",
+ "workflow_path": ".github/workflows/car-tests.yml",
+ "test_workflow_file": ".github/workflows/car-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "shared\\-jobs",
+  "flight\\-pricing"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shared-jobs",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/.github/workflows/car-tests.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/.github/workflows/car-tests.yml#L156 step: npm run test --workspace=@flight-finder/web -- src/lib/travel/jobs.integration.test.ts src/lib/travel/admission.integration.test.ts src/lib/travel/admission-htt",
+     "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/apps/web/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test --workspace=@flight-finder/web -- src/lib/travel/jobs.integration.test.ts src/lib/travel/admission.integration.test.ts src/lib/travel/admission-http.integration.test.ts src/lib/travel/coordinator.integration.test.ts src/lib/travel/recovery-search.integration.test.ts --no-file-parallelism",
+   "step_env": {
+    "TRAVEL_COORDINATOR_INTEGRATION_TESTS": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://car_test:car-local-test@127.0.0.1:55440/travel_flight_test",
+    "TRAVEL_INTEGRATION_TESTS": "1",
+    "TRAVEL_COORDINATOR_INTEGRATION_TESTS": "1",
+    "TRAVEL_MULLVAD_INTEGRATION_TESTS": "1",
+    "PARSE_INTEGRATION_TESTS": "1",
+    "TRAVEL_FLIGHT_INTEGRATION_TESTS": "1",
+    "CAR_STORE_INTEGRATION_TESTS": "1",
+    "CAR_DELIVERY_INTEGRATION_TESTS": "1",
+    "CAR_PARSE_INTEGRATION_TESTS": "1",
+    "CAR_PERSISTENCE_INTEGRATION_TESTS": "1",
+    "CAR_HTTP_INTEGRATION_TESTS": "1",
+    "TRAVEL_BROWSER_TESTS": "1",
+    "CAR_RUN_INTEGRATION_TESTS": "1"
+   },
+   "regex": "shared\\-jobs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "flight-pricing",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/.github/workflows/car-tests.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/.github/workflows/car-tests.yml#L227 step: npm run test --workspace=@flight-finder/web -- src/lib/flight-pricing.integration.test.ts src/lib/notifications/delivery.integration.test.ts src/lib/notificatio",
+     "https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/apps/web/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test --workspace=@flight-finder/web -- src/lib/flight-pricing.integration.test.ts src/lib/notifications/delivery.integration.test.ts src/lib/notifications/rules/delivery.integration.test.ts --no-file-parallelism",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://flight_test:flight-local-test@127.0.0.1:55416/flight_test",
+    "FLIGHT_PRICING_INTEGRATION_TESTS": "1",
+    "NOTIFICATION_INTEGRATION_TESTS": "1",
+    "REDIS_URL": ""
+   },
+   "regex": "flight\\-pricing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "hotel-tests.yml",
+   ".github/workflows/hotel-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/affromero/flight-finder/6654243ecefab0de5596b99729d217929178c9b2/apps/web/package.json#L11",
+  "",
+  ""
+ ]
+}

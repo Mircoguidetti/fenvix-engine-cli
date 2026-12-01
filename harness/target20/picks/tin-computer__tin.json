@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tin-computer/tin/59afbbdd18d0bcc3be200d4d4e08de972a684603/.github/workflows/ci.yml#L63 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tin-computer/tin/59afbbdd18d0bcc3be200d4d4e08de972a684603/.github/workflows/ci.yml#L86 step: uv run pytest -n auto --durations=15"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n auto --durations=15",
+   "step_env": {
+    "TEST_SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "TIN_LITE_TEST_DATABASE_DSN": "postgresql://tin_test:tin_test@127.0.0.1:5432/tin_test",
+    "TEST_SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "python \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/tin-computer/tin/59afbbdd18d0bcc3be200d4d4e08de972a684603/.github/workflows/ci.yml#L86",
+  "",
+  ""
+ ]
+}

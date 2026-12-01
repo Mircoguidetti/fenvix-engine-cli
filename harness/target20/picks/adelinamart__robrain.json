@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/adelinamart/robrain/47917b37c9c0e8285af1fa33bc7c14cfcc438db0/.github/workflows/ci.yml#L13 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adelinamart/robrain/47917b37c9c0e8285af1fa33bc7c14cfcc438db0/.github/workflows/ci.yml#L51 step: pnpm test:hooks",
+     "https://raw.githubusercontent.com/adelinamart/robrain/47917b37c9c0e8285af1fa33bc7c14cfcc438db0/package.json#L18 test:hooks: node --test plugins/claude-code/hooks/lib.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:hooks",
+   "step_env": {
+    "PERCEPTION_TEST_DATABASE_URL": "postgres://robrain:robrain@127.0.0.1:5432/robrain"
+   },
+   "env": {
+    "PERCEPTION_TEST_DATABASE_URL": "postgres://robrain:robrain@127.0.0.1:5432/robrain"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/adelinamart/robrain/47917b37c9c0e8285af1fa33bc7c14cfcc438db0/package.json#L18",
+  "",
+  ""
+ ]
+}
