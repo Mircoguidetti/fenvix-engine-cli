@@ -1,0 +1,1824 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+filename%3Apython-CI.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1260,
+"n_paths": 1000,
+"test_paths": [
+"scripts/mock-llm-server/tests/setup.ts",
+"tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"tests/unit/server/api/routers/v1/test_chat_completions.py",
+"js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts",
+"js/app/src/pages/playground/__tests__/instanceToPromptVersion.test.ts",
+"tests/unit/trace/gen_ai/test_conversion.py",
+"tests/integration/client/test_prompts.py",
+"tests/integration/_helpers.py",
+"scripts/evaluators/test_create_llm_evaluator.py",
+"tests/unit/server/api/types/test_Evaluator.py",
+"tests/unit/db/test_bulk_inserter.py",
+"tests/unit/utilities/test_template_formatters.py",
+"evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/google/test_build_content.py",
+"packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_continuation.json",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_without_splits_includes_all_examples.yaml",
+"tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_tool_call_response_records_expected_attributes.yaml",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/openai/test_adapter.py",
+"js/app/src/pages/playground/providerAdapters/__tests__/openaiAdapter.test.ts",
+"js/app/tests/pxi/docs-smoke.spec.ts",
+"js/packages/phoenix-cli/test/traces.test.ts",
+"scripts/evaluators/test_chat_over_dataset.py",
+"js/app/src/agent/chat/__tests__/buildAgentChatRequestBody.test.ts",
+"tests/unit/trace/test_otel.py",
+"js/app/src/pages/playground/__tests__/getChatCompletionInput.test.ts",
+"js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts",
+"packages/phoenix-client/tests/client/resources/secrets/test_secrets.py",
+"js/app/src/components/filter/__tests__/extractFilterExpression.test.ts",
+"tests/unit/server/api/conftest.py",
+"js/packages/phoenix-evals/test/llm/createDocumentRelevanceEvaluator.test.ts",
+"scripts/ci/test_skill_python_examples.py",
+"tests/unit/pxi/evals/online_evals/test_run.py",
+"scripts/mock-llm-server/tests/tool-calls.test.ts",
+"tests/unit/server/api/routers/test_agents.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py",
+"js/app/tests/pxi/judge.ts",
+"scripts/test_axis_label_clipping.py",
+"js/packages/phoenix-cli/test/traces.test.ts",
+"js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"tests/unit/test_tracers.py",
+"js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts",
+"js/app/src/components/filter/__tests__/extractFilterExpression.test.ts",
+"js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts",
+"tests/unit/server/test_telemetry.py",
+"tests/integration/client/test_spans.py",
+"scripts/mock-llm-server/tests/tool-calls.test.ts",
+"tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"tests/unit/server/api/helpers/test_dataset_helpers.py",
+"js/app/src/schemas/__tests__/fixtures.ts",
+"evals/harbor/datasets/eval-workflows/tasks/rag-evals/tests/grading_data.json",
+"tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml",
+"packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py",
+"js/app/tests/pxi/judge.ts",
+"scripts/test_axis_label_clipping.py",
+"js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"tests/unit/test_tracers.py",
+"js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts",
+"tests/unit/server/test_telemetry.py",
+"tests/integration/client/test_spans.py",
+"scripts/mock-llm-server/tests/tool-calls.test.ts",
+"tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"tests/unit/server/api/helpers/test_dataset_helpers.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml",
+"tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml",
+"tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml",
+"evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json",
+"evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml",
+"js/app/tests/pxi/constants.ts",
+"js/app/tests/pxi/route-link-smoke.spec.ts",
+"js/app/src/pages/playground/__tests__/fixtures.ts",
+"tests/integration/experiments/test_playground.py",
+"js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts",
+"js/app/src/components/agent/__tests__/agentCuratedModels.test.ts",
+"js/app/src/components/agent/__tests__/agentModelSearch.test.ts",
+"tests/unit/server/api/routers/v1/test_prompts.py",
+"js/packages/phoenix-evals/test/llm/createRetrievalRelevanceEvaluator.test.ts",
+"js/app/tests/settings-models.spec.ts",
+"evals/harbor/datasets/eval-workflows/tasks/improve-app/tests/app/support_app.py",
+"tests/unit/server/api/test_queries.py",
+"js/packages/phoenix-evals/test/llm/createClassifierFn.test.ts",
+"packages/phoenix-evals/tests/phoenix/evals/metrics/test_classification_evaluators.py",
+"js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts",
+"evals/harbor/datasets/eval-workflows/tasks/repair-evals/tests/grading_data.json",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_with_multiple_splits.yaml",
+"tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_authentication_error_records_error_status_on_span.yaml",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_evaluator_emits_evaluation_chunk.yaml",
+"evals/pxi/tests/test_pxi_evals.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=8",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=9",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=10"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 934,
+"n_paths": 934,
+"test_paths": [
+"scripts/mock-llm-server/tests/anthropic-messages.test.ts",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_native_output.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"js/app/tests/pxi/judge.ts",
+"scripts/test_axis_label_clipping.py",
+"tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts",
+"tests/integration/client/test_prompts.py",
+"tests/unit/trace/gen_ai/test_conversion.py",
+"tests/unit/server/api/routers/v1/test_chat_completions.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"tests/unit/pxi/evals/online_evals/test_run.py",
+"evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py",
+"js/app/src/schemas/__tests__/fixtures.ts",
+"tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml",
+"scripts/mock-llm-server/tests/anthropic-messages.test.ts",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"js/app/tests/pxi/judge.ts",
+"scripts/test_axis_label_clipping.py",
+"tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"tests/unit/db/types/test_prompt_invocation_parameters.py",
+"js/app/src/components/filter/ai/__tests__/serverModel.test.ts",
+"js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"tests/integration/client/test_prompts.py",
+"tests/unit/server/api/routers/v1/test_chat_completions.py",
+"tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"tests/unit/pxi/evals/online_evals/test_run.py",
+"tests/unit/server/api/routers/v1/test_prompts.py",
+"tests/unit/server/agents/pydantic_ai/test_openinference_capability_wrapper.py",
+"js/app/src/schemas/__tests__/fixtures.ts",
+"tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml",
+"js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts",
+"js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts",
+"tests/unit/server/agents/capabilities/cassettes/test_native_tool_retry/test_anthropic_accepts_converted_native_tool_history.yaml",
+"js/packages/phoenix-cli/test/pxiOptions.test.ts",
+"js/app/src/schemas/__tests__/toolSchemas.test.ts",
+"js/app/src/pages/playground/__tests__/fixtures.ts",
+"scripts/cost_tracking/test_sync_models.py",
+"tests/unit/server/agents/test_pydantic_ai_metadata_canary.py",
+"js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts",
+"js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts",
+"tests/integration/experiments/test_playground.py",
+"js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"js/app/src/components/agent/__tests__/agentModelSearch.test.ts",
+"js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts",
+"js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts",
+"tests/integration/_mock_llm_server.py",
+"js/packages/phoenix-cli/test/pxiApp.test.tsx",
+"tests/unit/server/api/mutations/test_model_mutations.py",
+"tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py",
+"tests/unit/server/cost_tracking/test_cost_model_lookup.py",
+"tests/unit/server/api/types/test_Project.py",
+"js/app/src/components/agent/__tests__/Chat.test.tsx",
+"tests/unit/server/api/mutations/test_agent_session_mutations.py",
+"js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts",
+"tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml",
+"js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts",
+"js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts",
+"tests/unit/server/agents/test_model_factory.py",
+"js/packages/phoenix-cli/test/pxiOptions.test.ts",
+"js/app/src/schemas/__tests__/toolSchemas.test.ts",
+"scripts/cost_tracking/test_sync_models.py",
+"js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"tests/unit/server/agents/test_pydantic_ai_metadata_canary.py",
+"js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts",
+"tests/integration/experiments/test_playground.py",
+"js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"tests/unit/test_config.py",
+"js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts",
+"js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts",
+"tests/integration/_mock_llm_server.py",
+"js/packages/phoenix-cli/test/pxiApp.test.tsx",
+"tests/unit/server/api/mutations/test_model_mutations.py",
+"tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py",
+"tests/unit/server/cost_tracking/test_cost_model_lookup.py",
+"tests/unit/server/api/helpers/test_playground_clients.py",
+"tests/unit/server/api/types/test_Project.py",
+"js/app/src/components/agent/__tests__/Chat.test.tsx",
+"js/app/src/components/agent/__tests__/agentSessionModel.test.ts",
+"tests/unit/server/api/mutations/test_agent_session_mutations.py",
+"tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py",
+"js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts",
+"tests/unit/harbor/fixtures/pxi_open_coding_turn_messages.json",
+"tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml",
+"tests/unit/server/agents/test_model_factory.py",
+"js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"tests/unit/server/api/types/test_GenerativeProvider.py",
+"scripts/test_pydantic_ai_dynamic_instructions_cache.py",
+"js/packages/phoenix-cli/test/pxiPreflight.test.ts",
+"js/app/src/components/agent/__tests__/AgentModelPicker.test.tsx",
+"tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_anthropic_text_response_emits_expected_payloads_and_records_expected_span.yaml",
+"js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"js/app/src/components/generative/__tests__/modelProviderUtils.test.ts",
+"tests/unit/test_config.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=8",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=9",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=10"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 221,
+"n_paths": 221,
+"test_paths": [
+"packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"scripts/ci/test_skill_python_examples.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+langchain&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+langchain&per_page=100&page=3"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 218,
+"n_paths": 218,
+"test_paths": [
+"js/app/tests/pxi/judge.ts",
+"js/packages/phoenix-evals/test/llm/createToxicityEvaluator.test.ts",
+"js/packages/phoenix-evals/test/decision/decideClassificationGemini.test.ts",
+"js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts",
+"js/packages/phoenix-evals/test/llm/generateClassification.test.ts",
+"js/packages/phoenix-evals/test/llm/createRetrievalRelevanceEvaluator.test.ts",
+"js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts",
+"js/packages/phoenix-evals/test/llm/createDocumentRelevanceEvaluator.test.ts",
+"js/packages/phoenix-evals/test/decision/decideClassificationOpenAI.test.ts",
+"js/packages/phoenix-evals/test/llm/createCompletenessEvaluator.test.ts",
+"js/packages/phoenix-evals/test/llm/createUserFrictionEvaluator.test.ts",
+"js/packages/phoenix-evals/test/llm/createPiiDetectionEvaluator.test.ts",
+"js/packages/phoenix-evals/test/llm/createHallucinationEvaluator.test.ts",
+"tests/unit/server/agents/fixtures/ui_message_stream/process-ui-message-stream.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+ai-sdk&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+ai-sdk&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+ai-sdk&per_page=100&page=3"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 40,
+"n_paths": 40,
+"test_paths": [
+"tests/unit/server/api/types/test_Project.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 89,
+"n_paths": 89,
+"test_paths": [
+"js/app/tests/pxi/judge.ts",
+"js/packages/phoenix-evals/test/llm/generateClassification.test.ts",
+"js/packages/phoenix-evals/test/decision/decideClassificationGemini.test.ts",
+"js/packages/phoenix-evals/test/decision/decideClassificationOpenAI.test.ts",
+"js/packages/phoenix-cli/test/pxiClient.test.ts",
+"js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts",
+"js/app/src/agent/chat/__tests__/createAgentSessionChat.test.ts",
+"js/app/src/components/agent/__tests__/partitionMessageParts.test.ts",
+"js/app/src/agent/chat/__tests__/shouldSendAutomatically.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "scripts/mock-llm-server/tests/setup.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/setup.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/harbor/eval_workflows/test_judge_prompts.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/routers/v1/test_chat_completions.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_chat_completions.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/instanceToPromptVersion.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/instanceToPromptVersion.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/trace/gen_ai/test_conversion.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/trace/gen_ai/test_conversion.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/client/test_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/client/test_prompts.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/_helpers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_helpers.py"
+},
+{
+"term": "openai",
+"path": "scripts/evaluators/test_create_llm_evaluator.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/evaluators/test_create_llm_evaluator.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_Evaluator.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Evaluator.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/db/test_bulk_inserter.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/db/test_bulk_inserter.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/utilities/test_template_formatters.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/utilities/test_template_formatters.py"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/google/test_build_content.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/google/test_build_content.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_continuation.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_continuation.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_without_splits_includes_all_examples.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_without_splits_includes_all_examples.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_tool_call_response_records_expected_attributes.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_tool_call_response_records_expected_attributes.yaml"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/openai/test_adapter.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/openai/test_adapter.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/openaiAdapter.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/openaiAdapter.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/docs-smoke.spec.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/docs-smoke.spec.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-cli/test/traces.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/traces.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/evaluators/test_chat_over_dataset.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/evaluators/test_chat_over_dataset.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/agent/chat/__tests__/buildAgentChatRequestBody.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/chat/__tests__/buildAgentChatRequestBody.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/trace/test_otel.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/trace/test_otel.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/getChatCompletionInput.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/getChatCompletionInput.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/resources/secrets/test_secrets.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/resources/secrets/test_secrets.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/filter/__tests__/extractFilterExpression.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/filter/__tests__/extractFilterExpression.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/conftest.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/conftest.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createDocumentRelevanceEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createDocumentRelevanceEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/test_skill_python_examples.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/ci/test_skill_python_examples.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/pxi/evals/online_evals/test_run.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/pxi/evals/online_evals/test_run.py"
+},
+{
+"term": "openai",
+"path": "scripts/mock-llm-server/tests/tool-calls.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/tool-calls.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/routers/test_agents.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/test_agents.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/judge.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/judge.ts"
+},
+{
+"term": "openai",
+"path": "scripts/test_axis_label_clipping.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/test_axis_label_clipping.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-cli/test/traces.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/traces.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tracers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_tracers.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/buildPromptVersionInput.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/filter/__tests__/extractFilterExpression.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/filter/__tests__/extractFilterExpression.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/test_telemetry.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/test_telemetry.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/client/test_spans.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/client/test_spans.py"
+},
+{
+"term": "openai",
+"path": "scripts/mock-llm-server/tests/tool-calls.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/tool-calls.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_model_cost_manifest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/test_dataset_helpers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/test_dataset_helpers.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/schemas/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/fixtures.ts"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/eval-workflows/tasks/rag-evals/tests/grading_data.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/eval-workflows/tasks/rag-evals/tests/grading_data.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/decision/test_openai_decision.py"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/judge.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/judge.ts"
+},
+{
+"term": "openai",
+"path": "scripts/test_axis_label_clipping.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/test_axis_label_clipping.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tracers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_tracers.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createFaithfulnessEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/test_telemetry.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/test_telemetry.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/client/test_spans.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/client/test_spans.py"
+},
+{
+"term": "openai",
+"path": "scripts/mock-llm-server/tests/tool-calls.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/tool-calls.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_model_cost_manifest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/test_dataset_helpers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/test_dataset_helpers.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/langchain/test_build_prompt.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_returns_correct_result.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_evaluators/TestLLMEvaluator.test_evaluate_with_invalid_api_key_returns_error.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_builtin_evaluator_uses_name.yaml"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/eval-workflows/tasks/improve-judge/tests/grading_data.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_all_spans_yielded_when_number_of_examples_exceeds_batch_size.yaml"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/constants.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/constants.ts"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/route-link-smoke.spec.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/route-link-smoke.spec.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/fixtures.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/experiments/test_playground.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/experiments/test_playground.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/agentCuratedModels.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentCuratedModels.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/agentModelSearch.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentModelSearch.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/routers/v1/test_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_prompts.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createRetrievalRelevanceEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createRetrievalRelevanceEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/tests/settings-models.spec.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/settings-models.spec.ts"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/eval-workflows/tasks/improve-app/tests/app/support_app.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/eval-workflows/tasks/improve-app/tests/app/support_app.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/test_queries.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/test_queries.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createClassifierFn.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createClassifierFn.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/metrics/test_classification_evaluators.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/metrics/test_classification_evaluators.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts"
+},
+{
+"term": "openai",
+"path": "evals/harbor/datasets/eval-workflows/tasks/repair-evals/tests/grading_data.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/eval-workflows/tasks/repair-evals/tests/grading_data.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_with_multiple_splits.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_with_multiple_splits.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_authentication_error_records_error_status_on_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_authentication_error_records_error_status_on_span.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_evaluator_emits_evaluation_chunk.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_evaluator_emits_evaluation_chunk.yaml"
+},
+{
+"term": "openai",
+"path": "evals/pxi/tests/test_pxi_evals.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/pxi/tests/test_pxi_evals.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_Prompt.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Prompt.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/utils/__tests__/environmentVariableUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/utils/__tests__/environmentVariableUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/routers/v1/test_custom_model_providers.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_custom_model_providers.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/ChatErrorMessage.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/ChatErrorMessage.test.tsx"
+},
+{
+"term": "openai",
+"path": "scripts/cost_tracking/test_sync_models.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/cost_tracking/test_sync_models.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/mutations/test_model_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_model_mutations.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/spans/getSpans.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/spans/getSpans.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_openai_tool_call_messages_emits_expected_payloads_and_records_expected_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_openai_tool_call_messages_emits_expected_payloads_and_records_expected_span.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/agents/pydantic_ai/test_openinference_agent_wrapper.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/test_openinference_agent_wrapper.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/db_migrations/test_data_migration_b109a51ab9b6_add_type_to_generative_models.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/db_migrations/test_data_migration_b109a51ab9b6_add_type_to_generative_models.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_answers.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_answers.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_with_single_split_filters_examples.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_experiment_with_single_split_filters_examples.yaml"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/auth/test_redaction.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/auth/test_redaction.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/schemas/__tests__/toolSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolSchemas.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolCallSchemas.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_openai_text_response_emits_expected_payloads_and_records_expected_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_openai_text_response_emits_expected_payloads_and_records_expected_span.yaml"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/input_types/test_ConnectionConfigInput.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/input_types/test_ConnectionConfigInput.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/agentSessionModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentSessionModel.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createToxicityEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createToxicityEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_config.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_config.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx"
+},
+{
+"term": "openai",
+"path": "js/app/src/store/__tests__/agentStore.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/__tests__/agentStore.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/_mock_llm_server.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_mock_llm_server.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-cli/test/pxiApp.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiApp.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/cost_tracking/test_cost_model_lookup.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_cost_model_lookup.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/test_playground_clients.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/test_playground_clients.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_Project.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Project.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/mutations/test_agent_session_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_agent_session_mutations.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_text_response_records_expected_attributes.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_text_response_records_expected_attributes.yaml"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_summary.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_summary.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_emits_evaluation_chunk_and_persists_annotation.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_emits_evaluation_chunk_and_persists_annotation.yaml"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/spanInvocationParameterHydration.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/spanInvocationParameterHydration.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toOpenAI.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toOpenAI.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/agents/test_model_factory.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_model_factory.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolCallSchemas.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_GenerativeProvider.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_GenerativeProvider.py"
+},
+{
+"term": "openai",
+"path": "scripts/evaluators/test_chat_mutation.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/evaluators/test_chat_mutation.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toAI.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-client/test/prompts/createPrompt.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/createPrompt.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/test_create_llm_evaluator_from_inline.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/test_create_llm_evaluator_from_inline.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/agentSessionModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentSessionModel.test.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createToxicityEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createToxicityEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_config.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_config.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx"
+},
+{
+"term": "openai",
+"path": "js/app/src/store/__tests__/agentStore.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/__tests__/agentStore.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/_mock_llm_server.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_mock_llm_server.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_Dataset.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Dataset.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/store/playground/__tests__/playgroundStore.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/playground/__tests__/playgroundStore.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/test_playground_clients.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/test_playground_clients.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_text_response_records_expected_attributes.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/cassettes/test_playground_clients/TestOpenAIBaseStreamingClient.test_text_response_records_expected_attributes.yaml"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_summary.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_summary.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_emits_evaluation_chunk_and_persists_annotation.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_emits_evaluation_chunk_and_persists_annotation.yaml"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/prompt/__tests__/promptCodeSnippets.openai.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/prompt/__tests__/promptCodeSnippets.openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/openai/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/openai/test_build_messages.py"
+},
+{
+"term": "openai",
+"path": "js/app/tests/pxi/time-range-smoke.spec.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/time-range-smoke.spec.ts"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-cli/test/pxiPreflight.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiPreflight.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/components/agent/__tests__/agentModelConfig.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentModelConfig.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/types/test_AgentSession.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_AgentSession.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/harbor/test_adapter.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/harbor/test_adapter.py"
+},
+{
+"term": "openai",
+"path": "js/packages/phoenix-evals/test/llm/createUserFrictionEvaluator.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-evals/test/llm/createUserFrictionEvaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/agents/test_data_stream_protocol.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_data_stream_protocol.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/promptConfigToPlaygroundInstance.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/promptConfigToPlaygroundInstance.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/trace/span/__tests__/utils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/trace/span/__tests__/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/mock-llm-server/tests/chat-completions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/chat-completions.test.ts"
+},
+{
+"term": "openai",
+"path": "js/app/src/agent/uiOperations/__tests__/executeBrowserActionRunOutput.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/uiOperations/__tests__/executeBrowserActionRunOutput.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/agents/test_agent_session_routes.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_agent_session_routes.py"
+},
+{
+"term": "openai",
+"path": "js/app/src/pages/playground/__tests__/playgroundUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/playgroundUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/db_migrations/test_change_jsonb_to_json_for_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/db_migrations/test_change_jsonb_to_json_for_prompts.py"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_questions.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_sub_questions.json"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_invalid_json.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_invalid_json.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_not_emitted_when_task_errors.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionOverDatasetSubscription.test_evaluator_not_emitted_when_task_errors.yaml"
+},
+{
+"term": "openai",
+"path": "packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_summarization.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/helpers/atif/fixtures/harbor_terminus2_summarization.json"
+},
+{
+"term": "anthropic",
+"path": "scripts/mock-llm-server/tests/anthropic-messages.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/anthropic-messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_native_output.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_native_output.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/tests/pxi/judge.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/judge.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/test_axis_label_clipping.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/test_axis_label_clipping.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/harbor/eval_workflows/test_judge_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/secrets/upsertOrDeleteSecrets.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/client/test_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/client/test_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/trace/gen_ai/test_conversion.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/trace/gen_ai/test_conversion.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/routers/v1/test_chat_completions.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_chat_completions.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/pxi/evals/online_evals/test_run.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/pxi/evals/online_evals/test_run.py"
+},
+{
+"term": "anthropic",
+"path": "evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/evals/harbor/datasets/regression/tasks/prompt-hill-climb/tests/hill_climb_checks.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/fixtures.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml"
+},
+{
+"term": "anthropic",
+"path": "scripts/mock-llm-server/tests/anthropic-messages.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/mock-llm-server/tests/anthropic-messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_generate_text.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/anthropic/test_build_messages.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/tests/pxi/judge.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/tests/pxi/judge.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/test_axis_label_clipping.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/test_axis_label_clipping.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/harbor/eval_workflows/test_judge_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/harbor/eval_workflows/test_judge_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/db/types/test_prompt_invocation_parameters.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/db/types/test_prompt_invocation_parameters.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/filter/ai/__tests__/serverModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/filter/ai/__tests__/serverModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AskUserToolDetails.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/playground/__tests__/playgroundStoreUtils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/client/test_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/client/test_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/routers/v1/test_chat_completions.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_chat_completions.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/cost_tracking/test_model_cost_manifest.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_model_cost_manifest.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-evals/tests/phoenix/evals/llm/adapters/litellm/test_tool_choice.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/pxi/evals/online_evals/test_run.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/pxi/evals/online_evals/test_run.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/routers/v1/test_prompts.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/routers/v1/test_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/test_openinference_capability_wrapper.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/test_openinference_capability_wrapper.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/fixtures.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_emits_llm_span_for_tool_call_response.yaml"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/capabilities/cassettes/test_native_tool_retry/test_anthropic_accepts_converted_native_tool_history.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/capabilities/cassettes/test_native_tool_retry/test_anthropic_accepts_converted_native_tool_history.yaml"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiOptions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiOptions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/toolSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolSchemas.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/playground/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/fixtures.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/cost_tracking/test_sync_models.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/cost_tracking/test_sync_models.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/test_pydantic_ai_metadata_canary.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_pydantic_ai_metadata_canary.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toolInputs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/experiments/test_playground.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/experiments/test_playground.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/agentModelSearch.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentModelSearch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/activeSpecs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/_mock_llm_server.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_mock_llm_server.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiApp.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiApp.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/mutations/test_model_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_model_mutations.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/cost_tracking/test_cost_model_lookup.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_cost_model_lookup.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/types/test_Project.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Project.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/Chat.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/Chat.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/mutations/test_agent_session_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_agent_session_mutations.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/prompt/__tests__/promptCodeSnippets.anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/toAnthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/test_model_factory.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_model_factory.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiOptions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiOptions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/toolSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolSchemas.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/cost_tracking/test_sync_models.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/cost_tracking/test_sync_models.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolCallSchemas.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/test_pydantic_ai_metadata_canary.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_pydantic_ai_metadata_canary.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/prompts/sdks/jsonSchema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/experiments/test_playground.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/experiments/test_playground.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_config.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_config.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/providerAdapters/__tests__/promptDisplay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/_mock_llm_server.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_mock_llm_server.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiApp.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiApp.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/mutations/test_model_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_model_mutations.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/test_openinference_model_wrapper.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/cost_tracking/test_cost_model_lookup.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/cost_tracking/test_cost_model_lookup.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/helpers/test_playground_clients.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/helpers/test_playground_clients.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/types/test_Project.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_Project.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/Chat.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/Chat.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/agentSessionModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentSessionModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/mutations/test_agent_session_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_agent_session_mutations.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/mutations/test_generative_model_custom_provider_mutations.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/project/__tests__/spanFilterSemanticConventionCompletions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/harbor/fixtures/pxi_open_coding_turn_messages.json",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/harbor/fixtures/pxi_open_coding_turn_messages.json"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/pydantic_ai/cassettes/test_openinference_model_wrapper/test_request_stream_emits_llm_span.yaml"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/agents/test_model_factory.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/agents/test_model_factory.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/schemas/__tests__/toolCallSchemas.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/schemas/__tests__/toolCallSchemas.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/types/test_GenerativeProvider.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/types/test_GenerativeProvider.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/test_pydantic_ai_dynamic_instructions_cache.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/scripts/test_pydantic_ai_dynamic_instructions_cache.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiPreflight.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiPreflight.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/AgentModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AgentModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_anthropic_text_response_emits_expected_payloads_and_records_expected_span.yaml",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/cassettes/test_subscriptions/TestChatCompletionSubscription.test_anthropic_text_response_emits_expected_payloads_and_records_expected_span.yaml"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/settings/__tests__/SettingsAgentsGeneralTab.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/generative/__tests__/modelProviderUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/generative/__tests__/modelProviderUtils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_config.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/test_config.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/agent/tools/playgroundModel/__tests__/playgroundModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/_mock_llm_server.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/_mock_llm_server.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/pages/playground/__tests__/promptConfigToPlaygroundInstance.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/pages/playground/__tests__/promptConfigToPlaygroundInstance.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/agentModelConfig.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/agentModelConfig.test.ts"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/store/playground/__tests__/playgroundStore.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/store/playground/__tests__/playgroundStore.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/auth/test_auth.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/auth/test_auth.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/test_subscriptions.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/test_subscriptions.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-client/tests/client/harbor/test_harbor_contract.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/harbor/test_harbor_contract.py"
+},
+{
+"term": "anthropic",
+"path": "packages/phoenix-client/tests/client/harbor/test_adapter.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/packages/phoenix-client/tests/client/harbor/test_adapter.py"
+},
+{
+"term": "anthropic",
+"path": "factory/test_dispatch.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/factory/test_dispatch.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/agent/__tests__/AgentModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/agent/__tests__/AgentModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-client/test/models/getModelProviders.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-client/test/models/getModelProviders.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/harbor/test_atif.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/harbor/test_atif.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/conftest.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "js/app/src/components/generative/__tests__/modelProviderUtils.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/app/src/components/generative/__tests__/modelProviderUtils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/daemons/test_generative_model_store.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/daemons/test_generative_model_store.py"
+},
+{
+"term": "anthropic",
+"path": "js/packages/phoenix-cli/test/pxiClient.test.ts",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/js/packages/phoenix-cli/test/pxiClient.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/auth/test_auth.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/integration/auth/test_auth.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/server/api/test_subscriptions.py",
+"url": "https://raw.githubusercontent.com/Arize-ai/phoenix/c1baee898455a0c7ef52954c7d575d2dfb9f8a99/tests/unit/server/api/test_subscriptions.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:43:38Z"
+}

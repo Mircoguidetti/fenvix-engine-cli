@@ -1,0 +1,873 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+filename%3Ae2e_tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 332,
+"n_paths": 332,
+"test_paths": [
+"cognee/tests/journeys/mock_ai.py",
+"cognee/tests/unit/shared/test_auto_rate_limit.py",
+"cognee/tests/unit/api/test_get_settings_router.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_remediation.py",
+"cognee/tests/unit/test_litellm_embedding_config_fastfail.py",
+"cognee/tests/unit/test_litellm_embedding_sanitize.py",
+"cognee/tests/unit/infrastructure/llm/test_tokenizer_resolver.py",
+"cognee/tests/unit/modules/observability/test_embedding_spans.py",
+"cognee/tests/unit/modules/settings/test_get_current_settings.py",
+"cognee/tests/api/test_settings_authorization.py",
+"cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py",
+"cognee/tests/unit/infrastructure/llm/test_structured_output_retry.py",
+"cognee/tests/integration/retrieval/test_references_name_their_source.py",
+"cognee/tests/unit/test_telemetry_aggregate_extract.py",
+"cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py",
+"cognee/tests/e2e/keyless/keyless_ingest_check.py",
+"cognee/tests/unit/modules/migrations/test_vector_rekey_batching.py",
+"cognee/tests/unit/modules/observability/test_tracing.py",
+"cognee/tests/unit/modules/cognify/test_recovery.py",
+"cognee/tests/api/test_conditional_authentication_endpoints.py",
+"cognee/tests/performance/statistics_percentile/bench_cognee.py",
+"cognee/tests/unit/infrastructure/databases/cache/test_cache_config.py",
+"cognee-connectors/connectors/slack/tests/integration/test_slack_ingestion.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py",
+"cognee/tests/unit/infrastructure/test_openai_compatible_embedding_engine.py",
+"cognee/tests/journeys/test_quickstart.py",
+"cognee/tests/unit/test_import_cognee_is_lazy.py",
+"cognee/tests/unit/test_embedding_budget_fastfail.py",
+"cognee/tests/unit/test_weekly_tickets_issue_body.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_config.py",
+"cognee/tests/unit/test_litellm_embedding_auth_fastfail.py",
+"cognee/tests/tasks/translation/README.md",
+"cognee/tests/unit/api/v1/responses/test_dispatch_caller.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_tokenizer.py",
+"cognee/tests/unit/infrastructure/test_embedding_encoding.py",
+"cognee/tests/unit/infrastructure/llm/test_get_llm_client.py",
+"cognee/tests/unit/infrastructure/llm/test_overload_policy.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py",
+"cognee/tests/unit/modules/observability/test_langfuse_otel.py",
+"cognee/tests/unit/infrastructure/test_nvidia_nim_embedding.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_global_cache.py",
+"cognee/tests/unit/infrastructure/llm/test_ollama_validation.py",
+"cognee/tests/unit/infrastructure/test_embedding_input_limit.py",
+"cognee/tests/integration/tasks/connectors/test_vercel_search.py",
+"cognee/tests/unit/infrastructure/llm/test_native_transcription.py",
+"cognee/tests/unit/infrastructure/llm/test_streaming_capability.py",
+"cognee/tests/unit/infrastructure/llm/test_transcribe_image.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_gateway_usage.py",
+"cognee-frontend/src/modules/agents/__tests__/agentDisplayName.test.ts",
+"cognee/tests/unit/infrastructure/test_embedding_engine_token_counts.py",
+"cognee/tests/unit/infrastructure/test_embedding_input_limit_engines.py",
+"cognee/tests/unit/api/v1/config/test_config_set_method.py",
+"cognee/tests/test_library.py",
+"cognee/tests/unit/infrastructure/llm/test_native_azure_managed_identity.py",
+"cognee/tests/unit/modules/cognify/test_estimator.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_config_rate_limit_defaults.py",
+"cognee/tests/unit/infrastructure/test_embedding_context_window_fallbacks.py",
+"cognee/tests/unit/infrastructure/llm/test_litellm_native.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_call_callers.py",
+"cognee/tests/unit/infrastructure/llm/test_instructor_optional.py",
+"cognee/tests/unit/shared/test_llm_concurrency.py",
+"cognee/tests/test_s3_file_storage.py",
+"cognee-integrations/integrations/hermes-agent/tests/test_dim_mismatch.py",
+"cognee/tests/test_neptune_analytics_hybrid.py",
+"cognee/tests/performance/broad_quality_scenarios.md",
+"cognee/tests/unit/shared/test_env_file.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py",
+"cognee/tests/unit/shared/test_telemetry_operation_errors.py",
+"cognee/tests/test_neptune_analytics_graph.py",
+"cognee/tests/integration/tasks/connectors/test_slack_allowlist.py",
+"cognee/tests/unit/infrastructure/databases/test_dataset_embedding_model_registry.py",
+"cognee/tests/unit/infrastructure/llm/test_no_instructor_on_default_path.py",
+"cognee/tests/performance/benchmark_broad_quality.py",
+"cognee/tests/integration/tasks/connectors/test_slack_ingestion.py",
+"cognee/tests/unit/infrastructure/llm/test_stage_routing.py",
+"cognee/tests/e2e/keyless/startup_recovery_crash_check.py",
+"cognee/tests/unit/eval_framework/locomo_metrics_test.py",
+"cognee/tests/e2e/docker/test_docker_multi_tenant_access_control.py",
+"cognee/tests/unit/modules/operations/test_operation_token_capture.py",
+"cognee/tests/unit/modules/pipelines/test_telemetry_failure_isolation.py",
+"cognee/tests/unit/infrastructure/test_embedding_worker_settings.py",
+"cognee/tests/integration/tasks/connectors/test_notion_ingestion.py",
+"cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py",
+"cognee/tests/unit/modules/pipelines/test_pipeline_telemetry_events.py",
+"cognee/tests/integration/tasks/test_dlt_orphan_graph_vector_purge.py",
+"cognee/tests/unit/modules/observability/test_llm_call_capture.py",
+"cognee/tests/unit/infrastructure/llm/test_adapter_streaming.py",
+"cognee-connectors/connectors/notion/tests/integration/test_notion_ingestion.py",
+"cognee/tests/unit/modules/migrations/test_reembed_local_default_embedding_model.py",
+"cognee/tests/unit/modules/preflight/test_config_preflight.py",
+"cognee/tests/unit/infrastructure/llm/test_ollama_adapter.py",
+"cognee/tests/unit/infrastructure/databases/vector/test_embedding_config.py",
+"cognee/tests/integration/infrastructure/llm/test_embedding_tokenizer_delegation.py",
+"cognee/tests/e2e/keyless/chunk_token_budget_check.py",
+"cognee-connectors/connectors/slack/tests/integration/test_slack_allowlist.py",
+"cognee-integrations/integrations/hermes-agent/tests/test_code_graph.py",
+"cognee-integrations/integrations/hermes-agent/tests/test_openclaw_parity.py",
+"cognee/tests/unit/infrastructure/test_embedding_worker_amqp.py",
+"cognee/tests/unit/infrastructure/llm/test_budget_exhaustion.py",
+"cognee-integrations/integrations/hermes-agent/tests/test_server_mode.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 80,
+"n_paths": 80,
+"test_paths": [
+"cognee/tests/unit/tools/test_docs_issue_filter.py",
+"cognee/tests/unit/migration/test_graph_only_import.py",
+"cognee/tests/tasks/translation/README.md",
+"cognee/tests/unit/infrastructure/llm/test_overload_policy.py",
+"cognee/tests/unit/modules/settings/test_get_current_settings.py",
+"cognee/tests/unit/modules/preflight/test_config_preflight.py",
+"cognee/tests/unit/infrastructure/llm/test_provider_model_passthrough.py",
+"cognee/tests/test_library.py",
+"cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py",
+"cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py",
+"cognee/tests/test_s3_file_storage.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_demo_command.py",
+"cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py",
+"cognee/tests/unit/infrastructure/llm/test_streaming_capability.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py",
+"cognee/tests/unit/infrastructure/llm/test_llm_config.py",
+"cognee/tests/unit/api/v1/config/test_config_set_method.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py",
+"cognee/tests/unit/infrastructure/llm/test_stage_routing.py",
+"cognee/tests/unit/modules/cognify/test_estimator.py",
+"cognee/tests/unit/infrastructure/llm/test_get_llm_client.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 41,
+"n_paths": 41,
+"test_paths": [
+"cognee/tests/unit/modules/chunking/test_langchain_chunker.py",
+"cognee/tests/unit/modules/chunking/test_chunk_policy.py",
+"cognee/tests/unit/infrastructure/databases/graph/test_neptune_adapter_close.py",
+"cognee/tests/unit/infrastructure/databases/graph/test_neptune_graph_metrics.py",
+"cognee/tests/unit/infrastructure/databases/test_neptune_relationship_quoting.py",
+"cognee/tests/unit/infrastructure/databases/graph/test_neptune_delete_edge_triples.py",
+"cognee/tests/unit/infrastructure/databases/graph/test_neptune_write_fallback_errors.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_cli_edge_cases.py",
+"cognee/tests/unit/infrastructure/databases/test_neptune_analytics_hybrid.py",
+"cognee/tests/cli_tests/cli_unit_tests/test_cli_utils.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "cognee/tests/journeys/mock_ai.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/journeys/mock_ai.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/shared/test_auto_rate_limit.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/shared/test_auto_rate_limit.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/api/test_get_settings_router.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/api/test_get_settings_router.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_remediation.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_remediation.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_litellm_embedding_config_fastfail.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_litellm_embedding_config_fastfail.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_litellm_embedding_sanitize.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_litellm_embedding_sanitize.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_tokenizer_resolver.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_tokenizer_resolver.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/observability/test_embedding_spans.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/observability/test_embedding_spans.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/settings/test_get_current_settings.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/settings/test_get_current_settings.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/api/test_settings_authorization.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/api/test_settings_authorization.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_structured_output_retry.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_structured_output_retry.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/retrieval/test_references_name_their_source.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/retrieval/test_references_name_their_source.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_telemetry_aggregate_extract.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_telemetry_aggregate_extract.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/e2e/keyless/keyless_ingest_check.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/e2e/keyless/keyless_ingest_check.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/migrations/test_vector_rekey_batching.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/migrations/test_vector_rekey_batching.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/observability/test_tracing.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/observability/test_tracing.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/cognify/test_recovery.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/cognify/test_recovery.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/api/test_conditional_authentication_endpoints.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/api/test_conditional_authentication_endpoints.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/performance/statistics_percentile/bench_cognee.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/performance/statistics_percentile/bench_cognee.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/databases/cache/test_cache_config.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/cache/test_cache_config.py"
+},
+{
+"term": "openai",
+"path": "cognee-connectors/connectors/slack/tests/integration/test_slack_ingestion.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-connectors/connectors/slack/tests/integration/test_slack_ingestion.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_openai_compatible_embedding_engine.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_openai_compatible_embedding_engine.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/journeys/test_quickstart.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/journeys/test_quickstart.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_import_cognee_is_lazy.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_import_cognee_is_lazy.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_embedding_budget_fastfail.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_embedding_budget_fastfail.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_weekly_tickets_issue_body.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_weekly_tickets_issue_body.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_config.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_config.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/test_litellm_embedding_auth_fastfail.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/test_litellm_embedding_auth_fastfail.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/tasks/translation/README.md",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/tasks/translation/README.md"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/api/v1/responses/test_dispatch_caller.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/api/v1/responses/test_dispatch_caller.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_tokenizer.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_tokenizer.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_encoding.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_encoding.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_get_llm_client.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_get_llm_client.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_overload_policy.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_overload_policy.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/observability/test_langfuse_otel.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/observability/test_langfuse_otel.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_nvidia_nim_embedding.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_nvidia_nim_embedding.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_global_cache.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_global_cache.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_ollama_validation.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_ollama_validation.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_input_limit.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_input_limit.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/tasks/connectors/test_vercel_search.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/tasks/connectors/test_vercel_search.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_native_transcription.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_native_transcription.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_streaming_capability.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_streaming_capability.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_transcribe_image.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_transcribe_image.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_gateway_usage.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_gateway_usage.py"
+},
+{
+"term": "openai",
+"path": "cognee-frontend/src/modules/agents/__tests__/agentDisplayName.test.ts",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-frontend/src/modules/agents/__tests__/agentDisplayName.test.ts"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_engine_token_counts.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_engine_token_counts.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_input_limit_engines.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_input_limit_engines.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/api/v1/config/test_config_set_method.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/api/v1/config/test_config_set_method.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/test_library.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_library.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_native_azure_managed_identity.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_native_azure_managed_identity.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/cognify/test_estimator.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/cognify/test_estimator.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_config_rate_limit_defaults.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_config_rate_limit_defaults.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_context_window_fallbacks.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_context_window_fallbacks.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_litellm_native.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_litellm_native.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_call_callers.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_call_callers.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_instructor_optional.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_instructor_optional.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/shared/test_llm_concurrency.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/shared/test_llm_concurrency.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/test_s3_file_storage.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_s3_file_storage.py"
+},
+{
+"term": "openai",
+"path": "cognee-integrations/integrations/hermes-agent/tests/test_dim_mismatch.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-integrations/integrations/hermes-agent/tests/test_dim_mismatch.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/test_neptune_analytics_hybrid.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_neptune_analytics_hybrid.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/performance/broad_quality_scenarios.md",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/performance/broad_quality_scenarios.md"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/shared/test_env_file.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/shared/test_env_file.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/shared/test_telemetry_operation_errors.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/shared/test_telemetry_operation_errors.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/test_neptune_analytics_graph.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_neptune_analytics_graph.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/tasks/connectors/test_slack_allowlist.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/tasks/connectors/test_slack_allowlist.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/databases/test_dataset_embedding_model_registry.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/test_dataset_embedding_model_registry.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_no_instructor_on_default_path.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_no_instructor_on_default_path.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/performance/benchmark_broad_quality.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/performance/benchmark_broad_quality.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/tasks/connectors/test_slack_ingestion.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/tasks/connectors/test_slack_ingestion.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_stage_routing.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_stage_routing.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/e2e/keyless/startup_recovery_crash_check.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/e2e/keyless/startup_recovery_crash_check.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/eval_framework/locomo_metrics_test.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/eval_framework/locomo_metrics_test.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/e2e/docker/test_docker_multi_tenant_access_control.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/e2e/docker/test_docker_multi_tenant_access_control.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/operations/test_operation_token_capture.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/operations/test_operation_token_capture.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/pipelines/test_telemetry_failure_isolation.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/pipelines/test_telemetry_failure_isolation.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_worker_settings.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_worker_settings.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/tasks/connectors/test_notion_ingestion.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/tasks/connectors/test_notion_ingestion.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/pipelines/test_pipeline_telemetry_events.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/pipelines/test_pipeline_telemetry_events.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/tasks/test_dlt_orphan_graph_vector_purge.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/tasks/test_dlt_orphan_graph_vector_purge.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/observability/test_llm_call_capture.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/observability/test_llm_call_capture.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_adapter_streaming.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_adapter_streaming.py"
+},
+{
+"term": "openai",
+"path": "cognee-connectors/connectors/notion/tests/integration/test_notion_ingestion.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-connectors/connectors/notion/tests/integration/test_notion_ingestion.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/migrations/test_reembed_local_default_embedding_model.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/migrations/test_reembed_local_default_embedding_model.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/modules/preflight/test_config_preflight.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/preflight/test_config_preflight.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_ollama_adapter.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_ollama_adapter.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/databases/vector/test_embedding_config.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/vector/test_embedding_config.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/integration/infrastructure/llm/test_embedding_tokenizer_delegation.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/infrastructure/llm/test_embedding_tokenizer_delegation.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/e2e/keyless/chunk_token_budget_check.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/e2e/keyless/chunk_token_budget_check.py"
+},
+{
+"term": "openai",
+"path": "cognee-connectors/connectors/slack/tests/integration/test_slack_allowlist.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-connectors/connectors/slack/tests/integration/test_slack_allowlist.py"
+},
+{
+"term": "openai",
+"path": "cognee-integrations/integrations/hermes-agent/tests/test_code_graph.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-integrations/integrations/hermes-agent/tests/test_code_graph.py"
+},
+{
+"term": "openai",
+"path": "cognee-integrations/integrations/hermes-agent/tests/test_openclaw_parity.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-integrations/integrations/hermes-agent/tests/test_openclaw_parity.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/test_embedding_worker_amqp.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/test_embedding_worker_amqp.py"
+},
+{
+"term": "openai",
+"path": "cognee/tests/unit/infrastructure/llm/test_budget_exhaustion.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_budget_exhaustion.py"
+},
+{
+"term": "openai",
+"path": "cognee-integrations/integrations/hermes-agent/tests/test_server_mode.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-integrations/integrations/hermes-agent/tests/test_server_mode.py"
+},
+{
+"term": "openai",
+"path": "cognee-integrations/integrations/hermes-agent/tests/test_capture_and_buffer.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee-integrations/integrations/hermes-agent/tests/test_capture_and_buffer.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/tools/test_docs_issue_filter.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/tools/test_docs_issue_filter.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/migration/test_graph_only_import.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/migration/test_graph_only_import.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/tasks/translation/README.md",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/tasks/translation/README.md"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_overload_policy.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_overload_policy.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/modules/settings/test_get_current_settings.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/settings/test_get_current_settings.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/modules/preflight/test_config_preflight.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/preflight/test_config_preflight.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_provider_model_passthrough.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_provider_model_passthrough.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/test_library.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_library.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/integration/infrastructure/session/test_tapes_cache_adapter.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_legacy_transcription_models.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/test_s3_file_storage.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/test_s3_file_storage.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_demo_command.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_demo_command.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_bedrock_overload_wiring.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_streaming_capability.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_streaming_capability.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_payment_required.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_llm_config.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_llm_config.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/api/v1/config/test_config_set_method.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/api/v1/config/test_config_set_method.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_doctor_command.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_stage_routing.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_stage_routing.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/modules/cognify/test_estimator.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/cognify/test_estimator.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/unit/infrastructure/llm/test_get_llm_client.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/llm/test_get_llm_client.py"
+},
+{
+"term": "anthropic",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_cli_commands.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/modules/chunking/test_langchain_chunker.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/chunking/test_langchain_chunker.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/modules/chunking/test_chunk_policy.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/modules/chunking/test_chunk_policy.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/graph/test_neptune_adapter_close.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/graph/test_neptune_adapter_close.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/graph/test_neptune_graph_metrics.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/graph/test_neptune_graph_metrics.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/test_neptune_relationship_quoting.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/test_neptune_relationship_quoting.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/graph/test_neptune_delete_edge_triples.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/graph/test_neptune_delete_edge_triples.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/graph/test_neptune_write_fallback_errors.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/graph/test_neptune_write_fallback_errors.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_cli_edge_cases.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_cli_edge_cases.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/unit/infrastructure/databases/test_neptune_analytics_hybrid.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/unit/infrastructure/databases/test_neptune_analytics_hybrid.py"
+},
+{
+"term": "langchain",
+"path": "cognee/tests/cli_tests/cli_unit_tests/test_cli_utils.py",
+"url": "https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/cognee/tests/cli_tests/cli_unit_tests/test_cli_utils.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:38:12Z"
+}

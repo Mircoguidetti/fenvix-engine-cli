@@ -1,0 +1,1810 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 465,
+"n_paths": 465,
+"test_paths": [
+"packages/backend/src/routing/oauth/openai/openai-oauth.types.spec.ts",
+"packages/backend/src/routing/oauth/openai/openai-oauth.controller.spec.ts",
+"packages/backend/src/routing/oauth/openai/openai-oauth.service.coverage.spec.ts",
+"packages/backend/src/routing/oauth/openai/openai-oauth.controller.security.spec.ts",
+"packages/backend/src/routing/oauth/openai/openai-oauth.service.spec.ts",
+"packages/cli/src/provider-catalog.spec.ts",
+"packages/backend/src/routing/zai-region.spec.ts",
+"packages/backend/src/routing/bedrock-region.spec.ts",
+"packages/backend/src/routing/dto/routing.dto.spec.ts",
+"packages/backend/src/routing/provider-aliases.spec.ts",
+"packages/backend/src/routing/dto/specificity.dto.spec.ts",
+"packages/backend/src/playground/playground-stream.spec.ts",
+"packages/backend/src/routing/proxy/chatgpt-helpers.spec.ts",
+"packages/backend/src/database/pricing-sync.service.spec.ts",
+"packages/backend/src/routing/routing-cache.service.spec.ts",
+"packages/cli/src/commands/run.spec.ts",
+"packages/backend/src/model-deprecations/route-usages.spec.ts",
+"packages/backend/src/common/utils/provider-inference.spec.ts",
+"packages/backend/src/routing/proxy/caller-classifier.spec.ts",
+"packages/backend/src/entities/tenant-provider.entity.spec.ts",
+"packages/backend/src/routing/proxy/cache-injection.spec.ts",
+"packages/backend/src/routing/oauth/core/callback-page.spec.ts",
+"packages/backend/src/routing/model.controller.spec.ts",
+"packages/backend/src/model-discovery/metadata-identity.spec.ts",
+"packages/backend/src/playground/dto/run-playground.dto.spec.ts",
+"packages/backend/src/model-prices/model-prices.service.spec.ts",
+"packages/backend/src/common/utils/provider-availability.spec.ts",
+"packages/backend/src/model-prices/model-name-normalizer.spec.ts",
+"packages/backend/src/model-discovery/model-capabilities.spec.ts",
+"packages/backend/src/database/pricing-sync.service.edge.spec.ts",
+"packages/backend/src/routing/tenant-providers.controller.spec.ts",
+"packages/backend/src/common/utils/request-recording-codec.spec.ts",
+"packages/backend/src/routing/bedrock-runtime-capabilities.spec.ts",
+"packages/backend/src/playground/playground-response-headers.spec.ts",
+"packages/backend/src/model-discovery/filter-non-chat-models.spec.ts",
+"packages/backend/src/model-discovery/known-model-modalities.spec.ts",
+"packages/backend/src/routing/dto/custom-provider.dto.spec.ts",
+"packages/backend/src/routing/proxy/forward-endpoint-resolver.spec.ts",
+"packages/backend/src/routing/proxy/attempt-recording-capture.spec.ts",
+"packages/backend/src/mcp/tools/tools.spec.ts",
+"packages/backend/src/routing/routing-core/provider-key.service.spec.ts",
+"packages/backend/src/routing/routing-core/routing-cache.service.spec.ts",
+"packages/backend/src/model-deprecations/model-deprecation-matcher.spec.ts",
+"packages/backend/src/analytics/services/attempt-stats.service.spec.ts",
+"packages/backend/src/model-discovery/model-fallback.spec.ts",
+"packages/backend/src/error-pages/error-discovery.service.spec.ts",
+"packages/backend/src/common/utils/secret-scrub.spec.ts",
+"packages/backend/src/model-discovery/model-fallback.resolution-order.spec.ts",
+"packages/backend/src/routing/custom-provider/probe-error.spec.ts",
+"packages/backend/src/routing/custom-provider.controller.spec.ts",
+"packages/backend/src/database/quality-score.util.spec.ts",
+"packages/backend/src/analytics/services/messages-query.service.spec.ts",
+"packages/backend/src/database/database-seeder.service.spec.ts",
+"packages/backend/src/routing/proxy/chatgpt-adapter.spec.ts",
+"packages/backend/src/model-discovery/model-discovery.service.spec.ts",
+"packages/backend/src/database/migrations/1792100000000-AddCustomProviderFkToUserProviders.spec.ts",
+"packages/backend/src/model-discovery/provider-model-fetcher.service.spec.ts",
+"packages/backend/src/routing/custom-provider/custom-provider.service.transactions.spec.ts",
+"packages/backend/test/proxy.e2e-spec.ts",
+"packages/frontend/tests/pages/Welcome.test.ts",
+"packages/shared/__tests__/model-route.spec.ts",
+"packages/backend/test/model-prices.e2e-spec.ts",
+"packages/frontend/tests/services/routing.test.ts",
+"packages/frontend/tests/services/model-display.test.ts",
+"packages/frontend/tests/components/MultiSelect.test.tsx",
+"packages/backend/test/messages-request-filters.e2e-spec.ts",
+"packages/frontend/tests/services/api/routing-extra.test.ts",
+"packages/frontend/tests/components/FrameworkSnippets.test.tsx",
+"packages/backend/src/common/errors/__tests__/error-codes.spec.ts",
+"packages/backend/src/scoring/__tests__/extract-tool-name.spec.ts",
+"packages/backend/test/user-provider-backfill-migrations.e2e-spec.ts",
+"packages/frontend/tests/components/AgentTypeSelect.test.tsx",
+"packages/frontend/tests/services/framework-snippets.test.ts",
+"packages/frontend/tests/pages/Playground.test.tsx",
+"packages/backend/src/routing/proxy/__tests__/proxy-request-recorder.spec.ts",
+"packages/backend/test/tenant-scoping-migrations.e2e-spec.ts",
+"packages/frontend/tests/components/SetupStepAddProvider.test.tsx",
+"packages/backend/src/routing/proxy/__tests__/provider-client.timeout.spec.ts",
+"packages/frontend/tests/components/AddAgentModal.test.tsx",
+"packages/backend/src/routing/routing-core/__tests__/response-mode-guard.spec.ts",
+"packages/backend/test/agent-recreate.e2e-spec.ts",
+"packages/frontend/tests/pages/Workspace.test.tsx",
+"packages/shared/__tests__/chat-message.spec.ts",
+"packages/frontend/tests/components/HeaderTierModal.test.tsx",
+"packages/frontend/tests/pages/Routing.test.tsx",
+"packages/backend/test/seed-playground-agents-migrations.e2e-spec.ts",
+"packages/backend/src/routing/proxy/__tests__/proxy-fallback.failures.spec.ts",
+"packages/backend/test/messages.e2e-spec.ts",
+"packages/backend/src/routing/proxy/__tests__/anthropic-cache-control-roundtrip.spec.ts",
+"packages/backend/src/routing/routing-core/__tests__/provider-param-spec.package.spec.ts",
+"packages/frontend/tests/services/api/playground.test.ts",
+"packages/frontend/tests/pages/Overview.test.tsx",
+"packages/backend/src/routing/routing-core/__tests__/routing-invalidation.service.spec.ts",
+"packages/frontend/tests/pages/MessageLog.test.tsx",
+"packages/backend/test/message-error-code-migrations.e2e-spec.ts",
+"packages/backend/src/routing/proxy/__tests__/provider-client.bedrock-gpt-responses.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/kiro-adapter.spec.ts",
+"packages/backend/src/routing/routing-core/__tests__/provider-key.service.spec.ts",
+"packages/frontend/tests/components/PlaygroundColumn.test.tsx",
+"packages/frontend/tests/services/formatters.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+openai&per_page=100&page=5"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 342,
+"n_paths": 342,
+"test_paths": [
+"packages/backend/src/routing/proxy/anthropic-beta.spec.ts",
+"packages/backend/src/routing/oauth/anthropic/anthropic-oauth.service.spec.ts",
+"packages/backend/src/routing/oauth/anthropic/anthropic-oauth.controller.spec.ts",
+"packages/backend/src/routing/oauth/anthropic/anthropic-oauth.service.security.spec.ts",
+"packages/backend/src/playground/playground-stream.spec.ts",
+"packages/backend/src/database/pricing-sync.service.spec.ts",
+"packages/backend/src/common/constants/providers.spec.ts",
+"packages/backend/src/routing/dto/custom-provider.dto.spec.ts",
+"packages/backend/src/common/utils/provider-inference.spec.ts",
+"packages/backend/src/routing/routing-cache.service.spec.ts",
+"packages/backend/src/model-prices/model-name-normalizer.spec.ts",
+"packages/backend/src/database/quality-score.util.spec.ts",
+"packages/backend/src/routing/bedrock-runtime-capabilities.spec.ts",
+"packages/backend/src/routing/proxy/caller-classifier.spec.ts",
+"packages/backend/src/telemetry/payload-builder.service.spec.ts",
+"packages/backend/src/common/utils/request-recording-codec.spec.ts",
+"packages/backend/src/playground/playground-response-headers.spec.ts",
+"packages/backend/src/model-discovery/known-model-modalities.spec.ts",
+"packages/backend/src/routing/proxy/forward-endpoint-resolver.spec.ts",
+"packages/backend/src/routing/oauth/openai/openai-oauth.types.spec.ts",
+"packages/backend/src/playground/playground.service.truncation.spec.ts",
+"packages/backend/src/routing/custom-provider.controller.spec.ts",
+"packages/backend/src/routing/oauth/minimax/minimax-oauth-helpers.spec.ts",
+"packages/backend/src/routing/oauth/core/oauth-pending-flow.store.spec.ts",
+"packages/backend/src/routing/oauth/minimax/minimax-oauth.service.spec.ts",
+"packages/backend/src/model-deprecations/model-deprecation-matcher.spec.ts",
+"packages/backend/src/model-prices/model-pricing-cache.zero-pricing.spec.ts",
+"packages/backend/src/model-discovery/model-fallback.spec.ts",
+"packages/backend/src/common/utils/secret-scrub.spec.ts",
+"packages/cli/src/commands/oauth-connect.spec.ts",
+"packages/backend/src/model-discovery/model-fallback.resolution-order.spec.ts",
+"packages/backend/src/model-prices/model-pricing-cache.provider-scope.spec.ts",
+"packages/backend/src/routing/model.controller.spec.ts",
+"packages/backend/src/routing/provider.controller.spec.ts",
+"packages/backend/src/model-deprecations/route-usages.spec.ts",
+"packages/backend/src/routing/dto/routing.dto.spec.ts",
+"packages/backend/src/database/pricing-sync.service.edge.spec.ts",
+"packages/backend/src/mcp/tools/tools.spec.ts",
+"packages/backend/src/model-deprecations/model-deprecation-catalog.lookup.spec.ts",
+"packages/backend/src/model-discovery/model-capabilities.spec.ts",
+"packages/backend/src/routing/proxy/attempt-recording.service.spec.ts",
+"packages/backend/src/model-prices/model-prices.service.spec.ts",
+"packages/backend/src/routing/autofix/observation-payload.spec.ts",
+"packages/backend/src/telemetry/telemetry.service.spec.ts",
+"packages/backend/src/database/seed-messages.spec.ts",
+"packages/backend/src/analytics/services/messages-query.service.spec.ts",
+"packages/backend/src/routing/routing-core/routing-cache.service.spec.ts",
+"packages/backend/src/common/utils/cost-calculator.spec.ts",
+"packages/backend/src/database/migrations/1776679833383-CleanupOrphanedCustomProviderRefs.spec.ts",
+"packages/backend/src/model-discovery/model-discovery.service.spec.ts",
+"packages/backend/src/playground/playground-history.service.spec.ts",
+"packages/backend/src/database/migrations/1792100000000-AddCustomProviderFkToUserProviders.spec.ts",
+"packages/backend/src/model-discovery/opencode-go-catalog.service.malformed.spec.ts",
+"packages/backend/src/model-discovery/provider-model-fetcher.service.spec.ts",
+"packages/backend/src/analytics/services/agent-duplication.service.spec.ts",
+"packages/backend/src/routing/oauth/minimax/minimax-oauth.service.coverage.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/anthropic-cache-control-roundtrip.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/anthropic-messages-adapter.spec.ts",
+"packages/frontend/tests/components/AnthropicOAuthDetailView.test.tsx",
+"packages/frontend/tests/pages/Welcome.test.ts",
+"packages/shared/__tests__/model-route.spec.ts",
+"packages/backend/test/model-prices.e2e-spec.ts",
+"packages/shared/__tests__/request-params.spec.ts",
+"packages/shared/__tests__/error-taxonomy.spec.ts",
+"packages/frontend/tests/services/api/oauth.test.ts",
+"packages/backend/test/agent-duplication.e2e-spec.ts",
+"packages/shared/__tests__/provider-inference.spec.ts",
+"packages/frontend/tests/pages/AgentProviders.test.tsx",
+"packages/frontend/tests/components/MultiSelect.test.tsx",
+"packages/backend/test/messages-request-filters.e2e-spec.ts",
+"packages/shared/__tests__/chat-message.spec.ts",
+"packages/frontend/tests/components/FrameworkSnippets.test.tsx",
+"packages/backend/src/scoring/__tests__/extract-tool-name.spec.ts",
+"packages/backend/test/user-provider-backfill-migrations.e2e-spec.ts",
+"packages/frontend/tests/services/framework-snippets.test.ts",
+"packages/backend/src/common/errors/__tests__/error-codes.spec.ts",
+"packages/backend/src/common/errors/__tests__/manifest-error.spec.ts",
+"packages/backend/src/routing/routing-core/__tests__/response-mode-guard.spec.ts",
+"packages/frontend/tests/services/model-display.test.ts",
+"packages/frontend/tests/pages/Routing.test.tsx",
+"packages/backend/test/seed-playground-agents-migrations.e2e-spec.ts",
+"packages/backend/src/routing/proxy/__tests__/proxy-fallback.failures.spec.ts",
+"packages/backend/src/routing/routing-core/__tests__/provider-param-spec.package.spec.ts",
+"packages/backend/src/routing/routing-core/__tests__/routing-invalidation.service.spec.ts",
+"packages/frontend/tests/pages/MessageLog.test.tsx",
+"packages/backend/src/routing/proxy/__tests__/proxy-request-recorder.spec.ts",
+"packages/frontend/tests/pages/Playground.test.tsx",
+"packages/frontend/tests/services/formatters.test.ts",
+"packages/frontend/tests/components/CustomProviderForm.test.tsx",
+"packages/frontend/tests/components/SetupStepAddProvider.test.tsx",
+"packages/backend/src/routing/resolve/__tests__/resolve.service.spec.ts",
+"packages/frontend/tests/services/api/routing-extra.test.ts",
+"packages/frontend/tests/components/RequestDrawer.test.tsx",
+"packages/backend/src/routing/autofix/__tests__/autofix.service.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/stream-writer.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/provider-client-converters.spec.ts",
+"packages/frontend/tests/components/HeaderTierModal.test.tsx",
+"packages/backend/src/routing/routing-core/__tests__/provider-key.service.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/proxy-response-handler.spec.ts",
+"packages/backend/src/routing/proxy/__tests__/provider-client.bedrock-gpt-responses.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+anthropic&per_page=100&page=4"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 21,
+"n_paths": 21,
+"test_paths": [
+"packages/cli/src/commands/commands.spec.ts",
+"packages/shared/__tests__/agent-type.spec.ts",
+"packages/frontend/tests/pages/Workspace-validation.test.tsx",
+"packages/frontend/tests/components/AgentTypeGrid.test.tsx",
+"packages/frontend/tests/services/framework-snippets.test.ts",
+"packages/frontend/tests/pages/Settings.test.tsx",
+"packages/frontend/tests/components/AgentTypeSelect.test.tsx",
+"packages/frontend/tests/components/FrameworkSnippets.test.tsx",
+"packages/frontend/tests/pages/Workspace.test.tsx",
+"packages/frontend/tests/components/AddAgentModal.test.tsx",
+"packages/frontend/tests/components/SetupStepAddProvider.test.tsx",
+"packages/frontend/tests/components/HeaderTierModal.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 27,
+"n_paths": 27,
+"test_paths": [
+"packages/backend/src/model-discovery/opencode-go-catalog.service.spec.ts",
+"packages/backend/src/model-discovery/opencode-go-catalog.service.malformed.spec.ts",
+"packages/backend/src/common/dto/create-agent.dto.spec.ts",
+"packages/backend/src/mcp/tools/tools.spec.ts",
+"packages/backend/src/analytics/services/agent-lifecycle.service.spec.ts",
+"packages/backend/src/analytics/controllers/agents.controller.spec.ts",
+"packages/shared/__tests__/agent-type.spec.ts",
+"packages/frontend/tests/components/AgentTypeGrid.test.tsx",
+"packages/frontend/tests/pages/Settings.test.tsx",
+"packages/frontend/tests/services/framework-snippets.test.ts",
+"packages/frontend/tests/components/AgentTypeSelect.test.tsx",
+"packages/frontend/tests/pages/Workspace.test.tsx",
+"packages/frontend/tests/components/AddAgentModal.test.tsx",
+"packages/frontend/tests/components/SetupStepAddProvider.test.tsx",
+"packages/frontend/tests/pages/Workspace-validation.test.tsx",
+"packages/frontend/tests/components/FrameworkSnippets.test.tsx",
+"packages/backend/test/request-backfill-fallbacks.e2e-spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amnfst%2Fllm-gateway+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/openai/openai-oauth.types.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/openai/openai-oauth.types.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/openai/openai-oauth.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/openai/openai-oauth.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/openai/openai-oauth.service.coverage.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/openai/openai-oauth.service.coverage.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/openai/openai-oauth.controller.security.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/openai/openai-oauth.controller.security.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/openai/openai-oauth.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/openai/openai-oauth.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/provider-catalog.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/cli/src/provider-catalog.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/zai-region.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/zai-region.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/bedrock-region.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/bedrock-region.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/dto/routing.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/dto/routing.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/provider-aliases.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/provider-aliases.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/dto/specificity.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/dto/specificity.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground-stream.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground-stream.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/chatgpt-helpers.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/chatgpt-helpers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/pricing-sync.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/pricing-sync.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-cache.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-cache.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/run.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/cli/src/commands/run.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/route-usages.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/route-usages.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/provider-inference.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/provider-inference.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/caller-classifier.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/caller-classifier.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/entities/tenant-provider.entity.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/entities/tenant-provider.entity.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/cache-injection.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/cache-injection.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/core/callback-page.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/core/callback-page.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/model.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/model.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/metadata-identity.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/metadata-identity.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/dto/run-playground.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/dto/run-playground.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-prices/model-prices.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-prices/model-prices.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/provider-availability.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/provider-availability.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-prices/model-name-normalizer.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-prices/model-name-normalizer.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/model-capabilities.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/model-capabilities.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/pricing-sync.service.edge.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/pricing-sync.service.edge.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/tenant-providers.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/tenant-providers.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/request-recording-codec.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/request-recording-codec.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/bedrock-runtime-capabilities.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/bedrock-runtime-capabilities.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground-response-headers.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground-response-headers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/filter-non-chat-models.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/filter-non-chat-models.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/known-model-modalities.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/known-model-modalities.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/dto/custom-provider.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/dto/custom-provider.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/forward-endpoint-resolver.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/forward-endpoint-resolver.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/attempt-recording-capture.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/attempt-recording-capture.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/mcp/tools/tools.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/mcp/tools/tools.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/provider-key.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/provider-key.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/routing-cache.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/routing-cache.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecation-matcher.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecation-matcher.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/attempt-stats.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/attempt-stats.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/model-fallback.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/model-fallback.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/error-pages/error-discovery.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/error-pages/error-discovery.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/secret-scrub.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/secret-scrub.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/model-fallback.resolution-order.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/model-fallback.resolution-order.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/custom-provider/probe-error.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/custom-provider/probe-error.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/custom-provider.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/custom-provider.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/quality-score.util.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/quality-score.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/messages-query.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/messages-query.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/database-seeder.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/database-seeder.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/chatgpt-adapter.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/chatgpt-adapter.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/model-discovery.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/model-discovery.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/migrations/1792100000000-AddCustomProviderFkToUserProviders.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/migrations/1792100000000-AddCustomProviderFkToUserProviders.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/provider-model-fetcher.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/provider-model-fetcher.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/custom-provider/custom-provider.service.transactions.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/custom-provider/custom-provider.service.transactions.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/proxy.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/proxy.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Welcome.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Welcome.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/model-route.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/model-route.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/model-prices.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/model-prices.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/routing.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/routing.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/model-display.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/model-display.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/MultiSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/MultiSelect.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/messages-request-filters.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/messages-request-filters.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/routing-extra.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/routing-extra.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/FrameworkSnippets.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/FrameworkSnippets.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/errors/__tests__/error-codes.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/errors/__tests__/error-codes.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/scoring/__tests__/extract-tool-name.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/scoring/__tests__/extract-tool-name.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/user-provider-backfill-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/user-provider-backfill-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/AgentTypeSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/AgentTypeSelect.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/framework-snippets.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/framework-snippets.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Playground.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Playground.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-request-recorder.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-request-recorder.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/tenant-scoping-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/tenant-scoping-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/SetupStepAddProvider.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/SetupStepAddProvider.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client.timeout.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client.timeout.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/AddAgentModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/AddAgentModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/response-mode-guard.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/response-mode-guard.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/agent-recreate.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/agent-recreate.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Workspace.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Workspace.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/chat-message.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/chat-message.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/HeaderTierModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/HeaderTierModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Routing.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Routing.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/seed-playground-agents-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/seed-playground-agents-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-fallback.failures.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-fallback.failures.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/messages.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/messages.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/anthropic-cache-control-roundtrip.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/anthropic-cache-control-roundtrip.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider-param-spec.package.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider-param-spec.package.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/playground.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/playground.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Overview.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Overview.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/routing-invalidation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/routing-invalidation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/MessageLog.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/MessageLog.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/message-error-code-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/message-error-code-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client.bedrock-gpt-responses.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client.bedrock-gpt-responses.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/kiro-adapter.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/kiro-adapter.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider-key.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider-key.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/PlaygroundColumn.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/PlaygroundColumn.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/formatters.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/formatters.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/playground-exclusion.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/playground-exclusion.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/stream-writer.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/stream-writer.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/CustomProviderForm.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/CustomProviderForm.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/resolve/__tests__/resolve.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/resolve/__tests__/resolve.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/HeaderTierSnippetModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/HeaderTierSnippetModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client-converters.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client-converters.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/LocalServerDetailView.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/LocalServerDetailView.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/responses-adapter.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/responses-adapter.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/__tests__/autofix.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/__tests__/autofix.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-response-handler.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-response-handler.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/anthropic-messages-adapter.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/anthropic-messages-adapter.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/request-volume.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/request-volume.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/header-tiers/header-tier.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/header-tiers/header-tier.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/observation-payload.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/observation-payload.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/provider.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/provider.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecation-catalog.lookup.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecation-catalog.lookup.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecation-catalog.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecation-catalog.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/dto/create-agent.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/dto/create-agent.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/agent-enabled-providers.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/agent-enabled-providers.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/opencode-go-catalog.service.malformed.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/opencode-go-catalog.service.malformed.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-prices/model-pricing-cache.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-prices/model-pricing-cache.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/published-gateway-models.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/published-gateway-models.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/controllers/provider-usage.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/controllers/provider-usage.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/migrations/1776679833383-CleanupOrphanedCustomProviderRefs.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/migrations/1776679833383-CleanupOrphanedCustomProviderRefs.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/autofix-stats.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/autofix-stats.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/models-dev-sync.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/models-dev-sync.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/seed-messages.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/seed-messages.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/dto/messages-query.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/dto/messages-query.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/middleware/body-parser-limits.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/middleware/body-parser-limits.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground-history.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground-history.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/migrations/1802100000000-AddCustomProviderAlias.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/migrations/1802100000000-AddCustomProviderAlias.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/cost-calculator.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/cost-calculator.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/free-models/free-models-sync.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/free-models/free-models-sync.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/controllers/agents.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/controllers/agents.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/common/utils/cost-calculator.numeric-edges.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/common/utils/cost-calculator.numeric-edges.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/chatgpt-adapter.streaming.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/chatgpt-adapter.streaming.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/core/redirect-pkce-oauth.base.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/core/redirect-pkce-oauth.base.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/helpers.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/helpers.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/playground-flow.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/playground-flow.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/oauth.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/oauth.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/custom-providers.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/custom-providers.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/RoutingPanels.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/RoutingPanels.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/provider-inference.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/provider-inference.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/RoutingActions.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/RoutingActions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/provider-analytics.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/provider-analytics.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/AgentProviders.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/AgentProviders.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/routing-utils.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/routing-utils.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/analytics.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/analytics.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/header-tiers-api.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/header-tiers-api.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/syntax-highlight.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/syntax-highlight.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/routing-routes.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/routing-routes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RequestDrawer.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RequestDrawer.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderApiKeyTab.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderApiKeyTab.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/message-log-completeness.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/message-log-completeness.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/model-deprecation-fixtures.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/model-deprecation-fixtures.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/providers.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/providers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/model-deprecation-copy.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/model-deprecation-copy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/FilterSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/FilterSelect.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/HeaderComboBox.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/HeaderComboBox.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/PlaygroundModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/PlaygroundModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/model-deprecations-store.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/model-deprecations-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/agent-duplication.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/agent-duplication.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/custom-providers-lift-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/custom-providers-lift-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/GlobalOverviewFilter.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/GlobalOverviewFilter.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderIcon.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderIcon.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/ProviderUsageLive.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/ProviderUsageLive.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/MessageTable.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/MessageTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/codex-responses.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/codex-responses.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/custom-provider-fk-migrations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/custom-provider-fk-migrations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-fallback.bedrock-responses.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-fallback.bedrock-responses.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/kiro-usage.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/kiro-usage.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider-param-spec.loader.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider-param-spec.loader.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/agent-model-params.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/agent-model-params.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/tier.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/tier.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/error-taxonomy.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/error-taxonomy.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderSelectModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderSelectModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RoutingInstructionModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RoutingInstructionModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RouteKeyChip.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RouteKeyChip.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/message-table-cells.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/message-table-cells.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelParamsDialog.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelParamsDialog.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderSelectModal-commandonly.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderSelectModal-commandonly.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground.service.truncation.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground.service.truncation.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/provider-usage.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/provider-usage.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/oauth/core/oauth-refresh-coordinator.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/oauth/core/oauth-refresh-coordinator.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/proxy-error-sanitizer.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/proxy-error-sanitizer.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/commands/commands.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/cli/src/commands/commands.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/playground/playground.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/playground/playground.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/opencode-go-catalog.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/opencode-go-catalog.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/messages-query.requests.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/messages-query.requests.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/agent-lifecycle.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/agent-lifecycle.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/message-details.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/message-details.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/observation-reporter.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/observation-reporter.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/openai-model-id.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/openai-model-id.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api-extra.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api-extra.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/subscription.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/subscription.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/multi-key-providers.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/multi-key-providers.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/proxy-fallback-auth.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/proxy-fallback-auth.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/CodeBlock.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/CodeBlock.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/provider-params-spec.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/provider-params-spec.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/providers.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/custom-provider-alias.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/custom-provider-alias.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/specificity.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/specificity.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/AgentTypeGrid.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/AgentTypeGrid.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/agent-type.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/agent-type.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ResponseModeModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ResponseModeModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelSelectDropdown.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelSelectDropdown.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/FallbackList.routes.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/FallbackList.routes.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/Header.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/Header.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelPricesFilterBar.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelPricesFilterBar.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/stream-protocol.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/stream-protocol.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/request-backfill-fallbacks.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/request-backfill-fallbacks.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/reasoning-format.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/reasoning-format.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/model-params.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/model-params.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/MessageTable.onOpenMessage.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/MessageTable.onOpenMessage.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/route-credentials.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/route-credentials.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/api/messages.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/api/messages.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderDetailView.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderDetailView.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/OpenClawSetup.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/OpenClawSetup.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-fallback.routes.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-fallback.routes.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/resolve/__tests__/resolve.service.edge.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/resolve/__tests__/resolve.service.edge.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/__tests__/bedrock-runtime-chat-routing.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/__tests__/bedrock-runtime-chat-routing.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/OAuthDetailView.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/OAuthDetailView.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/tenant-isolation.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/tenant-isolation.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/ProviderPages.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/ProviderPages.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/costs.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/costs.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelParamsAffordance.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelParamsAffordance.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/NanobotSetup.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/NanobotSetup.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider.service.coverage.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider.service.coverage.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Workspace-validation.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Workspace-validation.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/model-params/__tests__/route-model-params.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/model-params/__tests__/route-model-params.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/RoutingTierCard.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/RoutingTierCard.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/request-recordings.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/request-recordings.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/MessageDetails.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/MessageDetails.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider.service.transactions.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider.service.transactions.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/crm-metrics.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/crm-metrics.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/header-tiers/__tests__/header-tier.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/header-tiers/__tests__/header-tier.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/FallbackList.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/FallbackList.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client.ssrf.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client.ssrf.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/HeaderTierCard.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/HeaderTierCard.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/credential-rejection-cooldown.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/credential-rejection-cooldown.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderKeyForm.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderKeyForm.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/FreeModels.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/FreeModels.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/__tests__/specificity.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/__tests__/specificity.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/PlaygroundSummaryTable.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/PlaygroundSummaryTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/scoring/__tests__/text-extractor.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/scoring/__tests__/text-extractor.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/ProviderOverviewPages.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/ProviderOverviewPages.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-endpoints.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-endpoints.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RequestHeadersPopover.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RequestHeadersPopover.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/custom-provider-fk-data-loss.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/custom-provider-fk-data-loss.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/minimax-http.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/minimax-http.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/__tests__/mock-healing-client.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/__tests__/mock-healing-client.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/chatgpt-response.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/chatgpt-response.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/__tests__/autofix.module.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/__tests__/autofix.module.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/MessageDetails.autofix.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/MessageDetails.autofix.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ProviderSelectContent-deeplink.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ProviderSelectContent-deeplink.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/proxy-message-recorder.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/proxy-message-recorder.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/header-tiers/seen-headers.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/header-tiers/seen-headers.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecation-level.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecation-level.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecations.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecations.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/provider-model-registry.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/provider-model-registry.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-deprecations/model-deprecation-catalog.parser.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-deprecations/model-deprecation-catalog.parser.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/controllers/messages.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/controllers/messages.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/controllers/provider-analytics.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/controllers/provider-analytics.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/database/migrations/1777200000000-AddCustomProviderApiKind.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/database/migrations/1777200000000-AddCustomProviderApiKind.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/telemetry/payload-builder.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/telemetry/payload-builder.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/timeseries-queries.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/timeseries-queries.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/analytics/services/aggregation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/analytics/services/aggregation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/custom-provider/custom-provider.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/custom-provider/custom-provider.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/model-discovery/model-discovery.service.boundary.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/model-discovery/model-discovery.service.boundary.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/openai-model-capabilities.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/openai-model-capabilities.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/routing-flow.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/routing-flow.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/tier-model-params.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/tier-model-params.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/model-deprecations.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/model-deprecations.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/__tests__/minimax-model-choices.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/shared/__tests__/minimax-model-choices.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/routing-params.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/routing-params.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/ModelPrices.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/ModelPrices.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/agent-enabled-providers.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/agent-enabled-providers.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelDeprecationTag.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelDeprecationTag.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/proxy-subscription-fast-mode.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/proxy-subscription-fast-mode.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/connection-breadcrumb-store.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/connection-breadcrumb-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/Settings.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/Settings.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RoutingModals.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RoutingModals.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/model-deprecation-notifications.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/model-deprecation-notifications.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/route-helpers.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/route-helpers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/specificity.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/specificity.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/resolve-model-route.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/resolve-model-route.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/proxy/__tests__/provider-client.headers.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/proxy/__tests__/provider-client.headers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/providers.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/AnalyticsChartSurfaces.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/AnalyticsChartSurfaces.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/services/playground-store.test.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/services/playground-store.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/routing-core/__tests__/provider-param-spec.service.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/routing-core/__tests__/provider-param-spec.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/ModelPickerModal.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/ModelPickerModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/components/RequestMessages.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/components/RequestMessages.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/src/routing/autofix/__tests__/phoenix-contract.spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/src/routing/autofix/__tests__/phoenix-contract.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/RoutingSpecificitySection.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/RoutingSpecificitySection.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/backend/test/analytics-agent-scope.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/backend/test/analytics-agent-scope.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/frontend/tests/pages/RoutingHeaderTiersSection.test.tsx",
+"url": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/packages/frontend/tests/pages/RoutingHeaderTiersSection.test.tsx"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:48:04Z"
+}

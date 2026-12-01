@@ -1,0 +1,1410 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+filename%3Achecks.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 507,
+"n_paths": 507,
+"test_paths": [
+"apps/sim/lib/embeddings/providers/openai.test.ts",
+"apps/sim/providers/openai/core.cache-key.test.ts",
+"apps/sim/providers/openai-compat/usage-meter.test.ts",
+"apps/sim/providers/openai/core.reasoning.test.ts",
+"apps/sim/providers/mistral/index.test.ts",
+"apps/sim/providers/together/index.test.ts",
+"apps/sim/blocks/blocks/embeddings.test.ts",
+"apps/sim/lib/internal/stagehand/client.test.ts",
+"apps/sim/providers/conversation-history.test.ts",
+"apps/sim/ee/access-requests/lib/targets.test.ts",
+"packages/sim-setup/src/capability-status.test.ts",
+"apps/sim/stores/terminal/console/storage.test.ts",
+"apps/sim/app/api/workspaces/[id]/byok-keys/route.test.ts",
+"apps/sim/providers/models.test.ts",
+"apps/sim/ee/access-control/components/group-detail.test.tsx",
+"apps/sim/lib/api-key/application/workspace-byok-keys.test.ts",
+"apps/sim/ee/access-requests/components/policy-changes.test.ts",
+"apps/sim/lib/memory/agent-turn-session.test.ts",
+"apps/sim/blocks/blocks.test.ts",
+"apps/sim/app/api/workspaces/[id]/environment/capability-gate.test.ts",
+"apps/sim/providers/index.test.ts",
+"apps/sim/serializer/index.edge-case-blocks.test.ts",
+"apps/sim/executor/handlers/condition/handler.test.ts",
+"apps/sim/lib/memory/replay-provenance.test.ts",
+"apps/sim/lib/logs/execution/logging-session.test.ts",
+"apps/sim/lib/workspaces/admin-move.test.ts",
+"apps/sim/lib/internal/image/operations.test.ts",
+"apps/sim/lib/guardrails/validate-hallucination.test.ts",
+"apps/sim/lib/mothership/tool-executor/executor.test.ts",
+"apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx",
+"apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils/workflow-execution.test.ts",
+"apps/sim/providers/openai-compat/conversation-usage.test.ts",
+"apps/sim/providers/openai/core.response-status.test.ts",
+"apps/sim/lib/core/utils.test.ts",
+"apps/sim/providers/retry.test.ts",
+"apps/sim/lib/api-key/byok.test.ts",
+"apps/sim/tools/modal/utils.test.ts",
+"apps/sim/providers/xai/index.test.ts",
+"apps/sim/providers/transport.test.ts",
+"apps/sim/providers/groq/index.test.ts",
+"apps/sim/providers/attachments.test.ts",
+"apps/sim/lib/memory/turn-state.test.ts",
+"apps/sim/providers/bedrock/utils.test.ts",
+"apps/sim/providers/deepseek/index.test.ts",
+"apps/sim/tools/embeddings/factory.test.ts",
+"scripts/check-organization-egress.test.ts",
+"apps/sim/lib/internal/llm/execute-tool.test.ts",
+"apps/sim/lib/internal/embeddings/execute-tool.test.ts",
+"apps/sim/providers/openrouter/utils.test.ts",
+"apps/sim/executor/handlers/pi/core/keys.test.ts",
+"apps/sim/lib/api-key/application/organization-byok-keys.test.ts",
+"apps/sim/lib/embeddings/knowledge-embedding-family.test.ts",
+"apps/sim/background/knowledge-processing.test.ts",
+"apps/sim/ee/access-control/utils/permission-check.test.ts",
+"apps/sim/executor/utils/model-fallback-request.test.ts",
+"apps/sim/providers/conversation-prompt-identity.test.ts",
+"apps/sim/lib/workflows/sanitization/json-sanitizer.test.ts",
+"apps/sim/app/workspace/[workspaceId]/w/components/sidebar/components/search-modal/utils.test.ts",
+"apps/sim/lib/internal/tts/client.test.ts",
+"apps/sim/executor/execution/block-executor.test.ts",
+"apps/sim/providers/openai/usage.test.ts",
+"apps/sim/providers/azure-openai/index.test.ts",
+"apps/sim/providers/openai-compat/base-url.test.ts",
+"apps/sim/providers/openai-compat/streaming-tool-loop.test.ts",
+"apps/sim/lib/knowledge/embeddings.test.ts",
+"apps/sim/lib/internal/image/schema.test.ts",
+"apps/sim/lib/internal/image/request.test.ts",
+"apps/sim/lib/internal/tts/operations.test.ts",
+"apps/sim/providers/ollama-cloud/index.test.ts",
+"apps/sim/executor/utils/model-fallbacks.test.ts",
+"apps/sim/lib/knowledge/api/route-policies.test.ts",
+"packages/workspace-code/src/kinds/secrets.test.ts",
+"apps/sim/providers/settled-tool-streams.test.ts",
+"apps/sim/app/api/knowledge/utils.test.ts",
+"apps/sim/lib/core/rate-limiter/provider-admission.test.ts",
+"apps/sim/lib/logs/execution/trace-store.test.ts",
+"apps/sim/blocks/utils.test.ts",
+"apps/sim/lib/knowledge/documents/pdf-ocr-triage.test.ts",
+"apps/sim/lib/workflows/code/hand-written.test.ts",
+"apps/sim/lib/core/security/linear-regex.test.ts",
+"apps/sim/providers/bedrock/index.test.ts",
+"apps/sim/lib/secrets/application/use-cases.test.ts",
+"apps/sim/ee/access-requests/lib/application/review.test.ts",
+"apps/sim/lib/permission-groups/application/management.test.ts",
+"apps/sim/lib/knowledge/documents/processor-secret-provenance.test.ts",
+"apps/sim/ee/access-control/utils/permission-gate-subject.test.ts",
+"packages/sim-cli/src/commands/protocol/workspace-source-apply.test.ts",
+"packages/sim-cli/src/commands/protocol/workflow-source-apply.test.ts",
+"apps/sim/app/workspace/[workspaceId]/home/components/message-content/components/special-tags/special-tags.test.ts",
+"apps/sim/providers/openai/utils.test.ts",
+"apps/sim/providers/openai/core.transport-phase.test.ts",
+"apps/sim/providers/openai-compat/cache-billing.test.ts",
+"apps/sim/providers/openai-compat/stream-events.test.ts",
+"apps/sim/providers/vllm/index.test.ts",
+"apps/sim/providers/xai/billing.test.ts",
+"apps/sim/providers/cost-policy.test.ts",
+"apps/sim/providers/pi-providers.test.ts",
+"apps/sim/providers/ollama/index.test.ts",
+"apps/sim/providers/litellm/index.test.ts",
+"apps/sim/blocks/pi-model-options.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=6"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 266,
+"n_paths": 266,
+"test_paths": [
+"apps/sim/providers/anthropic/usage.test.ts",
+"apps/sim/providers/__fixtures__/anthropic/fixtures.test.ts",
+"apps/sim/lib/core/utils.test.ts",
+"apps/sim/providers/attachments.test.ts",
+"apps/sim/providers/bedrock/utils.test.ts",
+"apps/sim/providers/conversation-model.test.ts",
+"scripts/check-organization-egress.test.ts",
+"apps/sim/ee/access-requests/lib/targets.test.ts",
+"apps/sim/executor/handlers/pi/core/keys.test.ts",
+"apps/sim/lib/memory/history-window.test.ts",
+"apps/sim/executor/handlers/pi/local/backend.test.ts",
+"apps/sim/providers/history-adapters.test.ts",
+"apps/sim/providers/bedrock/streaming-tool-loop.test.ts",
+"apps/sim/providers/conversation-prompt-identity.test.ts",
+"apps/sim/lib/api-key/byok.test.ts",
+"apps/sim/ee/access-control/components/group-detail.test.tsx",
+"apps/sim/executor/handlers/pi/cloud/review/backend.test.ts",
+"apps/sim/ee/access-requests/components/policy-changes.test.ts",
+"apps/sim/providers/models.test.ts",
+"apps/sim/providers/index.test.ts",
+"apps/sim/executor/utils/model-fallback-request.test.ts",
+"apps/sim/executor/handlers/pi/cloud/plan/backend.test.ts",
+"apps/sim/serializer/index.edge-case-blocks.test.ts",
+"apps/sim/lib/workflows/code/real-catalog.test.ts",
+"apps/sim/lib/api-key/application/organization-byok-keys.test.ts",
+"apps/sim/lib/workflows/editing/validation.test.ts",
+"apps/sim/lib/workflows/code/source-mistakes.test.ts",
+"apps/sim/ee/access-control/utils/permission-check.test.ts",
+"apps/sim/executor/handlers/pi/handler.test.ts",
+"apps/sim/lib/workflows/editing/builders.test.ts",
+"packages/sim-cli/src/commands/protocol/workflow-source-check.test.ts",
+"apps/sim/lib/logs/execution/trace-spans/trace-spans.test.ts",
+"apps/sim/executor/handlers/pi/cloud/babysit/backend.test.ts",
+"apps/sim/lib/mothership/agent-cli/saved-run-read.live.test.ts",
+"apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx",
+"apps/sim/executor/execution/block-executor.test.ts",
+"apps/sim/providers/anthropic/utils.test.ts",
+"apps/sim/providers/azure-anthropic/index.test.ts",
+"apps/sim/providers/anthropic/request-history.test.ts",
+"apps/sim/providers/anthropic/streaming-tool-loop.test.ts",
+"apps/sim/providers/anthropic/core.test.ts",
+"apps/sim/blocks/blocks/agent.test.ts",
+"apps/sim/providers/client-cache.test.ts",
+"apps/sim/providers/pi-providers.test.ts",
+"apps/sim/providers/run-usage-limit.test.ts",
+"apps/sim/lib/managed-agents/wire-shapes.test.ts",
+"apps/sim/ee/access-requests/lib/catalog.test.ts",
+"apps/sim/providers/conversation-attachments.test.ts",
+"apps/sim/lib/permission-groups/model-access.test.ts",
+"apps/sim/providers/conversation-continuation.test.ts",
+"apps/sim/lib/internal/stagehand/execute-tool.test.ts",
+"apps/sim/blocks/utils.test.ts",
+"apps/sim/providers/openrouter/index.test.ts",
+"scripts/check-library-content.test.ts",
+"apps/sim/providers/conversation-generation-coverage.test.ts",
+"apps/sim/lib/execution/remote-sandbox/fellows-digest.test.ts",
+"apps/sim/providers/cost-policy.test.ts",
+"apps/sim/lib/memory/turn-state.test.ts",
+"apps/sim/providers/kie/transport.test.ts",
+"apps/sim/providers/bedrock/index.test.ts",
+"apps/sim/providers/utils.test.ts",
+"apps/sim/executor/handlers/evaluator/handler.test.ts",
+"apps/sim/executor/handlers/pi/cloud/authoring/backend.test.ts",
+"apps/sim/lib/permission-groups/fields.test.ts",
+"apps/sim/providers/file-attachments.server.test.ts",
+"apps/sim/providers/openai-compat/streaming-tool-loop.test.ts",
+"apps/sim/lib/core/security/linear-regex.test.ts",
+"apps/sim/executor/handlers/agent/handler.test.ts",
+"apps/sim/lib/billing/core/usage-analytics.test.ts",
+"apps/sim/executor/handlers/router/handler.test.ts",
+"apps/sim/providers/conversation-generation.test.ts",
+"apps/sim/lib/workflows/blocks/fallback-models.test.ts",
+"apps/sim/lib/billing/application/organization-usage/get-organization-usage-breakdown.test.ts",
+"apps/sim/lib/mothership/request/worker/stream.test.ts",
+"apps/sim/lib/permission-groups/application/management.test.ts",
+"apps/sim/lib/function-execution/execute-request.test.ts",
+"helm/sim/tests/copilot-secret-modes_test.yaml",
+"apps/sim/lib/managed-agents/run-session.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 94,
+"n_paths": 94,
+"test_paths": [
+"apps/sim/tools/shared/saved-credential-regions.test.ts",
+"apps/sim/lib/credentials/service-account-secret.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/sim/lib/embeddings/providers/openai.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/embeddings/providers/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/core.cache-key.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/core.cache-key.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/usage-meter.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/usage-meter.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/core.reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/core.reasoning.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/mistral/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/mistral/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/together/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/together/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/blocks/blocks/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/blocks/embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/stagehand/client.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/stagehand/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/conversation-history.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-history.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-requests/lib/targets.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/lib/targets.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sim-setup/src/capability-status.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/sim-setup/src/capability-status.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/stores/terminal/console/storage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/stores/terminal/console/storage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/api/workspaces/[id]/byok-keys/route.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/api/workspaces/[id]/byok-keys/route.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/models.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/models.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-control/components/group-detail.test.tsx",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-control/components/group-detail.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/api-key/application/workspace-byok-keys.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api-key/application/workspace-byok-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-requests/components/policy-changes.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/components/policy-changes.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/memory/agent-turn-session.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/agent-turn-session.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/blocks/blocks.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/blocks.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/api/workspaces/[id]/environment/capability-gate.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/api/workspaces/[id]/environment/capability-gate.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/serializer/index.edge-case-blocks.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/serializer/index.edge-case-blocks.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/handlers/condition/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/condition/handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/memory/replay-provenance.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/replay-provenance.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/logs/execution/logging-session.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/logs/execution/logging-session.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workspaces/admin-move.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workspaces/admin-move.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/image/operations.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/image/operations.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/guardrails/validate-hallucination.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/guardrails/validate-hallucination.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/mothership/tool-executor/executor.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/tool-executor/executor.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils/workflow-execution.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils/workflow-execution.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/conversation-usage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/conversation-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/core.response-status.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/core.response-status.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/core/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/retry.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/retry.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/api-key/byok.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api-key/byok.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/tools/modal/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/tools/modal/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/xai/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/xai/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/transport.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/transport.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/groq/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/groq/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/attachments.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/attachments.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/memory/turn-state.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/turn-state.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/bedrock/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/bedrock/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/deepseek/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/deepseek/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/tools/embeddings/factory.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/tools/embeddings/factory.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/check-organization-egress.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/scripts/check-organization-egress.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/llm/execute-tool.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/llm/execute-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/embeddings/execute-tool.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/embeddings/execute-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openrouter/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openrouter/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/handlers/pi/core/keys.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/core/keys.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/api-key/application/organization-byok-keys.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api-key/application/organization-byok-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/embeddings/knowledge-embedding-family.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/embeddings/knowledge-embedding-family.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/background/knowledge-processing.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/background/knowledge-processing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-control/utils/permission-check.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-control/utils/permission-check.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/utils/model-fallback-request.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/utils/model-fallback-request.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/conversation-prompt-identity.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-prompt-identity.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/sanitization/json-sanitizer.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/sanitization/json-sanitizer.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/workspace/[workspaceId]/w/components/sidebar/components/search-modal/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/workspace/[workspaceId]/w/components/sidebar/components/search-modal/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/tts/client.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/tts/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/execution/block-executor.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/execution/block-executor.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/usage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/usage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/azure-openai/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/azure-openai/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/base-url.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/base-url.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/streaming-tool-loop.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/streaming-tool-loop.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/image/schema.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/image/schema.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/image/request.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/image/request.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/tts/operations.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/tts/operations.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/ollama-cloud/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/ollama-cloud/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/utils/model-fallbacks.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/utils/model-fallbacks.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/api/route-policies.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/api/route-policies.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/workspace-code/src/kinds/secrets.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/workspace-code/src/kinds/secrets.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/settled-tool-streams.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/settled-tool-streams.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/api/knowledge/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/api/knowledge/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/core/rate-limiter/provider-admission.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/rate-limiter/provider-admission.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/logs/execution/trace-store.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/logs/execution/trace-store.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/blocks/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/documents/pdf-ocr-triage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/documents/pdf-ocr-triage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/code/hand-written.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/code/hand-written.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/core/security/linear-regex.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/security/linear-regex.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/bedrock/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/bedrock/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/secrets/application/use-cases.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/secrets/application/use-cases.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-requests/lib/application/review.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/lib/application/review.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/permission-groups/application/management.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/permission-groups/application/management.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/documents/processor-secret-provenance.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/documents/processor-secret-provenance.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-control/utils/permission-gate-subject.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-control/utils/permission-gate-subject.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sim-cli/src/commands/protocol/workspace-source-apply.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/sim-cli/src/commands/protocol/workspace-source-apply.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sim-cli/src/commands/protocol/workflow-source-apply.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/sim-cli/src/commands/protocol/workflow-source-apply.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/workspace/[workspaceId]/home/components/message-content/components/special-tags/special-tags.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/workspace/[workspaceId]/home/components/message-content/components/special-tags/special-tags.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai/core.transport-phase.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai/core.transport-phase.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/cache-billing.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/cache-billing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openai-compat/stream-events.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/stream-events.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/vllm/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/vllm/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/xai/billing.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/xai/billing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/cost-policy.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/cost-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/pi-providers.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/pi-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/ollama/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/ollama/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/litellm/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/litellm/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/blocks/pi-model-options.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/pi-model-options.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/baseten/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/baseten/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/api/mcp/host-routing.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api/mcp/host-routing.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/fireworks/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/fireworks/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/tokenization/accurate.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/tokenization/accurate.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/embeddings/quota-circuit.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/embeddings/quota-circuit.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/specialist-reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/specialist-reasoning.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/ee/access-requests/lib/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/lib/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/file-attachments.server.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/file-attachments.server.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/embeddings/operations.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/embeddings/operations.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/embeddings/configuration-error.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/embeddings/configuration-error.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/conversation-continuation.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-continuation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/stagehand/execute-tool.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/stagehand/execute-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/logs/execution/functional-outputs.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/logs/execution/functional-outputs.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/proxy.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/proxy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/mothership/chat/workspace-inventory.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/chat/workspace-inventory.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/openrouter/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openrouter/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/file-attachments-authorization.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/file-attachments-authorization.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/app/api/workspaces/[id]/environment/route.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/api/workspaces/[id]/environment/route.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/core/config/env-capabilities.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/config/env-capabilities.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/credentials/application/crud.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/credentials/application/crud.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/embeddings/client.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/embeddings/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/permission-groups/features.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/permission-groups/features.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/tools/modal/chat_completion.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/tools/modal/chat_completion.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/memory/execution-record.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/execution-record.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/tools/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/tools/index.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflow-sdk/src/codegen/workspace-declarations.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/workflow-sdk/src/codegen/workspace-declarations.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/documents/processing-provider-deferral.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/documents/processing-provider-deferral.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/internal/llm/operations.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/llm/operations.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/conversation-summary.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-summary.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/runtime-context.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/runtime-context.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/execution/isolated-vm.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/execution/isolated-vm.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/providers/conversation-generation-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-generation-coverage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/handlers/agent/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/agent/handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/documents/processing-source.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/documents/processing-source.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflow-code/src/compile/checks.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/workflow-code/src/compile/checks.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/handlers/router/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/router/handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/references/remap-references.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/references/remap-references.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/blocks/fallback-models.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/blocks/fallback-models.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/executor/handlers/evaluator/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/evaluator/handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/knowledge/documents/indexing-usage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/knowledge/documents/indexing-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/mothership/agent-cli/engines/universal-grep.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/agent-cli/engines/universal-grep.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/mothership/integrations/application/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/integrations/application/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/application/replace-workflow-state.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/application/replace-workflow-state.test.ts"
+},
+{
+"term": "openai",
+"path": "helm/sim/tests/copilot-secret-modes_test.yaml",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/helm/sim/tests/copilot-secret-modes_test.yaml"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/workflows/executor/execution-core.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/executor/execution-core.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflow-code/src/compile/ergonomics.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/workflow-code/src/compile/ergonomics.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/mothership/tools/server/settings-management-boundary.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/tools/server/settings-management-boundary.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/sim-cli/src/commands/protocol/workspace-source-check.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/sim-cli/src/commands/protocol/workspace-source-check.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sim/lib/tool-execution/application/execute-tool.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/tool-execution/application/execute-tool.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/anthropic/usage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/anthropic/usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/__fixtures__/anthropic/fixtures.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/__fixtures__/anthropic/fixtures.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/core/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/attachments.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/attachments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/bedrock/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/bedrock/utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-model.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/check-organization-egress.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/scripts/check-organization-egress.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/ee/access-requests/lib/targets.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/lib/targets.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/core/keys.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/core/keys.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/memory/history-window.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/history-window.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/local/backend.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/local/backend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/history-adapters.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/history-adapters.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/bedrock/streaming-tool-loop.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/bedrock/streaming-tool-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-prompt-identity.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-prompt-identity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/api-key/byok.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api-key/byok.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/ee/access-control/components/group-detail.test.tsx",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-control/components/group-detail.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/cloud/review/backend.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/cloud/review/backend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/ee/access-requests/components/policy-changes.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/components/policy-changes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/models.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/utils/model-fallback-request.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/utils/model-fallback-request.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/cloud/plan/backend.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/cloud/plan/backend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/serializer/index.edge-case-blocks.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/serializer/index.edge-case-blocks.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/workflows/code/real-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/code/real-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/api-key/application/organization-byok-keys.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/api-key/application/organization-byok-keys.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/workflows/editing/validation.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/editing/validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/workflows/code/source-mistakes.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/code/source-mistakes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/ee/access-control/utils/permission-check.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-control/utils/permission-check.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/workflows/editing/builders.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/editing/builders.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/sim-cli/src/commands/protocol/workflow-source-check.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/packages/sim-cli/src/commands/protocol/workflow-source-check.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/logs/execution/trace-spans/trace-spans.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/logs/execution/trace-spans/trace-spans.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/cloud/babysit/backend.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/cloud/babysit/backend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/mothership/agent-cli/saved-run-read.live.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/agent-cli/saved-run-read.live.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/app/workspace/[workspaceId]/settings/components/byok/byok.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/execution/block-executor.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/execution/block-executor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/anthropic/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/anthropic/utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/azure-anthropic/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/azure-anthropic/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/anthropic/request-history.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/anthropic/request-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/anthropic/streaming-tool-loop.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/anthropic/streaming-tool-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/anthropic/core.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/anthropic/core.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/blocks/blocks/agent.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/blocks/agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/client-cache.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/client-cache.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/pi-providers.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/pi-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/run-usage-limit.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/run-usage-limit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/managed-agents/wire-shapes.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/managed-agents/wire-shapes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/ee/access-requests/lib/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/ee/access-requests/lib/catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-attachments.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-attachments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/permission-groups/model-access.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/permission-groups/model-access.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-continuation.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-continuation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/internal/stagehand/execute-tool.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/internal/stagehand/execute-tool.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/blocks/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/blocks/utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/openrouter/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openrouter/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/check-library-content.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/scripts/check-library-content.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-generation-coverage.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-generation-coverage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/execution/remote-sandbox/fellows-digest.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/execution/remote-sandbox/fellows-digest.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/cost-policy.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/cost-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/memory/turn-state.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/memory/turn-state.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/kie/transport.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/kie/transport.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/bedrock/index.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/bedrock/index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/utils.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/evaluator/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/evaluator/handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/pi/cloud/authoring/backend.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/pi/cloud/authoring/backend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/permission-groups/fields.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/permission-groups/fields.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/file-attachments.server.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/file-attachments.server.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/openai-compat/streaming-tool-loop.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/openai-compat/streaming-tool-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/core/security/linear-regex.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/core/security/linear-regex.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/agent/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/agent/handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/billing/core/usage-analytics.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/billing/core/usage-analytics.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/executor/handlers/router/handler.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/executor/handlers/router/handler.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/providers/conversation-generation.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/providers/conversation-generation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/workflows/blocks/fallback-models.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/workflows/blocks/fallback-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/billing/application/organization-usage/get-organization-usage-breakdown.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/billing/application/organization-usage/get-organization-usage-breakdown.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/mothership/request/worker/stream.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/mothership/request/worker/stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/permission-groups/application/management.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/permission-groups/application/management.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/function-execution/execute-request.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/function-execution/execute-request.test.ts"
+},
+{
+"term": "anthropic",
+"path": "helm/sim/tests/copilot-secret-modes_test.yaml",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/helm/sim/tests/copilot-secret-modes_test.yaml"
+},
+{
+"term": "anthropic",
+"path": "apps/sim/lib/managed-agents/run-session.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/managed-agents/run-session.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/sim/tools/shared/saved-credential-regions.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/tools/shared/saved-credential-regions.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/sim/lib/credentials/service-account-secret.test.ts",
+"url": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/apps/sim/lib/credentials/service-account-secret.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:39:43Z"
+}

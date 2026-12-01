@@ -1,0 +1,1433 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 3,
+"url": "https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 180,
+"n_paths": 180,
+"test_paths": [
+"tests/unit/conftest.py",
+"tests/unit/test_llm_override.py",
+"tests/unit/test_token_counter.py",
+"tests/unit/test_context_window.py",
+"tests/unit/hooks/test_agent_loop.py",
+"tests/unit/test_llm_http_timeout.py",
+"tests/unit/test_evolve_llm_config.py",
+"tests/unit/test_knowledge_litellm.py",
+"tests/unit/test_llm_advanced_params.py",
+"tests/unit/test_knowledge_openrouter.py",
+"tests/unit/test_llm_minimax_provider.py",
+"tests/unit/test_manage_llm_secret_ref.py",
+"tests/unit/test_ollama_gpt_oss_support.py",
+"tests/unit/test_supervisor_model_config.py",
+"tests/unit/test_manage_secret_redaction.py",
+"tests/unit/test_llm_wxo_provider.py",
+"tests/integration/test_llm_config_publish.py",
+"tests/unit/test_structured_output_fallback.py",
+"tests/unit/test_knowledge_chunker_tokenizer.py",
+"tests/unit/test_knowledge_preflight_soft_fail.py",
+"tests/unit/test_base_agent_claude_json_schema.py",
+"tests/integration/test_llm_wxo_config_publish.py",
+"tests/unit/test_knowledge_chunker_hf_tokenizer.py",
+"tests/unit/test_context_management_utils.py",
+"tests/unit/test_final_answer_citations.py",
+"src/cuga/backend/evolve/tests/test_launch_config.py",
+"tests/unit/test_knowledge_publish_import_pipeline.py",
+"tests/unit/test_knowledge_resplit_unit_mismatch.py",
+"tests/unit/test_knowledge_tokenizer_w5i1_synth_fixes.py",
+"tests/unit/test_knowledge_chunking_tokenizer_accessor.py",
+"tests/unit/test_roster_seed.py",
+"tests/unit/test_knowledge_text_splitter_tiktoken_canary.py",
+"tests/integration/test_vault_llm_secret_hydration.py",
+"tests/unit/test_run_receipt.py",
+"tests/unit/test_provider_safe_tool_names.py",
+"tests/unit/test_manage_llm_models_upstream_errors.py",
+"tests/unit/test_load_test_mock_llm.py",
+"tests/unit/server/test_config_changes.py",
+"tests/integration/test_context_summarization.py",
+"tests/unit/test_knowledge_docling_optional.py",
+"tests/unit/test_harmony_decode_boundary.py",
+"tests/unit/test_evolve_preferences.py",
+"tests/unit/test_mcp_gateway.py",
+"tests/unit/test_knowledge_engine.py",
+"tests/unit/test_langfuse_real_tool_matrix.py",
+"src/cuga/sdk_core/tests/test_supervisor_yaml_config.py",
+"tests/unit/test_fc_checkpoint_resume.py",
+"tests/unit/test_knowledge_config_perf_keys.py",
+"tests/unit/test_load_prompt_with_image_vision_gate.py",
+"src/frontend_workspaces/frontend/tests/e2e/supervisor-config.spec.ts",
+"tests/unit/test_langfuse_export_matrix.py",
+"src/cuga/backend/cuga_graph/policy/tests/helpers.py",
+"tests/system/test_manager_api_integration.py",
+"tests/unit/test_draft_autosave_isolation.py",
+"tests/unit/test_tool_approval_fail_closed.py",
+"tests/unit/test_publish_runtime_isolation.py",
+"tests/unit/test_budget_error_variable_retention.py",
+"src/cuga/backend/evolve/tests/test_integration.py",
+"tests/system/session_continuity/test_restart_hitl.py",
+"src/cuga/sdk_core/tests/test_context_summarization_sdk.py",
+"src/cuga/backend/cuga_graph/policy/tests/test_similarity_integration.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_agent_graph_adapter.py",
+"tests/unit/test_rits_reasoning_params.py",
+"src/cuga/sdk_core/tests/fixtures/supervisor_config.yaml"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 27,
+"n_paths": 27,
+"test_paths": [
+"tests/unit/test_llm_http_timeout.py",
+"tests/unit/test_token_counter.py",
+"tests/events/live_exhaustive.py",
+"tests/unit/test_llm_wxo_provider.py",
+"tests/unit/test_llm_advanced_params.py",
+"tests/e2e/skills/test_skills_presentation_e2e.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 334,
+"n_paths": 334,
+"test_paths": [
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_langchain_provider_apps.py",
+"src/scripts/run_e2b_test.py",
+"tests/integration/helpers.py",
+"tests/unit/test_token_counter.py",
+"tests/unit/test_evolve_llm_config.py",
+"tests/unit/test_bind_tools_safe_fallback.py",
+"tests/unit/test_knowledge_storage_vector.py",
+"tests/unit/hooks/test_tool_hooks.py",
+"tests/unit/test_knowledge_docling_optional.py",
+"tests/unit/test_mcp_protocol_compatibility.py",
+"tests/unit/test_load_test_mock_llm.py",
+"tests/unit/test_knowledge_tool_thread_context.py",
+"tests/unit/test_langfuse_tool_ownership_checks.py",
+"tests/unit/test_toolguard_provider.py",
+"tests/unit/test_langfuse_real_export.py",
+"tests/unit/test_llm_advanced_params.py",
+"tests/unit/test_envelope_citations.py",
+"tests/unit/test_cuga_browser_node.py",
+"tests/unit/test_knowledge_identity_binding.py",
+"tests/unit/test_evolve_runtime_identity.py",
+"tests/unit/test_langfuse_export_matrix.py",
+"tests/unit/test_knowledge_table_names.py",
+"tests/unit/test_evolve_wheel_contract.py",
+"tests/integration/test_knowledge_integration.py",
+"tests/unit/test_langfuse_raw_tool_observations.py",
+"tests/unit/test_harmony_decode_boundary.py",
+"tests/unit/test_evolve_preferences.py",
+"tests/e2e/skills/test_skills_e2e.py",
+"tests/unit/test_runtime_thread_ownership.py",
+"tests/unit/test_shortlister_config_surfaces.py",
+"tests/unit/test_knowledge_fastembed_chunk_tokens.py",
+"tests/e2e/skills/test_skills_llm_e2e.py",
+"src/cuga/sdk_core/tests/test_sdk_token_usage_tracker.py",
+"tests/unit/test_cuga_lite_bind_tools.py",
+"tests/unit/server/test_conversations.py",
+"tests/unit/test_budget_error_variable_retention.py",
+"tests/e2e/skills/test_skills_presentation_e2e.py",
+"tests/system/session_continuity/test_restart_hitl.py",
+"src/cuga/backend/evolve/tests/test_integration.py",
+"tests/unit/test_knowledge_limits_enforcement.py",
+"src/cuga/sdk_core/tests/test_supervisor_advanced.py",
+"src/cuga/sdk_core/tests/test_sdk_integration.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_doc.py",
+"tests/unit/test_knowledge_rag_scope_failure_fix.py",
+"tests/integration/test_pre_execute_verify_behavior.py",
+"src/cuga/sdk_core/tests/test_policy_reset_and_reload.py",
+"src/cuga/backend/cuga_graph/policy/tests/test_policy_observability.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_tool_call_budget_e2e.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_mode_e2e.py",
+"src/cuga/backend/cuga_graph/policy/tests/test_filesystem_sync.py",
+"src/cuga/backend/cuga_graph/policy/tests/test_e2e_playbook_refinement.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_real_model.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_defaults.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_seam_unmocked.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_shared_graph_builder.py",
+"src/cuga/backend/cuga_graph/policy/tests/test_nl_trigger_conflict_fallback.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_graph_evolve_guidelines.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_task_todos_reset.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/policy/test_tool_approval_adapter.py",
+"src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_tool_call_budget_levels.py",
+"tests/e2e/skills/conftest.py",
+"tests/unit/test_knowledge_progress.py",
+"tests/unit/test_prompt_render_cache.py",
+"tests/unit/test_llm_override.py",
+"tests/unit/hooks/test_sdk_tool_hooks.py",
+"tests/unit/test_llm_watsonx_loop_rebind.py",
+"tests/unit/test_langfuse_prepare_matrix.py",
+"tests/unit/test_fc_sdk_violation_per_turn.py",
+"tests/unit/test_token_usage_tracker_guard.py",
+"tests/unit/test_fc_sdk_two_turn.py",
+"tests/unit/test_structured_output_fallback.py",
+"tests/unit/test_knowledge_apply_generation.py",
+"tests/unit/test_langfuse_toolguard_recording.py",
+"tests/unit/test_run_receipt.py",
+"tests/integration/test_knowledge_citation_e2e.py",
+"tests/unit/hooks/test_agent_loop.py",
+"tests/unit/test_knowledge_tool_invoker_context.py",
+"tests/unit/test_knowledge_resplit_unit_mismatch.py",
+"tests/unit/test_agent_state_keeps_message_objects.py",
+"tests/unit/test_lone_surrogates.py",
+"tests/unit/test_langfuse_managed_handler_contract.py",
+"tests/unit/test_sdk_citations.py",
+"tests/unit/test_fc_sdk_tool_approval.py",
+"tests/unit/test_agent_loop_fc_events.py",
+"tests/unit/test_knowledge_text_splitter_tiktoken_canary.py",
+"tests/unit/test_provider_safe_tool_names.py",
+"tests/unit/test_langfuse_tracing.py",
+"tests/unit/test_langfuse_real_tool_matrix.py",
+"tests/unit/test_output_formatter_enactment.py",
+"tests/unit/test_planning_response_continuation.py",
+"tests/unit/test_context_window.py",
+"tests/unit/test_chat_knowledge_mode.py",
+"tests/unit/test_knowledge_openrouter.py",
+"src/cuga/backend/cuga_graph/policy/tests/helpers.py",
+"tests/test_conversation_history.py",
+"tests/unit/test_browser_planner_missing_img.py",
+"tests/unit/test_context_summarizer.py",
+"tests/unit/test_async_tool_provider_construction.py",
+"src/system_tests/e2e/test_long_output.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+langchain&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+langchain&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+langchain&per_page=100&page=4"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acuga-project%2Fcuga-agent+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/conftest.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_override.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_override.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_token_counter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_token_counter.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_context_window.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_context_window.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/hooks/test_agent_loop.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/hooks/test_agent_loop.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_http_timeout.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_http_timeout.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_evolve_llm_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_llm_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_litellm.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_litellm.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_advanced_params.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_advanced_params.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_openrouter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_openrouter.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_minimax_provider.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_minimax_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_manage_llm_secret_ref.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_manage_llm_secret_ref.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_ollama_gpt_oss_support.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_ollama_gpt_oss_support.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_supervisor_model_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_supervisor_model_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_manage_secret_redaction.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_manage_secret_redaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_llm_wxo_provider.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_wxo_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_llm_config_publish.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_llm_config_publish.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_structured_output_fallback.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_structured_output_fallback.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_chunker_tokenizer.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_chunker_tokenizer.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_preflight_soft_fail.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_preflight_soft_fail.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_base_agent_claude_json_schema.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_base_agent_claude_json_schema.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_llm_wxo_config_publish.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_llm_wxo_config_publish.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_chunker_hf_tokenizer.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_chunker_hf_tokenizer.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_context_management_utils.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_context_management_utils.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_final_answer_citations.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_final_answer_citations.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/evolve/tests/test_launch_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/evolve/tests/test_launch_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_publish_import_pipeline.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_publish_import_pipeline.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_resplit_unit_mismatch.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_resplit_unit_mismatch.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_tokenizer_w5i1_synth_fixes.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_tokenizer_w5i1_synth_fixes.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_chunking_tokenizer_accessor.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_chunking_tokenizer_accessor.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_roster_seed.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_roster_seed.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_text_splitter_tiktoken_canary.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_text_splitter_tiktoken_canary.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_vault_llm_secret_hydration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_vault_llm_secret_hydration.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_run_receipt.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_run_receipt.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_provider_safe_tool_names.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_provider_safe_tool_names.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_manage_llm_models_upstream_errors.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_manage_llm_models_upstream_errors.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_load_test_mock_llm.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_load_test_mock_llm.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/server/test_config_changes.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/server/test_config_changes.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_context_summarization.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_context_summarization.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_docling_optional.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_docling_optional.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_harmony_decode_boundary.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_harmony_decode_boundary.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_evolve_preferences.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_preferences.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_mcp_gateway.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_mcp_gateway.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_engine.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_engine.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_langfuse_real_tool_matrix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_real_tool_matrix.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/sdk_core/tests/test_supervisor_yaml_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_supervisor_yaml_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_fc_checkpoint_resume.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_fc_checkpoint_resume.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_knowledge_config_perf_keys.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_config_perf_keys.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_load_prompt_with_image_vision_gate.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_load_prompt_with_image_vision_gate.py"
+},
+{
+"term": "openai",
+"path": "src/frontend_workspaces/frontend/tests/e2e/supervisor-config.spec.ts",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/frontend_workspaces/frontend/tests/e2e/supervisor-config.spec.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_langfuse_export_matrix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_export_matrix.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/cuga_graph/policy/tests/helpers.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/helpers.py"
+},
+{
+"term": "openai",
+"path": "tests/system/test_manager_api_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/system/test_manager_api_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_draft_autosave_isolation.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_draft_autosave_isolation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_tool_approval_fail_closed.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_tool_approval_fail_closed.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_publish_runtime_isolation.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_publish_runtime_isolation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_budget_error_variable_retention.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_budget_error_variable_retention.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/evolve/tests/test_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/evolve/tests/test_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/system/session_continuity/test_restart_hitl.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/system/session_continuity/test_restart_hitl.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/sdk_core/tests/test_context_summarization_sdk.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_context_summarization_sdk.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_similarity_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_similarity_integration.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_agent_graph_adapter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_agent_graph_adapter.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_rits_reasoning_params.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_rits_reasoning_params.py"
+},
+{
+"term": "openai",
+"path": "src/cuga/sdk_core/tests/fixtures/supervisor_config.yaml",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/fixtures/supervisor_config.yaml"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_llm_http_timeout.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_http_timeout.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_token_counter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_token_counter.py"
+},
+{
+"term": "anthropic",
+"path": "tests/events/live_exhaustive.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/events/live_exhaustive.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_llm_wxo_provider.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_wxo_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_llm_advanced_params.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_advanced_params.py"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/skills/test_skills_presentation_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/e2e/skills/test_skills_presentation_e2e.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_langchain_provider_apps.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_langchain_provider_apps.py"
+},
+{
+"term": "langchain",
+"path": "src/scripts/run_e2b_test.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/scripts/run_e2b_test.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/helpers.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/helpers.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_token_counter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_token_counter.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_evolve_llm_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_llm_config.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_bind_tools_safe_fallback.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_bind_tools_safe_fallback.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_storage_vector.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_storage_vector.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/hooks/test_tool_hooks.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/hooks/test_tool_hooks.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_docling_optional.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_docling_optional.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_mcp_protocol_compatibility.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_mcp_protocol_compatibility.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_load_test_mock_llm.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_load_test_mock_llm.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_tool_thread_context.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_tool_thread_context.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_tool_ownership_checks.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_tool_ownership_checks.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_toolguard_provider.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_toolguard_provider.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_real_export.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_real_export.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_llm_advanced_params.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_advanced_params.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_envelope_citations.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_envelope_citations.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_cuga_browser_node.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_cuga_browser_node.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_identity_binding.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_identity_binding.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_evolve_runtime_identity.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_runtime_identity.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_export_matrix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_export_matrix.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_table_names.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_table_names.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_evolve_wheel_contract.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_wheel_contract.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_knowledge_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_knowledge_integration.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_raw_tool_observations.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_raw_tool_observations.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_harmony_decode_boundary.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_harmony_decode_boundary.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_evolve_preferences.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_evolve_preferences.py"
+},
+{
+"term": "langchain",
+"path": "tests/e2e/skills/test_skills_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/e2e/skills/test_skills_e2e.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_runtime_thread_ownership.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_runtime_thread_ownership.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_shortlister_config_surfaces.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_shortlister_config_surfaces.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_fastembed_chunk_tokens.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_fastembed_chunk_tokens.py"
+},
+{
+"term": "langchain",
+"path": "tests/e2e/skills/test_skills_llm_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/e2e/skills/test_skills_llm_e2e.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_sdk_token_usage_tracker.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_sdk_token_usage_tracker.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_cuga_lite_bind_tools.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_cuga_lite_bind_tools.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/server/test_conversations.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/server/test_conversations.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_budget_error_variable_retention.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_budget_error_variable_retention.py"
+},
+{
+"term": "langchain",
+"path": "tests/e2e/skills/test_skills_presentation_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/e2e/skills/test_skills_presentation_e2e.py"
+},
+{
+"term": "langchain",
+"path": "tests/system/session_continuity/test_restart_hitl.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/system/session_continuity/test_restart_hitl.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/evolve/tests/test_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/evolve/tests/test_integration.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_limits_enforcement.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_limits_enforcement.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_supervisor_advanced.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_supervisor_advanced.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_sdk_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_sdk_integration.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_doc.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_doc.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_rag_scope_failure_fix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_rag_scope_failure_fix.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_pre_execute_verify_behavior.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_pre_execute_verify_behavior.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_policy_reset_and_reload.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_policy_reset_and_reload.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_policy_observability.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_policy_observability.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_tool_call_budget_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_tool_call_budget_e2e.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_mode_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_mode_e2e.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_filesystem_sync.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_filesystem_sync.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_e2e_playbook_refinement.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_e2e_playbook_refinement.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_real_model.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_real_model.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_defaults.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_defaults.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_seam_unmocked.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_seam_unmocked.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_shared_graph_builder.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_shared_graph_builder.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_nl_trigger_conflict_fallback.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_nl_trigger_conflict_fallback.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_embedding.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_graph_evolve_guidelines.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_graph_evolve_guidelines.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_task_todos_reset.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_task_todos_reset.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/policy/test_tool_approval_adapter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/policy/test_tool_approval_adapter.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_tool_call_budget_levels.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_tool_call_budget_levels.py"
+},
+{
+"term": "langchain",
+"path": "tests/e2e/skills/conftest.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/e2e/skills/conftest.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_progress.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_progress.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_prompt_render_cache.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_prompt_render_cache.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_llm_override.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_override.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/hooks/test_sdk_tool_hooks.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/hooks/test_sdk_tool_hooks.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_llm_watsonx_loop_rebind.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_watsonx_loop_rebind.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_prepare_matrix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_prepare_matrix.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_fc_sdk_violation_per_turn.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_fc_sdk_violation_per_turn.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_token_usage_tracker_guard.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_token_usage_tracker_guard.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_fc_sdk_two_turn.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_fc_sdk_two_turn.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_structured_output_fallback.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_structured_output_fallback.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_apply_generation.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_apply_generation.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_toolguard_recording.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_toolguard_recording.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_run_receipt.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_run_receipt.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_knowledge_citation_e2e.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_knowledge_citation_e2e.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/hooks/test_agent_loop.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/hooks/test_agent_loop.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_tool_invoker_context.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_tool_invoker_context.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_resplit_unit_mismatch.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_resplit_unit_mismatch.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_agent_state_keeps_message_objects.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_agent_state_keeps_message_objects.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_lone_surrogates.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_lone_surrogates.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_managed_handler_contract.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_managed_handler_contract.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_sdk_citations.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_sdk_citations.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_fc_sdk_tool_approval.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_fc_sdk_tool_approval.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_agent_loop_fc_events.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_agent_loop_fc_events.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_text_splitter_tiktoken_canary.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_text_splitter_tiktoken_canary.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_provider_safe_tool_names.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_provider_safe_tool_names.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_tracing.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_tracing.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_real_tool_matrix.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_real_tool_matrix.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_output_formatter_enactment.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_output_formatter_enactment.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_planning_response_continuation.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_planning_response_continuation.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_context_window.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_context_window.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_chat_knowledge_mode.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_chat_knowledge_mode.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_openrouter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_openrouter.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/helpers.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/helpers.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_conversation_history.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/test_conversation_history.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_browser_planner_missing_img.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_browser_planner_missing_img.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_context_summarizer.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_context_summarizer.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_async_tool_provider_construction.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_async_tool_provider_construction.py"
+},
+{
+"term": "langchain",
+"path": "src/system_tests/e2e/test_long_output.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/system_tests/e2e/test_long_output.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_run_receipt_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_run_receipt_integration.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_context_summarization.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_context_summarization.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_service_instance_cleanup.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_service_instance_cleanup.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_e2e_healthcare_family_claims.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_e2e_healthcare_family_claims.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_run_context.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_run_context.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_cancel_task.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_cancel_task.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_variables_addendum_not_persisted.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_variables_addendum_not_persisted.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_knowledge_pgvector_rollback.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_knowledge_pgvector_rollback.py"
+},
+{
+"term": "langchain",
+"path": "tests/events/test_events_dimensions.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/events/test_events_dimensions.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_state.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_state.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_step_discipline_codeact.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_step_discipline_codeact.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_supervisor_policies.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_supervisor_policies.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_hybrid.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_hybrid.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_context_summarization_sdk.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_context_summarization_sdk.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_warm.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_warm.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_after_plan_hook.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_after_plan_hook.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_run_tool_call_cap.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_run_tool_call_cap.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_node.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_cuga_lite_node.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/policy/test_policy_enactment_adapter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/policy/test_policy_enactment_adapter.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_e2e_tool_enrichment.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_e2e_tool_enrichment.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_actions.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_actions.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_e2e_output_formatter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_e2e_output_formatter.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_agent_graph_adapter.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_agent_graph_adapter.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/policy/tests/test_tool_approval_full_graph.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/policy/tests/test_tool_approval_full_graph.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_call_model_fc_seam.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_call_model_fc_seam.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_supervisor/tests/test_supervisor_tool_call_cap.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_supervisor/tests/test_supervisor_tool_call_cap.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_call_model_hook.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_fc_call_model_hook.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_graph_nodes.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_graph_nodes.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/tools/test_supervisor_tool_provider.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/tools/test_supervisor_tool_provider.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_pre_execute_verify_prompt.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_pre_execute_verify_prompt.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/memory/test_cuga_lite_graph_evolve_preferences.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/memory/test_cuga_lite_graph_evolve_preferences.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_shared_call_model.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_shared_call_model.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_call_model_budget_exhausted.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_call_model_budget_exhausted.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/memory/test_cuga_lite_graph_evolve_integration.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/memory/test_cuga_lite_graph_evolve_integration.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/fixtures/supervisor_config.yaml",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/fixtures/supervisor_config.yaml"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_browser_planner_task_analyzer.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_browser_planner_task_analyzer.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_chat_agent_knowledge_toggle.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_chat_agent_knowledge_toggle.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_llm_http_timeout.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_llm_http_timeout.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_langfuse_sdk_trace.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_langfuse_sdk_trace.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_fc_checkpoint_resume.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_fc_checkpoint_resume.py"
+},
+{
+"term": "langchain",
+"path": "tests/system/session_continuity/conftest.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/system/session_continuity/conftest.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_find_tools_exception.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_find_tools_exception.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_sdk_checkpointer.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_sdk_checkpointer.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_context_management_utils.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_context_management_utils.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/hooks/test_hook_registry.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/hooks/test_hook_registry.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_agent_spawn.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_agent_spawn.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_final_answer_function.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_final_answer_function.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_preload_models.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_preload_models.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_direct_tool_recording.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_direct_tool_recording.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_render.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_shortlister_render.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_session_replicas.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_session_replicas.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_policy_auto_load_once.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_policy_auto_load_once.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_tool_approval_fail_closed.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_tool_approval_fail_closed.py"
+},
+{
+"term": "langchain",
+"path": "tests/unit/test_knowledge_delete_during_ingest.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/unit/test_knowledge_delete_during_ingest.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_direct_tool_recording.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_direct_tool_recording.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_sdk_policies.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_sdk_policies.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration/test_knowledge_keyword_gaps.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/tests/integration/test_knowledge_keyword_gaps.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_supervisor_yaml_config.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_supervisor_yaml_config.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_feature_off_snapshot.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_feature_off_snapshot.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/sdk_core/tests/test_policy_loading_and_matching.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/sdk_core/tests/test_policy_loading_and_matching.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_supervisor/tests/test_supervisor_history_checkpoint.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_supervisor/tests/test_supervisor_history_checkpoint.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_sync_async_tools.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/executors/tests/test_sync_async_tools.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_weak_schema_tools.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_prepare_node_weak_schema_tools.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_reflection_input_budget.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_reflection_input_budget.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_pre_execute_verify.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_lite/tests/test_pre_execute_verify.py"
+},
+{
+"term": "langchain",
+"path": "src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_graph_adapter_hooks.py",
+"url": "https://raw.githubusercontent.com/cuga-project/cuga-agent/71af617612fc4041cb60dbb2e7bb94437a977138/src/cuga/backend/cuga_graph/nodes/cuga_agent_core/tests/graph/test_graph_adapter_hooks.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:56:24Z"
+}

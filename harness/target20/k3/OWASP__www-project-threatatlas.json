@@ -1,0 +1,77 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 14,
+"n_paths": 14,
+"test_paths": [
+"threatatlas-app/backend/tests/test_ai_analyze.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 11,
+"n_paths": 11,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOWASP%2Fwww-project-threatatlas+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "threatatlas-app/backend/tests/test_ai_analyze.py",
+"url": "https://raw.githubusercontent.com/OWASP/www-project-threatatlas/acae4da7fa6858db52f818d28a5daf9820d6c49b/threatatlas-app/backend/tests/test_ai_analyze.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T06:20:47Z"
+}

@@ -1,0 +1,102 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"apps/web/lib/drivers/driver-models.test.ts",
+"apps/web/tests/e2e/modals.spec.ts",
+"apps/web/tests/e2e/workspace-session-import.spec.ts",
+"services/choruz-api-gateway/src/tests/harness_logins.rs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [
+"apps/web/lib/drivers/driver-models.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AinclusionAI%2FChoruz+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/web/lib/drivers/driver-models.test.ts",
+"url": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/apps/web/lib/drivers/driver-models.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/tests/e2e/modals.spec.ts",
+"url": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/apps/web/tests/e2e/modals.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/tests/e2e/workspace-session-import.spec.ts",
+"url": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/apps/web/tests/e2e/workspace-session-import.spec.ts"
+},
+{
+"term": "openai",
+"path": "services/choruz-api-gateway/src/tests/harness_logins.rs",
+"url": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/services/choruz-api-gateway/src/tests/harness_logins.rs"
+},
+{
+"term": "anthropic",
+"path": "apps/web/lib/drivers/driver-models.test.ts",
+"url": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/apps/web/lib/drivers/driver-models.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T05:54:21Z"
+}
