@@ -123,6 +123,7 @@ def summarize(app, runs, job, target, status):
         s["total"] = len(mt)
         s["files"] = M([len(r.get("files") or []) for r in serial]) or None
         s["ref"] = F.reference_set([r["tests"] for r in serial])
+        s["exits"] = [r.get("exit") for r in serial]
     s["G"] = (target or {}).get("G_s")
     return s
 
@@ -238,27 +239,42 @@ def row(s):
     lines = [f"### {s['app']}", ""]
     add = lambda k, v: lines.append(f"- **{k}:** {v}")  # noqa: E731
     add("app", f"`{t.get('repo', s['app'])}@{(j.get('sha') or t.get('sha') or '?')[:12]}`")
-    add("runner and version", f"{j.get('runner', t.get('runner', '?'))} {s.get('runner_version') or 'UNKNOWN (no serial run)'}")
+    other = j.get("runner") not in ("vitest", "jest", "pytest")
+    rv = s.get("runner_version") or (json.dumps(j.get("toolchain")) if other and s.get("n_serial") else "UNKNOWN (no serial run)")
+    add("runner and version", f"{t.get('runner') if other else j.get('runner', t.get('runner', '?'))} {rv}")
     if st.get("failed"):
         add("FAILED", f"{st['reason']} — `{st.get('error_line', '')}`")
     if s.get("n_serial"):
         mach = s["machine"]
         meas = f"MEASURED (cpu {mach['cpu_model']}, {mach['nproc']} vCPU, {mach['mem_total_kb']} kB, boot {mach['boot_id']}, commit {str(s.get('commit'))[:12]}, engine not used)"
         c = s["counts"]
-        add("files and tests (serial median run)", f"files {fmt(s['files'])}; tests {s['total']}: passed {c['passed']} / failed {c['failed'] + c['error']} / skipped {c['skipped']} — {meas}")
+        if other:
+            add("files and tests (serial median run)", f"UNKNOWN (runner not covered: no per-test reporter); test-command exits per run {[r_ for r_ in s.get('exits', [])]} — {meas}")
+        else:
+            add("files and tests (serial median run)", f"files {fmt(s['files'])}; tests {s['total']}: passed {c['passed']} / failed {c['failed'] + c['error']} / skipped {c['skipped']} — {meas}")
     else:
         meas = "MEASURED"
-    add("GitHub duration", f"{fmt(t.get('G_s'))} s DECLARED (n={t.get('n', '?')}, {t.get('source', 'source missing')}); runner {t.get('runner_label', 'UNKNOWN')} ({t.get('vcpu', 'UNKNOWN')} vCPU)")
-    add("G used", ("UNKNOWN (G is per shard)" if j.get("g_scope") == "per_shard" else
-                   f"{fmt(s.get('G'))} s; " + ("GitHub setup/install steps subtracted, install not added on our side" if t.get("steps") else "cold install I added on our side")))
+    rl = f"runner {t.get('runner_label') or 'UNKNOWN'} ({t.get('vcpu') or 'UNKNOWN'} vCPU)"
+    if t.get("G_s") is None:
+        add("GitHub duration", f"UNKNOWN ({t.get('source')}); {rl}")
+    else:
+        add("GitHub duration", f"{fmt(t.get('G_s'))} s DECLARED (n={t.get('n', '?')}, {t.get('source', 'source missing')}); {rl}")
+    if j.get("g_scope") == "per_shard":
+        gu = "UNKNOWN (G is per shard)"
+    elif s.get("G") is None:
+        gu = "UNKNOWN (G missing)"
+    else:
+        gu = f"{fmt(s.get('G'))} s ({j.get('g_scope', 'not_sharded')}); " + ("GitHub setup/install steps subtracted, install not added on our side" if t.get("steps") else "cold install I added on our side")
+    add("G used", gu)
     if s.get("n_serial"):
         add("phases (median of 3, s, cold install)",
-            f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} | 3 runner start-up {fmt(s['p3'])} | 4 per-file setup {fmt(s['p4'])}"
+            (f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} | test-command total {fmt(s['Rep'])} (phases 3-5 not split: runner not covered)" if other else
+             f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} | 3 runner start-up {fmt(s['p3'])} | 4 per-file setup {fmt(s['p4'])}")
             + (f" (lower {fmt(s['p4_lower'])}, ESTIMATED)" if s.get("p4_lower") is not None else "")
             + f" | 5 test bodies {fmt(s['p5'])}" + (" (ESTIMATED)" if j.get("runner") == "jest" else "") + f" — {meas}")
         add("phase 3 sub-columns (s)", f"start-up {fmt(s['p3_startup'])} | in-runner DB setup {fmt(s['p3_db'])} | session fixtures {fmt(s['p3_sess'])} | rest {fmt(s['p3_rest'])}")
         add("isolation (phase 4 minus first file's, information)", fmt(s["isolation"]))
-        add("prepare per step (s, median)", "; ".join(f"`{k[:80]}`{' ...' if len(k) > 80 else ''} {fmt(v)}" for k, v in s["prepare_steps"].items()) or "none")
+        add("prepare per step (s, median)", "; ".join(f"`{k[:80].replace(chr(10), ' / ')}`{' ...' if len(k) > 80 else ''} {fmt(v)}" for k, v in s["prepare_steps"].items()) or "none")
         if s.get("test_steps"):
             add("test-command steps (s, median; exits of the 3 runs)", "; ".join(f"{k}: {fmt(M(v['walls']))} (exits {v['exits']})" for k, v in s["test_steps"].items()))
         if s.get("subjobs"):
