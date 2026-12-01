@@ -2,7 +2,8 @@
 pays-for-CI requirement): `python3 -m unittest -v test_n1 test_wave2` in harness/target20/. No network.
 
 Founder decisions (2026-12-01, in chat): T3 confirmed (no category race, stop at 20 + 5 spares, rank by DECLARED);
-`PAYS_FOR_CI_ROLE = filter` (a repository counts only if it has the problem AND already pays for CI).
+second message the same day: the market rule is "the app is a company's product" (organization + paid offer);
+`PAYS_FOR_CI_ROLE = information` (recorded only).
 
 Each test carries a card: protects / fails_when / fails first because / no_claim.
 """
@@ -111,7 +112,8 @@ class World:
                         mock.patch.object(RL, "raw", lambda *a, **k: None),
                         mock.patch.object(RL, "http_json", lambda u: {"status": 404, "data": None}),
                         mock.patch.object(RL, "real_app", lambda *a, **k: cell()),
-                        mock.patch.object(RL, "agents", lambda *a, **k: cell())]
+                        mock.patch.object(RL, "agents", lambda *a, **k: cell()),
+                        mock.patch.object(RL, "company_product", lambda *a, **k: cell(), create=True)]
         for x in self.patches:
             x.start()
         return self
@@ -431,26 +433,53 @@ class TimePays(unittest.TestCase):
         "third-party; evidence raw URL#L<runs-on line>", "wrong label or evidence", "no column",
         "GitHub larger vs self-hosted (static YAML cannot tell them apart)")
 
-    def test_W15_pays_for_ci_is_a_requirement(self):
+    def test_W15_pays_for_ci_is_information(self):
         with World() as w:
             paid = w.add(1, b=read(15.0), k3=K3_NO, pays="yes")
             free = w.add(2, b=read(15.0), k3=K3_NO, pays="no")
-            unk = w.add(3, b=read(15.0), k3=K3_NO, pays="unknown")
             rows = rows_by_repo()
-            self.assertEqual(rows[paid]["decision"], "qualifies")
-            self.assertEqual(rows[free]["decision"], "fail")
-            self.assertIn("pays_for_ci", rows[free]["reason"])
-            self.assertTrue(rows[unk]["decision"].startswith("unknown: pays_for_ci"), rows[unk]["decision"])
-        with World() as w:
-            w.add(4, pays="no")
-            w.add(5, pays="yes")
-            ent, todo = P.plan_b(50, dry=True)[:2]
-            self.assertEqual(todo, ["o/r005"])
-    test_W15_pays_for_ci_is_a_requirement.__doc__ = card(
-        "founder 2026-12-01: pays_for_ci = yes required; no = fail 'pays_for_ci'; unknown = excluded, not a fail; a "
-        "wave-2 row that does not pay gets no K3 search and no B read", "a non-paying row qualifies or is read",
-        "no pays_for_ci rule", "who pays (org vs vendor credits)")
+            self.assertEqual((rows[paid]["decision"], rows[free]["decision"]), ("qualifies", "qualifies"))
+            self.assertEqual((rows[paid]["pays_for_ci"], rows[free]["pays_for_ci"]), ("yes", "no"))
+            self.assertEqual(rows[paid]["pays_for_ci_evidence"], "self-hosted x u#L7")
+    test_W15_pays_for_ci_is_information.__doc__ = card(
+        "founder 2026-12-01 (second message): pays_for_ci is information only: column with kind, label and evidence; "
+        "decision unchanged", "decision changed or column missing", "no column", "who pays")
 
+    def test_W16_company_product_rule(self):
+        import rules as RL2
+        org = {"owner_type": "Organization", "homepage": "https://acme.io", "url": "https://api.github.com/repos/o/r"}
+        readme = "# Acme\n\nOpen source CRM.\n\nSee [pricing](https://acme.io/pricing) for Acme Cloud.\n"
+        with mock.patch.object(RL2, "raw", lambda repo, sha, path: readme if path == "README.md" else None):
+            c = RL2.company_product("o/r", SHA, ["README.md"], org, None)
+            self.assertTrue(c["pass"])
+            self.assertEqual(c["evidence"], Y.raw_url("o/r", SHA, "README.md") + "#L5")
+            c = RL2.company_product("o/r", SHA, ["README.md"], dict(org, owner_type="User"), None)
+            self.assertFalse(c["pass"])
+        with mock.patch.object(RL2, "raw", lambda repo, sha, path: "# Acme\nA CRM.\n"):
+            c = RL2.company_product("o/r", SHA, ["README.md"], org, None)
+            self.assertIsNone(c["pass"])            # homepage present, not probed yet: unknown, never a fail
+            c = RL2.company_product("o/r", SHA, ["README.md"], org,
+                                    {"status": 200, "url": "https://acme.io", "pricing_status": 200,
+                                     "pricing_url": "https://acme.io/pricing", "match": "Pricing", "line": 3})
+            self.assertTrue(c["pass"])
+            self.assertEqual(c["evidence"], "https://acme.io/pricing")
+            c = RL2.company_product("o/r", SHA, ["README.md"], dict(org, homepage=None), None)
+            self.assertFalse(c["pass"])
+        with World() as w:
+            user = w.add(1, k3=K3_NO, a0={"owner_type": "User"})
+            orgr = w.add(2, k3=K3_NO)
+            self.assertEqual([e["repo"] for e in P.plan_b(50)[0]], [orgr])
+            with mock.patch.object(RL, "company_product", lambda *a, **k: cell(False)):
+                w.B[orgr] = dict(read(15.0), repo=orgr, sha=SHA)
+                x = rows_by_repo()[orgr]
+                self.assertEqual(x["decision"], "fail")
+                self.assertIn("company_product", x["reason"])
+    test_W16_company_product_rule.__doc__ = card(
+        "founder 2026-12-01: market rule = the app is a company's product: Organization owner AND a paid offer "
+        "(README pricing/paid-plan text, evidence README#L<line>; else the homepage or its /pricing page read by the "
+        "workflow); User owner = fail; homepage not probed = unknown; no README signal and no homepage = fail; a "
+        "wave-2 User-owned row gets no K3 search and no B read", "a non-company row qualifies, or is read",
+        "no company_product rule", "whether the offer is current or sells this app")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
