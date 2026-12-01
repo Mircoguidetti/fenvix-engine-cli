@@ -47,10 +47,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
+          # Deadline 330 min after this step starts, so a slow request fails the step (and the error-log step
+          # commits results/<n>.partial.jsonl) before the 350-minute job timeout cancels the job.
+          deadline=$(( $(date +%s) + 330 * 60 ))
           for f in $(ls -1 "$RUNNER_TEMP/req" | sort -n); do
             n="${f%.json}"
             echo "== request $n"; head -c 600 "$RUNNER_TEMP/req/$f"; echo
-            python3 harness/target20/reader.py "$RUNNER_TEMP/req/$f" "$RUNNER_TEMP/out/$n.jsonl" 2> >(tee -a "$RUNNER_TEMP/out/$n.stderr" >&2)
+            left=$(( deadline - $(date +%s) ))
+            timeout "$left" python3 harness/target20/reader.py "$RUNNER_TEMP/req/$f" "$RUNNER_TEMP/out/$n.jsonl" \
+              2> >(tee -a "$RUNNER_TEMP/out/$n.stderr" >&2) \
+              || { rc=$?; echo "request $n: reader exit $rc (124 = step deadline reached)" | tee -a "$RUNNER_TEMP/out/$n.stderr" >&2; exit "$rc"; }
           done
       - name: Commit results
         run: |
