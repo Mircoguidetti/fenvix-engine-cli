@@ -31,6 +31,11 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
   run-specific empty caches `/root/lm/<app>/cache/<run>`.
 - Docker images (service images, images pulled by prepare steps) are pulled on the first run of a boot and stay in the
   Docker image cache for the later runs; package-manager caches are empty for every full serial run (cold install).
+- App runs get no agent variables of this session (`CLAUDE*`, `CLAUDECODE`, `AI_AGENT`, `ANTHROPIC_*`, ...): a GitHub
+  runner has none, and tools react to them. Found on fenvix-app's first 3 serial runs: aws-cdk printed "AI agent
+  detected" into `cdk ls` output and failed `infra/github-app` test `dashboard-switch.test.ts:30` in all 3 runs. Those
+  runs were discarded and all of fenvix-app's runs measured again with the fix (`measure.py app <app> --fresh`).
+  Proxy variables stay (the network needs them).
 - Fixtures are installed once from their lockfiles (warm): they test phase attribution, not install time.
 - Vitest phase 3 "start-up to first file" uses the reporter's `onTestModuleQueued` time of the earliest file (in a
   serial run the files are queued one after the other; checked on F1), minus the globalSetup column.
