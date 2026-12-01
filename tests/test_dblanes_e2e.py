@@ -26,11 +26,12 @@ HELPER = {
     "vitest": ("import pg from 'pg';\nexport async function q(sql, params, url = process.env.DATABASE_URL, opts = {}) {\n"
                "  const c = new pg.Client({ connectionString: url, ...opts }); await c.connect();\n"
                "  try { return (await c.query(sql, params)).rows; } finally { await c.end(); }\n}\n"
-               "export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\n"),
+               "// a real wait (timers are virtual under --det): the server sleeps\n"
+               "export const sleep = (ms) => q('SELECT pg_sleep($1)', [ms / 1000]);\n"),
     "cjs": ("const pg = require('pg');\nasync function q(sql, params, url = process.env.DATABASE_URL, opts = {}) {\n"
             "  const c = new pg.Client({ connectionString: url, ...opts }); await c.connect();\n"
             "  try { return (await c.query(sql, params)).rows; } finally { await c.end(); }\n}\n"
-            "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\nmodule.exports = { q, sleep, pg };\n"),
+            "const sleep = (ms) => q('SELECT pg_sleep($1)', [ms / 1000]); // a real wait (timers are virtual under --det)\nmodule.exports = { q, sleep, pg };\n"),
 }
 HEAD = {
     "vitest": "import { test, expect } from 'vitest'; import fs from 'node:fs'; import { q, sleep } from '../db.js';\n"
@@ -120,7 +121,7 @@ def test_t10_lane_address(pg, installed, tmp_path, runner):
     node:test). no_claim: config-file clients (lock, T8)."""
     fresh(pg, "t10db")
     body = ("const r = await q('SELECT current_database() AS d'); fs.writeFileSync(process.env.SEEN_DIR + '/NAME', r[0].d);"
-            "check(r[0].d !== process.env.JOBDBNAME);")
+            "check(r[0].d !== 't10db');")
     gs = {"vitest": ("vitest.config.js", "export default { test: { globalSetup: ['./gs.js'] } };\n", "gs.js",
                      "import fs from 'node:fs';\nexport default function () { fs.writeFileSync(process.env.SEEN_DIR + '/main', String(process.env.DATABASE_URL)); }\n"),
           "jest": ("jest.config.js", "module.exports = { globalSetup: './gs.js', testEnvironment: 'node' };\n", "gs.js",
@@ -194,7 +195,7 @@ def test_t14_chains(pg, installed, tmp_path):
     # the chain run: one lane per chain, all chains in one run, only chain files
     ct = tmp_path / "v1" / "dblanes" / "chain-trace.jsonl"
     head = json.loads(ct.read_text().split("\n", 1)[0])["meta"]
-    assert head["parallel"]["plan"]["lanes"] == d["chains"]
+    assert [x for x in head["parallel"]["plan"]["lanes"] if x] == d["chains"]
     ran = {json.loads(x)["nodeid"].split("::")[0] for x in ct.read_text().splitlines()[1:] if '"type":"test"' in x}
     assert ran == {f for c in d["chains"] for f in c}
 
@@ -203,7 +204,7 @@ def test_t14_chains(pg, installed, tmp_path):
 def test_t8_drop_by_name_refused(pg, installed, tmp_path):
     """protects: R2.2. fails_when: a setup that drops the job db by name succeeds."""
     fresh(pg, "t8db")
-    body = ("let err = null; try { await q('DROP DATABASE IF EXISTS ' + process.env.JOBDBNAME + ' WITH (FORCE)'); } "
+    body = ("let err = null; try { await q('DROP DATABASE IF EXISTS t8db WITH (FORCE)'); } "
             "catch (e) { err = e; } check(err !== null);")
     proj = project(installed, tmp_path, "vitest", {"drop": body, "other": "await q('SELECT 1');"})
     code, s, log = job(pg, proj, "vitest", "t8db", tmp_path, "v1", args=["--det-workers=2"])
@@ -216,7 +217,7 @@ def test_t8_hard_coded_job_name(pg, installed, tmp_path):
     """protects: R12/R8. fails_when: a hard-coded job-name test (red record, R8 refused line) is reported from the lane
     run instead of R6."""
     fresh(pg, "t8db")
-    body = ("const u = new URL(process.env.DATABASE_URL); u.pathname = '/' + process.env.JOBDBNAME;"
+    body = ("const u = new URL(process.env.DATABASE_URL); u.pathname = '/t8db';"
             "const r = await q('SELECT 1 AS one', [], u.toString()); check(r[0].one === 1);")
     proj = project(installed, tmp_path, "vitest", {"hard": body, "other": "await q('SELECT 1');"})
     code, s, log = job(pg, proj, "vitest", "t8db", tmp_path, "v1", args=["--det-workers=2"])

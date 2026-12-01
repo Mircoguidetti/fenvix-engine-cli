@@ -1581,6 +1581,7 @@ def recheck_chains(p: Prepared, j: Judged, meta: dict, res: dict, code: int, inc
     par, db, lanes = _db_meta(meta)
     if db is None:
         return "the chain run recorded no database measurements (R10)"
+    lanes = [x for x in lanes if x]
     if [list(x) for x in lanes] != [list(c) for c in j.chains]:
         return f"the chain run's lanes {lanes} differ from the chains {j.chains} (R11)"
     meas, windows = _measurements(p, lanes, db, p.chain_dbs, after)
@@ -1696,7 +1697,9 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
             cfg2 = work / "chains.json"
             write_config(cfg2, p, dbs, env)
             plan = work / "chain-plan.json"
-            plan.write_text(json.dumps({"lanes": judged.chains}))
+            # one chain alone would be a one-lane run, which has no lanes to measure in: an empty second lane keeps it
+            # a planned lane run (the empty lane runs nothing and gets no database)
+            plan.write_text(json.dumps({"lanes": judged.chains + ([[]] if len(judged.chains) == 1 else [])}))
             t_c, o_c = work / "chain-trace.jsonl", work / "chain-outcomes.json"
             for x in (t_c, o_c):
                 x.unlink(missing_ok=True)
