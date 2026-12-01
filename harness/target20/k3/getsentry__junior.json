@@ -1,0 +1,740 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 94,
+"n_paths": 94,
+"test_paths": [
+"packages/junior-dashboard/e2e/admin.spec.ts",
+"packages/junior-dashboard/e2e/inbox/conversations-event-log.spec.ts",
+"packages/junior/tests/unit/pi/client.test.ts",
+"packages/junior/tests/unit/app-model-config.test.ts",
+"packages/junior-dashboard/tests/live-model.test.ts",
+"packages/junior/tests/unit/agent/retry-usage.test.ts",
+"packages/junior/tests/unit/build/glob-to-regex.test.ts",
+"packages/junior/tests/unit/plugins/plugin-model.test.ts",
+"packages/junior/tests/unit/logging/with-span.test.ts",
+"packages/junior/tests/unit/logging/sentry-context.test.ts",
+"packages/junior-dashboard/tests/telemetry-metrics.test.tsx",
+"packages/junior/tests/unit/services/turn-limit.test.ts",
+"packages/junior-dashboard/tests/transcriptContextEvent.test.tsx",
+"packages/junior/tests/integration/dashboard-model-usage.test.ts",
+"packages/junior/tests/unit/chat/pi/traced-stream.test.ts",
+"packages/junior/tests/unit/skills/skills.test.ts",
+"packages/junior/tests/unit/services/turn-failure-response.test.ts",
+"packages/junior-evals/tests/component/fixture-guardian.test.ts",
+"packages/junior/tests/unit/logging/serialize-gen-ai-attribute.test.ts",
+"packages/junior-dashboard/tests/conversation-usage-breakdown.test.tsx",
+"packages/junior/tests/unit/services/empty-output-continuation.test.ts",
+"packages/junior/tests/unit/web/image-generate.test.ts",
+"packages/junior/tests/unit/chat/pi/conversation-events.test.ts",
+"packages/junior/tests/unit/services/assistant-reply.test.ts",
+"packages/junior/tests/component/config/chat-config.test.ts",
+"packages/junior/tests/component/services/context-compaction.test.ts",
+"packages/junior/tests/component/services/context-compaction-active-turn.test.ts",
+"packages/junior/tests/unit/services/provider-retry.test.ts",
+"packages/junior/tests/integration/api/gateway-providers.test.ts",
+"packages/junior/tests/integration/read-conversation-event.test.ts",
+"packages/junior/tests/integration/dashboard-reporting.test.ts",
+"packages/junior/tests/component/services/context-compaction-retained-messages.test.ts",
+"packages/junior-dashboard/tests/markdownExport.test.ts",
+"packages/junior/tests/unit/web/web-search.test.ts",
+"packages/junior/tests/integration/conversation-sql.test.ts",
+"packages/junior/tests/unit/api/conversation-events.test.ts",
+"packages/junior/tests/integration/slack/bot-image-hydration.test.ts",
+"packages/junior/tests/component/runtime/agent-run-error-path.test.ts",
+"packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts",
+"packages/junior/tests/integration/api/search.test.ts",
+"packages/junior/tests/integration/model-message-history.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-segments.test.ts",
+"packages/junior/tests/unit/repository-instructions.test.ts",
+"packages/junior-dashboard/tests/conversation-transcript.test.ts",
+"packages/junior/tests/component/plugins/plugin-tasks.test.ts",
+"packages/junior/tests/integration/local-agent-runner.test.ts",
+"packages/junior/tests/component/conversation-storage-sql.test.ts",
+"packages/junior/tests/component/conversations/metadata-task.test.ts",
+"packages/junior/tests/integration/api/conversations/event-list.test.ts",
+"packages/junior/tests/component/services/context-compaction-instruction-recovery.test.ts",
+"packages/junior/tests/integration/cache-warming-backfill.test.ts",
+"packages/junior/tests/integration/background-compaction-swap.test.ts",
+"packages/junior/tests/component/plugins/plugin-conversation-events.test.ts",
+"packages/junior/tests/component/task-execution/checkpoint.test.ts",
+"packages/junior/tests/integration/api/conversations/detail.test.ts",
+"packages/junior/tests/component/runtime/agent-run-provider-retry.test.ts",
+"packages/junior/tests/component/notifications/reply-notification-task.test.ts",
+"packages/junior/tests/component/runtime/agent-run-mcp-progressive-loading.test.ts",
+"packages/junior/tests/fixtures/dashboard-reporting.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 83,
+"n_paths": 83,
+"test_paths": [
+"packages/junior-dashboard/e2e/admin.spec.ts",
+"scripts/prompt-tokens.test.mjs",
+"packages/junior/tests/unit/app-model-config.test.ts",
+"packages/junior/tests/unit/core/turn/replies.test.ts",
+"packages/junior/tests/unit/core/model/failure.test.ts",
+"packages/junior/tests/unit/pi/client.test.ts",
+"packages/junior/tests/unit/chat/pi/agent-history.test.ts",
+"packages/junior/tests/component/core/model/client.test.ts",
+"packages/junior/tests/integration/api/cache-warming.test.ts",
+"packages/junior/tests/unit/agent/context-summary.test.ts",
+"packages/junior/tests/unit/services/turn-limit.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-breaker.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-telemetry.test.ts",
+"packages/junior/tests/integration/api/gateway-providers.test.ts",
+"packages/junior/tests/component/pi/gateway-request-timing.test.ts",
+"packages/junior/tests/unit/services/turn-failure-response.test.ts",
+"scripts/prompt-tokens-check.test.mjs",
+"packages/junior/tests/unit/chat/cache-warming-waiting.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-savings.test.ts",
+"packages/junior/tests/unit/web/web-search.test.ts",
+"packages/junior/tests/unit/chat/pi/gateway-routing-attributes.test.ts",
+"packages/junior/tests/unit/services/provider-retry.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-definitions.test.ts",
+"packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-idle-compaction.test.ts",
+"packages/junior/tests/component/config/chat-config.test.ts",
+"packages/junior/tests/unit/chat/pi/traced-stream.test.ts",
+"packages/junior/tests/unit/turn-result.test.ts",
+"packages/junior/tests/component/services/context-compaction-retained-messages.test.ts",
+"packages/junior/tests/integration/api/money-parity.test.ts",
+"packages/junior/tests/unit/instrumentation.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-segments.test.ts",
+"packages/junior-dashboard/tests/format.test.ts",
+"packages/junior/tests/integration/model-message-history.test.ts",
+"packages/junior/tests/component/core/turn/state.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-tool-wait.test.ts",
+"packages/junior/tests/unit/chat/cache-warming-model.test.ts",
+"packages/junior-dashboard/tests/telemetry-metrics.test.tsx",
+"packages/junior/tests/unit/core/prompt/assemble.test.ts",
+"packages/junior/tests/component/memory/storage.test.ts",
+"packages/junior/tests/integration/api/conversations/fork.test.ts",
+"packages/junior/tests/integration/cache-warming-backfill.test.ts",
+"packages/junior/tests/integration/background-compaction-events.test.ts",
+"packages/junior/tests/integration/slack/watched-message-behavior.test.ts",
+"packages/junior/tests/fixtures/anthropic-stream.ts",
+"packages/junior/tests/fixtures/cache-warming-idle.ts",
+"packages/junior/tests/fixtures/ai-emulator.ts",
+"packages/junior/tests/fixtures/ai-gateway.ts",
+"packages/junior/tests/fixtures/turn-engine.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"packages/junior/tests/unit/web/web-search.test.ts",
+"packages/junior/tests/unit/pi/client.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"packages/junior/tests/unit/web/web-search.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agetsentry%2Fjunior+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/junior-dashboard/e2e/admin.spec.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/e2e/admin.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/e2e/inbox/conversations-event-log.spec.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/e2e/inbox/conversations-event-log.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/pi/client.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/pi/client.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/app-model-config.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/app-model-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/live-model.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/live-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/agent/retry-usage.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/agent/retry-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/build/glob-to-regex.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/build/glob-to-regex.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/plugins/plugin-model.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/plugins/plugin-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/logging/with-span.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/logging/with-span.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/logging/sentry-context.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/logging/sentry-context.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/telemetry-metrics.test.tsx",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/telemetry-metrics.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/services/turn-limit.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/turn-limit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/transcriptContextEvent.test.tsx",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/transcriptContextEvent.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/dashboard-model-usage.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/dashboard-model-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/chat/pi/traced-stream.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/pi/traced-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/skills/skills.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/skills/skills.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/services/turn-failure-response.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/turn-failure-response.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-evals/tests/component/fixture-guardian.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-evals/tests/component/fixture-guardian.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/logging/serialize-gen-ai-attribute.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/logging/serialize-gen-ai-attribute.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/conversation-usage-breakdown.test.tsx",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/conversation-usage-breakdown.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/services/empty-output-continuation.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/empty-output-continuation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/web/image-generate.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/web/image-generate.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/chat/pi/conversation-events.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/pi/conversation-events.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/services/assistant-reply.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/assistant-reply.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/config/chat-config.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/config/chat-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/services/context-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/services/context-compaction.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/services/context-compaction-active-turn.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/services/context-compaction-active-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/services/provider-retry.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/provider-retry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/api/gateway-providers.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/gateway-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/read-conversation-event.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/read-conversation-event.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/dashboard-reporting.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/dashboard-reporting.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/services/context-compaction-retained-messages.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/services/context-compaction-retained-messages.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/markdownExport.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/markdownExport.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/web/web-search.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/web/web-search.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/conversation-sql.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/conversation-sql.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/api/conversation-events.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/api/conversation-events.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/slack/bot-image-hydration.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/slack/bot-image-hydration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/runtime/agent-run-error-path.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/runtime/agent-run-error-path.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/api/search.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/search.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/model-message-history.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/model-message-history.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/chat/cache-warming-segments.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-segments.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/unit/repository-instructions.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/repository-instructions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior-dashboard/tests/conversation-transcript.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/conversation-transcript.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/plugins/plugin-tasks.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/plugins/plugin-tasks.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/local-agent-runner.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/local-agent-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/conversation-storage-sql.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/conversation-storage-sql.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/conversations/metadata-task.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/conversations/metadata-task.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/api/conversations/event-list.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/conversations/event-list.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/services/context-compaction-instruction-recovery.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/services/context-compaction-instruction-recovery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/cache-warming-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/cache-warming-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/background-compaction-swap.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/background-compaction-swap.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/plugins/plugin-conversation-events.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/plugins/plugin-conversation-events.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/task-execution/checkpoint.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/task-execution/checkpoint.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/integration/api/conversations/detail.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/conversations/detail.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/runtime/agent-run-provider-retry.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/runtime/agent-run-provider-retry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/notifications/reply-notification-task.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/notifications/reply-notification-task.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/component/runtime/agent-run-mcp-progressive-loading.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/runtime/agent-run-mcp-progressive-loading.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/junior/tests/fixtures/dashboard-reporting.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/dashboard-reporting.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior-dashboard/e2e/admin.spec.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/e2e/admin.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/prompt-tokens.test.mjs",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/scripts/prompt-tokens.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/app-model-config.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/app-model-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/core/turn/replies.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/core/turn/replies.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/core/model/failure.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/core/model/failure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/pi/client.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/pi/client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/pi/agent-history.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/pi/agent-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/core/model/client.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/core/model/client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/api/cache-warming.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/cache-warming.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/agent/context-summary.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/agent/context-summary.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/services/turn-limit.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/turn-limit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-breaker.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-breaker.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-telemetry.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-telemetry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/api/gateway-providers.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/gateway-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/pi/gateway-request-timing.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/pi/gateway-request-timing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/services/turn-failure-response.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/turn-failure-response.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/prompt-tokens-check.test.mjs",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/scripts/prompt-tokens-check.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-waiting.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-waiting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-savings.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-savings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/web/web-search.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/web/web-search.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/pi/gateway-routing-attributes.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/pi/gateway-routing-attributes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/services/provider-retry.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/services/provider-retry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-definitions.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-definitions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-evals/tests/integration/eval-ai-gateway-dispatcher.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-idle-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-idle-compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/config/chat-config.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/config/chat-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/pi/traced-stream.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/pi/traced-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/turn-result.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/turn-result.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/services/context-compaction-retained-messages.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/services/context-compaction-retained-messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/api/money-parity.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/money-parity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/instrumentation.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/instrumentation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-segments.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-segments.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior-dashboard/tests/format.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/format.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/model-message-history.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/model-message-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/core/turn/state.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/core/turn/state.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-tool-wait.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-tool-wait.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/chat/cache-warming-model.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/chat/cache-warming-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior-dashboard/tests/telemetry-metrics.test.tsx",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior-dashboard/tests/telemetry-metrics.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/unit/core/prompt/assemble.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/core/prompt/assemble.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/component/memory/storage.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/component/memory/storage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/api/conversations/fork.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/api/conversations/fork.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/cache-warming-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/cache-warming-backfill.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/background-compaction-events.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/background-compaction-events.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/integration/slack/watched-message-behavior.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/integration/slack/watched-message-behavior.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/fixtures/anthropic-stream.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/anthropic-stream.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/fixtures/cache-warming-idle.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/cache-warming-idle.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/fixtures/ai-emulator.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/ai-emulator.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/fixtures/ai-gateway.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/ai-gateway.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/junior/tests/fixtures/turn-engine.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/fixtures/turn-engine.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/junior/tests/unit/web/web-search.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/web/web-search.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/junior/tests/unit/pi/client.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/pi/client.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/junior/tests/unit/web/web-search.test.ts",
+"url": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/packages/junior/tests/unit/web/web-search.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T09:20:32Z"
+}

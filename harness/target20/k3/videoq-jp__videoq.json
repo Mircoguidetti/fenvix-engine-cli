@@ -1,0 +1,747 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 246,
+"n_paths": 246,
+"test_paths": [
+"apps/api/test/llm.test.ts",
+"apps/api/test/schema.test.ts",
+"apps/api/test/embeddings.test.ts",
+"apps/api/test/helm-chart.test.ts",
+"apps/worker/tests/test_embeddings.py",
+"apps/api/test/chat-model-stream.test.ts",
+"apps/api/test/worker-embeddings.test.ts",
+"apps/api/test/workers/rag-agent.test.ts",
+"apps/api/test/node-llm-transport.test.ts",
+"apps/api/test/embedding-settings.test.ts",
+"apps/api/test/indexing-embeddings.test.ts",
+"apps/api/test/node-runtime.test.ts",
+"apps/worker/tests/test_search_evaluation.py",
+"apps/worker/tests/test_secrets_bootstrap.py",
+"apps/web/src/lib/__tests__/authConfig.test.ts",
+"apps/worker/tests/test_ai_client_lifecycle.py",
+"apps/api/test/highlight-selection.live.test.ts",
+"apps/worker/tests/test_transcription_whisper.py",
+"apps/worker/tests/test_local_whisper_integration.py",
+"scripts/gitops/test_update.py",
+"apps/api/test/evidence-mcp-production-runtime.test.ts",
+"apps/api/test/focus-frames.test.ts",
+"apps/web/src/__tests__/llms.test.ts",
+"scripts/onprem/test_k3s.py",
+"apps/api/test/worker-transcription.test.ts",
+"apps/api/test/chat-send.test.ts",
+"apps/api/test/visual-chunks.test.ts",
+"scripts/onprem/test_lifecycle.py",
+"scripts/onprem/test_videoq.py",
+"apps/api/test/embedding-store.integration.test.ts",
+"scripts/onprem/test_embedding_identity.py",
+"apps/api/test/inference-chart.test.ts",
+"apps/api/test/structured-answer.live.test.ts",
+"apps/api/test/conversation.test.ts",
+"apps/api/test/persistence/d1-cutover-config.test.ts",
+"apps/api/test/conversation-postgres.integration.test.ts",
+"apps/api/test/persistence/conversation.d1.integration.test.ts",
+"apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts",
+"apps/api/test/persistence/current-configuration.acceptance.test.ts",
+".github/scripts/embedding-migration-metrics.test.cjs",
+".github/scripts/aws-production-smoke.test.cjs",
+".github/scripts/check-vllm-scan.test.cjs",
+".github/scripts/cutover-internal-auth.test.cjs",
+".github/scripts/check-vllm-applicability.test.cjs",
+"apps/api/test/helpers/embedding-config.ts",
+"apps/api/test/docker-dev-environment.test.ts",
+"apps/api/test/embedding-live.integration.test.ts",
+"apps/api/test/local-inference.integration.test.ts",
+"apps/api/test/local-chat-model.test.ts",
+"apps/api/test/visual-inspection.test.ts",
+"apps/api/test/onprem-inference-fixture.test.ts",
+"apps/worker/tests/test_secrets_bootstrap_validation.py",
+"apps/api/test/persistence/search-evaluation-cli.test.ts",
+"apps/api/test/rag-visual.test.ts",
+"apps/inference/whisper/tests/test_server.py",
+"apps/api/test/rag-agent.test.ts",
+"infra/tests/persistence-isolation.tftest.hcl",
+"apps/api/test/focus-worker-contract.integration.test.ts",
+"apps/api/test/persistence/search-query-preparation.integration.test.ts",
+"apps/docs/scripts/check-public-content.test.mjs",
+"scripts/onprem/test_acceptance.py",
+"apps/api/test/rag-agent-selection.live.test.ts",
+"apps/api/test/restore-transcription-quota-migration.integration.test.ts",
+"apps/api/test/initial-scene-search.test.ts",
+"apps/api/test/mcp-http.postgres.integration.test.ts",
+"apps/api/test/persistence/worker-internal.d1.integration.test.ts",
+"apps/api/test/persistence/transcript-index.postgres.integration.test.ts",
+".github/scripts/d1-resource-deployment-config.test.cjs",
+".github/scripts/embedding-release-preflight.test.cjs",
+".github/scripts/test_moodle_cpu.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 195,
+"n_paths": 195,
+"test_paths": [
+"apps/api/test/langchain-migration.test.ts",
+"apps/api/test/video-update.integration.test.ts",
+"apps/api/test/persistence/checkpoint.memory.test.ts",
+"apps/api/test/workers-ai-embeddings.test.ts",
+"apps/api/test/persistence/d1-scene-preparation.test.ts",
+"apps/api/test/persistence/contracts/checkpoint.contract.ts",
+"apps/api/test/worker-embeddings.test.ts",
+"apps/api/test/indexing-embeddings.test.ts",
+"apps/api/test/persistence/checkpoint.postgres.integration.test.ts",
+"apps/api/test/persistence/scene-search.postgres.integration.test.ts",
+"apps/api/test/conversation.test.ts",
+"apps/api/test/helpers/embedding-lifecycle-probe.mjs",
+"apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts",
+"apps/api/test/node-llm-transport.test.ts",
+"apps/api/test/local-chat-model.test.ts",
+"apps/api/test/chat-send.test.ts",
+"apps/api/test/persistence/read-snapshot-search.postgres.integration.test.ts",
+"apps/api/test/persistence/video-mutation.postgres.integration.test.ts",
+"apps/api/test/persistence/transcript-index.postgres.integration.test.ts",
+"apps/api/test/workers-ai-transport.test.ts",
+"apps/api/test/persistence/d1-checkpoint-import.integration.test.ts",
+"apps/api/test/rag-course-info.integration.test.ts",
+"apps/api/test/search-planning-incident.replay.test.ts",
+"apps/api/test/local-inference.integration.test.ts",
+"apps/api/test/initial-scene-search.test.ts",
+"apps/api/test/rag-agent-selection.live.test.ts",
+"apps/api/test/architecture-boundaries.test.ts",
+"apps/api/test/persistence/d1-recovery-identity.integration.test.ts",
+"apps/api/test/video-upload-admission.integration.test.ts",
+"apps/api/test/persistence/d1-common-import.integration.test.ts",
+"apps/api/test/conversation-postgres.integration.test.ts",
+"apps/api/test/moodle-database-grants.integration.test.ts",
+"apps/api/test/persistence/conversation.d1.integration.test.ts",
+"apps/api/test/persistence/scene-search.d1.integration.test.ts",
+"apps/api/test/persistence/d1-vector-delivery.integration.test.ts",
+"apps/api/test/persistence/sqs-d1-recovery.remote.integration.test.ts",
+"apps/api/test/persistence/d1-auth-queue-recovery.integration.test.ts",
+"apps/api/test/persistence/worker-account-deletion.postgres.integration.test.ts",
+"apps/api/test/persistence/postgres-login-fence.integration.test.ts",
+"apps/api/test/persistence/scene-index-sync.d1.integration.test.ts",
+"apps/api/test/embedding-store.integration.test.ts",
+"apps/api/test/fixtures/study-removal.sql"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+langchain&per_page=100&page=2"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avideoq-jp%2Fvideoq+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/api/test/llm.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/llm.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/schema.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/schema.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/helm-chart.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/helm-chart.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_embeddings.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_embeddings.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/chat-model-stream.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/chat-model-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/worker-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/worker-embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/workers/rag-agent.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/workers/rag-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/node-llm-transport.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/node-llm-transport.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/embedding-settings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/embedding-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/indexing-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/indexing-embeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/node-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/node-runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_search_evaluation.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_search_evaluation.py"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_secrets_bootstrap.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_secrets_bootstrap.py"
+},
+{
+"term": "openai",
+"path": "apps/web/src/lib/__tests__/authConfig.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/web/src/lib/__tests__/authConfig.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_ai_client_lifecycle.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_ai_client_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/highlight-selection.live.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/highlight-selection.live.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_transcription_whisper.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_transcription_whisper.py"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_local_whisper_integration.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_local_whisper_integration.py"
+},
+{
+"term": "openai",
+"path": "scripts/gitops/test_update.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/gitops/test_update.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/evidence-mcp-production-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/evidence-mcp-production-runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/focus-frames.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/focus-frames.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/__tests__/llms.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/web/src/__tests__/llms.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/onprem/test_k3s.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/onprem/test_k3s.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/worker-transcription.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/worker-transcription.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/chat-send.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/chat-send.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/visual-chunks.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/visual-chunks.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/onprem/test_lifecycle.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/onprem/test_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "scripts/onprem/test_videoq.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/onprem/test_videoq.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/embedding-store.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/embedding-store.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/onprem/test_embedding_identity.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/onprem/test_embedding_identity.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/inference-chart.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/inference-chart.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/structured-answer.live.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/structured-answer.live.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/conversation.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/conversation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/d1-cutover-config.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-cutover-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/conversation-postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/conversation-postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/conversation.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/conversation.d1.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/current-configuration.acceptance.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/current-configuration.acceptance.test.ts"
+},
+{
+"term": "openai",
+"path": ".github/scripts/embedding-migration-metrics.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/embedding-migration-metrics.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/aws-production-smoke.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/aws-production-smoke.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/check-vllm-scan.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/check-vllm-scan.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/cutover-internal-auth.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/cutover-internal-auth.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/check-vllm-applicability.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/check-vllm-applicability.test.cjs"
+},
+{
+"term": "openai",
+"path": "apps/api/test/helpers/embedding-config.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/helpers/embedding-config.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/docker-dev-environment.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/docker-dev-environment.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/embedding-live.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/embedding-live.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/local-inference.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/local-inference.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/local-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/local-chat-model.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/visual-inspection.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/visual-inspection.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/onprem-inference-fixture.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/onprem-inference-fixture.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/tests/test_secrets_bootstrap_validation.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/worker/tests/test_secrets_bootstrap_validation.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/search-evaluation-cli.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/search-evaluation-cli.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/rag-visual.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/rag-visual.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/inference/whisper/tests/test_server.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/inference/whisper/tests/test_server.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/rag-agent.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/rag-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "infra/tests/persistence-isolation.tftest.hcl",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/infra/tests/persistence-isolation.tftest.hcl"
+},
+{
+"term": "openai",
+"path": "apps/api/test/focus-worker-contract.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/focus-worker-contract.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/search-query-preparation.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/search-query-preparation.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/docs/scripts/check-public-content.test.mjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/docs/scripts/check-public-content.test.mjs"
+},
+{
+"term": "openai",
+"path": "scripts/onprem/test_acceptance.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/scripts/onprem/test_acceptance.py"
+},
+{
+"term": "openai",
+"path": "apps/api/test/rag-agent-selection.live.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/rag-agent-selection.live.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/restore-transcription-quota-migration.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/restore-transcription-quota-migration.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/initial-scene-search.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/initial-scene-search.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/mcp-http.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/mcp-http.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/worker-internal.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/worker-internal.d1.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/persistence/transcript-index.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/transcript-index.postgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": ".github/scripts/d1-resource-deployment-config.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/d1-resource-deployment-config.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/embedding-release-preflight.test.cjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/embedding-release-preflight.test.cjs"
+},
+{
+"term": "openai",
+"path": ".github/scripts/test_moodle_cpu.py",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/.github/scripts/test_moodle_cpu.py"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/langchain-migration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/langchain-migration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/video-update.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/video-update.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/checkpoint.memory.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/checkpoint.memory.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/workers-ai-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/workers-ai-embeddings.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-scene-preparation.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-scene-preparation.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/contracts/checkpoint.contract.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/contracts/checkpoint.contract.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/worker-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/worker-embeddings.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/indexing-embeddings.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/indexing-embeddings.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/checkpoint.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/checkpoint.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/scene-search.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/scene-search.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/conversation.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/conversation.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/helpers/embedding-lifecycle-probe.mjs",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/helpers/embedding-lifecycle-probe.mjs"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/checkpoint-langgraph.d1.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/node-llm-transport.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/node-llm-transport.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/local-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/local-chat-model.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/chat-send.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/chat-send.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/read-snapshot-search.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/read-snapshot-search.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/video-mutation.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/video-mutation.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/transcript-index.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/transcript-index.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/workers-ai-transport.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/workers-ai-transport.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-checkpoint-import.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-checkpoint-import.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/rag-course-info.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/rag-course-info.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/search-planning-incident.replay.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/search-planning-incident.replay.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/local-inference.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/local-inference.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/initial-scene-search.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/initial-scene-search.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/rag-agent-selection.live.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/rag-agent-selection.live.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/architecture-boundaries.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/architecture-boundaries.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-recovery-identity.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-recovery-identity.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/video-upload-admission.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/video-upload-admission.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-common-import.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-common-import.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/conversation-postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/conversation-postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/moodle-database-grants.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/moodle-database-grants.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/conversation.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/conversation.d1.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/scene-search.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/scene-search.d1.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-vector-delivery.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-vector-delivery.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/sqs-d1-recovery.remote.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/sqs-d1-recovery.remote.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/d1-auth-queue-recovery.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/d1-auth-queue-recovery.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/worker-account-deletion.postgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/worker-account-deletion.postgres.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/postgres-login-fence.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/postgres-login-fence.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/persistence/scene-index-sync.d1.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/persistence/scene-index-sync.d1.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/embedding-store.integration.test.ts",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/embedding-store.integration.test.ts"
+},
+{
+"term": "langchain",
+"path": "apps/api/test/fixtures/study-removal.sql",
+"url": "https://raw.githubusercontent.com/videoq-jp/videoq/e94322937c079f7ec2e0e10e51358d0d6cd1d2fc/apps/api/test/fixtures/study-removal.sql"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T09:47:36Z"
+}

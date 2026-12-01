@@ -1,0 +1,1066 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+filename%3Astack-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 182,
+"n_paths": 182,
+"test_paths": [
+"e2e/workflows-settings.spec.ts",
+"word-addin/e2e/api-key-banner.spec.ts",
+"word-addin/e2e/chat.spec.ts",
+"e2e/connector-read-only.spec.ts",
+"e2e/legal-data-hunter.spec.ts",
+"desktop/src/local/environment.test.js",
+"backend/src/lib/mcp/resultCap.test.ts",
+"backend/src/lib/llm/aiSdk.fetch.test.ts",
+"frontend/src/app/lib/apiKeyState.test.ts",
+"packages/client/src/modelCatalog.test.ts",
+"frontend/src/app/lib/routerModels.test.ts",
+"backend/src/lib/mcp/approvalGuards.test.ts",
+"backend/src/lib/llm/cloudProviders.test.ts",
+"backend/src/lib/__tests__/registry.test.ts",
+"backend/src/lib/__tests__/llmModels.test.ts",
+"backend/src/lib/llm/providers.cloud.test.ts",
+"frontend/src/wordAddin/catalogParity.test.ts",
+"backend/src/lib/llm/providers.catalog.test.ts",
+"frontend/src/app/lib/modelAvailability.test.ts",
+"backend/src/lib/llm/providers.disabled.test.ts",
+"backend/src/lib/__tests__/routerModels.test.ts",
+"frontend/src/app/hooks/useModelApiKeys.test.tsx",
+"frontend/src/app/hooks/useSelectedModel.test.ts",
+"backend/src/lib/webSearch/__tests__/plan.test.ts",
+"backend/src/lib/__tests__/modelSelection.test.ts",
+"frontend/src/app/onboarding/models/page.test.tsx",
+"backend/src/lib/providerCredentials/store.test.ts",
+"backend/src/lib/llm/providerDeadlines.word.test.ts",
+"frontend/src/app/lib/cloudProviderSettings.test.ts",
+"backend/src/lib/__tests__/configuredModels.test.ts",
+"backend/src/lib/llm/__tests__/aiSdk.test.ts",
+"backend/src/lib/llm/providers.dataRetention.test.ts",
+"frontend/src/wordAddin/composerAvailability.test.ts",
+"frontend/src/app/(pages)/settings/byok/page.test.tsx",
+"backend/src/lib/providerCredentials/store.orgs.test.ts",
+"frontend/src/app/(pages)/settings/models/page.test.tsx",
+"backend/src/lib/llm/providerBoundaries.envelopes.test.ts",
+"backend/src/lib/mcp/servers.test.ts",
+"backend/src/modules/user/__tests__/user.webSearch.test.ts",
+"frontend/src/app/components/settings/WebSearchSection.test.tsx",
+"frontend/src/app/components/playbooks/playbookModelOptions.test.ts",
+"backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts",
+"backend/src/lib/llm/apiKeyErrors.test.ts",
+"backend/src/modules/orgs/__tests__/orgs.preferences.test.ts",
+"backend/src/lib/__tests__/openrouter.test.ts",
+"frontend/src/app/(pages)/settings/models/page.organization.test.tsx",
+"backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"frontend/src/app/components/settings/WebSearchSection.organization.test.tsx",
+"frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx",
+"backend/src/modules/user/__tests__/userRouterModels.test.ts",
+"frontend/src/app/lib/settingsSearch.test.ts",
+"backend/src/lib/llm/providers.byok.test.ts",
+"backend/src/modules/models/__tests__/models.test.ts",
+"backend/src/modules/user/__tests__/user.chatSelection.test.ts",
+"backend/src/modules/chat/engine/__tests__/connectorApprovals.test.ts",
+"backend/src/lib/observability/sentry.transport.test.ts",
+"backend/src/lib/llm/providerErrors.test.ts",
+"frontend/src/app/components/assistant/ModelToggle.render.test.tsx",
+"frontend/src/app/lib/mikeApi.test.ts",
+"frontend/src/app/contexts/UserProfileContext.test.tsx",
+"backend/src/lib/__tests__/orgPreferences.test.ts",
+"backend/src/modules/user/__tests__/user.settings.test.ts",
+"backend/src/__tests__/integration/orgs.routes.test.ts",
+"backend/src/lib/llm/aiSdk.toolErrors.test.ts",
+"backend/src/modules/chat/engine/__tests__/mcpLegalSources.test.ts",
+"backend/src/__tests__/integration/user.routes.test.ts",
+"frontend/src/app/components/settings/ApiKeyField.test.tsx",
+"frontend/src/app/lib/assistantTurnStream.test.ts",
+"backend/src/modules/playbooks/__tests__/playbookConfiguration.test.ts",
+"frontend/src/app/components/settings/RouterSettingsSection.test.tsx",
+"backend/src/__tests__/integration/chat.routes.test.ts",
+"backend/src/lib/observability/sentryPrivacy.test.ts",
+"frontend/src/app/(pages)/settings/features/page.organization.test.tsx",
+"backend/src/modules/memory/__tests__/memory.curator.test.ts",
+"frontend/src/app/components/tabular/NewTRModal.test.tsx",
+"frontend/src/app/(pages)/tabular-reviews/page.create.test.tsx",
+"backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts",
+"backend/src/__tests__/integration/tabular.routes.test.ts",
+"backend/src/modules/chat/engine/__tests__/workspaceBoundaries.test.ts",
+"backend/src/__tests__/integration/projectChat.routes.test.ts",
+"frontend/src/app/components/assistant/ChatInput.modelSelection.test.tsx",
+"frontend/src/app/components/assistant/AssistantMessage.timeline.test.tsx",
+"frontend/src/app/components/tabular/TabularReviewView.details.test.tsx",
+"backend/src/modules/source-documents/sourceDocuments.legalDataHunter.test.ts",
+"frontend/src/app/components/tabular/TabularReviewView.generation.test.tsx",
+"backend/src/lib/llm/__tests__/mockLanguageModel.ts",
+"backend/src/modules/chat/engine/tools/scriptToolSetupFails.test.ts",
+"backend/src/modules/chat/engine/tools/scriptToolUnavailable.test.ts",
+"backend/src/modules/chat/engine/tools/scriptToolCounts.test.ts",
+"backend/src/lib/llm/aiSdk.followUp.test.ts",
+"backend/src/modules/chat/engine/__tests__/scriptToolDispatcher.test.ts",
+"backend/src/lib/llm/toolInputValidation.test.ts",
+"backend/src/modules/chat/engine/tools/scriptTool.test.ts",
+"frontend/src/app/(pages)/settings/connectors/page.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 108,
+"n_paths": 108,
+"test_paths": [
+"e2e/workflows-settings.spec.ts",
+"packages/ui/src/ModelToggleUI.test.tsx",
+"backend/src/lib/llm/apiKeyErrors.test.ts",
+"packages/client/src/modelCatalog.test.ts",
+"backend/src/lib/llm/aiSdk.followUp.test.ts",
+"backend/src/lib/__tests__/llmModels.test.ts",
+"backend/src/lib/llm/__tests__/aiSdk.test.ts",
+"backend/src/lib/llm/providers.cloud.test.ts",
+"backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"backend/src/lib/llm/aiSdk.test.ts",
+"frontend/src/wordAddin/catalogParity.test.ts",
+"backend/src/lib/llm/providers.byok.test.ts",
+"frontend/src/app/lib/modelAvailability.test.ts",
+"backend/src/lib/llm/aiSdk.bedrockCache.test.ts",
+"backend/src/lib/llm/providers.disabled.test.ts",
+"backend/src/lib/__tests__/routerModels.test.ts",
+"backend/src/lib/llm/providers.webSearch.test.ts",
+"backend/src/lib/__tests__/modelSelection.test.ts",
+"frontend/src/wordAddin/wordChatTerminalError.test.ts",
+"backend/src/lib/llm/providers.catalog.test.ts",
+"frontend/src/app/components/settings/ApiKeyField.test.tsx",
+"backend/src/lib/__tests__/routerModels.orgs.test.ts",
+"frontend/src/app/components/playbooks/playbookModelOptions.test.ts",
+"frontend/src/app/components/settings/ApiKeyField.recovery.test.tsx",
+"backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts",
+"frontend/src/app/hooks/useSelectedModel.test.ts",
+"backend/src/__tests__/integration/chatProviderRejected.routes.test.ts",
+"backend/src/lib/llm/providerErrors.test.ts",
+"backend/src/lib/__tests__/openrouter.test.ts",
+"frontend/src/app/lib/settingsSearch.test.ts",
+"frontend/src/wordAddin/composerAvailability.test.ts",
+"backend/src/lib/providerCredentials/store.test.ts",
+"frontend/src/app/components/settings/RouterSettingsSection.test.tsx",
+"backend/src/lib/llm/aiSdk.toolErrors.test.ts",
+"frontend/src/app/components/settings/WebSearchSection.test.tsx",
+"frontend/src/app/components/assistant/ModelToggle.render.test.tsx",
+"backend/src/lib/extraction/__tests__/isolated.test.ts",
+"backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts",
+"backend/src/lib/providerCredentials/store.orgs.test.ts",
+"backend/src/modules/playbooks/__tests__/playbooks.test.ts",
+"backend/src/modules/models/__tests__/models.test.ts",
+"backend/src/workers/__tests__/extraction.transport.test.ts",
+"backend/src/modules/user/__tests__/userRouterModels.test.ts",
+"backend/src/lib/llm/providers.dataRetention.test.ts",
+"backend/src/modules/chat/engine/__tests__/streamingHistory.test.ts",
+"backend/src/modules/tabular/__tests__/tabular.extractionJobs.test.ts",
+"backend/src/lib/observability/sentryPrivacy.test.ts",
+"backend/src/__tests__/integration/orgs.routes.test.ts",
+"backend/src/__tests__/integration/user.routes.test.ts",
+"frontend/src/app/components/tabular/TRChatPanel.test.tsx",
+"backend/src/workers/__tests__/extractionWorker.test.ts",
+"backend/src/modules/tabular/__tests__/tabular.generateStream.envelopes.test.ts",
+"backend/src/__tests__/integration/chat.routes.test.ts",
+"frontend/src/app/components/tabular/TabularReviewView.details.test.tsx",
+"frontend/src/app/components/tabular/TRChatPanel.errorFrame.test.tsx",
+"backend/src/__tests__/integration/tabular.routes.test.ts",
+"frontend/src/app/components/assistant/ChatView.actions.test.tsx",
+"backend/src/modules/tabular/__tests__/tabular.generateStream.test.ts",
+"frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 24,
+"n_paths": 24,
+"test_paths": [
+"backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"backend/src/lib/llm/aiSdk.bedrockCache.test.ts",
+"backend/src/lib/llm/aiSdk.fetch.test.ts",
+"backend/src/lib/llm/providerDeadlines.word.test.ts",
+"backend/src/lib/llm/__tests__/mockLanguageModel.ts",
+"backend/src/lib/llm/aiSdk.followUp.test.ts",
+"backend/src/lib/llm/providers.cloud.test.ts",
+"backend/src/lib/llm/providers.byok.test.ts",
+"backend/src/lib/llm/providerErrors.test.ts",
+"backend/src/lib/llm/providerBoundaries.envelopes.test.ts",
+"backend/src/lib/observability/sentryPrivacy.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"backend/src/lib/log.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-legal-products%2Fmike+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "e2e/workflows-settings.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/e2e/workflows-settings.spec.ts"
+},
+{
+"term": "openai",
+"path": "word-addin/e2e/api-key-banner.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/word-addin/e2e/api-key-banner.spec.ts"
+},
+{
+"term": "openai",
+"path": "word-addin/e2e/chat.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/word-addin/e2e/chat.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/connector-read-only.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/e2e/connector-read-only.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/legal-data-hunter.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/e2e/legal-data-hunter.spec.ts"
+},
+{
+"term": "openai",
+"path": "desktop/src/local/environment.test.js",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/desktop/src/local/environment.test.js"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/mcp/resultCap.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/mcp/resultCap.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/aiSdk.fetch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.fetch.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/apiKeyState.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/apiKeyState.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/client/src/modelCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/packages/client/src/modelCatalog.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/routerModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/routerModels.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/mcp/approvalGuards.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/mcp/approvalGuards.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/cloudProviders.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/cloudProviders.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/registry.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/registry.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/llmModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/llmModels.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providers.cloud.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.cloud.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/wordAddin/catalogParity.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/wordAddin/catalogParity.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providers.catalog.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/modelAvailability.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/modelAvailability.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providers.disabled.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.disabled.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/routerModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/routerModels.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/hooks/useModelApiKeys.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/hooks/useModelApiKeys.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/hooks/useSelectedModel.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/hooks/useSelectedModel.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/webSearch/__tests__/plan.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/webSearch/__tests__/plan.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/modelSelection.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/modelSelection.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/onboarding/models/page.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/onboarding/models/page.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/providerCredentials/store.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/providerCredentials/store.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providerDeadlines.word.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerDeadlines.word.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/cloudProviderSettings.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/cloudProviderSettings.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/configuredModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/configuredModels.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/__tests__/aiSdk.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/__tests__/aiSdk.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providers.dataRetention.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.dataRetention.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/wordAddin/composerAvailability.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/wordAddin/composerAvailability.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/settings/byok/page.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/settings/byok/page.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/providerCredentials/store.orgs.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/providerCredentials/store.orgs.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/settings/models/page.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/settings/models/page.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providerBoundaries.envelopes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerBoundaries.envelopes.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/mcp/servers.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/mcp/servers.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/user/__tests__/user.webSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/user/__tests__/user.webSearch.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/settings/WebSearchSection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/WebSearchSection.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/playbooks/playbookModelOptions.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/playbooks/playbookModelOptions.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/apiKeyErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/apiKeyErrors.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/orgs/__tests__/orgs.preferences.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/orgs/__tests__/orgs.preferences.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/openrouter.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/settings/models/page.organization.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/settings/models/page.organization.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.webSearch.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/settings/WebSearchSection.organization.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/WebSearchSection.organization.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/user/__tests__/userRouterModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/user/__tests__/userRouterModels.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/settingsSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/settingsSearch.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providers.byok.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.byok.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/models/__tests__/models.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/models/__tests__/models.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/user/__tests__/user.chatSelection.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/user/__tests__/user.chatSelection.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/__tests__/connectorApprovals.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/connectorApprovals.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/observability/sentry.transport.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/observability/sentry.transport.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/providerErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerErrors.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/assistant/ModelToggle.render.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/assistant/ModelToggle.render.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/mikeApi.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/mikeApi.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/contexts/UserProfileContext.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/contexts/UserProfileContext.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/__tests__/orgPreferences.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/orgPreferences.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/user/__tests__/user.settings.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/user/__tests__/user.settings.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/__tests__/integration/orgs.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/orgs.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/aiSdk.toolErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.toolErrors.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/__tests__/mcpLegalSources.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/mcpLegalSources.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/__tests__/integration/user.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/user.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/settings/ApiKeyField.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/ApiKeyField.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/lib/assistantTurnStream.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/assistantTurnStream.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/playbooks/__tests__/playbookConfiguration.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/playbooks/__tests__/playbookConfiguration.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/settings/RouterSettingsSection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/RouterSettingsSection.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/__tests__/integration/chat.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/chat.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/observability/sentryPrivacy.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/observability/sentryPrivacy.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/settings/features/page.organization.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/settings/features/page.organization.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/memory/__tests__/memory.curator.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/memory/__tests__/memory.curator.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/tabular/NewTRModal.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/NewTRModal.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/tabular-reviews/page.create.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/tabular-reviews/page.create.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/__tests__/integration/tabular.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/tabular.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/__tests__/workspaceBoundaries.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/workspaceBoundaries.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/__tests__/integration/projectChat.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/projectChat.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/assistant/ChatInput.modelSelection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/assistant/ChatInput.modelSelection.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/assistant/AssistantMessage.timeline.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/assistant/AssistantMessage.timeline.test.tsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/tabular/TabularReviewView.details.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/TabularReviewView.details.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/source-documents/sourceDocuments.legalDataHunter.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/source-documents/sourceDocuments.legalDataHunter.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/components/tabular/TabularReviewView.generation.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/TabularReviewView.generation.test.tsx"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/__tests__/mockLanguageModel.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/__tests__/mockLanguageModel.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/tools/scriptToolSetupFails.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/tools/scriptToolSetupFails.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/tools/scriptToolUnavailable.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/tools/scriptToolUnavailable.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/tools/scriptToolCounts.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/tools/scriptToolCounts.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/aiSdk.followUp.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.followUp.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/__tests__/scriptToolDispatcher.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/scriptToolDispatcher.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/lib/llm/toolInputValidation.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/toolInputValidation.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/src/modules/chat/engine/tools/scriptTool.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/tools/scriptTool.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/app/(pages)/settings/connectors/page.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/(pages)/settings/connectors/page.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "e2e/workflows-settings.spec.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/e2e/workflows-settings.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ui/src/ModelToggleUI.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/packages/ui/src/ModelToggleUI.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/apiKeyErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/apiKeyErrors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/client/src/modelCatalog.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/packages/client/src/modelCatalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/aiSdk.followUp.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.followUp.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/__tests__/llmModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/llmModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/__tests__/aiSdk.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/__tests__/aiSdk.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.cloud.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.cloud.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.webSearch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/aiSdk.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/wordAddin/catalogParity.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/wordAddin/catalogParity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.byok.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.byok.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/lib/modelAvailability.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/modelAvailability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/aiSdk.bedrockCache.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.bedrockCache.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.disabled.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.disabled.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/__tests__/routerModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/routerModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.webSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.webSearch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/__tests__/modelSelection.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/modelSelection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/wordAddin/wordChatTerminalError.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/wordAddin/wordChatTerminalError.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.catalog.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/settings/ApiKeyField.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/ApiKeyField.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/__tests__/routerModels.orgs.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/routerModels.orgs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/playbooks/playbookModelOptions.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/playbooks/playbookModelOptions.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/settings/ApiKeyField.recovery.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/ApiKeyField.recovery.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/tabular/__tests__/tabular.modelSelection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/hooks/useSelectedModel.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/hooks/useSelectedModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/__tests__/integration/chatProviderRejected.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/chatProviderRejected.routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providerErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerErrors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/__tests__/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/__tests__/openrouter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/lib/settingsSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/lib/settingsSearch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/wordAddin/composerAvailability.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/wordAddin/composerAvailability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/providerCredentials/store.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/providerCredentials/store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/settings/RouterSettingsSection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/RouterSettingsSection.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/aiSdk.toolErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.toolErrors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/settings/WebSearchSection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/settings/WebSearchSection.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/assistant/ModelToggle.render.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/assistant/ModelToggle.render.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/extraction/__tests__/isolated.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/extraction/__tests__/isolated.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/priorTurnReplay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/providerCredentials/store.orgs.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/providerCredentials/store.orgs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/playbooks/__tests__/playbooks.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/playbooks/__tests__/playbooks.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/models/__tests__/models.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/models/__tests__/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/workers/__tests__/extraction.transport.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/workers/__tests__/extraction.transport.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/user/__tests__/userRouterModels.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/user/__tests__/userRouterModels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/llm/providers.dataRetention.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.dataRetention.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/chat/engine/__tests__/streamingHistory.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/chat/engine/__tests__/streamingHistory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/tabular/__tests__/tabular.extractionJobs.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/tabular/__tests__/tabular.extractionJobs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/lib/observability/sentryPrivacy.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/observability/sentryPrivacy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/__tests__/integration/orgs.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/orgs.routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/__tests__/integration/user.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/user.routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/tabular/TRChatPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/TRChatPanel.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/workers/__tests__/extractionWorker.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/workers/__tests__/extractionWorker.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/tabular/__tests__/tabular.generateStream.envelopes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/tabular/__tests__/tabular.generateStream.envelopes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/src/__tests__/integration/chat.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/chat.routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/tabular/TabularReviewView.details.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/TabularReviewView.details.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/tabular/TRChatPanel.errorFrame.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/tabular/TRChatPanel.errorFrame.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/__tests__/integration/tabular.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/__tests__/integration/tabular.routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/assistant/ChatView.actions.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/assistant/ChatView.actions.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "backend/src/modules/tabular/__tests__/tabular.generateStream.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/modules/tabular/__tests__/tabular.generateStream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/frontend/src/app/components/organizations/OrganizationProviderKeys.test.tsx"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/aiSdk.webSearch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.webSearch.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/aiSdk.bedrockCache.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.bedrockCache.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/aiSdk.fetch.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.fetch.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/providerDeadlines.word.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerDeadlines.word.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/__tests__/mockLanguageModel.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/__tests__/mockLanguageModel.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/aiSdk.followUp.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/aiSdk.followUp.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/providers.cloud.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.cloud.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/providers.byok.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providers.byok.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/providerErrors.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerErrors.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/llm/providerBoundaries.envelopes.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/llm/providerBoundaries.envelopes.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "backend/src/lib/observability/sentryPrivacy.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/observability/sentryPrivacy.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "backend/src/lib/log.test.ts",
+"url": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/backend/src/lib/log.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T09:11:51Z"
+}

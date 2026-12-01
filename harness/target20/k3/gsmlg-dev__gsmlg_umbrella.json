@@ -1,0 +1,102 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 10,
+"n_paths": 10,
+"test_paths": [
+"apps/gsmlg/test/gsmlg/api_providers_test.exs",
+"apps/gsmlg/test/support/fixtures/api_provider_fixtures.ex",
+"apps/gsmlg_admin_web/test/gsmlg/admin_web/aws_management_removal_test.exs",
+"apps/proxy_rules/test/gsmlg/proxy_rules/local_domain_batch_test.exs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [
+"apps/gsmlg/test/gsmlg/translation/claude_provider_test.exs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agsmlg-dev%2Fgsmlg_umbrella+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/gsmlg/test/gsmlg/api_providers_test.exs",
+"url": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/apps/gsmlg/test/gsmlg/api_providers_test.exs"
+},
+{
+"term": "openai",
+"path": "apps/gsmlg/test/support/fixtures/api_provider_fixtures.ex",
+"url": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/apps/gsmlg/test/support/fixtures/api_provider_fixtures.ex"
+},
+{
+"term": "openai",
+"path": "apps/gsmlg_admin_web/test/gsmlg/admin_web/aws_management_removal_test.exs",
+"url": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/apps/gsmlg_admin_web/test/gsmlg/admin_web/aws_management_removal_test.exs"
+},
+{
+"term": "openai",
+"path": "apps/proxy_rules/test/gsmlg/proxy_rules/local_domain_batch_test.exs",
+"url": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/apps/proxy_rules/test/gsmlg/proxy_rules/local_domain_batch_test.exs"
+},
+{
+"term": "anthropic",
+"path": "apps/gsmlg/test/gsmlg/translation/claude_provider_test.exs",
+"url": "https://raw.githubusercontent.com/gsmlg-dev/gsmlg_umbrella/1627660e1d695790b2bf7038d1e50bf6a7b78139/apps/gsmlg/test/gsmlg/translation/claude_provider_test.exs"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T10:03:32Z"
+}

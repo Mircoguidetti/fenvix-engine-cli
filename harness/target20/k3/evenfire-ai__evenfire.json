@@ -1,0 +1,1762 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+filename%3Aci-public.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 451,
+"n_paths": 451,
+"test_paths": [
+"control-ui/e2e/qa-recorder-llm-model-lifecycle.spec.ts",
+"control-ui/e2e/plugin-workload-sdk-operator-journey.spec.ts",
+"mcp-host/src/llm/__tests__/openai.classifyError.test.ts",
+"control-ui/lib/__tests__/llm.test.ts",
+"control-api/test/llmProviders.test.ts",
+"packages/llm-providers/index.test.cjs",
+"scripts/tests/test-minikube-host-model.sh",
+"control-ui/lib/__tests__/llmPolicy.test.ts",
+"mcp-host/src/llm/__tests__/registry.test.ts",
+"mcp-host/src/__tests__/providers/zai.test.ts",
+"control-api/test/services.usageEvents.test.ts",
+"mcp-host/src/workflow/failoverProvider.test.ts",
+"mcp-host/src/llm/__tests__/sdkErrorFixtures.ts",
+"control-ui/lib/__tests__/llmProjection.test.ts",
+"grok-llm-proxy/test/grokUpstreamHeaders.test.ts",
+"tests/e2e/benchmark/setup/configure-benchmark.sh",
+"mcp-host/src/agent/__tests__/agentToolEnv.test.ts",
+"control-ui/lib/__tests__/llmAllowedModels.test.ts",
+"mcp-host/src/llm/__tests__/providerCleanup.test.ts",
+"control-ui/components/__tests__/HostsPage.test.tsx",
+"mcp-host/src/llm/failover/__tests__/policy.test.ts",
+"mcp-host/src/config/configStore.fallbackSlots.test.ts",
+"mcp-host/src/llm/__tests__/makeProvider.throws.test.ts",
+"mcp-host/src/llm/__tests__/providerEnv.hostEnv.test.ts",
+"mcp-host/src/llm/__tests__/imageInputTransport.test.ts",
+"control-ui/components/__tests__/ScopeSelector.test.tsx",
+"workflow-recipes/src/mcp/server.pluginSdkBroker.test.ts",
+"mcp-host/src/__tests__/integration/errorFlow.test.ts",
+"control-ui/components/__tests__/LlmPolicyEditor.test.tsx",
+"control-ui/components/__tests__/TokenBudgetTable.test.tsx",
+"control-ui/components/__tests__/LlmProviderConfig.test.tsx",
+"control-ui/components/__tests__/LlmDiscoveryPanel.test.tsx",
+"mcp-host/src/workflow/workflowService.gating.test.ts",
+"mcp-host/src/pluginWorkloadSdk/bootstrapIdentity.test.ts",
+"control-api/test/hostSpecValidation.grokSubscription.test.ts",
+"control-ui/components/__tests__/RegistryInstallPage.test.tsx",
+"control-ui/components/__tests__/CreateSecretPage.llm.test.tsx",
+"mcp-host/src/pluginWorkloadSdk/bootstrapServer.test.ts",
+"workflow-recipes/tests/unit/workflow/httpMcpHostClient.test.ts",
+"control-ui/lib/__tests__/pluginWorkloadSdkModels.test.ts",
+"workflow-recipes/tests/unit/workflow/modelConfigDIWiring.test.ts",
+"mcp-host/src/__tests__/integration/contextBreakdownEndToEnd.test.ts",
+"mcp-host/src/internalTools/gfs.test.ts",
+"mcp-host/src/workflow/__tests__/workflowServiceUsageReporting.test.ts",
+"tests/e2e/playwright/helpers/approved-tools-subscription.ts",
+"workflow-recipes/tests/smoke/workflow/stage2.configureModel.smoke.test.ts",
+"mcp-host/src/llm/__tests__/promptCache.test.ts",
+"control-api/test/db.listGrantsReferencingModel.realPostgres.integration.test.ts",
+"control-api/test/services.usageProjection.test.ts",
+"mcp-host/src/usage/usageReporter.test.ts",
+"codex-llm-proxy/test/originPolicy.test.ts",
+"control-api/test/services.llmAllowedModels.test.ts",
+"mcp-host/src/core/tools/__tests__/shell.test.ts",
+"tests/e2e/playwright/control-ui/codex-subscription-host-workflow.spec.ts",
+"workflow-recipes/src/workflow/sdkRuntime.test.ts",
+"control-ui/components/__tests__/HostDetailsPage.conflict.test.tsx",
+"workflow-recipes/tests/unit/workflow/modelConfigHandler.test.ts",
+"tests/e2e/fixtures/image-capabilities/provider.mjs",
+"control-ui/components/__tests__/HostDetailsPage.rateLimit.test.tsx",
+"control-ui/components/__tests__/SecretsTable.test.tsx",
+"workflow-recipes/tests/unit/workflow/sdkRuntime.test.ts",
+"mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsVisualLimits.test.ts",
+"control-api/test/services.pluginWorkloadSdkSpend.properties.test.ts",
+"mcp-host/src/internalTools/gfsManagedImage.test.ts",
+"workflow-recipes/src/reconciler/pluginWorkloadSdkValidator.test.ts",
+"workflow-recipes/src/reconciler/mcpDelegation.test.ts",
+"control-ui/lib/__tests__/recipeValidator.test.ts",
+"workflow-recipes/src/workflow/codexExecutionProjection.test.ts",
+"mcp-host/src/core/tools/__tests__/workflowTools.test.ts",
+"mcp-host/src/agent/__tests__/attachmentRead.integration.test.ts",
+"control-api/test/db.realPostgresMigration.integration.test.ts",
+"control-api/test/db.pluginWorkloadSdkRuntimeContract.realPostgres.integration.test.ts",
+"mcp-host/src/core/orchestration/__tests__/nativeToolPresentation.integration.test.ts",
+"workflow-recipes/tests/unit/workflow/podFactory.mcpHostRuntimeEnvVars.test.ts",
+"control-api/test/services.pluginWorkloadSdkFinalization.realPostgres.integration.test.ts",
+"workflow-recipes/src/workflow/pluginWorkloadSdkProvisioner.imageDrift.test.ts",
+"workflow-recipes/tests/unit/workflow/workflowReconcilerBifurcation.test.ts",
+"desktop-app/test/e2e-playwright/workflow-custom-coordinator-sdk-happy-path.test.ts",
+"mcp-host/test/image-runtime-smoke.cjs",
+"control-ui/test/fixtures/__tests__/secretSummary.contract.test.ts",
+"mcp-host/src/llm/__tests__/openaiCompatible.classifyError.test.ts",
+"tests/e2e/fixtures/README.md",
+"control-ui/lib/__tests__/budgets.test.ts",
+"mcp-host/src/llm/__tests__/bailian.test.ts",
+"mcp-host/src/core/__tests__/errors.test.ts",
+"control-api/test/services.budgets.test.ts",
+"control-api/test/services.llmPrices.test.ts",
+"control-api/test/routes.adminLlmPrices.test.ts",
+"mcp-host/src/llm/__tests__/makeProviderR6.test.ts",
+"control-ui/lib/__tests__/llmModelUnpriced.test.ts",
+"tests/e2e/fixtures/image-capabilities/sdk.test.mjs",
+"control-ui/components/__tests__/HostTable.test.tsx",
+"tests/e2e/benchmark/benchmark.test.ts",
+"mcp-host/src/config/__tests__/modelResolution.test.ts",
+"control-ui/components/__tests__/LlmModelForm.test.tsx",
+"mcp-host/src/agent/__tests__/incomingDelivery.test.ts",
+"mcp-host/src/llm/failover/__tests__/engine.test.ts",
+"control-ui/components/__tests__/LlmPriceTable.test.tsx",
+"mcp-host/src/workflow/__tests__/configureHandler.test.ts",
+"control-ui/components/__tests__/LlmModelsSurface.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+openai&per_page=100&page=5"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 137,
+"n_paths": 137,
+"test_paths": [
+"control-ui/e2e/qa-recorder-secret-recipe.spec.ts",
+"control-ui/e2e/gke-workflow-mythos.spec.ts",
+"mcp-host/src/core/tokenizer/__tests__/anthropicTokenCounter.test.ts",
+"mcp-host/src/llm/__tests__/sdkErrorFixtures.ts",
+"mcp-host/src/visualInput/requestPolicy.test.ts",
+"mcp-host/src/visualInput/deliveryLimits.test.ts",
+"control-api/test/services.modelsDevClient.test.ts",
+"control-api/test/db.llmAllowedModelsMigration.test.ts",
+"control-ui/components/__tests__/FilterSelect.test.tsx",
+"control-api/test/services.llmCatalogSync.guard.test.ts",
+"mcp-host/src/llm/__tests__/claude.classifyError.test.ts",
+"desktop-app/ui/src/constants/__tests__/attachments.test.ts",
+"mcp-host/src/llm/__tests__/gfsAttemptProfile.test.ts",
+"workflow-recipes/src/reconciler/workloadEgressPolicy.test.ts",
+"control-ui/app/secrets/llm/[name]/edit/__tests__/page.test.tsx",
+"mcp-host/src/llm/__tests__/modelNotAvailable.observable.test.ts",
+"control-ui/lib/__tests__/llmPolicy.test.ts",
+"control-ui/components/__tests__/LlmModelTable.test.tsx",
+"workflow-recipes/src/reconciler/externalEgressAccumulator.test.ts",
+"workflow-recipes/src/reconciler/fqdnResolver.test.ts",
+"control-ui/components/__tests__/LlmPolicyEditor.test.tsx",
+"control-ui/components/__tests__/LlmPriceTable.test.tsx",
+"control-api/test/helpers/modelsDevFixtures.ts",
+"desktop-app/ui/src/hooks/domain/__tests__/sessionTokensMapping.test.tsx",
+"control-ui/components/__tests__/LlmCredentialFields.test.tsx",
+"control-api/test/services.budgets.test.ts",
+"control-api/test/services.llmCatalogSync.invariants.test.ts",
+"control-api/test/routes.recipeSecrets.ownership.test.ts",
+"control-ui/lib/__tests__/llmModelsApi.test.ts",
+"control-api/test/routes.adminLlmModels.test.ts",
+"control-ui/components/__tests__/LlmProviderConfig.test.tsx",
+"control-api/test/routes.budgetsCheck.test.ts",
+"mcp-host/src/agent/__tests__/budgetCheck.test.ts",
+"control-ui/components/__tests__/LlmDiscoveryPanel.test.tsx",
+"mcp-host/src/budget/budgetClient.test.ts",
+"tests/e2e/mcp-host/telegram-e2e.test.ts",
+"mcp-host/src/llm/__tests__/promptCache.test.ts",
+"mcp-host/src/llm/__tests__/claudeToolImageWire.test.ts",
+"control-ui/components/__tests__/HostTable.test.tsx",
+"workflow-recipes/src/k8sClient.test.ts",
+"mcp-host/src/server/__tests__/wireProjections.test.ts",
+"mcp-host/src/session/__tests__/budgetCheck.test.ts",
+"control-api/test/routes.adminLlmPrices.test.ts",
+"control-api/test/services.llmAllowedModels.test.ts",
+"control-api/test/routes.adminAttention.test.ts",
+"control-api/test/services.llmCatalogSync.test.ts",
+"control-api/test/services.llmAllowedModelsConfigMap.test.ts",
+"mcp-host/src/llm/__tests__/imageInputTransport.test.ts",
+"control-api/test/routes.adminLlmModelsImpact.test.ts",
+"mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsProjection.test.ts",
+"mcp-host/src/llm/__tests__/providerEnv.hostEnv.test.ts",
+"control-api/test/services.workflowRecipeLimits.test.ts",
+"control-ui/components/__tests__/TokenBudgetErrorToasts.test.tsx",
+"control-api/test/routes.hostSpecValidation.test.ts",
+"control-ui/components/__tests__/HostWizard.test.tsx",
+"mcp-host/src/llm/__tests__/claude.singleTurn.test.ts",
+"mcp-host/src/agent/__tests__/taskExecutor.test.ts",
+"mcp-host/src/llm/drivers/__tests__/bedrockConverse.test.ts",
+"control-ui/components/__tests__/SecretsTable.test.tsx",
+"control-ui/components/__tests__/LlmModelEditImpactGate.test.tsx",
+"packages/workflow-runtime-core/tests/unit/injection.test.ts",
+"control-api/test/services.pluginWorkloadSdkDb.test.ts",
+"mcp-host/src/core/tools/__tests__/workflowTools.test.ts",
+"mcp-host/src/__tests__/integration/contextBreakdownEndToEnd.test.ts",
+"tests/e2e/fixtures/image-capabilities/provider.test.mjs",
+"mcp-host/src/internalTools/gfsImageInput.integration.test.ts",
+"control-api/test/services.llmCatalogSync.properties.test.ts",
+"mcp-host/src/core/adapters/__tests__/llmPortAdapter.test.ts",
+"mcp-host/src/pluginWorkloadSdk/promptBridge/runtime-http.test.ts",
+"mcp-host/src/workflow/__tests__/internalTools.schemaPortability.test.ts",
+"control-ui/components/__tests__/LlmModelsCatalogAttention.test.tsx",
+"mcp-host/src/workflow/__tests__/workflowServiceBudgetCheck.test.ts",
+"control-ui/components/__tests__/HostDetailsPage.conflict.test.tsx",
+"mcp-host/src/core/orchestration/__tests__/toolUseLoop.test.ts",
+"mcp-host/src/workflow/__tests__/workflowService.security.test.ts",
+"mcp-host/src/core/adapters/__tests__/llmImageCompatibility.test.ts",
+"control-api/test/services.llmCatalogSync.realPostgres.integration.test.ts",
+"desktop-app/ui/src/hooks/domain/__tests__/useAgentChatController.test.tsx",
+"desktop-app/ui/src/hooks/domain/__tests__/useAgentChatController.pendingModel.test.tsx",
+"desktop-app/ui/src/hooks/domain/__tests__/sendAgentMessage.characterization.test.tsx",
+"desktop-app/ui/src/contexts/AgentTaskTrackerContext/__tests__/taskTracker.test.ts",
+"desktop-app/ui/src/hooks/domain/__tests__/sessionStateRecovery.characterization.test.tsx",
+"mcp-host/src/core/conversation/persistence/__tests__/sqliteConversationStore.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"desktop-app/test/e2e-playwright/workflow-competitive-intel-happy-path.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aevenfire-ai%2Fevenfire+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "control-ui/e2e/qa-recorder-llm-model-lifecycle.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/e2e/qa-recorder-llm-model-lifecycle.spec.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/e2e/plugin-workload-sdk-operator-journey.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/e2e/plugin-workload-sdk-operator-journey.spec.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/openai.classifyError.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/openai.classifyError.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llm.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llm.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/llmProviders.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/llmProviders.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-providers/index.test.cjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/packages/llm-providers/index.test.cjs"
+},
+{
+"term": "openai",
+"path": "scripts/tests/test-minikube-host-model.sh",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/scripts/tests/test-minikube-host-model.sh"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llmPolicy.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llmPolicy.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/registry.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/registry.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/providers/zai.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/providers/zai.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.usageEvents.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.usageEvents.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/failoverProvider.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/failoverProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/sdkErrorFixtures.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/sdkErrorFixtures.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llmProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llmProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "grok-llm-proxy/test/grokUpstreamHeaders.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/grok-llm-proxy/test/grokUpstreamHeaders.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/benchmark/setup/configure-benchmark.sh",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/benchmark/setup/configure-benchmark.sh"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/agentToolEnv.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/agentToolEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llmAllowedModels.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llmAllowedModels.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/providerCleanup.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/providerCleanup.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostsPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/failover/__tests__/policy.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/failover/__tests__/policy.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/config/configStore.fallbackSlots.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/config/configStore.fallbackSlots.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/makeProvider.throws.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/makeProvider.throws.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/providerEnv.hostEnv.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/providerEnv.hostEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/imageInputTransport.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/imageInputTransport.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/ScopeSelector.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/ScopeSelector.test.tsx"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/mcp/server.pluginSdkBroker.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/mcp/server.pluginSdkBroker.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/integration/errorFlow.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/integration/errorFlow.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmPolicyEditor.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmPolicyEditor.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/TokenBudgetTable.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/TokenBudgetTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmProviderConfig.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmProviderConfig.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmDiscoveryPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmDiscoveryPanel.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/workflowService.gating.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/workflowService.gating.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/bootstrapIdentity.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/bootstrapIdentity.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/hostSpecValidation.grokSubscription.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/hostSpecValidation.grokSubscription.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/RegistryInstallPage.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/RegistryInstallPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/CreateSecretPage.llm.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/CreateSecretPage.llm.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/bootstrapServer.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/bootstrapServer.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/httpMcpHostClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/httpMcpHostClient.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/pluginWorkloadSdkModels.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/pluginWorkloadSdkModels.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/modelConfigDIWiring.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/modelConfigDIWiring.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/integration/contextBreakdownEndToEnd.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/integration/contextBreakdownEndToEnd.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/internalTools/gfs.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/internalTools/gfs.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/workflowServiceUsageReporting.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/workflowServiceUsageReporting.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/playwright/helpers/approved-tools-subscription.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/playwright/helpers/approved-tools-subscription.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/smoke/workflow/stage2.configureModel.smoke.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/smoke/workflow/stage2.configureModel.smoke.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/promptCache.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/promptCache.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/db.listGrantsReferencingModel.realPostgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/db.listGrantsReferencingModel.realPostgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.usageProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.usageProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/usage/usageReporter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/usage/usageReporter.test.ts"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/originPolicy.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/originPolicy.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.llmAllowedModels.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.llmAllowedModels.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tools/__tests__/shell.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tools/__tests__/shell.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/playwright/control-ui/codex-subscription-host-workflow.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/playwright/control-ui/codex-subscription-host-workflow.spec.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/sdkRuntime.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/sdkRuntime.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostDetailsPage.conflict.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostDetailsPage.conflict.test.tsx"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/modelConfigHandler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/modelConfigHandler.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/image-capabilities/provider.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/image-capabilities/provider.mjs"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostDetailsPage.rateLimit.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostDetailsPage.rateLimit.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/SecretsTable.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/SecretsTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/sdkRuntime.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/sdkRuntime.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsVisualLimits.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsVisualLimits.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkSpend.properties.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkSpend.properties.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/internalTools/gfsManagedImage.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/internalTools/gfsManagedImage.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/reconciler/pluginWorkloadSdkValidator.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/reconciler/pluginWorkloadSdkValidator.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/reconciler/mcpDelegation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/reconciler/mcpDelegation.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/recipeValidator.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/recipeValidator.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/codexExecutionProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/codexExecutionProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tools/__tests__/workflowTools.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tools/__tests__/workflowTools.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/attachmentRead.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/attachmentRead.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/db.realPostgresMigration.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/db.realPostgresMigration.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/db.pluginWorkloadSdkRuntimeContract.realPostgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/db.pluginWorkloadSdkRuntimeContract.realPostgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/orchestration/__tests__/nativeToolPresentation.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/orchestration/__tests__/nativeToolPresentation.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/podFactory.mcpHostRuntimeEnvVars.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/podFactory.mcpHostRuntimeEnvVars.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkFinalization.realPostgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkFinalization.realPostgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/pluginWorkloadSdkProvisioner.imageDrift.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/pluginWorkloadSdkProvisioner.imageDrift.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/workflowReconcilerBifurcation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/workflowReconcilerBifurcation.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/workflow-custom-coordinator-sdk-happy-path.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/workflow-custom-coordinator-sdk-happy-path.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/test/image-runtime-smoke.cjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/test/image-runtime-smoke.cjs"
+},
+{
+"term": "openai",
+"path": "control-ui/test/fixtures/__tests__/secretSummary.contract.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/test/fixtures/__tests__/secretSummary.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/openaiCompatible.classifyError.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/openaiCompatible.classifyError.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/README.md",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/README.md"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/budgets.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/budgets.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/bailian.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/bailian.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/__tests__/errors.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/__tests__/errors.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.budgets.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.budgets.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.llmPrices.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.llmPrices.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.adminLlmPrices.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.adminLlmPrices.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/makeProviderR6.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/makeProviderR6.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llmModelUnpriced.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llmModelUnpriced.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/image-capabilities/sdk.test.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/image-capabilities/sdk.test.mjs"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostTable.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/e2e/benchmark/benchmark.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/benchmark/benchmark.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/config/__tests__/modelResolution.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/config/__tests__/modelResolution.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmModelForm.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmModelForm.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/incomingDelivery.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/incomingDelivery.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/failover/__tests__/engine.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/failover/__tests__/engine.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmPriceTable.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmPriceTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/configureHandler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/configureHandler.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmModelsSurface.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmModelsSurface.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/capabilities/getCapabilitiesTool.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/capabilities/getCapabilitiesTool.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/nodeRuntimeCompatibility.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/nodeRuntimeCompatibility.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/hostSpecValidation.limits.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/hostSpecValidation.limits.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/app/secrets/llm/[name]/edit/__tests__/page.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/app/secrets/llm/[name]/edit/__tests__/page.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/config/configStore.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/config/configStore.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/TokenBudgetErrorToasts.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/TokenBudgetErrorToasts.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tokenizer/__tests__/createTokenCounter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tokenizer/__tests__/createTokenCounter.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachine.imageSelection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachine.imageSelection.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/k8sSecretReaderImpl.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/k8sSecretReaderImpl.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/preExecutorTerminalReporter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/preExecutorTerminalReporter.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/benchmark/helpers.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/benchmark/helpers.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/imageInputWiring.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/imageInputWiring.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.modelsDevClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.modelsDevClient.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/cronApproval.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/cronApproval.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkCredentialTicket.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkCredentialTicket.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflow-runtime-core/tests/unit/injection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/packages/workflow-runtime-core/tests/unit/injection.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/visualInput/requestPolicy.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/visualInput/requestPolicy.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.secrets.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.secrets.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmPortAdapter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmPortAdapter.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/ui/src/components/agents/__tests__/FallbackBadge.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/ui/src/components/agents/__tests__/FallbackBadge.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/image-capabilities/README.md",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/image-capabilities/README.md"
+},
+{
+"term": "openai",
+"path": "desktop-app/ui/src/hooks/domain/__tests__/sessionTokensMapping.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/ui/src/hooks/domain/__tests__/sessionTokensMapping.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-api/test/crd.llmProviderEnums.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/crd.llmProviderEnums.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/modelConfigHandler.fallback.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/modelConfigHandler.fallback.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/modelConfigHandler.security.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/modelConfigHandler.security.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/promptBridge/credentialBrokerClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/promptBridge/credentialBrokerClient.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.adminBudgets.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.adminBudgets.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/ui/src/constants/__tests__/attachments.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/ui/src/constants/__tests__/attachments.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/mcp-host/native-tools.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/mcp-host/native-tools.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.hostSpecValidation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.hostSpecValidation.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/playwright/control-ui/hosts.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/playwright/control-ui/hosts.spec.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/modelConfigHandler.pluginSdkBroker.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/modelConfigHandler.pluginSdkBroker.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/approval.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/approval.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/messageHandler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/messageHandler.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachine.progress.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachine.progress.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.usageEvents.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.usageEvents.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmPortAdapter.imageInput.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmPortAdapter.imageInput.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/mcp-host/software-creation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/mcp-host/software-creation.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmModelsCatalogAttention.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmModelsCatalogAttention.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/workflow/workflowRouter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/workflow/workflowRouter.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkDb.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkDb.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.adminPluginWorkloadSdk.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.adminPluginWorkloadSdk.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostDetailsPage.identity.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostDetailsPage.identity.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/workflowServiceBudgetCheck.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/workflowServiceBudgetCheck.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkAuthorizer.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkAuthorizer.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/session/__tests__/budgetCheck.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/session/__tests__/budgetCheck.test.ts"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/releaseAtAcceptance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/releaseAtAcceptance.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tokenizer/__tests__/openaiTokenCounter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tokenizer/__tests__/openaiTokenCounter.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/main.persistFailureExit.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/main.persistFailureExit.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/taskExecutor.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/taskExecutor.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/statelessCronManageGate.wiring.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/statelessCronManageGate.wiring.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.modelAllowlistTolerance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.modelAllowlistTolerance.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.secretService.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.secretService.test.ts"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/approvedToolsUpstream.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/approvedToolsUpstream.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/childRecipeFactory.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/childRecipeFactory.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/GovernedSessionReplay.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/GovernedSessionReplay.test.tsx"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/workflowReconciler.codexScopeProvenance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/workflowReconciler.codexScopeProvenance.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/guardrails/hooks/__tests__/hookProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/guardrails/hooks/__tests__/hookProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/image-capabilities/provider.test.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/image-capabilities/provider.test.mjs"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostDetailsPage.connectors.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostDetailsPage.connectors.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.admin.grokSubscription.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.admin.grokSubscription.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/attachmentRead.sqlite.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/attachmentRead.sqlite.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/pluginWorkloadSdkSandboxUi.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/pluginWorkloadSdkSandboxUi.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/reasoning/__tests__/reasoningPort.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/reasoning/__tests__/reasoningPort.test.ts"
+},
+{
+"term": "openai",
+"path": "host-context-controller/src/networkPolicyReconciler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/host-context-controller/src/networkPolicyReconciler.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/conversation/persistence/__tests__/crossPodRestart.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/conversation/persistence/__tests__/crossPodRestart.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/toolRegistryAdapter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/toolRegistryAdapter.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.llmProviderAttemptAuthorizer.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.llmProviderAttemptAuthorizer.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/fileReference.turnContext.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/fileReference.turnContext.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "host-context-controller/src/hostReconciler.codexScopeProvenance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/host-context-controller/src/hostReconciler.codexScopeProvenance.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/failover/__tests__/subscriptionAdmission.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/failover/__tests__/subscriptionAdmission.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/zai.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/zai.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/config/allowlistCheck.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/config/allowlistCheck.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/budgetErrors.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/budgetErrors.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/config/configStoreReload.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/config/configStoreReload.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/visualInput/deliveryLimits.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/visualInput/deliveryLimits.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/budgetCheck.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/budgetCheck.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/subscriptionGrantIdentity.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/subscriptionGrantIdentity.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/server/index.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/server/index.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.hostModelReferences.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.hostModelReferences.test.ts"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/chatgptUpstreamHeaders.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/chatgptUpstreamHeaders.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/image-capabilities/entrypoint.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/image-capabilities/entrypoint.mjs"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/singlePathAgent.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/singlePathAgent.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/taskModelResolver.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/taskModelResolver.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/workflowRecipeSecretRefs.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/workflowRecipeSecretRefs.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachineSwitchover.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachineSwitchover.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/failoverLlmPort.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/failoverLlmPort.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/attachmentContextWindow.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/attachmentContextWindow.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/modelNotAvailable.observable.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/modelNotAvailable.observable.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.budgetsCheck.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.budgetsCheck.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmCredentialFields.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmCredentialFields.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/coreEventBridge.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/coreEventBridge.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmPortAdapter.gfsProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/mock-secrets-server/index.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/mock-secrets-server/index.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/workflowService.security.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/workflowService.security.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/callerRootBinding.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/callerRootBinding.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/lib/__tests__/llmModelsApi.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/lib/__tests__/llmModelsApi.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachineCancel.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachineCancel.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/queue/__tests__/messageQueue.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/queue/__tests__/messageQueue.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/pluginWorkloadSdkPolicyReview.realPostgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/pluginWorkloadSdkPolicyReview.realPostgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/codex-subscription/approved-tools-oauth/provider.test.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/codex-subscription/approved-tools-oauth/provider.test.mjs"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/orchestration/__tests__/loopInjectedProviderProjection.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/orchestration/__tests__/loopInjectedProviderProjection.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.recipeCodexGrantIdentity.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.recipeCodexGrantIdentity.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/internalTools.schemaPortability.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/internalTools.schemaPortability.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.hostEnv.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.hostEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/attachmentRead.failover.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/attachmentRead.failover.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/hostSpecValidation.codexSubscription.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/hostSpecValidation.codexSubscription.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/k8sClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/k8sClient.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/e2e/hostile-workflowrecipe.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/e2e/hostile-workflowrecipe.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/tests/test-codex-subscription-t0.sh",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/scripts/tests/test-codex-subscription-t0.sh"
+},
+{
+"term": "openai",
+"path": "tests/e2e/mcp-host/desktop-tools-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/mcp-host/desktop-tools-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/HostWizard.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/HostWizard.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/progress/__tests__/reporterSubscribe.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/progress/__tests__/reporterSubscribe.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/server/__tests__/wireProjections.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/server/__tests__/wireProjections.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/ironclaw/resume-with-expired-spillover.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/ironclaw/resume-with-expired-spillover.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/incomingAdmission.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/incomingAdmission.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/promptBridge/handler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/promptBridge/handler.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.recipeGrantTransition.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.recipeGrantTransition.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/promptBridge/runtime-http.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/promptBridge/runtime-http.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/messageHandler.duplicate.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/messageHandler.duplicate.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/cancelConversationRelease.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/cancelConversationRelease.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.admin.codexSubscription.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.admin.codexSubscription.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.adminRecipes.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.adminRecipes.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/ironclaw/resume-across-pod-restart.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/ironclaw/resume-across-pod-restart.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/codexRecipeVerdict.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/codexRecipeVerdict.test.ts"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/server.security.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/server.security.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/custom-workflow-coordinator/index.js",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/custom-workflow-coordinator/index.js"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/ironclaw/spillover-end-to-end.golden.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/ironclaw/spillover-end-to-end.golden.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/safety/__tests__/safety.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/safety/__tests__/safety.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/conversation/persistence/__tests__/modelSelections.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/conversation/persistence/__tests__/modelSelections.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/extensions/__tests__/approvalFlow.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/extensions/__tests__/approvalFlow.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.pluginWorkloadSdkFinalization.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.pluginWorkloadSdkFinalization.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/claude.singleTurn.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/claude.singleTurn.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/integration/channel-reader-via-api.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/integration/channel-reader-via-api.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/runtimePlan.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/runtimePlan.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/workflowReconciler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/workflowReconciler.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/PluginWorkloadSdkPage.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/PluginWorkloadSdkPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "grok-llm-proxy/test/grokTransport.conformance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/grok-llm-proxy/test/grokTransport.conformance.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/llm-provider-attempt-contract/index.test.cjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/packages/llm-provider-attempt-contract/index.test.cjs"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmCatalogFormsGrokGate.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmCatalogFormsGrokGate.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/CodexSubscriptionHub.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/CodexSubscriptionHub.test.tsx"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.llmProviderAttemptRedemption.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.llmProviderAttemptRedemption.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/conversation/__tests__/conversation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/conversation/__tests__/conversation.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.governedSessionReplayRepository.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.governedSessionReplayRepository.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/attachmentRead.approvalBudget.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/attachmentRead.approvalBudget.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.mcp-host.llmProviderAttempts.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.mcp-host.llmProviderAttempts.test.ts"
+},
+{
+"term": "openai",
+"path": "host-context-controller/src/hostReconciler.grokHostRuntime.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/host-context-controller/src/hostReconciler.grokHostRuntime.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/sdk-client-notification/sdkWorkloadFixture.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/sdk-client-notification/sdkWorkloadFixture.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/src/workflow/workflowReconciler.grokWrcFlag.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/src/workflow/workflowReconciler.grokWrcFlag.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/pr849-controlled-parity.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/pr849-controlled-parity.spec.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/helpers/imageCapabilityEvidence.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/helpers/imageCapabilityEvidence.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/pluginWorkloadSdkGrantUpdateNotify.realPostgres.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/pluginWorkloadSdkGrantUpdateNotify.realPostgres.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/promptBridge/controlApiClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/promptBridge/controlApiClient.test.ts"
+},
+{
+"term": "openai",
+"path": "desktop-app/test/e2e-playwright/plugin-workload-sdk-codex-fallback.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/desktop-app/test/e2e-playwright/plugin-workload-sdk-codex-fallback.spec.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/pluginWorkloadSdk/promptBridge/llmBridge.failover.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/pluginWorkloadSdk/promptBridge/llmBridge.failover.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/codex-subscription/codex-target-eligibility.json",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/codex-subscription/codex-target-eligibility.json"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/restEndpoints.functional.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/restEndpoints.functional.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/codex-subscription/sanitized-upstream-contract.json",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/codex-subscription/sanitized-upstream-contract.json"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/conversation/persistence/__tests__/sqliteConversationStore.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/conversation/persistence/__tests__/sqliteConversationStore.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/mcp/__tests__/managerCleanup.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/mcp/__tests__/managerCleanup.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tokenizer/__tests__/heuristic.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tokenizer/__tests__/heuristic.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/test/fixtures/contextResource.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/test/fixtures/contextResource.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/test/fixtures/guardrailProducer.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/test/fixtures/guardrailProducer.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/fixtures/remoteOAuthDiscovery.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/fixtures/remoteOAuthDiscovery.ts"
+},
+{
+"term": "openai",
+"path": "grok-llm-proxy/test/fixtures/grokModelsCatalog.sanitized.json",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/grok-llm-proxy/test/fixtures/grokModelsCatalog.sanitized.json"
+},
+{
+"term": "openai",
+"path": "control-ui/e2e/qa-recorder-admin-rate-limit-recovery.spec.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/e2e/qa-recorder-admin-rate-limit-recovery.spec.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/openai.singleTurn.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/openai.singleTurn.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/imageInput.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/imageInput.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/services.chatgptAccountId.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/services.chatgptAccountId.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/gfsAttemptProfile.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/gfsAttemptProfile.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/FilterSelect.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/FilterSelect.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/__tests__/claudeToolImageWire.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/__tests__/claudeToolImageWire.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachineFailure.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachineFailure.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/llm/drivers/__tests__/driversLazyBuild.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/llm/drivers/__tests__/driversLazyBuild.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/manualCompactContextWindow.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/manualCompactContextWindow.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/LlmModelTable.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/LlmModelTable.test.tsx"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/sourceMessageForResume.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/sourceMessageForResume.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/budget/budgetClient.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/budget/budgetClient.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmPortAdapterDiagnostics.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmPortAdapterDiagnostics.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/codex-subscription/approved-tools-oauth/provider.mjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/fixtures/codex-subscription/approved-tools-oauth/provider.mjs"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/workflow/__tests__/executeHandler.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/workflow/__tests__/executeHandler.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/internalTools/gfsImageInput.integration.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/internalTools/gfsImageInput.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/mcp-host/telegram-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/mcp-host/telegram-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/messageHandler.failure.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/messageHandler.failure.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tokenizer/__tests__/bpeEstimate.failure.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tokenizer/__tests__/bpeEstimate.failure.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.mcp-host.llmProviderAttempts.attestation.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.mcp-host.llmProviderAttempts.attestation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/codex-catalog-projection/index.test.cjs",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/packages/codex-catalog-projection/index.test.cjs"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/__tests__/ironclaw/resume-with-alive-spillover.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/__tests__/ironclaw/resume-with-alive-spillover.test.ts"
+},
+{
+"term": "openai",
+"path": "workflow-recipes/tests/unit/workflow/podFactory.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/workflow-recipes/tests/unit/workflow/podFactory.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/cancelSubscriber.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/cancelSubscriber.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.mcp-host.plugin-workload-sdk.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.mcp-host.plugin-workload-sdk.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/adapters/__tests__/llmImageCompatibility.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/adapters/__tests__/llmImageCompatibility.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/concurrentExecution.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/concurrentExecution.test.ts"
+},
+{
+"term": "openai",
+"path": "control-api/test/routes.admin.codexSubscription.hostWrite.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-api/test/routes.admin.codexSubscription.hostWrite.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/agent/__tests__/stateMachineLifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/agent/__tests__/stateMachineLifecycle.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/core/tokenizer/__tests__/openaiTokenCounter.failure.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/core/tokenizer/__tests__/openaiTokenCounter.failure.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/e2e/integration/codex-subscription-contract-freeze.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/tests/e2e/integration/codex-subscription-contract-freeze.test.ts"
+},
+{
+"term": "openai",
+"path": "mcp-host/src/progress/__tests__/sseProgressReporter.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/mcp-host/src/progress/__tests__/sseProgressReporter.test.ts"
+},
+{
+"term": "openai",
+"path": "control-ui/components/__tests__/RecipeEditor.test.tsx",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/control-ui/components/__tests__/RecipeEditor.test.tsx"
+},
+{
+"term": "openai",
+"path": "codex-llm-proxy/test/codexTransport.conformance.test.ts",
+"url": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/codex-llm-proxy/test/codexTransport.conformance.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T09:19:46Z"
+}
