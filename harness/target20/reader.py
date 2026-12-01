@@ -366,6 +366,9 @@ def mode_b(c, e, route):
     out["k3"] = e["k3"] if e.get("k3") else k3_check(c, e, route)  # e["k3"]: same check run by k3session.py
     cat = "K3" if out["k3"].get("k3") == "K3" else (e["base_category"] if out["k3"].get("k3") == "no" else "unknown")
     out["category"] = cat
+    if e.get("c10_drop"):  # Amendment N1 item 9d: dropped by the serial-today filter, only the K3 check is read
+        out["runs"] = {"skipped": e.get("c10_reason") or "N1: runs parallel today (C10)"}
+        return out
     run_for = e.get("run_for")
     if run_for is not None and cat not in run_for and cat != "unknown":
         out["runs"] = {"skipped": f"category {cat} has stopped counting"}

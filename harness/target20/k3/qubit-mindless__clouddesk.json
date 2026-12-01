@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [
+"backend/tests/test_health.py",
+"backend/tests/test_assistant.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aqubit-mindless%2Fclouddesk+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "backend/tests/test_health.py",
+"url": "https://raw.githubusercontent.com/qubit-mindless/clouddesk/08616cf65c6366df783555bd633ded01af679a67/backend/tests/test_health.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_assistant.py",
+"url": "https://raw.githubusercontent.com/qubit-mindless/clouddesk/08616cf65c6366df783555bd633ded01af679a67/backend/tests/test_assistant.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T08:46:40Z"
+}

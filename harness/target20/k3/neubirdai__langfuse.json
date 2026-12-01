@@ -1,0 +1,1150 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+filename%3Apipeline.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 442,
+"n_paths": 442,
+"test_paths": [
+"worker/src/__tests__/chatml/framework-traces/openai-agents-2025-09-30.trace.json",
+"worker/src/features/experiments/utils.test.ts",
+"worker/src/__tests__/chatml/adapters/aisdk.test.ts",
+"scripts/model-price-audit/prepare-metadata.test.mjs",
+"packages/shared/src/server/llm/mediaMessages.test.ts",
+"packages/shared/src/server/llm/ai-sdk/messages.test.ts",
+"packages/shared/src/in-app-agent/server/modelProvider.test.ts",
+"packages/shared/src/server/llm/ai-sdk/requestShape.test.ts",
+"worker/src/__tests__/evalService.test.ts",
+"web/src/__tests__/server/topics-setup.servertest.ts",
+"worker/src/queues/__tests__/otelFlueMapping.test.ts",
+"web/src/__tests__/server/llm-connections-api.servertest.ts",
+"worker/src/__tests__/traceDispatch.test.ts",
+"worker/src/__tests__/otelReplay.integration.test.ts",
+"web/src/__tests__/server/mcp-tools-read.servertest.ts",
+"worker/src/features/topics/processTopicsExecution.test.ts",
+"worker/src/queues/__tests__/otelToObservationForEval.test.ts",
+"worker/src/services/IngestionService/tests/calculateTokenCost.unit.test.ts",
+"worker/src/__tests__/chatml/framework-traces/koog-2025-08-26.trace.json",
+"worker/src/__tests__/chatml/framework-traces/beeai-2025-08-01.trace.json",
+"worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-12-04.trace.json",
+"worker/src/__tests__/chatml/adapters/openai.test.ts",
+"packages/shared/src/utils/normalized-io/conventions/providers/openai/openai.test.ts",
+"worker/src/__tests__/secureLlmFetch.test.ts",
+"ai-gateway/tests/observability.rs",
+"packages/shared/src/server/llm/promptToolConfig.test.ts",
+"worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"packages/shared/src/server/services/blockEvaluators.test.ts",
+"ai-gateway/tests/lifecycle.rs",
+"web/src/__tests__/server/organization-llm-api-key.servertest.ts",
+"web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts",
+"worker/src/__tests__/chatml/integration.test.ts",
+"packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts",
+"web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts",
+"web/src/__tests__/server/topics-trpc-access.servertest.ts",
+"packages/shared/src/server/repositories/observations_converters.test.ts",
+"worker/src/features/experiments/__tests__/scheduleExperimentEvals.test.ts",
+"worker/src/__tests__/llm-base-url-validation.test.ts",
+"packages/shared/src/server/otel/OtelIngestionProcessor.modelParameters.test.ts",
+"web/src/__tests__/server/evaluator-v2-repository.servertest.ts",
+"worker/src/__tests__/chatml/framework-traces/download_traces.js",
+"web/src/__tests__/server/unit/topics.servertest.ts",
+"web/src/__tests__/server/unit/evaluator-v2-test-evaluator.servertest.ts",
+"worker/src/__tests__/chatml/adapters/microsoft-agent.test.ts",
+"worker/src/queues/__tests__/coreDataS3ExportQueue.test.ts",
+"web/src/__tests__/server/ai-gateway-user-bound-api-keys.servertest.ts",
+"packages/shared/src/server/evals/decisionModelEvaluatorExecution.test.ts",
+"worker/src/services/IngestionService/tests/IngestionService.integration.test.ts",
+"worker/src/__tests__/chatml/framework-traces/vercel-aisdk-2025-11-17.trace.json",
+"worker/src/__tests__/chatml/framework-traces/pydantic-ai-2025-06-06.trace.json",
+"worker/src/__tests__/chatml/framework-traces/llamaindex-2025-06-05.trace.json",
+"worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.trace.json",
+"web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts",
+"packages/shared/src/server/auth/apiKeys.test.ts",
+"web/src/__tests__/server/dashboard-v1-v2-consistency.servertest.ts",
+"packages/shared/src/server/llm/ai-sdk/providers/openai.test.ts",
+"packages/shared/src/server/llm/openai/openAIDecisionModelClient.test.ts",
+"packages/shared/src/server/llm/testModelCall.test.ts",
+"worker/src/__tests__/evalService.filtering.test.ts",
+"worker/src/features/in-app-agent/runtime/promptCache.test.ts",
+"worker/src/__tests__/chatml/adapters/semantic-kernel.test.ts",
+"web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts",
+"web/src/__tests__/server/unit/chat-completion-handler.servertest.ts",
+"packages/shared/src/server/topics/text.test.ts",
+"web/src/__tests__/server/organization-llm-connections-api.servertest.ts",
+"worker/src/__tests__/llmConnections.test.ts",
+"worker/src/features/evaluation/__tests__/evalExecutionDeps.test.ts",
+"worker/src/__tests__/chatml/adapters/gemini.test.ts",
+"worker/src/__tests__/extractToolsBackend.test.ts",
+"web/src/__tests__/server/llm-api-key.servertest.ts",
+"web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts",
+"worker/src/features/evaluation/observationEval/__tests__/fixtures.ts",
+"web/src/__tests__/server/unit/evaluator-preflight.servertest.ts",
+"web/src/__tests__/server/evaluators-public-api.servertest.ts",
+"web/src/__tests__/server/mcp-tools-write.servertest.ts",
+"web/src/__tests__/server/evaluator-v2-service.servertest.ts",
+"worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts",
+"web/src/__tests__/server/ai-gateway-control-plane.servertest.ts",
+"worker/src/features/in-app-agent/runtime/human-in-the-loop.test.ts",
+"worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.chatml.json",
+"worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json",
+"worker/src/__tests__/chatml/framework-traces/langgraph-python-2025-08-22.trace.json",
+"worker/src/__tests__/chatml/framework-traces/microsoft-agent-2025-12-17.trace.json",
+"scripts/model-price-audit/discard-edits-without-model-changes.test.mjs",
+"worker/src/features/in-app-agent/runtime/tools.openaiSchema.test.ts",
+"worker/src/__tests__/network.ts",
+"packages/shared/src/server/llm/llmText.test.ts",
+"worker/src/__tests__/experimentsService.test.ts",
+"worker/src/scripts/upsertDefaultModelPrices.test.ts",
+"packages/shared/src/server/topics/model-config.test.ts",
+"packages/shared/src/server/outbound-url/noProxy.test.ts",
+"web/src/__tests__/server/unit/evaluator-input.servertest.ts",
+"packages/shared/src/server/llm/ai-sdk/providers/azure.test.ts",
+"web/src/__tests__/server/unit/gatewayResolveCache.servertest.ts",
+"worker/src/queues/__tests__/otelConversionFailureLogging.test.ts",
+"scripts/model-price-audit/audit-output-contract.test.mjs",
+"web/src/features/traces/fns/timeline/__tests__/timelineV2.fixtures.ts",
+".agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs",
+"packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts",
+"worker/src/features/topics/models.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+openai&per_page=100&page=5"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 247,
+"n_paths": 247,
+"test_paths": [
+"packages/shared/src/server/llm/ai-sdk/providers/anthropic.test.ts",
+"packages/shared/src/utils/normalized-io/conventions/providers/anthropic/anthropic.test.ts",
+"packages/shared/src/server/llm/ai-sdk/messages.test.ts",
+"packages/shared/src/in-app-agent/server/modelProvider.test.ts",
+"worker/src/features/in-app-agent/runtime/model.bedrock.test.ts",
+"web/src/__tests__/server/organization-llm-api-key.servertest.ts",
+"web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts",
+"scripts/model-price-audit/prepare-metadata.test.mjs",
+"packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts",
+"packages/shared/src/server/llm/ai-sdk/requestShape.test.ts",
+"packages/shared/src/server/llm/nativeErrors.test.ts",
+"packages/shared/src/server/repositories/observations_converters.test.ts",
+"web/src/__tests__/server/llm-connections-api.servertest.ts",
+"packages/shared/src/server/llm/ai-sdk/providers/bedrock.test.ts",
+"packages/shared/src/server/llm/mediaMessages.test.ts",
+"packages/shared/src/server/services/blockEvaluators.test.ts",
+"web/src/__tests__/server/mcp-tools-read.servertest.ts",
+"web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts",
+"worker/src/features/in-app-agent/runtime/instrumentation.test.ts",
+"web/src/__tests__/server/in-app-agent-background-run.servertest.ts",
+"worker/src/services/IngestionService/tests/IngestionService.integration.test.ts",
+"web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts",
+"worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"worker/src/features/in-app-agent/runtime/promptCache.test.ts",
+"packages/shared/src/server/llm/ai-sdk/providers/vertex.test.ts",
+"scripts/model-price-audit/audit-output-contract.test.mjs",
+"packages/shared/src/server/topics/model-config.test.ts",
+"worker/src/__tests__/llmConnections.test.ts",
+"web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts",
+".agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs",
+"packages/shared/src/server/llm/llmText.test.ts",
+"web/src/__tests__/server/api/tables/prompts-ui.servertest.ts",
+"worker/src/scripts/upsertDefaultModelPrices.test.ts",
+"web/src/__tests__/server/llm-api-key.servertest.ts",
+"worker/src/features/topics/models.test.ts",
+"web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts",
+"packages/shared/src/server/topics/text.test.ts",
+"packages/shared/src/server/services/traces-ui-table-service.convert.test.ts",
+"worker/src/features/in-app-agent/runtime/agent.test.ts",
+"worker/src/__tests__/extractToolsBackend.test.ts",
+"worker/src/features/otel-media/processOtelMedia.test.ts",
+"web/src/__tests__/server/ai-gateway-control-plane.servertest.ts",
+"packages/shared/src/server/transcript/fixtures/fixtures.test.ts",
+"worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts",
+"worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 48,
+"n_paths": 48,
+"test_paths": [
+"packages/shared/src/utils/normalized-io/conventions/providers/langchain/langchain.test.ts",
+"worker/src/__tests__/network.ts",
+"worker/src/__tests__/chatml/adapters/langgraph.test.ts",
+"worker/src/__tests__/otelReplay.corpus.test.ts",
+"worker/src/__tests__/extractToolsBackend.test.ts",
+"worker/src/__tests__/chatml/adapters/openai.test.ts",
+"worker/src/__tests__/chatml/framework-traces/download_traces.js",
+"worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json",
+"worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json",
+"worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.trace.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 56,
+"n_paths": 56,
+"test_paths": [
+"packages/shared/src/server/llm/ai-sdk/telemetry.test.ts",
+"packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts",
+"packages/shared/src/server/llm/testModelCall.test.ts",
+"worker/src/features/in-app-agent/runtime/model.bedrock.test.ts",
+"worker/src/features/evaluation/evalExecutionMetrics.test.ts",
+"packages/shared/src/server/llm/llmText.test.ts",
+"worker/src/__tests__/otelReplay.corpus.test.ts",
+"worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"packages/shared/src/server/llm/nativeErrors.test.ts",
+"worker/src/features/in-app-agent/runtime/agent.test.ts",
+"web/src/__tests__/server/unit/v4TransitionRouter.servertest.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 19,
+"n_paths": 19,
+"test_paths": [
+"packages/shared/src/server/llm/nativeErrors.test.ts",
+"packages/shared/src/server/llm/llmText.test.ts",
+"packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aneubirdai%2Flangfuse+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/openai-agents-2025-09-30.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/openai-agents-2025-09-30.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/features/experiments/utils.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/experiments/utils.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/adapters/aisdk.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/aisdk.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/model-price-audit/prepare-metadata.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/scripts/model-price-audit/prepare-metadata.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/mediaMessages.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/mediaMessages.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/ai-sdk/messages.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/messages.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/in-app-agent/server/modelProvider.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/in-app-agent/server/modelProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/ai-sdk/requestShape.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/requestShape.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/evalService.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/evalService.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/topics-setup.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/topics-setup.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/queues/__tests__/otelFlueMapping.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/queues/__tests__/otelFlueMapping.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/llm-connections-api.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/llm-connections-api.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/traceDispatch.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/traceDispatch.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/otelReplay.integration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/otelReplay.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/mcp-tools-read.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/mcp-tools-read.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/topics/processTopicsExecution.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/topics/processTopicsExecution.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/queues/__tests__/otelToObservationForEval.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/queues/__tests__/otelToObservationForEval.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/services/IngestionService/tests/calculateTokenCost.unit.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/services/IngestionService/tests/calculateTokenCost.unit.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/koog-2025-08-26.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/koog-2025-08-26.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/beeai-2025-08-01.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/beeai-2025-08-01.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-12-04.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-12-04.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/adapters/openai.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/utils/normalized-io/conventions/providers/openai/openai.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/utils/normalized-io/conventions/providers/openai/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/secureLlmFetch.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/secureLlmFetch.test.ts"
+},
+{
+"term": "openai",
+"path": "ai-gateway/tests/observability.rs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/ai-gateway/tests/observability.rs"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/promptToolConfig.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/promptToolConfig.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/reasoning.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/services/blockEvaluators.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/blockEvaluators.test.ts"
+},
+{
+"term": "openai",
+"path": "ai-gateway/tests/lifecycle.rs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/ai-gateway/tests/lifecycle.rs"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/organization-llm-api-key.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/organization-llm-api-key.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/integration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/topics-trpc-access.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/topics-trpc-access.servertest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/repositories/observations_converters.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/repositories/observations_converters.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/experiments/__tests__/scheduleExperimentEvals.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/experiments/__tests__/scheduleExperimentEvals.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/llm-base-url-validation.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/llm-base-url-validation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/otel/OtelIngestionProcessor.modelParameters.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/otel/OtelIngestionProcessor.modelParameters.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/evaluator-v2-repository.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/evaluator-v2-repository.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/download_traces.js",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/download_traces.js"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/topics.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/topics.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/evaluator-v2-test-evaluator.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/evaluator-v2-test-evaluator.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/adapters/microsoft-agent.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/microsoft-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/queues/__tests__/coreDataS3ExportQueue.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/queues/__tests__/coreDataS3ExportQueue.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/ai-gateway-user-bound-api-keys.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/ai-gateway-user-bound-api-keys.servertest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/evals/decisionModelEvaluatorExecution.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/evals/decisionModelEvaluatorExecution.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/services/IngestionService/tests/IngestionService.integration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/services/IngestionService/tests/IngestionService.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/vercel-aisdk-2025-11-17.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/vercel-aisdk-2025-11-17.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/pydantic-ai-2025-06-06.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/pydantic-ai-2025-06-06.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/llamaindex-2025-06-05.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/llamaindex-2025-06-05.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.trace.json"
+},
+{
+"term": "openai",
+"path": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/auth/apiKeys.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/auth/apiKeys.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/dashboard-v1-v2-consistency.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/dashboard-v1-v2-consistency.servertest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/ai-sdk/providers/openai.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/providers/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/openai/openAIDecisionModelClient.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/openai/openAIDecisionModelClient.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/testModelCall.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/testModelCall.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/evalService.filtering.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/evalService.filtering.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/in-app-agent/runtime/promptCache.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/promptCache.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/adapters/semantic-kernel.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/semantic-kernel.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/chat-completion-handler.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/chat-completion-handler.servertest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/topics/text.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/topics/text.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/organization-llm-connections-api.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/organization-llm-connections-api.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/llmConnections.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/llmConnections.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/evaluation/__tests__/evalExecutionDeps.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/__tests__/evalExecutionDeps.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/adapters/gemini.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/gemini.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/extractToolsBackend.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/extractToolsBackend.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/llm-api-key.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/llm-api-key.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/evaluation/observationEval/__tests__/fixtures.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/observationEval/__tests__/fixtures.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/evaluator-preflight.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/evaluator-preflight.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/evaluators-public-api.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/evaluators-public-api.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/mcp-tools-write.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/mcp-tools-write.servertest.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/evaluator-v2-service.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/evaluator-v2-service.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/ai-gateway-control-plane.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/ai-gateway-control-plane.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/in-app-agent/runtime/human-in-the-loop.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/human-in-the-loop.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.chatml.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/pydantic-ai-tools-2025-06-06.chatml.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/langgraph-python-2025-08-22.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/langgraph-python-2025-08-22.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/microsoft-agent-2025-12-17.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/microsoft-agent-2025-12-17.trace.json"
+},
+{
+"term": "openai",
+"path": "scripts/model-price-audit/discard-edits-without-model-changes.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/scripts/model-price-audit/discard-edits-without-model-changes.test.mjs"
+},
+{
+"term": "openai",
+"path": "worker/src/features/in-app-agent/runtime/tools.openaiSchema.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/tools.openaiSchema.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/network.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/network.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/llmText.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/llmText.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/experimentsService.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/experimentsService.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/scripts/upsertDefaultModelPrices.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/scripts/upsertDefaultModelPrices.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/topics/model-config.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/topics/model-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/outbound-url/noProxy.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/outbound-url/noProxy.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/evaluator-input.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/evaluator-input.servertest.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/ai-sdk/providers/azure.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/providers/azure.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/unit/gatewayResolveCache.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/gatewayResolveCache.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/queues/__tests__/otelConversionFailureLogging.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/queues/__tests__/otelConversionFailureLogging.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/model-price-audit/audit-output-contract.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/scripts/model-price-audit/audit-output-contract.test.mjs"
+},
+{
+"term": "openai",
+"path": "web/src/features/traces/fns/timeline/__tests__/timelineV2.fixtures.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/features/traces/fns/timeline/__tests__/timelineV2.fixtures.ts"
+},
+{
+"term": "openai",
+"path": ".agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/.agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/topics/models.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/topics/models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/evals/llmEvaluatorExecution.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/evals/llmEvaluatorExecution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/services/LLMApiKeys/findCompatibleLlmApiKeysForProjects.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/LLMApiKeys/findCompatibleLlmApiKeysForProjects.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/topics/summarizeAssembledTrace.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/topics/summarizeAssembledTrace.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/ai-gateway-rate-limit.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/ai-gateway-rate-limit.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/evaluation/decisionModel/runDecisionModelEvaluation.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/decisionModel/runDecisionModelEvaluation.test.ts"
+},
+{
+"term": "openai",
+"path": "web/src/__tests__/server/mcp-public-api-tools.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/mcp-public-api-tools.servertest.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/features/evaluation/observationEval/__tests__/observationEval.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/observationEval/__tests__/observationEval.e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/server/otel/OtelIngestionProcessor.metadataDropped.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/otel/OtelIngestionProcessor.metadataDropped.test.ts"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/pydantic-ai-2025-06-06.chatml.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/pydantic-ai-2025-06-06.chatml.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/agno-2025-06-11.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/agno-2025-06-11.trace.json"
+},
+{
+"term": "openai",
+"path": "worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.trace.json"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/ai-sdk/providers/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/providers/anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/utils/normalized-io/conventions/providers/anthropic/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/utils/normalized-io/conventions/providers/anthropic/anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/ai-sdk/messages.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/in-app-agent/server/modelProvider.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/in-app-agent/server/modelProvider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/in-app-agent/runtime/model.bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/model.bedrock.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/organization-llm-api-key.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/organization-llm-api-key.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-models-route.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/model-price-audit/prepare-metadata.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/scripts/model-price-audit/prepare-metadata.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/LLMApiKeys/LlmApiKeyService.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/ai-sdk/requestShape.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/requestShape.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/nativeErrors.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/nativeErrors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/repositories/observations_converters.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/repositories/observations_converters.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/llm-connections-api.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/llm-connections-api.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/ai-sdk/providers/bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/providers/bedrock.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/mediaMessages.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/mediaMessages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/services/blockEvaluators.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/blockEvaluators.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/mcp-tools-read.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/mcp-tools-read.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/apiKeyCacheInvalidation.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/in-app-agent/runtime/instrumentation.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/instrumentation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/in-app-agent-background-run.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/in-app-agent-background-run.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/services/IngestionService/tests/IngestionService.integration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/services/IngestionService/tests/IngestionService.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/fns/agentSetupInstructions/__tests__/agentSetupInstructions.clienttest.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/reasoning.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/in-app-agent/runtime/promptCache.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/promptCache.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/ai-sdk/providers/vertex.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/providers/vertex.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/model-price-audit/audit-output-contract.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/scripts/model-price-audit/audit-output-contract.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/topics/model-config.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/topics/model-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/__tests__/llmConnections.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/llmConnections.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-resolve-route.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": ".agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/.agents/skills/add-model-price/scripts/validate-pricing-file.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/llm/llmText.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/llmText.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/api/tables/prompts-ui.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/api/tables/prompts-ui.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/scripts/upsertDefaultModelPrices.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/scripts/upsertDefaultModelPrices.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/llm-api-key.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/llm-api-key.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/topics/models.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/topics/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/ai-gateway-model-discovery.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/topics/text.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/topics/text.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/services/traces-ui-table-service.convert.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/services/traces-ui-table-service.convert.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/in-app-agent/runtime/agent.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/__tests__/extractToolsBackend.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/extractToolsBackend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/otel-media/processOtelMedia.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/otel-media/processOtelMedia.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/server/ai-gateway-control-plane.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/ai-gateway-control-plane.servertest.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/server/transcript/fixtures/fixtures.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/transcript/fixtures/fixtures.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/executeLLMAsJudgeEvaluation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json"
+},
+{
+"term": "langchain",
+"path": "packages/shared/src/utils/normalized-io/conventions/providers/langchain/langchain.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/utils/normalized-io/conventions/providers/langchain/langchain.test.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/network.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/network.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/adapters/langgraph.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/langgraph.test.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/otelReplay.corpus.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/otelReplay.corpus.test.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/extractToolsBackend.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/extractToolsBackend.test.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/adapters/openai.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/adapters/openai.test.ts"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/framework-traces/download_traces.js",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/download_traces.js"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.chatml.json"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/claude-agent-2025-12-22.trace.json"
+},
+{
+"term": "langchain",
+"path": "worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.trace.json",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/chatml/framework-traces/langgraph-js-2025-10-30.trace.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/shared/src/server/llm/ai-sdk/telemetry.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/telemetry.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/shared/src/server/llm/testModelCall.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/testModelCall.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "worker/src/features/in-app-agent/runtime/model.bedrock.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/model.bedrock.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "worker/src/features/evaluation/evalExecutionMetrics.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/evaluation/evalExecutionMetrics.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/shared/src/server/llm/llmText.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/llmText.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "worker/src/__tests__/otelReplay.corpus.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/__tests__/otelReplay.corpus.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "worker/src/features/in-app-agent/runtime/reasoning.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/reasoning.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/shared/src/server/llm/nativeErrors.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/nativeErrors.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "worker/src/features/in-app-agent/runtime/agent.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/worker/src/features/in-app-agent/runtime/agent.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "web/src/__tests__/server/unit/v4TransitionRouter.servertest.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/web/src/__tests__/server/unit/v4TransitionRouter.servertest.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/shared/src/server/llm/nativeErrors.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/nativeErrors.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/shared/src/server/llm/llmText.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/llmText.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts",
+"url": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/packages/shared/src/server/llm/ai-sdk/telemetryIntegration.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T08:42:53Z"
+}

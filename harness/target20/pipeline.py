@@ -103,6 +103,63 @@ def load_pick(repo):
     return json.load(open(f)) if os.path.exists(f) else None
 
 
+K3DIR = os.path.join(HERE, "k3")
+PARDIR = os.path.join(HERE, "parallel")
+CANARY_FAILED = os.path.join(HERE, "n1", "canary_failed.json")
+
+
+def load_k3(repo):
+    f = os.path.join(K3DIR, repo.replace("/", "__") + ".json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def load_par(repo):
+    f = os.path.join(PARDIR, repo.replace("/", "__") + ".json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def canary_failed():
+    return set(json.load(open(CANARY_FAILED))) if os.path.exists(CANARY_FAILED) else set()
+
+
+def c10(par):
+    """Amendment N1 item 9d: (dropped?, reason)."""
+    if not par:
+        return False, ""
+    if par["value"] == "yes":
+        return True, "N1: runs parallel today (C10)"
+    if par["value"] == "unknown":
+        return True, "N1: ci_parallel unknown, config not literal (C10)"
+    return False, ""
+
+
+def write_par(r, p, rp, n_kept):
+    """Item 9a: parallel/<owner>__<repo>.json = {value, evidence, config_url, note}."""
+    os.makedirs(PARDIR, exist_ok=True)
+    rp.n_kept = n_kept or 0
+    d = Y.parallel_n1(p, rp)
+    d["repo"] = r
+    json.dump(d, open(os.path.join(PARDIR, r.replace("/", "__") + ".json"), "w"), indent=1)
+    return d
+
+
+def cmd_parallel_all():
+    A = results("A")
+    n = 0
+    for f in sorted(glob.glob(os.path.join(PICKS, "*.json"))):
+        p = json.load(open(f))
+        if p.get("none") or p.get("error"):
+            continue
+        r = next((x for x in A if x.replace("/", "__") + ".json" == os.path.basename(f)), None)
+        if r is None:
+            continue
+        a = A[r]
+        d = write_par(r, p, Y.Repo(r, a["sha"], a["tree"]["kept"]), a["tree"].get("n_kept"))
+        n += 1
+        print(r, d["value"], d["evidence"][:100], d.get("note", ""), flush=True)
+    print("parallel files:", n)
+
+
 def cmd_a0():
     have = results("A0")
     todo = [r for r in hits_repos() if r not in have]
@@ -147,6 +204,8 @@ def cmd_pick():
             if "error" not in p:
                 p["ci_parallel"] = Y.parallel_of(p, rp)
         json.dump(p, open(os.path.join(PICKS, r.replace("/", "__") + ".json"), "w"), indent=1, default=str)
+        if not p.get("none") and not p.get("error"):
+            write_par(r, p, rp, a["tree"].get("n_kept"))
         print(r, "->", p.get("workflow_file"), p.get("test_workflow_file"), p.get("runner"), p.get("error", ""))
 
 
@@ -189,6 +248,8 @@ def cmd_repick_n1():
             p["ci_parallel"] = Y.parallel_of(p, rp)
             p["n1_repick"] = {"before": "none" if old.get("none") else "error: " + str(old.get("error"))[:200]}
             json.dump(p, open(f, "w"), indent=1, default=str)
+            if os.path.isdir(PARDIR):
+                write_par(r, p, rp, a["tree"].get("n_kept"))
         else:
             outcome = f"other runner ({p.get('runner')}, {p.get('test_workflow_file')})"
         rows[r] = outcome
@@ -207,9 +268,9 @@ def base_category(p):
     return "K2" if p.get("runner") == "pytest" else "K1"
 
 
-def counting_state():
-    """Counts per category from the built rows; returns (screened, charged, counting set)."""
-    rows = evaluate()
+def counts_of(rows):
+    """(screened, charged, counting) from evaluated rows. Item 9e: a category stops at 60 serial-today screened or
+    300 charged (dropped rows included)."""
     screened = {k: 0 for k in ("K1", "K2", "K3")}
     charged = {k: 0 for k in ("K1", "K2", "K3")}
     for r in rows:
@@ -218,14 +279,27 @@ def counting_state():
             charged[c] += 1
             if r.get("screened"):
                 screened[c] += 1
-    counting = [k for k in ("K1", "K2", "K3") if screened[k] < 60 and charged[k] < 300]
-    return screened, charged, counting
+    return screened, charged, still_counting(screened, charged)
 
 
-def cmd_next_b(n):
-    B = results("B")
-    A = results("A")
-    a0 = results("A0")
+def still_counting(screened, charged):
+    return [k for k in ("K1", "K2", "K3") if screened[k] < 60 and charged[k] < 300]
+
+
+def counting_state():
+    """Counts per category from the built rows; returns (screened, charged, counting set)."""
+    return counts_of(evaluate())
+
+
+def b_entry(r, A, a0, p, counting):
+    return {"repo": r, "sha": A[r]["sha"], "default_branch": a0[r]["default_branch"],
+            "workflow_file": p["workflow_file"], "test_workflow_file": p["test_workflow_file"],
+            "caller_job": p["caller_job"], "test_job_names": p["test_job_names"],
+            "events": [{"event": e["event"], "fork_ok": e.get("fork_ok")} for e in p["events"]],
+            "base_category": base_category(p), "run_for": list(counting)}
+
+
+def pending_b():
     pending = set()
     for f in glob.glob(os.path.join(REQ, "*.json")):
         q = json.load(open(f))
@@ -233,38 +307,92 @@ def cmd_next_b(n):
         if q["mode"] == "B" and not q.get("phase1") and not os.path.exists(stem + ".jsonl") \
                 and not os.path.exists(stem + ".error.log"):
             pending |= {e["repo"] for e in q["entries"]}
-    screened, charged, counting = counting_state()
-    ent = []
+    return pending
+
+
+def plan_b(n, dry=False):
+    """Entries of the next B request (Amendment N1 items 9d-9f), in star order.
+    Returns (entries, k3_todo, counting, screened, charged), this batch's slots counted.
+
+    - a row dropped by the serial-today filter with a K3 file: no entry (evaluate() has charged it already, note a);
+    - a dropped row whose K3 canary failed (no K3 file): an entry with "c10_drop": true (only the K3 check is read);
+    - a serial-today row: a normal entry, carrying its K3 file; its category's slot is counted at once;
+    - a B result whose runs the old stop rule skipped, serial today, in a counting category: an entry carrying its
+      stored k3 result (9f); it was charged already, so it adds to screened only (note a);
+    - a row with no K3 file whose K3 check has not run: the plan stops there (k3_todo) unless dry, so the session K3
+      check (k3session.py) runs first, in star order.
+    """
+    B, A, a0 = results("B"), results("A"), results("A0")
+    pending = pending_b()
+    screened, charged, counting = counts_of(evaluate())
+    cf = canary_failed()
+    ent, todo, would = [], [], 0
     for d in prefiltered():
-        if not counting:
+        if not counting or len(ent) + would >= n:
             break
         r = d["full_name"]
-        if r in B or r in pending or r not in A:
+        if r in pending or r not in A:
             continue
         p = load_pick(r)
         if p is None:
             break  # keep star order: stop at the first candidate not yet picked
         if p.get("none") or p.get("error"):
             continue
-        ent.append({"repo": r, "sha": A[r]["sha"], "default_branch": a0[r]["default_branch"],
-                    "workflow_file": p["workflow_file"], "test_workflow_file": p["test_workflow_file"],
-                    "caller_job": p["caller_job"], "test_job_names": p["test_job_names"],
-                    "events": [{"event": e["event"], "fork_ok": e.get("fork_ok")} for e in p["events"]],
-                    "base_category": base_category(p), "run_for": counting})
-        kf = os.path.join(HERE, "k3", r.replace("/", "__") + ".json")
-        if os.path.exists(kf):
-            ent[-1]["k3"] = json.load(open(kf))
-            # the category is known before the read: count it now, so no category passes 60 screened inside a batch
-            cat = "K3" if ent[-1]["k3"].get("k3") == "K3" else base_category(p)
+        par = load_par(r)
+        if par is None:
+            break  # every pick has its parallel/ file after step 2b
+        drop, dreason = c10(par)
+        if r in B:
+            b = B[r]
+            runs = b.get("runs") or {}
+            if not drop and not b.get("error") and str(runs.get("skipped", "")).startswith("category ") \
+                    and b.get("category") in counting:
+                e = b_entry(r, A, a0, p, counting)
+                e["k3"] = b["k3"]
+                e["n1_9f"] = "runs skipped by the old stop rule; serial today; category still counting"
+                ent.append(e)
+                screened[b["category"]] += 1
+                counting = still_counting(screened, charged)
+            continue
+        k3 = load_k3(r)
+        if k3 is None and r not in cf:
+            todo.append(r)
+            if not dry:
+                break
+            if not drop:
+                would += 1
+            continue
+        if drop:
+            if k3 is not None:
+                continue  # charged only, by evaluate()
+            e = b_entry(r, A, a0, p, counting)
+            e["c10_drop"] = True
+            e["c10_reason"] = dreason
+            ent.append(e)
+            continue
+        e = b_entry(r, A, a0, p, counting)
+        if k3 is not None:
+            e["k3"] = k3
+            cat = "K3" if k3.get("k3") == "K3" else base_category(p)
             if cat in counting:
                 screened[cat] += 1
                 charged[cat] += 1
-                counting = [k for k in ("K1", "K2", "K3") if screened[k] < 60 and charged[k] < 300]
-        if len(ent) >= n:
-            break
+                counting = still_counting(screened, charged)
+        ent.append(e)
+    return ent, todo, counting, screened, charged
+
+
+def cmd_next_b(n):
+    ent, todo, counting, _, _ = plan_b(n)
     if ent:
         write_req({"mode": "B", "route": route(), "entries": ent})
-    print("counting:", counting)
+    print("counting:", counting, "| K3 check still to run (star order):", len(todo))
+
+
+def cmd_k3_todo(n):
+    """Rows the next cmd_next_b reaches that have no K3 file yet, in star order (for k3session.py)."""
+    todo = plan_b(n, dry=True)[1]
+    print(" ".join(todo))
 
 
 # ------------------------------------------------------------------ evaluation
@@ -314,18 +442,26 @@ def evaluate():
         for k, c in pro.items():
             row[k], row[k + "_evidence"] = pf(c), ev(c)
         row.update(agents=pf(ag), agents_evidence=ev(ag))
+        par = load_par(r)
+        drop, dreason = c10(par)
+        if par:
+            row.update(ci_parallel=par["value"], ci_parallel_evidence=par["evidence"]
+                       + (f" (config {par['config_url']})" if par.get("config_url") and par["config_url"] not in par["evidence"] else "")
+                       + (f" - {par['note']}" if par.get("note") else ""))
         b = B.get(r)
-        if not b:
-            row.update(category=base_category(p), decision="pending", reason="B not read", charged=False)
-            rows.append(row)
-            continue
-        if b.get("error"):
+        k3f = load_k3(r)
+        if b and b.get("error"):
             row.update(category="", decision="fail", reason=f"B error {b['error'][:200]}", charged=False)
             rows.append(row)
             continue
-        k3 = b["k3"]
+        if not b and not (drop and k3f is not None):
+            row.update(category=base_category(p), decision="pending", charged=False,
+                       reason="B not read" if not drop else "N1 C10 drop: K3 check not run yet")
+            rows.append(row)
+            continue
+        k3 = b["k3"] if b else k3f
         row["search_route"] = k3.get("route")
-        cat = b["category"]
+        cat = b["category"] if b else ("K3" if k3f.get("k3") == "K3" else base_category(p))
         row["category"] = cat
         row["charged"] = cat in ("K1", "K2", "K3")
         if cat == "unknown":
@@ -333,7 +469,22 @@ def evaluate():
                        reason="K3 unknown (" + k3.get("reason", "") + ")", charged=False)
             rows.append(row)
             continue
-        runs = b["runs"]
+        runs = (b or {}).get("runs") or {}
+        if drop:
+            # Amendment N1 item 9d-9f: charged, never screened; a row never read keeps "not read" cells
+            row["n1_c10"] = "unknown" if par["value"] == "unknown" else "parallel"
+            if not b or runs.get("skipped"):
+                NR = "not read (N1 C10 drop)"
+                row.update(long=NR, DECLARED_min=NR, n=NR, event=NR)
+                if cat == "K3":
+                    row.update(k3_classification="not classified (N1 C10 drop)",
+                               k3_evidence=((k3.get("hits") or [{}])[0]).get("url", ""))
+                else:
+                    row.update(k3_classification="n/a (no K3 term in test files)",
+                               k3_evidence=(k3.get("canary") or {}).get("url", ""))
+                row.update(decision="dropped", reason=dreason, screened=False)
+                rows.append(row)
+                continue
         if runs.get("skipped"):
             row.update(decision="not screened", reason=runs["skipped"], screened=False)
             rows.append(row)
@@ -357,7 +508,7 @@ def evaluate():
             row.update(DECLARED_min="", n=runs.get("n", 0), long="fail", event="",
                        long_evidence=f"fewer than 3 qualifying runs ({tried}; jobs read for {runs.get('jobs_runs_fetched')} runs)",
                        declared_api_url=" ".join(u for e in runs.get("events", []) for u in e.get("list_urls", [])[:1]))
-        row["screened"] = True
+        row["screened"] = not drop
         checks = ["real_app", "humans", "last_commit", "closed_90d", "org_or_50", "agents", "postgres", "runner", "long"]
         if cat == "K3":
             checks.append("k3_eligible")
@@ -368,6 +519,8 @@ def evaluate():
             row.update(decision="fail", reason="failed: " + ", ".join(failed))
         else:
             row.update(decision="qualifies", reason="all rules pass")
+        if drop:  # 9f: read by B before the filter; every read cell stays, only decision and reason change
+            row.update(decision="dropped", reason=f"{dreason}; read before N1 ({row['decision']}: {row['reason']})")
         rows.append(row)
     return rows
 
@@ -426,6 +579,10 @@ if __name__ == "__main__":
         cmd_pick()
     elif c == "repick-n1":
         cmd_repick_n1()
+    elif c == "parallel-all":
+        cmd_parallel_all()
+    elif c == "k3-todo":
+        cmd_k3_todo(int(sys.argv[2]))
     elif c == "next-b":
         cmd_next_b(int(sys.argv[2]))
     elif c == "build":

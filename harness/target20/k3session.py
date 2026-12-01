@@ -98,6 +98,11 @@ def main():
         res["by"] = "session (gh api, k3session.py)"
         res["read_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         if res.get("route") != "search":
+            cf_f = os.path.join(HERE, "n1", "canary_failed.json")
+            os.makedirs(os.path.dirname(cf_f), exist_ok=True)
+            cf = json.load(open(cf_f)) if os.path.exists(cf_f) else []
+            if repo not in cf:
+                json.dump(sorted(cf + [repo]), open(cf_f, "w"), indent=0)
             print(f"{repo}: canary failed ({json.dumps(res.get('canary'))[:200]}); grep fallback left to the reader",
                   flush=True)
             continue

@@ -544,28 +544,297 @@ class Repo:
 
 
 def parallel_of(pick, repo):
-    """ci_parallel yes/no with evidence."""
-    for j in pick["jobs"]:
-        cmd = (j.get("cmd") or "") + " " + " ".join(x.split(" ", 1)[-1] for x in j["evidence"].get("runner", []))
-        envs = " ".join(f"{k}={v}" for k, v in (j.get("env") or {}).items())
-        ev0 = j["evidence"]["runner"][-1].split(" ")[0]
-        if j["matrix"]["shard_axes"] or re.search(r"--shard|--splits|--test-shard", cmd):
-            return "yes", f"sharding ({', '.join(j['matrix']['shard_axes']) or '--shard'}) {ev0}"
-        if re.search(r"(^|\s)(-n|--numprocesses)[ =]?\S+|-n\d|-nauto", cmd + " " + envs):
-            return "yes", f"pytest -n {ev0}"
-        m = re.search(r"--maxWorkers[ =]?(\S+)|--max-workers[ =]?(\S+)", cmd)
-        if m:
-            v = (m.group(1) or m.group(2)).strip("'\"")
-            return ("no" if v in ("1",) else "yes"), f"--maxWorkers={v} {ev0}"
-        if re.search(r"--runInBand|(^|\s)-i(\s|$)|--no-file-parallelism|--fileParallelism[ =]false|--pool[ =]?forks.*singleFork", cmd):
-            return "no", f"--runInBand / no file parallelism {ev0}"
-        if j["runner"] == "node:test":  # Amendment N1 item 3 (iv)
-            m = re.search(r"--test-concurrency[ =][\"']?1\b|--(experimental-)?test-isolation[ =][\"']?none\b", cmd)
+    """ci_parallel (value, evidence, config URL, note): Amendment N1 items 3 and 9a-9c."""
+    d = parallel_n1(pick, repo)
+    return d["value"], d["evidence"], d.get("config_url", ""), d.get("note", "")
+
+
+# ------------------------------------------------------------------ Amendment N1 item 9b/9c
+NPROC_RX = re.compile(r"""(^|[\s"'\[,=])(-n|--numprocesses)(\s*=\s*|\s+|["']\s*,\s*["']|(?=\d|auto\b|logical\b|\$))["']?([^\s"',\]]+)""")
+CFG_LIT = r"""(true|false|-?\d+(?:\.\d+)?%?|'[^']*'|"[^"]*")"""
+CFG_TERM = r"""\s*(?:,|\}|//|$)"""
+SERIAL_KEYS = {"vitest": {"fileParallelism": "false", "maxWorkers": "1", "singleFork": "true", "singleThread": "true",
+                          "maxThreads": "1", "maxForks": "1"},
+               "jest": {"maxWorkers": "1"}}
+EXTS = (".ts", ".mts", ".cts", ".js", ".mjs", ".cjs")
+RAW_ONLY = {"jest.config.json", "vitest.workspace.json"}
+
+
+def is_comment(line):
+    return line.lstrip().startswith(("//", "/*", "*", "#"))
+
+
+def runner_segment(line, runner):
+    """Text from the runner word to the next `;`, `&&`, `||` or `|` (item 9b); None if the runner is not on the line."""
+    m = RUNNER_RX[runner].search(re.sub(r"\$\{\{.*?\}\}", "EXPR", line) if runner == "node:test" else line)
+    if not m:
+        return None, None
+    start = m.end(1)
+    return re.split(r";|&&|\|\|?", line[start:])[0], start
+
+
+def trail_lines(repo, j):
+    """(path, line) for the step line and every resolved line in the runner evidence trail."""
+    out = []
+    pre = f"https://raw.githubusercontent.com/{repo.repo}/{repo.sha}/"
+    for x in j["evidence"].get("runner", []):
+        u, _, rest = x.partition(" ")
+        path = urllib.parse.unquote(u[len(pre):].split("#")[0]) if u.startswith(pre) else ""
+        if rest.startswith("step: "):
+            out.append((path, rest[len("step: "):]))
+        elif ": " in rest:
+            out.append((path, rest.split(": ", 1)[1]))
+    return out
+
+
+def n_value(v):
+    """Literal -n value: digits, auto or logical (note e)."""
+    v = v.strip("'\"")
+    if re.fullmatch(r"\d+|auto|logical", v):
+        return "no" if v in ("0", "1") else "yes"
+    return "unknown"
+
+
+def mw_value(v):
+    """Literal --maxWorkers value: digits or a percentage (note e)."""
+    v = v.strip("'\"")
+    if re.fullmatch(r"\d+%?", v):
+        return "no" if v == "1" else "yes"
+    return "unknown"
+
+
+def step_context(pick, j, repo):
+    """(step working-directory, job default, workflow default) of the step whose run holds j['cmd']."""
+    t = repo.get(pick["test_workflow_file"])
+    try:
+        y = yaml.safe_load(t) if t else None
+    except Exception:
+        y = None
+    if not isinstance(y, dict):
+        return None, None, None
+    wfd = ((y.get("defaults") or {}).get("run") or {}).get("working-directory") if isinstance(y.get("defaults"), dict) else None
+    job = (y.get("jobs") or {}).get(j["job_id"]) or {}
+    jd = ((job.get("defaults") or {}).get("run") or {}).get("working-directory") if isinstance(job.get("defaults"), dict) else None
+    sw = None
+    for kind, payload, p, tt, st in repo.steps_flat(job.get("steps"), pick["test_workflow_file"], t):
+        if kind == "run" and j.get("cmd") in repo.cmd_lines(payload):
+            sw = st.get("working-directory")
+            break
+    return sw, jd, wfd
+
+
+def config_dir(pick, j, repo):
+    """Item 9c directory: the last runner-evidence file's directory if it is a package.json, project.json, Makefile,
+    tox.ini or noxfile.py; else the step's, the job's, then the workflow's default working-directory, else the root;
+    `cd <dir> &&` / `cd <dir>;` before a runner word on the step line move it."""
+    tl = trail_lines(repo, j)
+    if len(tl) > 1:
+        last = tl[-1][0]
+        if os.path.basename(last) in ("package.json", "project.json", "Makefile", "tox.ini", "noxfile.py"):
+            return os.path.dirname(last) or "."
+    sw, jd, wfd = step_context(pick, j, repo)
+    d = str(sw or jd or wfd or ".")
+    if tl:
+        seg, start = runner_segment(tl[0][1], j["runner"])
+        if seg is not None:
+            for m in re.finditer(r"(?:^|[\s;&|(])cd\s+([^\s;&|]+)\s*(?:&&|;)", tl[0][1][:start]):
+                d = os.path.normpath(os.path.join(d, m.group(1).strip("'\"")))
+    return os.path.normpath(d)
+
+
+def _join(d, name):
+    return os.path.normpath(os.path.join(d, name)) if d not in ("", ".") else name
+
+
+def find_config(runner, d, seg, repo):
+    """First found config (item 9c): (path, text) or (None, None). Explicit -c/--config first, then the defaults."""
+    many = getattr(repo, "n_kept", 0) > 4000
+
+    def exists(path, raw_only=False):
+        if many or raw_only or os.path.basename(path) in RAW_ONLY:
+            return repo.get(path) is not None
+        return path in repo.keptset
+
+    seg = seg or ""
+    rx = r"(?:^|\s)(?:-c|--config-file)[ =](\S+)" if runner == "pytest" else r"(?:^|\s)(?:-c|--config)[ =](\S+)"
+    m = re.search(rx, seg)
+    if m:
+        path = _join(d, m.group(1).strip("'\""))
+        t = repo.get(path)
+        if t is not None:
+            return path, t
+    if runner == "vitest":
+        for base, need in (("vitest.config", None), ("vite.config", r"\btest\s*:\s*\{"), ("vitest.workspace", None)):
+            for ext in EXTS + ((".json",) if base == "vitest.workspace" else ()):
+                path = _join(d, base + ext)
+                if exists(path):
+                    t = repo.get(path)
+                    if t is None:
+                        continue
+                    if need:
+                        mm = re.search(need, t)
+                        if not mm:
+                            continue
+                        t = t[mm.start():]
+                    return path, t
+    elif runner == "jest":
+        for ext in EXTS + (".json",):
+            path = _join(d, "jest.config" + ext)
+            if exists(path):
+                t = repo.get(path)
+                if t is not None:
+                    return path, t
+        path = _join(d, "package.json")
+        if exists(path) or d in ("", "."):
+            t = repo.get(path)
+            if t:
+                mm = re.search(r"\"jest\"\s*:", t)
+                if mm:
+                    return path, t[mm.start():]
+    elif runner == "pytest":
+        for name, sect in (("pytest.ini", None), ("pyproject.toml", r"^\s*\[tool\.pytest\.ini_options\]"),
+                           ("tox.ini", r"^\s*\[pytest\]"), ("setup.cfg", r"^\s*\[tool:pytest\]")):
+            path = _join(d, name)
+            if exists(path):
+                t = repo.get(path)
+                if t is None:
+                    continue
+                if sect is None or re.search(sect, t, re.M):
+                    return path, t
+    return None, None
+
+
+def config_line_url(repo, path, text_full, needle_line):
+    n = None
+    if text_full is not None:
+        for i, l in enumerate(text_full.splitlines(), 1):
+            if l == needle_line:
+                n = i
+                break
+    return raw_url(repo.repo, repo.sha, path) + (f"#L{n}" if n else "")
+
+
+def config_workers(runner, path, text, repo):
+    """Vitest/Jest config scan (item 9c): ('no'|'unknown'|None, evidence URL)."""
+    full = repo.get(path)
+    unknown = None
+    for line in text.splitlines():
+        if is_comment(line):
+            continue
+        for key, serial in SERIAL_KEYS[runner].items():
+            for m in re.finditer(rf"""["']?\b{key}\b["']?\s*:\s*""", line):
+                expr = line[m.end():]
+                val = None
+                lm = re.match(CFG_LIT + CFG_TERM, expr)
+                if lm:
+                    val = lm.group(1)
+                else:
+                    cm = re.match(rf"""(!)?\s*process\.env(?:\.CI\b|\[["']CI["']\])\s*(?:\?\s*{CFG_LIT}\s*:\s*{CFG_LIT})?{CFG_TERM}""", expr)
+                    if cm:
+                        neg, x, y = cm.group(1), cm.group(2), cm.group(3)
+                        if x is not None:
+                            val = y if neg else x
+                        else:
+                            val = "false" if neg else "true"
+                url = config_line_url(repo, path, full, line)
+                if val is None:
+                    unknown = unknown or url
+                    continue
+                if val.strip("'\"") == serial:
+                    return "no", url
+    if unknown:
+        return "unknown", unknown
+    return None, raw_url(repo.repo, repo.sha, path)
+
+
+def pytest_addopts(path, text):
+    """addopts of a pytest config (configparser without interpolation; pyproject.toml with tomllib)."""
+    import configparser
+    import tomllib
+    body = "\n".join(l for l in text.splitlines() if not is_comment(l))
+    if path.endswith("pyproject.toml"):
+        try:
+            v = (((tomllib.loads(body).get("tool") or {}).get("pytest") or {}).get("ini_options") or {}).get("addopts")
+        except Exception:
+            return None
+        return " ".join(map(str, v)) if isinstance(v, list) else v
+    cp = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        cp.read_string(body)
+    except Exception:
+        return None
+    for sect in ("pytest", "tool:pytest"):
+        if cp.has_section(sect) and cp.has_option(sect, "addopts"):
+            return cp.get(sect, "addopts")
+    return None
+
+
+def parallel_n1(pick, repo):
+    """Amendment N1 item 3 order (first match wins) with items 9b and 9c. Returns {value, evidence, config_url, note}."""
+    if not pick.get("jobs"):
+        return {"value": "no", "evidence": "no test job", "config_url": "", "note": ""}
+    j = pick["jobs"][0]
+    tl = trail_lines(repo, j)
+    cmd = (j.get("cmd") or "") + " " + " ".join(x.split(" ", 1)[-1] for x in j["evidence"].get("runner", []))
+    ev0 = j["evidence"]["runner"][-1].split(" ")[0]
+    out = lambda v, e, cu="", note="": {"value": v, "evidence": e, "config_url": cu, "note": note}  # noqa: E731
+    # (i) sharding
+    if j["matrix"]["shard_axes"] or re.search(r"--shard|--splits|--test-shard", cmd):
+        return out("yes", f"sharding ({', '.join(j['matrix']['shard_axes']) or '--shard'}) {ev0}")
+    # (ii) pytest -n, item 9b: runner segments, then PYTEST_ADDOPTS, then the config addopts
+    if j["runner"] == "pytest":
+        for path, line in tl:
+            seg, _ = runner_segment(line, "pytest")
+            m = NPROC_RX.search(seg) if seg else None
             if m:
-                return "no", f"node:test {m.group(0)} {ev0}"
-        if j["runner"] == "pytest":
-            return "no", f"pytest without -n {ev0}"
-        if j["runner"] == "node:test":
-            return "yes", f"node:test default concurrency {ev0}"
-        return "yes", f"{j['runner']} default workers (no --runInBand) {ev0}"
-    return "no", "no test job"
+                v = n_value(m.group(4))
+                return out(v, f"pytest {m.group(2)} {m.group(4)} {ev0}",
+                           note="command-line -n value not literal" if v == "unknown" else "")
+        env = (j.get("step_env") or {}).get("PYTEST_ADDOPTS") or (j.get("env") or {}).get("PYTEST_ADDOPTS")
+        if env:
+            m = NPROC_RX.search(env)
+            if m:
+                v = n_value(m.group(4))
+                return out(v, f"PYTEST_ADDOPTS={env} {ev0}", note="PYTEST_ADDOPTS -n value not literal" if v == "unknown" else "")
+        d = config_dir(pick, j, repo)
+        seg = next((runner_segment(l, "pytest")[0] for _, l in tl if runner_segment(l, "pytest")[0]), "")
+        path, text = find_config("pytest", d, seg, repo)
+        if path:
+            ao = pytest_addopts(path, text)
+            m = NPROC_RX.search(ao) if ao else None
+            if m:
+                v = n_value(m.group(4))
+                full = repo.get(path) or ""
+                ln = next((l for l in full.splitlines() if "addopts" in l), "")
+                cu = config_line_url(repo, path, full, ln)
+                return out(v, f"pytest addopts {m.group(2)} {m.group(4)} {cu}", cu,
+                           "config not literal" if v == "unknown" else "")
+            return out("no", f"pytest without -n {ev0}", raw_url(repo.repo, repo.sha, path), "config without -n")
+        return out("no", f"pytest without -n {ev0}")
+    # (iii) --maxWorkers and the serial flags
+    m = re.search(r"--maxWorkers[ =]?(\S+)|--max-workers[ =]?(\S+)", cmd)
+    if m:
+        v = (m.group(1) or m.group(2)).strip("'\"")
+        val = mw_value(v)
+        return out(val, f"--maxWorkers={v} {ev0}", note="command-line --maxWorkers value not literal" if val == "unknown" else "")
+    if re.search(r"--runInBand|(^|\s)-i(\s|$)|--no-file-parallelism|--fileParallelism[ =]false|--pool[ =]?forks.*singleFork", cmd):
+        return out("no", f"--runInBand / no file parallelism {ev0}")
+    # (iv) node:test serial flags
+    if j["runner"] == "node:test":
+        m = re.search(r"--test-concurrency[ =][\"']?1\b|--(experimental-)?test-isolation[ =][\"']?none\b", cmd)
+        if m:
+            return out("no", f"node:test {m.group(0)} {ev0}")
+        # (vi)
+        return out("yes", f"node:test default concurrency {ev0}")
+    # (vii) Jest, Vitest default, then the config (item 9c)
+    d = config_dir(pick, j, repo)
+    seg = next((runner_segment(l, j["runner"])[0] for _, l in tl if runner_segment(l, j["runner"])[0]), "")
+    path, text = find_config(j["runner"], d, seg, repo)
+    if path:
+        v, url = config_workers(j["runner"], path, text, repo)
+        if v == "no":
+            return out("no", f"{j['runner']} config {url}", url)
+        if v == "unknown":
+            return out("unknown", f"{j['runner']} config {url}", url, "config not literal")
+        return out("yes", f"{j['runner']} default workers (no --runInBand) {ev0}", url, "config without a serial key")
+    return out("yes", f"{j['runner']} default workers (no --runInBand) {ev0}")

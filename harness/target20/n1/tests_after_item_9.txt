@@ -1,0 +1,54 @@
+# test_n1 after item 9, 2026-12-01T08:46:59Z
+mode_b with c10_drop and a stub client = only search/tree/raw K3 calls, runs.skipped set, no actions ... ok
+`node --test-concurrency=1 --test test/` = ci_parallel no, evidence .github/workflows/ci.yml#L<step  ... ok
+`node --test-concurrency="1" --test test/` = ci_parallel no, evidence .github/workflows/ci.yml#L<ste ... ok
+`node --test-concurrency 1 --test` = ci_parallel no, evidence .github/workflows/ci.yml#L<step line>; ... ok
+`node --test-isolation=none --test test/` = ci_parallel no, evidence .github/workflows/ci.yml#L<step ... ok
+`node --test-isolation none --test test/` = ci_parallel no, evidence .github/workflows/ci.yml#L<step ... ok
+`node --test` = ci_parallel yes, evidence .github/workflows/ci.yml#L<step line>; fails_when: any oth ... ok
+`node --test --test-shard=${{ matrix.shard }}/4` with matrix {'shard': '[1, 2, 3, 4]'} = ci_parallel ... ok
+`node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/4` with matrix {'shard': '[1, 2,  ... ok
+`node --test --test-shard=${{ matrix.idx }}/4` with matrix {'idx': '[1, 2, 3, 4]'} = ci_parallel yes ... ok
+P1 `node --test --test-reporter=spec test/db/` = runner node:test, evidence .github/workflows/ci.yml ... ok
+P2 `node --experimental-test-coverage --test 'src/**/*.test.js'` = runner node:test, evidence .githu ... ok
+P3 `tsx --test src/**/*.test.ts` = runner node:test, evidence .github/workflows/ci.yml#L<step line>; ... ok
+P4 `node --import tsx --test test/*.test.ts` = runner node:test, evidence .github/workflows/ci.yml#L ... ok
+P5a `find test -name '*.test.mjs' | xargs node --test` = runner node:test, evidence .github/workflow ... ok
+P5b `glob -c "node --test" "test/**/*.test.js"` = runner node:test, evidence .github/workflows/ci.ym ... ok
+P8a `node --test-concurrency 1 --test` = runner node:test, evidence .github/workflows/ci.yml#L<step  ... ok
+P8b `node --test-reporter spec --test` = runner node:test, evidence .github/workflows/ci.yml#L<step  ... ok
+P8c `tsx --tsconfig x.json --test` = runner node:test, evidence .github/workflows/ci.yml#L<step line ... ok
+P8d `node --watch-path src --test` = runner node:test, evidence .github/workflows/ci.yml#L<step line ... ok
+N1 script `cargo test --test db_integration` is not node:test (regression guard, passes before N1 by ... ok
+N2 `node scripts/seed.js --test` is not node:test (regression guard, passes before N1 by design); fa ... ok
+P6 step `pnpm test`, script test = `node --test` = node:test; trail = step + package.json#L5 (hop 1) ... ok
+P7 step `node --run test`, script test = `node --test` = node:test; trail hop `node --run test` at p ... ok
+`cd a && cd b && pytest` reads a/b/pytest.ini (addopts -n 4 = yes), evidence a/b/pytest.ini#L2; fail ... ok
+step `cd api && npx vitest run` + api/vitest.config.ts fileParallelism: false = no, evidence api/vit ... ok
+pnpm script evidenced in packages/db/package.json + packages/db/jest.config.json (not in tree.kept,  ... ok
+`vitest --config vitest.int.ts`, file 404 = the default stands (yes), and raw() was asked for vitest ... ok
+`vitest --config vitest.int.ts`, file present (read raw) with fileParallelism: false = no, evidence  ... ok
+step working-directory api + api/vitest.config.ts fileParallelism: false = no, evidence api/vitest.c ... ok
+`pytest tests/` {'env': {'PYTEST_ADDOPTS': '-n auto'}} = ci_parallel yes, dropped, evidence .github/ ... ok
+`npx jest` + jest.config.js = ci_parallel no, kept, evidence jest.config.js#L<maxWorkers line>; fail ... ok
+`npx jest --maxWorkers=${VAR}` = ci_parallel unknown, dropped, evidence .github/workflows/ci.yml#L<s ... ok
+`npx jest` + package.json = ci_parallel yes, dropped, evidence .github/workflows/ci.yml#L<step line> ... ok
+`pytest tests/` + pyproject.toml = ci_parallel yes, dropped, evidence pyproject.toml#L<addopts line> ... ok
+`pytest tests/` + pytest.ini = ci_parallel no, kept, evidence pytest.ini#L<addopts line>; fails_when ... ok
+`pytest tests/` + pytest.ini = ci_parallel yes, dropped, evidence pytest.ini#L<addopts line>; fails_ ... ok
+`pytest -n 0 tests/` = ci_parallel no, kept, evidence .github/workflows/ci.yml#L<step line>; fails_w ... ok
+`pytest -n 1 tests/` = ci_parallel no, kept, evidence .github/workflows/ci.yml#L<step line>; fails_w ... ok
+`pytest -n ${{ matrix.w }} tests/` {'matrix': {'w': '[2, 4]'}} = ci_parallel unknown, dropped, evide ... ok
+`pytest -n $WORKERS tests/` = ci_parallel unknown, dropped, evidence .github/workflows/ci.yml#L<step ... ok
+`pytest tests/ | head -n 50` = ci_parallel no, kept, evidence .github/workflows/ci.yml#L<step line>; ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel yes, dropped, evidence .github/workflows/ci.yml#L< ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel no, kept, evidence vitest.config.ts#L<fileParallel ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel no, kept, evidence vitest.config.ts#L<fileParallel ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel yes, dropped, evidence .github/workflows/ci.yml#L< ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel yes, dropped, evidence .github/workflows/ci.yml#L< ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel no, kept, evidence vitest.config.ts#L<maxWorkers l ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel unknown, dropped, evidence vitest.config.ts#L<maxW ... ok
+`npx vitest run` + vitest.config.ts = ci_parallel no, kept, evidence vitest.config.ts#L<singleThread ... ok
+`find tests -name 'test_*.py' | xargs -n 1 pytest` = ci_parallel no, kept, evidence .github/workflow ... ok
+Ran 53 tests in 0.092s
+OK
