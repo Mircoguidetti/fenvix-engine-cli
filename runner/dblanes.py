@@ -1040,7 +1040,12 @@ class Prepared:
                 q(self.admin, sql, db)
             except (PgError, OSError) as e:
                 faults.append(str(e))
-        for name in list(self.created):
+        try:
+            present = set(q(self.admin, "SELECT datname FROM pg_database").split("\n"))
+        except (PgError, OSError) as e:
+            faults.append(f"R7: cannot list databases: {e}")
+            present = set(self.created)
+        for name in [x for x in self.created if x in present]:
             do(f"ALTER DATABASE {ident(name)} IS_TEMPLATE false")
             do(f"DROP DATABASE IF EXISTS {ident(name)} WITH (FORCE)")
         if self.templated:
