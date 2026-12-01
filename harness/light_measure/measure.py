@@ -640,10 +640,15 @@ def app_paths(app):
             "target": os.path.join(HERE, "apps", app, "target.json")}
 
 
+AGENT_VAR = re.compile(r"^(CLAUDE|CLAUDECODE$|AI_AGENT$|ANTHROPIC_|CCR_PRELOAD|CODEX|CURSOR_AGENT|GEMINI_CLI)")
+
+
 def build_env(job, P, cache_tag):
     """Environment of every step of an app run: the job's env, run-specific empty caches, the venv and the per-app
     npm prefix first on PATH, the declared Node bin dir."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("LM_")}
+    # A GitHub runner has none of this session's agent variables; tools react to them (aws-cdk prints
+    # "AI agent detected" into `cdk ls` output when AI_AGENT / CLAUDECODE is set), so they are dropped.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("LM_") and not AGENT_VAR.match(k)}
     env.update({k: str(v) for k, v in (job.get("env") or {}).items()})
     cache = os.path.join(P["base"], "cache", cache_tag)
     for k, sub in (("npm_config_cache", "npm"), ("YARN_CACHE_FOLDER", "yarn"), ("npm_config_store_dir", "pnpm"),
@@ -1113,7 +1118,13 @@ if __name__ == "__main__":
         print(cmd_fixtures_report(open(sys.argv[2]).read()))
     elif len(sys.argv) >= 2 and sys.argv[1] == "fixtures":
         cmd_fixtures(sys.argv[2:] or ["F1", "F2", "F3", "F4", "F5"])
-    elif len(sys.argv) == 3 and sys.argv[1] == "app":
+    elif len(sys.argv) in (3, 4) and sys.argv[1] == "app":
+        if len(sys.argv) == 4 and sys.argv[3] == "--fresh":
+            # a harness fix invalidates the app's earlier runs: they are deleted and all its runs measured again
+            Pf = app_paths(sys.argv[2])
+            for p in glob_runs(Pf) + [os.path.join(Pf["runs"], "STATUS.json")]:
+                if os.path.exists(p):
+                    os.remove(p)
         cmd_app(sys.argv[2])
     else:
         print(__doc__)
