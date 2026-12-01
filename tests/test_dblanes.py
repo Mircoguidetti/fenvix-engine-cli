@@ -405,7 +405,7 @@ def test_t17_undo_restore(pg, tmp_path):
         assert pg.psql("template1", "SELECT count(*) FROM pg_class WHERE relname = 'junk'") == "0"
     finally:
         assert p.cleanup() == []
-    assert pg.psql("postgres", "SELECT current_user, current_setting('work_mem')", user="aux", pw="aux_pw") == "aux|3MB"
+    assert pg.psql("template1", "SELECT current_user, current_setting('work_mem')", user="aux", pw="aux_pw") == "aux|3MB"
     assert pg.psql("t17db", "SELECT current_user", user="legacy", pw="legacy_pw") == "legacy"
     assert pg.psql("postgres", "SELECT count(*) FROM pg_namespace WHERE nspname='app_schema'") in ("0", "1")
 
