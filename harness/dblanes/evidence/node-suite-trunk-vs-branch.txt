@@ -1,0 +1,46 @@
+Criterion 5: engine node suite, 'cd node && timeout 7000 npm test', trunk 028dfbf6 and branch 259e993 run side by side (two worktrees, same container)
+== trunk
+# tests 1270
+# pass 1257
+# fail 8
+# cancelled 4
+# skipped 1
+# todo 0
+EXIT 1
+== branch
+# tests 1275
+# pass 1260
+# fail 10
+# cancelled 4
+# skipped 1
+# todo 0
+EXIT 1
+== failing tests only on branch
+P1 fixed port: the same, and a real failure of an affected file is still reported
+P1 fixed port: the same, and a real failure of an affected file is still reported
+vitest: placement effects
+== failing tests only on trunk
+== failing on both
+(a2) two lanes connect to one unix socket: shared-service hazard
+(c2) cacheDir "..": ignored and recorded, a write-write conflict there is a hazard
+--det-order: exactly the listed tests, in the listed order (files by first listed test), across describe blocks
+a dir under os.tmpdir() outside the project is honoured; tmpdir itself is not
+a file another test file wrote: not cacheable
+a flaky (order-dependent) test becomes a defect with a replay command
+a read of the worker or pool id: never reused from a parallel run; keyed as the serial value (1) serially
+bun: Level 0 controls
+cache: recorded in parallel, reused serially; recorded serially, reused in parallel
+footprint skip dirs unit: only node_modules and tmpdir (c)
+jest: parallel lanes
+jest: placement effects
+jsdom environment: results are recorded and reused, serially and in lanes
+node-test: adversarial (environment, processes, R-009 / R-017)
+parallel fingerprints equal the serial ones (workers)
+repro options (vitest)
+the plan is identical across runs, recorded in the trace and replayed from it; lanes overlap in time
+two --det runs give identical fingerprints; the controls are active inside bun test
+vitest: shared local services (a)
+vitest: skip dirs from the project configuration (c)
+
+The branch-only entries are one test, parallel-p041.test.js 'P1 fixed port' (it binds fixed port 45321), which both concurrent runs used at once.
+Re-run alone, one tree after the other: 'node --test test/parallel-p041.test.js' -> branch: tests 38, pass 33, fail 2, cancelled 3; trunk: tests 38, pass 33, fail 2, cancelled 3; identical not-ok list (vitest P1 passes on both).
