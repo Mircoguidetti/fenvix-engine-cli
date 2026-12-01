@@ -383,7 +383,8 @@ def cmd_next_a(n):
     pending = set()
     for f in glob.glob(os.path.join(REQ, "*.json")):
         q = json.load(open(f))
-        if q["mode"] == "A" and not os.path.exists(os.path.join(RES, os.path.basename(f)[:-5] + ".jsonl")):
+        if q["mode"] == "A" and not any(os.path.exists(os.path.join(RES, os.path.basename(f)[:-5] + x))
+                                        for x in (".jsonl", ".partial.jsonl")):
             pending |= {e["repo"] for e in q["entries"]}
     ent = []
     for r in a_retry_todo():  # plan item 6: re-requested once
@@ -393,6 +394,8 @@ def cmd_next_a(n):
         if len(ent) >= n:
             break
         if d["full_name"] in have or d["full_name"] in pending:
+            continue
+        if is_wave2(d) and d.get("owner_type") != "Organization":  # fails company_product: no A read spent
             continue
         sha = ls_remote(d["full_name"])
         if not sha:
