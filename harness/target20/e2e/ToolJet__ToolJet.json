@@ -1,4 +1,174 @@
 {
  "repo": "ToolJet/ToolJet",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test-server-e2e",
+   "name": "Test Suite \u00b7 server e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ci.yml",
+   "regex": "Test\\ Suite\\ \u00b7\\ server\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 5
+  },
+  {
+   "job_id": "Cypress-Code-Coverage",
+   "name": "Code coverage",
+   "file": ".github/workflows/code-coverage.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/code-coverage.yml",
+   "regex": "Code\\ coverage( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-AppBuilder",
+   "name": "Cypress-AppBuilder",
+   "file": ".github/workflows/cypress-appbuilder.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-appbuilder.yml",
+   "regex": "Cypress\\-AppBuilder( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "Cypress-AppBuilder-Subpath",
+   "name": "Cypress-AppBuilder-Subpath",
+   "file": ".github/workflows/cypress-appbuilder.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-appbuilder.yml",
+   "regex": "Cypress\\-AppBuilder\\-Subpath( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Build-Image",
+   "name": "Build image \u00b7 cypress cloud",
+   "file": ".github/workflows/cypress-cloud-platform.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-cloud-platform.yml",
+   "regex": "Build\\ image\\ \u00b7\\ cypress\\ cloud( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Cloud-Platform",
+   "name": "Cypress-Cloud-Platform",
+   "file": ".github/workflows/cypress-cloud-platform.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-cloud-platform.yml",
+   "regex": "Cypress\\-Cloud\\-Platform( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Marketplace",
+   "name": "Cypress-Marketplace",
+   "file": ".github/workflows/cypress-marketplace.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-marketplace.yml",
+   "regex": "Cypress\\-Marketplace( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Marketplace-Subpath",
+   "name": "Cypress-Marketplace-Subpath",
+   "file": ".github/workflows/cypress-marketplace.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-marketplace.yml",
+   "regex": "Cypress\\-Marketplace\\-Subpath( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Platform",
+   "name": "Cypress-Platform",
+   "file": ".github/workflows/cypress-platform.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-platform.yml",
+   "regex": "Cypress\\-Platform( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "Cypress-Platform-Subpath",
+   "name": "Cypress-Platform-Subpath",
+   "file": ".github/workflows/cypress-platform.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-platform.yml",
+   "regex": "Cypress\\-Platform\\-Subpath( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Platform-Proxy",
+   "name": "Cypress-Platform-Proxy",
+   "file": ".github/workflows/cypress-platform.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-platform.yml",
+   "regex": "Cypress\\-Platform\\-Proxy( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "Cypress-Platform-Proxy-Subpath",
+   "name": "Cypress-Platform-Proxy-Subpath",
+   "file": ".github/workflows/cypress-platform.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-platform.yml",
+   "regex": "Cypress\\-Platform\\-Proxy\\-Subpath( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "Cypress-ToolJet-Database",
+   "name": "Cypress-ToolJet-Database",
+   "file": ".github/workflows/cypress-tooljet-database.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-22.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-tooljet-database.yml",
+   "regex": "Cypress\\-ToolJet\\-Database( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "Cypress-Workflows",
+   "name": "Cypress-Workflows",
+   "file": ".github/workflows/cypress-workflows.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/cypress-workflows.yml",
+   "regex": "Cypress\\-Workflows( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ]
 }

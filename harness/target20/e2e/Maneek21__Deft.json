@@ -1,27 +1,5 @@
 {
  "repo": "Maneek21/Deft",
- "jobs": [
-  {
-   "job_id": "typecheck",
-   "name": "Type Check",
-   "file": ".github/workflows/ci.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/Maneek21/Deft/33ca3161b7d19190b312c37b04f73844c0f5e488/.github/workflows/ci.yml",
-   "regex": "Type\\ Check( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
-   "job_id": "docker-build",
-   "name": "Production Image + Browser Smoke",
-   "file": ".github/workflows/ci.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/Maneek21/Deft/33ca3161b7d19190b312c37b04f73844c0f5e488/.github/workflows/ci.yml",
-   "regex": "Production\\ Image\\ \\+\\ Browser\\ Smoke( \\(.*\\))?",
-   "matrix_jobs": 1
-  }
- ]
+ "jobs": [],
+ "other_workflows": []
 }

@@ -1,4 +1,18 @@
 {
  "repo": "mctlhq/mctl-academy",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/mctlhq/mctl-academy/f528d1fcdf9b271495206da4bd3efafb863b4c91/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

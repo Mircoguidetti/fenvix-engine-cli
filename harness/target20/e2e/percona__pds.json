@@ -1,4 +1,18 @@
 {
  "repo": "percona/pds",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "ui-e2e",
+   "name": "ui-e2e",
+   "file": ".github/workflows/ui.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/percona/pds/fd43063ffb861f970ba57d91621980aebc645b68/.github/workflows/ui.yml",
+   "regex": "ui\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

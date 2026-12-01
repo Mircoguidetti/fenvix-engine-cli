@@ -1,4 +1,18 @@
 {
  "repo": "OpenDigitalProductFactory/opendigitalproductfactory",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "verify",
+   "name": "E2E install verification (release mode)",
+   "file": ".github/workflows/publish-image.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/publish-image.yml",
+   "regex": "E2E\\ install\\ verification\\ \\(release\\ mode\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

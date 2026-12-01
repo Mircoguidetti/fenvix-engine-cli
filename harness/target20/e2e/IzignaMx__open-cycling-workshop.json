@@ -1,15 +1,17 @@
 {
  "repo": "IzignaMx/open-cycling-workshop",
- "jobs": [
+ "jobs": [],
+ "other_workflows": [
   {
-   "job_id": "python-tests",
-   "name": "python-tests",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "static-preview",
+   "name": "static-preview",
+   "file": ".github/workflows/public-presentation.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/IzignaMx/open-cycling-workshop/ed8057b2b473911574f97050ce24ac537716118f/.github/workflows/ci.yml",
-   "regex": "python\\-tests( \\(.*\\))?",
+   "evidence": "https://raw.githubusercontent.com/IzignaMx/open-cycling-workshop/ed8057b2b473911574f97050ce24ac537716118f/.github/workflows/public-presentation.yml",
+   "regex": "static\\-preview( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

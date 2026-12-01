@@ -1,4 +1,18 @@
 {
  "repo": "mnfst/llm-gateway",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "install-script",
+   "name": "install.sh end-to-end",
+   "file": ".github/workflows/docker-smoke.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/mnfst/llm-gateway/61ce6c1d9336b857fc1ccf8c236f26202ffb46c0/.github/workflows/docker-smoke.yml",
+   "regex": "install\\.sh\\ end\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

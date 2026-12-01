@@ -1,4 +1,18 @@
 {
  "repo": "Unleash/unleash",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test-migrations",
+   "name": "test-migrations",
+   "file": ".github/workflows/validate-migrations.yaml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/Unleash/unleash/dcd584732987e013416fe111325d3c1a95c31f93/.github/workflows/validate-migrations.yaml",
+   "regex": "test\\-migrations( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

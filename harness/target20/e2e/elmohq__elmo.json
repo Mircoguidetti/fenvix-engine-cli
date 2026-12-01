@@ -1,4 +1,18 @@
 {
  "repo": "elmohq/elmo",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Integration Tests",
+   "file": ".github/workflows/e2e.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/elmohq/elmo/2576440d84d3d1e42e31816748f7cfb8fdf9abd3/.github/workflows/e2e.yaml",
+   "regex": "E2E\\ Integration\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

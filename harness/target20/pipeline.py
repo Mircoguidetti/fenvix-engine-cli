@@ -200,7 +200,7 @@ def load_e2e(repo):
 def write_e2e(r, p, rp):
     import e2e
     os.makedirs(E2EDIR, exist_ok=True)
-    d = {"repo": r, "jobs": e2e.e2e_jobs(rp, p)}
+    d = {"repo": r, "jobs": e2e.e2e_jobs(rp, p), "other_workflows": e2e.e2e_other(rp, p)}
     json.dump(d, open(os.path.join(E2EDIR, r.replace("/", "__") + ".json"), "w"), indent=1, default=str)
     return d
 
@@ -214,7 +214,7 @@ def cmd_extras_all():
         if p.get("none") or p.get("error"):
             continue
         r = next((x for x in A if x.replace("/", "__") + ".json" == os.path.basename(f)), None)
-        if r is None or (load_pay(r) and load_e2e(r)):
+        if r is None or (load_pay(r) and "other_workflows" in (load_e2e(r) or {})):
             continue
         rp = Y.Repo(r, A[r]["sha"], A[r]["tree"]["kept"])
         pay = write_pay(r, p, rp)

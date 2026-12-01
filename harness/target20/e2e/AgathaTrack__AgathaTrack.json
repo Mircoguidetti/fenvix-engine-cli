@@ -7,9 +7,24 @@
    "file": ".github/workflows/_reusable-test.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml",
    "regex": "test\\-suite / E2E\\ package\\ audit( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "gate-summary",
+   "name": "Pre-UAT E2E gate",
+   "file": ".github/workflows/pre-uat-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/pre-uat-e2e.yml",
+   "regex": "Pre\\-UAT\\ E2E\\ gate( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

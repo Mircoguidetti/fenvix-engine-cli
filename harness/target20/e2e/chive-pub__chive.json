@@ -7,10 +7,12 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "serial",
+   "runs_on": "ubuntu-latest",
    "why": "playwright.config.ts workers: process.env.CI ? 1 : 2",
    "evidence": "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/playwright.config.ts",
    "regex": "E2E\\ Tests\\ \\(unauthenticated\\)( \\(.*\\))?",
    "matrix_jobs": 1
   }
- ]
+ ],
+ "other_workflows": []
 }

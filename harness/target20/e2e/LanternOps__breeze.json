@@ -7,6 +7,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
    "regex": "Recovery\\ media\\ E2E\\ \\(QEMU\\)( \\(.*\\))?",
@@ -18,6 +19,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
    "regex": "Auth\\ Browser\\ Transition\\ \\(Chromium\\)( \\(.*\\))?",
@@ -29,6 +31,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
    "regex": "Topology\\ Production\\ Browser\\ Gate\\ \\(Chromium\\)( \\(.*\\))?",
@@ -40,9 +43,24 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "serial",
+   "runs_on": "ubuntu-latest",
    "why": "--workers=1",
    "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
    "regex": "Portal\\ Dev\\ E2E\\ \\(hydration,\\ non\\-blocking\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "tenant-isolation",
+   "name": "Tenant Isolation E2E",
+   "file": ".github/workflows/tenant-isolation-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/tenant-isolation-e2e.yml",
+   "regex": "Tenant\\ Isolation\\ E2E( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

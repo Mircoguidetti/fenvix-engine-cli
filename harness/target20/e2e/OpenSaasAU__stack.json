@@ -2,26 +2,17 @@
  "repo": "OpenSaasAU/stack",
  "jobs": [
   {
-   "job_id": "unit-tests",
-   "name": "unit-tests (${{ matrix.shard }})",
-   "file": ".github/workflows/test.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "matrix of 3 jobs",
-   "evidence": "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml",
-   "regex": "unit\\-tests\\ \\(.*?\\)( \\(.*\\))?",
-   "matrix_jobs": 3
-  },
-  {
    "job_id": "e2e",
    "name": "e2e",
    "file": ".github/workflows/test.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "matrix of 2 jobs",
    "evidence": "https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/.github/workflows/test.yml",
    "regex": "e2e( \\(.*\\))?",
    "matrix_jobs": 2
   }
- ]
+ ],
+ "other_workflows": []
 }

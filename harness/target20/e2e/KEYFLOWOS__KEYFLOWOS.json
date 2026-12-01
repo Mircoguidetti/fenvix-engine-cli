@@ -2,25 +2,41 @@
  "repo": "KEYFLOWOS/KEYFLOWOS",
  "jobs": [
   {
-   "job_id": "lint-and-typecheck",
-   "name": "Type Check",
-   "file": ".github/workflows/ci-cd.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/ci-cd.yml",
-   "regex": "Type\\ Check( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
    "job_id": "e2e-mocked",
    "name": "E2E (Playwright, mocked API)",
    "file": ".github/workflows/ci-cd.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/ci-cd.yml",
    "regex": "E2E\\ \\(Playwright,\\ mocked\\ API\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "journeys",
+   "name": "Journeys and Release 0 (${{ matrix.variant }}, phone + desktop)",
+   "file": ".github/workflows/e2e-live.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/e2e-live.yml",
+   "regex": "Journeys\\ and\\ Release\\ 0\\ \\(.*?,\\ phone\\ \\+\\ desktop\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "journeys-ai-on",
+   "name": "Journeys and Release 0 (ai-on, phone + desktop; staging authority)",
+   "file": ".github/workflows/e2e-live.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/e2e-live.yml",
+   "regex": "Journeys\\ and\\ Release\\ 0\\ \\(ai\\-on,\\ phone\\ \\+\\ desktop;\\ staging\\ authority\\)( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

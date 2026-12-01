@@ -1,4 +1,18 @@
 {
  "repo": "soroban-loyalty/Soroban-loyalty",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=3",
+   "evidence": "https://raw.githubusercontent.com/soroban-loyalty/Soroban-loyalty/4e123377d1e98278ed07302dc717ed5dafcd4ac2/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

@@ -1,7 +1,8 @@
 """End-to-end jobs of the picked test workflow (founder 2026-12-01, item 4; information, not a rule).
 
-An e2e job: a job of the test workflow (and of the caller, for a reusable one) whose id/name matches the e2e words, or
-whose steps run Playwright, Cypress, WebdriverIO, Selenium or Puppeteer, and which is not a picked test job.
+An e2e job: a job of the test workflow (and of the caller, for a reusable one), not a picked test job, whose steps run
+`playwright test`, `cypress run` / the Cypress action or `wdio run`, or whose id/name says e2e / end-to-end /
+playwright / cypress and whose run steps name e2e or test (gate jobs without such a step are not e2e jobs).
 parallel: "parallel" when the job is a matrix of more than one entry (shards) or Playwright runs with its default
 workers or fullyParallel; "serial" for Cypress without --parallel, or Playwright with --workers=1 / workers: 1 on CI
 (process.env.CI is true on GitHub Actions); "unknown" otherwise. Minutes come from the B read (reader.runs_b, the same
@@ -15,9 +16,10 @@ import yaml
 
 import yamlpick as Y
 
-TOOL = [("playwright", re.compile(r"playwright", re.I)), ("cypress", re.compile(r"cypress", re.I)),
-        ("webdriverio", re.compile(r"\bwdio\b|webdriverio", re.I)), ("selenium", re.compile(r"selenium", re.I)),
-        ("puppeteer", re.compile(r"puppeteer", re.I))]
+TOOL = [("playwright", re.compile(r"\bplaywright\s+test\b", re.I)),
+        ("cypress", re.compile(r"\bcypress\s+run\b|cypress-io/github-action", re.I)),
+        ("webdriverio", re.compile(r"\bwdio\s+run\b", re.I))]
+RUNS_TESTS = re.compile(r"(?i)\b(e2e|test|tests)\b")
 E2E_NAME = re.compile(r"(?i)\be2e\b|end[- ]to[- ]end|playwright|cypress")
 
 
@@ -67,6 +69,23 @@ def _rx(name, prefix):
     return (re.escape(prefix) + " / " + rx) if prefix else rx
 
 
+def e2e_other(rp, pick):
+    """e2e jobs in the repository's other push/PR-triggered workflows (measured later, for the 20 only, from that
+    workflow's own runs)."""
+    seen = {pick["test_workflow_file"], pick.get("workflow_path")}
+    out = []
+    for path in sorted(p for p in rp.kept if re.match(r"^\.github/workflows/[^/]+\.ya?ml$", p) and p not in seen):
+        try:
+            y = yaml.safe_load(rp.get(path) or "") or {}
+        except Exception:
+            continue
+        if not isinstance(y, dict) or not (set(Y.on_of(y)) & {"push", "pull_request", "merge_group", "pull_request_target"}):
+            continue
+        fake = {"test_workflow_file": path, "workflow_path": path, "caller_job": None, "jobs": []}
+        out += e2e_jobs(rp, fake)
+    return out
+
+
 def e2e_jobs(rp, pick):
     picked = {j.get("job_id") for j in pick.get("jobs") or []}
     files = [(pick["test_workflow_file"], pick.get("caller_job") and (pick.get("workflow_path") != pick["test_workflow_file"]))]
@@ -92,9 +111,11 @@ def e2e_jobs(rp, pick):
                 continue
             body = _steps_text(job)
             tool = next((t for t, rx in TOOL if rx.search(body)), None)
-            if not tool and not E2E_NAME.search(f"{jid} {job.get('name') or ''}"):
-                continue
-            tool = tool or "other"
+            if not tool:
+                runs = "\n".join(str(st.get("run") or "") for st in job.get("steps") or [] if isinstance(st, dict))
+                if not (E2E_NAME.search(f"{jid} {job.get('name') or ''}") and RUNS_TESTS.search(runs)):
+                    continue
+                tool = next((t for t in ("playwright", "cypress", "puppeteer", "selenium") if t in body.lower()), "other")
             n = _matrix_size(job)
             ev = Y.raw_url(rp.repo, rp.sha, path)
             par, why = "unknown", ""
@@ -123,6 +144,8 @@ def e2e_jobs(rp, pick):
                         par, why, ev = "parallel", f"{cp} fullyParallel: true", Y.raw_url(rp.repo, rp.sha, cp)
                     else:
                         par, why = "parallel", "Playwright default workers (half the runner's cores)" + (f", {cp}" if cp else "")
+            ro = job.get("runs-on")
             out.append({"job_id": jid, "name": job.get("name") or jid, "file": path, "tool": tool, "parallel": par,
+                        "runs_on": ro if isinstance(ro, (str, list, dict)) else None,
                         "why": why, "evidence": ev, "regex": _rx(job.get("name") or jid, prefix), "matrix_jobs": n})
     return out

@@ -1,4 +1,18 @@
 {
  "repo": "suiflex/suitest",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "golden-path",
+   "name": "Playwright golden-path (chromium)",
+   "file": ".github/workflows/m1d-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), apps/web/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/suiflex/suitest/7ac792d9a6f80d2d450e7e080afb1eb2300c7f02/.github/workflows/m1d-e2e.yml",
+   "regex": "Playwright\\ golden\\-path\\ \\(chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

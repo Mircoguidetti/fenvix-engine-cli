@@ -1,4 +1,54 @@
 {
  "repo": "AutoDevJapan/PassShare",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "smoke",
+   "file": ".github/workflows/extension-build.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/playwright.config.ts",
+   "regex": "smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "docker-e2e",
+   "name": "Docker E2E (API + PostgreSQL)",
+   "file": ".github/workflows/quality-gate.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/quality-gate.yml",
+   "regex": "Docker\\ E2E\\ \\(API\\ \\+\\ PostgreSQL\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "frontend",
+   "name": "Web (Playwright + build)",
+   "file": ".github/workflows/quality-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/playwright.config.ts",
+   "regex": "Web\\ \\(Playwright\\ \\+\\ build\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "extension",
+   "name": "Extension (unit + E2E smoke)",
+   "file": ".github/workflows/quality-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/playwright.config.ts",
+   "regex": "Extension\\ \\(unit\\ \\+\\ E2E\\ smoke\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

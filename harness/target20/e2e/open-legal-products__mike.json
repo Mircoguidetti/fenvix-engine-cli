@@ -1,4 +1,54 @@
 {
  "repo": "open-legal-products/mike",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "synthetic",
+   "name": "Assistant streaming (${{ matrix.renderer }}, ${{ matrix.group }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 1",
+   "evidence": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/playwright.config.ts",
+   "regex": "Assistant\\ streaming\\ \\(.*?,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "playwright",
+   "name": "${{ matrix.renderer == 'production' && 'playwright' || 'Playwright (development stress)' }}",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 1",
+   "evidence": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/playwright.config.ts",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "streaming-development",
+   "name": "Development stress (chromium + webkit)",
+   "file": ".github/workflows/word-addin.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "word-addin/playwright.config.ts workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 1",
+   "evidence": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/word-addin/playwright.config.ts",
+   "regex": "Development\\ stress\\ \\(chromium\\ \\+\\ webkit\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright",
+   "name": "Typecheck and Playwright (chromium + webkit)",
+   "file": ".github/workflows/word-addin.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "word-addin/playwright.config.ts workers: process.env.E2E_WORKERS ? Number(process.env.E2E_WORKERS) : 1",
+   "evidence": "https://raw.githubusercontent.com/open-legal-products/mike/25d51254aa50fb0d7eb1265b9b35148811b9c3d7/word-addin/playwright.config.ts",
+   "regex": "Typecheck\\ and\\ Playwright\\ \\(chromium\\ \\+\\ webkit\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

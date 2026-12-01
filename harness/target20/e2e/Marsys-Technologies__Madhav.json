@@ -1,4 +1,66 @@
 {
  "repo": "Marsys-Technologies/Madhav",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "stage-3-e2e-chromium",
+   "name": "Stage 3 \u2014 E2E (Chromium)",
+   "file": ".github/workflows/chat-v2-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/chat-v2-ci.yml",
+   "regex": "Stage\\ 3\\ \u2014\\ E2E\\ \\(Chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "stage-6-a11y",
+   "name": "Stage 6 \u2014 Accessibility (axe-core) [nightly]",
+   "file": ".github/workflows/chat-v2-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/chat-v2-ci.yml",
+   "regex": "Stage\\ 6\\ \u2014\\ Accessibility\\ \\(axe\\-core\\)\\ \\[nightly\\]( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "stage-7-perf",
+   "name": "Stage 7 \u2014 Performance [nightly]",
+   "file": ".github/workflows/chat-v2-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/chat-v2-ci.yml",
+   "regex": "Stage\\ 7\\ \u2014\\ Performance\\ \\[nightly\\]( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "gate-battery-chromium",
+   "name": "Gate battery (chromium)",
+   "file": ".github/workflows/pariprashna-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/pariprashna-ci.yml",
+   "regex": "Gate\\ battery\\ \\(chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "gate-battery-mobile",
+   "name": "Gate battery (mobile 390x844)",
+   "file": ".github/workflows/pariprashna-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Marsys-Technologies/Madhav/a18c5c267756653c9350ae445414732daa0d54e6/.github/workflows/pariprashna-ci.yml",
+   "regex": "Gate\\ battery\\ \\(mobile\\ 390x844\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

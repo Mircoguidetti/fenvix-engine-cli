@@ -1,4 +1,18 @@
 {
  "repo": "unlockers-io/collabtime-monorepo",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/unlockers-io/collabtime-monorepo/91d61a0ed2a2926359c2171b242d625d5a03ccbe/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

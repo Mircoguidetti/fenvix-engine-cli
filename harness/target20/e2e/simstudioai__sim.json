@@ -7,6 +7,7 @@
    "file": ".github/workflows/checks.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
    "regex": "checks / e2e\\ \\(.*?\\)( \\(.*\\))?",
@@ -18,6 +19,7 @@
    "file": ".github/workflows/checks.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ (vars.CI_PROVIDER == '' || vars.CI_PROVIDER == 'blacksmith') && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
    "regex": "checks / e2e\\ \\(.*?\\)( \\(.*\\))?",
@@ -29,20 +31,48 @@
    "file": ".github/workflows/checks.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ (vars.CI_PROVIDER == '' || vars.CI_PROVIDER == 'blacksmith') && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "matrix of 2 jobs",
    "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
    "regex": "checks / desktop\\-live\\ \\(.*?\\)( \\(.*\\))?",
    "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "file": ".github/workflows/desktop-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-26",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/desktop-e2e.yml",
+   "regex": "e2e\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
   },
   {
-   "job_id": "e2e-build",
-   "name": "build (e2e)",
-   "file": ".github/workflows/checks.yml",
-   "tool": "other",
-   "parallel": "unknown",
-   "why": "",
-   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
-   "regex": "checks / build\\ \\(e2e\\)( \\(.*\\))?",
+   "job_id": "e2e-canary",
+   "name": "e2e-canary",
+   "file": ".github/workflows/desktop-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-26",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/desktop-e2e.yml",
+   "regex": "e2e\\-canary( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "package-smoke",
+   "name": "package-smoke",
+   "file": ".github/workflows/desktop-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-26",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/desktop-e2e.yml",
+   "regex": "package\\-smoke( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

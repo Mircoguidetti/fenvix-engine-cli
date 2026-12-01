@@ -1,27 +1,18 @@
 {
  "repo": "koala73/worldmonitor",
- "jobs": [
+ "jobs": [],
+ "other_workflows": [
   {
-   "job_id": "variant-smoke-shards",
-   "name": "variant-smoke (${{ matrix.shard }})",
-   "file": ".github/workflows/test.yml",
+   "job_id": "fixtures",
+   "name": "fixtures",
+   "file": ".github/workflows/status-page-monitor.yml",
    "tool": "playwright",
    "parallel": "parallel",
-   "why": "matrix of 8 jobs",
-   "evidence": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml",
-   "regex": "variant\\-smoke\\ \\(.*?\\)( \\(.*\\))?",
-   "matrix_jobs": 8
-  },
-  {
-   "job_id": "variant-smoke-pro-webmcp",
-   "name": "variant-smoke-pro-webmcp",
-   "file": ".github/workflows/test.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "matrix of 4 jobs",
-   "evidence": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml",
-   "regex": "variant\\-smoke\\-pro\\-webmcp( \\(.*\\))?",
-   "matrix_jobs": 4
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : 1",
+   "evidence": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/playwright.config.ts",
+   "regex": "fixtures( \\(.*\\))?",
+   "matrix_jobs": 1
   }
  ]
 }

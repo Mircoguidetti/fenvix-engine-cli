@@ -1,4 +1,18 @@
 {
  "repo": "COS301-SE-2026/Vehicle-Analytics-Platform",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/COS301-SE-2026/Vehicle-Analytics-Platform/9bdd31bd354fcf1c756dfb5b92d644a3b51fa5d3/.github/workflows/e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

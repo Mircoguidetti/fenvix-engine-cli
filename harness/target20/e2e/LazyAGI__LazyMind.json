@@ -1,16 +1,18 @@
 {
  "repo": "LazyAGI/LazyMind",
- "jobs": [
+ "jobs": [],
+ "other_workflows": [
   {
-   "job_id": "test-ppt-export",
-   "name": "test-ppt-export",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/agent-e2e-hosted.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
    "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/LazyAGI/LazyMind/0c5fb0acc90bc50e0365f027b66ca36274066e42/.github/workflows/ci.yml",
-   "regex": "test\\-ppt\\-export( \\(.*\\))?",
-   "matrix_jobs": 1
+   "evidence": "https://raw.githubusercontent.com/LazyAGI/LazyMind/0c5fb0acc90bc50e0365f027b66ca36274066e42/.github/workflows/agent-e2e-hosted.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 0
   }
  ]
 }

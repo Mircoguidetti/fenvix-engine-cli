@@ -1,4 +1,18 @@
 {
  "repo": "aquario-ufpb/aquario",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/aquario-ufpb/aquario/8f9206e3cd5a3cc4fe8bb160f63603cf54ad8c5c/playwright.config.ts",
+   "regex": "E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

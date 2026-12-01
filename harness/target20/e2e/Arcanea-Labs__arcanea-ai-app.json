@@ -7,20 +7,36 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ (vars.CI_RUNNER == 'blacksmith' || vars.BLACKSMITH_RUNNER == 'true') && github.event.repository.fork == false && (github.event_name == 'push' || github.event.pull_request.head.repo.id == github.event.repository.id) && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "Playwright default workers (half the runner's cores)",
    "evidence": "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/ci.yml",
    "regex": "Build( \\(.*\\))?",
    "matrix_jobs": 1
-  },
+  }
+ ],
+ "other_workflows": [
   {
-   "job_id": "author-preview",
-   "name": "Authenticated author preview",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "build",
+   "name": "Production Build",
+   "file": ".github/workflows/quality-gate.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/ci.yml",
-   "regex": "Authenticated\\ author\\ preview( \\(.*\\))?",
+   "evidence": "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/quality-gate.yml",
+   "regex": "Production\\ Build( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-smoke",
+   "name": "E2E Smoke",
+   "file": ".github/workflows/quality-gate.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/quality-gate.yml",
+   "regex": "E2E\\ Smoke( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

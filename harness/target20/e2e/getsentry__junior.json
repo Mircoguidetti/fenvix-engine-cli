@@ -7,21 +7,12 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
    "why": "matrix of 2 jobs",
    "evidence": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml",
    "regex": "test\\ /\\ dashboard\\ e2e\\ \\(.*?/2\\)( \\(.*\\))?",
    "matrix_jobs": 2
-  },
-  {
-   "job_id": "dashboard-screenshots",
-   "name": "test / dashboard screenshots",
-   "file": ".github/workflows/ci.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml",
-   "regex": "test\\ /\\ dashboard\\ screenshots( \\(.*\\))?",
-   "matrix_jobs": 1
   }
- ]
+ ],
+ "other_workflows": []
 }

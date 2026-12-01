@@ -1,4 +1,18 @@
 {
  "repo": "genfeedai/genfeed.ai",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "core",
+   "name": "Playwright Core (master)",
+   "file": ".github/workflows/playwright-master-core.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/playwright-master-core.yml",
+   "regex": "Playwright\\ Core\\ \\(master\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

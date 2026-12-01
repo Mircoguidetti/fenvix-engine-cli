@@ -2,22 +2,12 @@
  "repo": "indxjp/agent-workspace",
  "jobs": [
   {
-   "job_id": "fast-checks",
-   "name": "fast checks \u00b7 PR contract \u00b7 workflow policy",
-   "file": ".github/workflows/ci.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "playwright.config.ts workers: 2",
-   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
-   "regex": "ci / fast\\ checks\\ \u00b7\\ PR\\ contract\\ \u00b7\\ workflow\\ policy( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
    "job_id": "generated-project-e2e",
    "name": "generated project \u00b7 create, start, chat (API, CLI, browser), teardown",
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && fromJSON('[\"self-hosted\",\"ms-a2\"]') || 'ubuntu-latest' }}",
    "why": "playwright.config.ts workers: 2",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
    "regex": "ci / generated\\ project\\ \u00b7\\ create,\\ start,\\ chat\\ \\(API,\\ CLI,\\ browser\\),\\ teardown( \\(.*\\))?",
@@ -29,6 +19,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && fromJSON('[\"self-hosted\",\"ms-a2\"]') || 'ubuntu-latest' }}",
    "why": "playwright.config.ts workers: 2",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
    "regex": "ci / app\\ kit\\ \u00b7\\ aw\\ dev\\ runs\\ a\\ generated\\ app,\\ an\\ agent\\ writes\\ as\\ the\\ person( \\(.*\\))?",
@@ -40,6 +31,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && fromJSON('[\"self-hosted\",\"ms-a2\"]') || 'ubuntu-latest' }}",
    "why": "playwright.config.ts workers: 2",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
    "regex": "ci / apps\\ \u00b7\\ the\\ example\\ apps'\\ benchmark\\ cells,\\ installed( \\(.*\\))?",
@@ -51,6 +43,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "matrix of 2 jobs",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
    "regex": "ci / developer\\ journey\\ \u00b7\\ .*?( \\(.*\\))?",
@@ -62,6 +55,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
    "regex": "ci / code\\ tools\\ \u00b7\\ push,\\ run\\ and\\ promote\\ on\\ compose\\ with\\ the\\ tool\\ sandbox( \\(.*\\))?",
@@ -73,6 +67,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && fromJSON('[\"self-hosted\",\"ms-a2\"]') || 'ubuntu-latest' }}",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
    "regex": "ci / on\\-demand\\ Docker\\ Compose\\ E2E( \\(.*\\))?",
@@ -84,9 +79,27 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ github.repository_owner == 'INDXDev' && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
    "why": "playwright.config.ts workers: 2",
    "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
    "regex": "ci / Browser\\ keyboard\\ and\\ accessibility\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "deploy",
+   "name": "deploy",
+   "file": ".github/workflows/azure-preview.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "self-hosted",
+    "ms-a2"
+   ],
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "deploy( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

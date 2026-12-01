@@ -1,4 +1,174 @@
 {
  "repo": "OneUptime/oneuptime",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "docker-build-e2e",
+   "name": "docker-build-e2e",
+   "file": ".github/workflows/build.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/build.yml",
+   "regex": "docker\\-build\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "compile-services",
+   "name": "compile-services (App, Runner, Probe, Nginx, Test Server, CLI, E2E, Infrastructure Agent)",
+   "file": ".github/workflows/compile.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/compile.yml",
+   "regex": "compile\\-services\\ \\(App,\\ Runner,\\ Probe,\\ Nginx,\\ Test\\ Server,\\ CLI,\\ E2E,\\ Infrastructure\\ Agent\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "crossplane-e2e",
+   "name": "Crossplane provider${{ matrix.arch == 'arm64' && ' on arm64' || '' }}",
+   "file": ".github/workflows/crossplane-provider.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/crossplane-provider.yml",
+   "regex": "Crossplane\\ provider.*?( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-docker-image-build",
+   "name": "e2e-docker-image-build",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/release.yml",
+   "regex": "e2e\\-docker\\-image\\-build( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "test-e2e-release-saas",
+   "name": "test-e2e-release-saas",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/release.yml",
+   "regex": "test\\-e2e\\-release\\-saas( \\(.*\\))?",
+   "matrix_jobs": 5
+  },
+  {
+   "job_id": "test-e2e-release-self-hosted",
+   "name": "test-e2e-release-self-hosted",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/release.yml",
+   "regex": "test\\-e2e\\-release\\-self\\-hosted( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "test-e2e-release-enterprise",
+   "name": "test-e2e-release-enterprise",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/release.yml",
+   "regex": "test\\-e2e\\-release\\-enterprise( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "terraform-e2e-tests",
+   "name": "terraform-e2e-tests",
+   "file": ".github/workflows/terraform-provider-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/terraform-provider-e2e.yml",
+   "regex": "terraform\\-e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-docker-image-build",
+   "name": "e2e-docker-image-build",
+   "file": ".github/workflows/test-release.yaml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test-release.yaml",
+   "regex": "e2e\\-docker\\-image\\-build( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-docker-image-merge",
+   "name": "e2e-docker-image-merge",
+   "file": ".github/workflows/test-release.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test-release.yaml",
+   "regex": "e2e\\-docker\\-image\\-merge( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-e2e-test-saas",
+   "name": "test-e2e-test-saas",
+   "file": ".github/workflows/test-release.yaml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test-release.yaml",
+   "regex": "test\\-e2e\\-test\\-saas( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "test-e2e-test-self-hosted",
+   "name": "test-e2e-test-self-hosted",
+   "file": ".github/workflows/test-release.yaml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test-release.yaml",
+   "regex": "test\\-e2e\\-test\\-self\\-hosted( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "test-e2e-test-enterprise",
+   "name": "test-e2e-test-enterprise",
+   "file": ".github/workflows/test-release.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test-release.yaml",
+   "regex": "test\\-e2e\\-test\\-enterprise( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "eBPF e2e (${{ matrix.platform }}, ${{ matrix.runner }})",
+   "file": ".github/workflows/test.kubernetes-agent-ebpf-e2e.yaml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/OneUptime/oneuptime/c960478dade62530b906f47951392ad347c239f0/.github/workflows/test.kubernetes-agent-ebpf-e2e.yaml",
+   "regex": "eBPF\\ e2e\\ \\(.*?,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
 }

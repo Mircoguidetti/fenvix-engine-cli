@@ -1,4 +1,18 @@
 {
  "repo": "aplyd-org/sheet-happens-officer",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "Lint, build and test",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/playwright.config.ts",
+   "regex": "Lint,\\ build\\ and\\ test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

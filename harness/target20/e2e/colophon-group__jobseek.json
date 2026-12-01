@@ -7,6 +7,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml",
    "regex": "Test\\ Web\\ Typesense\\ E2E( \\(.*\\))?",
@@ -18,6 +19,7 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml",
    "regex": "Test\\ Crawler\\ Typesense\\ E2E( \\(.*\\))?",
@@ -29,21 +31,12 @@
    "file": ".github/workflows/ci.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml",
    "regex": "Test\\ Crawler\\ PostgreSQL\\ E2E( \\(.*\\))?",
    "matrix_jobs": 1
-  },
-  {
-   "job_id": "web-smoke",
-   "name": "Web Build Smoke",
-   "file": ".github/workflows/ci.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml",
-   "regex": "Web\\ Build\\ Smoke( \\(.*\\))?",
-   "matrix_jobs": 1
   }
- ]
+ ],
+ "other_workflows": []
 }

@@ -1,4 +1,54 @@
 {
  "repo": "beenuar/AiSOC",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "demo-e2e",
+   "name": "demo cold-run (${{ matrix.os }})",
+   "file": ".github/workflows/aisoc-cli.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/beenuar/AiSOC/f6c1d78f8e6abc528cdc6837a1d3589741daacfb/.github/workflows/aisoc-cli.yml",
+   "regex": "demo\\ cold\\-run\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "golden",
+   "name": "One real event through the real pipeline",
+   "file": ".github/workflows/golden-pipeline.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/beenuar/AiSOC/f6c1d78f8e6abc528cdc6837a1d3589741daacfb/.github/workflows/golden-pipeline.yml",
+   "regex": "One\\ real\\ event\\ through\\ the\\ real\\ pipeline( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "replay-e2e",
+   "name": "Replay evaluation (CLI to API to report, four services)",
+   "file": ".github/workflows/integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/beenuar/AiSOC/f6c1d78f8e6abc528cdc6837a1d3589741daacfb/.github/workflows/integration.yml",
+   "regex": "Replay\\ evaluation\\ \\(CLI\\ to\\ API\\ to\\ report,\\ four\\ services\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "end-to-end",
+   "name": "End-to-end load harness (Compose spine, generous floor)",
+   "file": ".github/workflows/perf.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/beenuar/AiSOC/f6c1d78f8e6abc528cdc6837a1d3589741daacfb/.github/workflows/perf.yml",
+   "regex": "End\\-to\\-end\\ load\\ harness\\ \\(Compose\\ spine,\\ generous\\ floor\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

@@ -7,9 +7,96 @@
    "file": ".github/workflows/ci-nodejs.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "depot-ubuntu-24.04-4",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-nodejs.yml",
    "regex": "Rust\\ ingestion\\ consumer\\ Node\\ API\\ e2e\\ \\(depot\\-ubuntu\\-24\\.04\\-4\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright E2E tests",
+   "file": ".github/workflows/ci-e2e-playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ startsWith(github.head_ref, 'trunk-merge/') && 'depot-ubuntu-24.04-16' || 'depot-ubuntu-24.04-8' }}",
+   "why": "--workers=$GRANIAN_WORKERS",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-e2e-playwright.yml",
+   "regex": "Playwright\\ E2E\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright_tests",
+   "name": "Playwright tests pass",
+   "file": ".github/workflows/ci-e2e-playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ startsWith(github.head_ref, 'trunk-merge/') && 'depot-ubuntu-24.04' || 'ubuntu-24.04' }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-e2e-playwright.yml",
+   "regex": "Playwright\\ tests\\ pass( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "personhog-gate",
+   "name": "PersonHog e2e gate",
+   "file": ".github/workflows/ci-rust.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "depot-ubuntu-24.04-4",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-rust.yml",
+   "regex": "PersonHog\\ e2e\\ gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build-macos",
+   "name": "build-macos",
+   "file": ".github/workflows/desktop-build-test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "depot-macos-26",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/desktop-build-test.yml",
+   "regex": "build\\-macos( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "smoke-macos-x64",
+   "name": "smoke-macos-x64",
+   "file": ".github/workflows/desktop-build-test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-15-intel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/desktop-build-test.yml",
+   "regex": "smoke\\-macos\\-x64( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "publish-macos",
+   "name": "publish-macos",
+   "file": ".github/workflows/desktop-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "depot-macos-26",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/desktop-release.yml",
+   "regex": "publish\\-macos( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-macos-x64",
+   "name": "e2e-macos-x64",
+   "file": ".github/workflows/desktop-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-15-intel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/desktop-release.yml",
+   "regex": "e2e\\-macos\\-x64( \\(.*\\))?",
    "matrix_jobs": 1
   }
  ]

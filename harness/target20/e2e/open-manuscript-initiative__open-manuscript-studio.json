@@ -7,21 +7,49 @@
    "file": ".github/workflows/ci.yml",
    "tool": "playwright",
    "parallel": "serial",
+   "runs_on": "ubuntu-latest",
    "why": "--workers=1",
    "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/.github/workflows/ci.yml",
    "regex": "Build( \\(.*\\))?",
    "matrix_jobs": 1
-  },
+  }
+ ],
+ "other_workflows": [
   {
-   "job_id": "collaboration-demo",
-   "name": "Collaboration demo checks",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "evidence",
+   "name": "Build release evidence",
+   "file": ".github/workflows/1.0-readiness.yml",
    "tool": "playwright",
    "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores), demos/collaboration/playwright.config.js",
-   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/.github/workflows/ci.yml",
-   "regex": "Collaboration\\ demo\\ checks( \\(.*\\))?",
+   "runs_on": "ubuntu-22.04",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/playwright.config.ts",
+   "regex": "Build\\ release\\ evidence( \\(.*\\))?",
    "matrix_jobs": 1
+  },
+  {
+   "job_id": "fixture-tests",
+   "name": "fixture-tests",
+   "file": ".github/workflows/gephi-917-fixtures.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/playwright.config.ts",
+   "regex": "fixture\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "workflow-e2e",
+   "name": "${{ matrix.target.platform }} ${{ matrix.target.version }} (${{ matrix.target.release_tier }}) workflow E2E",
+   "file": ".github/workflows/pkp-integration-environment.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/playwright.config.ts",
+   "regex": ".*?\\ .*?\\ \\(.*?\\)\\ workflow\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 0
   }
  ]
 }

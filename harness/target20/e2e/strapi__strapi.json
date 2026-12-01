@@ -2,70 +2,17 @@
  "repo": "strapi/strapi",
  "jobs": [
   {
-   "job_id": "conditions",
-   "name": "conditions",
-   "file": ".github/workflows/tests.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
-   "regex": "conditions( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
-   "job_id": "e2e_ce",
-   "name": "[CE] e2e (browser: ${{ matrix.project }}) (shard: ${{ matrix.shard }})",
-   "file": ".github/workflows/tests.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "matrix of 4 jobs",
-   "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
-   "regex": "\\[CE\\]\\ e2e\\ \\(browser:\\ .*?\\)\\ \\(shard:\\ .*?\\)( \\(.*\\))?",
-   "matrix_jobs": 4
-  },
-  {
-   "job_id": "e2e_media_library",
-   "name": "[CE] e2e media library (browser: chromium)",
-   "file": ".github/workflows/tests.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
-   "regex": "\\[CE\\]\\ e2e\\ media\\ library\\ \\(browser:\\ chromium\\)( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
-   "job_id": "e2e_media_library_legacy",
-   "name": "[CE] e2e media library (legacy) (browser: chromium)",
-   "file": ".github/workflows/tests.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
-   "regex": "\\[CE\\]\\ e2e\\ media\\ library\\ \\(legacy\\)\\ \\(browser:\\ chromium\\)( \\(.*\\))?",
-   "matrix_jobs": 1
-  },
-  {
    "job_id": "e2e_enterprise_plugins",
    "name": "[EE] e2e enterprise plugins (versions: ${{ matrix.plugin-versions }}) (browser: chromium)",
    "file": ".github/workflows/tests.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ vars.TEST_RUNNER_NAME || 'ubuntu-latest' }}",
    "why": "matrix of 2 jobs",
    "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
    "regex": "\\[EE\\]\\ e2e\\ enterprise\\ plugins\\ \\(versions:\\ .*?\\)\\ \\(browser:\\ chromium\\)( \\(.*\\))?",
    "matrix_jobs": 2
-  },
-  {
-   "job_id": "e2e_ee",
-   "name": "[EE] e2e (browser: ${{ matrix.project }}) (shard: ${{ matrix.shard }})",
-   "file": ".github/workflows/tests.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "matrix of 4 jobs",
-   "evidence": "https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/.github/workflows/tests.yml",
-   "regex": "\\[EE\\]\\ e2e\\ \\(browser:\\ .*?\\)\\ \\(shard:\\ .*?\\)( \\(.*\\))?",
-   "matrix_jobs": 4
   }
- ]
+ ],
+ "other_workflows": []
 }

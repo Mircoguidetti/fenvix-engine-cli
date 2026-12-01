@@ -7,6 +7,7 @@
    "file": ".github/workflows/cypress.yml",
    "tool": "other",
    "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
    "why": "",
    "evidence": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml",
    "regex": "e2e\\-typecheck( \\(.*\\))?",
@@ -16,8 +17,9 @@
    "job_id": "cypress-run",
    "name": "cypress-run",
    "file": ".github/workflows/cypress.yml",
-   "tool": "playwright",
+   "tool": "cypress",
    "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
    "why": "matrix of 3 jobs",
    "evidence": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml",
    "regex": "cypress\\-run( \\(.*\\))?",
@@ -27,9 +29,10 @@
    "job_id": "cypress-run-saas",
    "name": "cypress-run-saas",
    "file": ".github/workflows/cypress.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
    "evidence": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml",
    "regex": "cypress\\-run\\-saas( \\(.*\\))?",
    "matrix_jobs": 1
@@ -38,12 +41,14 @@
    "job_id": "cypress-run-demo",
    "name": "cypress-run-demo",
    "file": ".github/workflows/cypress.yml",
-   "tool": "playwright",
-   "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
    "evidence": "https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml",
    "regex": "cypress\\-run\\-demo( \\(.*\\))?",
    "matrix_jobs": 1
   }
- ]
+ ],
+ "other_workflows": []
 }

@@ -1,27 +1,30 @@
 {
  "repo": "Kilo-Org/cloud",
- "jobs": [
+ "jobs": [],
+ "other_workflows": [
   {
-   "job_id": "changes",
-   "name": "changes",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/chromatic.yml",
    "tool": "playwright",
    "parallel": "parallel",
+   "runs_on": "${{ vars.RUNNER_LARGE_LABEL || 'blacksmith-8vcpu-ubuntu-2404' }}",
    "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/Kilo-Org/cloud/165daa611dcd3653be875924680a2826e2ef897b/.github/workflows/ci.yml",
-   "regex": "changes( \\(.*\\))?",
+   "evidence": "https://raw.githubusercontent.com/Kilo-Org/cloud/165daa611dcd3653be875924680a2826e2ef897b/.github/workflows/chromatic.yml",
+   "regex": "playwright( \\(.*\\))?",
    "matrix_jobs": 1
   },
   {
-   "job_id": "mobile-diagram-host",
-   "name": "mobile-diagram-host",
-   "file": ".github/workflows/ci.yml",
+   "job_id": "e2e-chrome-shard",
+   "name": "e2e-chrome (${{ matrix.shard }}/2)",
+   "file": ".github/workflows/extension-ci.yml",
    "tool": "playwright",
    "parallel": "parallel",
-   "why": "Playwright default workers (half the runner's cores)",
-   "evidence": "https://raw.githubusercontent.com/Kilo-Org/cloud/165daa611dcd3653be875924680a2826e2ef897b/.github/workflows/ci.yml",
-   "regex": "mobile\\-diagram\\-host( \\(.*\\))?",
-   "matrix_jobs": 1
+   "runs_on": "${{ vars.RUNNER_MEDIUM_LABEL || 'blacksmith-4vcpu-ubuntu-2404' }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/Kilo-Org/cloud/165daa611dcd3653be875924680a2826e2ef897b/.github/workflows/extension-ci.yml",
+   "regex": "e2e\\-chrome\\ \\(.*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
   }
  ]
 }

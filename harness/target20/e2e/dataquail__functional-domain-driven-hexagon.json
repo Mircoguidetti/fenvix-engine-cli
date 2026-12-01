@@ -1,4 +1,18 @@
 {
  "repo": "dataquail/functional-domain-driven-hexagon",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "acceptance",
+   "name": "Playwright acceptance",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/dataquail/functional-domain-driven-hexagon/ac0398c260c285b36d76fb7ec7de2d47ef2d8a6f/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ acceptance( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }

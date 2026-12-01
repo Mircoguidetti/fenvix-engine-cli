@@ -1,4 +1,114 @@
 {
  "repo": "FuzeOne/FuzeFront",
- "jobs": []
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frames-and-built-component",
+   "name": "Frames + built component (pre-production)",
+   "file": ".github/workflows/billing-invoices-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "tests/e2e/billing-invoices/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/tests/e2e/billing-invoices/playwright.config.ts",
+   "regex": "Frames\\ \\+\\ built\\ component\\ \\(pre\\-production\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "postprod-smoke",
+   "name": "Postprod smoke (live app)",
+   "file": ".github/workflows/billing-invoices-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "tests/e2e/billing-invoices/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/tests/e2e/billing-invoices/playwright.config.ts",
+   "regex": "Postprod\\ smoke\\ \\(live\\ app\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "selection-list-service-e2e",
+   "name": "Selection list E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=4",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/.github/workflows/ci.yml",
+   "regex": "Selection\\ list\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "dispatch-e2e-agent",
+   "name": "Dispatch frontend-test-engineer agent",
+   "file": ".github/workflows/ds-propagate.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/playwright.config.ts",
+   "regex": "Dispatch\\ frontend\\-test\\-engineer\\ agent( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "signin",
+   "name": "Playwright sign-in flow",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/playwright.config.ts",
+   "regex": "Playwright\\ sign\\-in\\ flow( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "signup-experience",
+   "name": "Playwright signup experience (mocked)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/playwright.config.ts",
+   "regex": "Playwright\\ signup\\ experience\\ \\(mocked\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Playwright nav + contrast",
+   "file": ".github/workflows/fuzefront-website-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "fuzefront-website/frontend/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/fuzefront-website/frontend/playwright.config.ts",
+   "regex": "Playwright\\ nav\\ \\+\\ contrast( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "google-oauth-e2e",
+   "name": "Google OAuth full flow",
+   "file": ".github/workflows/google-oauth-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/playwright.config.ts",
+   "regex": "Google\\ OAuth\\ full\\ flow( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "oidc-plumbing-e2e",
+   "name": "OIDC plumbing (local user, no Google)",
+   "file": ".github/workflows/oidc-plumbing-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/FuzeOne/FuzeFront/f5023162433f85f1fdfda1084b832dc264f0cb0d/playwright.config.ts",
+   "regex": "OIDC\\ plumbing\\ \\(local\\ user,\\ no\\ Google\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
 }
