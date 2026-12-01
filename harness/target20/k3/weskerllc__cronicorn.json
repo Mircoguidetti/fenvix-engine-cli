@@ -1,0 +1,77 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 23,
+"n_paths": 23,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 6,
+"n_paths": 6,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"packages/adapter-ai/src/__tests__/client.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aweskerllc%2Fcronicorn+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "packages/adapter-ai/src/__tests__/client.test.ts",
+"url": "https://raw.githubusercontent.com/weskerllc/cronicorn/e47a474e1e2f039dc8fb2e8931e9baaec29fafc3/packages/adapter-ai/src/__tests__/client.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T07:34:59Z"
+}
