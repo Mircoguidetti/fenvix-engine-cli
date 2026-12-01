@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 14,
+"n_paths": 14,
+"test_paths": [
+"tests/mcp/eval/run-eval.ts",
+"tests/mcp/eval/flows.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afinlynq%2Ffinlynq+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "tests/mcp/eval/run-eval.ts",
+"url": "https://raw.githubusercontent.com/finlynq/finlynq/f1c3886158da36f0e4366a7e6dd38a8b4e444627/tests/mcp/eval/run-eval.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/mcp/eval/flows.ts",
+"url": "https://raw.githubusercontent.com/finlynq/finlynq/f1c3886158da36f0e4366a7e6dd38a8b4e444627/tests/mcp/eval/flows.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T06:42:26Z"
+}

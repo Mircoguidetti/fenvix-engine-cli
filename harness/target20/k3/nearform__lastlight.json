@@ -1,0 +1,656 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 8,
+"url": "https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 124,
+"n_paths": 124,
+"test_paths": [
+"apps/server/spec/00-overview.md",
+"apps/server/spec/09-sandbox.md",
+"apps/server/spec/05-router.md",
+"apps/server/spec/10-state.md",
+"apps/server/spec/02-configuration.md",
+"packages/cli/tests/setup.test.ts",
+"apps/server/tests/config.test.ts",
+"packages/cli/tests/repo-cli.test.ts",
+"apps/server/tests/providers.test.ts",
+"apps/server/tests/engine/llm.test.ts",
+"packages/agentic-pi/test/args.test.ts",
+"apps/server/tests/engine/oauth.test.ts",
+"apps/server/tests/engine/screen.test.ts",
+"packages/agentic-pi/test/models.test.ts",
+"packages/agentic-pi/test/providers.test.ts",
+"apps/server/tests/engine/classifier.test.ts",
+"apps/server/tests/engine/chat-runner.test.ts",
+"packages/agentic-pi/test/run.integration.test.ts",
+"apps/server/tests/engine/chat-runner.oauth.test.ts",
+"apps/server/tests/admin/repo-config-routes.test.ts",
+"packages/agentic-pi/test/telemetry/no-stdout.test.ts",
+"apps/server/tests/engine/agent-executor.oauth.test.ts",
+"apps/server/tests/workflows/resume-repo-config.test.ts",
+"apps/server/tests/config-overlay.test.ts",
+"packages/agentic-pi/test/run-sandbox.integration.test.ts",
+"packages/agentic-pi/test/run-auth-file.integration.test.ts",
+"packages/agentic-pi/test/telemetry/mapper.test.ts",
+"apps/server/tests/workflows/pr-fix-attempts.test.ts",
+"packages/agentic-pi/test/run-sandbox-image.integration.test.ts",
+"apps/evals/scripts/band.test.ts",
+"apps/server/tests/workflows/repo-config-wiring.test.ts",
+"apps/evals/src/mechanism.test.ts",
+"apps/server/tests/sandbox/k8s/egress-policy.test.ts",
+"apps/server/tests/telemetry/index.test.ts",
+"apps/evals/dashboard/src/lib/runGroups.test.ts",
+"apps/server/tests/config/repo-config.test.ts",
+"apps/server/tests/sandbox/model-gateway.test.ts",
+"apps/server/tests/engine/event-shim.test.ts",
+"apps/server/tests/sandbox/egress-allowlist.test.ts",
+"apps/server/tests/admin/config-redaction.test.ts",
+"apps/evals/scripts/backfill-pipeline.test.ts",
+"apps/server/tests/config/repo-config-shared.test.ts",
+"apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts",
+"apps/server/tests/workflows/pr-review-probes.test.ts",
+"packages/agentic-pi/test/fixtures/phase1-smoke-openai-gpt54-nano.jsonl",
+"packages/agentic-pi/test/fixtures/phase3-smoke-sandbox-gondolin.jsonl",
+"packages/agentic-pi/test/fixtures/phase2-smoke-github-read-profile.jsonl"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 195,
+"n_paths": 195,
+"test_paths": [
+"apps/server/spec/00-overview.md",
+"apps/server/spec/09-sandbox.md",
+"apps/server/spec/11-chat.md",
+"apps/server/spec/10-state.md",
+"apps/server/spec/05-router.md",
+"apps/server/spec/02-configuration.md",
+"packages/cli/tests/setup.test.ts",
+"apps/server/tests/providers.test.ts",
+"apps/server/tests/engine/llm.test.ts",
+"apps/server/tests/engine/oauth.test.ts",
+"apps/evals/src/internal-recall.test.ts",
+"packages/agentic-pi/test/models.test.ts",
+"packages/agentic-pi/test/providers.test.ts",
+"apps/server/tests/engine/chat-runner.test.ts",
+"apps/server/tests/sandbox/k8s/secret.test.ts",
+"apps/evals/dashboard/src/lib/runGroups.test.ts",
+"apps/server/tests/sandbox/model-gateway.test.ts",
+"apps/server/tests/telemetry/openinference.test.ts",
+"apps/server/tests/engine/chat-runner.oauth.test.ts",
+"apps/server/dashboard/tests/assistantChips.test.ts",
+"apps/server/tests/config/provider-endpoints.test.ts",
+"apps/server/tests/engine/agent-executor.oauth.test.ts",
+"apps/server/tests/workflows/resume-repo-config.test.ts",
+"apps/server/tests/workflows/resume-context.test.ts",
+"apps/server/tests/overlay-bootstrap.test.ts",
+"apps/server/tests/admin/repo-config-routes.test.ts",
+"apps/server/tests/workflows/repo-agent-context.test.ts",
+"apps/server/tests/config.test.ts",
+"apps/evals/src/site-summary.test.ts",
+"apps/server/tests/workflows/repo-config-wiring.test.ts",
+"apps/evals/src/repeats.test.ts",
+"apps/evals/src/mechanism.test.ts",
+"apps/evals/scripts/band.test.ts",
+"apps/server/tests/config/repo-config.test.ts",
+"packages/cli/tests/repo-cli.test.ts",
+"apps/server/tests/workflows/autonomy-merge.test.ts",
+"apps/evals/scripts/backfill-pipeline.test.ts",
+"apps/evals/src/micro-survey.test.ts",
+"apps/evals/src/unit-survey-index.test.ts",
+"apps/server/tests/workflows/pr-fix-attempts.test.ts",
+"apps/server/tests/sandbox/k8s/kubernetes.integration.test.ts",
+"apps/server/tests/sandbox/egress-allowlist.test.ts",
+"apps/server/tests/admin/config-redaction.test.ts",
+"apps/server/tests/workflows/fanout.test.ts",
+"apps/server/tests/workflows/survey-units.test.ts",
+"apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts",
+"apps/server/tests/engine/agent-executor.concurrent-github-creds.test.ts",
+"apps/server/tests/config/repo-config-shared.test.ts",
+"apps/server/tests/workflows/pr-review-probes.test.ts",
+"apps/server/tests/config-overlay.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anearform%2Flastlight+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/server/spec/00-overview.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/00-overview.md"
+},
+{
+"term": "openai",
+"path": "apps/server/spec/09-sandbox.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/09-sandbox.md"
+},
+{
+"term": "openai",
+"path": "apps/server/spec/05-router.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/05-router.md"
+},
+{
+"term": "openai",
+"path": "apps/server/spec/10-state.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/10-state.md"
+},
+{
+"term": "openai",
+"path": "apps/server/spec/02-configuration.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/02-configuration.md"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/setup.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/cli/tests/setup.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/repo-cli.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/cli/tests/repo-cli.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/providers.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/providers.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/llm.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/llm.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/args.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/args.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/oauth.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/screen.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/screen.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/models.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/providers.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/providers.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/classifier.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/classifier.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/chat-runner.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/chat-runner.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/run.integration.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/run.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/chat-runner.oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/chat-runner.oauth.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/admin/repo-config-routes.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/admin/repo-config-routes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/telemetry/no-stdout.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/telemetry/no-stdout.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/agent-executor.oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/agent-executor.oauth.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/workflows/resume-repo-config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/resume-repo-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/config-overlay.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config-overlay.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/run-sandbox.integration.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/run-sandbox.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/run-auth-file.integration.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/run-auth-file.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/telemetry/mapper.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/telemetry/mapper.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/workflows/pr-fix-attempts.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/pr-fix-attempts.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/run-sandbox-image.integration.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/run-sandbox-image.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/evals/scripts/band.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/scripts/band.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/workflows/repo-config-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/repo-config-wiring.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/evals/src/mechanism.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/mechanism.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/sandbox/k8s/egress-policy.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/k8s/egress-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/telemetry/index.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/telemetry/index.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/evals/dashboard/src/lib/runGroups.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/dashboard/src/lib/runGroups.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/config/repo-config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config/repo-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/sandbox/model-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/model-gateway.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/engine/event-shim.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/event-shim.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/sandbox/egress-allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/egress-allowlist.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/admin/config-redaction.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/admin/config-redaction.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/evals/scripts/backfill-pipeline.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/scripts/backfill-pipeline.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/config/repo-config-shared.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config/repo-config-shared.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/tests/workflows/pr-review-probes.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/pr-review-probes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/fixtures/phase1-smoke-openai-gpt54-nano.jsonl",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/fixtures/phase1-smoke-openai-gpt54-nano.jsonl"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/fixtures/phase3-smoke-sandbox-gondolin.jsonl",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/fixtures/phase3-smoke-sandbox-gondolin.jsonl"
+},
+{
+"term": "openai",
+"path": "packages/agentic-pi/test/fixtures/phase2-smoke-github-read-profile.jsonl",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/fixtures/phase2-smoke-github-read-profile.jsonl"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/00-overview.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/00-overview.md"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/09-sandbox.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/09-sandbox.md"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/11-chat.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/11-chat.md"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/10-state.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/10-state.md"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/05-router.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/05-router.md"
+},
+{
+"term": "anthropic",
+"path": "apps/server/spec/02-configuration.md",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/spec/02-configuration.md"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/tests/setup.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/cli/tests/setup.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/providers.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/llm.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/llm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/oauth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/internal-recall.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/internal-recall.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agentic-pi/test/models.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agentic-pi/test/providers.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/agentic-pi/test/providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/chat-runner.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/chat-runner.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/sandbox/k8s/secret.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/k8s/secret.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/dashboard/src/lib/runGroups.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/dashboard/src/lib/runGroups.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/sandbox/model-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/model-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/telemetry/openinference.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/telemetry/openinference.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/chat-runner.oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/chat-runner.oauth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/dashboard/tests/assistantChips.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/dashboard/tests/assistantChips.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/config/provider-endpoints.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config/provider-endpoints.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/agent-executor.oauth.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/agent-executor.oauth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/resume-repo-config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/resume-repo-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/resume-context.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/resume-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/overlay-bootstrap.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/overlay-bootstrap.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/admin/repo-config-routes.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/admin/repo-config-routes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/repo-agent-context.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/repo-agent-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/site-summary.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/site-summary.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/repo-config-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/repo-config-wiring.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/repeats.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/repeats.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/mechanism.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/mechanism.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/scripts/band.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/scripts/band.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/config/repo-config.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config/repo-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/tests/repo-cli.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/packages/cli/tests/repo-cli.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/autonomy-merge.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/autonomy-merge.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/scripts/backfill-pipeline.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/scripts/backfill-pipeline.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/micro-survey.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/micro-survey.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/evals/src/unit-survey-index.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/evals/src/unit-survey-index.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/pr-fix-attempts.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/pr-fix-attempts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/sandbox/k8s/kubernetes.integration.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/k8s/kubernetes.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/sandbox/egress-allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/egress-allowlist.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/admin/config-redaction.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/admin/config-redaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/fanout.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/fanout.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/survey-units.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/survey-units.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/sandbox/k8s/kubernetes-sandbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/engine/agent-executor.concurrent-github-creds.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/engine/agent-executor.concurrent-github-creds.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/config/repo-config-shared.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config/repo-config-shared.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/workflows/pr-review-probes.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/workflows/pr-review-probes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/config-overlay.test.ts",
+"url": "https://raw.githubusercontent.com/nearform/lastlight/d555a4fd31015459482f184e8d615f2c1d674163/apps/server/tests/config-overlay.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T06:38:26Z"
+}

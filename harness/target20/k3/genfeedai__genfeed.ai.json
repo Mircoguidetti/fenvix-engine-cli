@@ -1,0 +1,1509 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+filename%3A_ci-validation.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 375,
+"n_paths": 375,
+"test_paths": [
+"apps/server/api/src/services/moderation/providers/openai-moderation.provider.spec.ts",
+"apps/server/api/src/services/integrations/openai-llm/services/openai-llm.service.spec.ts",
+"apps/server/api/src/services/integrations/openai-llm/services/openai-oauth.service.spec.ts",
+"apps/server/api/src/services/integrations/openai-llm/controllers/openai-oauth.controller.spec.ts",
+"apps/marketing/src/components/home/_agents.spec.tsx",
+"packages/pricing/src/provider-pricing.spec.ts",
+"packages/agent/src/utils/agent-runtime-options.util.spec.ts",
+"packages/agent/src/components/AgentDesktopRuntimeBar.spec.tsx",
+"packages/agent/src/hooks/use-agent-chat.spec.tsx",
+"apps/server/api/src/services/moderation/moderation.settings.spec.ts",
+"packages/helpers/src/media/image-quality/image-quality.helper.spec.ts",
+"apps/server/api/src/services/byok/byok.service.spec.ts",
+"apps/server/api/src/services/byok/byok-provider-factory.service.spec.ts",
+"apps/server/api/src/collections/models/model.serializer.spec.ts",
+"packages/libs/config/cors.config.spec.ts",
+"apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts",
+"packages/workflows/src/engine/executors/saas/seo-rewrite-executor.spec.ts",
+"apps/server/notifications/src/webhooks/webhooks.controller.spec.ts",
+"apps/server/notifications/src/services/terminal/terminal-environment.spec.ts",
+"apps/server/api/src/services/byok/byok-provider-map.util.spec.ts",
+"packages/pricing/src/reviewed-rates/replicate-variant-selectors.spec.ts",
+"apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts",
+"apps/server/api/src/collections/trends/utils/trend-source-classification.util.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/utils/agent-response-model.util.spec.ts",
+"apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts",
+"apps/server/api/src/services/media-assessment/media-gates.outage.spec.ts",
+"apps/server/api/src/services/generation-brief/compile-remaining-image-generation-brief.spec.ts",
+"apps/server/api/src/collections/workflows/services/video-qa-continuity-resolver.service.spec.ts",
+"apps/server/api/src/collections/outliers/services/breakout-generation-plan.service.spec.ts",
+"apps/server/api/src/helpers/exceptions/exceptions.spec.ts",
+"apps/server/api/src/endpoints/onboarding/services/onboarding-readiness.service.spec.ts",
+"apps/server/api/src/helpers/utils/credits/model-variant-pricing.spec.ts",
+"packages/agent/src/hooks/use-desktop-cli-agent-chat.spec.tsx",
+"apps/server/api/src/seeds/model-catalog-seed.service.spec.ts",
+"apps/server/api/src/collections/social-sources/services/social-sources.service.spec.ts",
+"apps/server/workers/src/services/model-discovery.service.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/tools/agent-onboarding-tool-handler.service.spec.ts",
+"apps/server/api/src/services/router/router.service.spec.ts",
+"packages/agent/src/components/AgentChatContainer.spec.tsx",
+"apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.service.spec.ts",
+"apps/server/api/src/services/router/generation-quote-settings.parity.spec.ts",
+"apps/server/mcp/src/services/streamable-http.integration.spec.ts",
+"apps/server/api/src/endpoints/ai-actions/branded-text-actions.service.spec.ts",
+"apps/server/api/src/services/integrations/llm/structured-output.util.spec.ts",
+"apps/server/api/src/services/reply-bot/reply-generation.service.spec.ts",
+"apps/server/api/src/services/router/agent-generation-estimate.service.spec.ts",
+"apps/server/workers/src/crons/model-watcher/cron.model-watcher.service.spec.ts",
+"apps/server/api/src/collections/platform-settings/dto/update-platform-setting.dto.spec.ts",
+"apps/server/api/src/collections/platform-settings/services/platform-settings.service.spec.ts",
+"apps/server/api/src/collections/trends/services/modules/trend-fetch.service.spec.ts",
+"apps/server/api/src/services/prompt-builder/builders/replicate/replicate-media.builder.spec.ts",
+"apps/server/api/src/collections/source-posts/services/source-posts.service.spec.ts",
+"apps/server/api/src/collections/posts/services/post-account-generation-billing.service.spec.ts",
+"apps/server/api/src/collections/evaluations/services/evaluations-operations.service.spec.ts",
+"scripts/content-eval/cli.test.ts",
+"packages/helpers/src/video-duration.helper.test.ts",
+"scripts/content-eval/contracts.test.ts",
+"scripts/content-eval/calibration/suite.test.ts",
+"packages/cli/tests/commands/host/server.test.ts",
+"scripts/content-eval/media/suite.test.ts",
+"scripts/ci/mcp-auth-network-guard.test.mjs",
+"packages/helpers/src/aspect-ratio.helper.test.ts",
+"packages/serializers/__tests__/social-source.serializer.test.ts",
+"apps/web/app/(onboarding)/onboarding/(wizard)/providers/providers-content.behavior.test.tsx",
+"apps/web/app/(onboarding)/onboarding/(wizard)/summary/summary-content.behavior.test.tsx",
+"apps/web/src/features/studio/playground/utils/studio-playground-settings.test.ts",
+"apps/web/src/features/studio/components/dropdowns/generation-setup/GenerationSetupModelSection.test.tsx",
+"apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/content.test.tsx",
+"apps/web/app/(protected)/[orgSlug]/~/settings/(pages)/organization/organization-identity-defaults-card.test.tsx",
+"apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/skill-detail-panel.test.tsx",
+"apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts",
+"apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/AgentDetailPage.test.tsx",
+"apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl",
+"apps/server/api/src/services/agent-campaign/content-engine-parsing.util.spec.ts",
+"apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts",
+"apps/server/api/src/services/moderation/media-moderation.service.spec.ts",
+"apps/server/api/src/services/router/image-variant-estimate.parity.spec.ts",
+"apps/server/mcp/src/ui/card-data.spec.ts",
+"packages/agent/src/components/AgentPanel.spec.tsx",
+"apps/server/api/src/collections/images/services/image-generation-provider.util.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.controller.spec.ts",
+"apps/server/workers/src/services/replicate-model-contract-sync.service.spec.ts",
+"apps/server/api/src/endpoints/mcp/mcp.controller.spec.ts",
+"packages/pricing/src/generation-credits.property.spec.ts",
+"apps/server/api/src/collections/images/services/image-generation-prompt-settings.util.spec.ts",
+"apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts",
+"apps/server/api/src/services/prompt-builder/builders/replicate/base-replicate.builder.spec.ts",
+"apps/server/api/src/services/agent-runtime/agent-runtime.service.spec.ts",
+"apps/server/api/src/services/prompt-builder/builders/replicate/replicate-text.builder.spec.ts",
+"apps/server/api/src/collections/trends/services/trend-reference-corpus.service.spec.ts",
+"apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts",
+"apps/server/api/src/endpoints/admin/model-pricing/model-pricing.service.spec.ts",
+"apps/server/api/src/collections/skills/services/skills.service.spec.ts",
+"packages/workflows/src/engine/templates/clip-chain-video.template.spec.ts",
+"apps/server/api/src/services/branded-generation-receipts/branded-generation-provisional-assertion.spec.ts",
+"apps/server/api/src/services/agent-threading/services/agent-thread-projector.service.spec.ts",
+"apps/server/api/src/endpoints/admin/model-pricing/model-pricing.controller.spec.ts",
+"apps/server/api/src/collections/workflows/services/workflow-generation.service.spec.ts",
+"apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts",
+"apps/server/api/src/services/media-perception/media-perception.service.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 144,
+"n_paths": 144,
+"test_paths": [
+"apps/server/api/src/services/integrations/anthropic/services/anthropic.service.spec.ts",
+"apps/server/api/src/services/byok/text-dispatch-byok.util.spec.ts",
+"apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts",
+"apps/server/api/src/collections/articles/dto/generate-articles.dto.spec.ts",
+"apps/server/notifications/src/services/terminal/terminal-environment.spec.ts",
+"apps/server/api/src/services/agent-spawn/agent-spawn.service.spec.ts",
+"apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts",
+"apps/server/api/src/services/integrations/llm/llm-vendor-cost-aggregate.util.spec.ts",
+"apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts",
+"apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts",
+"apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/utils/agent-auto-routing-round.util.spec.ts",
+"apps/server/api/src/collections/articles/services/articles.service.model-config.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/agent-chat-model-registry.service.spec.ts",
+"apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts",
+"playwright/e2e/readme/capture-readme-assets.spec.ts",
+"packages/agent/src/utils/format-agent-error.util.spec.ts",
+"apps/server/api/src/services/byok/byok-provider-map.util.spec.ts",
+"apps/server/api/src/collections/prompts/controllers/prompts-transformations.controller.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/utils/agent-tool-definitions.util.spec.ts",
+"apps/server/api/src/endpoints/admin/economics/economics.service.spec.ts",
+"apps/server/api/src/endpoints/admin/unit-economics/unit-economics.service.spec.ts",
+"apps/server/api/src/services/integrations/linkedin/services/linkedin-trend-resolver.service.spec.ts",
+"apps/server/api/src/collections/organizations/services/mcp-enterprise-auth-config.service.spec.ts",
+"apps/server/api/src/services/integrations/llm/dedicated-text-route.service.spec.ts",
+"apps/server/api/src/services/integrations/replicate/services/replicate.service.spec.ts",
+"apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts",
+"apps/server/api/src/collections/articles/services/article-generation-credits.service.spec.ts",
+"apps/server/api/src/collections/prompts/services/prompt-transformation.service.spec.ts",
+"apps/server/api/src/services/agent-context-assembly/agent-context-assembly.service.spec.ts",
+"apps/server/api/src/services/agent-orchestrator/utils/agent-llm-round-reservation.util.spec.ts",
+"apps/server/api/src/collections/articles/controllers/operations/articles-operations.controller.spec.ts",
+"apps/server/api/src/collections/visual-projects/services/visual-project-brand-context.service.spec.ts",
+"scripts/content-eval/cli.test.ts",
+"scripts/content-eval/spend.test.ts",
+"scripts/content-eval/families.test.ts",
+"scripts/content-eval/contracts.test.ts",
+"scripts/content-eval/media/panel.test.ts",
+"packages/cli/tests/commands/host/detect.test.ts",
+"scripts/content-eval/calibration/judges.test.ts",
+"packages/contracts/__tests__/enums/byok-provider.enum.test.ts",
+"scripts/content-eval/calibration/analyze.test.ts",
+"scripts/content-eval/media/schnell-grid.test.ts",
+"scripts/content-eval/noise/analyze.test.ts",
+"scripts/content-eval/media/suite.test.ts",
+"scripts/content-eval/calibration/summary.test.ts",
+"scripts/content-eval/outliers/report.test.ts",
+"apps/web/app/(protected)/admin/economics/costs/costs-report.test.tsx",
+"scripts/ci/calibration-gate.test.ts",
+"scripts/content-eval/runner.test.ts",
+"scripts/content-eval/scorers/judge.test.ts",
+"packages/cli/tests/commands/host/generate.test.ts",
+"scripts/content-eval/calibration/suite.test.ts",
+"scripts/content-eval/media/run-media-ladder.test.ts",
+"packages/contracts/__tests__/enums/model.enum.test.ts",
+"apps/web/app/(protected)/admin/organizations/components/organization-spending-panel.test.tsx",
+"apps/web/src/features/brands/components/brand-kit/writing-voice/AgentProfilePlatformOverrideFields.test.tsx",
+"packages/contracts/src/constants/agent-chat-models.constant.test.ts",
+"apps/web/app/(protected)/admin/economics/organizations/unit-economics-report.test.tsx",
+"apps/server/api/src/collections/optimizers/__tests__/optimizers.service.spec.ts",
+"apps/server/api/test/integration/proactive-agent-production-turn.fixture.ts",
+"apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts",
+"apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agenfeedai%2Fgenfeed.ai+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/server/api/src/services/moderation/providers/openai-moderation.provider.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/moderation/providers/openai-moderation.provider.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/openai-llm/services/openai-llm.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openai-llm/services/openai-llm.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/openai-llm/services/openai-oauth.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openai-llm/services/openai-oauth.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/openai-llm/controllers/openai-oauth.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openai-llm/controllers/openai-oauth.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/marketing/src/components/home/_agents.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/marketing/src/components/home/_agents.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/pricing/src/provider-pricing.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/pricing/src/provider-pricing.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/utils/agent-runtime-options.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/utils/agent-runtime-options.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/components/AgentDesktopRuntimeBar.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/components/AgentDesktopRuntimeBar.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/hooks/use-agent-chat.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/hooks/use-agent-chat.spec.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/moderation/moderation.settings.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/moderation/moderation.settings.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/helpers/src/media/image-quality/image-quality.helper.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/helpers/src/media/image-quality/image-quality.helper.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/byok/byok.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/byok/byok.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/byok/byok-provider-factory.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/byok/byok-provider-factory.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/models/model.serializer.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/models/model.serializer.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/libs/config/cors.config.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/libs/config/cors.config.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflows/src/engine/executors/saas/seo-rewrite-executor.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/workflows/src/engine/executors/saas/seo-rewrite-executor.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/notifications/src/webhooks/webhooks.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/notifications/src/webhooks/webhooks.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/notifications/src/services/terminal/terminal-environment.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/notifications/src/services/terminal/terminal-environment.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/byok/byok-provider-map.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/byok/byok-provider-map.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/pricing/src/reviewed-rates/replicate-variant-selectors.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/pricing/src/reviewed-rates/replicate-variant-selectors.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/trends/utils/trend-source-classification.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/trends/utils/trend-source-classification.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/utils/agent-response-model.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/utils/agent-response-model.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/media-assessment/media-gates.outage.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/media-assessment/media-gates.outage.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/generation-brief/compile-remaining-image-generation-brief.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/generation-brief/compile-remaining-image-generation-brief.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/workflows/services/video-qa-continuity-resolver.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/workflows/services/video-qa-continuity-resolver.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/outliers/services/breakout-generation-plan.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/outliers/services/breakout-generation-plan.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/helpers/exceptions/exceptions.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/helpers/exceptions/exceptions.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/onboarding/services/onboarding-readiness.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/onboarding/services/onboarding-readiness.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/helpers/utils/credits/model-variant-pricing.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/helpers/utils/credits/model-variant-pricing.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/hooks/use-desktop-cli-agent-chat.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/hooks/use-desktop-cli-agent-chat.spec.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/seeds/model-catalog-seed.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/seeds/model-catalog-seed.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/social-sources/services/social-sources.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/social-sources/services/social-sources.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/workers/src/services/model-discovery.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/workers/src/services/model-discovery.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/tools/agent-onboarding-tool-handler.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/tools/agent-onboarding-tool-handler.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/router/router.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/router/router.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/components/AgentChatContainer.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/components/AgentChatContainer.spec.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/router/generation-quote-settings.parity.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/router/generation-quote-settings.parity.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/mcp/src/services/streamable-http.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/mcp/src/services/streamable-http.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/ai-actions/branded-text-actions.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/ai-actions/branded-text-actions.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/llm/structured-output.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/structured-output.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/reply-bot/reply-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/reply-bot/reply-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/router/agent-generation-estimate.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/router/agent-generation-estimate.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/workers/src/crons/model-watcher/cron.model-watcher.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/workers/src/crons/model-watcher/cron.model-watcher.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/platform-settings/dto/update-platform-setting.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/platform-settings/dto/update-platform-setting.dto.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/platform-settings/services/platform-settings.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/platform-settings/services/platform-settings.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/trends/services/modules/trend-fetch.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/trends/services/modules/trend-fetch.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/builders/replicate/replicate-media.builder.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/builders/replicate/replicate-media.builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/source-posts/services/source-posts.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/source-posts/services/source-posts.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/posts/services/post-account-generation-billing.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/posts/services/post-account-generation-billing.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/evaluations/services/evaluations-operations.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/evaluations/services/evaluations-operations.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/cli.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/cli.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/helpers/src/video-duration.helper.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/helpers/src/video-duration.helper.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/contracts.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/contracts.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/calibration/suite.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/suite.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/commands/host/server.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/server.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/media/suite.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/suite.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/mcp-auth-network-guard.test.mjs",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/ci/mcp-auth-network-guard.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/helpers/src/aspect-ratio.helper.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/helpers/src/aspect-ratio.helper.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/serializers/__tests__/social-source.serializer.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/serializers/__tests__/social-source.serializer.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(onboarding)/onboarding/(wizard)/providers/providers-content.behavior.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(onboarding)/onboarding/(wizard)/providers/providers-content.behavior.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(onboarding)/onboarding/(wizard)/summary/summary-content.behavior.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(onboarding)/onboarding/(wizard)/summary/summary-content.behavior.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/studio/playground/utils/studio-playground-settings.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/studio/playground/utils/studio-playground-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/studio/components/dropdowns/generation-setup/GenerationSetupModelSection.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/studio/components/dropdowns/generation-setup/GenerationSetupModelSection.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/content.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/content.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/~/settings/(pages)/organization/organization-identity-defaults-card.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/~/settings/(pages)/organization/organization-identity-defaults-card.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/skill-detail-panel.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/skill-detail-panel.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/AgentDetailPage.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/AgentDetailPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-campaign/content-engine-parsing.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-campaign/content-engine-parsing.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/moderation/media-moderation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/moderation/media-moderation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/router/image-variant-estimate.parity.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/router/image-variant-estimate.parity.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/mcp/src/ui/card-data.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/mcp/src/ui/card-data.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/components/AgentPanel.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/components/AgentPanel.spec.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/images/services/image-generation-provider.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/images/services/image-generation-provider.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/agent-studio-handoff.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/workers/src/services/replicate-model-contract-sync.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/workers/src/services/replicate-model-contract-sync.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/mcp/mcp.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/mcp/mcp.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/pricing/src/generation-credits.property.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/pricing/src/generation-credits.property.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/images/services/image-generation-prompt-settings.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/images/services/image-generation-prompt-settings.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/builders/replicate/base-replicate.builder.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/builders/replicate/base-replicate.builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-runtime/agent-runtime.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-runtime/agent-runtime.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/builders/replicate/replicate-text.builder.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/builders/replicate/replicate-text.builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/trends/services/trend-reference-corpus.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/trends/services/trend-reference-corpus.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/admin/model-pricing/model-pricing.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/admin/model-pricing/model-pricing.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/skills/services/skills.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/skills/services/skills.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/workflows/src/engine/templates/clip-chain-video.template.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/workflows/src/engine/templates/clip-chain-video.template.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/branded-generation-receipts/branded-generation-provisional-assertion.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/branded-generation-receipts/branded-generation-provisional-assertion.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-threading/services/agent-thread-projector.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-threading/services/agent-thread-projector.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/admin/model-pricing/model-pricing.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/admin/model-pricing/model-pricing.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/workflows/services/workflow-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/workflows/services/workflow-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/media-perception/media-perception.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/media-perception/media-perception.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/builders/replicate/replicate-video.builder.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/builders/replicate/replicate-video.builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/endpoints/ai-actions/branded-content-actions.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/ai-actions/branded-content-actions.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/agent-campaigns/services/campaign-runtime-smoke.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/agent-campaigns/services/campaign-runtime-smoke.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/visual-projects/services/visual-project-workflow.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/visual-projects/services/visual-project-workflow.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/knowledge-base/master-prompt-generator.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/knowledge-base/master-prompt-generator.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/workflows/services/workflow-post-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/workflows/services/workflow-post-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/branded-text-generation/branded-text-generation-dispatch-window.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/branded-text-generation/branded-text-generation-dispatch-window.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/tools/agent-media-generation-tool-handler.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/tools/agent-media-generation-tool-handler.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/workflows/services/workflow-media-processing-executor-registrar.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/workflows/services/workflow-media-processing-executor-registrar.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/families.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/families.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/media/panel.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/panel.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/helpers/src/ui/model-badge.helper.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/helpers/src/ui/model-badge.helper.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/suites/product-ab.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/suites/product-ab.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/commands/host/protocol.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/protocol.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/__tests__/enums/byok-provider.enum.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/__tests__/enums/byok-provider.enum.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/trends/desk/desk-items.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/trends/desk/desk-items.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/marketing/app/llms-full.txt/route.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/marketing/app/llms-full.txt/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/commands/host/install.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/install.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/src/main/local-tools.util.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/desktop/src/main/local-tools.util.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/services/organization/organizations.service.http.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/services/organization/organizations.service.http.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/extension/tests/components/settings/LocalFallbackSettings.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/extension/tests/components/settings/LocalFallbackSettings.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/components/dropdowns/model-selector/useModelRecents.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/ui/src/components/dropdowns/model-selector/useModelRecents.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/contracts/src/api-types/contracts/media-moderation.contract.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/src/api-types/contracts/media-moderation.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/e2e/brands.e2e-spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/e2e/brands.e2e-spec.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/calibration-gate.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/ci/calibration-gate.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/marketing/src/components/agent-connect/AgentConnectDialog.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/marketing/src/components/agent-connect/AgentConnectDialog.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/components/dropdowns/model-selector/model-selector.utils.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/ui/src/components/dropdowns/model-selector/model-selector.utils.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/runner.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/runner.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/media/run-media-ladder.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/run-media-ladder.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/ci/runtime-acceptance.test.mjs",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/ci/runtime-acceptance.test.mjs"
+},
+{
+"term": "openai",
+"path": "scripts/architecture/selfhosted-env-template.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/architecture/selfhosted-env-template.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/src/constants/platform-feature-settings.constant.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/src/constants/platform-feature-settings.constant.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(public)/oauth/consent/content.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(public)/oauth/consent/content.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/helpers/src/media/video-resolution/video-resolution.helper.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/helpers/src/media/video-resolution/video-resolution.helper.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/skills-table.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/settings/skills/skills-table.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/visual-code/visual-code-acceptance.fixture.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/visual-code/visual-code-acceptance.fixture.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/branded-generation/branded-text-generation.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/branded-generation/branded-text-generation.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/visual-code/visual-code-library.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/visual-code/visual-code-library.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/visual-code/visual-code-local-runtime.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/visual-code/visual-code-local-runtime.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/branded-generation/system-brand-generation.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/branded-generation/system-brand-generation.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/brands/components/brand-kit/writing-voice/BrandWritingVoiceEditor.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/brands/components/brand-kit/writing-voice/BrandWritingVoiceEditor.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/fixtures/media-gates/README.md",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/fixtures/media-gates/README.md"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/source-collector/source-collector.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/source-collector/source-collector.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/pricing/src/reviewed-rates/replicate-variant-regression.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/pricing/src/reviewed-rates/replicate-variant-regression.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/integrations/linkedin/services/linkedin-trend-resolver.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/linkedin/services/linkedin-trend-resolver.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/pricing/src/generation-credit-calculator.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/pricing/src/generation-credit-calculator.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/utils/format-agent-error.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/utils/format-agent-error.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/agent/src/hooks/use-agent-chat-stream.spec.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/hooks/use-agent-chat-stream.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/workflows/src/engine/executors/saas/video-qa-executor.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/workflows/src/engine/executors/saas/video-qa-executor.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/router/router.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/router/router.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/trends/services/trends.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/trends/services/trends.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/auth/controllers/auth-bootstrap.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/auth/controllers/auth-bootstrap.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/seeds/reviewed-provider-rates-seed.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/seeds/reviewed-provider-rates-seed.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/builders/replicate-prompt.builder.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/builders/replicate-prompt.builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/prompt-builder/prompt-builder.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/prompt-builder/prompt-builder.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/media-assessment/media-assessment.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/media-assessment/media-assessment.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/schedules/services/schedules.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/schedules/services/schedules.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/visual-projects/services/visual-project-billing.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/visual-projects/services/visual-project-billing.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/models/services/model-credit-quote.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/models/services/model-credit-quote.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/visual-projects/services/visual-project-dispatch.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/visual-projects/services/visual-project-dispatch.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/media-localization/media-localization.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/media-localization/media-localization.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/posts/services/post-account-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/posts/services/post-account-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/outliers/services/breakout-response-execution.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/outliers/services/breakout-response-execution.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/outliers/services/breakout-text-output-preparation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/outliers/services/breakout-text-output-preparation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/visual-projects/services/visual-projects.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/visual-projects/services/visual-projects.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/agent-orchestrator/utils/agent-llm-round-reservation.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/utils/agent-llm-round-reservation.util.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/organizations/controllers/organizations-settings.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/organizations/controllers/organizations-settings.controller.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/branded-text-generation/branded-text-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/branded-text-generation/branded-text-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/services/generation-brief/compile-remaining-video-generation-brief.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/generation-brief/compile-remaining-video-generation-brief.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/outliers/services/breakout-text-output-generation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/outliers/services/breakout-text-output-generation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/server/api/src/collections/outliers/services/breakout-media-output-preparation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/outliers/services/breakout-media-output-preparation.service.spec.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/media/tasks.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/tasks.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/commands/host/detect.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/detect.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/tests/commands/host/generate.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/generate.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/__tests__/enums/model.enum.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/__tests__/enums/model.enum.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/__tests__/enums/social-post-url.util.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/__tests__/enums/social-post-url.util.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/~/connectors/providers/content.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/~/connectors/providers/content.test.tsx"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/outliers/report.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/outliers/report.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/calibration/judges.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/judges.test.ts"
+},
+{
+"term": "openai",
+"path": "scripts/content-eval/calibration/analyze.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/analyze.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/src/constants/model-catalog.constant.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/src/constants/model-catalog.constant.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/contracts/src/constants/model-capabilities.constant.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/src/constants/model-capabilities.constant.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/execution-model-label.helper.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/execution-model-label.helper.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/~/connectors/api-keys/content.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/~/connectors/api-keys/content.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/components/feedback/connection-success/ConnectionSuccess.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/ui/src/components/feedback/connection-success/ConnectionSuccess.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/brands/components/brand-kit/writing-voice/AgentProfilePlatformOverrideFields.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/brands/components/brand-kit/writing-voice/AgentProfilePlatformOverrideFields.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/components/dropdowns/model-selector/ModelSelectorPopover.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/ui/src/components/dropdowns/model-selector/ModelSelectorPopover.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/workspace/workspace-page.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/workspace/workspace-page.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/server/api/test/integration/proactive-agent-production-turn.fixture.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/proactive-agent-production-turn.fixture.ts"
+},
+{
+"term": "openai",
+"path": "apps/web/src/features/studio/playground/StudioPlaygroundWorkspace.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/studio/playground/StudioPlaygroundWorkspace.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/AgentActivitySection.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/[orgSlug]/[brandSlug]/automation/agents/[agentId]/AgentActivitySection.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/anthropic/services/anthropic.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/anthropic/services/anthropic.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/byok/text-dispatch-byok.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/byok/text-dispatch-byok.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/model-sampling.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/articles/dto/generate-articles.dto.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/dto/generate-articles.dto.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/notifications/src/services/terminal/terminal-environment.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/notifications/src/services/terminal/terminal-environment.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-spawn/agent-spawn.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-spawn/agent-spawn.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openrouter/openrouter-model.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/llm/llm-vendor-cost-aggregate.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/llm-vendor-cost-aggregate.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/linkedin/utils/linkedin-trend.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/brands/utils/brand-agent-config-resolution.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/utils/article-reader-copy.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-orchestrator/utils/agent-auto-routing-round.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/utils/agent-auto-routing-round.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/articles/services/articles.service.model-config.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/services/articles.service.model-config.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-orchestrator/agent-chat-model-registry.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/agent-chat-model-registry.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/llm-dispatcher.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "playwright/e2e/readme/capture-readme-assets.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/playwright/e2e/readme/capture-readme-assets.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agent/src/utils/format-agent-error.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/agent/src/utils/format-agent-error.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/byok/byok-provider-map.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/byok/byok-provider-map.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/prompts/controllers/prompts-transformations.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/prompts/controllers/prompts-transformations.controller.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-orchestrator/utils/agent-tool-definitions.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/utils/agent-tool-definitions.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/endpoints/admin/economics/economics.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/admin/economics/economics.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/endpoints/admin/unit-economics/unit-economics.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/endpoints/admin/unit-economics/unit-economics.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/linkedin/services/linkedin-trend-resolver.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/linkedin/services/linkedin-trend-resolver.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/organizations/services/mcp-enterprise-auth-config.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/organizations/services/mcp-enterprise-auth-config.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/llm/dedicated-text-route.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/llm/dedicated-text-route.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/replicate/services/replicate.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/replicate/services/replicate.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/integrations/openrouter/services/openrouter.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/articles/services/article-generation-credits.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/services/article-generation-credits.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/prompts/services/prompt-transformation.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/prompts/services/prompt-transformation.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-context-assembly/agent-context-assembly.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-context-assembly/agent-context-assembly.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/services/agent-orchestrator/utils/agent-llm-round-reservation.util.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/services/agent-orchestrator/utils/agent-llm-round-reservation.util.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/articles/controllers/operations/articles-operations.controller.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/articles/controllers/operations/articles-operations.controller.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/visual-projects/services/visual-project-brand-context.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/visual-projects/services/visual-project-brand-context.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/cli.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/cli.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/spend.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/spend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/families.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/families.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/contracts.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/contracts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/media/panel.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/panel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/tests/commands/host/detect.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/detect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/calibration/judges.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/judges.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/contracts/__tests__/enums/byok-provider.enum.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/__tests__/enums/byok-provider.enum.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/calibration/analyze.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/analyze.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/media/schnell-grid.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/schnell-grid.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/noise/analyze.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/noise/analyze.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/media/suite.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/suite.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/calibration/summary.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/summary.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/outliers/report.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/outliers/report.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/web/app/(protected)/admin/economics/costs/costs-report.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/admin/economics/costs/costs-report.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "scripts/ci/calibration-gate.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/ci/calibration-gate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/runner.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/runner.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/scorers/judge.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/scorers/judge.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/tests/commands/host/generate.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/cli/tests/commands/host/generate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/calibration/suite.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/calibration/suite.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/content-eval/media/run-media-ladder.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/scripts/content-eval/media/run-media-ladder.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/contracts/__tests__/enums/model.enum.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/__tests__/enums/model.enum.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/web/app/(protected)/admin/organizations/components/organization-spending-panel.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/admin/organizations/components/organization-spending-panel.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/web/src/features/brands/components/brand-kit/writing-voice/AgentProfilePlatformOverrideFields.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/src/features/brands/components/brand-kit/writing-voice/AgentProfilePlatformOverrideFields.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/contracts/src/constants/agent-chat-models.constant.test.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/packages/contracts/src/constants/agent-chat-models.constant.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/web/app/(protected)/admin/economics/organizations/unit-economics-report.test.tsx",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/web/app/(protected)/admin/economics/organizations/unit-economics-report.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/src/collections/optimizers/__tests__/optimizers.service.spec.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/src/collections/optimizers/__tests__/optimizers.service.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/test/integration/proactive-agent-production-turn.fixture.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/proactive-agent-production-turn.fixture.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/integration/content-learning/content-learning-runtime.fixture.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl",
+"url": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/server/api/test/fixtures/typed-decisions/model-discovery-category.jsonl"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T06:59:33Z"
+}
