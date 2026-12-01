@@ -176,7 +176,9 @@ def cmd_next_b(n):
     pending = set()
     for f in glob.glob(os.path.join(REQ, "*.json")):
         q = json.load(open(f))
-        if q["mode"] == "B" and not q.get("phase1") and not os.path.exists(os.path.join(RES, os.path.basename(f)[:-5] + ".jsonl")):
+        stem = os.path.join(RES, os.path.basename(f)[:-5])
+        if q["mode"] == "B" and not q.get("phase1") and not os.path.exists(stem + ".jsonl") \
+                and not os.path.exists(stem + ".error.log"):
             pending |= {e["repo"] for e in q["entries"]}
     _, _, counting = counting_state()
     ent = []
@@ -194,6 +196,9 @@ def cmd_next_b(n):
                     "caller_job": p["caller_job"], "test_job_names": p["test_job_names"],
                     "events": [{"event": e["event"], "fork_ok": e.get("fork_ok")} for e in p["events"]],
                     "base_category": base_category(p), "run_for": counting})
+        kf = os.path.join(HERE, "k3", r.replace("/", "__") + ".json")
+        if os.path.exists(kf):
+            ent[-1]["k3"] = json.load(open(kf))
         if len(ent) >= n:
             break
     if ent:

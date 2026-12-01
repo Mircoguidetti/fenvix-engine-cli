@@ -1,0 +1,201 @@
+run 46538327874 cancelled at the 350-minute job timeout (conclusion: cancelled; no results committed: the error-log step does not run on cancellation). 310 of 350 minutes were waits on search/code 429 (86 waits); 27 of 50 entries were done. Log recorded from the session (gh api actions/jobs/142270091932/logs); last 200 lines:
+2026-11-30T23:38:48.5858208Z request: harness/target20/requests/18.json
+2026-11-30T23:38:48.5897323Z 18.json
+2026-11-30T23:38:48.5961407Z ##[group]Run mkdir -p "$RUNNER_TEMP/out"
+2026-11-30T23:38:48.5961796Z [36;1mmkdir -p "$RUNNER_TEMP/out"[0m
+2026-11-30T23:38:48.5962275Z [36;1mfor f in $(ls -1 "$RUNNER_TEMP/req" | sort -n); do[0m
+2026-11-30T23:38:48.5962785Z [36;1m  n="${f%.json}"[0m
+2026-11-30T23:38:48.5963118Z [36;1m  echo "== request $n"; head -c 600 "$RUNNER_TEMP/req/$f"; echo[0m
+2026-11-30T23:38:48.5963954Z [36;1m  python3 harness/target20/reader.py "$RUNNER_TEMP/req/$f" "$RUNNER_TEMP/out/$n.jsonl" 2> >(tee -a "$RUNNER_TEMP/out/$n.stderr" >&2)[0m
+2026-11-30T23:38:48.5964694Z [36;1mdone[0m
+2026-11-30T23:38:48.6010531Z shell: /usr/bin/bash -e {0}
+2026-11-30T23:38:48.6010800Z env:
+2026-11-30T23:38:48.6011015Z   PYTHONUNBUFFERED: 1
+2026-11-30T23:38:48.6011318Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T23:38:48.6011765Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T23:38:48.6012266Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T23:38:48.6012656Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T23:38:48.6013038Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T23:38:48.6013418Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T23:38:48.6016140Z   GITHUB_TOKEN: ***
+2026-11-30T23:38:48.6016372Z ##[endgroup]
+2026-11-30T23:38:48.6159489Z == request 18
+2026-11-30T23:38:48.6183565Z {
+2026-11-30T23:38:48.6183837Z "mode": "B",
+2026-11-30T23:38:48.6184145Z "route": "search",
+2026-11-30T23:38:48.6184460Z "entries": [
+2026-11-30T23:38:48.6184766Z {
+2026-11-30T23:38:48.6185079Z "repo": "koala73/worldmonitor",
+2026-11-30T23:38:48.6185406Z "sha": "f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5",
+2026-11-30T23:38:48.6185732Z "default_branch": "main",
+2026-11-30T23:38:48.6185989Z "workflow_file": "test.yml",
+2026-11-30T23:38:48.6186296Z "test_workflow_file": ".github/workflows/test.yml",
+2026-11-30T23:38:48.6186607Z "caller_job": null,
+2026-11-30T23:38:48.6186838Z "test_job_names": [
+2026-11-30T23:38:48.6187100Z "consumer\\-prices"
+2026-11-30T23:38:48.6187374Z ],
+2026-11-30T23:38:48.6187652Z "events": [
+2026-11-30T23:38:48.6187860Z {
+2026-11-30T23:38:48.6188046Z "event": "push",
+2026-11-30T23:38:48.6188261Z "fork_ok": null
+2026-11-30T23:38:48.6188470Z },
+2026-11-30T23:38:48.6188664Z {
+2026-11-30T23:38:48.6188871Z "event": "pull_request",
+2026-11-30T23:38:48.6189109Z "fork_ok": true
+2026-11-30T23:38:48.6189499Z }
+2026-11-30T23:38:48.6189680Z ],
+2026-11-30T23:38:48.6189870Z "base_category": "K1",
+2026-11-30T23:38:48.6190092Z "run_for": [
+2026-11-30T23:38:48.6190297Z "K1",
+2026-11-30T23:38:48.6190486Z "K2",
+2026-11-30T23:38:48.6190660Z "K3"
+2026-11-30T23:38:48.6190838Z ]
+2026-11-30T23:38:48.6191014Z },
+2026-11-30T23:38:48.6191187Z {
+2026-11-30T23:38:48.6191392Z "repo": "strapi/strapi",
+2026-11-30T23:38:48.6191663Z "sha": "cde86ea8b690429a74e996fdad7df967c090816d",
+2026-11-30T23:38:48.6191984Z "default_branch": "develop",
+2026-11-30T23:38:48.6192235Z "workflow_file": "tests.yml",
+2026-11-30T23:38:48.6192477Z "test
+2026-11-30T23:38:48.9377596Z 23:38:48 rate limit 429 on https://api.github.com/search/code?q=repo%3Akoala73%2Fworldmonitor+filename%3Atest.yml&per_page=1: waiting 6s until x-ratelimit-reset 1796081988
+2026-11-30T23:41:00.5819917Z 23:41:00 B 1/50 koala73/worldmonitor 132s requests=42
+2026-11-30T23:41:07.2429395Z 23:41:07 rate limit 429 on https://api.github.com/search/code?q=repo%3Astrapi%2Fstrapi+openai&per_page=100&page=1: waiting 10s until x-ratelimit-reset 1796082120
+2026-11-30T23:41:23.8853846Z 23:41:23 rate limit 429 on https://api.github.com/search/code?q=repo%3Astrapi%2Fstrapi+anthropic&per_page=100&page=1: waiting 10s until x-ratelimit-reset 1796082120
+2026-11-30T23:41:40.5719887Z 23:41:40 rate limit 429 on https://api.github.com/search/code?q=repo%3Astrapi%2Fstrapi+langchain&per_page=100&page=1: waiting 3s until x-ratelimit-reset 1796082120
+2026-11-30T23:41:47.0646836Z 23:41:47 rate limit 429 on https://api.github.com/search/code?q=repo%3Astrapi%2Fstrapi+langchain&per_page=100&page=1: waiting 734s until x-ratelimit-reset 1796082120
+2026-11-30T23:55:29.7473678Z 23:55:29 transport 502 on https://api.github.com/repos/strapi/strapi/actions/runs/46431258517/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-11-30T23:56:05.9858095Z 23:56:05 B 2/50 strapi/strapi 905s requests=76
+2026-11-30T23:56:06.1540871Z 23:56:06 rate limit 429 on https://api.github.com/search/code?q=repo%3Atwentyhq%2Ftwenty+filename%3Aci-example-app-hello-world.yaml&per_page=1: waiting 31s until x-ratelimit-reset 1796083026
+2026-11-30T23:56:43.8313071Z 23:56:43 rate limit 429 on https://api.github.com/search/code?q=repo%3Atwentyhq%2Ftwenty+openai&per_page=100&page=1: waiting 7s until x-ratelimit-reset 1796083026
+2026-11-30T23:59:53.7663203Z 23:59:53 B 3/50 twentyhq/twenty 228s requests=118
+2026-12-01T00:00:32.9121434Z 00:00:32 rate limit 429 on https://api.github.com/search/code?q=repo%3ATHU-MAIC%2FOpenMAIC+ai-sdk&per_page=100&page=1: waiting 630s until x-ratelimit-reset 1796083253
+2026-12-01T00:11:03.1458230Z 00:11:03 rate limit 429 on https://api.github.com/search/code?q=repo%3ATHU-MAIC%2FOpenMAIC+ai-sdk&per_page=100&page=1: waiting 69s until x-ratelimit-reset 1796083923
+2026-12-01T00:12:12.3398750Z 00:12:12 rate limit 429 on https://api.github.com/search/code?q=repo%3ATHU-MAIC%2FOpenMAIC+ai-sdk&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796083992
+2026-12-01T00:24:46.8872538Z 00:24:46 B 4/50 THU-MAIC/OpenMAIC 1493s requests=136
+2026-12-01T00:25:01.0175794Z 00:25:01 rate limit 429 on https://api.github.com/search/code?q=repo%3AToolJet%2FToolJet+anthropic&per_page=100&page=1: waiting 646s until x-ratelimit-reset 1796084728
+2026-12-01T00:36:24.2328983Z 00:36:24 B 5/50 ToolJet/ToolJet 697s requests=175
+2026-12-01T00:37:22.8938514Z 00:37:22 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+openai&per_page=100&page=9: waiting 15s until x-ratelimit-reset 1796085470
+2026-12-01T00:37:44.5764950Z 00:37:44 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+openai&per_page=100&page=10: waiting 17s until x-ratelimit-reset 1796085470
+2026-12-01T00:38:08.2460492Z 00:38:08 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=1: waiting 16s until x-ratelimit-reset 1796085541
+2026-12-01T00:38:24.4076293Z 00:38:24 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796085541
+2026-12-01T00:50:40.5978792Z 00:50:40 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=1: waiting 709s until x-ratelimit-reset 1796086300
+2026-12-01T01:02:42.7733275Z 01:02:42 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=3: waiting 705s until x-ratelimit-reset 1796087009
+2026-12-01T01:14:34.4902387Z 01:14:34 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=4: waiting 4s until x-ratelimit-reset 1796087727
+2026-12-01T01:14:47.4263570Z 01:14:47 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=5: waiting 13s until x-ratelimit-reset 1796087727
+2026-12-01T01:15:07.1050671Z 01:15:07 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=6: waiting 15s until x-ratelimit-reset 1796087727
+2026-12-01T01:15:28.8035067Z 01:15:28 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=7: waiting 16s until x-ratelimit-reset 1796087788
+2026-12-01T01:15:51.4587213Z 01:15:51 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=8: waiting 16s until x-ratelimit-reset 1796087788
+2026-12-01T01:16:14.1292239Z 01:16:14 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+anthropic&per_page=100&page=9: waiting 17s until x-ratelimit-reset 1796087788
+2026-12-01T01:16:37.8187010Z 01:16:37 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+langchain&per_page=100&page=1: waiting 2s until x-ratelimit-reset 1796087851
+2026-12-01T01:16:57.2895838Z 01:16:57 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+langchain&per_page=100&page=3: waiting 6s until x-ratelimit-reset 1796087851
+2026-12-01T01:17:10.3138468Z 01:17:10 rate limit 429 on https://api.github.com/search/code?q=repo%3APostHog%2Fposthog+ai-sdk&per_page=100&page=1: waiting 2s until x-ratelimit-reset 1796087851
+2026-12-01T01:17:46.1645603Z 01:17:46 B 6/50 PostHog/posthog 2482s requests=247
+2026-12-01T01:18:12.3331577Z 01:18:12 rate limit 429 on https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+openai&per_page=100&page=4: waiting 3s until x-ratelimit-reset 1796087926
+2026-12-01T01:18:51.3616595Z 01:18:51 rate limit 429 on https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 8s until x-ratelimit-reset 1796087991
+2026-12-01T01:18:59.5403679Z 01:18:59 rate limit 429 on https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796087991
+2026-12-01T01:31:15.7272576Z 01:31:15 rate limit 429 on https://api.github.com/search/code?q=repo%3Atopoteretes%2Fcognee+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 47s until x-ratelimit-reset 1796088735
+2026-12-01T01:33:17.9988159Z 01:33:17 B 7/50 topoteretes/cognee 932s requests=272
+2026-12-01T01:33:18.1746629Z 01:33:18 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+filename%3Achecks.yml&per_page=1: waiting 20s until x-ratelimit-reset 1796088858
+2026-12-01T01:33:38.3512156Z 01:33:38 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+filename%3Achecks.yml&per_page=1: waiting 737s until x-ratelimit-reset 1796088858
+2026-12-01T01:46:15.0520105Z 01:46:15 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=3: waiting 25s until x-ratelimit-reset 1796089615
+2026-12-01T01:46:53.2168458Z 01:46:53 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=5: waiting 4s until x-ratelimit-reset 1796089615
+2026-12-01T01:46:59.7140878Z 01:46:59 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+openai&per_page=100&page=5: waiting 9s until x-ratelimit-reset 1796089679
+2026-12-01T01:47:21.8998642Z 01:47:21 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=1: waiting 9s until x-ratelimit-reset 1796089679
+2026-12-01T01:47:44.0624372Z 01:47:44 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=3: waiting 2s until x-ratelimit-reset 1796089679
+2026-12-01T01:47:50.5773735Z 01:47:50 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+anthropic&per_page=100&page=3: waiting 8s until x-ratelimit-reset 1796089679
+2026-12-01T01:48:11.7404376Z 01:48:11 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+ai-sdk&per_page=100&page=1: waiting 2s until x-ratelimit-reset 1796089745
+2026-12-01T01:48:18.2439045Z 01:48:18 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+ai-sdk&per_page=100&page=1: waiting 5s until x-ratelimit-reset 1796089745
+2026-12-01T01:48:24.7534557Z 01:48:24 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+ai-sdk&per_page=100&page=1: waiting 13s until x-ratelimit-reset 1796089745
+2026-12-01T01:48:44.4096459Z 01:48:44 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+llama_index&per_page=100&page=1: waiting 45s until x-ratelimit-reset 1796089745
+2026-12-01T01:49:29.5895006Z 01:49:29 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+llama_index&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796089829
+2026-12-01T02:01:45.7801074Z 02:01:45 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+llama_index&per_page=100&page=1: waiting 11s until x-ratelimit-reset 1796090565
+2026-12-01T02:01:56.9397966Z 02:01:56 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+llama_index&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796090565
+2026-12-01T02:14:19.6249746Z 02:14:19 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 35s until x-ratelimit-reset 1796091313
+2026-12-01T02:14:54.7990554Z 02:14:54 rate limit 429 on https://api.github.com/search/code?q=repo%3Asimstudioai%2Fsim+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796091313
+2026-12-01T02:27:34.7434496Z 02:27:34 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/46198713502/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-12-01T02:27:50.3211193Z 02:27:50 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/46198713502/jobs?filter=latest&per_page=100&page=1: retry 2
+2026-12-01T02:29:17.8336675Z 02:29:17 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/43533087292/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-12-01T02:29:49.6213376Z 02:29:49 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/43345721930/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-12-01T02:31:27.0113161Z 02:31:27 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/41685601176/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-12-01T02:31:42.4859121Z 02:31:42 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/41685601176/jobs?filter=latest&per_page=100&page=1: retry 2
+2026-12-01T02:32:02.9592630Z 02:32:02 transport 502 on https://api.github.com/repos/simstudioai/sim/actions/runs/41685601176/jobs?filter=latest&per_page=100&page=1: retry 3
+2026-12-01T02:32:28.4728051Z 02:32:28 B 8/50 simstudioai/sim 3550s requests=341
+2026-12-01T02:32:28.6646290Z 02:32:28 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+filename%3Abuild_coverage.yaml&per_page=1: waiting 2s until x-ratelimit-reset 1796092408
+2026-12-01T02:32:35.1300741Z 02:32:35 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+filename%3Abuild_coverage.yaml&per_page=1: waiting 25s until x-ratelimit-reset 1796092408
+2026-12-01T02:33:19.8219463Z 02:33:19 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+langchain&per_page=100&page=1: waiting 719s until x-ratelimit-reset 1796092408
+2026-12-01T02:45:19.0772281Z 02:45:19 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+langchain&per_page=100&page=1: waiting 5s until x-ratelimit-reset 1796093178
+2026-12-01T02:45:25.5272574Z 02:45:25 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+langchain&per_page=100&page=1: waiting 735s until x-ratelimit-reset 1796093178
+2026-12-01T02:57:40.6877176Z 02:57:40 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+langchain&per_page=100&page=1: waiting 61s until x-ratelimit-reset 1796093920
+2026-12-01T02:58:48.3429345Z 02:58:48 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+ai-sdk&per_page=100&page=1: waiting 75s until x-ratelimit-reset 1796093981
+2026-12-01T03:00:10.0288582Z 03:00:10 rate limit 429 on https://api.github.com/search/code?q=repo%3AUnleash%2Funleash+llama_index&per_page=100&page=1: waiting 76s until x-ratelimit-reset 1796094063
+2026-12-01T03:01:38.2702138Z 03:01:38 B 9/50 Unleash/unleash 1750s requests=363
+2026-12-01T03:01:58.6966551Z 03:01:58 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=3: waiting 79s until x-ratelimit-reset 1796094146
+2026-12-01T03:03:17.8625998Z 03:03:17 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=3: waiting 737s until x-ratelimit-reset 1796094257
+2026-12-01T03:15:35.0798305Z 03:15:35 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=3: waiting 79s until x-ratelimit-reset 1796094994
+2026-12-01T03:17:07.2770781Z 03:17:07 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=5: waiting 70s until x-ratelimit-reset 1796095074
+2026-12-01T03:18:23.9530672Z 03:18:23 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=6: waiting 27s until x-ratelimit-reset 1796095157
+2026-12-01T03:19:17.1390891Z 03:19:17 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+openai&per_page=100&page=10: waiting 20s until x-ratelimit-reset 1796095157
+2026-12-01T03:20:03.3193047Z 03:20:03 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+anthropic&per_page=100&page=4: waiting 725s until x-ratelimit-reset 1796095237
+2026-12-01T03:33:19.9838137Z 03:33:19 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+ai-sdk&per_page=100&page=2: waiting 529s until x-ratelimit-reset 1796096053
+2026-12-01T03:42:09.1524781Z 03:42:09 rate limit 429 on https://api.github.com/search/code?q=repo%3AArize-ai%2Fphoenix+ai-sdk&per_page=100&page=2: waiting 3s until x-ratelimit-reset 1796096589
+2026-12-01T03:43:12.4476272Z 03:43:12 B 10/50 Arize-ai/phoenix 2494s requests=432
+2026-12-01T03:43:45.1055670Z 03:43:45 rate limit 429 on https://api.github.com/search/code?q=repo%3Abeenuar%2FAiSOC+anthropic&per_page=100&page=2: waiting 677s until x-ratelimit-reset 1796096652
+2026-12-01T03:55:32.9120874Z 03:55:32 B 11/50 beenuar/AiSOC 740s requests=449
+2026-12-01T03:56:26.7255805Z 03:56:26 rate limit 429 on https://api.github.com/search/code?q=repo%3AOneUptime%2Foneuptime+anthropic&per_page=100&page=1: waiting 30s until x-ratelimit-reset 1796097427
+2026-12-01T03:58:40.3893347Z 03:58:40 B 12/50 OneUptime/oneuptime 187s requests=498
+2026-12-01T04:00:12.6328365Z 04:00:12 B 13/50 mnfst/llm-gateway 92s requests=518
+2026-12-01T04:00:25.8104148Z 04:00:25 rate limit 429 on https://api.github.com/search/code?q=repo%3Alangwatch%2Flangwatch+openai&per_page=100&page=2: waiting 685s until x-ratelimit-reset 1796097645
+2026-12-01T04:14:42.9545884Z 04:14:42 B 14/50 langwatch/langwatch 870s requests=577
+2026-12-01T04:15:37.1796147Z 04:15:37 transport 0 on https://api.github.com/repos/intuitem/ciso-assistant-community/actions/runs/46451459631/jobs?filter=latest&per_page=100&page=1: retry 1
+2026-12-01T04:15:58.1813631Z 04:15:58 transport 0 on https://api.github.com/repos/intuitem/ciso-assistant-community/actions/runs/46451459631/jobs?filter=latest&per_page=100&page=2: retry 1
+2026-12-01T04:17:34.4524175Z 04:17:34 B 15/50 intuitem/ciso-assistant-community 171s requests=599
+2026-12-01T04:18:18.7351567Z 04:18:18 B 16/50 timgit/pg-boss 44s requests=612
+2026-12-01T04:19:28.9340854Z 04:19:28 B 17/50 Team-Commonly/commonly 70s requests=628
+2026-12-01T04:20:23.2758258Z 04:20:23 B 18/50 inclusionAI/Choruz 54s requests=641
+2026-12-01T04:21:21.1574607Z 04:21:21 B 19/50 syrizelink/OpenFic 58s requests=667
+2026-12-01T04:22:36.1388044Z 04:22:36 B 20/50 cuga-project/cuga-agent 75s requests=684
+2026-12-01T04:23:37.1974266Z 04:23:37 B 21/50 BEDOLAGA-DEV/remnawave-bedolaga-telegram-bot 61s requests=722
+2026-12-01T04:24:29.7131127Z 04:24:29 B 22/50 Jwuthri/Tracely-ai 53s requests=736
+2026-12-01T04:25:08.8771964Z 04:25:08 rate limit 429 on https://api.github.com/search/code?q=repo%3Arecallnet%2Fjs-recall+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 358s until x-ratelimit-reset 1796099162
+2026-12-01T04:31:07.0741232Z 04:31:07 rate limit 429 on https://api.github.com/search/code?q=repo%3Arecallnet%2Fjs-recall+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 9s until x-ratelimit-reset 1796099526
+2026-12-01T04:31:16.2587203Z 04:31:16 rate limit 429 on https://api.github.com/search/code?q=repo%3Arecallnet%2Fjs-recall+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 737s until x-ratelimit-reset 1796099526
+2026-12-01T04:43:33.4370173Z 04:43:33 rate limit 429 on https://api.github.com/search/code?q=repo%3Arecallnet%2Fjs-recall+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796100273
+2026-12-01T04:55:49.6296719Z 04:55:49 rate limit 429 on https://api.github.com/search/code?q=repo%3Arecallnet%2Fjs-recall+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 12s until x-ratelimit-reset 1796101009
+2026-12-01T04:56:06.6500148Z 04:56:06 B 23/50 recallnet/js-recall 1897s requests=754
+2026-12-01T04:56:08.2922483Z 04:56:08 rate limit 429 on https://api.github.com/search/code?q=repo%3ASefaria%2FSefaria-Project+filename%3Acontinuous.yaml&per_page=1: waiting 7s until x-ratelimit-reset 1796101009
+2026-12-01T04:57:36.5315734Z 04:57:36 B 24/50 Sefaria/Sefaria-Project 90s requests=793
+2026-12-01T04:57:36.6834471Z 04:57:36 rate limit 429 on https://api.github.com/search/code?q=repo%3Ainvoicerr-app%2Finvoicerr+filename%3Acypress.yml&per_page=1: waiting 733s until x-ratelimit-reset 1796101074
+2026-12-01T05:10:28.8430925Z 05:10:28 rate limit 429 on https://api.github.com/search/code?q=repo%3Ainvoicerr-app%2Finvoicerr+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 2s until x-ratelimit-reset 1796101849
+2026-12-01T05:10:46.6092688Z 05:10:46 B 25/50 invoicerr-app/invoicerr 790s requests=808
+2026-12-01T05:10:59.7822598Z 05:10:59 rate limit 429 on https://api.github.com/search/code?q=repo%3Afarming-labs%2Ffarm.js+anthropic&per_page=100&page=1: waiting 8s until x-ratelimit-reset 1796101913
+2026-12-01T05:11:27.4495436Z 05:11:27 rate limit 429 on https://api.github.com/search/code?q=repo%3Afarming-labs%2Ffarm.js+llama_index&per_page=100&page=1: waiting 15s until x-ratelimit-reset 1796101913
+2026-12-01T05:12:00.0958063Z 05:12:00 B 26/50 farming-labs/farm.js 73s requests=823
+2026-12-01T05:12:00.2804622Z 05:12:00 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+filename%3Aci.yml&per_page=1: waiting 10s until x-ratelimit-reset 1796101980
+2026-12-01T05:12:16.9674356Z 05:12:16 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+openai&per_page=100&page=1: waiting 22s until x-ratelimit-reset 1796101980
+2026-12-01T05:12:39.1393412Z 05:12:39 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+openai&per_page=100&page=1: waiting 7s until x-ratelimit-reset 1796101980
+2026-12-01T05:12:52.8172506Z 05:12:52 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+anthropic&per_page=100&page=1: waiting 736s until x-ratelimit-reset 1796101980
+2026-12-01T05:25:35.0088634Z 05:25:35 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 3s until x-ratelimit-reset 1796102768
+2026-12-01T05:25:41.4692726Z 05:25:41 rate limit 429 on https://api.github.com/search/code?q=repo%3Aagentpit-io%2Fhunter-community+%22from+%5C%22ai%5C%22%22&per_page=100&page=1: waiting 13s until x-ratelimit-reset 1796102768
+2026-12-01T05:26:02.1462262Z 05:26:02 B 27/50 agentpit-io/hunter-community 842s requests=842
+2026-12-01T05:26:15.3250141Z 05:26:15 rate limit 429 on https://api.github.com/search/code?q=repo%3Aenviodev%2Fhyperindex+anthropic&per_page=100&page=1: waiting 11s until x-ratelimit-reset 1796102835
+2026-12-01T05:26:26.5184532Z 05:26:26 rate limit 429 on https://api.github.com/search/code?q=repo%3Aenviodev%2Fhyperindex+anthropic&per_page=100&page=1: waiting 4s until x-ratelimit-reset 1796102835
+2026-12-01T05:26:39.4995299Z 05:26:39 rate limit 429 on https://api.github.com/search/code?q=repo%3Aenviodev%2Fhyperindex+langchain&per_page=100&page=1: waiting 728s until x-ratelimit-reset 1796102835
+2026-12-01T05:28:10.6596978Z ##[error]The operation was canceled.
+2026-12-01T05:28:10.6745315Z Post job cleanup.
+2026-12-01T05:28:10.7684893Z [command]/usr/bin/git version
+2026-12-01T05:28:10.7730534Z git version 2.56.1
+2026-12-01T05:28:10.7774426Z Temporarily overriding HOME='/home/runner/work/_temp/c22deed9-2666-43c9-b5f6-5604890a2902' before making global git config changes
+2026-12-01T05:28:10.7775411Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T05:28:10.7778940Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fenvix-engine-cli/fenvix-engine-cli
+2026-12-01T05:28:10.7824663Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:28:10.7864254Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:28:10.8223523Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:28:10.8253849Z http.https://github.com/.extraheader
+2026-12-01T05:28:10.8274950Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T05:28:10.8324037Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:28:10.8741835Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:28:10.8804383Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:28:10.9339819Z Cleaning up orphan processes
+2026-12-01T05:28:10.9607975Z Terminate orphan process: pid (2451) (python3)
+2026-12-01T05:28:10.9644039Z Terminate orphan process: pid (2452) (tee)
+2026-12-01T05:28:10.9788792Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

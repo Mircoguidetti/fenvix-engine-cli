@@ -363,7 +363,7 @@ def runs_b(c, e):
 
 def mode_b(c, e, route):
     out = {"repo": e["repo"], "sha": e["sha"]}
-    out["k3"] = k3_check(c, e, route)
+    out["k3"] = e["k3"] if e.get("k3") else k3_check(c, e, route)  # e["k3"]: same check run by k3session.py
     cat = "K3" if out["k3"].get("k3") == "K3" else (e["base_category"] if out["k3"].get("k3") == "no" else "unknown")
     out["category"] = cat
     run_for = e.get("run_for")
