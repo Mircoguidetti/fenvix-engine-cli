@@ -41,6 +41,11 @@ def http_json(u):
     return d
 
 
+def unknown(evidence, note):
+    """Wave 2 item 6: a read error is never a rule fail; the cell is unknown with its reason."""
+    return {"pass": None, "evidence": evidence or "", "note": note}
+
+
 def cell(ok, evidence, note=""):
     if ok and not evidence:
         ok = False
@@ -121,20 +126,31 @@ def real_app(repo, sha, kept, a0):
     return cell(True, raw_url(repo, sha, entry) + " ; " + dep_ev, "entry + deploy; not published; description not library/etc")
 
 
-def professional(a0, A):
-    humans = (A.get("contributors") or {}).get("n_humans")
-    c_url = (A.get("contributors") or {}).get("url")
-    lc = (A.get("commits") or {}).get("last_commit")
+def professional(a0, A, now=None):
+    """now: the row's time base (wave 2 item 7); None = 2026-11-30 (wave 1)."""
+    now = now or NOW
+    co = A.get("contributors") or {}
+    humans, c_url = co.get("n_humans"), co.get("url")
+    cm = A.get("commits") or {}
+    lc = cm.get("last_commit")
     closed = A.get("closed") or {}
     cn = closed.get("n")
     c_ev = closed.get("url") or ((closed.get("urls") or [None])[0])
-    days = (NOW - iso(lc["date"])).days if lc else None
+    days = (now - iso(lc["date"])).days if lc else None
     org = a0.get("owner_type") == "Organization"
     stars = a0.get("stars") or 0
     parts = {"humans": cell(humans is not None and humans >= 2, c_url, f"{humans} human contributors"),
              "last_commit": cell(days is not None and days <= 30, lc and lc["url"], f"last commit {days} days ago"),
              "closed_90d": cell(cn is not None and cn >= 5, c_ev, f"{cn} closed issues/PRs in 90 days ({closed.get('route')})"),
              "org_or_50": cell(org or stars >= 50, a0.get("url"), f"owner {a0.get('owner_type')}, {stars} stars")}
+    if co.get("status") not in (None, 200):
+        parts["humans"] = unknown(c_url, f"read error contributors {co['status']}")
+    if not lc:
+        st = cm.get("head_status") if cm.get("head_status") not in (None, 200) else cm.get("status")
+        if st not in (None, 200):
+            parts["last_commit"] = unknown((cm.get("urls") or [""])[-1], f"read error head commit {st}")
+    if closed.get("status") not in (None, 200):
+        parts["closed_90d"] = unknown(c_ev, f"read error closed {closed['status']}")
     return parts
 
 
@@ -148,8 +164,38 @@ def agents(repo, sha, A):
     if n >= 10:
         return cell(True, " ".join(f"https://github.com/{repo}/commit/{x['sha']}" for x in cm["agent"][:10]),
                     f">= 10 agent commits in 90 days ({n} counted)")
+    if cm.get("status") not in (None, 200):
+        return unknown((cm.get("urls") or [""])[-1], f"read error commits {cm['status']}; {n} agent commits read")
     return cell(False, (cm.get("urls") or [""])[0], f"no agent file; {n} agent commits in 90 days"
                 + ("" if cm.get("complete", True) or cm.get("stopped") else " (commit list incomplete)"))
+
+
+from paid import PAID  # noqa: E402  (founder 2026-12-01: market rule = company product)
+
+
+def company_product(repo, sha, kept, a0, homepage):
+    """pass: Organization owner AND a paid offer (README line, else the homepage or its /pricing page as read by the
+    workflow, `homepage` = that read or None); unknown: homepage present but not read (or read error); fail otherwise."""
+    if a0.get("owner_type") != "Organization":
+        return cell(False, a0.get("url"), f"owner {a0.get('owner_type')}: not a company")
+    rd = next((p for p in kept if re.fullmatch(r"readme(\.[a-z]+)?", p, re.I)), None)
+    if rd:
+        t = raw(repo, sha, rd) or ""
+        for i, line in enumerate(t.splitlines(), 1):
+            m = PAID.search(line)
+            if m:
+                return cell(True, raw_url(repo, sha, rd) + f"#L{i}", f"Organization; README: '{m.group(0)}'")
+    if homepage:
+        if homepage.get("pricing_status") == 200 and homepage.get("pricing_match"):
+            return cell(True, homepage["pricing_url"], f"Organization; pricing page: '{homepage['pricing_match']}'")
+        if homepage.get("status") == 200 and homepage.get("match"):
+            return cell(True, homepage["url"], f"Organization; homepage: '{homepage['match']}'")
+        if homepage.get("status") == 200:
+            return cell(False, homepage["url"], "Organization; no paid offer in README, homepage or /pricing")
+        return unknown(homepage.get("url"), f"read error homepage {homepage.get('status')}")
+    if a0.get("homepage"):
+        return unknown(a0["homepage"], "Organization; no paid offer in README; homepage not read yet")
+    return cell(False, (raw_url(repo, sha, rd) if rd else a0.get("url")), "Organization; no paid offer in README; no homepage")
 
 
 SDK = r"(openai|anthropic|@anthropic-ai/sdk|langchain|llama_index|llama-index|@ai-sdk/[\w-]+|['\"]ai['\"])"

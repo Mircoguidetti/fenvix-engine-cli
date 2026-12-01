@@ -100,7 +100,7 @@ class World:
         return r
 
     def __enter__(self):
-        res = {"A": self.A, "A0": self.A0, "B": self.B}
+        res = {"A": self.A, "A0": self.A0, "B": self.B, "H": {}}
         self.patches = [mock.patch.object(P, "results", lambda mode: res[mode]),
                         mock.patch.object(P, "hits_repos", lambda: list(self.hits)),
                         mock.patch.object(P, "load_pick", lambda r: self.picks.get(r)),
@@ -460,7 +460,8 @@ class TimePays(unittest.TestCase):
             self.assertIsNone(c["pass"])            # homepage present, not probed yet: unknown, never a fail
             c = RL2.company_product("o/r", SHA, ["README.md"], org,
                                     {"status": 200, "url": "https://acme.io", "pricing_status": 200,
-                                     "pricing_url": "https://acme.io/pricing", "match": "Pricing", "line": 3})
+                                     "pricing_url": "https://acme.io/pricing", "match": "Pricing", "line": 3,
+                                     "pricing_match": "$29 / month"})
             self.assertTrue(c["pass"])
             self.assertEqual(c["evidence"], "https://acme.io/pricing")
             c = RL2.company_product("o/r", SHA, ["README.md"], dict(org, homepage=None), None)
@@ -480,6 +481,101 @@ class TimePays(unittest.TestCase):
         "workflow); User owner = fail; homepage not probed = unknown; no README signal and no homepage = fail; a "
         "wave-2 User-owned row gets no K3 search and no B read", "a non-company row qualifies, or is read",
         "no company_product rule", "whether the offer is current or sells this app")
+
+
+class Homepage(unittest.TestCase):
+    def test_W17_mode_h(self):
+        pages = {"https://acme.io": (200, "<html><a href='/pricing'>Pricing</a> Acme CRM</html>"),
+                 "https://acme.io/pricing": (200, "<h1>Plans</h1><p>Team $29 / month</p>"),
+                 "https://spa.io": (200, "<html>Welcome</html>"),
+                 "https://spa.io/pricing": (200, "<html>Welcome</html>")}
+        with mock.patch.object(R, "http_text", lambda u: pages.get(u.rstrip("/"), (404, ""))):
+            out = R.mode_h({"repo": "o/r", "homepage": "https://acme.io/"})
+            self.assertEqual((out["status"], out["match"], out["pricing_status"], out["pricing_match"]),
+                             (200, "Pricing", 200, "$29 / month"))
+            out = R.mode_h({"repo": "o/s", "homepage": "spa.io"})
+            self.assertEqual((out["status"], out["match"], out["pricing_status"], out["pricing_match"]),
+                             (200, None, 200, None))
+        import rules as RL2
+        self.assertFalse(RL2.company_product("o/s", SHA, [], {"owner_type": "Organization", "homepage": "spa.io"},
+                                             out)["pass"])
+    test_W17_mode_h.__doc__ = card(
+        "reader mode H: homepage paid-offer text and /pricing page with a price signal; a catch-all /pricing (no "
+        "price text) is no evidence -> company_product fail", "a catch-all page counts", "no mode H",
+        "whether the price is for this app")
+
+
+
+E2E_WF = """name: ci
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx jest
+  e2e:
+    name: E2E
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - run: npx playwright test --shard=${{ matrix.shard }}/3
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: cypress-io/github-action@v6
+  pw-serial:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npx playwright test
+"""
+
+
+class E2E(unittest.TestCase):
+    def test_W18_e2e_jobs_and_minutes(self):
+        import e2e as E
+        rp = Stub({WF: E2E_WF, "playwright.config.ts": "export default defineConfig({\n  workers: process.env.CI ? 1 : undefined,\n});\n"})
+        p = rp.pick("main")
+        jobs = E.e2e_jobs(rp, p)
+        got = {j["job_id"]: (j["tool"], j["parallel"]) for j in jobs}
+        self.assertEqual(got, {"e2e": ("playwright", "parallel"), "cypress": ("cypress", "serial"),
+                               "pw-serial": ("playwright", "serial")})
+        self.assertNotIn("test", got)
+        e2e_rx = [j["regex"] for j in jobs]
+        import re as _re
+        self.assertTrue(_re.fullmatch(e2e_rx[0], "E2E (1)") and _re.fullmatch(e2e_rx[0], "E2E (3)"))
+
+        class C:
+            def pages(self, path, params=None, max_pages=None, key=None):
+                if path.endswith("/runs"):
+                    yield 1, [{"id": i, "created_at": "2099-01-01T00:00:00Z", "status": "completed", "conclusion": "success",
+                               "head_sha": "x", "html_url": "u"} for i in range(5)], 200, "u"
+                else:
+                    yield 1, [{"name": "test", "conclusion": "success", "started_at": "2099-01-01T00:00:00Z",
+                               "completed_at": "2099-01-01T00:12:00Z"},
+                              {"name": "E2E (1)", "conclusion": "success", "started_at": "2099-01-01T00:00:00Z",
+                               "completed_at": "2099-01-01T00:10:00Z"},
+                              {"name": "E2E (2)", "conclusion": "success", "started_at": "2099-01-01T00:01:00Z",
+                               "completed_at": "2099-01-01T00:09:00Z"}], 200, "u"
+        e = {"repo": "o/r", "default_branch": "main", "workflow_file": "ci.yml", "test_job_names": ["test"],
+             "events": [{"event": "push"}], "e2e_job_names": e2e_rx}
+        with mock.patch.object(R, "D90", R.iso("2000-01-01T00:00:00Z")):
+            out = R.runs_b(C(), e)
+        self.assertEqual(out["declared_min"], 12.0)
+        self.assertEqual((out["e2e"]["sum_min"], out["e2e"]["wall_min"], out["e2e"]["n"]), (18.0, 10.0, 5))
+    test_W18_e2e_jobs_and_minutes.__doc__ = card(
+        "founder 2026-12-01 item 4: e2e jobs of the test workflow (playwright/cypress/e2e name), parallel when sharded "
+        "or by default Playwright workers, serial for Cypress or workers 1 on CI; minutes = DECLARED median over the "
+        "same qualifying runs (job sum 18, wall 10)", "e2e job missed, test job counted as e2e, or wrong minutes",
+        "no e2e record", "e2e jobs in other workflows; Playwright default worker count on the runner")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

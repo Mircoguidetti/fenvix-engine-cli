@@ -1,0 +1,22 @@
+E
+======================================================================
+ERROR: test_W17_mode_h (test_wave2.Homepage.test_W17_mode_h)
+protects: reader mode H: homepage paid-offer text and /pricing page with a price signal; a catch-all /pricing (no price text) is no evidence -> company_product fail; fails_when: a catch-all page counts; fails first because: no mode H; no_claim: whether the price is for this app
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/target20/test_wave2.py", line 492, in test_W17_mode_h
+    with mock.patch.object(R, "http_text", lambda u: pages.get(u.rstrip("/"), (404, ""))):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1503, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1473, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'reader' from '/home/user/fenvix-engine-cli/harness/target20/reader.py'> does not have the attribute 'http_text'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

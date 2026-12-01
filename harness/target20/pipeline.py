@@ -26,11 +26,28 @@ import rules as RL  # noqa: E402
 
 NOW = dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc)
 REQ, RES, PICKS = (os.path.join(HERE, d) for d in ("requests", "results", "picks"))
+HITS = os.path.join(HERE, "hits")
+WAVE2_FROM = 29          # A0 requests >= 29 belong to wave 2 (plan items 4 and 7)
+A0_BATCH = 3000          # plan item 8
+_RES_CACHE = {}
 PHASE1 = {"getsentry/sentry", "twentyhq/twenty", "calcom/cal.com"}
 os.makedirs(PICKS, exist_ok=True)
 
 
 def results(mode):
+    """Results of one mode, keyed by the requested repo; a later request (a retry) replaces an earlier one.
+    Loaded once per command (cache keyed by the files' names and sizes)."""
+    files = glob.glob(os.path.join(RES, "*.jsonl"))
+    sig = (mode, tuple(sorted((f, os.path.getsize(f)) for f in files)))
+    if sig in _RES_CACHE:
+        return _RES_CACHE[sig]
+    out = _results(mode)
+    _RES_CACHE.clear()
+    _RES_CACHE[sig] = out
+    return out
+
+
+def _results(mode):
     out = {}
     for f in sorted(glob.glob(os.path.join(RES, "*.jsonl")), key=lambda x: int(re.sub(r"\D", "", os.path.basename(x).split(".")[0]) or 0)):
         n = int(os.path.basename(f).split(".")[0])
@@ -65,29 +82,80 @@ def route():
 
 
 def hits_repos():
+    """Deduped by lowercase name, first spelling kept (plan item 2)."""
     seen, order = set(), []
-    for f in sorted(glob.glob(os.path.join(HERE, "hits", "q*.jsonl"))):
+    for f in sorted(glob.glob(os.path.join(HITS, "q*.jsonl"))):
         for l in open(f):
+            if not l.strip():
+                continue
             d = json.loads(l)
-            if d["repo"] not in seen:
-                seen.add(d["repo"])
+            k = d["repo"].lower()
+            if k not in seen:
+                seen.add(k)
                 order.append(d["repo"])
     return order
 
 
+def a0_index(a0=None):
+    """A0 results keyed by the requested name and by lowercase full_name (renamed repositories, plan item 2)."""
+    a0 = results("A0") if a0 is None else a0
+    idx = {}
+    for k, d in a0.items():
+        idx[k] = d
+        if d.get("full_name"):
+            idx.setdefault(d["full_name"].lower(), d)
+    return idx
+
+
+def a0_of(r, idx=None):
+    idx = a0_index() if idx is None else idx
+    return idx.get(r) or idx.get(r.lower())
+
+
+def is_wave2(d):
+    return (d or {}).get("_request", 0) >= WAVE2_FROM
+
+
+def time_base(d, key="read_at"):
+    """Plan item 7: wave-2 rows use the read_at of their own read; wave-1 rows keep 2026-11-30."""
+    if is_wave2(d) and d.get(key):
+        return RL.iso(d[key])
+    return NOW
+
+
 def prefiltered():
-    a0 = results("A0")
-    out = []
+    """One row per lowercase full_name, star order."""
+    idx = a0_index()
+    out, seen = [], set()
     for r in hits_repos():
-        d = a0.get(r)
-        if not d or d.get("status") != 200:
+        d = a0_of(r, idx)
+        if not d or d.get("status") != 200 or d["full_name"].lower() in seen:
             continue
+        seen.add(d["full_name"].lower())
         pushed = RL.iso(d["pushed_at"])
-        if (d["owner_type"] == "Organization" or d["stars"] >= 50) and (NOW - pushed).days <= 30 \
+        if (d["owner_type"] == "Organization" or d["stars"] >= 50) and (time_base(d) - pushed).days <= 30 \
                 and not d["fork"] and not d["archived"]:
             out.append(d)
     out.sort(key=lambda d: (-d["stars"], d["full_name"].lower()))
     return out
+
+
+def a0_todo():
+    """Hits with no A0 result, and A0 reads that failed with 429/5xx not yet retried (plan item 6g)."""
+    idx = a0_index()
+    out = []
+    for r in hits_repos():
+        d = a0_of(r, idx)
+        if d is None:
+            out.append({"repo": r})
+        elif (d.get("status") == 429 or (d.get("status") or 0) >= 500 or d.get("status") == 0) and not d.get("retry"):
+            out.append({"repo": r, "retry": True})
+    return out
+
+
+def a0_errors():
+    idx = a0_index()
+    return [(r, d.get("status")) for r in hits_repos() for d in [a0_of(r, idx)] if d and d.get("status") != 200]
 
 
 def ls_remote(repo):
@@ -104,6 +172,79 @@ def load_pick(repo):
 
 
 K3DIR = os.path.join(HERE, "k3")
+PAYDIR = os.path.join(HERE, "pays")
+
+
+def load_pay(repo):
+    f = os.path.join(PAYDIR, repo.replace("/", "__") + ".json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def write_pay(r, p, rp):
+    import paysci
+    os.makedirs(PAYDIR, exist_ok=True)
+    d = paysci.pays_for_ci(rp, p)
+    d["repo"] = r
+    json.dump(d, open(os.path.join(PAYDIR, r.replace("/", "__") + ".json"), "w"), indent=1, default=str)
+    return d
+
+
+E2EDIR = os.path.join(HERE, "e2e")
+
+
+def load_e2e(repo):
+    f = os.path.join(E2EDIR, repo.replace("/", "__") + ".json")
+    return json.load(open(f)) if os.path.exists(f) else None
+
+
+def write_e2e(r, p, rp):
+    import e2e
+    os.makedirs(E2EDIR, exist_ok=True)
+    d = {"repo": r, "jobs": e2e.e2e_jobs(rp, p)}
+    json.dump(d, open(os.path.join(E2EDIR, r.replace("/", "__") + ".json"), "w"), indent=1, default=str)
+    return d
+
+
+def cmd_extras_all():
+    """pays/ and e2e/ for every pick that has none yet (wave-1 picks; raw reads come from T20_CACHE)."""
+    A = results("A")
+    n = 0
+    for f in sorted(glob.glob(os.path.join(PICKS, "*.json"))):
+        p = json.load(open(f))
+        if p.get("none") or p.get("error"):
+            continue
+        r = next((x for x in A if x.replace("/", "__") + ".json" == os.path.basename(f)), None)
+        if r is None or (load_pay(r) and load_e2e(r)):
+            continue
+        rp = Y.Repo(r, A[r]["sha"], A[r]["tree"]["kept"])
+        pay = write_pay(r, p, rp)
+        ej = write_e2e(r, p, rp)
+        n += 1
+        print(r, pay["value"], pay["kind"], "| e2e:", [(j["tool"], j["parallel"]) for j in ej["jobs"]], flush=True)
+    print("extras written:", n)
+
+
+def cmd_next_h(n):
+    """Mode H for rows whose only open rule is company_product (homepage not read yet)."""
+    have = results("H")
+    a0 = a0_index()
+    ent = []
+    for row in evaluate():
+        r = row["url"].split("github.com/")[1]
+        if r in have or not str(row.get("decision", "")).startswith("unknown: company_product"):
+            continue
+        hp = (a0_of(r, a0) or {}).get("homepage")
+        if hp:
+            ent.append({"repo": r, "homepage": hp})
+        if len(ent) >= n:
+            break
+    if ent:
+        write_req({"mode": "H", "entries": ent})
+    print("H entries:", len(ent))
+
+
+def homepage_of(r):
+    return results("H").get(r)
 PARDIR = os.path.join(HERE, "parallel")
 CANARY_FAILED = os.path.join(HERE, "n1", "canary_failed.json")
 
@@ -160,11 +301,39 @@ def cmd_parallel_all():
     print("parallel files:", n)
 
 
-def cmd_a0():
-    have = results("A0")
-    todo = [r for r in hits_repos() if r not in have]
-    for i in range(0, len(todo), 300):
-        write_req({"mode": "A0", "entries": [{"repo": r} for r in todo[i:i + 300]]})
+def cmd_a0(limit=None):
+    todo = a0_todo()
+    if limit:
+        todo = todo[:limit]
+    for i in range(0, len(todo), A0_BATCH):
+        write_req({"mode": "A0", "entries": todo[i:i + A0_BATCH]})
+
+
+def a_read_errors(a):
+    """Plan item 6 a-d: the A read paths that failed."""
+    errs = []
+    if (a.get("tree") or {}).get("status") not in (None, 200):
+        errs.append(f"tree {a['tree']['status']}")
+    co = a.get("contributors") or {}
+    if co.get("status") not in (None, 200):
+        errs.append(f"contributors {co['status']}")
+    cm = a.get("commits") or {}
+    if cm.get("status") not in (None, 200):
+        errs.append(f"commits {cm['status']}")
+    if not cm.get("last_commit") and cm.get("head_status") not in (None, 200):
+        errs.append(f"head commit {cm['head_status']}")
+    cl = a.get("closed") or {}
+    if cl.get("status") not in (None, 200):
+        errs.append(f"closed {cl['status']}")
+    if a.get("error"):
+        errs.append("A error")
+    return errs
+
+
+def a_retry_todo():
+    A = results("A")
+    return [d["full_name"] for d in prefiltered() if d["full_name"] in A and a_read_errors(A[d["full_name"]])
+            and not A[d["full_name"]].get("retry")]
 
 
 def cmd_next_a(n):
@@ -175,7 +344,12 @@ def cmd_next_a(n):
         if q["mode"] == "A" and not os.path.exists(os.path.join(RES, os.path.basename(f)[:-5] + ".jsonl")):
             pending |= {e["repo"] for e in q["entries"]}
     ent = []
+    for r in a_retry_todo():  # plan item 6: re-requested once
+        if r not in pending and len(ent) < n:
+            ent.append({"repo": r, "sha": have[r]["sha"], "default_branch": a0_of(r)["default_branch"], "retry": True})
     for d in prefiltered():
+        if len(ent) >= n:
+            break
         if d["full_name"] in have or d["full_name"] in pending:
             continue
         sha = ls_remote(d["full_name"])
@@ -190,12 +364,13 @@ def cmd_next_a(n):
 
 def cmd_pick():
     A = results("A")
+    idx = a0_index()
     for r, a in A.items():
         if load_pick(r) is not None or "tree" not in a or not (a["tree"] or {}).get("kept"):
             continue
         try:
             rp = Y.Repo(r, a["sha"], a["tree"]["kept"])
-            p = rp.pick(results("A0")[r]["default_branch"])
+            p = rp.pick(a0_of(r, idx)["default_branch"])
         except Exception as e:
             p = {"error": repr(e)[:300]}
         if p is None:
@@ -206,6 +381,8 @@ def cmd_pick():
         json.dump(p, open(os.path.join(PICKS, r.replace("/", "__") + ".json"), "w"), indent=1, default=str)
         if not p.get("none") and not p.get("error"):
             write_par(r, p, rp, a["tree"].get("n_kept"))
+            write_pay(r, p, rp)
+            write_e2e(r, p, rp)
         print(r, "->", p.get("workflow_file"), p.get("test_workflow_file"), p.get("runner"), p.get("error", ""))
 
 
@@ -218,7 +395,7 @@ def node_test_pick(p):
 
 def cmd_repick_n1():
     """Amendment N1 item 5: re-pick only the `Duration rule 1/3` rows (pick `none`/`error`); other pick files stay."""
-    A, a0 = results("A"), results("A0")
+    A, a0 = results("A"), a0_index()
     out_f = os.path.join(HERE, "n1", "repick.json")
     os.makedirs(os.path.dirname(out_f), exist_ok=True)
     done = json.load(open(out_f)) if os.path.exists(out_f) else {"rows": {}}
@@ -236,7 +413,7 @@ def cmd_repick_n1():
         a = A[r]
         try:
             rp = Y.Repo(r, a["sha"], a["tree"]["kept"])
-            p = rp.pick(a0[r]["default_branch"])
+            p = rp.pick(a0_of(r, a0)["default_branch"])
         except Exception as e:
             p = {"error": repr(e)[:300]}
         if p is None:
@@ -291,12 +468,42 @@ def counting_state():
     return counts_of(evaluate())
 
 
-def b_entry(r, A, a0, p, counting):
-    return {"repo": r, "sha": A[r]["sha"], "default_branch": a0[r]["default_branch"],
+ALL = ["K1", "K2", "K3"]
+
+
+def b_entry(r, A, d, p, counting=None):
+    """d: the row's A0 record (found by a0_index, so renamed repositories work). Wave 2: run_for = all categories."""
+    br = d.get("default_branch") or a0_of(r)["default_branch"]
+    return {"repo": r, "sha": A[r]["sha"], "default_branch": br,
             "workflow_file": p["workflow_file"], "test_workflow_file": p["test_workflow_file"],
             "caller_job": p["caller_job"], "test_job_names": p["test_job_names"],
             "events": [{"event": e["event"], "fork_ok": e.get("fork_ok")} for e in p["events"]],
-            "base_category": base_category(p), "run_for": list(counting)}
+            "base_category": base_category(p), "run_for": list(ALL),
+            "e2e_job_names": [j["regex"] for j in (load_e2e(r) or {}).get("jobs", [])]}
+
+
+def b_read_errors(runs):
+    """Plan item 6 e-f: runs-list pages and run jobs that could not be read."""
+    errs = []
+    for ev in (runs or {}).get("events") or []:
+        if ev.get("list_status") not in (None, 200):
+            errs.append(f"runs list {ev['event']} {ev['list_status']}")
+        nj = sum(1 for x in ev.get("examined") or [] if x.get("reason") == "jobs not read")
+        if nj:
+            errs.append(f"jobs not read x{nj}")
+    return errs
+
+
+def b_needs_retry(b):
+    runs = (b or {}).get("runs") or {}
+    return bool(b_read_errors(runs)) and (runs.get("n") or 0) < 5 and not b.get("retry")
+
+
+def t3_stop(rows):
+    """T3 (founder 2026-12-01): stop when >= 25 qualify (20 + 5 spares) and >= 2 of them have DECLARED >= 30."""
+    q = [r for r in rows if r.get("decision") == "qualifies"]
+    n30 = sum(1 for r in q if float(r["DECLARED_min"]) >= 30)
+    return len(q) >= 25 and n30 >= 2, len(q), n30
 
 
 def pending_b():
@@ -311,24 +518,24 @@ def pending_b():
 
 
 def plan_b(n, dry=False):
-    """Entries of the next B request (Amendment N1 items 9d-9f), in star order.
-    Returns (entries, k3_todo, counting, screened, charged), this batch's slots counted.
+    """Entries of the next B request, in star order. Returns (entries, k3_todo, counting, screened, charged).
 
-    - a row dropped by the serial-today filter with a K3 file: no entry (evaluate() has charged it already, note a);
-    - a dropped row whose K3 canary failed (no K3 file): an entry with "c10_drop": true (only the K3 check is read);
-    - a serial-today row: a normal entry, carrying its K3 file; its category's slot is counted at once;
-    - a B result whose runs the old stop rule skipped, serial today, in a counting category: an entry carrying its
-      stored k3 result (9f); it was charged already, so it adds to screened only (note a);
-    - a row with no K3 file whose K3 check has not run: the plan stops there (k3_todo) unless dry, so the session K3
-      check (k3session.py) runs first, in star order.
+    Wave 2 (plan items 3-6, founder 2026-12-01): no category caps; run_for = all categories;
+    - a wave-2 row dropped by the serial-today filter: no K3 check, no entry (category "not checked");
+    - a wave-2 row whose owner is not an Organization: no K3 check, no entry (fails company_product);
+    - a B result with a read error and n < 5, not yet retried: one retry entry carrying its k3;
+    - a B result whose runs the old stop rule skipped, serial today: a 9f entry carrying its stored k3;
+    - wave-1 rows keep the N1 behaviour (dropped with a K3 file: no entry; canary failed: c10_drop entry);
+    - a row with no K3 file whose K3 check has not run: the plan stops there (k3_todo) unless dry.
+    screened/charged are the N1 counts, kept as information (the caps no longer stop anything).
     """
-    B, A, a0 = results("B"), results("A"), results("A0")
+    B, A = results("B"), results("A")
     pending = pending_b()
     screened, charged, counting = counts_of(evaluate())
     cf = canary_failed()
     ent, todo, would = [], [], 0
     for d in prefiltered():
-        if not counting or len(ent) + would >= n:
+        if len(ent) + would >= n:
             break
         r = d["full_name"]
         if r in pending or r not in A:
@@ -340,19 +547,27 @@ def plan_b(n, dry=False):
             continue
         par = load_par(r)
         if par is None:
-            break  # every pick has its parallel/ file after step 2b
+            break
         drop, dreason = c10(par)
         if r in B:
             b = B[r]
             runs = b.get("runs") or {}
-            if not drop and not b.get("error") and str(runs.get("skipped", "")).startswith("category ") \
-                    and b.get("category") in counting:
-                e = b_entry(r, A, a0, p, counting)
-                e["k3"] = b["k3"]
-                e["n1_9f"] = "runs skipped by the old stop rule; serial today; category still counting"
+            if drop or b.get("error"):
+                continue
+            if b_needs_retry(b):
+                e = b_entry(r, A, d, p)
+                e["k3"], e["retry"] = b["k3"], True
                 ent.append(e)
-                screened[b["category"]] += 1
-                counting = still_counting(screened, charged)
+            elif str(runs.get("skipped", "")).startswith("category "):
+                e = b_entry(r, A, d, p)
+                e["k3"] = b["k3"]
+                e["n1_9f"] = "runs skipped by the old stop rule; serial today; caps retired (wave 2)"
+                ent.append(e)
+                cat = b.get("category")
+                if cat in screened:
+                    screened[cat] += 1
+            continue
+        if is_wave2(d) and (drop or d.get("owner_type") != "Organization"):
             continue
         k3 = load_k3(r)
         if k3 is None and r not in cf:
@@ -365,21 +580,20 @@ def plan_b(n, dry=False):
         if drop:
             if k3 is not None:
                 continue  # charged only, by evaluate()
-            e = b_entry(r, A, a0, p, counting)
+            e = b_entry(r, A, d, p)
             e["c10_drop"] = True
             e["c10_reason"] = dreason
             ent.append(e)
             continue
-        e = b_entry(r, A, a0, p, counting)
+        e = b_entry(r, A, d, p)
         if k3 is not None:
             e["k3"] = k3
             cat = "K3" if k3.get("k3") == "K3" else base_category(p)
-            if cat in counting:
+            if cat in screened:
                 screened[cat] += 1
                 charged[cat] += 1
-                counting = still_counting(screened, charged)
         ent.append(e)
-    return ent, todo, counting, screened, charged
+    return ent, todo, still_counting(screened, charged), screened, charged
 
 
 def cmd_next_b(n):
@@ -396,30 +610,58 @@ def cmd_k3_todo(n):
 
 
 # ------------------------------------------------------------------ evaluation
-COLS = ["url", "sha", "stars", "owner_type", "category", "base_runner", "test_workflow", "event", "DECLARED_min", "n",
-        "declared_api_url", "ci_parallel", "ci_parallel_evidence", "affected_only", "k3_classification", "k3_evidence",
-        "search_route", "real_app", "real_app_evidence", "humans", "humans_evidence", "last_commit",
-        "last_commit_evidence", "closed_90d", "closed_90d_evidence", "org_or_50", "org_or_50_evidence",
-        "agents", "agents_evidence", "postgres", "postgres_evidence", "runner", "runner_evidence", "long",
-        "long_evidence", "k3_eligible", "decision", "reason"]
+COLS = ["url", "sha", "stars", "owner_type", "wave", "language", "category", "base_runner", "test_workflow", "event",
+        "DECLARED_min", "n", "n_label", "declared_api_url", "ci_parallel", "ci_parallel_evidence", "affected_only",
+        "k3_classification", "k3_evidence", "search_route", "real_app", "real_app_evidence", "humans",
+        "humans_evidence", "last_commit", "last_commit_evidence", "closed_90d", "closed_90d_evidence", "org_or_50",
+        "org_or_50_evidence", "agents", "agents_evidence", "postgres", "postgres_evidence", "runner", "runner_evidence",
+        "long", "long_evidence", "k3_eligible", "company_product", "company_product_evidence", "pays_for_ci",
+        "pays_for_ci_evidence", "e2e_jobs", "e2e_min", "decision", "reason"]
+
+NR = "not read (N1 C10 drop)"
+
+
+def decide(row, checks):
+    """fail if any rule fails; else unknown (read error or unread source, never a fail); else qualifies."""
+    failed = [c for c in checks if row.get(c) not in ("pass", "unknown")]
+    unk = [c for c in checks if row.get(c) == "unknown"]
+    if failed:
+        row.update(decision="fail", reason="failed: " + ", ".join(failed)
+                   + (f" (unknown: {', '.join(unk)})" if unk else ""))
+    elif unk:
+        notes = [str(row.get(c + "_note") or c) for c in unk]
+        if all(n.startswith("read error") for n in notes):
+            row.update(decision="unknown: read error " + ", ".join(n[len("read error "):] for n in notes),
+                       reason="read error after one retry" if row.get("_retried") else "read error (retry pending)")
+        else:
+            row.update(decision="unknown: " + "; ".join(f"{c}: {row.get(c + '_note') or ''}" for c in unk),
+                       reason="not a fail; excluded until read")
+    else:
+        row.update(decision="qualifies", reason="all rules pass")
 
 
 def evaluate():
-    a0, A, B = results("A0"), results("A"), results("B")
+    A, B = results("A"), results("B")
     rows = []
     for d in prefiltered():
         r = d["full_name"]
         if r not in A:
             continue
         a = A[r]
+        w2 = is_wave2(d)
         row = {"url": f"https://github.com/{r}", "sha": a.get("sha"), "stars": d["stars"], "owner_type": d["owner_type"],
-               "search_route": None}
+               "search_route": None, "wave": 2 if w2 else 1, "language": d.get("language") or ""}
         p = load_pick(r)
         if p is None:
             continue
         sha = a.get("sha")
         if "tree" not in a or (a.get("tree") or {}).get("status") != 200:
-            row.update(decision="fail", reason=f"tree not read: {a.get('error') or a.get('tree')}", category="")
+            st = (a.get("tree") or {}).get("status")
+            if w2 and not a.get("retry"):
+                row.update(decision=f"unknown: read error tree {st}", reason="retry pending", category="")
+            else:
+                row.update(decision="fail" if not w2 else f"unknown: read error tree {st}",
+                           reason=f"tree not read: {a.get('error') or a.get('tree')}", category="")
             rows.append(row)
             continue
         if p.get("none") or p.get("error"):
@@ -429,19 +671,28 @@ def evaluate():
             rows.append(row)
             continue
         j0 = p["jobs"][0]
+        row["language"] = (row["language"] + " / " if row["language"] else "") + p["runner"]
         row.update(base_runner=p["runner"], test_workflow=raw_wf(r, sha, p),
                    postgres="pass", postgres_evidence=" | ".join(j["postgres"] for j in p["jobs"]),
                    runner="pass", runner_evidence=" -> ".join(j0["evidence"]["runner"]),
                    ci_parallel=p["ci_parallel"][0], ci_parallel_evidence=p["ci_parallel"][1],
                    affected_only="affected-only CI " + next((j["affected"] for j in p["jobs"] if j.get("affected")), "")
                    if any(j.get("affected") for j in p["jobs"]) else "")
+        pay = load_pay(r)
+        if pay:
+            row.update(pays_for_ci=pay["value"], pays_for_ci_evidence=f"{pay['kind']} {pay.get('label', '')} {pay['evidence']}".strip())
+        else:
+            row.update(pays_for_ci="unknown", pays_for_ci_evidence="not computed")
+        ej = (load_e2e(r) or {}).get("jobs")
+        row["e2e_jobs"] = "; ".join(f"{j['name']} [{j['tool']}, {j['parallel']}: {j['why']}] {j['evidence']}"
+                                    for j in ej) if ej else ("none in the test workflow" if ej is not None else "not computed")
         ra = RL.real_app(r, sha, a["tree"]["kept"], d)
-        pro = RL.professional(d, a)
+        pro = RL.professional(d, a, now=time_base(a) if w2 else None)
         ag = RL.agents(r, sha, a)
-        row.update(real_app=pf(ra), real_app_evidence=ev(ra))
-        for k, c in pro.items():
-            row[k], row[k + "_evidence"] = pf(c), ev(c)
-        row.update(agents=pf(ag), agents_evidence=ev(ag))
+        co = RL.company_product(r, sha, a["tree"]["kept"], d, homepage_of(r))
+        for k, c in [("real_app", ra), ("agents", ag), ("company_product", co)] + list(pro.items()):
+            row[k], row[k + "_evidence"], row[k + "_note"] = pf(c), ev(c), c["note"]
+        row["_retried"] = bool(a.get("retry"))
         par = load_par(r)
         drop, dreason = c10(par)
         if par:
@@ -451,7 +702,21 @@ def evaluate():
         b = B.get(r)
         k3f = load_k3(r)
         if b and b.get("error"):
-            row.update(category="", decision="fail", reason=f"B error {b['error'][:200]}", charged=False)
+            row.update(category="", decision="fail" if not w2 else "unknown: read error B", reason=f"B error {b['error'][:200]}",
+                       charged=False)
+            rows.append(row)
+            continue
+        if w2 and not b and k3f is None and (drop or d.get("owner_type") != "Organization"):
+            # plan item 4 / founder rule: no K3 check, no B read for these wave-2 rows
+            row.update(long=NR if drop else "not read (not a company)", DECLARED_min=row.get("long"), n="", event="",
+                       charged=False, screened=False)
+            if drop:
+                row.update(category="not checked (wave 2 C10 drop)", decision="dropped", reason=dreason,
+                           n1_c10="unknown" if par["value"] == "unknown" else "parallel")
+            else:
+                row.update(category=base_category(p), decision="fail", reason="failed: company_product (owner "
+                           f"{d.get('owner_type')})")
+            row["DECLARED_min"] = row["long"]
             rows.append(row)
             continue
         if not b and not (drop and k3f is not None):
@@ -471,10 +736,8 @@ def evaluate():
             continue
         runs = (b or {}).get("runs") or {}
         if drop:
-            # Amendment N1 item 9d-9f: charged, never screened; a row never read keeps "not read" cells
             row["n1_c10"] = "unknown" if par["value"] == "unknown" else "parallel"
             if not b or runs.get("skipped"):
-                NR = "not read (N1 C10 drop)"
                 row.update(long=NR, DECLARED_min=NR, n=NR, event=NR)
                 if cat == "K3":
                     row.update(k3_classification="not classified (N1 C10 drop)",
@@ -495,6 +758,7 @@ def evaluate():
         else:
             row.update(k3_classification="n/a (no K3 term in test files)", k3_evidence=" ".join(
                 (k3.get("canary") or {}).get("url", "") for _ in [0]), k3_eligible="n/a")
+        berr = b_read_errors(runs)
         if runs.get("chosen_event"):
             row.update(event=runs["chosen_event"], DECLARED_min=runs["declared_min"], n=runs["n"],
                        declared_api_url=" ".join(x["api_url"] for x in runs["runs"]),
@@ -502,23 +766,33 @@ def evaluate():
                        long_evidence=f"DECLARED median of {runs['n']} runs = {runs['declared_min']} min")
             if any(x.get("label") for x in runs["runs"]):
                 row["event"] += " (some runs: base unverified (fork PR))"
+            e2 = runs.get("e2e") or {}
+            if e2.get("n"):
+                row["e2e_min"] = (f"DECLARED job sum {e2['sum_min']} min, wall {e2['wall_min']} min "
+                                  f"(median of {e2['n']} runs, up to {e2['jobs']} jobs; {','.join(e2['conclusions'])})")
+            elif e2:
+                row["e2e_min"] = "UNKNOWN: e2e jobs not found in the qualifying runs"
+            if berr and runs["n"] < 5:
+                row["n_label"] = f"n < 5 after read error {', '.join(berr)}"
         else:
             tried = "; ".join(f"{e['event']}: {len(e['qualifying'])} qualifying of {len(e['examined'])} examined"
                               for e in runs.get("events", []))
             row.update(DECLARED_min="", n=runs.get("n", 0), long="fail", event="",
                        long_evidence=f"fewer than 3 qualifying runs ({tried}; jobs read for {runs.get('jobs_runs_fetched')} runs)",
                        declared_api_url=" ".join(u for e in runs.get("events", []) for u in e.get("list_urls", [])[:1]))
+            if berr:
+                row["long"], row["long_note"] = "unknown", "read error " + ", ".join(berr)
+                row["_retried"] = row["_retried"] or bool(b.get("retry"))
         row["screened"] = not drop
-        checks = ["real_app", "humans", "last_commit", "closed_90d", "org_or_50", "agents", "postgres", "runner", "long"]
+        checks = ["real_app", "humans", "last_commit", "closed_90d", "org_or_50", "agents", "postgres", "runner", "long",
+                  "company_product"]
         if cat == "K3":
             checks.append("k3_eligible")
-        failed = [c for c in checks if row.get(c) != "pass"]
         if cat == "K3" and row.get("k3_classification") in ("live-required", "unknown"):
+            failed = [c for c in checks if row.get(c) != "pass"]
             row.update(decision="excluded", reason=f"K3 {row['k3_classification']}; failed: {', '.join(failed) or 'none'}")
-        elif failed:
-            row.update(decision="fail", reason="failed: " + ", ".join(failed))
         else:
-            row.update(decision="qualifies", reason="all rules pass")
+            decide(row, checks)
         if drop:  # 9f: read by B before the filter; every read cell stays, only decision and reason change
             row.update(decision="dropped", reason=f"{dreason}; read before N1 ({row['decision']}: {row['reason']})")
         rows.append(row)
@@ -533,7 +807,7 @@ def raw_wf(r, sha, p):
 
 
 def pf(c):
-    return "pass" if c["pass"] else "fail"
+    return "unknown" if c["pass"] is None else ("pass" if c["pass"] else "fail")
 
 
 def ev(c):
@@ -572,7 +846,7 @@ def summary(rows):
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "a0":
-        cmd_a0()
+        cmd_a0(int(sys.argv[2]) if len(sys.argv) > 2 else None)
     elif c == "next-a":
         cmd_next_a(int(sys.argv[2]))
     elif c == "pick":
@@ -583,6 +857,10 @@ if __name__ == "__main__":
         cmd_parallel_all()
     elif c == "k3-todo":
         cmd_k3_todo(int(sys.argv[2]))
+    elif c == "extras-all":
+        cmd_extras_all()
+    elif c == "next-h":
+        cmd_next_h(int(sys.argv[2]))
     elif c == "next-b":
         cmd_next_b(int(sys.argv[2]))
     elif c == "build":

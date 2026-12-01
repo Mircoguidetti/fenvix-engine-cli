@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_W18_e2e_jobs_and_minutes (test_wave2.E2E.test_W18_e2e_jobs_and_minutes)
+protects: founder 2026-12-01 item 4: e2e jobs of the test workflow (playwright/cypress/e2e name), parallel when sharded or by default Playwright workers, serial for Cypress or workers 1 on CI; minutes = DECLARED median over the same qualifying runs (job sum 18, wall 10); fails_when: e2e job missed, test job counted as e2e, or wrong minutes; fails first because: no e2e record; no_claim: e2e jobs in other workflows; Playwright default worker count on the runner
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/target20/test_wave2.py", line 543, in test_W18_e2e_jobs_and_minutes
+    import e2e as E
+ModuleNotFoundError: No module named 'e2e'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

@@ -4,8 +4,9 @@ Usage: python3 reader.py <request.json> <results.jsonl>
 
 Request: {"mode": "R"|"A0"|"A"|"B", "route": "search"|"fallback" (A, B), "entries": [...]}
   R   (phase 1 search-route probe): entries {repo}
-  A0  (<= 300): entries {repo}                       -> GET /repos/{o}/{r}
+  A0  (<= 3000): entries {repo}                      -> GET /repos/{o}/{r}
   A   (<= 300): entries {repo, sha, default_branch}  -> tree, commits 90d, contributors, closed issues/PRs 90d
+  H   (<= 300): entries {repo, homepage}            -> the homepage and <origin>/pricing (company_product evidence)
   B   (<= 50):  entries {repo, sha, default_branch, workflow_file, test_workflow_file, caller_job, test_job_names,
                  events: [{event, fork_ok}], base_category, run_for: [categories still counting]}
 One JSON line per entry is appended to the results file as soon as the entry is done.
@@ -24,6 +25,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ghclient import Client, log  # noqa: E402
+from paid import PAID, PRICE  # noqa: E402
 
 NOW = dt.datetime.now(dt.timezone.utc)
 D90 = (NOW - dt.timedelta(days=90))
@@ -110,6 +112,44 @@ def mode_a0(c, e):
             "language": d.get("language"), "is_template": d.get("is_template")}
 
 
+# ---------------------------------------------------------------- H (homepage, company_product evidence)
+def http_text(u):
+    """(status, text) of a public web page, at most 1 MB; 0 on a network error."""
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (fenvix-research)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, r.read(1_000_000).decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as ex:
+        return ex.code, ""
+    except Exception as ex:
+        log(f"H {u}: {ex!r}"[:300])
+        return 0, ""
+
+
+def _text(html):
+    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
+
+
+def mode_h(e):
+    hp = e["homepage"].strip()
+    if not re.match(r"https?://", hp):
+        hp = "https://" + hp
+    hp = hp.rstrip("/")
+    out = {"repo": e["repo"], "url": hp}
+    st, html = http_text(hp)
+    out["status"] = st
+    m = (PAID.search(_text(html)) or PAID.search(html)) if st == 200 else None
+    out["match"] = m.group(0) if m else None
+    origin = re.match(r"https?://[^/]+", hp).group(0)
+    pu = origin + "/pricing"
+    pst, ph = http_text(pu)
+    out["pricing_url"], out["pricing_status"] = pu, pst
+    pm = PRICE.search(_text(ph)) if pst == 200 else None
+    out["pricing_match"] = pm.group(0).strip() if pm else None
+    return out
+
+
 # ---------------------------------------------------------------- A
 def fetch_tree(c, r, sha):
     st, d, hd, u = c.get(f"repos/{r}/git/trees/{sha}", {"recursive": 1})
@@ -164,6 +204,7 @@ def mode_a(c, e, route):
     if cm["last_commit"] is None:  # nothing in 90 days: read the head commit date
         st, d, hd, u = c.get(f"repos/{r}/commits/{sha}")
         cm["urls"].append(u)
+        cm["head_status"] = st  # wave 2 item 6c: recorded, a non-200 makes last_commit unknown
         if st == 200:
             cm["last_commit"] = {"sha": sha, "date": d["commit"]["committer"]["date"], "url": u}
     out["commits"] = cm
@@ -244,6 +285,9 @@ def k3_check(c, e, route):
                     hits.append({"term": term, "path": p, "url": u})
     res["hits"] = hits[:300]
     res["k3"] = "K3" if hits else "no"
+    errs = [f"{t} {v['status']}" for t, v in (res.get("terms") or {}).items() if v.get("status") != 200]
+    if errs and not hits:  # wave 2 item 6h: a search error is never a "no"
+        res["k3"], res["reason"], res["errors"] = "unknown", "search error", errs
     return res
 
 
@@ -265,6 +309,7 @@ def dur(j):
 def runs_b(c, e):
     r, br = e["repo"], e["default_branch"]
     rx = [re.compile(x) for x in e["test_job_names"]]
+    erx = [re.compile(x) for x in e.get("e2e_job_names") or []]
     budget = {"jobs_runs": 0}
     events = []
     for ev in e["events"]:
@@ -331,9 +376,16 @@ def runs_b(c, e):
                 else:
                     ex["qualifying"] = True
                     ex["sum_s"] = sum(dur(j) for j in matched)
-                    info["qualifying"].append({"run_id": run["id"], "sum_s": ex["sum_s"], "label": label,
-                                               "created_at": run["created_at"],
-                                               "api_url": f"https://api.github.com/repos/{r}/actions/runs/{run['id']}/jobs"})
+                    q = {"run_id": run["id"], "sum_s": ex["sum_s"], "label": label, "created_at": run["created_at"],
+                         "api_url": f"https://api.github.com/repos/{r}/actions/runs/{run['id']}/jobs"}
+                    if erx:  # founder item 4: e2e jobs of the same run (information)
+                        ej = [j for j in jobs if any(x.fullmatch(j["name"]) for x in erx) and j not in matched]
+                        if ej and all(dur(j) is not None for j in ej):
+                            q["e2e"] = {"jobs": len(ej), "sum_s": sum(dur(j) for j in ej),
+                                        "wall_s": (max(iso(j["completed_at"]) for j in ej)
+                                                   - min(iso(j["started_at"]) for j in ej)).total_seconds(),
+                                        "conclusions": sorted({str(j.get("conclusion")) for j in ej})}
+                    info["qualifying"].append(q)
                 info["examined"].append(ex)
                 if len(info["qualifying"]) >= 5:
                     stop_all = True
@@ -355,6 +407,14 @@ def runs_b(c, e):
         out["declared_s"] = statistics.median([x["sum_s"] for x in q])
         out["declared_min"] = round(out["declared_s"] / 60, 2)
         out["runs"] = q
+        es = [x["e2e"] for x in q if x.get("e2e")]
+        if erx:
+            out["e2e"] = {"n": len(es), "patterns": e.get("e2e_job_names")}
+            if es:
+                out["e2e"].update(sum_min=round(statistics.median(x["sum_s"] for x in es) / 60, 2),
+                                  wall_min=round(statistics.median(x["wall_s"] for x in es) / 60, 2),
+                                  jobs=max(x["jobs"] for x in es),
+                                  conclusions=sorted({c for x in es for c in x["conclusions"]}))
     else:
         out["chosen_event"] = None
         out["n"] = max((len(x["qualifying"]) for x in events), default=0)
@@ -377,13 +437,19 @@ def mode_b(c, e, route):
     return out
 
 
+CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300}  # wave 2 item 8: A0 300 -> 3,000
+
+
+def check_batch(mode, n):
+    assert n <= CAPS[mode], f"batch too large for mode {mode}"
+
+
 def main():
     req = json.load(open(sys.argv[1]))
     outp = sys.argv[2]
     c = Client(os.environ.get("GITHUB_TOKEN", ""))
     mode, route = req["mode"], req.get("route", "search")
-    caps = {"R": 10, "A0": 300, "A": 300, "B": 50}
-    assert len(req["entries"]) <= caps[mode], f"batch too large for mode {mode}"
+    check_batch(mode, len(req["entries"]))
     done = set()
     if os.path.exists(outp):
         done = {json.loads(l)["repo"] for l in open(outp) if l.strip()}
@@ -393,10 +459,12 @@ def main():
         t0 = time.time()
         try:
             res = {"R": lambda: mode_r(c, e), "A0": lambda: mode_a0(c, e), "A": lambda: mode_a(c, e, route),
-                   "B": lambda: mode_b(c, e, route)}[mode]()
+                   "B": lambda: mode_b(c, e, route), "H": lambda: mode_h(e)}[mode]()
         except Exception as ex:  # one entry's crash is recorded, the batch goes on
             res = {"repo": e["repo"], "error": repr(ex)[:500]}
         res["mode"] = mode
+        if e.get("retry"):
+            res["retry"] = True
         res["read_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         with open(outp, "a") as f:
             f.write(json.dumps(res) + "\n")

@@ -7,7 +7,9 @@ terms paged to 10 pages, TEST_PATH filter) through a `gh api` client with the sa
 403/429, never in parallel, and writes k3/<owner>__<repo>.json. When the canary fails (route fallback), nothing is
 written and the reader does the grep fallback in the workflow as before.
 
-Usage: python3 k3session.py <repo> [<repo> ...]   (entries are taken from the picks and the A results)
+Usage: python3 k3session.py [--redo-errors] <repo> [<repo> ...]   (entries from the picks and the A results)
+  --redo-errors  re-runs, once, the given repos whose K3 file says k3 "unknown", reason "search error" (wave 2 item
+                 6h); the new file carries "retried": true
 """
 from __future__ import annotations
 
@@ -77,6 +79,18 @@ class GhClient:
             return st, data, hd, u
 
 
+def redo_errors(repos):
+    """Repos whose K3 file is a search error not yet retried."""
+    out = []
+    for r in repos:
+        fn = os.path.join(OUT, r.replace("/", "__") + ".json")
+        if os.path.exists(fn):
+            d = json.load(open(fn))
+            if d.get("k3") == "unknown" and d.get("reason") == "search error" and not d.get("retried"):
+                out.append(r)
+    return out
+
+
 def entry(repo):
     import pipeline as P
     p = P.load_pick(repo)
@@ -89,14 +103,22 @@ def main():
     # the session cannot read per-repo REST: a failed canary is left to the reader's grep fallback
     reader.fetch_tree = lambda c, r, sha: (None, {"status": "not read in session"})
     c = GhClient()
-    for repo in sys.argv[1:]:
+    args = sys.argv[1:]
+    redo = set()
+    if args and args[0] == "--redo-errors":
+        args = args[1:]
+        redo = set(redo_errors(args))
+        args = [r for r in args if r in redo]
+    for repo in args:
         fn = os.path.join(OUT, repo.replace("/", "__") + ".json")
-        if os.path.exists(fn):
+        if os.path.exists(fn) and repo not in redo:
             continue
         t0 = time.time()
         res = reader.k3_check(c, entry(repo), "search")
         res["by"] = "session (gh api, k3session.py)"
         res["read_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if repo in redo:
+            res["retried"] = True
         if res.get("route") != "search":
             cf_f = os.path.join(HERE, "n1", "canary_failed.json")
             os.makedirs(os.path.dirname(cf_f), exist_ok=True)

@@ -97,6 +97,23 @@ def direction(q, ge30):
     return [a, b], order, f"no direction from counts: {a} leads {b} by {q[a] - q[b]} (< 3); {a} and {b} combined"
 
 
+def rank_t3(rows):
+    """T3 (founder 2026-12-01): all qualifying rows of K1, K2 and K3 by DECLARED descending (ties: ci_parallel = no
+    first, then URL); the 20 = the first 20 (they include the 2 longest >= 30 whenever 2 exist); spares = the next 5.
+    Returns (status, twenty, spares, line)."""
+    q = [r for r in rows if r.get("decision") == "qualifies"]
+    q.sort(key=lambda r: (-float(r["DECLARED_min"]), 0 if r.get("ci_parallel") == "no" else 1, r["url"]))
+    twenty, spares = q[:20], q[20:25]
+    n30 = sum(1 for r in twenty if float(r["DECLARED_min"]) >= 30)
+    done = len(twenty) == 20 and n30 >= 2
+    line = (f"{len(q)} qualifying (K1 {sum(1 for r in q if r['category'] == 'K1')}, K2 "
+            f"{sum(1 for r in q if r['category'] == 'K2')}, K3 {sum(1 for r in q if r['category'] == 'K3')}); "
+            f"{n30} of the 20 with DECLARED >= 30 min; spares: {len(spares)} of 5")
+    if not done:
+        line += "; the dbsc frame ran out"
+    return ("DONE" if done else "NOT DONE"), twenty, spares, line
+
+
 def link(r):
     return f"[{r['url'].split('github.com/')[1]}]({r['url']})"
 
