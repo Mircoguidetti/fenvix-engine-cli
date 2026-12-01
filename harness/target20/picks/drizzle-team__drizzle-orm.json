@@ -1,0 +1,93 @@
+{
+ "workflow_file": "router.yaml",
+ "workflow_path": ".github/workflows/router.yaml",
+ "test_workflow_file": ".github/workflows/release-feature-branch.yaml",
+ "caller_job": "run-feature",
+ "test_job_names": [
+  "run\\-feature / test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/drizzle-team/drizzle-orm/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/.github/workflows/release-feature-branch.yaml#L52 services.postgres-postgis.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/drizzle-team/drizzle-orm/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/.github/workflows/release-feature-branch.yaml#L176 step: pnpm vitest run tests/gel"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run tests/gel",
+   "step_env": {
+    "PG_CONNECTION_STRING": "postgres://postgres:postgres@localhost:55433/drizzle",
+    "PG_VECTOR_CONNECTION_STRING": "postgres://postgres:postgres@localhost:54321/drizzle",
+    "PG_POSTGIS_CONNECTION_STRING": "postgres://postgres:postgres@localhost:54322/drizzle",
+    "MYSQL_CONNECTION_STRING": "mysql://root:root@localhost:33306/drizzle",
+    "PLANETSCALE_CONNECTION_STRING": "${{ secrets.PLANETSCALE_CONNECTION_STRING }}",
+    "NEON_CONNECTION_STRING": "${{ secrets.NEON_CONNECTION_STRING }}",
+    "NEON_HTTP_CONNECTION_STRING": "${{ secrets.NEON_CONNECTION_STRING }}",
+    "NEON_SERVERLESS_CONNECTION_STRING": "postgres://postgres:postgres@localhost:5445/postgres",
+    "NETLIFY_DB_URL": "${{ secrets.NETLIFY_DB_URL }}",
+    "TIDB_CONNECTION_STRING": "${{ secrets.TIDB_CONNECTION_STRING }}",
+    "XATA_API_KEY": "${{ secrets.XATA_API_KEY }}",
+    "XATA_BRANCH": "${{ secrets.XATA_BRANCH }}",
+    "LIBSQL_URL": "file:local.db",
+    "LIBSQL_REMOTE_URL": "${{ secrets.LIBSQL_REMOTE_URL }}",
+    "LIBSQL_REMOTE_TOKEN": "${{ secrets.LIBSQL_REMOTE_TOKEN }}",
+    "SINGLESTORE_CONNECTION_STRING": "singlestore://root:singlestore@localhost:33307/"
+   },
+   "env": {
+    "PG_CONNECTION_STRING": "postgres://postgres:postgres@localhost:55433/drizzle",
+    "PG_VECTOR_CONNECTION_STRING": "postgres://postgres:postgres@localhost:54321/drizzle",
+    "PG_POSTGIS_CONNECTION_STRING": "postgres://postgres:postgres@localhost:54322/drizzle",
+    "MYSQL_CONNECTION_STRING": "mysql://root:root@localhost:33306/drizzle",
+    "PLANETSCALE_CONNECTION_STRING": "${{ secrets.PLANETSCALE_CONNECTION_STRING }}",
+    "NEON_CONNECTION_STRING": "${{ secrets.NEON_CONNECTION_STRING }}",
+    "NEON_HTTP_CONNECTION_STRING": "${{ secrets.NEON_CONNECTION_STRING }}",
+    "NEON_SERVERLESS_CONNECTION_STRING": "postgres://postgres:postgres@localhost:5445/postgres",
+    "NETLIFY_DB_URL": "${{ secrets.NETLIFY_DB_URL }}",
+    "TIDB_CONNECTION_STRING": "${{ secrets.TIDB_CONNECTION_STRING }}",
+    "XATA_API_KEY": "${{ secrets.XATA_API_KEY }}",
+    "XATA_BRANCH": "${{ secrets.XATA_BRANCH }}",
+    "LIBSQL_URL": "file:local.db",
+    "LIBSQL_REMOTE_URL": "${{ secrets.LIBSQL_REMOTE_URL }}",
+    "LIBSQL_REMOTE_TOKEN": "${{ secrets.LIBSQL_REMOTE_TOKEN }}",
+    "SINGLESTORE_CONNECTION_STRING": "singlestore://root:singlestore@localhost:33307/"
+   },
+   "regex": "run\\-feature / test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "router.yaml",
+   ".github/workflows/release-latest.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/drizzle-team/drizzle-orm/3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d/.github/workflows/release-feature-branch.yaml#L176",
+  "",
+  ""
+ ]
+}

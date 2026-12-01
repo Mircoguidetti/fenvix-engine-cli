@@ -1,0 +1,91 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Tests \\(py311\\)",
+  "Functional"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-test",
+   "name": "Unit Tests",
+   "postgres": "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/.github/workflows/test.yml#L56 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/.github/workflows/test.yml#L103 step: make tests-raw",
+     "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/Makefile#L73 make tests-raw"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make tests-raw",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres",
+    "COVERAGE_DEBUG": "config,trace,pathmap",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "COVERALLS_FLAG_NAME": "${{ matrix.pyenv }}",
+    "COVERALLS_PARALLEL": "True"
+   },
+   "regex": "Unit\\ Tests \\(py311\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "pyenv": "py311"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "functional",
+   "name": "Functional",
+   "postgres": "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/.github/workflows/test.yml#L56 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/.github/workflows/test.yml#L206 step: make functional || sleep 5 && make functional",
+     "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/Makefile#L116 make functional"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make functional || sleep 5 && make functional",
+   "step_env": {},
+   "env": {
+    "DOCKER_CACHE": "/tmp/docker-cache",
+    "TEST_TAG": "user/app:test",
+    "PGPASSWORD": "postgres",
+    "PROMETHEUS_MULTIPROC_DIR": "/tmp/metrics"
+   },
+   "regex": "Functional",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/pyproject.toml#L123",
+  "https://raw.githubusercontent.com/Kinto/kinto/ec8cdeb112ddfc3f4b4ad8365b9fba5da5bca101/pyproject.toml#L123",
+  ""
+ ]
+}

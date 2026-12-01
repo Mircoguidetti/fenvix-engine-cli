@@ -1,0 +1,18 @@
+{
+ "repo": "rommapp/romm",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/rommapp/romm/68709e79a714fafb6903bc7175ef276b4fabc00f/.github/workflows/e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

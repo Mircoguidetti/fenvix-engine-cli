@@ -1,0 +1,68 @@
+{
+ "workflow_file": "apps.yml",
+ "workflow_path": ".github/workflows/apps.yml",
+ "test_workflow_file": ".github/workflows/apps.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "App\\ unit\\ tests\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "apps",
+   "name": "App unit tests (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/civitai/civitai/8098f6dff9513a1117df4b3b9ad821e0ef637651/.github/workflows/apps.yml#L313 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/civitai/civitai/8098f6dff9513a1117df4b3b9ad821e0ef637651/.github/workflows/apps.yml#L373 step: pnpm exec vitest run $VITEST_PROJECT_ARGS --shard=\"$SHARD/$SHARD_TOTAL\" --reporter=default --reporter=json --reporter=github-actions --outputFile=\"$RUNNER_TEMP/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run $VITEST_PROJECT_ARGS --shard=\"$SHARD/$SHARD_TOTAL\" --reporter=default --reporter=json --reporter=github-actions --outputFile=\"$RUNNER_TEMP/app-unit-report.json\"",
+   "step_env": {
+    "VITEST_PROJECT_ARGS": "${{ steps.scope.outputs.vitest_args }}",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARD_TOTAL": "${{ strategy.job-total }}"
+   },
+   "env": {
+    "ASSISTANT_RUNNER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "LOCK_HASH": "${{ hashFiles('pnpm-lock.yaml') }}",
+    "HIT": "${{ steps.restore.outputs.cache-hit }}",
+    "VITEST_PROJECT_ARGS": "${{ steps.scope.outputs.vitest_args }}",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARD_TOTAL": "${{ strategy.job-total }}"
+   },
+   "regex": "App\\ unit\\ tests\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/civitai/civitai/8098f6dff9513a1117df4b3b9ad821e0ef637651/.github/workflows/apps.yml#L373",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(.+?/6\\)",
+  "queue\\ store\\ parity"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "v2.6.0",
+    "feat/v2.7",
+    "feat/v3.0",
+    "feat/sandbox",
+    "homepage-v2"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests (${{ matrix.group }}/6)",
+   "postgres": "https://raw.githubusercontent.com/agno-agi/agno/da2daa9535e3eaa659b83cd866d1d52768de7c7b/.github/workflows/test.yml#L178 services.postgres.image agnohq/pgvector:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agno-agi/agno/da2daa9535e3eaa659b83cd866d1d52768de7c7b/.github/workflows/test.yml#L216 step: python -m pytest --splits 6 --group ${{ matrix.group }} ./libs/agno/tests/unit --ignore=libs/agno/tests/unit/models/litellm --ignore=libs/agno/tests/unit/tools/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest --splits 6 --group ${{ matrix.group }} ./libs/agno/tests/unit --ignore=libs/agno/tests/unit/models/litellm --ignore=libs/agno/tests/unit/tools/test_crawl4ai.py --ignore=libs/agno/tests/unit/tools/test_scrapegraph.py",
+   "step_env": {
+    "AGNO_TELEMETRY": "False"
+   },
+   "env": {
+    "AGNO_TELEMETRY": "False"
+   },
+   "regex": "tests\\ \\(.+?/6\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "queue-store-parity",
+   "name": "queue store parity",
+   "postgres": "https://raw.githubusercontent.com/agno-agi/agno/da2daa9535e3eaa659b83cd866d1d52768de7c7b/.github/workflows/test.yml#L178 services.postgres.image agnohq/pgvector:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agno-agi/agno/da2daa9535e3eaa659b83cd866d1d52768de7c7b/.github/workflows/test.yml#L274 step: python -m pytest -rs libs/agno/tests/integration/db/test_queue_store_parity.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -rs libs/agno/tests/integration/db/test_queue_store_parity.py",
+   "step_env": {
+    "AGNO_TELEMETRY": "False"
+   },
+   "env": {
+    "AGNO_TELEMETRY": "False"
+   },
+   "regex": "queue\\ store\\ parity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test_on_release.yml",
+   ".github/workflows/test_on_release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/agno-agi/agno/da2daa9535e3eaa659b83cd866d1d52768de7c7b/.github/workflows/test.yml#L216",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Identity\\ integration\\ \\(PostgreSQL,\\ OIDC\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "identity-integration",
+   "name": "Identity integration (PostgreSQL, OIDC)",
+   "postgres": "https://raw.githubusercontent.com/opengeos/GeoLibre/76529fd1af180aad8ee31475d3512e3570e07d54/.github/workflows/ci.yml#L557 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opengeos/GeoLibre/76529fd1af180aad8ee31475d3512e3570e07d54/.github/workflows/ci.yml#L589 step: python -m pytest backend/geolibre_server_api/tests -m postgres"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest backend/geolibre_server_api/tests -m postgres",
+   "step_env": {
+    "GEOLIBRE_TEST_POSTGRES_URL": "postgresql+psycopg://geolibre:geolibre@127.0.0.1:5432/geolibre_test"
+   },
+   "env": {
+    "GEOLIBRE_TEST_POSTGRES_URL": "postgresql+psycopg://geolibre:geolibre@127.0.0.1:5432/geolibre_test",
+    "GEOLIBRE_TEST_OIDC_ISSUER": "https://localhost:8443/geolibre",
+    "GEOLIBRE_OIDC_CA_BUNDLE": "/tmp/idp/cert.pem",
+    "GEOLIBRE_OIDC_ALLOWED_NETWORKS": "127.0.0.1/32"
+   },
+   "regex": "Identity\\ integration\\ \\(PostgreSQL,\\ OIDC\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opengeos/GeoLibre/76529fd1af180aad8ee31475d3512e3570e07d54/.github/workflows/ci.yml#L589",
+  "",
+  ""
+ ]
+}

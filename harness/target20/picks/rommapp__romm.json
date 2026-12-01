@@ -1,0 +1,73 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest \\(mariadb\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rommapp/romm/68709e79a714fafb6903bc7175ef276b4fabc00f/.github/workflows/pytest.yml#L53 services.postgresql.image postgres:19",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rommapp/romm/68709e79a714fafb6903bc7175ef276b4fabc00f/.github/workflows/pytest.yml#L112 step: uv run pytest -n 4 -vv --maxfail=10 --junitxml=pytest-report.xml --cov=.. --cov-report xml:coverage.xml --cov-config=.coveragerc ."
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n 4 -vv --maxfail=10 --junitxml=pytest-report.xml --cov=.. --cov-report xml:coverage.xml --cov-config=.coveragerc .",
+   "step_env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "${{ matrix.db == 'mariadb' && job.services.mariadb.ports['3306'] || job.services.postgresql.ports['5432'] }}",
+    "ROMM_DB_DRIVER": "${{ matrix.db }}",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "${{ job.services.valkey.ports['6379'] }}",
+    "HYPOTHESIS_PROFILE": "ci"
+   },
+   "env": {
+    "APT_PACKAGES": "${{ inputs.apt-packages }}",
+    "DEB_DIR": "${{ runner.temp }}/apt-debs",
+    "DEBS_CACHED": "${{ steps.apt-debs.outputs.cache-hit }}",
+    "SYNC_ARGS": "${{ inputs.sync-args }}",
+    "MARIADB_PORT": "${{ job.services.mariadb.ports['3306'] }}",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "${{ matrix.db == 'mariadb' && job.services.mariadb.ports['3306'] || job.services.postgresql.ports['5432'] }}",
+    "ROMM_DB_DRIVER": "${{ matrix.db }}",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "${{ job.services.valkey.ports['6379'] }}",
+    "HYPOTHESIS_PROFILE": "ci"
+   },
+   "regex": "pytest \\(mariadb\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "mariadb"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/rommapp/romm/68709e79a714fafb6903bc7175ef276b4fabc00f/.github/workflows/pytest.yml#L112",
+  "",
+  ""
+ ]
+}

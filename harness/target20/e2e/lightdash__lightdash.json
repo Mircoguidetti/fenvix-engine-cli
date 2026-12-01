@@ -1,0 +1,42 @@
+{
+ "repo": "lightdash/lightdash",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "api-tests",
+   "name": "E2E: API (Vitest)",
+   "file": ".github/workflows/pr.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "depot-ubuntu-24.04-4",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/pr.yml",
+   "regex": "E2E:\\ API\\ \\(Vitest\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "app-tests",
+   "name": "E2E: App (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "file": ".github/workflows/pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "depot-ubuntu-24.04-4",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/pr.yml",
+   "regex": "E2E:\\ App\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 5
+  },
+  {
+   "job_id": "timezone-tests",
+   "name": "E2E: Timezone (${{ matrix.timezone }})",
+   "file": ".github/workflows/pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "depot-ubuntu-24.04-4",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/pr.yml",
+   "regex": "E2E:\\ Timezone\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

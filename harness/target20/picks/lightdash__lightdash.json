@@ -1,0 +1,58 @@
+{
+ "workflow_file": "schema-compatibility.yml",
+ "workflow_path": ".github/workflows/schema-compatibility.yml",
+ "test_workflow_file": ".github/workflows/schema-compatibility.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\-schema\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "real-schema-tests",
+   "name": "Real-schema integration tests",
+   "postgres": "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/schema-compatibility.yml#L69 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/schema-compatibility.yml#L166 step: pnpm exec vitest run --config vitest.config.migrations.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --config vitest.config.migrations.integration.ts",
+   "step_env": {
+    "PGDATABASE": "lightdash",
+    "PGCONNECTIONURI": "postgres://postgres:password@localhost:5432/lightdash"
+   },
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=8192",
+    "LIGHTDASH_LICENSE_KEY": "${{ secrets.LIGHTDASH_LICENSE_KEY }}",
+    "PGDATABASE": "lightdash",
+    "PGCONNECTIONURI": "postgres://postgres:password@localhost:5432/postgres",
+    "SCHEDULER_TEST_DATABASE_URL": "postgres://postgres:password@localhost:5432/postgres"
+   },
+   "regex": "Real\\-schema\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/.github/workflows/schema-compatibility.yml#L166",
+  "https://raw.githubusercontent.com/lightdash/lightdash/84e29ad9a3ffe8e5ec8d27a9ed22be6499437a73/packages/backend/vitest.config.migrations.integration.ts",
+  "config without a serial key"
+ ]
+}

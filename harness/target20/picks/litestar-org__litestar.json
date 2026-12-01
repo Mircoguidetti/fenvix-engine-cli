@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test\\ \\(\\$\\{\\{\\ matrix\\.python\\-version\\ \\}\\}\\) / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/litestar-org/litestar/eedfc6ba223668cec941403891f6fa90fdd7a0d6/.github/workflows/test.yml#L53 action ikalnytskyi/action-setup-postgres@v9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/litestar-org/litestar/eedfc6ba223668cec941403891f6fa90fdd7a0d6/.github/workflows/test.yml#L70 step: uv run pytest docs/examples tests -n auto"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest docs/examples tests -n auto",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\ \\(\\$\\{\\{\\ matrix\\.python\\-version\\ \\}\\}\\) / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/litestar-org/litestar/eedfc6ba223668cec941403891f6fa90fdd7a0d6/.github/workflows/test.yml#L70",
+  "",
+  ""
+ ]
+}

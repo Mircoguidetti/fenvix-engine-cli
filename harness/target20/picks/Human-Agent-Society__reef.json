@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "source\\ tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-suites",
+   "name": "${{ matrix.suite }} tests (${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/.github/workflows/ci.yml#L114 services.postgres.image ${{ matrix.suite == 'source' && 'postgres:16' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/.github/workflows/ci.yml#L193 step: uv pip install --system --python python pytest pytest-cov \"coverage==$COVERAGE_VERSION\" pytest-xdist==3.8.0 aiohttp pyyaml huggingface_hub \"harbor[e2b]>=0.25,<0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv pip install --system --python python pytest pytest-cov \"coverage==$COVERAGE_VERSION\" pytest-xdist==3.8.0 aiohttp pyyaml huggingface_hub \"harbor[e2b]>=0.25,<0.26\" \"e2b>=2.56\" \"connectrpc>=0.11.1,<0.14\" \"sqlalchemy>=2.0,<3\" tomli-w numpy ray httpx openai \"psutil>=5.9\" \"psycopg[binary]>=3.1,<4\" \"opentelemetry-sdk>=1.25\" \"opentelemetry-exporter-otlp-proto-http>=1.25\"",
+   "step_env": {},
+   "env": {
+    "REEF_TEST_POSTGRES_URL": "${{ matrix.suite == 'source' && 'postgresql://reef:reef_test@localhost:5432/reef_test' || '' }}",
+    "REEF_REQUIRE_SANDBOX": "${{ matrix.suite == 'sandbox' && '1' || '0' }}",
+    "COVERAGE_FILE": ".coverage.${{ matrix.suite }}",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_SYSTEM": "/dev/null"
+   },
+   "regex": "source\\ tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null,
+     "suite": "source"
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/.github/workflows/ci.yml#L193",
+  "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/pyproject.toml",
+  "config without -n"
+ ]
+}

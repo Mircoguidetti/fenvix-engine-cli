@@ -1,0 +1,53 @@
+{
+ "workflow_file": "server-test.yml",
+ "workflow_path": ".github/workflows/server-test.yml",
+ "test_workflow_file": ".github/workflows/server-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgresql\\-integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/server-test.yml#L168 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/server-test.yml step: uv run pytest -v    tests/test_snapshot_repository_postgresql.py    tests/test_snapshot_migration.py    tests/test_snapshot_ha_postgresql_kubernetes.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v    tests/test_snapshot_repository_postgresql.py    tests/test_snapshot_migration.py    tests/test_snapshot_ha_postgresql_kubernetes.py",
+   "step_env": {},
+   "env": {
+    "OPENSANDBOX_TEST_POSTGRESQL_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/opensandbox"
+   },
+   "regex": "postgresql\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/server-test.yml",
+  "",
+  ""
+ ]
+}

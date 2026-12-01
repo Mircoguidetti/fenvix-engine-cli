@@ -1,0 +1,118 @@
+{
+ "workflow_file": "tests_ci.yml",
+ "workflow_path": ".github/workflows/tests_ci.yml",
+ "test_workflow_file": ".github/workflows/tests_ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Tests\\ PostgreSQL \\(.+?\\)",
+  "Field\\ CRUD\\ Tests\\ PostgreSQL",
+  "node:test\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "graphql_api_tests_postgresql",
+   "name": "API Tests PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L84 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L100 step: pnpm vitest run tests/api-tests --shard=${{ matrix.index }}/4 --exclude=tests/api-tests/fields/crud.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run tests/api-tests --shard=${{ matrix.index }}/4 --exclude=tests/api-tests/fields/crud.test.ts",
+   "step_env": {
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "env": {
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "regex": "API\\ Tests\\ PostgreSQL \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "index"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "field_crud_tests_postgresql",
+   "name": "Field CRUD Tests PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L84 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L163 step: pnpm vitest run tests/api-tests/fields/crud.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run tests/api-tests/fields/crud.test.ts",
+   "step_env": {
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "env": {
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "regex": "Field\\ CRUD\\ Tests\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "node_postgresql",
+   "name": "node:test PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L84 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L218 step: pnpm test:node",
+     "https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/package.json#L17 test:node: node --test --test-concurrency 4 tests2/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:node",
+   "step_env": {
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "env": {
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "DATABASE_URL": "postgres://testuser:testpass@localhost:5432/test_db"
+   },
+   "regex": "node:test\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (index) https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L100",
+  "",
+  ""
+ ]
+}

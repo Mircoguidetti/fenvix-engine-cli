@@ -1,0 +1,54 @@
+{
+ "repo": "LibreChat-AI/LibreChat",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "vote",
+   "name": "vote (shard ${{ matrix.shard }}/10)",
+   "file": ".github/workflows/codegraph-e2e-votes.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 10 jobs",
+   "evidence": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/.github/workflows/codegraph-e2e-votes.yml",
+   "regex": "vote\\ \\(shard\\ .*?/10\\)( \\(.*\\))?",
+   "matrix_jobs": 10
+  },
+  {
+   "job_id": "bombadil",
+   "name": "bombadil",
+   "file": ".github/workflows/playwright-bombadil.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/.github/workflows/playwright-bombadil.yml",
+   "regex": "bombadil( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e_shards",
+   "name": "e2e (${{ matrix.name }})",
+   "file": ".github/workflows/playwright-mock.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/.github/workflows/playwright-mock.yml",
+   "regex": "e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "mcp_tool_list_changed",
+   "name": "MCP list_changed (replica count ${{ matrix.replicas }})",
+   "file": ".github/workflows/playwright-mock.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/.github/workflows/playwright-mock.yml",
+   "regex": "MCP\\ list_changed\\ \\(replica\\ count\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

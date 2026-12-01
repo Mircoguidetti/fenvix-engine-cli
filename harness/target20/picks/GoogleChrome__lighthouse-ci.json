@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linux"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "complete",
+   "name": "Linux",
+   "postgres": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/947c5790b8e2c29259c65a6cfebfb89432555bc8/.github/workflows/ci.yml#L49 services.postgres.image postgres:12",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/947c5790b8e2c29259c65a6cfebfb89432555bc8/.github/workflows/ci.yml#L93 step: yarn test:fixture-seed-data",
+     "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/947c5790b8e2c29259c65a6cfebfb89432555bc8/package.json#L21 test:fixture-seed-data: jest '--testMatch=**/scripts/diff-seed-fixture.js'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:fixture-seed-data",
+   "step_env": {},
+   "env": {},
+   "regex": "Linux",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/947c5790b8e2c29259c65a6cfebfb89432555bc8/package.json#L21",
+  "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/947c5790b8e2c29259c65a6cfebfb89432555bc8/jest.config.js",
+  "config without a serial key"
+ ]
+}

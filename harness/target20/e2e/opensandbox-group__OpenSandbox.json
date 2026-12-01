@@ -1,0 +1,138 @@
+{
+ "repo": "opensandbox-group/OpenSandbox",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "controller-e2e-core-matrix",
+   "name": "Controller E2E Core Full Matrix (Kubernetes v${{ matrix.version }})",
+   "file": ".github/workflows/kubernetes-nightly-build.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 7 jobs",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/kubernetes-nightly-build.yml",
+   "regex": "Controller\\ E2E\\ Core\\ Full\\ Matrix\\ \\(Kubernetes\\ v.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 7
+  },
+  {
+   "job_id": "execd-init-e2e",
+   "name": "Execd-Init + Hardening E2E",
+   "file": ".github/workflows/kubernetes-nightly-build.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/kubernetes-nightly-build.yml",
+   "regex": "Execd\\-Init\\ \\+\\ Hardening\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "k8s-pool-e2e",
+   "name": "Kubernetes Pool E2E (ingress-header)",
+   "file": ".github/workflows/kubernetes-nightly-build.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/kubernetes-nightly-build.yml",
+   "regex": "Kubernetes\\ Pool\\ E2E\\ \\(ingress\\-header\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "controller-e2e-core",
+   "name": "Controller E2E Core (Kubernetes v${{ matrix.version }})",
+   "file": ".github/workflows/kubernetes-test.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/kubernetes-test.yml",
+   "regex": "Controller\\ E2E\\ Core\\ \\(Kubernetes\\ v.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "controller-e2e-pause-resume",
+   "name": "Controller E2E PauseResume (Kubernetes v${{ matrix.version }})",
+   "file": ".github/workflows/kubernetes-test.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/kubernetes-test.yml",
+   "regex": "Controller\\ E2E\\ PauseResume\\ \\(Kubernetes\\ v.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "python-e2e",
+   "name": "Python E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "Python\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "python-execd-hardening-e2e",
+   "name": "Python Execd-Hardening E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "Python\\ Execd\\-Hardening\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "java-e2e",
+   "name": "Java E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "Java\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "javascript-e2e",
+   "name": "JavaScript E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "JavaScript\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "csharp-e2e",
+   "name": "C# E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "C\\#\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "go-e2e",
+   "name": "Go E2E (docker bridge)",
+   "file": ".github/workflows/real-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "self-hosted",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opensandbox-group/OpenSandbox/3672e65aa9007f8416c20e5b0cfa3bc46a2b2a0f/.github/workflows/real-e2e.yml",
+   "regex": "Go\\ E2E\\ \\(docker\\ bridge\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
