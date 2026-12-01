@@ -475,6 +475,16 @@ class TimePays(unittest.TestCase):
                 x = rows_by_repo()[orgr]
                 self.assertEqual(x["decision"], "fail")
                 self.assertIn("company_product", x["reason"])
+        with mock.patch.object(RL2, "raw", lambda *a, **k: "# r\nnothing\n"):
+            c = RL2.company_product("o/r", SHA, ["README.md"], org,
+                                    {"url": "https://o.dev", "status": 200, "match": "/pricing",
+                                     "pricing_url": "https://o.dev/pricing", "pricing_status": 404, "pricing_match": None})
+            self.assertIsNone(c["pass"])
+            self.assertIn("links /pricing", c["note"])
+            c = RL2.company_product("o/r", SHA, ["README.md"], org,
+                                    {"url": "https://o.dev", "status": 200, "match": "Pricing",
+                                     "pricing_url": "https://o.dev/pricing", "pricing_status": 404, "pricing_match": None})
+            self.assertTrue(c["pass"])
     test_W16_company_product_rule.__doc__ = card(
         "founder 2026-12-01: market rule = the app is a company's product: Organization owner AND a paid offer "
         "(README pricing/paid-plan text, evidence README#L<line>; else the homepage or its /pricing page read by the "

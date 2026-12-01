@@ -188,6 +188,9 @@ def company_product(repo, sha, kept, a0, homepage):
     if homepage:
         if homepage.get("pricing_status") == 200 and homepage.get("pricing_match"):
             return cell(True, homepage["pricing_url"], f"Organization; pricing page: '{homepage['pricing_match']}'")
+        if homepage.get("status") == 200 and str(homepage.get("match") or "").startswith("/"):
+            return unknown(homepage["url"], f"Organization; homepage only links {homepage['match']} "
+                                            f"(page status {homepage.get('pricing_status')}): no visible paid offer")
         if homepage.get("status") == 200 and homepage.get("match"):
             return cell(True, homepage["url"], f"Organization; homepage: '{homepage['match']}'")
         if homepage.get("status") == 200:
