@@ -1,0 +1,54 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nens/bro-connector/cc0218be95cf65588712587e76673af194f04d41/.github/workflows/tests.yml#L18 services.postgis.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nens/bro-connector/cc0218be95cf65588712587e76673af194f04d41/.github/workflows/tests.yml#L81 step: uv run pytest --cov --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov --cov-report=term-missing",
+   "step_env": {},
+   "env": {},
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nens/bro-connector/cc0218be95cf65588712587e76673af194f04d41/.github/workflows/tests.yml#L81",
+  "https://raw.githubusercontent.com/nens/bro-connector/cc0218be95cf65588712587e76673af194f04d41/pyproject.toml",
+  "config without -n"
+ ]
+}

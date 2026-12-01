@@ -1,0 +1,52 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Test\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Test Suite",
+   "postgres": "https://raw.githubusercontent.com/cevi/conveniat-webpage/2664654158183bcfee3fd22fbbc8b23d1e34cadc/.github/workflows/test.yml#L44 compose step: docker compose up (postgres image in docker-compose.dev.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cevi/conveniat-webpage/2664654158183bcfee3fd22fbbc8b23d1e34cadc/.github/workflows/test.yml#L82 step: pnpm test",
+     "https://raw.githubusercontent.com/cevi/conveniat-webpage/2664654158183bcfee3fd22fbbc8b23d1e34cadc/package.json#L37 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "CHAT_DATABASE_URL": "postgres://user:myTopSecretPassword@localhost:5432/conveniat27"
+   },
+   "regex": "Run\\ Test\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/cevi/conveniat-webpage/2664654158183bcfee3fd22fbbc8b23d1e34cadc/package.json#L37",
+  "https://raw.githubusercontent.com/cevi/conveniat-webpage/2664654158183bcfee3fd22fbbc8b23d1e34cadc/jest.config.ts",
+  "config without a serial key"
+ ]
+}

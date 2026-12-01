@@ -1,0 +1,97 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/.github/workflows/test.yml#L49 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/.github/workflows/test.yml#L116 step: NODE_OPTIONS=\"--max-old-space-size=6144\" npm run test:integration",
+     "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/package.json#L23 test:integration: TEST_SUITE=integration vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "NODE_OPTIONS=\"--max-old-space-size=6144\" npm run test:integration",
+   "step_env": {
+    "TEST_SUITE": "integration",
+    "DATABASE_URL": "postgresql://hive_user:hive_password@localhost:5432/hive_db",
+    "DIRECT_URL": "postgresql://hive_user:hive_password@localhost:5432/hive_db",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "NEXTAUTH_SECRET": "${{ secrets.NEXTAUTH_SECRET }}",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET }}",
+    "GITHUB_CLIENT_ID": "${{ secrets.GITHUB_CLIENT_ID }}",
+    "GITHUB_CLIENT_SECRET": "${{ secrets.GITHUB_CLIENT_SECRET }}",
+    "TOKEN_ENCRYPTION_KEY": "${{ secrets.TOKEN_ENCRYPTION_KEY }}",
+    "STAKWORK_API_KEY": "${{ secrets.STAKWORK_API_KEY }}",
+    "STAKWORK_BASE_URL": "https://jobs.stakwork.com/api/v1",
+    "POOL_MANAGER_API_KEY": "${{ secrets.POOL_MANAGER_API_KEY }}",
+    "POOL_MANAGER_BASE_URL": "https://workspaces.sphinx.chat/api",
+    "SWARM_SUPERADMIN_API_KEY": "${{ secrets.SWARM_SUPERADMIN_API_KEY }}",
+    "POOL_MANAGER_API_USERNAME": "${{ secrets.POOL_MANAGER_API_USERNAME }}",
+    "POOL_MANAGER_API_PASSWORD": "${{ secrets.POOL_MANAGER_API_PASSWORD }}",
+    "STAKWORK_CUSTOMERS_EMAIL": "${{ secrets.STAKWORK_CUSTOMERS_EMAIL}}",
+    "STAKWORK_CUSTOMERS_PASSWORD": "${{ secrets.STAKWORK_CUSTOMERS_PASSWORD}}",
+    "SWARM_SUPER_ADMIN_URL": "placeholder",
+    "LIVEKIT_CALL_BASE_URL": "https://call-link"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://hive_user:hive_password@localhost:5432/hive_db",
+    "DIRECT_URL": "postgresql://hive_user:hive_password@localhost:5432/hive_db",
+    "TEST_SUITE": "integration",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "NEXTAUTH_SECRET": "${{ secrets.NEXTAUTH_SECRET }}",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET }}",
+    "GITHUB_CLIENT_ID": "${{ secrets.GITHUB_CLIENT_ID }}",
+    "GITHUB_CLIENT_SECRET": "${{ secrets.GITHUB_CLIENT_SECRET }}",
+    "TOKEN_ENCRYPTION_KEY": "${{ secrets.TOKEN_ENCRYPTION_KEY }}",
+    "STAKWORK_API_KEY": "${{ secrets.STAKWORK_API_KEY }}",
+    "STAKWORK_BASE_URL": "https://jobs.stakwork.com/api/v1",
+    "POOL_MANAGER_API_KEY": "${{ secrets.POOL_MANAGER_API_KEY }}",
+    "POOL_MANAGER_BASE_URL": "https://workspaces.sphinx.chat/api",
+    "SWARM_SUPERADMIN_API_KEY": "${{ secrets.SWARM_SUPERADMIN_API_KEY }}",
+    "POOL_MANAGER_API_USERNAME": "${{ secrets.POOL_MANAGER_API_USERNAME }}",
+    "POOL_MANAGER_API_PASSWORD": "${{ secrets.POOL_MANAGER_API_PASSWORD }}",
+    "STAKWORK_CUSTOMERS_EMAIL": "${{ secrets.STAKWORK_CUSTOMERS_EMAIL}}",
+    "STAKWORK_CUSTOMERS_PASSWORD": "${{ secrets.STAKWORK_CUSTOMERS_PASSWORD}}",
+    "SWARM_SUPER_ADMIN_URL": "placeholder",
+    "LIVEKIT_CALL_BASE_URL": "https://call-link"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/vitest.config.ts#L41",
+  "https://raw.githubusercontent.com/stakwork/hive/1fe6bc9eff4ce006ffa62d1bd451d176b700ea90/vitest.config.ts#L41",
+  ""
+ ]
+}

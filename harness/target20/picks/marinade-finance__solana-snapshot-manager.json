@@ -1,0 +1,57 @@
+{
+ "workflow_file": "lint-and-test.yml",
+ "workflow_path": ".github/workflows/lint-and-test.yml",
+ "test_workflow_file": ".github/workflows/lint-and-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/marinade-finance/solana-snapshot-manager/f5cbe5fb1442193f83c7c7c9c2ce5d89b271fffc/.github/workflows/lint-and-test.yml#L20 services.postgres.image postgres:16.13-alpine@sha256:4e6e670bb069649261c9c18031f0aded7bb249a5b6664ddec29c013a89310d50",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/marinade-finance/solana-snapshot-manager/f5cbe5fb1442193f83c7c7c9c2ce5d89b271fffc/.github/workflows/lint-and-test.yml#L60 step: pnpm test",
+     "https://raw.githubusercontent.com/marinade-finance/solana-snapshot-manager/f5cbe5fb1442193f83c7c7c9c2ce5d89b271fffc/package.json#L18 test: NODE_OPTIONS=--experimental-vm-modules jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "POSTGRES_TEST_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/marinade-finance/solana-snapshot-manager/f5cbe5fb1442193f83c7c7c9c2ce5d89b271fffc/package.json#L109",
+  "https://raw.githubusercontent.com/marinade-finance/solana-snapshot-manager/f5cbe5fb1442193f83c7c7c9c2ce5d89b271fffc/package.json#L109",
+  ""
+ ]
+}

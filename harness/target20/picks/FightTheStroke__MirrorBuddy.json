@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Accessibility\\ Tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "accessibility-tests",
+   "name": "Accessibility Tests (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml#L964 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml#L1200 step: npm run test:unit -- accessibility --reporter=verbose",
+     "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/package.json#L65 test:unit: vitest run --root apps/web"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:unit -- accessibility --reporter=verbose",
+   "step_env": {
+    "CI": "True",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "SESSION_SECRET": "e2e-test-session-secret-32-characters-min",
+    "PII_ENCRYPTION_KEY": "e2e-test-pii-encryption-key-at-least-32-chars",
+    "OLLAMA_URL": "http://localhost:11434"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "CI": "True",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mirrorbuddy_test",
+    "SESSION_SECRET": "e2e-test-session-secret-32-characters-min",
+    "PII_ENCRYPTION_KEY": "e2e-test-pii-encryption-key-at-least-32-chars",
+    "OLLAMA_URL": "http://localhost:11434"
+   },
+   "regex": "Accessibility\\ Tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/package.json#L65",
+  "",
+  ""
+ ]
+}

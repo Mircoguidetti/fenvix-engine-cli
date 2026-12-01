@@ -1,0 +1,84 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "integration\\-matrix \\(local\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feat/ui-split-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/.github/workflows/test.yml#L59 services.postgres.image mirror.gcr.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/.github/workflows/test.yml#L78 step: uvx --with-requirements ci/tox-requirements.txt tox -e git-fetch-quota",
+     "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/tox.ini#L20 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uvx --with-requirements ci/tox-requirements.txt tox -e git-fetch-quota",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-matrix",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/.github/workflows/test.yml#L59 services.postgres.image mirror.gcr.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/.github/workflows/test.yml#L132 step: uvx --with-requirements ci/tox-requirements.txt tox -e postgres-check",
+     "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/tox.ini#L20 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uvx --with-requirements ci/tox-requirements.txt tox -e postgres-check",
+   "step_env": {},
+   "env": {
+    "OPA_VERSION": "1.17.1",
+    "OPA_SHA256": "3d4bb88482958d990351ec5d2f7558509992776bc473bc1b78d86d76cb993ca3",
+    "OPA_USE_PODMAN": "${{ matrix.opa-transport == 'podman' && '1' || '0' }}"
+   },
+   "regex": "integration\\-matrix \\(local\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "opa-transport": "local"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/tox.ini#L20",
+  "https://raw.githubusercontent.com/ansible/apme/6df01099653596e0bc2826ea4cb609ba37932116/pyproject.toml",
+  "config without -n"
+ ]
+}

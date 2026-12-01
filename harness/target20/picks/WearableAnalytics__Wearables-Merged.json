@@ -1,0 +1,60 @@
+{
+ "workflow_file": "publish-images.yml",
+ "workflow_path": ".github/workflows/publish-images.yml",
+ "test_workflow_file": ".github/workflows/publish-images.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Ingestion\\ deployment\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ingestion-deployment",
+   "name": "Ingestion deployment checks",
+   "postgres": "https://raw.githubusercontent.com/WearableAnalytics/Wearables-Merged/cb39cd7627d72173c8e3e47f092ec8be8163f5b1/.github/workflows/publish-images.yml#L57 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WearableAnalytics/Wearables-Merged/cb39cd7627d72173c8e3e47f092ec8be8163f5b1/.github/workflows/publish-images.yml#L91 step: npm test",
+     "https://raw.githubusercontent.com/WearableAnalytics/Wearables-Merged/cb39cd7627d72173c8e3e47f092ec8be8163f5b1/services/backend/wearables-bff/package.json#L12 test: node --import tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "INGEST_TEST_DATABASE_URL": "postgresql://ingestion:ingestion-test-only@127.0.0.1:5432/ingestion_test"
+   },
+   "regex": "Ingestion\\ deployment\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "stage-checks.yml",
+   ".github/workflows/stage-checks.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/WearableAnalytics/Wearables-Merged/cb39cd7627d72173c8e3e47f092ec8be8163f5b1/services/backend/wearables-bff/package.json#L12",
+  "",
+  ""
+ ]
+}

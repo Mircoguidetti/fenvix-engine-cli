@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ Lint,\\ Architecture\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Typecheck, Lint, Architecture & Tests",
+   "postgres": "https://raw.githubusercontent.com/Open-Source-Solution-Cafe/Burrow/81e04b44df5bb0f68c7d0d28b21d0a32c9c09d42/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Open-Source-Solution-Cafe/Burrow/81e04b44df5bb0f68c7d0d28b21d0a32c9c09d42/.github/workflows/ci.yml#L63 step: pnpm exec vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run",
+   "step_env": {
+    "BURROW_TEST_POSTGRES_URL": "postgres://burrow:burrow_test_password@127.0.0.1:5432/burrow_test"
+   },
+   "env": {
+    "BURROW_TEST_POSTGRES_URL": "postgres://burrow:burrow_test_password@127.0.0.1:5432/burrow_test"
+   },
+   "regex": "Typecheck,\\ Lint,\\ Architecture\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Open-Source-Solution-Cafe/Burrow/81e04b44df5bb0f68c7d0d28b21d0a32c9c09d42/.github/workflows/ci.yml#L63",
+  "https://raw.githubusercontent.com/Open-Source-Solution-Cafe/Burrow/81e04b44df5bb0f68c7d0d28b21d0a32c9c09d42/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "docker-image.yml",
+ "workflow_path": ".github/workflows/docker-image.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/webmonitor/WebMonitor-Agent/66de1c0626e9a18c1c7fc50f6034a9a73c099f5c/.github/workflows/ci.yml#L24 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/webmonitor/WebMonitor-Agent/66de1c0626e9a18c1c7fc50f6034a9a73c099f5c/.github/workflows/ci.yml#L72 step: pytest tests/unit -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/unit -q",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "webmonitor",
+    "PGUSER": "webmonitor",
+    "POSTGRES_PASSWORD": "ci-postgres-password",
+    "APP_ORIGIN": "http://localhost:8080",
+    "DEVELOPMENT_MODE": "true",
+    "SECRET_KEY": "ci-only-secret-key-not-for-deployment-123456",
+    "WORKERS_ENABLED": "false",
+    "S3_ENDPOINT_URL": "http://127.0.0.1:9",
+    "S3_ACCESS_KEY_ID": "ci-only",
+    "S3_SECRET_ACCESS_KEY": "ci-only"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/webmonitor/WebMonitor-Agent/66de1c0626e9a18c1c7fc50f6034a9a73c099f5c/.github/workflows/ci.yml#L72",
+  "https://raw.githubusercontent.com/webmonitor/WebMonitor-Agent/66de1c0626e9a18c1c7fc50f6034a9a73c099f5c/pyproject.toml",
+  "config without -n"
+ ]
+}

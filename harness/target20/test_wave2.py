@@ -624,5 +624,18 @@ class E2EOther(unittest.TestCase):
         "e2e workflows triggered only by schedule or dispatch")
 
 
+class Branches(unittest.TestCase):
+    def test_W20_branch_filter_non_string(self):
+        for br in ("[2.0, main]", "main"):
+            rp = Stub({WF: E2E_WF.replace("branches: [main]", f"branches: {br}")})
+            p = rp.pick("main")
+            self.assertEqual(p["workflow_path"], WF)
+            self.assertEqual([e["event"] for e in p["events"]][:1], ["push"])
+    test_W20_branch_filter_non_string.__doc__ = card(
+        "push branch filters written as YAML numbers (`[2.0, main]`) or a single string (`main`) are read as branch "
+        "names (datamade/django-councilmatic crashed the pick)", "pick crashes or drops the push event",
+        "`'*' in 2.0` TypeError; a string filter iterated by character", "branch-ignore filters")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

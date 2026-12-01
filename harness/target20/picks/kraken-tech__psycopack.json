@@ -1,0 +1,55 @@
+{
+ "workflow_file": "tests.yaml",
+ "workflow_path": ".github/workflows/tests.yaml",
+ "test_workflow_file": ".github/workflows/tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(postgres:15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kraken-tech/psycopack/9eda4a367494578a15d752034a16366356aa9f53/.github/workflows/tests.yaml#L24 services.postgres.image ${{ matrix.postgres-image }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kraken-tech/psycopack/9eda4a367494578a15d752034a16366356aa9f53/.github/workflows/tests.yaml#L60 step: pip install uv==0.1.40 nox==2024.10.9",
+     "https://raw.githubusercontent.com/kraken-tech/psycopack/9eda4a367494578a15d752034a16366356aa9f53/noxfile.py#L28 noxfile calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install uv==0.1.40 nox==2024.10.9",
+   "step_env": {},
+   "env": {},
+   "regex": "build \\(postgres:15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-image": "postgres:15"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kraken-tech/psycopack/9eda4a367494578a15d752034a16366356aa9f53/noxfile.py#L28",
+  "https://raw.githubusercontent.com/kraken-tech/psycopack/9eda4a367494578a15d752034a16366356aa9f53/pyproject.toml",
+  "config without -n"
+ ]
+}

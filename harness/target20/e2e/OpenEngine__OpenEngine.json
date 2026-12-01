@@ -1,0 +1,30 @@
+{
+ "repo": "OpenEngine/OpenEngine",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "browser",
+   "name": "browser end to end",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/workflows/tests.yml",
+   "regex": "browser\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e",
+   "name": "CLI end to end",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/workflows/tests.yml",
+   "regex": "CLI\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(26\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/plone/nick/2447f0a2344716ce3ff819212bfa69908be01553/.github/workflows/tests.yml#L15 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plone/nick/2447f0a2344716ce3ff819212bfa69908be01553/.github/workflows/tests.yml#L59 step: pnpm test",
+     "https://raw.githubusercontent.com/plone/nick/2447f0a2344716ce3ff819212bfa69908be01553/package.json#L78 test: AUTH_RATE_LIMIT=1000 vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "API_RATE_LIMIT": "1000",
+    "AUTH_RATE_LIMIT": "1000"
+   },
+   "env": {
+    "API_RATE_LIMIT": "1000",
+    "AUTH_RATE_LIMIT": "1000"
+   },
+   "regex": "tests \\(26\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "26.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/plone/nick/2447f0a2344716ce3ff819212bfa69908be01553/package.json#L78",
+  "https://raw.githubusercontent.com/plone/nick/2447f0a2344716ce3ff819212bfa69908be01553/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

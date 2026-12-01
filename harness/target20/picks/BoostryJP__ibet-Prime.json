@@ -1,0 +1,73 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "collect_coverage",
+  "Migration\\ tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "collect_coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/.github/workflows/pr.yml#L98 compose step: docker compose run -w /app/ibet-Prime/cov ibet-prime-postgres bash --login -c 'uv run (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/.github/workflows/pr.yml#L123 step: RESULT=$(docker compose run -w /app/ibet-Prime ibet-prime-postgres bash --login -c 'uv run pytest --collect-only | grep -e \"<Function\" -e \"<Coroutine\"' | wc -l)"
+    ]
+   },
+   "key_env": [],
+   "cmd": "RESULT=$(docker compose run -w /app/ibet-Prime ibet-prime-postgres bash --login -c 'uv run pytest --collect-only | grep -e \"<Function\" -e \"<Coroutine\"' | wc -l)",
+   "step_env": {},
+   "env": {},
+   "regex": "collect_coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migration-test-postgres",
+   "name": "Migration tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/.github/workflows/pr.yml#L62 compose step: docker compose run (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/.github/workflows/pr.yml#L140 step: docker compose run ibet-prime-postgres bash --login -c \"cd /app/ibet-Prime && pytest -vv --test-alembic -m 'alembic'\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose run ibet-prime-postgres bash --login -c \"cd /app/ibet-Prime && pytest -vv --test-alembic -m 'alembic'\"",
+   "step_env": {},
+   "env": {},
+   "regex": "Migration\\ tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/.github/workflows/pr.yml#L123",
+  "https://raw.githubusercontent.com/BoostryJP/ibet-Prime/4b8ef6df51ccdd84e5ba86871b05adfd1029a867/pyproject.toml",
+  "config without -n"
+ ]
+}

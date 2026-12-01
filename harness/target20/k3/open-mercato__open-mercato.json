@@ -1,0 +1,961 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 3,
+"url": "https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 294,
+"n_paths": 294,
+"test_paths": [
+"packages/search/src/modules/search/__integration__/TC-SEARCH-015.spec.ts",
+"packages/ui/__integration__/TC-AI-UI-003-aichat-registry.spec.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-SETTINGS-ALLOWLIST-003-put-delete-allowlist.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-TRACE-016-run-object-run-id.spec.ts",
+"packages/core/src/modules/warranty_claims/__integration__/TC-WARRANTY-ATTACH-OWNER-002.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-005-step-metadata.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-007-run-compare.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-006-content-capture.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-004-protobuf-tenant-endpoint.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-06-deep-link.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-07-owner-label.spec.ts",
+"packages/ui/src/ai/__tests__/ModelPicker.test.tsx",
+"packages/shared/src/lib/ai/__tests__/model-id.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.test.tsx",
+"packages/core/src/modules/inbox_ops/lib/__tests__/translationProvider.test.ts",
+"packages/search/src/modules/search/api/__tests__/settings-diagnostics.routes.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/__tests__/route.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.debug.test.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/api/settings/__tests__/route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.task-plan.test.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts",
+"packages/create-app/src/lib/agent-harness-evaluator.test.ts",
+"packages/core/src/modules/attachments/api/__tests__/attachments.api.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/trace-ingest-llm-manifest.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts",
+"packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/moderation-flags/__tests__/route.test.ts",
+"packages/search/src/modules/search/api/embeddings/__tests__/route.ollama-base-url.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/run-object/__tests__/route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-genai-content.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-completed-event.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/run-route-provider-classification.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/runs/__tests__/route.test.ts",
+"packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.pg.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-api-run-route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/backend/config/ai-assistant/runs/__tests__/AiRunDetailPageClient.test.tsx",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-export-backfill.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-content-offload.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-MODERATION-009-ui.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-NATIVE-OUTPUT-001.spec.ts",
+"packages/core/src/modules/customers/__integration__/TC-AI-AGENT-DEAL-ANALYZER-001-007.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-RUN-CALLSETTINGS-001.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-ATTACHMENT-OWNER-008.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-003-content-export.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-EVAL-SET-001.spec.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-002-export-delivery.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-UI-019-runs-pages.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-CITATIONS-020-citations.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-openai.test.ts",
+"packages/starter/src/__tests__/providers.test.mjs",
+"packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"packages/cli/src/lib/deploy/railway/__tests__/options.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts",
+"packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts",
+"packages/cli/src/lib/deploy/railway/__tests__/redaction.test.ts",
+"packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts",
+"packages/web-research-model/src/__tests__/model.test.ts",
+"packages/search/src/modules/search/lib/__tests__/provider-probe.test.ts",
+"packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts",
+"packages/search/src/modules/search/lib/__tests__/search-settings-scope.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/eval-report.golden.md",
+"packages/starter/src/__tests__/starter.test.mjs",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/baseurl-allowlist.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-azure.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts",
+"packages/core/src/modules/attachments/lib/__tests__/ocrQueue.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.registry.test.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/moderation-flag-recorder.test.ts",
+"packages/create-app/src/lib/templates/templates.test.ts",
+"packages/starter/src/__tests__/stage-progress.test.mjs",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.run-trace.test.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime-phase4a.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/[agentId]/models/__tests__/route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.conversation.test.tsx",
+"packages/search/src/modules/search/frontend/components/sections/__tests__/VectorSearchSection.test.tsx",
+"packages/channel-discord/src/modules/channel_discord/__tests__/ai-auto-reply.policy.integration.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/run-compare.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.thinking-unmount.test.tsx",
+"packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTokenUsageRepository.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-recorder.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-call-settings.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-observer.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/gen-ai-attributes.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/run-manifest-span.test.ts",
+"packages/core/src/modules/workflows/lib/__tests__/invoke-agent-async.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-render.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-run-call-settings.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 151,
+"n_paths": 151,
+"test_paths": [
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-AGENT-LOOP-001-006.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-TOKEN-USAGE-001-005.spec.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-anthropic.test.ts",
+"packages/ui/src/ai/__tests__/ModelPicker.test.tsx",
+"packages/shared/src/lib/ai/__tests__/model-id.test.ts",
+"packages/web-research-model/src/__tests__/model.test.ts",
+"packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts",
+"packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts",
+"packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/agentMarkdown.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts",
+"packages/core/src/modules/inbox_ops/subscribers/__tests__/extractionWorker.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgentsFallback.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/__tests__/token-usage-recorder.test.ts",
+"packages/create-app/src/lib/agent-harness-evaluator.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/defineFileAgent.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/usage/daily/__tests__/route.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgents.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/api/usage/sessions/[sessionId]/__tests__/route.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-runner.test.ts",
+"packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 76,
+"n_paths": 76,
+"test_paths": [
+"packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"packages/search/src/__tests__/embedding.test.ts",
+"packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts",
+"packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/max-steps-budget.integration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopen-mercato%2Fopen-mercato+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/__integration__/TC-SEARCH-015.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/__integration__/TC-SEARCH-015.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/__integration__/TC-AI-UI-003-aichat-registry.spec.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/__integration__/TC-AI-UI-003-aichat-registry.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-SETTINGS-ALLOWLIST-003-put-delete-allowlist.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-SETTINGS-ALLOWLIST-003-put-delete-allowlist.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-TRACE-016-run-object-run-id.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-TRACE-016-run-object-run-id.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/warranty_claims/__integration__/TC-WARRANTY-ATTACH-OWNER-002.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/warranty_claims/__integration__/TC-WARRANTY-ATTACH-OWNER-002.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-005-step-metadata.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-005-step-metadata.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-007-run-compare.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-007-run-compare.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-006-content-capture.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-TRACE-006-content-capture.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-004-protobuf-tenant-endpoint.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-004-protobuf-tenant-endpoint.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-06-deep-link.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-06-deep-link.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-07-owner-label.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-sharing-07-owner-label.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/ModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/lib/ai/__tests__/model-id.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/shared/src/lib/ai/__tests__/model-id.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/inbox_ops/lib/__tests__/translationProvider.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/inbox_ops/lib/__tests__/translationProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/api/__tests__/settings-diagnostics.routes.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/api/__tests__/settings-diagnostics.routes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.debug.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.debug.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/settings/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/settings/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.task-plan.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.task-plan.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-app/src/lib/agent-harness-evaluator.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/create-app/src/lib/agent-harness-evaluator.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/attachments/api/__tests__/attachments.api.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/attachments/api/__tests__/attachments.api.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/trace-ingest-llm-manifest.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/trace-ingest-llm-manifest.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/moderation-flags/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/moderation-flags/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/api/embeddings/__tests__/route.ollama-base-url.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/api/embeddings/__tests__/route.ollama-base-url.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/run-object/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/run-object/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-genai-content.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-genai-content.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-completed-event.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-completed-event.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/run-route-provider-classification.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/run-route-provider-classification.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/runs/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/runs/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.pg.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/api/embeddings/__tests__/route.tenant-preservation.pg.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-api-run-route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-api-run-route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/backend/config/ai-assistant/runs/__tests__/AiRunDetailPageClient.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/backend/config/ai-assistant/runs/__tests__/AiRunDetailPageClient.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-export-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-export-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-content-offload.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-content-offload.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-MODERATION-009-ui.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-MODERATION-009-ui.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-NATIVE-OUTPUT-001.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-NATIVE-OUTPUT-001.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/customers/__integration__/TC-AI-AGENT-DEAL-ANALYZER-001-007.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/customers/__integration__/TC-AI-AGENT-DEAL-ANALYZER-001-007.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-RUN-CALLSETTINGS-001.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-RUN-CALLSETTINGS-001.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-ATTACHMENT-OWNER-008.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-ATTACHMENT-OWNER-008.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-003-content-export.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-003-content-export.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-EVAL-SET-001.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-EVAL-SET-001.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-002-export-delivery.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__integration__/TC-AGENT-OTEL-002-export-delivery.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-UI-019-runs-pages.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUN-UI-019-runs-pages.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-CITATIONS-020-citations.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-CITATIONS-020-citations.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-openai.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-openai.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/starter/src/__tests__/providers.test.mjs",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/starter/src/__tests__/providers.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/web-research-model/src/__tests__/nativeTools.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/lib/deploy/railway/__tests__/options.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/cli/src/lib/deploy/railway/__tests__/options.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/src/lib/deploy/railway/__tests__/redaction.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/cli/src/lib/deploy/railway/__tests__/redaction.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web-research-model/src/__tests__/model.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/web-research-model/src/__tests__/model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/lib/__tests__/provider-probe.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/lib/__tests__/provider-probe.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/lib/__tests__/search-settings-scope.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/lib/__tests__/search-settings-scope.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/eval-report.golden.md",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/eval-report.golden.md"
+},
+{
+"term": "openai",
+"path": "packages/starter/src/__tests__/starter.test.mjs",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/starter/src/__tests__/starter.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/baseurl-allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/baseurl-allowlist.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-azure.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-azure.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/attachments/lib/__tests__/ocrQueue.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/attachments/lib/__tests__/ocrQueue.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.registry.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.registry.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/moderation-flag-recorder.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/moderation-flag-recorder.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-app/src/lib/templates/templates.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/create-app/src/lib/templates/templates.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/starter/src/__tests__/stage-progress.test.mjs",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/starter/src/__tests__/stage-progress.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.run-trace.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.run-trace.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime-phase4a.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime-phase4a.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/[agentId]/models/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/agents/[agentId]/models/__tests__/route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.conversation.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.conversation.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/search/src/modules/search/frontend/components/sections/__tests__/VectorSearchSection.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/modules/search/frontend/components/sections/__tests__/VectorSearchSection.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/channel-discord/src/modules/channel_discord/__tests__/ai-auto-reply.policy.integration.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/channel-discord/src/modules/channel_discord/__tests__/ai-auto-reply.policy.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/run-compare.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/run-compare.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ui/src/ai/__tests__/AiChat.thinking-unmount.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.thinking-unmount.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTokenUsageRepository.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTokenUsageRepository.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-recorder.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-run-recorder.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-call-settings.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-call-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-observer.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-observer.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/gen-ai-attributes.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/gen-ai-attributes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/run-manifest-span.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/run-manifest-span.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/workflows/lib/__tests__/invoke-agent-async.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/workflows/lib/__tests__/invoke-agent-async.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-render.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-render.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-run-call-settings.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/agent-run-call-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-vendor-compat.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-vendor-compat.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/trace-ingestion-service.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/trace-ingestion-service.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-map-agent-run.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/otel-map-agent-run.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-trace-ingest.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-trace-ingest.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/eval-report.golden.xml",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/eval-report.golden.xml"
+},
+{
+"term": "openai",
+"path": "packages/ai-assistant/src/modules/ai_assistant/backend/config/ai-assistant/runs/__tests__/AiRunsListPageClient.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/backend/config/ai-assistant/runs/__tests__/AiRunsListPageClient.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/otel/map-run-metadata.golden.json",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/otel/map-run-metadata.golden.json"
+},
+{
+"term": "openai",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/otel/map-run-content.golden.json",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/fixtures/otel/map-run-content.golden.json"
+},
+{
+"term": "openai",
+"path": "packages/core/src/modules/workflows/backend/definitions/visual-editor/__tests__/aiDraft.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/workflows/backend/definitions/visual-editor/__tests__/aiDraft.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-AGENT-LOOP-001-006.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-AGENT-LOOP-001-006.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-RUNTIME-OVERRIDES-006-model-picker.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-TOKEN-USAGE-001-005.spec.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__integration__/TC-AI-TOKEN-USAGE-001-005.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-adapters-anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ui/src/ai/__tests__/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/ModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/lib/ai/__tests__/model-id.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/shared/src/lib/ai/__tests__/model-id.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web-research-model/src/__tests__/model.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/web-research-model/src/__tests__/model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/web-research-model/src/__tests__/nativeTools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ui/src/ai/__tests__/AiChat.modelPickerStorage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/shared/src/lib/ai/__tests__/opencode-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/inbox_ops/__tests__/llmProvider.factory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/llm-bootstrap.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/agentMarkdown.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/agentMarkdown.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-allowlist.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__tests__/settings-page-logic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-call-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/src/modules/inbox_ops/subscribers/__tests__/extractionWorker.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/inbox_ops/subscribers/__tests__/extractionWorker.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgentsFallback.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgentsFallback.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/__tests__/token-usage-recorder.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/__tests__/token-usage-recorder.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/create-app/src/lib/agent-harness-evaluator.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/create-app/src/lib/agent-harness-evaluator.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-message-spans.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/defineFileAgent.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/defineFileAgent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/content-capture.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiTenantModelAllowlistRepository.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/model-pricing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/model-factory.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/ai/chat/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/usage/daily/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/usage/daily/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/data/repositories/__tests__/AiAgentRuntimeOverrideRepository.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgents.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/ensureAgentsLoaded.fileAgents.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/eval-report-environment.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/agent-runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/ai-assistant/src/modules/ai_assistant/api/usage/sessions/[sessionId]/__tests__/route.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/api/usage/sessions/[sessionId]/__tests__/route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-runner.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/opencode-runner.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/enterprise/src/modules/agent_orchestrator/__tests__/native-trace-capture.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/web-research-model/src/__tests__/nativeTools.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/web-research-model/src/__tests__/nativeTools.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/search/src/__tests__/embedding.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/search/src/__tests__/embedding.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/core/src/modules/attachments/lib/__tests__/ocrService.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/max-steps-budget.integration.test.ts",
+"url": "https://raw.githubusercontent.com/open-mercato/open-mercato/68c12f7f28a2bc6a0bd932673780b7ccce0c410b/packages/ai-assistant/src/modules/ai_assistant/lib/__tests__/max-steps-budget.integration.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T20:42:14Z"
+}

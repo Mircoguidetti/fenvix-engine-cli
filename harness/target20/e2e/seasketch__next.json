@@ -1,0 +1,31 @@
+{
+ "repo": "seasketch/next",
+ "jobs": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "Smoke tests",
+   "file": ".github/workflows/unit-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/.github/workflows/unit-tests.yml",
+   "regex": "Smoke\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e-admin",
+   "name": "Admin integration",
+   "file": ".github/workflows/integration-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/.github/workflows/integration-tests.yml",
+   "regex": "Admin\\ integration( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

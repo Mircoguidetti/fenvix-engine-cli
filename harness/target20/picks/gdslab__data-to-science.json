@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gdslab/data-to-science/b6bf08c7ce378e4925cb4aaef668739275f5a91d/.github/workflows/backend.yml#L106 services.db.image postgis/postgis:15-3.3",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gdslab/data-to-science/b6bf08c7ce378e4925cb4aaef668739275f5a91d/.github/workflows/backend.yml step: docker run --rm --network host    -e API_PROJECT_NAME -e API_DOMAIN    -e SECRET_KEY -e TILE_SIGNING_SECRET_KEY    -e POSTGRES_HOST -e POSTGRES_USER -e POSTGRES"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm --network host    -e API_PROJECT_NAME -e API_DOMAIN    -e SECRET_KEY -e TILE_SIGNING_SECRET_KEY    -e POSTGRES_HOST -e POSTGRES_USER -e POSTGRES_PASSWORD -e POSTGRES_DB    d2s-api:ci pytest -p no:cacheprovider",
+   "step_env": {},
+   "env": {
+    "API_PROJECT_NAME": "Data To Science",
+    "API_DOMAIN": "http://localhost:8000",
+    "SECRET_KEY": "github-actions-backend-tests-secret-key",
+    "TILE_SIGNING_SECRET_KEY": "github-actions-backend-tests-tile-key",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "d2s",
+    "POSTGRES_PASSWORD": "password",
+    "POSTGRES_DB": "d2s"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/gdslab/data-to-science/b6bf08c7ce378e4925cb4aaef668739275f5a91d/.github/workflows/backend.yml",
+  "",
+  ""
+ ]
+}

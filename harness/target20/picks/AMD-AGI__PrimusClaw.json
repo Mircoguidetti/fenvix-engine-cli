@@ -1,0 +1,96 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Claw\\ tests\\ \\(utils,\\ protocol,\\ hands\\)",
+  "Claw\\ rolling\\ restart\\ \\(chaos\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "claw-shard",
+   "name": "Claw tests (${{ matrix.label }})",
+   "postgres": "https://raw.githubusercontent.com/AMD-AGI/PrimusClaw/5a17fd1e45af3ca3a2b868520ed7930eeca2ec06/.github/workflows/tests.yml#L77 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AMD-AGI/PrimusClaw/5a17fd1e45af3ca3a2b868520ed7930eeca2ec06/.github/workflows/tests.yml#L128 step: expected='tsx --test test/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "expected='tsx --test test/*.test.ts'",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "PACKAGES": "${{ matrix.packages }}",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "PACKAGES": "${{ matrix.packages }}",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "Claw\\ tests\\ \\(utils,\\ protocol,\\ hands\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "label": "utils, protocol, hands",
+     "packages": "utils protocol hands",
+     "extras": true
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "claw-rolling-restart",
+   "name": "Claw rolling restart (chaos)",
+   "postgres": "https://raw.githubusercontent.com/AMD-AGI/PrimusClaw/5a17fd1e45af3ca3a2b868520ed7930eeca2ec06/.github/workflows/tests.yml#L77 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AMD-AGI/PrimusClaw/5a17fd1e45af3ca3a2b868520ed7930eeca2ec06/.github/workflows/tests.yml#L306 step: npx --no-install tsx --test --test-reporter=spec test/rolling-restart-chaos.test.ts | tee \"$RUNNER_TEMP/chaos.log\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx --no-install tsx --test --test-reporter=spec test/rolling-restart-chaos.test.ts | tee \"$RUNNER_TEMP/chaos.log\"",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "NATS_SERVER_VERSION": "v2.11.9",
+    "NATS_SERVER_SHA256": "3eef83faa048d3879937a6871f59ae5d9c3bbf5900905b7a9ff996a894d755ab",
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Claw\\ rolling\\ restart\\ \\(chaos\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/AMD-AGI/PrimusClaw/5a17fd1e45af3ca3a2b868520ed7930eeca2ec06/.github/workflows/tests.yml#L128",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/calliopeai/zentinelle/7bcb05ff4ccecbebf6557405d50762fbb932784e/.github/workflows/ci.yml#L30 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/calliopeai/zentinelle/7bcb05ff4ccecbebf6557405d50762fbb932784e/.github/workflows/ci.yml#L104 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -q",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://zentinelle:zentinelle@localhost:5432/zentinelle",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "AUTH_MODE": "local",
+    "CLICKHOUSE_URL": "",
+    "GITHUB_RUN_ID": "${{ github.run_id }}",
+    "GITHUB_SHA": "${{ github.sha }}",
+    "ZENTINELLE_CONTRACT_TEST": "1",
+    "CONTRACT_KEYS_FILE": "/tmp/zentinelle-contract-keys.json",
+    "CONTRACT_BACKEND_URL": "http://127.0.0.1:62592",
+    "TEMPORAL_ADDRESS": "",
+    "ZENTINELLE_GATEWAY_CREDENTIAL_FILE": "/tmp/zentinelle-contract-gateway/gateway-credential"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/calliopeai/zentinelle/7bcb05ff4ccecbebf6557405d50762fbb932784e/.github/workflows/ci.yml#L104",
+  "",
+  ""
+ ]
+}

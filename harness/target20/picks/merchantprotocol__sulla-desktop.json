@@ -1,0 +1,61 @@
+{
+ "workflow_file": "agent-tests.yml",
+ "workflow_path": ".github/workflows/agent-tests.yml",
+ "test_workflow_file": ".github/workflows/agent-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "agent\\-tests\\-full"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "agent-tests-full",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/merchantprotocol/sulla-desktop/d91ec5fb1013ade99d254a739985312735ebc9ab/.github/workflows/agent-tests.yml#L250 services.postgres.image pgvector/pgvector:0.8.1-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/merchantprotocol/sulla-desktop/d91ec5fb1013ade99d254a739985312735ebc9ab/.github/workflows/agent-tests.yml#L347 step: yarn test:agent --reporter=default --reporter=github-actions",
+     "https://raw.githubusercontent.com/merchantprotocol/sulla-desktop/d91ec5fb1013ade99d254a739985312735ebc9ab/package.json#L40 test:agent: vitest run --config vitest.agent.config.mts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:agent --reporter=default --reporter=github-actions",
+   "step_env": {},
+   "env": {
+    "SULLA_TEST_DATABASE_URL": "postgres://sulla:sulla-ci@127.0.0.1:5432/sulla_test",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1"
+   },
+   "regex": "agent\\-tests\\-full",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "files-migration-tests.yml",
+   ".github/workflows/files-migration-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/merchantprotocol/sulla-desktop/d91ec5fb1013ade99d254a739985312735ebc9ab/vitest.agent.config.mts#L94",
+  "https://raw.githubusercontent.com/merchantprotocol/sulla-desktop/d91ec5fb1013ade99d254a739985312735ebc9ab/vitest.agent.config.mts#L94",
+  ""
+ ]
+}

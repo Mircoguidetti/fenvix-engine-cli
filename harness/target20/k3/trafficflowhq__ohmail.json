@@ -1,0 +1,679 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 53,
+"n_paths": 53,
+"test_paths": [
+"apps/sidecar/test/ai-openai.test.ts",
+"test/support/fixture-credentials.ts",
+"apps/webapp/test/selfhost-ai-copy.test.ts",
+"packages/core/test/fixture-credentials.test.ts",
+"packages/core/test/ai/transports/ports.test.ts",
+"apps/sidecar/test/ai-key-provider-shared.test.ts",
+"apps/desktop/test/opencode-go-form.test.tsx",
+"apps/api-vercel/test/ai-provider-refused.test.ts",
+"apps/worker/test/ai-provider-config.test.ts",
+"packages/core/test/ai/transports/provider-env.test.ts",
+"test/german-says-mail.test.ts",
+"apps/desktop/test/desktop-ai.test.ts",
+"apps/desktop/test/opencode-go-manager.test.ts",
+"apps/desktop/test/desktop-auto-suggest.test.tsx",
+"packages/core/test/ai/transports/sensitive-payload.test.ts",
+"apps/sidecar/test/phone-engine-substitutes.test.ts",
+"apps/desktop/test/opencode-go-cloud-guard.test.ts",
+"apps/desktop/test/desktop-ai-verdict.test.tsx",
+"packages/core/test/ai/structured-output-schemas-closed.test.ts",
+"apps/sidecar/test/ai-provider.test.ts",
+"apps/desktop/test/local-suggest-lanes.test.ts",
+"packages/core/test/ai/transports/custom-local.test.ts",
+"apps/mobile/test/no-node-builtins.test.ts",
+"apps/desktop/test/desktop-first-run.test.tsx",
+"apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx",
+"apps/desktop/test/desktop-switched-door-restores.test.tsx",
+"test/support/ci-costs.json",
+"test/support/ci-shards.json",
+"apps/desktop/test/ai-provider-draft-disclosure.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 128,
+"n_paths": 128,
+"test_paths": [
+"apps/sidecar/test/ai-anthropic-live.e2e.test.ts",
+"apps/sidecar/test/ai-anthropic-rules-and-declines.test.ts",
+"packages/core/test/anthropic-client.test.ts",
+"test/support/fixture-credentials.ts",
+"packages/core/test/ai/draft.test.ts",
+"apps/server/test/ai-provider.test.ts",
+"packages/core/test/ai/classify.test.ts",
+"apps/sidecar/test/ai-local.e2e.test.ts",
+"apps/worker/test/_auto-suggest-world.ts",
+"apps/worker/test/ai-usage-relay.test.ts",
+"apps/webapp/test/selfhost-ai-copy.test.ts",
+"apps/worker/test/ai-provider-config.test.ts",
+"packages/core/test/ai-base-url-ssrf.test.ts",
+"packages/core/test/fixture-credentials.test.ts",
+"packages/core/test/ai/transports/ports.test.ts",
+"apps/sidecar/test/desktop-ai-bridge.e2e.test.ts",
+"apps/sidecar/test/ai-key-provider-shared.test.ts",
+"apps/api-vercel/test/ai-provider-refused.test.ts",
+"apps/worker/test/classifier-decline-probe.test.ts",
+"apps/server/test/settings.test.ts",
+"packages/core/test/ai/transports/provider-env.test.ts",
+"packages/core/test/pipeline.classifier.test.ts",
+"packages/core/test/ai/workflows/propose.test.ts",
+"test/german-says-mail.test.ts",
+"apps/worker/test/ai-refusal.test.ts",
+"test/desktop-egress-disclosed.test.ts",
+"apps/worker/test/classifier-outage.e2e.test.ts",
+"apps/sidecar/test/ai-openai.test.ts",
+"apps/desktop/test/desktop-ai.test.ts",
+"apps/worker/test/screener-auto-suggest-decline-scope.test.ts",
+"packages/core/test/ai/structured-output-schemas-closed.test.ts",
+"apps/worker/test/classify-decline-keeps-the-sync-moving.test.ts",
+"packages/core/test/ai/transports/sensitive-payload.test.ts",
+"apps/desktop/test/desktop-ai-verdict.test.tsx",
+"apps/sidecar/test/phone-engine-substitutes.test.ts",
+"apps/worker/test/refund-settle-failure-contract.test.ts",
+"apps/sidecar/test/screening-parity.e2e.test.ts",
+"apps/sidecar/test/ai-provider.test.ts",
+"test/selfhost-ai-provider-env.test.ts",
+"packages/core/test/pipeline.credits.test.ts",
+"apps/worker/test/ai-circuit.test.ts",
+"apps/worker/test/proposal-cron.test.ts",
+"apps/sidecar/test/auto-suggest-drain.test.ts",
+"apps/webapp/test/first-run-ai-needs-a-model.test.tsx",
+"packages/api/test/workflows.test.ts",
+"apps/desktop/test/local-suggest-lanes.test.ts",
+"packages/services/test/drafting-refund-obligation.test.ts",
+"apps/desktop/test/opencode-go-form.test.tsx",
+"packages/services/test/screener-ai.test.ts",
+"apps/desktop/test/desktop-messages.test.ts",
+"test/every-pass-has-a-producer.test.ts",
+"apps/webapp/test/email-verification.test.ts",
+"packages/services/test/screener-suggest-refund-obligation.test.ts",
+"apps/mobile/test/no-node-builtins.test.ts",
+"apps/desktop/test/desktop-shell.test.ts",
+"apps/desktop/test/desktop-auto-suggest.test.tsx",
+"apps/worker/test/screener-auto-suggest-sink-refusal.test.ts",
+"apps/mobile/test/engine-bundle-loads.test.ts",
+"apps/worker/test/workflow-drain.concurrency.pg.test.ts",
+"apps/desktop/test/desktop-first-run.test.tsx",
+"apps/worker/test/screener-auto-suggest.pg.test.ts",
+"apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx",
+"apps/desktop/test/desktop-switched-door-restores.test.tsx",
+"test/support/ci-costs.json",
+"test/support/ci-shards.json",
+"apps/worker/test/ai-usage.test.ts",
+"packages/services/test/screener-suggest-usage.test.ts",
+"packages/services/test/drafting-usage.test.ts",
+"packages/core/test/ai/workflows/proposals-derivation.pg.test.ts",
+"packages/core/test/ai/workflows/workflow-runs.test.ts",
+"apps/worker/test/screener-auto-suggest-consent.test.ts",
+"apps/desktop/test/ai-provider-draft-disclosure.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Atrafficflowhq%2Fohmail+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/sidecar/test/ai-openai.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-openai.test.ts"
+},
+{
+"term": "openai",
+"path": "test/support/fixture-credentials.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/fixture-credentials.ts"
+},
+{
+"term": "openai",
+"path": "apps/webapp/test/selfhost-ai-copy.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/webapp/test/selfhost-ai-copy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/test/fixture-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/fixture-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/test/ai/transports/ports.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/ports.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sidecar/test/ai-key-provider-shared.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-key-provider-shared.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/opencode-go-form.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/opencode-go-form.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/api-vercel/test/ai-provider-refused.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/api-vercel/test/ai-provider-refused.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/worker/test/ai-provider-config.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-provider-config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/test/ai/transports/provider-env.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/provider-env.test.ts"
+},
+{
+"term": "openai",
+"path": "test/german-says-mail.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/german-says-mail.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/desktop-ai.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-ai.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/opencode-go-manager.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/opencode-go-manager.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/desktop-auto-suggest.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-auto-suggest.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/core/test/ai/transports/sensitive-payload.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/sensitive-payload.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sidecar/test/phone-engine-substitutes.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/phone-engine-substitutes.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/opencode-go-cloud-guard.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/opencode-go-cloud-guard.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/desktop-ai-verdict.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-ai-verdict.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/core/test/ai/structured-output-schemas-closed.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/structured-output-schemas-closed.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/sidecar/test/ai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/local-suggest-lanes.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/local-suggest-lanes.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/test/ai/transports/custom-local.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/custom-local.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/mobile/test/no-node-builtins.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/mobile/test/no-node-builtins.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/desktop-first-run.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-first-run.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/desktop-switched-door-restores.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-switched-door-restores.test.tsx"
+},
+{
+"term": "openai",
+"path": "test/support/ci-costs.json",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/ci-costs.json"
+},
+{
+"term": "openai",
+"path": "test/support/ci-shards.json",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/ci-shards.json"
+},
+{
+"term": "openai",
+"path": "apps/desktop/test/ai-provider-draft-disclosure.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/ai-provider-draft-disclosure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-anthropic-live.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-anthropic-live.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-anthropic-rules-and-declines.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-anthropic-rules-and-declines.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/anthropic-client.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/anthropic-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/support/fixture-credentials.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/fixture-credentials.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/draft.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/draft.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/test/ai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/server/test/ai-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/classify.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/classify.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-local.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-local.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/_auto-suggest-world.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/_auto-suggest-world.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/ai-usage-relay.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-usage-relay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/webapp/test/selfhost-ai-copy.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/webapp/test/selfhost-ai-copy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/ai-provider-config.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-provider-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai-base-url-ssrf.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai-base-url-ssrf.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/fixture-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/fixture-credentials.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/transports/ports.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/ports.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/desktop-ai-bridge.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/desktop-ai-bridge.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-key-provider-shared.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-key-provider-shared.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/api-vercel/test/ai-provider-refused.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/api-vercel/test/ai-provider-refused.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/classifier-decline-probe.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/classifier-decline-probe.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/server/test/settings.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/server/test/settings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/transports/provider-env.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/provider-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/pipeline.classifier.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/pipeline.classifier.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/workflows/propose.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/workflows/propose.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/german-says-mail.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/german-says-mail.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/ai-refusal.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-refusal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/desktop-egress-disclosed.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/desktop-egress-disclosed.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/classifier-outage.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/classifier-outage.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-openai.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-openai.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-ai.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-ai.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/screener-auto-suggest-decline-scope.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/screener-auto-suggest-decline-scope.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/structured-output-schemas-closed.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/structured-output-schemas-closed.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/classify-decline-keeps-the-sync-moving.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/classify-decline-keeps-the-sync-moving.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/transports/sensitive-payload.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/transports/sensitive-payload.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-ai-verdict.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-ai-verdict.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/phone-engine-substitutes.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/phone-engine-substitutes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/refund-settle-failure-contract.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/refund-settle-failure-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/screening-parity.e2e.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/screening-parity.e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/ai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/ai-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/selfhost-ai-provider-env.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/selfhost-ai-provider-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/pipeline.credits.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/pipeline.credits.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/ai-circuit.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-circuit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/proposal-cron.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/proposal-cron.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/sidecar/test/auto-suggest-drain.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/sidecar/test/auto-suggest-drain.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/webapp/test/first-run-ai-needs-a-model.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/webapp/test/first-run-ai-needs-a-model.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/api/test/workflows.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/api/test/workflows.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/local-suggest-lanes.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/local-suggest-lanes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/services/test/drafting-refund-obligation.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/services/test/drafting-refund-obligation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/opencode-go-form.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/opencode-go-form.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/services/test/screener-ai.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/services/test/screener-ai.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-messages.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/every-pass-has-a-producer.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/every-pass-has-a-producer.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/webapp/test/email-verification.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/webapp/test/email-verification.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/services/test/screener-suggest-refund-obligation.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/services/test/screener-suggest-refund-obligation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/mobile/test/no-node-builtins.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/mobile/test/no-node-builtins.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-shell.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-shell.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-auto-suggest.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-auto-suggest.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/screener-auto-suggest-sink-refusal.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/screener-auto-suggest-sink-refusal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/mobile/test/engine-bundle-loads.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/mobile/test/engine-bundle-loads.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/workflow-drain.concurrency.pg.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/workflow-drain.concurrency.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-first-run.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-first-run.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/screener-auto-suggest.pg.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/screener-auto-suggest.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/ai-model-picker-matches-the-engine.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/desktop-switched-door-restores.test.tsx",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/desktop-switched-door-restores.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/support/ci-costs.json",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/ci-costs.json"
+},
+{
+"term": "anthropic",
+"path": "test/support/ci-shards.json",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/test/support/ci-shards.json"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/ai-usage.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/ai-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/services/test/screener-suggest-usage.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/services/test/screener-suggest-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/services/test/drafting-usage.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/services/test/drafting-usage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/workflows/proposals-derivation.pg.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/workflows/proposals-derivation.pg.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/test/ai/workflows/workflow-runs.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/packages/core/test/ai/workflows/workflow-runs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/worker/test/screener-auto-suggest-consent.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/worker/test/screener-auto-suggest-consent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/desktop/test/ai-provider-draft-disclosure.test.ts",
+"url": "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/apps/desktop/test/ai-provider-draft-disclosure.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T21:35:52Z"
+}

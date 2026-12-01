@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/wrzonance/WrzDJ/5a44c2cde2b24b5f51df697d2768c45325037035/.github/workflows/ci.yml#L73 step: docker run --detach --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wrzonance/WrzDJ/5a44c2cde2b24b5f51df697d2768c45325037035/.github/workflows/ci.yml#L153 step: pytest -n 4 --dist=loadfile --cov=app --cov-report=xml --cov-report=term-missing --durations=25 --durations-min=1.0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -n 4 --dist=loadfile --cov=app --cov-report=xml --cov-report=term-missing --durations=25 --durations-min=1.0",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg://wrzdj:wrzdj@localhost:5432/wrzdj_test",
+    "JWT_SECRET": "test-secret-key",
+    "ENV": "development",
+    "TEST_POSTGRES_URL": "postgresql+psycopg://wrzdj:wrzdj@localhost:5432/wrzdj_test"
+   },
+   "env": {
+    "JWT_SECRET": "test-secret-key",
+    "ENV": "development",
+    "DATABASE_URL": "postgresql+psycopg://wrzdj:wrzdj@localhost:5432/wrzdj_test",
+    "TEST_POSTGRES_URL": "postgresql+psycopg://wrzdj:wrzdj@localhost:5432/wrzdj_test"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/wrzonance/WrzDJ/5a44c2cde2b24b5f51df697d2768c45325037035/.github/workflows/ci.yml#L153",
+  "",
+  ""
+ ]
+}

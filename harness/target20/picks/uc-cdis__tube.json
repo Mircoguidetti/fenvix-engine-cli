@@ -1,0 +1,64 @@
+{
+ "workflow_file": "image_build_and_test.yaml",
+ "workflow_path": ".github/workflows/image_build_and_test.yaml",
+ "test_workflow_file": ".github/workflows/image_build_and_test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/uc-cdis/tube/3e171dd0efe40b70bb4bf98534933bd501cd5161/.github/workflows/image_build_and_test.yaml#L24 services.postgres.image postgres:13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uc-cdis/tube/3e171dd0efe40b70bb4bf98534933bd501cd5161/.github/workflows/image_build_and_test.yaml#L96 step: python -m poetry run pytest -v tests/standalone_tests --cov=tube --cov-report term-missing --cov-report xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m poetry run pytest -v tests/standalone_tests --cov=tube --cov-report term-missing --cov-report xml",
+   "step_env": {
+    "ES_URL": "localhost",
+    "POSTGRES_PORT": "5432",
+    "XDG_DATA_HOME": "/home/runner/work/tube"
+   },
+   "env": {
+    "XDG_DATA_HOME": "/home/runner/work/tube",
+    "ES_URL": "localhost",
+    "POSTGRES_PORT": "5432",
+    "DICTIONARY_URL": "https://s3.amazonaws.com/dictionary-artifacts/ibdgc-dictionary/1.6.10/schema.json",
+    "ES_INDEX_NAME": "etl",
+    "RUNNING_MODE": "Test",
+    "HADOOP_VERSION": "3.3.2",
+    "ES_HADOOP_VERSION": "8.3.3",
+    "ES_HADOOP_HOME": "/home/runner/work/tube",
+    "ES_SPARK_30_2_12": "elasticsearch-spark-30_2.12",
+    "ES_SPARK_20_2_11": "elasticsearch-spark-20_2.11",
+    "COVERALLS_REPO_TOKEN": "${{ secrets.COVERALLS_TOKEN }}"
+   },
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uc-cdis/tube/3e171dd0efe40b70bb4bf98534933bd501cd5161/.github/workflows/image_build_and_test.yaml#L96",
+  "https://raw.githubusercontent.com/uc-cdis/tube/3e171dd0efe40b70bb4bf98534933bd501cd5161/pyproject.toml",
+  "config without -n"
+ ]
+}

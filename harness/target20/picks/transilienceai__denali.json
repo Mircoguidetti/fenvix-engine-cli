@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/transilienceai/denali/7f0e88109ef67671c61cc089284baec236e69474/.github/workflows/ci.yml#L20 services.postgres.image postgres:16.3-alpine3.20",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/transilienceai/denali/7f0e88109ef67671c61cc089284baec236e69474/.github/workflows/ci.yml#L42 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q",
+   "step_env": {},
+   "env": {
+    "DENALI_TEST_DSN": "postgresql://denali:denali-test@127.0.0.1:5432/denali_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy-modal-production.yml",
+   ".github/workflows/deploy-modal-production.yml"
+  ],
+  [
+   "deploy-modal-development.yml",
+   ".github/workflows/deploy-modal-development.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/transilienceai/denali/7f0e88109ef67671c61cc089284baec236e69474/.github/workflows/ci.yml#L42",
+  "https://raw.githubusercontent.com/transilienceai/denali/7f0e88109ef67671c61cc089284baec236e69474/pyproject.toml",
+  "config without -n"
+ ]
+}

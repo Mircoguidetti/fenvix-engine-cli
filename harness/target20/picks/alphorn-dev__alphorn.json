@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alphorn-dev/alphorn/57cfe04032f64654826b845c843c378fef2c67f5/.github/workflows/ci.yml#L50 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alphorn-dev/alphorn/57cfe04032f64654826b845c843c378fef2c67f5/.github/workflows/ci.yml#L90 step: npx vitest run --project integration-db"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --project integration-db",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://alphorn:alphorn@localhost:5432/alphorn_test",
+    "BETTER_AUTH_SECRET": "ci-integration-test-secret",
+    "BETTER_AUTH_URL": "http://localhost:3000"
+   },
+   "regex": "integration\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/alphorn-dev/alphorn/57cfe04032f64654826b845c843c378fef2c67f5/vitest.config.ts#L39",
+  "https://raw.githubusercontent.com/alphorn-dev/alphorn/57cfe04032f64654826b845c843c378fef2c67f5/vitest.config.ts#L39",
+  ""
+ ]
+}

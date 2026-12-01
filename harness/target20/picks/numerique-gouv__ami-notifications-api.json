@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-tests",
+   "name": "python",
+   "postgres": "https://raw.githubusercontent.com/numerique-gouv/ami-notifications-api/32ba9058b9ce0f58f81d45ebed47f6dc08c1621a/.github/workflows/pytest.yml#L40 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/numerique-gouv/ami-notifications-api/32ba9058b9ce0f58f81d45ebed47f6dc08c1621a/.github/workflows/pytest.yml#L79 step: make test-ci",
+     "https://raw.githubusercontent.com/numerique-gouv/ami-notifications-api/32ba9058b9ce0f58f81d45ebed47f6dc08c1621a/Makefile#L29 make test-ci"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-ci",
+   "step_env": {
+    "DJANGO_SECRET_KEY": "test-secret-key-ci",
+    "FI_HASH_SALT": "fi-insecure-salt",
+    "FC_AMI_CLIENT_ID": "fake-fc-ami-client-id",
+    "FI_CLIENT_ID": "fake-fi-client-id"
+   },
+   "env": {
+    "DJANGO_SECRET_KEY": "test-secret-key-ci",
+    "FI_HASH_SALT": "fi-insecure-salt",
+    "FC_AMI_CLIENT_ID": "fake-fc-ami-client-id",
+    "FI_CLIENT_ID": "fake-fi-client-id"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/numerique-gouv/ami-notifications-api/32ba9058b9ce0f58f81d45ebed47f6dc08c1621a/Makefile#L29",
+  "https://raw.githubusercontent.com/numerique-gouv/ami-notifications-api/32ba9058b9ce0f58f81d45ebed47f6dc08c1621a/pyproject.toml",
+  "config without -n"
+ ]
+}

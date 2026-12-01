@@ -1,0 +1,52 @@
+{
+ "workflow_file": "migration-acceptance.yml",
+ "workflow_path": ".github/workflows/migration-acceptance.yml",
+ "test_workflow_file": ".github/workflows/migration-acceptance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\-backed\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-backed-tests",
+   "name": "Database-backed tests",
+   "postgres": "https://raw.githubusercontent.com/cimmich/cimmich/c2ba343c93f6a6095f1700c0d988e2c87a167c61/.github/workflows/migration-acceptance.yml#L71 compose step: docker compose --file docker-compose.test.yml up (postgres image in compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cimmich/cimmich/c2ba343c93f6a6095f1700c0d988e2c87a167c61/.github/workflows/migration-acceptance.yml#L85 step: node --test test/*.integration.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test test/*.integration.test.mjs",
+   "step_env": {},
+   "env": {
+    "CIMMICH_TEST_DATABASE_URL": "postgres://cimmich_test:synthetic-only-password@127.0.0.1:55432/cimmich_test",
+    "DATABASE_URL": "postgres://cimmich_test:synthetic-only-password@127.0.0.1:55432/cimmich_test"
+   },
+   "regex": "Database\\-backed\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cimmich/cimmich/c2ba343c93f6a6095f1700c0d988e2c87a167c61/.github/workflows/migration-acceptance.yml#L85",
+  "",
+  ""
+ ]
+}

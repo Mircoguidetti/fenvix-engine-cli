@@ -1,0 +1,59 @@
+{
+ "workflow_file": "integration.yaml",
+ "workflow_path": ".github/workflows/integration.yaml",
+ "test_workflow_file": ".github/workflows/integration.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KaJLabs/Lithosphere/cbf9c056fd80651d2feba8a3eee96fddfa2edc61/.github/workflows/integration.yaml#L43 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KaJLabs/Lithosphere/cbf9c056fd80651d2feba8a3eee96fddfa2edc61/.github/workflows/integration.yaml#L88 step: pnpm vitest run src/__tests__/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run src/__tests__/integration",
+   "step_env": {
+    "INTEGRATION_TESTS": "1",
+    "DATABASE_URL": "postgres://litho:litho@localhost:5433/litho_test?sslmode=disable",
+    "CI": "True"
+   },
+   "env": {
+    "INTEGRATION_TESTS": "1",
+    "DATABASE_URL": "postgres://litho:litho@localhost:5433/litho_test?sslmode=disable",
+    "CI": "True"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/KaJLabs/Lithosphere/cbf9c056fd80651d2feba8a3eee96fddfa2edc61/Makalu/api/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/KaJLabs/Lithosphere/cbf9c056fd80651d2feba8a3eee96fddfa2edc61/Makalu/api/vitest.config.ts#L20",
+  "config not literal"
+ ]
+}

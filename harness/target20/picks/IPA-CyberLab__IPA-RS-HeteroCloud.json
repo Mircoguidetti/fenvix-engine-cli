@@ -1,0 +1,61 @@
+{
+ "workflow_file": "flash-cost-budget.yml",
+ "workflow_path": ".github/workflows/flash-cost-budget.yml",
+ "test_workflow_file": ".github/workflows/flash-cost-budget.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IPA-CyberLab/IPA-RS-HeteroCloud/df85b67798157b9eccc6ffc7477bbfb4fa88dc37/.github/workflows/flash-cost-budget.yml#L24 services.postgres.image postgres:17.6",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IPA-CyberLab/IPA-RS-HeteroCloud/df85b67798157b9eccc6ffc7477bbfb4fa88dc37/.github/workflows/flash-cost-budget.yml#L61 step: npm test -- --run --maxWorkers=1 src/features/cost-management/cost-management-page.test.tsx",
+     "https://raw.githubusercontent.com/IPA-CyberLab/IPA-RS-HeteroCloud/df85b67798157b9eccc6ffc7477bbfb4fa88dc37/apps/console/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --run --maxWorkers=1 src/features/cost-management/cost-management-page.test.tsx",
+   "step_env": {},
+   "env": {
+    "HETEROCLOUD_STORE_TEST_DATABASE_URL": "postgres://heterocloud:test-only@127.0.0.1:5432/heterocloud_test_budget",
+    "HETEROCLOUD_TEST_DATABASE_URL": "postgres://heterocloud:test-only@127.0.0.1:5432/heterocloud_test_budget"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "flash-ssh.yml",
+   ".github/workflows/flash-ssh.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/IPA-CyberLab/IPA-RS-HeteroCloud/df85b67798157b9eccc6ffc7477bbfb4fa88dc37/apps/console/package.json#L10",
+  "",
+  ""
+ ]
+}

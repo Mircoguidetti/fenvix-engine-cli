@@ -1,0 +1,966 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 319,
+"n_paths": 319,
+"test_paths": [
+"crates/llm-runtime/tests/openai_completions_replay.rs",
+"crates/llm-runtime/tests/openai_responses_mcp_live.rs",
+"crates/llm-runtime/tests/openai_responses_prompts_live.rs",
+"crates/llm-runtime/tests/openai_completions_skills_live.rs",
+"crates/llm-runtime/tests/openai_completions_caching_live.rs",
+"crates/llm-runtime/tests/openai_completions_compaction_live.rs",
+"crates/llm-runtime/tests/support/config.rs",
+"platform/backend/src/routes/gateway.test.ts",
+"platform/web/src/lib/resource-status.test.ts",
+"platform/web/src/lib/model-provider-key.test.ts",
+"crates/store-pg/tests/model_defaults_live.rs",
+"platform/backend/src/routes/model-defaults.test.ts",
+"crates/llm-runtime/tests/content_materialization.rs",
+"platform/web/src/lib/environment-credentials.test.ts",
+"crates/llm-runtime/tests/provider_failures.rs",
+"platform/backend/src/routes/environment-credentials.test.ts",
+"crates/temporal-runtime/tests/fake_loop.rs",
+"platform/web/src/components/models/use-model-providers.test.ts",
+"crates/cli/tests/resource_commands.rs",
+"crates/temporal-runtime/tests/vfs_transfer_live.rs",
+"platform/web/src/components/app-shell.test.tsx",
+"platform/backend/src/routes/gateway-model-keys.test.ts",
+"platform/web/src/components/session/session-settings-permissions.test.tsx",
+"crates/api/tests/schema_artifacts.rs",
+"platform/web/src/pages/SessionsPage.permissions.test.tsx",
+"crates/temporal-runtime/tests/code_workflow_live.rs",
+"crates/temporal-runtime/tests/transcriptions_live.rs",
+"crates/temporal-runtime/tests/mcp_live.rs",
+"crates/temporal-runtime/tests/sessions_live.rs",
+"crates/store-pg/tests/session_lifecycle_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_live.rs",
+"crates/temporal-runtime/tests/code_capabilities_live.rs",
+"crates/llm-runtime/src/openai_responses/tests/patch_tests.rs",
+"platform/web/src/pages/EnvironmentsPage.test.tsx",
+"crates/harness/tests/fixtures/recorded_session_log.json",
+"crates/llm-clients/tests/openai_responses_live.rs",
+"crates/llm-clients/tests/openai_endpoint_override.rs",
+"crates/llm-runtime/tests/openai_responses_skills_live.rs",
+"crates/llm-runtime/tests/openai_completions_prompts_live.rs",
+"crates/llm-runtime/tests/openai_responses_compaction_live.rs",
+"crates/llm-clients/tests/openai_completions_live.rs",
+"crates/llm-runtime/tests/openai_completions_live.rs",
+"crates/llm-runtime/tests/openai_responses_live.rs",
+"crates/llm-clients/tests/support/mod.rs",
+"platform/web/src/lib/composer-model.test.ts",
+"crates/llm-runtime/tests/support/caching.rs",
+"platform/web/src/demo/transcriptions.test.ts",
+"crates/llm-runtime/tests/code_mode_schemas.rs",
+"platform/web/src/lib/provider-readiness.test.ts",
+"platform/web/src/lib/sessions/run-options.test.ts",
+"crates/llm-runtime/tests/builtin_catalog_parity.rs",
+"crates/temporal-runtime/tests/session_follow_live.rs",
+"crates/temporal-runtime/tests/support/live.rs",
+"crates/llm-runtime/tests/provider_streaming.rs",
+"platform/web/src/components/models/model-api-key.test.ts",
+"crates/temporal-runtime/tests/code_model_live.rs",
+"crates/cli/tests/config_live.rs",
+"platform/web/src/lib/credential-value.test.ts",
+"platform/web/src/components/session/session-config-readonly.test.tsx",
+"crates/harness/tests/state_bounds.rs",
+"crates/llm-clients/tests/transport_failures.rs",
+"crates/temporal-runtime/tests/runs_live.rs",
+"platform/backend/src/runtime-http.test.ts",
+"crates/temporal-runtime/tests/runs_live_slow.rs",
+"crates/temporal-runtime/tests/bots_live.rs",
+"platform/web/src/components/session/session-settings-environment.test.tsx",
+"crates/temporal-runtime/tests/profiles_live.rs",
+"platform/web/src/demo/router.test.ts",
+"crates/temporal-runtime/tests/tenancy_live.rs",
+"crates/llm-runtime/tests/support/tool_media.rs",
+"platform/web/src/pages/CredentialsPage.test.tsx",
+"crates/temporal-runtime/tests/session_restart_live.rs",
+"crates/temporal-runtime/tests/subagents_live.rs",
+"crates/temporal-runtime/tests/support/code_tools.rs",
+"crates/temporal-runtime/tests/authorization_live.rs",
+"crates/temporal-runtime/tests/universe_deletion_live.rs",
+"crates/temporal-runtime/tests/code_worker_process_live.rs",
+"platform/web/src/pages/SessionsPage.tree.test.tsx",
+"crates/store-pg/tests/session_summaries_live.rs",
+"crates/harness/tests/fixtures/checkpoint_state.json",
+"crates/llm-runtime/tests/openai_responses_caching_live.rs",
+"crates/llm-clients/tests/openai_audio_transcriptions_live.rs",
+"crates/llm-runtime/tests/openai_completions_live/qwen.rs",
+"crates/llm-runtime/tests/support/mod.rs",
+"crates/llm-runtime/tests/live_config.rs",
+"platform/web/src/lib/use-dictation.test.tsx",
+"platform/web/src/pages/ModelsPage.test.tsx",
+"platform/web/src/components/session/composer.test.tsx",
+"platform/web/src/lib/sessions/run-sections.test.ts",
+"platform/web/src/components/session/session-config-editor.test.ts",
+"platform/backend/src/routes/messages.test.ts",
+"platform/backend/src/routes/transcriptions.test.ts",
+"platform/backend/src/runtime-client.test.ts",
+"crates/store-pg/tests/store_pg_live.rs",
+"platform/web/src/lib/sessions/transcript.test.ts",
+"platform/web/src/pages/SessionsPage.test.tsx",
+"platform/web/src/components/session/transcript-view.test.tsx",
+"crates/temporal-runtime/tests/workflow_tool_plugins_live.rs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 203,
+"n_paths": 203,
+"test_paths": [
+"crates/llm-clients/tests/anthropic_messages_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_mcp_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_skills_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_caching_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_prompts_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_compaction_live.rs",
+"crates/llm-runtime/tests/anthropic_messages_live.rs",
+"crates/llm-runtime/tests/support/mod.rs",
+"crates/llm-runtime/tests/live_config.rs",
+"crates/llm-runtime/tests/support/config.rs",
+"platform/web/src/lib/composer-model.test.ts",
+"crates/store-pg/tests/model_defaults_live.rs",
+"crates/llm-runtime/tests/code_mode_schemas.rs",
+"crates/llm-clients/tests/transport_failures.rs",
+"crates/llm-runtime/tests/builtin_catalog_parity.rs",
+"crates/temporal-runtime/tests/run_capacity_live.rs",
+"platform/web/src/lib/sessions/run-sections.test.ts",
+"crates/llm-runtime/tests/content_materialization.rs",
+"crates/llm-runtime/tests/provider_streaming.rs",
+"platform/web/src/components/models/model-api-key.test.ts",
+"crates/llm-runtime/tests/provider_failures.rs",
+"platform/web/src/components/models/use-model-providers.test.ts",
+"platform/web/src/lib/provider-readiness.test.ts",
+"crates/llm-clients/tests/openai_endpoint_override.rs",
+"crates/llm-runtime/tests/openai_completions_replay.rs",
+"platform/web/src/pages/ModelsPage.test.tsx",
+"platform/backend/src/routes/gateway.test.ts",
+"clients/typescript/test/workflow.test.ts",
+"platform/web/src/components/session/session-config-editor.test.ts",
+"clients/python/tests/test_workflow.py",
+"platform/web/src/demo/compaction.test.ts",
+"crates/llm-runtime/tests/support/tool_media.rs",
+"platform/backend/src/runtime-client.test.ts",
+"crates/cli/tests/resource_commands.rs",
+"crates/temporal-runtime/tests/code_workflow_live.rs",
+"crates/temporal-runtime/tests/sessions_live.rs",
+"crates/temporal-runtime/tests/support/live.rs",
+"platform/web/src/components/session/composer.test.tsx",
+"platform/web/src/components/app-shell.test.tsx",
+"platform/web/src/pages/SessionsPage.permissions.test.tsx",
+"crates/temporal-runtime/tests/subagents_live.rs",
+"platform/web/src/components/session/composer.dictation.test.tsx",
+"platform/web/src/components/session/session-config-skills.test.tsx",
+"platform/web/src/pages/SessionsPage.tree.test.tsx",
+"platform/web/src/pages/EnvironmentsPage.test.tsx",
+"crates/temporal-runtime/tests/vfs_transfer_live.rs",
+"crates/store-pg/tests/store_pg_live.rs",
+"platform/web/src/lib/sessions/transcript.test.ts",
+"platform/web/src/components/session/transcript-view.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [
+"scripts/release/prepare-version.test.mjs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asmartcomputer-ai%2Flightspeed+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_replay.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_replay.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_mcp_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_mcp_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_prompts_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_prompts_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_skills_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_skills_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_caching_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_caching_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_compaction_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_compaction_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/support/config.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/config.rs"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/gateway.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/gateway.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/resource-status.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/resource-status.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/model-provider-key.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/model-provider-key.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/store-pg/tests/model_defaults_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/model_defaults_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/model-defaults.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/model-defaults.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/content_materialization.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/content_materialization.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/environment-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/environment-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/provider_failures.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/provider_failures.rs"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/environment-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/environment-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/fake_loop.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/fake_loop.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/models/use-model-providers.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/models/use-model-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/cli/tests/resource_commands.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/cli/tests/resource_commands.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/vfs_transfer_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/vfs_transfer_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/app-shell.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/app-shell.test.tsx"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/gateway-model-keys.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/gateway-model-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/session-settings-permissions.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-settings-permissions.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/api/tests/schema_artifacts.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/api/tests/schema_artifacts.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/SessionsPage.permissions.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/SessionsPage.permissions.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/code_workflow_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/code_workflow_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/transcriptions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/transcriptions_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/mcp_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/mcp_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/sessions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/sessions_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/store-pg/tests/session_lifecycle_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/session_lifecycle_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/anthropic_messages_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/code_capabilities_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/code_capabilities_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/src/openai_responses/tests/patch_tests.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/src/openai_responses/tests/patch_tests.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/EnvironmentsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/EnvironmentsPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/harness/tests/fixtures/recorded_session_log.json",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/harness/tests/fixtures/recorded_session_log.json"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/openai_responses_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/openai_responses_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/openai_endpoint_override.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/openai_endpoint_override.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_skills_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_skills_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_prompts_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_prompts_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_compaction_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_compaction_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/openai_completions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/openai_completions_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/support/mod.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/support/mod.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/composer-model.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/composer-model.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/support/caching.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/caching.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/demo/transcriptions.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/demo/transcriptions.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/code_mode_schemas.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/code_mode_schemas.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/provider-readiness.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/provider-readiness.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/sessions/run-options.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/sessions/run-options.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/builtin_catalog_parity.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/builtin_catalog_parity.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/session_follow_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/session_follow_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/support/live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/support/live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/provider_streaming.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/provider_streaming.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/models/model-api-key.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/models/model-api-key.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/code_model_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/code_model_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/cli/tests/config_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/cli/tests/config_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/credential-value.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/credential-value.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/session-config-readonly.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-config-readonly.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/harness/tests/state_bounds.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/harness/tests/state_bounds.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/transport_failures.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/transport_failures.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/runs_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/runs_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/runtime-http.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/runtime-http.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/runs_live_slow.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/runs_live_slow.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/bots_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/bots_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/session-settings-environment.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-settings-environment.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/profiles_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/profiles_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/demo/router.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/demo/router.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/tenancy_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/tenancy_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/support/tool_media.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/tool_media.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/CredentialsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/CredentialsPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/session_restart_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/session_restart_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/subagents_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/subagents_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/support/code_tools.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/support/code_tools.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/authorization_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/authorization_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/universe_deletion_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/universe_deletion_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/code_worker_process_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/code_worker_process_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/SessionsPage.tree.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/SessionsPage.tree.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/store-pg/tests/session_summaries_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/session_summaries_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/harness/tests/fixtures/checkpoint_state.json",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/harness/tests/fixtures/checkpoint_state.json"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_responses_caching_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_responses_caching_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-clients/tests/openai_audio_transcriptions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/openai_audio_transcriptions_live.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/openai_completions_live/qwen.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_live/qwen.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/support/mod.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/mod.rs"
+},
+{
+"term": "openai",
+"path": "crates/llm-runtime/tests/live_config.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/live_config.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/use-dictation.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/use-dictation.test.tsx"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/ModelsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/ModelsPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/composer.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/composer.test.tsx"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/sessions/run-sections.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/sessions/run-sections.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/session-config-editor.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-config-editor.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/messages.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/messages.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/routes/transcriptions.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/transcriptions.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/backend/src/runtime-client.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/runtime-client.test.ts"
+},
+{
+"term": "openai",
+"path": "crates/store-pg/tests/store_pg_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/store_pg_live.rs"
+},
+{
+"term": "openai",
+"path": "platform/web/src/lib/sessions/transcript.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/sessions/transcript.test.ts"
+},
+{
+"term": "openai",
+"path": "platform/web/src/pages/SessionsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/SessionsPage.test.tsx"
+},
+{
+"term": "openai",
+"path": "platform/web/src/components/session/transcript-view.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/transcript-view.test.tsx"
+},
+{
+"term": "openai",
+"path": "crates/temporal-runtime/tests/workflow_tool_plugins_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/workflow_tool_plugins_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-clients/tests/anthropic_messages_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/anthropic_messages_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_mcp_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_mcp_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_skills_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_skills_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_caching_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_caching_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_prompts_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_prompts_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_compaction_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_compaction_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/anthropic_messages_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/anthropic_messages_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/support/mod.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/mod.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/live_config.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/live_config.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/support/config.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/config.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/lib/composer-model.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/composer-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/store-pg/tests/model_defaults_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/model_defaults_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/code_mode_schemas.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/code_mode_schemas.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-clients/tests/transport_failures.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/transport_failures.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/builtin_catalog_parity.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/builtin_catalog_parity.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/run_capacity_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/run_capacity_live.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/lib/sessions/run-sections.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/sessions/run-sections.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/content_materialization.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/content_materialization.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/provider_streaming.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/provider_streaming.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/models/model-api-key.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/models/model-api-key.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/provider_failures.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/provider_failures.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/models/use-model-providers.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/models/use-model-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/lib/provider-readiness.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/provider-readiness.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-clients/tests/openai_endpoint_override.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-clients/tests/openai_endpoint_override.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/openai_completions_replay.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/openai_completions_replay.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/pages/ModelsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/ModelsPage.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/backend/src/routes/gateway.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/routes/gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "clients/typescript/test/workflow.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/clients/typescript/test/workflow.test.ts"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/session/session-config-editor.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-config-editor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "clients/python/tests/test_workflow.py",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/clients/python/tests/test_workflow.py"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/demo/compaction.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/demo/compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/llm-runtime/tests/support/tool_media.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/llm-runtime/tests/support/tool_media.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/backend/src/runtime-client.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/backend/src/runtime-client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "crates/cli/tests/resource_commands.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/cli/tests/resource_commands.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/code_workflow_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/code_workflow_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/sessions_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/sessions_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/support/live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/support/live.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/session/composer.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/composer.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/app-shell.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/app-shell.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/pages/SessionsPage.permissions.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/SessionsPage.permissions.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/subagents_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/subagents_live.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/session/composer.dictation.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/composer.dictation.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/session/session-config-skills.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/session-config-skills.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/pages/SessionsPage.tree.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/SessionsPage.tree.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/pages/EnvironmentsPage.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/pages/EnvironmentsPage.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "crates/temporal-runtime/tests/vfs_transfer_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/temporal-runtime/tests/vfs_transfer_live.rs"
+},
+{
+"term": "anthropic",
+"path": "crates/store-pg/tests/store_pg_live.rs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/crates/store-pg/tests/store_pg_live.rs"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/lib/sessions/transcript.test.ts",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/lib/sessions/transcript.test.ts"
+},
+{
+"term": "anthropic",
+"path": "platform/web/src/components/session/transcript-view.test.tsx",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/platform/web/src/components/session/transcript-view.test.tsx"
+},
+{
+"term": "ai-sdk",
+"path": "scripts/release/prepare-version.test.mjs",
+"url": "https://raw.githubusercontent.com/smartcomputer-ai/lightspeed/0f467dd1758da28eb6cf0fbd8d958de9b1aaa4d7/scripts/release/prepare-version.test.mjs"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T21:06:44Z"
+}

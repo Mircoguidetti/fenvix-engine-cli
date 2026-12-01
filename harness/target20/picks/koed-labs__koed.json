@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/koed-labs/koed/59fb82988f734188031bb805f547b143e09875b0/.github/workflows/ci.yml#L135 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/koed-labs/koed/59fb82988f734188031bb805f547b143e09875b0/.github/workflows/ci.yml#L195 step: pnpm test",
+     "https://raw.githubusercontent.com/koed-labs/koed/59fb82988f734188031bb805f547b143e09875b0/package.json#L92 test: pnpm --filter @koed-labs/server build && node --test scripts/*.test.mjs && pnpm -r --workspace-concurrency=1 test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "KOED_OAUTH_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "MEMORY_ANSWER_TASK_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "MEMORY_ANSWER_TEAM_AUTHORITY_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "KOED_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "KOED_CI_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "PG_DUMP_BIN": ".github/scripts/pg-dump-service.sh",
+    "PG_RESTORE_BIN": ".github/scripts/pg-restore-service.sh",
+    "KOED_OAUTH_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "MEMORY_ANSWER_TASK_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "MEMORY_ANSWER_TEAM_AUTHORITY_TEST_DATABASE_URL": "postgres://koed:koed@127.0.0.1:5432/koed",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "KOED_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/koed-labs/koed/59fb82988f734188031bb805f547b143e09875b0/package.json#L92",
+  "",
+  ""
+ ]
+}

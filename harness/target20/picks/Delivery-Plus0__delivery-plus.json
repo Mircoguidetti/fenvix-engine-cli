@@ -1,0 +1,93 @@
+{
+ "workflow_file": "migration-verification.yml",
+ "workflow_path": ".github/workflows/migration-verification.yml",
+ "test_workflow_file": ".github/workflows/migration-verification.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Fresh\\-database\\ TypeORM\\ migrations\\ \\(all\\ PostgreSQL\\ services\\)",
+  "Payment\\ idempotency\\ SQL\\ upgrade\\ \\(legacy\\ schema\\ \\->\\ current\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fresh-database",
+   "name": "Fresh-database TypeORM migrations (all PostgreSQL services)",
+   "postgres": "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/.github/workflows/migration-verification.yml#L64 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/.github/workflows/migration-verification.yml#L227 step: npm test --workspace=services/user-service -- --runInBand",
+     "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/services/user-service/package.json#L10 test: jest --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace=services/user-service -- --runInBand",
+   "step_env": {
+    "PGPASSWORD": "postgres",
+    "USER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/user_service_repository_test"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "USER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/user_service_repository_test",
+    "ORDER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/order_service_repository_test",
+    "AUDIT_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/audit_service_repository_test",
+    "DRIVER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/driver_service_repository_test",
+    "RESTAURANT_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/restaurant_service_repository_test",
+    "AUTH_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/auth_service_session_test"
+   },
+   "regex": "Fresh\\-database\\ TypeORM\\ migrations\\ \\(all\\ PostgreSQL\\ services\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "payment-upgrade-scenario",
+   "name": "Payment idempotency SQL upgrade (legacy schema -> current)",
+   "postgres": "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/.github/workflows/migration-verification.yml#L64 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/.github/workflows/migration-verification.yml#L345 step: npm test --workspace=services/payment-service",
+     "https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/services/payment-service/package.json#L10 test: jest --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace=services/payment-service",
+   "step_env": {
+    "PAYMENT_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/payment_service_upgrade_test"
+   },
+   "env": {
+    "PAYMENT_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/payment_service_upgrade_test"
+   },
+   "regex": "Payment\\ idempotency\\ SQL\\ upgrade\\ \\(legacy\\ schema\\ \\->\\ current\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Delivery-Plus0/delivery-plus/945fff673b99ba68505c2bd11e3f4e1b520eb7ba/services/user-service/package.json#L10",
+  "",
+  ""
+ ]
+}

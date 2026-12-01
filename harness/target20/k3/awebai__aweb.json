@@ -1,0 +1,90 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+filename%3Alibrary-ci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [
+"packages/channel-core/test/activity_summary.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"scripts/vm-gate/tests/test_release.py",
+"server/tests/test_team_deployment_egress_policy.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aawebai%2Faweb+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/channel-core/test/activity_summary.test.ts",
+"url": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/packages/channel-core/test/activity_summary.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/vm-gate/tests/test_release.py",
+"url": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/scripts/vm-gate/tests/test_release.py"
+},
+{
+"term": "anthropic",
+"path": "server/tests/test_team_deployment_egress_policy.py",
+"url": "https://raw.githubusercontent.com/awebai/aweb/8a93651be7d3629b3710ce6eb4e7646a0d757422/server/tests/test_team_deployment_egress_policy.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T21:24:10Z"
+}

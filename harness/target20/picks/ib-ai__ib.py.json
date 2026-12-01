@@ -1,0 +1,61 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ib-ai/ib.py/08b8745292f6047d7f72858d72427605dc6df292/.github/workflows/tests.yml#L10 services.test-db.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ib-ai/ib.py/08b8745292f6047d7f72858d72427605dc6df292/.github/workflows/tests.yml#L47 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v",
+   "step_env": {
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "test_user",
+    "TEST_DB_NAME": "test_ib_py",
+    "TEST_DB_PASSWORD": "test_password"
+   },
+   "env": {
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "test_user",
+    "TEST_DB_NAME": "test_ib_py",
+    "TEST_DB_PASSWORD": "test_password"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ib-ai/ib.py/08b8745292f6047d7f72858d72427605dc6df292/.github/workflows/tests.yml#L47",
+  "https://raw.githubusercontent.com/ib-ai/ib.py/08b8745292f6047d7f72858d72427605dc6df292/pyproject.toml",
+  "config without -n"
+ ]
+}

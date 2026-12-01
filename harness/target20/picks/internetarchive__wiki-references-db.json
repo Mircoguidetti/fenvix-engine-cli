@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/internetarchive/wiki-references-db/92cbacc230fffc94af3a98a411991e034ccc5efb/.github/workflows/ci.yml#L10 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/internetarchive/wiki-references-db/92cbacc230fffc94af3a98a411991e034ccc5efb/.github/workflows/ci.yml#L68 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q",
+   "step_env": {
+    "WCD_TEST_DATABASE_URL": "postgresql://wcd:wcd@127.0.0.1:5432/wcd_test",
+    "REVISIONCHEST_BIN": "${{ github.workspace }}/bin/RevisionChest"
+   },
+   "env": {
+    "WCD_TEST_DATABASE_URL": "postgresql://wcd:wcd@127.0.0.1:5432/wcd_test",
+    "REVISIONCHEST_BIN": "${{ github.workspace }}/bin/RevisionChest"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/internetarchive/wiki-references-db/92cbacc230fffc94af3a98a411991e034ccc5efb/.github/workflows/ci.yml#L68",
+  "https://raw.githubusercontent.com/internetarchive/wiki-references-db/92cbacc230fffc94af3a98a411991e034ccc5efb/pyproject.toml",
+  "config without -n"
+ ]
+}

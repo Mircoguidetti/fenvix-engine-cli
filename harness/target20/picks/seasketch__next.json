@@ -1,0 +1,53 @@
+{
+ "workflow_file": "unit-tests.yml",
+ "workflow_path": ".github/workflows/unit-tests.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ GraphQL\\ API\\ Server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": "Test GraphQL API Server",
+   "postgres": "https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/.github/workflows/unit-tests.yml#L18 services.postgres.image underbluewaters/postgres-13-postgis-3.1:latest",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/.github/workflows/unit-tests.yml#L45 step: npx jest --ci --reporters=default --reporters=jest-junit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --ci --reporters=default --reporters=jest-junit",
+   "step_env": {
+    "TEST_DB": "postgres://postgres:password@localhost:5432/",
+    "SES_EMAIL_SOURCE": "do-not-reply@seasketch.org"
+   },
+   "env": {
+    "TEST_DB": "postgres://postgres:password@localhost:5432/",
+    "SES_EMAIL_SOURCE": "do-not-reply@seasketch.org"
+   },
+   "regex": "Test\\ GraphQL\\ API\\ Server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/.github/workflows/unit-tests.yml#L45",
+  "https://raw.githubusercontent.com/seasketch/next/c4257b3a9cc98a1a35404e7ab22a660ed4901cd5/packages/api/jest.config.js",
+  "config without a serial key"
+ ]
+}

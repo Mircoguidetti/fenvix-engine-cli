@@ -1,0 +1,78 @@
+{
+ "repo": "FightTheStroke/MirrorBuddy",
+ "jobs": [
+  {
+   "job_id": "smoke-tests",
+   "name": "Smoke Tests (BLOCKING)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "Smoke\\ Tests\\ \\(BLOCKING\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mobile-smoke",
+   "name": "Mobile Smoke (PR)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "Mobile\\ Smoke\\ \\(PR\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mobile-e2e",
+   "name": "Mobile E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "Mobile\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "security-e2e",
+   "name": "Security E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "Security\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "compliance-e2e",
+   "name": "Compliance E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FightTheStroke/MirrorBuddy/92c3299a8d83b0170e8ed8ef377f584bf5fbc59c/.github/workflows/ci.yml",
+   "regex": "Compliance\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

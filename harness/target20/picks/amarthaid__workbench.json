@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/amarthaid/workbench/09eedc1e30dbeedad38d39142c65183737f53890/.github/workflows/ci.yml#L29 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amarthaid/workbench/09eedc1e30dbeedad38d39142c65183737f53890/.github/workflows/ci.yml#L83 step: npm run test:docs",
+     "https://raw.githubusercontent.com/amarthaid/workbench/09eedc1e30dbeedad38d39142c65183737f53890/package.json#L13 test:docs: node --test docs/site/test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:docs",
+   "step_env": {},
+   "env": {
+    "ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/workbench_test",
+    "BRAND_TEST_PNG": "1",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/amarthaid/workbench/09eedc1e30dbeedad38d39142c65183737f53890/package.json#L13",
+  "",
+  ""
+ ]
+}

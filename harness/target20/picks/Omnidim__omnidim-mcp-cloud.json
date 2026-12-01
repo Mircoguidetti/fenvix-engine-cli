@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Omnidim/omnidim-mcp-cloud/ef29f51658d16ffe49bc932697d00b9aec054ccc/.github/workflows/ci.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Omnidim/omnidim-mcp-cloud/ef29f51658d16ffe49bc932697d00b9aec054ccc/.github/workflows/ci.yml#L48 step: pytest --cov=app --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --cov=app --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://omni:omni@localhost:5432/omni_mcp",
+    "PUBLIC_BASE_URL": "http://localhost:8000",
+    "DASHBOARD_BASE_URL": "http://localhost:3000",
+    "ODOO_INTERNAL_BASE_URL": "http://localhost:8069",
+    "ODOO_INTERNAL_SHARED_SECRET": "test-shared-secret",
+    "TOKEN_SIGNING_KEY": "ci-signing-key-padded-to-32-bytes!!"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy-staging.yml",
+   ".github/workflows/deploy-staging.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Omnidim/omnidim-mcp-cloud/ef29f51658d16ffe49bc932697d00b9aec054ccc/.github/workflows/ci.yml#L48",
+  "https://raw.githubusercontent.com/Omnidim/omnidim-mcp-cloud/ef29f51658d16ffe49bc932697d00b9aec054ccc/pyproject.toml",
+  "config without -n"
+ ]
+}

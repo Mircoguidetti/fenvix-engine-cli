@@ -1,0 +1,45 @@
+{
+ "workflow_file": "backend-cd.yaml",
+ "workflow_path": ".github/workflows/backend-cd.yaml",
+ "test_workflow_file": ".github/workflows/backend-ci.yaml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "Gate\\ \u00b7\\ the\\ full\\ backend\\ ship\\ gate\\ on\\ the\\ commit\\ being\\ released / Tests\\ \u00b7\\ pytest\\ with\\ 100%\\ branch\\ coverage\\ on\\ PostgreSQL\\ 16"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests \u00b7 pytest with 100% branch coverage on PostgreSQL 16",
+   "postgres": "https://raw.githubusercontent.com/somnio-projects/finance-google-a2ui/4aff06409cb361466776797469a85ecc38ed7e78/.github/workflows/backend-ci.yaml#L108 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/somnio-projects/finance-google-a2ui/4aff06409cb361466776797469a85ecc38ed7e78/.github/workflows/backend-ci.yaml#L138 step: uv run pytest --cov --cov-branch --cov-report=term-missing --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov --cov-branch --cov-report=term-missing --cov-report=xml",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://app:app@localhost:5432/finance"
+   },
+   "regex": "Gate\\ \u00b7\\ the\\ full\\ backend\\ ship\\ gate\\ on\\ the\\ commit\\ being\\ released / Tests\\ \u00b7\\ pytest\\ with\\ 100%\\ branch\\ coverage\\ on\\ PostgreSQL\\ 16",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/somnio-projects/finance-google-a2ui/4aff06409cb361466776797469a85ecc38ed7e78/.github/workflows/backend-ci.yaml#L138",
+  "https://raw.githubusercontent.com/somnio-projects/finance-google-a2ui/4aff06409cb361466776797469a85ecc38ed7e78/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

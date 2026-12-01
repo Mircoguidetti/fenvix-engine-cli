@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration",
+  "Self\\-host\\ smoke\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration",
+   "postgres": "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/.github/workflows/ci.yml#L329 services.postgres.image postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/.github/workflows/ci.yml step: npx vitest run --config tests/integration/vitest.config.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/integration-results.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --config tests/integration/vitest.config.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/integration-results.json\"",
+   "step_env": {
+    "INTEGRATION_DATABASE_URL": "postgresql://vulnradar:ci_integration_password@127.0.0.1:5432/vulnradar_integration"
+   },
+   "env": {
+    "INTEGRATION_DATABASE_URL": "postgresql://vulnradar:ci_integration_password@127.0.0.1:5432/vulnradar_integration",
+    "PGPASSWORD": "ci_integration_password"
+   },
+   "regex": "Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "selfhost",
+   "name": "Self-host smoke test",
+   "postgres": "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/.github/workflows/ci.yml#L329 services.postgres.image postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/.github/workflows/ci.yml step: npx vitest run tests/selfscan --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/selfscan-results.json\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run tests/selfscan --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/selfscan-results.json\"",
+   "step_env": {
+    "VULNRADAR_SELF_SCAN_URL": "http://localhost:3000",
+    "VULNRADAR_SELF_SCAN_BEHIND_TLS": "1"
+   },
+   "env": {
+    "VULNRADAR_SELF_SCAN_URL": "http://localhost:3000",
+    "VULNRADAR_SELF_SCAN_BEHIND_TLS": "1",
+    "VULNRADAR_ATTACK_URL": "http://localhost:3000"
+   },
+   "regex": "Self\\-host\\ smoke\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/tests/integration/vitest.config.ts#L46",
+  "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/tests/integration/vitest.config.ts#L46",
+  ""
+ ]
+}

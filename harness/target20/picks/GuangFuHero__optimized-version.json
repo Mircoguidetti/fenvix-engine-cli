@@ -1,0 +1,67 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GuangFuHero/optimized-version/17c2325c777a372acaae1128330542e1bfce99eb/.github/workflows/backend-tests.yml step: docker run -d --name postgres -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres disaster-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GuangFuHero/optimized-version/17c2325c777a372acaae1128330542e1bfce99eb/.github/workflows/backend-tests.yml#L120 step: uv run --no-sync python -m pytest tests -q -n 4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync python -m pytest tests -q -n 4",
+   "step_env": {
+    "ENV": "testing",
+    "PYTHONPATH": ".",
+    "TEST_DB_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/disaster_rescue_test",
+    "TEST_ADMIN_DB_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "TEST_REDIS_URL": "redis://localhost:6379/15"
+   },
+   "env": {
+    "ENV": "testing",
+    "PYTHONPATH": ".",
+    "TEST_DB_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/disaster_rescue_test",
+    "TEST_ADMIN_DB_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "TEST_REDIS_URL": "redis://localhost:6379/15"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/GuangFuHero/optimized-version/17c2325c777a372acaae1128330542e1bfce99eb/.github/workflows/backend-tests.yml#L120",
+  "",
+  ""
+ ]
+}

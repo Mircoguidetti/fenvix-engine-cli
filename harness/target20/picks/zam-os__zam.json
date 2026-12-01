@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/zam-os/zam/d1fcaaa1a391c7945f55c7808a6e68bd382706df/.github/workflows/ci.yml#L15 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zam-os/zam/d1fcaaa1a391c7945f55c7808a6e68bd382706df/.github/workflows/ci.yml#L59 step: npm run test",
+     "https://raw.githubusercontent.com/zam-os/zam/d1fcaaa1a391c7945f55c7808a6e68bd382706df/package.json#L45 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test",
+   "step_env": {
+    "POSTGRES_URL": "postgres://zam:zam_password@localhost:5432/zam_test"
+   },
+   "env": {
+    "POSTGRES_URL": "postgres://zam:zam_password@localhost:5432/zam_test"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/zam-os/zam/d1fcaaa1a391c7945f55c7808a6e68bd382706df/package.json#L45",
+  "https://raw.githubusercontent.com/zam-os/zam/d1fcaaa1a391c7945f55c7808a6e68bd382706df/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "actions-gcp.yaml",
+ "workflow_path": ".github/workflows/actions-gcp.yaml",
+ "test_workflow_file": ".github/workflows/actions-gcp.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/.github/workflows/actions-gcp.yaml#L28 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/.github/workflows/actions-gcp.yaml#L68 step: python -m pytest"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "cmd": "python -m pytest",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "HYPERKITTY_DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/lists_production_web",
+    "SECRET_KEY": "for-testing-only",
+    "REDIS_HOST": "localhost",
+    "CI": "true",
+    "OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "HYPERKITTY_DATABASE_URL": "postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/lists_production_web",
+    "SECRET_KEY": "for-testing-only",
+    "REDIS_HOST": "localhost",
+    "CI": "true",
+    "OPENROUTER_API_KEY": "${{ secrets.OPENROUTER_API_KEY }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/.github/workflows/actions-gcp.yaml#L68",
+  "https://raw.githubusercontent.com/boostorg/website-v2/e576d829c023b63686c9a6bf245d6d8162b1f762/pytest.ini",
+  "config without -n"
+ ]
+}

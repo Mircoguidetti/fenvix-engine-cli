@@ -1,0 +1,63 @@
+{
+ "workflow_file": "dashboard-auth.yml",
+ "workflow_path": ".github/workflows/dashboard-auth.yml",
+ "test_workflow_file": ".github/workflows/dashboard-auth.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LIT-Protocol/chipotle/3fe70ba23a73320f1c3d88292b36cb60192c3fa1/.github/workflows/dashboard-auth.yml#L36 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LIT-Protocol/chipotle/3fe70ba23a73320f1c3d88292b36cb60192c3fa1/.github/workflows/dashboard-auth.yml#L69 step: pnpm test",
+     "https://raw.githubusercontent.com/LIT-Protocol/chipotle/3fe70ba23a73320f1c3d88292b36cb60192c3fa1/lit-dashboard-auth/package.json#L8 test: pnpm build && node --test test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "AGENT_SCREENSHOTS": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "keychain-ci.yml",
+   ".github/workflows/keychain-ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LIT-Protocol/chipotle/3fe70ba23a73320f1c3d88292b36cb60192c3fa1/lit-dashboard-auth/package.json#L8",
+  "",
+  ""
+ ]
+}

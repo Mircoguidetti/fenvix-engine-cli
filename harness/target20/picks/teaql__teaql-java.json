@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build and Test",
+   "postgres": "https://raw.githubusercontent.com/teaql/teaql-java/5772274592029ba48850d5561be86565bcdd6920/.github/workflows/ci.yml#L15 services.postgres.image postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teaql/teaql-java/5772274592029ba48850d5561be86565bcdd6920/.github/workflows/ci.yml#L61 step: node --test .github/scripts/select-odc-snapshot.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test .github/scripts/select-odc-snapshot.test.cjs",
+   "step_env": {},
+   "env": {
+    "TEAQL_TEST_POSTGRES_JDBC_URL": "jdbc:postgresql://127.0.0.1:5432/teaql_rollup_279",
+    "TEAQL_TEST_POSTGRES_USER": "postgres",
+    "TEAQL_TEST_POSTGRES_PASSWORD": "teaql-example-ci-fixture-only"
+   },
+   "regex": "Build\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/teaql/teaql-java/5772274592029ba48850d5561be86565bcdd6920/.github/workflows/ci.yml#L61",
+  "",
+  ""
+ ]
+}

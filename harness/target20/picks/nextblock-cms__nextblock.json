@@ -1,0 +1,57 @@
+{
+ "workflow_file": "security.yml",
+ "workflow_path": ".github/workflows/security.yml",
+ "test_workflow_file": ".github/workflows/security.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ security\\ posture"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-posture",
+   "name": "Database security posture",
+   "postgres": "https://raw.githubusercontent.com/nextblock-cms/nextblock/fd7d1e30ebce93ec384f04967a10cf73393f2f29/.github/workflows/security.yml#L66 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nextblock-cms/nextblock/fd7d1e30ebce93ec384f04967a10cf73393f2f29/.github/workflows/security.yml#L77 step: npx vitest run tools/scripts/product-draft-publish.db.test.ts tools/scripts/migration-replay.db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run tools/scripts/product-draft-publish.db.test.ts tools/scripts/migration-replay.db.test.ts",
+   "step_env": {
+    "NEXTBLOCK_TEST_DB_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "env": {
+    "SUPABASE_PROJECT_ID": "nextblock-ci",
+    "NEXTBLOCK_TEST_DB_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "regex": "Database\\ security\\ posture",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nextblock-cms/nextblock/fd7d1e30ebce93ec384f04967a10cf73393f2f29/.github/workflows/security.yml#L77",
+  "https://raw.githubusercontent.com/nextblock-cms/nextblock/fd7d1e30ebce93ec384f04967a10cf73393f2f29/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

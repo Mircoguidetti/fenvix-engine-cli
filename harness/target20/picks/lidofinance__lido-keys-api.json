@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lidofinance/lido-keys-api/c509d9f48da69538a4bbd8b0c475e96eea63827e/.github/workflows/test.yml#L9 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lidofinance/lido-keys-api/c509d9f48da69538a4bbd8b0c475e96eea63827e/.github/workflows/test.yml#L37 step: yarn test",
+     "https://raw.githubusercontent.com/lidofinance/lido-keys-api/c509d9f48da69538a4bbd8b0c475e96eea63827e/package.json#L33 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {},
+   "env": {
+    "PROVIDERS_URLS": "${{ secrets.PROVIDERS_URLS }}",
+    "CL_API_URLS": "https://e2e-test.lido.fi,",
+    "CHAIN_ID": "${{ secrets.CHAIN_ID }}",
+    "DB_NAME": "node_operator_keys_service_db",
+    "DB_PORT": "5432",
+    "DB_HOST": "localhost",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/lidofinance/lido-keys-api/c509d9f48da69538a4bbd8b0c475e96eea63827e/package.json#L33",
+  "https://raw.githubusercontent.com/lidofinance/lido-keys-api/c509d9f48da69538a4bbd8b0c475e96eea63827e/jest.config.js",
+  "config without a serial key"
+ ]
+}

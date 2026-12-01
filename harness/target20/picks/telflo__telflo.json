@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/.github/workflows/ci.yml#L85 services.postgres.image postgres:18@sha256:9f4fd4aa918f52ae3d6f3b687f1de90d8f867cd4d520021545a9a50c120eae3b",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/.github/workflows/ci.yml#L147 step: npx vitest run --coverage --maxWorkers=1 --minWorkers=1 --shard=\"$SHARD/4\" --reporter=default --reporter=blob"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --coverage --maxWorkers=1 --minWorkers=1 --shard=\"$SHARD/4\" --reporter=default --reporter=blob",
+   "step_env": {},
+   "env": {
+    "TELFLO_DATABASE_URL": "postgresql://telflo_platform:ci-only-api-password@localhost:5432/telflo_platform",
+    "TELFLO_MIGRATION_DATABASE_URL": "postgresql://telflo_platform_owner:telflo-local@localhost:5432/telflo_platform",
+    "TELFLO_API_PORT": "8080",
+    "TELFLO_MAIL_TRANSPORT": "smtp",
+    "TELFLO_MAIL_FROM": "no-reply@telflo.local",
+    "TELFLO_SMTP_HOST": "localhost",
+    "TELFLO_SMTP_PORT": "1025",
+    "TELFLO_MAILPIT_API_URL": "http://localhost:8025",
+    "TELFLO_PUBLIC_WEB_URL": "http://localhost:3000",
+    "TELFLO_VERIFICATION_TOKEN_TTL_HOURS": "24",
+    "TELFLO_ACCESS_TOKEN_SECRET": "ci-only-access-token-secret-not-for-production",
+    "TELFLO_TEST_S3_ENDPOINT": "http://127.0.0.1:51240",
+    "TELFLO_TEST_S3_ACCESS_KEY_ID": "telflo-development-only-object-store-key",
+    "TELFLO_TEST_S3_SECRET_ACCESS_KEY": "telflo-development-only-object-store-secret-not-for-production",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "unit \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/telflo/telflo/49d46d5ad8d90b93b3a9ff3cd0a12f4c71ed4dc6/.github/workflows/ci.yml#L147",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "qc"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/c3g/freezeman/e625bb859b70135cfc1cf0f4ac3a6e5e7c74bf87/.github/workflows/backend.yml#L16 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/c3g/freezeman/e625bb859b70135cfc1cf0f4ac3a6e5e7c74bf87/.github/workflows/backend.yml#L63 step: pytest --exclude-warning-annotations"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --exclude-warning-annotations",
+   "step_env": {
+    "PG_DATABASE": "fms",
+    "PG_USER": "admin",
+    "PG_PASSWORD": "admin",
+    "PG_HOST": "localhost",
+    "PG_PORT": "5432",
+    "FMS_DEBUG": "False",
+    "PYTEST_RUN_PATH": "backend"
+   },
+   "env": {
+    "PG_DATABASE": "fms",
+    "PG_USER": "admin",
+    "PG_PASSWORD": "admin",
+    "PG_HOST": "localhost",
+    "PG_PORT": "5432",
+    "FMS_DEBUG": "False",
+    "PYTEST_RUN_PATH": "backend"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/c3g/freezeman/e625bb859b70135cfc1cf0f4ac3a6e5e7c74bf87/.github/workflows/backend.yml#L63",
+  "https://raw.githubusercontent.com/c3g/freezeman/e625bb859b70135cfc1cf0f4ac3a6e5e7c74bf87/backend/pytest.ini",
+  "config without -n"
+ ]
+}

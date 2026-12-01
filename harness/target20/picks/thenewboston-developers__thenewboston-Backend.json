@@ -1,0 +1,58 @@
+{
+ "workflow_file": "quality-assurance.yml",
+ "workflow_path": ".github/workflows/quality-assurance.yml",
+ "test_workflow_file": ".github/workflows/quality-assurance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ Assurance"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality-assurance",
+   "name": "Quality Assurance",
+   "postgres": "https://raw.githubusercontent.com/thenewboston-developers/thenewboston-Backend/e07eb417a0f14e9af613c2812e096aa0703c45b7/.github/workflows/quality-assurance.yml#L20 services.db.image postgres:16.2-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thenewboston-developers/thenewboston-Backend/e07eb417a0f14e9af613c2812e096aa0703c45b7/.github/workflows/quality-assurance.yml#L53 step: make test",
+     "https://raw.githubusercontent.com/thenewboston-developers/thenewboston-Backend/e07eb417a0f14e9af613c2812e096aa0703c45b7/Makefile#L99 make test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test",
+   "step_env": {
+    "THENEWBOSTON_SETTING_DATABASES": "{\"default\":{\"HOST\":\"db\"}}",
+    "THENEWBOSTON_SETTING_CHANNEL_LAYERS": "{\"default\":{\"CONFIG\":{\"hosts\":[[\"redis\", 6379]]}}}",
+    "THENEWBOSTON_SETTING_ORDER_PROCESSING_REDIS_URL": "redis://redis:6379"
+   },
+   "env": {
+    "THENEWBOSTON_SETTING_DATABASES": "{\"default\":{\"HOST\":\"db\"}}",
+    "THENEWBOSTON_SETTING_CHANNEL_LAYERS": "{\"default\":{\"CONFIG\":{\"hosts\":[[\"redis\", 6379]]}}}",
+    "THENEWBOSTON_SETTING_ORDER_PROCESSING_REDIS_URL": "redis://redis:6379"
+   },
+   "regex": "Quality\\ Assurance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/thenewboston-developers/thenewboston-Backend/e07eb417a0f14e9af613c2812e096aa0703c45b7/Makefile#L99",
+  "https://raw.githubusercontent.com/thenewboston-developers/thenewboston-Backend/e07eb417a0f14e9af613c2812e096aa0703c45b7/pyproject.toml",
+  "config without -n"
+ ]
+}

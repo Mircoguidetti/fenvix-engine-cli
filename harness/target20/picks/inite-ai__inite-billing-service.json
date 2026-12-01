@@ -1,0 +1,60 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / build\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/inite-ai/inite-billing-service/fd264da63405b360445f0f834e2bda349917c48a/.github/workflows/ci.yml#L26 services.postgres.image pgvector/pgvector:pg15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inite-ai/inite-billing-service/fd264da63405b360445f0f834e2bda349917c48a/.github/workflows/ci.yml#L87 step: npm run test:ci -- --coverage",
+     "https://raw.githubusercontent.com/inite-ai/inite-billing-service/fd264da63405b360445f0f834e2bda349917c48a/package.json#L39 test:ci: jest --forceExit --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:ci -- --coverage",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/inite_billing_test?schema=billing",
+    "REDIS_URL": "redis://localhost:6381",
+    "JWT_SECRET": "test-jwt-secret",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/inite_billing_test?schema=billing",
+    "REDIS_URL": "redis://localhost:6381",
+    "JWT_SECRET": "test-jwt-secret",
+    "NODE_ENV": "test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/inite_billing_test?schema=billing",
+    "TEST_REDIS_URL": "redis://localhost:6381"
+   },
+   "regex": "tests / build\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/inite-ai/inite-billing-service/fd264da63405b360445f0f834e2bda349917c48a/package.json#L39",
+  "",
+  ""
+ ]
+}

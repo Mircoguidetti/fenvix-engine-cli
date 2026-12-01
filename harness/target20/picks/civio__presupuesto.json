@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/civio/presupuesto/83e74ae835c3c62387db3afc2994ae335cb7ae49/.github/workflows/ci.yml#L29 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/civio/presupuesto/83e74ae835c3c62387db3afc2994ae335cb7ae49/.github/workflows/ci.yml#L67 step: pytest tests/app"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/app",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "LOCAL_SETTINGS": "tests/env.py"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/civio/presupuesto/83e74ae835c3c62387db3afc2994ae335cb7ae49/.github/workflows/ci.yml#L67",
+  "",
+  ""
+ ]
+}

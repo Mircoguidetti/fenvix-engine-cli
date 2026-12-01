@@ -1,0 +1,30 @@
+{
+ "repo": "metio/pasejo",
+ "jobs": [
+  {
+   "job_id": "windows-e2e",
+   "name": "Windows end-to-end ${{ matrix.target }}",
+   "file": ".github/workflows/verify.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/metio/pasejo/471e20ae1f3dd0db4ca8a87b4d0bc18e1ff54b71/.github/workflows/verify.yml",
+   "regex": "Windows\\ end\\-to\\-end\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "web-extension-e2e",
+   "name": "Web extension e2e",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/metio/pasejo/471e20ae1f3dd0db4ca8a87b4d0bc18e1ff54b71/.github/workflows/verify.yml",
+   "regex": "Web\\ extension\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

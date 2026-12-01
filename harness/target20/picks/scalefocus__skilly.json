@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/scalefocus/skilly/b86f16504c847d6bd71d3143299f5da62ca1dea8/.github/workflows/ci.yml#L59 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/scalefocus/skilly/b86f16504c847d6bd71d3143299f5da62ca1dea8/.github/workflows/ci.yml#L94 step: node --test packages/worker/dist/integration/publishFlow.test.js packages/worker/dist/integration/searchIndex.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test packages/worker/dist/integration/publishFlow.test.js packages/worker/dist/integration/searchIndex.test.js",
+   "step_env": {},
+   "env": {
+    "SKILLY_DB_E2E": "1",
+    "DATABASE_URL": "postgres://skilly:test@127.0.0.1:5432/skilly",
+    "PGPASSWORD": "test"
+   },
+   "regex": "db\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/scalefocus/skilly/b86f16504c847d6bd71d3143299f5da62ca1dea8/.github/workflows/ci.yml#L94",
+  "",
+  ""
+ ]
+}

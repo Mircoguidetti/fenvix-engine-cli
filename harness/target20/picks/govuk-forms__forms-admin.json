@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build_and_test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build_and_test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/govuk-forms/forms-admin/95ae1f85a598d3f8280179b415697496bc997871/.github/workflows/test.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/govuk-forms/forms-admin/95ae1f85a598d3f8280179b415697496bc997871/.github/workflows/test.yml#L62 step: npm test",
+     "https://raw.githubusercontent.com/govuk-forms/forms-admin/95ae1f85a598d3f8280179b415697496bc997871/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/forms_admin_test"
+   },
+   "regex": "build_and_test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/govuk-forms/forms-admin/95ae1f85a598d3f8280179b415697496bc997871/package.json#L16",
+  "https://raw.githubusercontent.com/govuk-forms/forms-admin/95ae1f85a598d3f8280179b415697496bc997871/vite.config.js",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "main-pipeline.yml",
+ "workflow_path": ".github/workflows/main-pipeline.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test\\-backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ukma-cs-ssdm-2025/rate-ukma/20528ba2f319f01fda5a75b36dc22c0da573060f/.github/workflows/test.yml#L167 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ukma-cs-ssdm-2025/rate-ukma/20528ba2f319f01fda5a75b36dc22c0da573060f/.github/workflows/test.yml#L203 step: uv run pytest --cov=. --cov-report=html --cov-report=xml --junitxml=junit.xml --cov-report=term-missing:skip-covered"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov=. --cov-report=html --cov-report=xml --junitxml=junit.xml --cov-report=term-missing:skip-covered",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "test / test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "dev-pipeline.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ukma-cs-ssdm-2025/rate-ukma/20528ba2f319f01fda5a75b36dc22c0da573060f/.github/workflows/test.yml#L203",
+  "",
+  ""
+ ]
+}

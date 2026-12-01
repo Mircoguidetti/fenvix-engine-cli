@@ -1,0 +1,18 @@
+{
+ "repo": "NimbleBrainInc/nimblebrain",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "cli-e2e",
+   "name": "cli-e2e (${{ matrix.runner }})",
+   "file": ".github/workflows/cli-e2e.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/.github/workflows/cli-e2e.yml",
+   "regex": "cli\\-e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

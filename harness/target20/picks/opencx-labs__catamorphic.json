@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Container\\ sandboxes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "container",
+   "name": "Container sandboxes",
+   "postgres": "https://raw.githubusercontent.com/opencx-labs/catamorphic/bf6cc5444fcf809b8ce414472fb22211ea7abae3/.github/workflows/ci.yml#L435 step: docker run --detach --rm --name work-test-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opencx-labs/catamorphic/bf6cc5444fcf809b8ce414472fb22211ea7abae3/.github/workflows/ci.yml#L422 step: bun scripts/tool-runtime.ts vitest --tool-cwd packages/container --config ../../vitest.config.ts src/__tests__/sandbox-provider.container.test.ts src/__tests__/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun scripts/tool-runtime.ts vitest --tool-cwd packages/container --config ../../vitest.config.ts src/__tests__/sandbox-provider.container.test.ts src/__tests__/separate-commands.container.test.ts src/__tests__/prepared-deployments.container.test.ts",
+   "step_env": {
+    "WORK_TEST_CONTAINER": "1"
+   },
+   "env": {
+    "GVISOR_RELEASE": "20261102",
+    "WORK_TEST_CONTAINER": "1",
+    "DATABASE_URL": "postgresql://catamorphic:catamorphic@127.0.0.1:5432/catamorphic",
+    "WORK_TEST_REVIEW_CACHE": "${{ runner.temp }}/review-images"
+   },
+   "regex": "Container\\ sandboxes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/opencx-labs/catamorphic/bf6cc5444fcf809b8ce414472fb22211ea7abae3/.github/workflows/ci.yml#L422",
+  "https://raw.githubusercontent.com/opencx-labs/catamorphic/bf6cc5444fcf809b8ce414472fb22211ea7abae3/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

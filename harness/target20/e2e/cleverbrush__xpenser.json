@@ -1,0 +1,18 @@
+{
+ "repo": "cleverbrush/xpenser",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright e2e",
+   "file": ".github/workflows/pr-environments.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/playwright.config.ts",
+   "regex": "Playwright\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

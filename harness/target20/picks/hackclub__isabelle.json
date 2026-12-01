@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hackclub/isabelle/cca1134e22dc515bfe9d8669d561c9962c44aee6/.github/workflows/ci.yml#L14 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hackclub/isabelle/cca1134e22dc515bfe9d8669d561c9962c44aee6/.github/workflows/ci.yml#L56 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "SLACK_BOT_TOKEN": "xoxb-test",
+    "SLACK_SIGNING_SECRET": "test-signing-secret",
+    "SLACK_APPROVAL_CHANNEL": "C0TESTAPPROVAL",
+    "SLACK_SAD_CHANNEL": "C0TESTSAD",
+    "AIRTABLE_API_KEY": "unused",
+    "AIRTABLE_BASE_ID": "unused",
+    "EVENTS_RSVP_SECRET": "test-rsvp-secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hackclub/isabelle/cca1134e22dc515bfe9d8669d561c9962c44aee6/.github/workflows/ci.yml#L56",
+  "https://raw.githubusercontent.com/hackclub/isabelle/cca1134e22dc515bfe9d8669d561c9962c44aee6/pyproject.toml",
+  "config without -n"
+ ]
+}

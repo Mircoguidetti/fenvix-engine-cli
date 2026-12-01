@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/websideproject/nuxt-auto/58cf4bda2d2d208cd951ab2543dd93503043d998/.github/workflows/ci.yml#L76 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/websideproject/nuxt-auto/58cf4bda2d2d208cd951ab2543dd93503043d998/.github/workflows/ci.yml#L109 step: bun run test",
+     "https://raw.githubusercontent.com/websideproject/nuxt-auto/58cf4bda2d2d208cd951ab2543dd93503043d998/package.json#L23 test: turbo run test",
+     "https://raw.githubusercontent.com/websideproject/nuxt-auto/58cf4bda2d2d208cd951ab2543dd93503043d998/packages/module-template/package.json#L35 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test",
+   "step_env": {},
+   "env": {
+    "AUTOAPI_TEST_PG_URL": "postgres://postgres:test@127.0.0.1:5432/autoapi",
+    "AUTOAPI_TEST_MYSQL_URL": "mysql://root:test@127.0.0.1:3306/autoapi",
+    "AUTOAPI_TEST_PLANETSCALE_URL": "http://root:test@127.0.0.1:3900",
+    "AUTOAPI_TEST_REQUIRE_ENGINES": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/websideproject/nuxt-auto/58cf4bda2d2d208cd951ab2543dd93503043d998/packages/module-template/package.json#L35",
+  "",
+  ""
+ ]
+}

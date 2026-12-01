@@ -1,0 +1,1886 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+filename%3Achange-quality.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1000,
+"n_paths": 1000,
+"test_paths": [
+"packages/api/src/endpoints/openai/sol.spec.ts",
+"packages/api/src/endpoints/openai/cyber.spec.ts",
+"packages/api/src/agents/openai/handlers.spec.ts",
+"packages/api/src/endpoints/openai/sol-luna.spec.ts",
+"packages/api/src/agents/openai/results.spec.ts",
+"packages/api/src/endpoints/openai/initialize.spec.ts",
+"packages/api/src/agents/openai/toolCalls.spec.ts",
+"packages/api/src/endpoints/openai/requests.spec.ts",
+"packages/api/src/agents/openai/toolCalls.graph.spec.ts",
+"packages/api/src/endpoints/openai/transport.spec.ts",
+"packages/api/src/endpoints/openai/config.backward-compat.spec.ts",
+"packages/api/src/endpoints/openai/config.google.spec.ts",
+"packages/api/src/endpoints/openai/config.anthropic.spec.ts",
+"packages/api/src/agents/openai/service.spec.ts",
+"packages/api/src/endpoints/openai/llm.spec.ts",
+"packages/api/src/endpoints/openai/config.spec.ts",
+"e2e/specs/keys.spec.ts",
+"e2e/specs/popup.spec.ts",
+"client/src/utils/endpoints.spec.ts",
+"packages/api/src/utils/url.spec.ts",
+"packages/api/src/app/params.spec.ts",
+"packages/api/src/mcp/status.spec.ts",
+"packages/api/src/agents/run.spec.ts",
+"packages/api/src/agents/pin.spec.ts",
+"packages/api/src/files/audio.spec.ts",
+"packages/api/src/utils/azure.spec.ts",
+"packages/api/src/agents/input.spec.ts",
+"packages/api/src/agents/specs.spec.ts",
+"packages/api/src/utils/parity.spec.ts",
+"packages/api/src/agents/cache.spec.ts",
+"packages/data-provider/src/sol.spec.ts",
+"client/src/hooks/Input/mentions.spec.ts",
+"packages/api/src/agents/toggles.spec.ts",
+"packages/api/src/app/references.spec.ts",
+"packages/data-provider/src/cyber.spec.ts",
+"packages/api/src/agents/inference.spec.ts",
+"packages/data-provider/specs/utils.spec.ts",
+"packages/api/src/files/upload/routing.spec.ts",
+"packages/data-schemas/src/methods/key.spec.ts",
+"packages/api/src/code/remoteWorkspace.spec.ts",
+"packages/api/src/endpoints/custom/search.spec.ts",
+"packages/client/src/icons/provider/Icon.spec.tsx",
+"packages/data-schemas/src/app/derive.spec.ts",
+"packages/api/src/endpoints/config/service.spec.ts",
+"packages/api/src/memory/config.spec.ts",
+"api/server/services/Config/loadDefaultModels.spec.js",
+"api/server/services/Endpoints/agents/addedConvo.spec.js",
+"packages/api/src/assistants/protection.spec.ts",
+"e2e/specs/mock/scenarios/steer-author-header.spec.ts",
+"client/src/components/Endpoints/MessageEndpointIcon.spec.tsx",
+"api/server/services/Files/Audio/getCustomConfigSpeech.spec.js",
+"api/server/middleware/specs.spec.js",
+"packages/api/src/endpoints/models.spec.ts",
+"api/server/utils/import/importBatchBuilder.spec.js",
+"api/server/services/Runs/StreamRunManager.spec.js",
+"packages/api/src/utils/env.spec.ts",
+"packages/api/src/app/overrides.spec.ts",
+"packages/api/src/agents/reads.spec.ts",
+"packages/api/src/code/inheritance.spec.ts",
+"packages/data-provider/specs/config-schemas.spec.ts",
+"packages/data-schemas/src/methods/config.spec.ts",
+"e2e/specs/mock/scenarios/clickhouse-table.spec.ts",
+"packages/api/src/agents/authority/run.spec.ts",
+"packages/api/src/agents/background.spec.ts",
+"packages/api/src/agents/responses/pause.spec.ts",
+"client/src/components/Share/Message.wakeup.spec.tsx",
+"packages/client/src/theme/utils/applyTheme.spec.ts",
+"packages/data-provider/specs/bedrock.spec.ts",
+"packages/api/src/agents/hitl/inspection.spec.ts",
+"client/src/hooks/useKeyboardShortcuts.spec.tsx",
+"packages/api/src/agents/responses/clientTools.sdk.spec.ts",
+"packages/api/src/admin/config.keyed.integration.spec.ts",
+"packages/api/src/agents/subagentCompletionWakeup.spec.ts",
+"packages/api/src/agents/openai/toolCalls.contract.spec.ts",
+"packages/data-schemas/src/app/resolution.layers.spec.ts",
+"client/src/components/Endpoints/Settings/__tests__/OpenAI.spec.tsx",
+"api/server/controllers/agents/__tests__/v1.spec.js",
+"api/server/middleware/__tests__/validateModel.spec.js",
+"client/src/utils/__tests__/getModelSpecIconURL.test.ts",
+"client/src/hooks/Input/__tests__/useSelectMention.spec.ts",
+"api/server/services/__tests__/toolCapabilityGates.spec.js",
+"packages/api/src/agents/activityLabels/__tests__/host.spec.ts",
+"client/src/Providers/__tests__/MessagePartsHostContext.spec.tsx",
+"packages/chat/src/components/icons/__tests__/MessageIcon.host.spec.tsx",
+"api/server/controllers/agents/__tests__/v1.duplicate-actions.spec.js",
+"api/server/routes/files/files.agents.test.js",
+"client/src/hooks/Agents/__tests__/specs.spec.tsx",
+"packages/api/src/agents/__tests__/load.spec.ts",
+"api/server/routes/accessPermissions.test.js",
+"packages/api/src/mcp/__tests__/parsers.test.ts",
+"client/src/components/SidePanel/Agents/__tests__/AgentAvatar.spec.tsx",
+"api/server/routes/__tests__/messages-retention.spec.js",
+"packages/api/src/agents/__tests__/added.spec.ts",
+"client/src/components/Nav/SettingsTabs/ProviderKeys/__tests__/ProviderKeyRow.spec.tsx",
+"client/src/hooks/Input/__tests__/useAttachItems.spec.tsx",
+"client/src/hooks/Conversations/__tests__/useReplyWatcher.spec.tsx",
+"packages/chat/src/react/messages/__tests__/equal.spec.ts",
+"api/server/controllers/agents/__tests__/outputBudget.integration.spec.js",
+"packages/api/src/mcp/__tests__/MCPManager.test.ts",
+"client/src/components/Chat/Menus/Presets/__tests__/PresetItems.spec.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=8",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=9",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+openai&per_page=100&page=10"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 383,
+"n_paths": 383,
+"test_paths": [
+"packages/api/src/app/service.spec.ts",
+"packages/api/src/endpoints/openai/config.anthropic.spec.ts",
+"packages/api/src/endpoints/anthropic/vertex.spec.ts",
+"packages/api/src/endpoints/anthropic/initialize.spec.ts",
+"packages/api/src/endpoints/anthropic/llm.spec.ts",
+"e2e/specs/real/usage.spec.ts",
+"packages/api/src/app/params.spec.ts",
+"packages/api/src/app/report.spec.ts",
+"packages/api/src/tools/clamp.spec.ts",
+"packages/api/src/utils/headers.spec.ts",
+"packages/api/src/agents/sender.spec.ts",
+"packages/api/src/agents/refusal.spec.ts",
+"client/src/hooks/Input/mentions.spec.ts",
+"packages/api/src/utils/tokens.spec.ts",
+"api/server/utils/import/defaults.spec.js",
+"e2e/specs/real/agent-handoff-mcp.spec.ts",
+"api/server/services/Config/catalog.spec.js",
+"packages/data-provider/specs/fable.spec.ts",
+"packages/api/src/endpoints/pricing.spec.ts",
+"packages/data-provider/specs/mythos.spec.ts",
+"packages/api/src/files/encode/image.spec.ts",
+"packages/data-provider/specs/models.spec.ts",
+"packages/data-schemas/src/app/derive.spec.ts",
+"client/src/utils/agentModelSelection.spec.ts",
+"packages/data-provider/src/reasoning.spec.ts",
+"e2e/specs/real/tool-intents.spec.ts",
+"e2e/specs/real/subagent-results.spec.ts",
+"packages/data-schemas/src/methods/key.spec.ts",
+"packages/api/src/app/allowlist.spec.ts",
+"packages/data-provider/specs/providers.spec.ts",
+"packages/data-schemas/src/utils/fields.spec.ts",
+"api/server/controllers/ModelController.spec.js",
+"api/app/clients/prompts/formatMessages.spec.js",
+"packages/api/src/agents/inference.spec.ts",
+"packages/data-schemas/src/methods/cyber.spec.ts",
+"packages/api/src/prompts/artifacts/index.spec.ts",
+"packages/data-provider/specs/models-query.spec.ts",
+"packages/api/src/endpoints/custom/config.spec.ts",
+"packages/api/src/files/encode/audio.spec.ts",
+"packages/api/src/endpoints/config/defaults.spec.ts",
+"packages/client/src/icons/provider/Avatar.spec.tsx",
+"packages/api/src/endpoints/config/providers.spec.ts",
+"packages/client/src/icons/provider/registry.spec.ts",
+"packages/api/src/files/encode/video.spec.ts",
+"e2e/specs/mock/scenarios/cache-ttl-pricing.spec.ts",
+"api/server/services/Config/loadDefaultModels.spec.js",
+"packages/data-provider/src/types/runs.spec.ts",
+"packages/api/src/endpoints/custom/providers.spec.ts",
+"api/server/services/Config/loadAsyncEndpoints.spec.js",
+"api/server/services/Config/loadDefaultEConfig.spec.js",
+"e2e/specs/mock/scenarios/provider-brand-tokens.spec.ts",
+"packages/api/src/app/AppService.spec.ts",
+"packages/client/src/icons/provider/Icon.spec.tsx",
+"packages/api/src/endpoints/config/service.spec.ts",
+"packages/api/src/endpoints/config/models.spec.ts",
+"packages/api/src/files/validation.spec.ts",
+"packages/api/src/files/filter.spec.ts",
+"packages/api/src/agents/input.spec.ts",
+"packages/api/src/admin/catalog.spec.ts",
+"client/src/components/Nav/SettingsTabs/ProviderKeys/utils.spec.ts",
+"packages/data-provider/specs/parsers.spec.ts",
+"packages/api/src/endpoints/custom/initialize.spec.ts",
+"api/server/middleware/buildEndpointOption.spec.js",
+"packages/api/src/middleware/sanitize.spec.ts",
+"packages/api/src/admin/config.integration.spec.ts",
+"packages/data-provider/src/parameterSettings.spec.ts",
+"packages/api/src/app/rebinding.spec.ts",
+"packages/api/src/endpoints/models.spec.ts",
+"packages/api/src/admin/config.store.spec.ts",
+"packages/data-schemas/src/app/service.spec.ts",
+"packages/api/src/endpoints/bedrock/initialize.spec.ts",
+"packages/data-provider/specs/utils.spec.ts",
+"packages/api/src/files/encode/bedrock.spec.ts",
+"api/server/utils/import/fork.spec.js",
+"packages/client/src/theme/themes/highContrast.spec.ts",
+"packages/data-provider/specs/bedrock.spec.ts",
+"packages/data-schemas/src/app/mutations.spec.ts",
+"packages/api/src/endpoints/config/endpoints.spec.ts",
+"packages/data-schemas/src/methods/config.spec.ts",
+"packages/data-schemas/src/app/resolution.spec.ts",
+"packages/api/src/admin/secrets.integration.spec.ts",
+"packages/api/src/shared-links/protection.spec.ts",
+"packages/data-schemas/misc/documentdb/compat.documentdb.spec.ts",
+"e2e/specs/mock/agents.spec.ts",
+"e2e/specs/mock/scenarios/mcp-images.spec.ts",
+"client/src/components/Endpoints/Settings/__tests__/Anthropic.spec.tsx",
+"client/src/utils/__tests__/buildDefaultConvo.test.ts",
+"client/src/utils/__tests__/getModelSpecIconURL.test.ts",
+"packages/chat/src/core/errors/__tests__/endpoint.spec.ts",
+"client/src/hooks/Input/__tests__/useSelectMention.spec.ts",
+"client/src/hooks/Endpoint/__tests__/useProviderIcon.spec.ts",
+"client/src/components/Conversations/__tests__/facets.spec.ts",
+"client/src/components/Endpoints/__tests__/ConvoIcon.test.tsx",
+"packages/api/src/agents/activityLabels/__tests__/host.spec.ts",
+"api/server/controllers/agents/__tests__/usageEvents.live.spec.js",
+"api/server/routes/admin/config.test.js",
+"client/src/components/Nav/Favorites/tests/FavoriteItem.providerIcon.spec.tsx",
+"packages/chat/src/components/__tests__/ColumnHeader.spec.tsx",
+"packages/api/src/agents/__tests__/added.spec.ts",
+"packages/api/src/agents/__tests__/memory.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+anthropic&per_page=100&page=4"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 196,
+"n_paths": 196,
+"test_paths": [
+"packages/data-provider/src/langchain.spec.ts",
+"packages/api/src/mcp/status.spec.ts",
+"packages/api/src/tools/schema.spec.ts",
+"packages/api/src/mcp/description.spec.ts",
+"e2e/specs/mock/scenarios/mcp-images.spec.ts",
+"e2e/specs/mock/bedrock-descriptions.spec.ts",
+"packages/api/src/agents/remoteSdk/wire.spec.ts",
+"api/app/clients/prompts/formatMessages.spec.js",
+"packages/api/src/agents/errors.spec.ts",
+"packages/api/src/agents/remoteSdk/builder.spec.ts",
+"api/app/clients/tools/structured/specs/AzureAISearch.spec.js",
+"packages/api/src/agents/history.spec.ts",
+"api/app/clients/tools/structured/specs/StableDiffusion.spec.js",
+"packages/api/src/files/encode/bedrock.spec.ts",
+"packages/api/src/agents/toolTelemetry.spec.ts",
+"packages/api/src/agents/checkpoints/subagent.integration.spec.ts",
+"packages/api/src/agents/validationFeedback.spec.ts",
+"packages/api/src/agents/hitl/edits.spec.ts",
+"packages/api/src/protection/private/admission.spec.ts",
+"packages/api/src/agents/fading.spec.ts",
+"e2e/specs/mock/model-replay.spec.ts",
+"packages/api/src/agents/ptc.spec.ts",
+"packages/api/src/agents/checkpoints/saver.spec.ts",
+"packages/api/src/agents/cache.spec.ts",
+"packages/api/src/agents/sdk.spec.ts",
+"packages/api/src/agents/files/handlers.spec.ts",
+"packages/api/src/agents/remoteSdk/model.spec.ts",
+"e2e/specs/mock/scenarios/gateway-errors.spec.ts",
+"packages/api/src/agents/run.spec.ts",
+"packages/api/src/files/encode/recipients.spec.ts",
+"packages/api/src/agents/files/runtime.spec.ts",
+"api/server/services/MCP.spec.js",
+"packages/api/src/utils/content.spec.ts",
+"packages/api/src/agents/client.spec.ts",
+"packages/api/src/agents/memoryTracing.spec.ts",
+"packages/api/src/agents/memory.spec.ts",
+"packages/api/src/agents/truncation.spec.ts",
+"packages/api/src/agents/context.spec.ts",
+"packages/api/src/endpoints/openai/sol.spec.ts",
+"packages/api/src/agents/profile.spec.ts",
+"packages/api/src/agents/authority/run.spec.ts",
+"packages/api/src/code/command.spec.ts",
+"packages/api/src/protection/adapters/messages.spec.ts",
+"packages/api/src/agents/usage.spec.ts",
+"packages/api/src/agents/remoteSdk/files.spec.ts",
+"packages/api/src/agents/checkpoints/actor.integration.spec.ts",
+"packages/api/src/endpoints/openai/cyber.spec.ts",
+"packages/api/src/endpoints/openai/sol-luna.spec.ts",
+"packages/api/src/agents/remoteSdk/admission.spec.ts",
+"packages/api/src/agents/responses/preflight.spec.ts",
+"packages/api/src/agents/checkpointer.integration.spec.ts",
+"packages/api/src/protection/assistant.spec.ts",
+"packages/api/src/agents/handoffPromptKeyCompatibility.spec.ts",
+"packages/api/src/agents/remoteSdk/bridge.spec.ts",
+"packages/api/src/agents/openai/service.spec.ts",
+"packages/api/src/tools/definitions.spec.ts",
+"packages/api/src/agents/openai/toolCalls.graph.spec.ts",
+"packages/api/src/agents/responses/pause.spec.ts",
+"packages/api/src/agents/hitl/answers.spec.ts",
+"packages/api/src/agents/hooks/runtime.spec.ts",
+"packages/api/src/endpoints/google/signatures.spec.ts",
+"packages/api/src/agents/checkpointer.replica.integration.spec.ts",
+"packages/api/src/agents/triggers/bindingResolver.spec.ts",
+"packages/api/src/agents/handlers.shutdown.spec.ts",
+"packages/api/src/agents/responses/clientTools.sdk.spec.ts",
+"packages/api/src/agents/failures/terminal.spec.ts",
+"packages/api/src/agents/responses/persistence.spec.ts",
+"packages/api/src/middleware/modelBoundContent.tools.spec.ts",
+"packages/api/src/agents/subagentThreads.spec.ts",
+"packages/data-schemas/src/config/parsers.spec.ts",
+"packages/api/src/schedules/authorization/approval.integration.spec.ts",
+"api/app/clients/tools/structured/specs/imageTools-agent.spec.js",
+"packages/api/src/endpoints/anthropic/llm.spec.ts",
+"packages/api/src/agents/responses/continuation.spec.ts",
+"packages/api/src/agents/responses/foreground.spec.ts",
+"packages/api/src/agents/handlers.background.spec.ts",
+"packages/api/src/agents/checkpoints/storage.integration.spec.ts",
+"packages/api/src/agents/hitl/modes.integration.spec.ts",
+"packages/api/src/schedules/authorization/receipt.spec.ts",
+"packages/api/src/schedules/barriers.integration.spec.ts",
+"packages/api/src/agents/subagentThreads.generation.spec.ts",
+"packages/api/src/agents/remoteSdk/recovery/runtime.cache_integration.spec.ts",
+"api/test/helpers/remotePolicy.js",
+"packages/api/src/utils/__tests__/tracing.test.ts",
+"packages/api/src/agents/__tests__/vision.test.ts",
+"api/server/services/start/__tests__/tools.spec.js",
+"packages/api/src/agents/__tests__/self-limits.test.ts",
+"packages/api/src/agents/__tests__/self-nesting.test.ts",
+"packages/chat/src/core/errors/__tests__/classify.spec.ts",
+"e2e/fixtures/subagent-history.test.cjs",
+"packages/chat/src/react/subagents/__tests__/outcome.spec.ts",
+"api/server/controllers/agents/__tests__/outputBudget.integration.spec.js",
+"packages/chat/src/core/errors/__tests__/attachments.spec.ts",
+"api/server/controllers/agents/__tests__/toolContext.spec.js",
+"api/server/controllers/agents/__tests__/usageEvents.live.spec.js",
+"packages/api/src/agents/__tests__/skills.test.ts",
+"client/src/components/Messages/Content/__tests__/Error.spec.tsx",
+"packages/api/src/agents/__tests__/run-attachedPause.test.ts",
+"packages/api/src/agents/steering/__tests__/tools.spec.ts",
+"api/server/controllers/agents/__tests__/hitlCheckpoint.e2e.spec.js"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+langchain&per_page=100&page=2"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALibreChat-AI%2FLibreChat+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/sol.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/sol.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/cyber.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/cyber.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/handlers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/handlers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/sol-luna.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/sol-luna.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/results.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/results.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/initialize.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/initialize.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/toolCalls.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/toolCalls.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/requests.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/requests.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/toolCalls.graph.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/toolCalls.graph.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/transport.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/transport.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/config.backward-compat.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/config.backward-compat.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/config.google.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/config.google.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/config.anthropic.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/config.anthropic.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/service.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/llm.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/llm.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/openai/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/openai/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/keys.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/keys.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/popup.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/popup.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/utils/endpoints.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/endpoints.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/utils/url.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/utils/url.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/params.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/params.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/status.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/status.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/run.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/run.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/pin.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/pin.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/audio.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/audio.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/utils/azure.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/utils/azure.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/input.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/input.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/specs.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/specs.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/utils/parity.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/utils/parity.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/cache.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/cache.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/src/sol.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/src/sol.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/mentions.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/mentions.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/toggles.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/toggles.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/references.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/references.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/src/cyber.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/src/cyber.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/inference.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/inference.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/utils.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/utils.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/upload/routing.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/upload/routing.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/key.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/key.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/code/remoteWorkspace.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/code/remoteWorkspace.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/custom/search.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/custom/search.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/client/src/icons/provider/Icon.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/client/src/icons/provider/Icon.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/derive.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/derive.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/config/service.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/config/service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/memory/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/memory/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Config/loadDefaultModels.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Config/loadDefaultModels.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/services/Endpoints/agents/addedConvo.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Endpoints/agents/addedConvo.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/assistants/protection.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/assistants/protection.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/steer-author-header.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/steer-author-header.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Endpoints/MessageEndpointIcon.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Endpoints/MessageEndpointIcon.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/services/Files/Audio/getCustomConfigSpeech.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Files/Audio/getCustomConfigSpeech.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/middleware/specs.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/middleware/specs.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/models.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/models.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/utils/import/importBatchBuilder.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/utils/import/importBatchBuilder.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/services/Runs/StreamRunManager.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Runs/StreamRunManager.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/utils/env.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/utils/env.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/overrides.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/overrides.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/reads.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/reads.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/code/inheritance.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/code/inheritance.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/config-schemas.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/config-schemas.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/clickhouse-table.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/clickhouse-table.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/authority/run.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/authority/run.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/background.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/background.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/responses/pause.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/responses/pause.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Share/Message.wakeup.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Share/Message.wakeup.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/client/src/theme/utils/applyTheme.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/client/src/theme/utils/applyTheme.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/bedrock.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/bedrock.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/hitl/inspection.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/hitl/inspection.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/useKeyboardShortcuts.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/useKeyboardShortcuts.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/responses/clientTools.sdk.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/responses/clientTools.sdk.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/config.keyed.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/config.keyed.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/subagentCompletionWakeup.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/subagentCompletionWakeup.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/openai/toolCalls.contract.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/openai/toolCalls.contract.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/resolution.layers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/resolution.layers.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Endpoints/Settings/__tests__/OpenAI.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Endpoints/Settings/__tests__/OpenAI.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/v1.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/v1.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/middleware/__tests__/validateModel.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/middleware/__tests__/validateModel.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/utils/__tests__/getModelSpecIconURL.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/__tests__/getModelSpecIconURL.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/__tests__/useSelectMention.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/__tests__/useSelectMention.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/__tests__/toolCapabilityGates.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/__tests__/toolCapabilityGates.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/activityLabels/__tests__/host.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/activityLabels/__tests__/host.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/Providers/__tests__/MessagePartsHostContext.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/Providers/__tests__/MessagePartsHostContext.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/icons/__tests__/MessageIcon.host.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/icons/__tests__/MessageIcon.host.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/v1.duplicate-actions.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/v1.duplicate-actions.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/routes/files/files.agents.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/files/files.agents.test.js"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Agents/__tests__/specs.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Agents/__tests__/specs.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/load.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/load.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/routes/accessPermissions.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/accessPermissions.test.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/__tests__/parsers.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/__tests__/parsers.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/SidePanel/Agents/__tests__/AgentAvatar.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/SidePanel/Agents/__tests__/AgentAvatar.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/routes/__tests__/messages-retention.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/__tests__/messages-retention.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/added.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/added.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Nav/SettingsTabs/ProviderKeys/__tests__/ProviderKeyRow.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Nav/SettingsTabs/ProviderKeys/__tests__/ProviderKeyRow.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/__tests__/useAttachItems.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/__tests__/useAttachItems.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Conversations/__tests__/useReplyWatcher.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Conversations/__tests__/useReplyWatcher.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/react/messages/__tests__/equal.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/react/messages/__tests__/equal.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/outputBudget.integration.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/outputBudget.integration.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/__tests__/MCPManager.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/__tests__/MCPManager.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Menus/Presets/__tests__/PresetItems.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Menus/Presets/__tests__/PresetItems.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/registry/__tests__/ServerConfigsDB.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/registry/__tests__/ServerConfigsDB.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Input/__tests__/ChatForm.pasteUpload.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Input/__tests__/ChatForm.pasteUpload.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/run-summarization.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/run-summarization.test.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/askUserQuestion.e2e.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/askUserQuestion.e2e.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/inference.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/inference.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/management.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/management.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/files/encode.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/files/encode.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/key.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/key.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/code/remoteWorkspace.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/code/remoteWorkspace.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/custom/search.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/custom/search.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/client/src/icons/provider/Icon.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/client/src/icons/provider/Icon.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/derive.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/derive.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/config/service.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/config/service.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/memory/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/memory/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Config/loadAsyncEndpoints.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Config/loadAsyncEndpoints.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/services/Endpoints/agents/addedConvo.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Endpoints/agents/addedConvo.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/custom/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/custom/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/steer-author-header.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/steer-author-header.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Endpoints/MessageEndpointIcon.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Endpoints/MessageEndpointIcon.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/services/Files/Audio/getCustomConfigSpeech.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Files/Audio/getCustomConfigSpeech.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/middleware/specs.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/middleware/specs.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/models.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/models.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Runs/StreamRunManager.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Runs/StreamRunManager.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/overrides.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/overrides.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/reads.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/reads.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/code/inheritance.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/code/inheritance.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/config-schemas.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/config-schemas.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/config.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/config.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/clickhouse-table.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/clickhouse-table.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/recordCollectedUsage.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/recordCollectedUsage.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/mistral/crud.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/mistral/crud.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/background.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/background.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/responses/pause.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/responses/pause.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Share/Message.wakeup.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Share/Message.wakeup.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/bedrock.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/bedrock.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/hitl/inspection.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/hitl/inspection.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/useKeyboardShortcuts.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/useKeyboardShortcuts.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/responses/clientTools.sdk.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/responses/clientTools.sdk.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/config.keyed.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/config.keyed.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Endpoints/agents/initialize.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Endpoints/agents/initialize.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/subagentCompletionWakeup.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/subagentCompletionWakeup.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/resolution.layers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/resolution.layers.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Endpoints/Settings/__tests__/OpenAI.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Endpoints/Settings/__tests__/OpenAI.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/v1.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/v1.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/middleware/__tests__/validateModel.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/middleware/__tests__/validateModel.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/utils/__tests__/getModelSpecIconURL.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/__tests__/getModelSpecIconURL.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/__tests__/useSelectMention.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/__tests__/useSelectMention.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/__tests__/toolCapabilityGates.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/__tests__/toolCapabilityGates.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/activityLabels/__tests__/host.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/activityLabels/__tests__/host.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/Providers/__tests__/MessagePartsHostContext.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/Providers/__tests__/MessagePartsHostContext.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/v1.duplicate-actions.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/v1.duplicate-actions.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/routes/files/files.agents.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/files/files.agents.test.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/__tests__/parsers.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/__tests__/parsers.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/SidePanel/Agents/__tests__/AgentAvatar.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/SidePanel/Agents/__tests__/AgentAvatar.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/routes/__tests__/messages-retention.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/__tests__/messages-retention.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/added.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/added.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/__tests__/useAttachItems.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/__tests__/useAttachItems.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Conversations/__tests__/useReplyWatcher.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Conversations/__tests__/useReplyWatcher.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/react/messages/__tests__/equal.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/react/messages/__tests__/equal.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/__tests__/MCPManager.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/__tests__/MCPManager.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/data-provider/Agents/__tests__/mutations.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/data-provider/Agents/__tests__/mutations.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Menus/Presets/__tests__/PresetItems.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Menus/Presets/__tests__/PresetItems.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/registry/__tests__/ServerConfigsDB.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/registry/__tests__/ServerConfigsDB.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Input/__tests__/ChatForm.pasteUpload.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Input/__tests__/ChatForm.pasteUpload.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/run-summarization.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/run-summarization.test.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/askUserQuestion.e2e.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/askUserQuestion.e2e.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Agents/__tests__/useCodeWorkspace.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Agents/__tests__/useCodeWorkspace.test.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Agents/__tests__/useCodeWorkspace.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Agents/__tests__/useCodeWorkspace.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/messages/__tests__/ContentRender.tail.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/messages/__tests__/ContentRender.tail.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/messages/__tests__/ContentRender.tail.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/messages/__tests__/ContentRender.tail.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/components/Conversations/__tests__/Conversations.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Conversations/__tests__/Conversations.test.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/components/Conversations/__tests__/Conversations.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Conversations/__tests__/Conversations.test.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Input/__tests__/ChatForm.attachments.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Input/__tests__/ChatForm.attachments.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/config.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/config.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/catalog.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/catalog.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Config/catalog.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Config/catalog.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/encode/video.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/encode/video.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/messages.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/messages.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/allowlist.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/allowlist.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/binding.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/binding.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/mutations.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/mutations.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/tools/clamp.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/tools/clamp.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/astra-catalog.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/astra-catalog.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/custom/providers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/custom/providers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/client/src/theme/themes/highContrast.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/client/src/theme/themes/highContrast.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/langfuse/identity.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/langfuse/identity.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/custom-web-search-api.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/custom-web-search-api.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/AppService.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/AppService.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/sweep.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/sweep.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/app/layers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/app/layers.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Endpoints/title.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Endpoints/title.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/validation.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/validation.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/errors.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/errors.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/conversationTag.methods.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/conversationTag.methods.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/specs/parsers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/specs/parsers.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/config/endpoints.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/config/endpoints.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/middleware/buildEndpointOption.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/middleware/buildEndpointOption.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/src/parameterSettings.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/src/parameterSettings.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/deletion.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/deletion.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/schedules/authorization/approval.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/schedules/authorization/approval.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/google/errors.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/google/errors.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/updates.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/updates.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/models/plugins/mongoMeili.findOneAndUpdate.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/models/plugins/mongoMeili.findOneAndUpdate.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/hover-buttons.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/hover-buttons.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Files/process.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Files/process.spec.js"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/yaml-theme-fallback.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/yaml-theme-fallback.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/lazySubagents.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/lazySubagents.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/tools/definitions.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/tools/definitions.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/tools/classification.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/tools/classification.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/shared-links/protection.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/shared-links/protection.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/secrets.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/secrets.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/marketplace-recovery.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/marketplace-recovery.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Files/Audio/TTSService.disconnect.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Files/Audio/TTSService.disconnect.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/schedules/barriers.integration.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/schedules/barriers.integration.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/mcpAuthority.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/mcpAuthority.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/misc/documentdb/compat.documentdb.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/misc/documentdb/compat.documentdb.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/azure-reasoning-effort.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/azure-reasoning-effort.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/openai.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/openai.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/modelSpecs/modelSpecs.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/modelSpecs/modelSpecs.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/utils/__tests__/buildDefaultConvo.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/__tests__/buildDefaultConvo.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/react/chat/__tests__/reasoning.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/react/chat/__tests__/reasoning.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/core/errors/__tests__/endpoint.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/core/errors/__tests__/endpoint.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/vision.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/vision.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/memory.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/memory.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Conversations/__tests__/facets.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Conversations/__tests__/facets.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Conversations/__tests__/usePresets.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Conversations/__tests__/usePresets.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Chat/__tests__/useCompactConversation.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Chat/__tests__/useCompactConversation.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/client.traceContext.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/client.traceContext.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/components/Nav/Favorites/tests/useFavoritesData.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Nav/Favorites/tests/useFavoritesData.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/components/Plugins/Store/__tests__/PluginAuthForm.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Plugins/Store/__tests__/PluginAuthForm.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/routes/files/files.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/files/files.test.js"
+},
+{
+"term": "openai",
+"path": "client/src/store/__tests__/families.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/store/__tests__/families.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/utils/__tests__/messages.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/__tests__/messages.test.ts"
+},
+{
+"term": "openai",
+"path": "api/server/routes/agents/__tests__/review.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/agents/__tests__/review.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/__tests__/ColumnHeader.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/__tests__/ColumnHeader.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/routes/__tests__/config.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/__tests__/config.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/steering/__tests__/tools.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/steering/__tests__/tools.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Messages/__tests__/SearchMessage.comparator.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Messages/__tests__/SearchMessage.comparator.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/routes/__tests__/messages-get.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/__tests__/messages-get.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/core/code/__tests__/workspace.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/core/code/__tests__/workspace.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/initialize.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/initialize.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Chat/__tests__/useChatFunctions.regenerate.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Chat/__tests__/useChatFunctions.regenerate.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/routes/agents/__tests__/idempotencyLimiter.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/agents/__tests__/idempotencyLimiter.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/messages/__tests__/useMessageActions.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/messages/__tests__/useMessageActions.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/components/side/__tests__/panel.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/components/side/__tests__/panel.spec.tsx"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/client.contextMetadata.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/client.contextMetadata.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/__tests__/client.retainedAnswers.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/__tests__/client.retainedAnswers.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/components/SidePanel/Agents/__tests__/AgentPanel.helpers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/SidePanel/Agents/__tests__/AgentPanel.helpers.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Chat/Input/__tests__/ChatForm.attachments.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Chat/Input/__tests__/ChatForm.attachments.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/data-provider/__tests__/useMarkConversationSeenMutation.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/data-provider/__tests__/useMarkConversationSeenMutation.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/utils/tokens.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/utils/tokens.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/utils/import/defaults.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/utils/import/defaults.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/data-provider/src/families.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-provider/src/families.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/encode/audio.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/encode/audio.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/tools/toolkits/oai.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/tools/toolkits/oai.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/secrets.runtime.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/secrets.runtime.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/message-footer.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/message-footer.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Files/images/encode.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Files/images/encode.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/remoteSdk/builder.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/remoteSdk/builder.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/upload/diagnostics.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/upload/diagnostics.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/schema/agent.sdk.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/schema/agent.sdk.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/config/providers.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/config/providers.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/specs/mock/scenarios/handoff-audio-video.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/e2e/specs/mock/scenarios/handoff-audio-video.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/controllers/agents/client.imageDetail.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/controllers/agents/client.imageDetail.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/config/models.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/config/models.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/components/Nav/SettingsTabs/ProviderKeys/utils.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/components/Nav/SettingsTabs/ProviderKeys/utils.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/client.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/client.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/endpoints/custom/initialize.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/endpoints/custom/initialize.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/useTextarea.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/useTextarea.spec.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/utils/convos.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/convos.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/files/storage.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/files/storage.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/hitl/protection.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/hitl/protection.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/utils/import/fork.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/utils/import/fork.spec.js"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/chatProject.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/chatProject.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/conversations/save.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/conversations/save.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/remoteSdk/bridge.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/remoteSdk/bridge.spec.ts"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Input/useQueryParams.ownership.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Input/useQueryParams.ownership.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/changes.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/changes.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/avatars.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/avatars.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/conversations/load.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/conversations/load.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/app/resolution.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/app/resolution.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/agent.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/agent.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/methods/retentionFiles.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/methods/retentionFiles.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/src/migrations/agentFavorites.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/src/migrations/agentFavorites.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/data-schemas/misc/documentdb/sweep.documentdb.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/data-schemas/misc/documentdb/sweep.documentdb.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/admin/config.store.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/admin/config.store.spec.ts"
+},
+{
+"term": "openai",
+"path": "api/server/index.metrics.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/index.metrics.spec.js"
+},
+{
+"term": "openai",
+"path": "api/server/index.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/index.spec.js"
+},
+{
+"term": "openai",
+"path": "api/test/jestSetup.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/test/jestSetup.js"
+},
+{
+"term": "openai",
+"path": "api/server/routes/presets.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/routes/presets.test.js"
+},
+{
+"term": "openai",
+"path": "api/server/services/Endpoints/assistants/title.test.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Endpoints/assistants/title.test.js"
+},
+{
+"term": "openai",
+"path": "packages/chat/src/core/__tests__/sender.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/chat/src/core/__tests__/sender.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/mcp/__tests__/agent.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/mcp/__tests__/agent.test.ts"
+},
+{
+"term": "openai",
+"path": "api/server/services/Config/__tests__/EndpointService.spec.js",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/api/server/services/Config/__tests__/EndpointService.spec.js"
+},
+{
+"term": "openai",
+"path": "client/src/hooks/Endpoint/__tests__/useModelReasoning.spec.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/hooks/Endpoint/__tests__/useModelReasoning.spec.tsx"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/attachments.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/attachments.test.ts"
+},
+{
+"term": "openai",
+"path": "client/src/data-provider/__tests__/favoritesReconciliation.test.tsx",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/data-provider/__tests__/favoritesReconciliation.test.tsx"
+},
+{
+"term": "openai",
+"path": "client/src/utils/__tests__/localStorage.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/client/src/utils/__tests__/localStorage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/__tests__/self-nesting.test.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/__tests__/self-nesting.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/src/agents/activityLabels/__tests__/wiring.spec.ts",
+"url": "https://raw.githubusercontent.com/LibreChat-AI/LibreChat/b59574c6a65270b08475bd3abaa23d1dcabb312d/packages/api/src/agents/activityLabels/__tests__/wiring.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T20:30:58Z"
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AgentForEach/AgentForEach/fccd58cff0d5aee949836b05c75f44c4e06f505c/.github/workflows/ci.yml#L26 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgentForEach/AgentForEach/fccd58cff0d5aee949836b05c75f44c4e06f505c/.github/workflows/ci.yml#L72 step: npm test --workspace @agentforeach/storage",
+     "https://raw.githubusercontent.com/AgentForEach/AgentForEach/fccd58cff0d5aee949836b05c75f44c4e06f505c/packages/storage/package.json#L27 test: npm run build && node --test dist/*.test.js dist/memory/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --workspace @agentforeach/storage",
+   "step_env": {},
+   "env": {
+    "STORAGE_POSTGRES_URL": "postgres://postgres:agentforeach@localhost:5432/postgres",
+    "OBJECTS_S3_ENDPOINT": "http://localhost:9000",
+    "OBJECTS_S3_ACCESS_KEY_ID": "agentforeach",
+    "OBJECTS_S3_SECRET_ACCESS_KEY": "agentforeach-minio",
+    "OBJECTS_AZURE_CONNECTION_STRING": "UseDevelopmentStorage=true"
+   },
+   "regex": "test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AgentForEach/AgentForEach/fccd58cff0d5aee949836b05c75f44c4e06f505c/packages/storage/package.json#L27",
+  "",
+  ""
+ ]
+}

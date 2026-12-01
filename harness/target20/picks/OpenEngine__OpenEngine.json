@@ -1,0 +1,53 @@
+{
+ "workflow_file": "schema.yml",
+ "workflow_path": ".github/workflows/schema.yml",
+ "test_workflow_file": ".github/workflows/schema.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "document"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "document",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/workflows/schema.yml#L98 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/workflows/schema.yml#L141 step: npm test --prefix .github/scripts",
+     "https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/scripts/package.json#L6 test: npm run build && node --test dist/publish-schema.test.js dist/publish-service-schemas.test.js package-comment.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --prefix .github/scripts",
+   "step_env": {},
+   "env": {},
+   "regex": "document",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/OpenEngine/OpenEngine/30e69ebd9b64c7989867b9bc8e8c276861cc6b45/.github/scripts/package.json#L6",
+  "",
+  ""
+ ]
+}

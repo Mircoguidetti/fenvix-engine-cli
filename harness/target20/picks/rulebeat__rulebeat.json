@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rulebeat/rulebeat/2b49f226652c411419a5e2a99c714102ff572114/.github/workflows/ci.yml#L349 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rulebeat/rulebeat/2b49f226652c411419a5e2a99c714102ff572114/.github/workflows/ci.yml#L384 step: npx vitest run --project web"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --project web",
+   "step_env": {
+    "RULEBEAT_TEST_PG_URL": "postgres://rulebeat:rulebeat@localhost:5432/rulebeat_test"
+   },
+   "env": {
+    "RULEBEAT_TEST_PG_URL": "postgres://rulebeat:rulebeat@localhost:5432/rulebeat_test"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/rulebeat/rulebeat/2b49f226652c411419a5e2a99c714102ff572114/vitest.config.mts#L63",
+  "https://raw.githubusercontent.com/rulebeat/rulebeat/2b49f226652c411419a5e2a99c714102ff572114/vitest.config.mts#L63",
+  ""
+ ]
+}

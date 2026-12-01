@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ on\\ Postgres\\ \\(source\\ of\\ truth\\ \u2014\\ EXCLUDE\\ /\\ double\\-booking\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Test on Postgres (source of truth \u2014 EXCLUDE / double-booking)",
+   "postgres": "https://raw.githubusercontent.com/Dapta-Tech/dapta-calendars-slate/f2145ed8b112950be75b627ea4f40be36328d5d8/.github/workflows/ci.yml#L63 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Dapta-Tech/dapta-calendars-slate/f2145ed8b112950be75b627ea4f40be36328d5d8/.github/workflows/ci.yml#L92 step: pnpm exec turbo run test --concurrency=2 -- --testTimeout=30000 --hookTimeout=120000 --maxWorkers=2 --minWorkers=1",
+     "https://raw.githubusercontent.com/Dapta-Tech/dapta-calendars-slate/f2145ed8b112950be75b627ea4f40be36328d5d8/apps/api/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec turbo run test --concurrency=2 -- --testTimeout=30000 --hookTimeout=120000 --maxWorkers=2 --minWorkers=1",
+   "step_env": {
+    "DATABASE_URL": "postgres://slate:slate@localhost:5432/slate"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://slate:slate@localhost:5432/slate"
+   },
+   "regex": "Test\\ on\\ Postgres\\ \\(source\\ of\\ truth\\ \u2014\\ EXCLUDE\\ /\\ double\\-booking\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/Dapta-Tech/dapta-calendars-slate/f2145ed8b112950be75b627ea4f40be36328d5d8/apps/api/package.json#L14",
+  "",
+  ""
+ ]
+}

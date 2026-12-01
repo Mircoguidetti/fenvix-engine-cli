@@ -1,0 +1,18 @@
+{
+ "repo": "LIT-Protocol/chipotle",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "keychain",
+   "name": "keychain",
+   "file": ".github/workflows/keychain-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LIT-Protocol/chipotle/3fe70ba23a73320f1c3d88292b36cb60192c3fa1/.github/workflows/keychain-ci.yml",
+   "regex": "keychain( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

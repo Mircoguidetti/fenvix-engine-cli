@@ -1,0 +1,78 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-django \\(3\\.11, 4\\.2\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-django",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Health-Informatics-UoN/carrot-mapper/81d2e257dedebf42d7302e2d8a4420b8799929e2/.github/workflows/test.yml#L17 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Health-Informatics-UoN/carrot-mapper/81d2e257dedebf42d7302e2d8a4420b8799929e2/.github/workflows/test.yml#L79 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "SECRET_KEY": "test",
+    "ALLOWED_HOSTS": "['localhost']",
+    "DB_ENGINE": "django.db.backends.postgresql",
+    "DB_HOST": "localhost",
+    "DB_NAME": "test",
+    "DB_PASSWORD": "postgres",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "STORAGE_TYPE": "s3",
+    "S3_ENDPOINT": "s3:9000",
+    "S3_ACCESS_KEY": "s3admin",
+    "S3_SECRET_KEY": "s3admin"
+   },
+   "env": {
+    "SECRET_KEY": "test",
+    "ALLOWED_HOSTS": "['localhost']",
+    "DB_ENGINE": "django.db.backends.postgresql",
+    "DB_HOST": "localhost",
+    "DB_NAME": "test",
+    "DB_PASSWORD": "postgres",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "STORAGE_TYPE": "s3",
+    "S3_ENDPOINT": "s3:9000",
+    "S3_ACCESS_KEY": "s3admin",
+    "S3_SECRET_KEY": "s3admin"
+   },
+   "regex": "test\\-django \\(3\\.11, 4\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "django-version": "4.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Health-Informatics-UoN/carrot-mapper/81d2e257dedebf42d7302e2d8a4420b8799929e2/.github/workflows/test.yml#L79",
+  "https://raw.githubusercontent.com/Health-Informatics-UoN/carrot-mapper/81d2e257dedebf42d7302e2d8a4420b8799929e2/app/api/pyproject.toml",
+  "config without -n"
+ ]
+}

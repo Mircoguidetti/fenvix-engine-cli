@@ -1,0 +1,55 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/openwallet-foundation/didcomm-mediator-credo/5d57a30affd43c725c84a1ee820fb60f739443c2/.github/workflows/quality.yml#L45 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openwallet-foundation/didcomm-mediator-credo/5d57a30affd43c725c84a1ee820fb60f739443c2/.github/workflows/quality.yml#L92 step: pnpm test",
+     "https://raw.githubusercontent.com/openwallet-foundation/didcomm-mediator-credo/5d57a30affd43c725c84a1ee820fb60f739443c2/package.json#L13 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {},
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/openwallet-foundation/didcomm-mediator-credo/5d57a30affd43c725c84a1ee820fb60f739443c2/package.json#L13",
+  "https://raw.githubusercontent.com/openwallet-foundation/didcomm-mediator-credo/5d57a30affd43c725c84a1ee820fb60f739443c2/vite.config.mjs",
+  "config without a serial key"
+ ]
+}

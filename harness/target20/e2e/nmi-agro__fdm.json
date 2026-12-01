@@ -1,0 +1,18 @@
+{
+ "repo": "nmi-agro/fdm",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "app",
+   "file": ".github/workflows/fdm-app.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nmi-agro/fdm/5e49edf176a31ad4e80e241b9dffef1701b17957/.github/workflows/fdm-app.yml",
+   "regex": "app( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

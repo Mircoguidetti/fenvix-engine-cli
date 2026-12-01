@@ -1,0 +1,71 @@
+{
+ "workflow_file": "pr-validation.yml",
+ "workflow_path": ".github/workflows/pr-validation.yml",
+ "test_workflow_file": ".github/workflows/pr-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Check,\\ build,\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Check, build, and test",
+   "postgres": "https://raw.githubusercontent.com/t3x-dev/t3x-core/0966a5cc5c0d9df9fc989eb93f58611baa4213f0/.github/workflows/pr-validation.yml#L28 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/t3x-dev/t3x-core/0966a5cc5c0d9df9fc989eb93f58611baa4213f0/.github/workflows/pr-validation.yml#L108 step: pnpm test",
+     "https://raw.githubusercontent.com/t3x-dev/t3x-core/0966a5cc5c0d9df9fc989eb93f58611baa4213f0/package.json#L26 test: node --test tools/__tests__/leafRetirementAudit.test.mjs tools/__tests__/sourceDevAuthDefaults.test.mjs tools/__tests__/releaseSurface.test.mjs tools/__tests__/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/postgres"
+   },
+   "env": {
+    "T3X_PR_BASE": "${{ github.base_ref }}",
+    "T3X_PR_HEAD": "${{ github.head_ref }}",
+    "T3X_PR_BODY": "${{ github.event.pull_request.body }}",
+    "T3X_PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "T3X_PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/postgres"
+   },
+   "regex": "Check,\\ build,\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "full-stack-e2e.yml",
+   ".github/workflows/full-stack-e2e.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/t3x-dev/t3x-core/0966a5cc5c0d9df9fc989eb93f58611baa4213f0/package.json#L26",
+  "",
+  ""
+ ]
+}

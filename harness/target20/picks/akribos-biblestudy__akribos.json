@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ types\\ and\\ unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, types and unit tests",
+   "postgres": "https://raw.githubusercontent.com/akribos-biblestudy/akribos/a83c1900ef75f3485b7458453534a297a8f79090/.github/workflows/ci.yml#L75 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/akribos-biblestudy/akribos/a83c1900ef75f3485b7458453534a297a8f79090/.github/workflows/ci.yml#L114 step: pnpm run test:unit --run",
+     "https://raw.githubusercontent.com/akribos-biblestudy/akribos/a83c1900ef75f3485b7458453534a297a8f79090/package.json#L22 test:unit: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:unit --run",
+   "step_env": {},
+   "env": {},
+   "regex": "Lint,\\ types\\ and\\ unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/akribos-biblestudy/akribos/a83c1900ef75f3485b7458453534a297a8f79090/package.json#L22",
+  "https://raw.githubusercontent.com/akribos-biblestudy/akribos/a83c1900ef75f3485b7458453534a297a8f79090/vite.config.ts",
+  "config without a serial key"
+ ]
+}

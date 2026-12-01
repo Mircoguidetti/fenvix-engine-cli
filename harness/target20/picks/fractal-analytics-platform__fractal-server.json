@@ -1,0 +1,249 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \\-\\ Python\\ 3\\.13",
+  "Task\\ lifecycle\\ \\-\\ Python\\ 3\\.13",
+  "Other\\ \\-\\ Python\\ 3\\.13",
+  "Containers\\ SSH\\ \\-\\ Python\\ 3\\.13",
+  "Containers\\ non\\-SSH\\ \\-\\ Python\\ 3\\.13",
+  "OAuth\\ and\\ basic\\-auth\\ \\-\\ Python\\ 3\\.13"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "ihb-develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests_api",
+   "name": "API - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"not (container or oauth or basic_auth)\" tests/v2/test_03_api --dura"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"not (container or oauth or basic_auth)\" tests/v2/test_03_api --durations 0",
+   "step_env": {
+    "COVERAGE_FILE": "coverage-data-api-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "env": {
+    "COVERAGE_FILE": "coverage-data-api-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "regex": "API\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_tasks",
+   "name": "Task lifecycle - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth or basic_"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth or basic_auth)\" --ignore tests/v2/test_03_api --durations 0",
+   "step_env": {
+    "COVERAGE_FILE": "coverage-data-tasks-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "env": {
+    "COVERAGE_FILE": "coverage-data-tasks-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "regex": "Task\\ lifecycle\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_other",
+   "name": "Other - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest --ignore=tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth "
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest --ignore=tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth or basic_auth)\" --ignore tests/v2/test_03_api --durations 0",
+   "step_env": {
+    "COVERAGE_FILE": "coverage-data-other-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "env": {
+    "COVERAGE_FILE": "coverage-data-other-${{ matrix.python-version }}",
+    "DO_NOT_USE_DOCKER": "1"
+   },
+   "regex": "Other\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_containers_ssh",
+   "name": "Containers SSH - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and ssh\" --durations 0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and ssh\" --durations 0",
+   "step_env": {
+    "COVERAGE_FILE": "coverage-data-containers-ssh-${{ matrix.python-version }}"
+   },
+   "env": {
+    "COVERAGE_FILE": "coverage-data-containers-ssh-${{ matrix.python-version }}"
+   },
+   "regex": "Containers\\ SSH\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_containers_non_ssh",
+   "name": "Containers non-SSH - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and not ssh\" --durations 0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and not ssh\" --durations 0",
+   "step_env": {
+    "COVERAGE_FILE": "coverage-data-containers-non-ssh-${{ matrix.python-version }}"
+   },
+   "env": {
+    "COVERAGE_FILE": "coverage-data-containers-non-ssh-${{ matrix.python-version }}"
+   },
+   "regex": "Containers\\ non\\-SSH\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests_auth",
+   "name": "OAuth and basic-auth - Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L33 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49 step: uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"oauth\" --durations 0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"oauth\" --durations 0",
+   "step_env": {
+    "FRACTAL_EMAIL_SENDER": "sender@example.org",
+    "FRACTAL_EMAIL_SMTP_SERVER": "localhost",
+    "FRACTAL_EMAIL_SMTP_PORT": "1025",
+    "FRACTAL_EMAIL_INSTANCE_NAME": "test",
+    "FRACTAL_EMAIL_RECIPIENTS": "recipient1@example.org,recipient2@example.org",
+    "FRACTAL_EMAIL_USE_STARTTLS": "False",
+    "FRACTAL_EMAIL_USE_LOGIN": "True",
+    "FRACTAL_EMAIL_PASSWORD": "fakepassword",
+    "FRACTAL_REGISTRATION_URL": "https://example.org/info",
+    "COVERAGE_FILE": "coverage-data-oauth-${{ matrix.python-version }}"
+   },
+   "env": {
+    "FRACTAL_RUNNER_BACKEND": "local",
+    "JWT_SECRET_KEY": "very_secret_key-very_secret_key-very_secret_key",
+    "JWT_EXPIRE_SECONDS": "1000",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "fractal_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "OAUTH_CLIENT_NAME": "dexidp",
+    "OAUTH_CLIENT_ID": "client_test_id",
+    "OAUTH_CLIENT_SECRET": "client_test_secret",
+    "OAUTH_REDIRECT_URL": "http://localhost:8001/auth/dexidp/callback/",
+    "OAUTH_OIDC_CONFIG_ENDPOINT": "http://127.0.0.1:5556/dex/.well-known/openid-configuration",
+    "FRACTAL_EMAIL_SENDER": "sender@example.org",
+    "FRACTAL_EMAIL_SMTP_SERVER": "localhost",
+    "FRACTAL_EMAIL_SMTP_PORT": "1025",
+    "FRACTAL_EMAIL_INSTANCE_NAME": "test",
+    "FRACTAL_EMAIL_RECIPIENTS": "recipient1@example.org,recipient2@example.org",
+    "FRACTAL_EMAIL_USE_STARTTLS": "False",
+    "FRACTAL_EMAIL_USE_LOGIN": "True",
+    "FRACTAL_EMAIL_PASSWORD": "fakepassword",
+    "FRACTAL_REGISTRATION_URL": "https://example.org/info",
+    "COVERAGE_FILE": "coverage-data-basic-auth-${{ matrix.python-version }}",
+    "FRACTAL_DISABLE_BASIC_AUTH": "true"
+   },
+   "regex": "OAuth\\ and\\ basic\\-auth\\ \\-\\ Python\\ 3\\.13",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49",
+  "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/pyproject.toml",
+  "config without -n"
+ ]
+}

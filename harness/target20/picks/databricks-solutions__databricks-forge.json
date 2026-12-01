@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/databricks-solutions/databricks-forge/b6cb1ef34804dece6d9f18178c308ae0df2df332/.github/workflows/ci.yml#L65 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/databricks-solutions/databricks-forge/b6cb1ef34804dece6d9f18178c308ae0df2df332/.github/workflows/ci.yml#L94 step: npm run test:integration",
+     "https://raw.githubusercontent.com/databricks-solutions/databricks-forge/b6cb1ef34804dece6d9f18178c308ae0df2df332/package.json#L40 test:integration: vitest run __tests__/db/migration-integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_NAME": "forge_test"
+   },
+   "env": {
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_NAME": "forge_test"
+   },
+   "regex": "migration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/databricks-solutions/databricks-forge/b6cb1ef34804dece6d9f18178c308ae0df2df332/package.json#L40",
+  "https://raw.githubusercontent.com/databricks-solutions/databricks-forge/b6cb1ef34804dece6d9f18178c308ae0df2df332/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

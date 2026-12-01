@@ -1,0 +1,54 @@
+{
+ "repo": "XTM-One-Platform/xtm-one",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "select",
+   "name": "E2E selection",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/e2e.yml",
+   "regex": "E2E\\ selection( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "shard",
+   "name": "E2E",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/e2e.yml",
+   "regex": "E2E( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright / Chromium)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/e2e.yml",
+   "regex": "E2E\\ \\(Playwright\\ /\\ Chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Two networks, one relay",
+   "file": ".github/workflows/relay-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/relay-e2e.yml",
+   "regex": "Two\\ networks,\\ one\\ relay( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

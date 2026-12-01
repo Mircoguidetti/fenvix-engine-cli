@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Coverage\\ /\\ wallet\\-toolbox\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage-wallet",
+   "name": "Coverage / wallet-toolbox (${{ matrix.id }})",
+   "postgres": "https://raw.githubusercontent.com/bsv-blockchain/ts-stack/17269a945e87ef4e56a62264e04a4f58793dab93/.github/workflows/ci.yml#L1201 services.postgres.image postgres@sha256:d5daad18926b71c3d663f358af0aea798670cb79fb550c106d19662a9d1627ef",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bsv-blockchain/ts-stack/17269a945e87ef4e56a62264e04a4f58793dab93/.github/workflows/ci.yml#L1235 step: jest_entry=\"$(node -p \"require.resolve('jest/bin/jest')\")\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "jest_entry=\"$(node -p \"require.resolve('jest/bin/jest')\")\"",
+   "step_env": {},
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=1536",
+    "TS_STACK_SNAPSHOT_HOSTED_MYSQL": "1",
+    "RUNPOSTGRES": "1",
+    "POSTGRES_PASSWORD": "${{ github.run_id }}-${{ github.run_attempt }}",
+    "JEST_SHARD_LANE": "wallet-toolbox-coverage",
+    "JEST_SHARD_DURATIONS": "${{ github.workspace }}/governance/ci-lane-durations.json",
+    "WALLET_SHARD": "${{ matrix.shard }}",
+    "SYNC_LATENCY": "${{ matrix.latency }}",
+    "NATIVE_COHORT": "${{ matrix.native_cohort }}",
+    "NATIVE_PAIR_COHORT": "${{ matrix.native_pair_cohort }}",
+    "NATIVE_MERGE_COHORT": "${{ matrix.native_merge_cohort }}",
+    "NATIVE_AUTH_COHORT": "${{ matrix.native_auth_cohort }}",
+    "NATIVE_READ_COHORT": "${{ matrix.native_read_cohort }}",
+    "NATIVE_USER_COHORT": "${{ matrix.native_user_cohort }}",
+    "NATIVE_INTEGRITY_COHORT": "${{ matrix.native_integrity_cohort }}"
+   },
+   "regex": "Coverage\\ /\\ wallet\\-toolbox\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/bsv-blockchain/ts-stack/17269a945e87ef4e56a62264e04a4f58793dab93/.github/workflows/ci.yml#L1235",
+  "https://raw.githubusercontent.com/bsv-blockchain/ts-stack/17269a945e87ef4e56a62264e04a4f58793dab93/packages/wallet/wallet-toolbox/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

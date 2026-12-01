@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci_workflow.yml",
+ "workflow_path": ".github/workflows/ci_workflow.yml",
+ "test_workflow_file": ".github/workflows/ci_workflow.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.15\\ /\\ Postgres\\ 18\\ /\\ .*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Python ${{ matrix.python-version }} / Postgres ${{ matrix.postgres-version }} / ${{ matrix.use-copy == 'true' && 'COPY' || 'INSERT' }}",
+   "postgres": "https://raw.githubusercontent.com/MeltanoLabs/target-postgres/b5f930d57b809be77c5f1365bfae2388428769f3/.github/workflows/ci_workflow.yml#L76 compose step: docker compose up (postgres image in compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MeltanoLabs/target-postgres/b5f930d57b809be77c5f1365bfae2388428769f3/.github/workflows/ci_workflow.yml#L90 step: uv tool install --with tox-uv tox",
+     "https://raw.githubusercontent.com/MeltanoLabs/target-postgres/b5f930d57b809be77c5f1365bfae2388428769f3/tox.ini#L23 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv tool install --with tox-uv tox",
+   "step_env": {
+    "UV_CONSTRAINT": "${{ github.workspace }}/.github/workflows/constraints.txt"
+   },
+   "env": {
+    "POSTGRES_VERSION": "${{ matrix.postgres-version }}",
+    "UV_CONSTRAINT": "${{ github.workspace }}/.github/workflows/constraints.txt",
+    "TARGET_POSTGRES_USE_COPY": "${{ matrix.use-copy }}"
+   },
+   "regex": "Python\\ 3\\.15\\ /\\ Postgres\\ 18\\ /\\ .*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.15",
+     "postgres-version": "18",
+     "use-copy": "true"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MeltanoLabs/target-postgres/b5f930d57b809be77c5f1365bfae2388428769f3/tox.ini#L23",
+  "",
+  ""
+ ]
+}

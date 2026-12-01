@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "community\\-pg"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "community-pg",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dork-labs/dorkos/46c8d0a9ccff63272a515a7e81ccaa3957411e08/.github/workflows/test.yml#L435 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dork-labs/dorkos/46c8d0a9ccff63272a515a7e81ccaa3957411e08/.github/workflows/test.yml#L566 step: pnpm exec vitest run src/services/spaces --exclude '**/zip-cross-tools.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run src/services/spaces --exclude '**/zip-cross-tools.test.ts'",
+   "step_env": {},
+   "env": {
+    "EVENT": "${{ github.event_name }}",
+    "REF": "${{ github.ref }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "SHA": "${{ inputs.bisect_sha }}",
+    "COMMUNITY_TEST_DATABASE_URL": "postgres://postgres:community-test-only@localhost:5432/community"
+   },
+   "regex": "community\\-pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/dork-labs/dorkos/46c8d0a9ccff63272a515a7e81ccaa3957411e08/vitest.config.ts#L105",
+  "https://raw.githubusercontent.com/dork-labs/dorkos/46c8d0a9ccff63272a515a7e81ccaa3957411e08/vitest.config.ts#L105",
+  "config not literal"
+ ]
+}

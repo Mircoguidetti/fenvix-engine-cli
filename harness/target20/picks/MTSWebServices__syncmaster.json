@@ -1,0 +1,103 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/clickhouse-tests.yml",
+ "caller_job": "clickhouse_tests",
+ "test_job_names": [
+  "Clickhouse\\ tests / Run\\ Clickhouse\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run Clickhouse tests",
+   "postgres": "https://raw.githubusercontent.com/MTSWebServices/syncmaster/52dbf8032a7982d1e86fde415c577d93652b73f9/.github/workflows/clickhouse-tests.yml#L20 compose step: docker compose -f docker-compose.test.yml --profile clickhouse up (postgres image in docker-compose.test.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MTSWebServices/syncmaster/52dbf8032a7982d1e86fde415c577d93652b73f9/.github/workflows/clickhouse-tests.yml#L44 step: docker compose -f ./docker-compose.test.yml --profile clickhouse exec -T worker coverage run -m pytest -vvv -s ./tests/test_integration/test_run_transfer -m cli"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose -f ./docker-compose.test.yml --profile clickhouse exec -T worker coverage run -m pytest -vvv -s ./tests/test_integration/test_run_transfer -m clickhouse --junitxml=/app/reports/junit/${RANDOM}.xml",
+   "step_env": {},
+   "env": {
+    "WORKER_IMAGE_TAG": "${{ github.sha }}"
+   },
+   "regex": "Clickhouse\\ tests / Run\\ Clickhouse\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/ftp-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/ftps-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/hive-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/iceberg-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/mssql-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/mysql-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/s3-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/samba-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/scheduler-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/sftp-tests.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/unit-test.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/webdav-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MTSWebServices/syncmaster/52dbf8032a7982d1e86fde415c577d93652b73f9/.github/workflows/clickhouse-tests.yml#L44",
+  "https://raw.githubusercontent.com/MTSWebServices/syncmaster/52dbf8032a7982d1e86fde415c577d93652b73f9/pyproject.toml",
+  "config without -n"
+ ]
+}

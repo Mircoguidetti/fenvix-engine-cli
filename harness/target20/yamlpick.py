@@ -520,6 +520,8 @@ class Repo:
                 continue
             cfg = on[evn] if isinstance(on, dict) else None
             br = (cfg or {}).get("branches") if isinstance(cfg, dict) else None
+            if br is not None:
+                br = [str(x) for x in (br if isinstance(br, list) else [br])]
             if evn == "push" and br is not None and not any(
                     b == default_branch or (("*" in b) and re.fullmatch(b.replace("**", ".*").replace("*", "[^/]*"), default_branch))
                     for b in br):

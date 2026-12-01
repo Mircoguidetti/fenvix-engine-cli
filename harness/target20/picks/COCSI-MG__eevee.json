@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci-platform-api.yaml",
+ "workflow_path": ".github/workflows/ci-platform-api.yaml",
+ "test_workflow_file": ".github/workflows/ci-platform-api.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/COCSI-MG/eevee/02c7671add12fbdd90dc7878ab1e40b4edde5e4a/.github/workflows/ci-platform-api.yaml#L26 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/COCSI-MG/eevee/02c7671add12fbdd90dc7878ab1e40b4edde5e4a/.github/workflows/ci-platform-api.yaml#L56 step: npm test",
+     "https://raw.githubusercontent.com/COCSI-MG/eevee/02c7671add12fbdd90dc7878ab1e40b4edde5e4a/platform-api/package.json#L16 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "EEVEE_TEST_DATABASE_URL": "postgresql://harness:local-harness-only@127.0.0.1:5432/eevee_harness",
+    "EEVEE_BENCH_PROFILE": "${{ inputs.performance_profile || 'smoke' }}",
+    "EEVEE_BENCH_ROUNDS": "2",
+    "EEVEE_PERFORMANCE_LIMITS_JSON": "${{ vars.EEVEE_PERFORMANCE_LIMITS_JSON }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/COCSI-MG/eevee/02c7671add12fbdd90dc7878ab1e40b4edde5e4a/platform-api/package.json#L16",
+  "",
+  ""
+ ]
+}

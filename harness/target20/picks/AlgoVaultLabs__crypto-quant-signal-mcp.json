@@ -1,0 +1,49 @@
+{
+ "workflow_file": "postgres-lane.yml",
+ "workflow_path": ".github/workflows/postgres-lane.yml",
+ "test_workflow_file": ".github/workflows/postgres-lane.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-lane"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-lane",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AlgoVaultLabs/crypto-quant-signal-mcp/497e1cc375cfc26486aaac75fae51d1edfd84c11/.github/workflows/postgres-lane.yml#L70 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AlgoVaultLabs/crypto-quant-signal-mcp/497e1cc375cfc26486aaac75fae51d1edfd84c11/.github/workflows/postgres-lane.yml#L291 step: npx vitest run --reporter=default 2>&1 | tee /tmp/pg-lane.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --reporter=default 2>&1 | tee /tmp/pg-lane.log",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://algovault:${{ github.run_id }}@localhost:5432/signal_performance_test"
+   },
+   "regex": "postgres\\-lane",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AlgoVaultLabs/crypto-quant-signal-mcp/497e1cc375cfc26486aaac75fae51d1edfd84c11/.github/workflows/postgres-lane.yml#L291",
+  "https://raw.githubusercontent.com/AlgoVaultLabs/crypto-quant-signal-mcp/497e1cc375cfc26486aaac75fae51d1edfd84c11/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

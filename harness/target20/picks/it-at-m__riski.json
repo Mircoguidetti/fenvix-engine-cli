@@ -1,0 +1,60 @@
+{
+ "workflow_file": "extractor-tests.yml",
+ "workflow_path": ".github/workflows/extractor-tests.yml",
+ "test_workflow_file": ".github/workflows/extractor-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "extractor\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "extractor-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/it-at-m/riski/f85668e75f9cf84632202dedc644f464bdbb8609/.github/workflows/extractor-tests.yml#L18 services.postgres.image pgvector/pgvector:pg17@sha256:1a5ea285a159bed991c74a9c4751b6eadc536b3c3263f3f95ec3865885a62b69",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/it-at-m/riski/f85668e75f9cf84632202dedc644f464bdbb8609/.github/workflows/extractor-tests.yml#L74 step: uv run pytest"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "RISKI__TESTDB__NAME": "test_db",
+    "RISKI__TESTDB__USER": "postgres",
+    "RISKI__TESTDB__PASSWORD": "password",
+    "RISKI__TESTDB__HOSTNAME": "localhost",
+    "RISKI__TESTDB__PORT": "5432",
+    "OPENAI_API_KEY": "example",
+    "OPENAI_API_BASE": "https://example.de",
+    "OPENAI_API_VERSION": "2024-08-01-preview"
+   },
+   "regex": "extractor\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/it-at-m/riski/f85668e75f9cf84632202dedc644f464bdbb8609/.github/workflows/extractor-tests.yml#L74",
+  "https://raw.githubusercontent.com/it-at-m/riski/f85668e75f9cf84632202dedc644f464bdbb8609/riski-extractor/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/a-church-ai/church/478e8b797b6bdb70f3ec93247c314287c18e0159/.github/workflows/test.yml#L65 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/a-church-ai/church/478e8b797b6bdb70f3ec93247c314287c18e0159/.github/workflows/test.yml#L72 step: npm test",
+     "https://raw.githubusercontent.com/a-church-ai/church/478e8b797b6bdb70f3ec93247c314287c18e0159/app/package.json#L13 test: node --test --require ./test/setup.js --test-timeout=60000 'test/*.test.js' && node --test --require ./test/setup.js --test-concurrency=1 --test-timeout=60000 '"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/a-church-ai/church/478e8b797b6bdb70f3ec93247c314287c18e0159/app/package.json#L13",
+  "",
+  ""
+ ]
+}

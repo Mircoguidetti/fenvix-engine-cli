@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck\\-test\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "production"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "typecheck-test-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/codercops/chatcops/53c90dccb2353d9221b79d495ecca5c519a6a7d3/.github/workflows/ci.yml#L32 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codercops/chatcops/53c90dccb2353d9221b79d495ecca5c519a6a7d3/.github/workflows/ci.yml#L109 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/codercops/chatcops/53c90dccb2353d9221b79d495ecca5c519a6a7d3/package.json#L10 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:coverage",
+   "step_env": {},
+   "env": {
+    "CHATCOPS_TEST_REDIS_URL": "redis://localhost:6379",
+    "CHATCOPS_TEST_UPSTASH_URL": "http://localhost:8079",
+    "CHATCOPS_TEST_UPSTASH_TOKEN": "chatcops_test_token",
+    "CHATCOPS_TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "typecheck\\-test\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/codercops/chatcops/53c90dccb2353d9221b79d495ecca5c519a6a7d3/package.json#L10",
+  "https://raw.githubusercontent.com/codercops/chatcops/53c90dccb2353d9221b79d495ecca5c519a6a7d3/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

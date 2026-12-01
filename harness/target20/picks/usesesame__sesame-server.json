@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/usesesame/sesame-server/3a111d58a00ba14a771026c0c04a1888bb5388ba/.github/workflows/release.yml#L26 services.postgres.image postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usesesame/sesame-server/3a111d58a00ba14a771026c0c04a1888bb5388ba/.github/workflows/release.yml#L77 step: npm test",
+     "https://raw.githubusercontent.com/usesesame/sesame-server/3a111d58a00ba14a771026c0c04a1888bb5388ba/web/account/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "SESAME_TEST_DATABASE_URL": "postgres://sesame:sesame-test-only@127.0.0.1:5432/sesame_test?sslmode=disable",
+    "GH_TOKEN": "${{ github.token }}",
+    "VITE_SESAME_API_URL": "https://api.test.invalid",
+    "VITE_SESAME_SITE_ORIGIN": "https://website.test.invalid"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/usesesame/sesame-server/3a111d58a00ba14a771026c0c04a1888bb5388ba/web/account/package.json#L18",
+  "https://raw.githubusercontent.com/usesesame/sesame-server/3a111d58a00ba14a771026c0c04a1888bb5388ba/web/account/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

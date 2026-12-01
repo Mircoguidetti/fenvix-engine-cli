@@ -1,0 +1,18 @@
+{
+ "repo": "vidithq/vidit",
+ "jobs": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "Frontend narrow-viewport smoke tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/vidithq/vidit/363f8125559c66b211a25bc053ffd26710ab5c81/frontend/playwright.config.ts",
+   "regex": "Frontend\\ narrow\\-viewport\\ smoke\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

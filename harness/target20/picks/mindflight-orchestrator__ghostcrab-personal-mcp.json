@@ -1,0 +1,91 @@
+{
+ "workflow_file": "test-node.yml",
+ "workflow_path": ".github/workflows/test-node.yml",
+ "test_workflow_file": ".github/workflows/test-node.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tool\\ integration\\ tests\\ \\(real\\ Postgres,\\ sql\\-only\\ mode\\)",
+  "Integration\\ tests\\ \\(auto\\ mode,\\ vanilla\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tool-tests",
+   "name": "Tool integration tests (real Postgres, sql-only mode)",
+   "postgres": "https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/.github/workflows/test-node.yml#L55 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/.github/workflows/test-node.yml#L85 step: npx vitest run tests/tools/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run tests/tools/",
+   "step_env": {
+    "DATABASE_URL": "postgres://ghostcrab:ghostcrab@localhost:5432/ghostcrab",
+    "MindBrain_NATIVE_EXTENSIONS": "sql-only"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://ghostcrab:ghostcrab@localhost:5432/ghostcrab",
+    "MindBrain_NATIVE_EXTENSIONS": "sql-only"
+   },
+   "regex": "Tool\\ integration\\ tests\\ \\(real\\ Postgres,\\ sql\\-only\\ mode\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "native-tests",
+   "name": "Integration tests (auto mode, vanilla Postgres)",
+   "postgres": "https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/.github/workflows/test-node.yml#L55 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/.github/workflows/test-node.yml#L93 step: npx vitest run --config vitest.integration.config.ts tests/integration/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --config vitest.integration.config.ts tests/integration/",
+   "step_env": {
+    "DATABASE_URL": "postgres://ghostcrab:ghostcrab@localhost:5432/ghostcrab",
+    "MindBrain_NATIVE_EXTENSIONS": "auto"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://ghostcrab:ghostcrab@localhost:5432/ghostcrab",
+    "MindBrain_NATIVE_EXTENSIONS": "auto"
+   },
+   "regex": "Integration\\ tests\\ \\(auto\\ mode,\\ vanilla\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/mindflight-orchestrator/ghostcrab-personal-mcp/1f8da5d313e6ee82d60efc56380775b3f9ae301c/vitest.config.ts#L6",
+  ""
+ ]
+}

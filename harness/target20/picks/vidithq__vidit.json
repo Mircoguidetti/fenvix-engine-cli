@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ test\\ shard\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test-shard",
+   "name": "Backend test shard ${{ matrix.group }}",
+   "postgres": "https://raw.githubusercontent.com/vidithq/vidit/363f8125559c66b211a25bc053ffd26710ab5c81/.github/workflows/ci.yml#L90 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vidithq/vidit/363f8125559c66b211a25bc053ffd26710ab5c81/.github/workflows/ci.yml step: uv run pytest -v -n 4 --dist worksteal --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --splitting-algorithm least_duration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v -n 4 --dist worksteal --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --splitting-algorithm least_duration",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://vision:vision@localhost:5432/vision",
+    "JWT_SECRET": "test-secret-not-for-production"
+   },
+   "regex": "Backend\\ test\\ shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/vidithq/vidit/363f8125559c66b211a25bc053ffd26710ab5c81/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

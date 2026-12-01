@@ -1,0 +1,18 @@
+{
+ "repo": "Dapta-Tech/dapta-calendars-slate",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser suite (${{ matrix.engine }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/Dapta-Tech/dapta-calendars-slate/f2145ed8b112950be75b627ea4f40be36328d5d8/.github/workflows/ci.yml",
+   "regex": "Browser\\ suite\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

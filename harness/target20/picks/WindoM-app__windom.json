@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ lint\\ /\\ typecheck\\ /\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci-backend",
+   "name": "Backend - lint / typecheck / test",
+   "postgres": "https://raw.githubusercontent.com/WindoM-app/windom/ce76782161432ab5701a7f7dc5c21d2a6336f5b3/.github/workflows/ci.yml#L58 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WindoM-app/windom/ce76782161432ab5701a7f7dc5c21d2a6336f5b3/.github/workflows/ci.yml#L93 step: node --test ../.github/scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ../.github/scripts/*.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://windom:windom@localhost:5433/windom_test",
+    "DATABASE_URL_TEST": "postgresql://windom:windom@localhost:5433/windom_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Backend\\ \\-\\ lint\\ /\\ typecheck\\ /\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release-gate.yml"
+  ],
+  [
+   "release-rehearsal.yml",
+   ".github/workflows/release-gate.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/WindoM-app/windom/ce76782161432ab5701a7f7dc5c21d2a6336f5b3/.github/workflows/ci.yml#L93",
+  "",
+  ""
+ ]
+}

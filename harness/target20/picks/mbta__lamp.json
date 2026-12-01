@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy-staging.yaml",
+ "workflow_path": ".github/workflows/deploy-staging.yaml",
+ "test_workflow_file": ".github/workflows/ci_python.yaml",
+ "caller_job": "python-ci",
+ "test_job_names": [
+  "python\\-ci / TestRailDatabase"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testraildb",
+   "name": "TestRailDatabase",
+   "postgres": "https://raw.githubusercontent.com/mbta/lamp/d9d461d84f94516d48526053e248081b9fe16a80/.github/workflows/ci_python.yaml#L96 services.rpm_postgres.image postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mbta/lamp/d9d461d84f94516d48526053e248081b9fe16a80/.github/workflows/ci_python.yaml#L130 step: poetry run pytest tests/performance_manager/test_performance_manager.py  --cov-report lcov:lamp_codecov/coverage_rail_db.info  --cov-report term-missing  --cov-"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest tests/performance_manager/test_performance_manager.py  --cov-report lcov:lamp_codecov/coverage_rail_db.info  --cov-report term-missing  --cov-branch  --cov=lamp_py",
+   "step_env": {},
+   "env": {
+    "BOOTSTRAPPED": "1",
+    "MD_DB_HOST": "local_rds",
+    "MD_DB_PORT": "5433",
+    "MD_DB_NAME": "metadata",
+    "MD_DB_USER": "postgres",
+    "MD_DB_PASSWORD": "postgres",
+    "ALEMBIC_MD_DB_NAME": "metadata_prod",
+    "RPM_DB_HOST": "local_rds",
+    "RPM_DB_PORT": "5434",
+    "RPM_DB_NAME": "performance_manager",
+    "RPM_DB_USER": "postgres",
+    "RPM_DB_PASSWORD": "postgres",
+    "ALEMBIC_RPM_DB_NAME": "performance_manager_prod"
+   },
+   "regex": "python\\-ci / TestRailDatabase",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mbta/lamp/d9d461d84f94516d48526053e248081b9fe16a80/.github/workflows/ci_python.yaml#L130",
+  "https://raw.githubusercontent.com/mbta/lamp/d9d461d84f94516d48526053e248081b9fe16a80/pyproject.toml",
+  "config without -n"
+ ]
+}

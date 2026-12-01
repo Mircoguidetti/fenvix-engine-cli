@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests \\(20, \\{\"version\":\\ \"2\\.11\\.0\",\\ \"swc\\-core\":\\ \"1\\.5\\.7\"\\}\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Agilo/medusa-analytics-plugin/6d92dd36bd91702ba76c202b4421fae0389ab95a/.github/workflows/test.yml#L64 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agilo/medusa-analytics-plugin/6d92dd36bd91702ba76c202b4421fae0389ab95a/.github/workflows/test.yml#L32 step: yarn test",
+     "https://raw.githubusercontent.com/Agilo/medusa-analytics-plugin/6d92dd36bd91702ba76c202b4421fae0389ab95a/package.json#L46 test: TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {
+    "DB_TEMP_NAME": "medusa_test"
+   },
+   "env": {
+    "DB_TEMP_NAME": "medusa_test"
+   },
+   "regex": "integration\\-tests \\(20, \\{\"version\":\\ \"2\\.11\\.0\",\\ \"swc\\-core\":\\ \"1\\.5\\.7\"\\}\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20,
+     "medusa-version": {
+      "version": "2.11.0",
+      "swc-core": "1.5.7"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Agilo/medusa-analytics-plugin/6d92dd36bd91702ba76c202b4421fae0389ab95a/package.json#L46",
+  "https://raw.githubusercontent.com/Agilo/medusa-analytics-plugin/6d92dd36bd91702ba76c202b4421fae0389ab95a/jest.config.js",
+  "config without a serial key"
+ ]
+}

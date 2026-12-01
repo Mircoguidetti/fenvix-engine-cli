@@ -1,0 +1,58 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ on\\ sqlite"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server on ${{ matrix.database }}",
+   "postgres": "https://raw.githubusercontent.com/metio/pasejo/471e20ae1f3dd0db4ca8a87b4d0bc18e1ff54b71/.github/workflows/verify.yml#L71 services.postgres.image docker.io/library/postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/metio/pasejo/471e20ae1f3dd0db4ca8a87b4d0bc18e1ff54b71/.github/workflows/verify.yml#L101 step: node --test tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/",
+   "step_env": {},
+   "env": {
+    "PASEJO_TEST_POSTGRES": "${{ matrix.database == 'postgres' && 'postgres://postgres:postgres@localhost:5432/postgres' || '' }}"
+   },
+   "regex": "Server\\ on\\ sqlite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/metio/pasejo/471e20ae1f3dd0db4ca8a87b4d0bc18e1ff54b71/.github/workflows/verify.yml#L101",
+  "",
+  ""
+ ]
+}

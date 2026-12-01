@@ -1,0 +1,72 @@
+{
+ "workflow_file": "test-integration.yml",
+ "workflow_path": ".github/workflows/test-integration.yml",
+ "test_workflow_file": ".github/workflows/test-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/re-cinq/lore/79ddb8411ae2ea6c82bf4a797976a0c849513eda/.github/workflows/test-integration.yml#L32 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/re-cinq/lore/79ddb8411ae2ea6c82bf4a797976a0c849513eda/.github/workflows/test-integration.yml#L107 step: npx vitest run --root libs/shared src/outbound/project/assembly-runs/assembly-runs.contract.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --root libs/shared src/outbound/project/assembly-runs/assembly-runs.contract.test.ts",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "lore",
+    "PGPASSWORD": "test",
+    "PGDATABASE": "lore",
+    "LORE_REQUIRE_PG_CONTRACT": "1",
+    "LORE_TEST_DATABASE": "1"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "lore",
+    "PGPASSWORD": "test",
+    "LORE_SCHEMA_TRANSPORT": "tcp",
+    "LORE_SCHEMA_SUPERUSER": "lore",
+    "PGDATABASE": "lore",
+    "LORE_REQUIRE_PG_CONTRACT": "1",
+    "LORE_TEST_DATABASE": "1",
+    "LORE_DB_HOST": "localhost",
+    "LORE_DB_PORT": "5432",
+    "LORE_DB_NAME": "lore",
+    "LORE_DB_USER": "lore",
+    "LORE_DB_PASSWORD": "test"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/re-cinq/lore/79ddb8411ae2ea6c82bf4a797976a0c849513eda/.github/workflows/test-integration.yml#L107",
+  "",
+  ""
+ ]
+}

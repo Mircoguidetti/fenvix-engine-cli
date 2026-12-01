@@ -1,0 +1,56 @@
+{
+ "workflow_file": "production.yml",
+ "workflow_path": ".github/workflows/production.yml",
+ "test_workflow_file": ".github/workflows/production.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint and test",
+   "postgres": "https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/.github/workflows/production.yml#L49 services.query-postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/.github/workflows/production.yml#L88 step: npm test",
+     "https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/package.json#L39 test: vitest --run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "QUERY_TEST_DATABASE_URL": "postgres://xpenser_test:xpenser_test@127.0.0.1:5432/xpenser_queries",
+    "TZ": "America/Los_Angeles"
+   },
+   "regex": "Lint\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pr-environments.yml",
+   ".github/workflows/pr-environments.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/package.json#L39",
+  "https://raw.githubusercontent.com/cleverbrush/xpenser/75fa7f0bc194072a04d64a1aa845c6c403ed16db/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

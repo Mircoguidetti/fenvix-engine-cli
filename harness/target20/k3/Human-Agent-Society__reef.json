@@ -1,0 +1,597 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 275,
+"n_paths": 275,
+"test_paths": [
+"tests/support/openai_stub.py",
+"tests/support/sse_streams.py",
+"tests/recipes/meta_harness/test_terminus_agent.py",
+"tests/support/harness_methods.py",
+"tests/harness/test_harness_render.py",
+"tests/recipes/sao/test_ceobench_harness.py",
+"tests/samples/test_record_sets.py",
+"tests/deploy/test_provider_startup.py",
+"tests/deploy/test_local_inference_startup.py",
+"tests/smoke/inference_features.py",
+"tests/evaluation/test_rollout_worker.py",
+"tests/train/test_training_data_samples.py",
+"tests/samples/test_generator_server.py",
+"tests/recipes/reefine/test_reefine_agent.py",
+"tests/recipes/meta_harness/test_terminus_run.py",
+"tests/recipes/meta_harness/test_meta_harness.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_adaptive.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_seeds.py",
+"tests/recipes/meta_harness/test_meta_harness_terminal_bench.py",
+"tests/smoke/test_real_pi.py",
+"tests/smoke/test_real_dsh.py",
+"tests/smoke/test_real_hermes.py",
+"tests/smoke/test_real_opencode.py",
+"tests/harness/data/dsh_session_real/README.md",
+"tests/deploy/test_generator_deploy.py",
+"tests/smoke/test_e2b_run.py",
+"tests/harness/data/native_session_real/README.md",
+"tests/api/inference/test_sse_streams.py",
+"tests/harness/data/opencode_session_real/README.md",
+"tests/recipes/meta_harness/test_real_terminus.py",
+"tests/recipes/reefine/test_reefine_multimodal.py",
+"tests/harness/test_harness_model_route.py",
+"tests/recipes/meta_harness/test_terminus_model_route.py",
+"tests/harness/test_harness_sync.py",
+"tests/harness/test_model_binding.py",
+"tests/smoke/test_real_codex.py",
+"tests/core/test_atif_payloads.py",
+"tests/recipes/tttd/test_guidance_ttt.py",
+"tests/harness/test_harness_run.py",
+"tests/smoke/native_inference.py",
+"tests/harness/test_native_serve.py",
+"tests/samples/test_generator_designer.py",
+"tests/recipes/meta_harness/test_terminus_tree.py",
+"tests/recipes/gepa/test_gepa_aime_harness.py",
+"tests/recipes/autoenvscaling/support.py",
+"tests/harness/test_harbor_task_run.py",
+"tests/harness/test_task_rollout_runner.py",
+"tests/tinker_backend/test_tinker_client.py",
+"tests/inference/vllm/test_vllm_chat_capture.py",
+"tests/inference/sglang/test_sglang_chat_capture.py",
+"tests/api/inference/test_inference_stream_relay.py",
+"tests/api/inference/test_inference_service.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_designer.py",
+"tests/harness/data/pi_session_real/session.jsonl",
+"tests/recipes/autoenvscaling/test_autoenvscaling_checks.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_generator.py",
+"tests/contributing/data/production_interfaces/harness.yaml",
+"tests/harness/data/harness_goldens/native/native/models.json",
+"tests/recipes/tttd/test_guidance_ttt_tasks.py",
+"tests/harness/data/dsh_session_real/--work-session-capture-workspace--/session-fa445ed6-b21a-497b-a52c-7f8a55cadc08/session.jsonl"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 87,
+"n_paths": 87,
+"test_paths": [
+"tests/smoke/test_real_claude.py",
+"tests/core/test_atif_payloads.py",
+"tests/core/test_trajectory_index.py",
+"tests/api/inference/test_sse_streams.py",
+"tests/harness/test_harness_model_route.py",
+"tests/api/test_auth.py",
+"tests/harness/test_harness_sync.py",
+"tests/harness/test_model_binding.py",
+"tests/recipe/test_reef_recipes.py",
+"tests/samples/test_record_sets.py",
+"tests/api/inference/test_runtime_registry.py",
+"tests/train/test_training_data_samples.py",
+"tests/api/test_reef_contracts.py",
+"tests/harness/test_harness_render.py",
+"tests/inference/vllm/test_vllm_chat_capture.py",
+"tests/harness/test_harbor_task_run.py",
+"tests/harness/test_task_rollout_runner.py",
+"tests/api/inference/test_inference_stream_relay.py",
+"tests/inference/sglang/test_sglang_chat_capture.py",
+"tests/samples/test_generator_server.py",
+"tests/observability/test_record_tracing.py",
+"tests/recipes/reefine/test_reefine_agent.py",
+"tests/recipes/meta_harness/test_terminus_agent.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_checks.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_generator.py",
+"tests/recipes/autoenvscaling/test_autoenvscaling_claude_designer.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [
+"tests/harness/test_harness_render.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHuman-Agent-Society%2Freef+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/support/openai_stub.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/support/openai_stub.py"
+},
+{
+"term": "openai",
+"path": "tests/support/sse_streams.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/support/sse_streams.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_terminus_agent.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_terminus_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/support/harness_methods.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/support/harness_methods.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_harness_render.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_render.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/sao/test_ceobench_harness.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/sao/test_ceobench_harness.py"
+},
+{
+"term": "openai",
+"path": "tests/samples/test_record_sets.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/samples/test_record_sets.py"
+},
+{
+"term": "openai",
+"path": "tests/deploy/test_provider_startup.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/deploy/test_provider_startup.py"
+},
+{
+"term": "openai",
+"path": "tests/deploy/test_local_inference_startup.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/deploy/test_local_inference_startup.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/inference_features.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/inference_features.py"
+},
+{
+"term": "openai",
+"path": "tests/evaluation/test_rollout_worker.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/evaluation/test_rollout_worker.py"
+},
+{
+"term": "openai",
+"path": "tests/train/test_training_data_samples.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/train/test_training_data_samples.py"
+},
+{
+"term": "openai",
+"path": "tests/samples/test_generator_server.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/samples/test_generator_server.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/reefine/test_reefine_agent.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/reefine/test_reefine_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_terminus_run.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_terminus_run.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_meta_harness.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_meta_harness.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_adaptive.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_adaptive.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_seeds.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_seeds.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_meta_harness_terminal_bench.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_meta_harness_terminal_bench.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_real_pi.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_pi.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_real_dsh.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_dsh.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_real_hermes.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_hermes.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_real_opencode.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_opencode.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/dsh_session_real/README.md",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/dsh_session_real/README.md"
+},
+{
+"term": "openai",
+"path": "tests/deploy/test_generator_deploy.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/deploy/test_generator_deploy.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_e2b_run.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_e2b_run.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/native_session_real/README.md",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/native_session_real/README.md"
+},
+{
+"term": "openai",
+"path": "tests/api/inference/test_sse_streams.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_sse_streams.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/opencode_session_real/README.md",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/opencode_session_real/README.md"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_real_terminus.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_real_terminus.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/reefine/test_reefine_multimodal.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/reefine/test_reefine_multimodal.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_harness_model_route.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_model_route.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_terminus_model_route.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_terminus_model_route.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_harness_sync.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_sync.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_model_binding.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_model_binding.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/test_real_codex.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_codex.py"
+},
+{
+"term": "openai",
+"path": "tests/core/test_atif_payloads.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/core/test_atif_payloads.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/tttd/test_guidance_ttt.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/tttd/test_guidance_ttt.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_harness_run.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_run.py"
+},
+{
+"term": "openai",
+"path": "tests/smoke/native_inference.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/native_inference.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_native_serve.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_native_serve.py"
+},
+{
+"term": "openai",
+"path": "tests/samples/test_generator_designer.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/samples/test_generator_designer.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/meta_harness/test_terminus_tree.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_terminus_tree.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/gepa/test_gepa_aime_harness.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/gepa/test_gepa_aime_harness.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/support.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/support.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_harbor_task_run.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harbor_task_run.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/test_task_rollout_runner.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_task_rollout_runner.py"
+},
+{
+"term": "openai",
+"path": "tests/tinker_backend/test_tinker_client.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/tinker_backend/test_tinker_client.py"
+},
+{
+"term": "openai",
+"path": "tests/inference/vllm/test_vllm_chat_capture.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/inference/vllm/test_vllm_chat_capture.py"
+},
+{
+"term": "openai",
+"path": "tests/inference/sglang/test_sglang_chat_capture.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/inference/sglang/test_sglang_chat_capture.py"
+},
+{
+"term": "openai",
+"path": "tests/api/inference/test_inference_stream_relay.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_inference_stream_relay.py"
+},
+{
+"term": "openai",
+"path": "tests/api/inference/test_inference_service.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_inference_service.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_designer.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_designer.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/pi_session_real/session.jsonl",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/pi_session_real/session.jsonl"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_checks.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_checks.py"
+},
+{
+"term": "openai",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_generator.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_generator.py"
+},
+{
+"term": "openai",
+"path": "tests/contributing/data/production_interfaces/harness.yaml",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/contributing/data/production_interfaces/harness.yaml"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/harness_goldens/native/native/models.json",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/harness_goldens/native/native/models.json"
+},
+{
+"term": "openai",
+"path": "tests/recipes/tttd/test_guidance_ttt_tasks.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/tttd/test_guidance_ttt_tasks.py"
+},
+{
+"term": "openai",
+"path": "tests/harness/data/dsh_session_real/--work-session-capture-workspace--/session-fa445ed6-b21a-497b-a52c-7f8a55cadc08/session.jsonl",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/data/dsh_session_real/--work-session-capture-workspace--/session-fa445ed6-b21a-497b-a52c-7f8a55cadc08/session.jsonl"
+},
+{
+"term": "anthropic",
+"path": "tests/smoke/test_real_claude.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/smoke/test_real_claude.py"
+},
+{
+"term": "anthropic",
+"path": "tests/core/test_atif_payloads.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/core/test_atif_payloads.py"
+},
+{
+"term": "anthropic",
+"path": "tests/core/test_trajectory_index.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/core/test_trajectory_index.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/inference/test_sse_streams.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_sse_streams.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_harness_model_route.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_model_route.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_auth.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/test_auth.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_harness_sync.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_sync.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_model_binding.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_model_binding.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipe/test_reef_recipes.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipe/test_reef_recipes.py"
+},
+{
+"term": "anthropic",
+"path": "tests/samples/test_record_sets.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/samples/test_record_sets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/inference/test_runtime_registry.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_runtime_registry.py"
+},
+{
+"term": "anthropic",
+"path": "tests/train/test_training_data_samples.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/train/test_training_data_samples.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_reef_contracts.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/test_reef_contracts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_harness_render.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_render.py"
+},
+{
+"term": "anthropic",
+"path": "tests/inference/vllm/test_vllm_chat_capture.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/inference/vllm/test_vllm_chat_capture.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_harbor_task_run.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harbor_task_run.py"
+},
+{
+"term": "anthropic",
+"path": "tests/harness/test_task_rollout_runner.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_task_rollout_runner.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/inference/test_inference_stream_relay.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/api/inference/test_inference_stream_relay.py"
+},
+{
+"term": "anthropic",
+"path": "tests/inference/sglang/test_sglang_chat_capture.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/inference/sglang/test_sglang_chat_capture.py"
+},
+{
+"term": "anthropic",
+"path": "tests/samples/test_generator_server.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/samples/test_generator_server.py"
+},
+{
+"term": "anthropic",
+"path": "tests/observability/test_record_tracing.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/observability/test_record_tracing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipes/reefine/test_reefine_agent.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/reefine/test_reefine_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipes/meta_harness/test_terminus_agent.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/meta_harness/test_terminus_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_checks.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_checks.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_generator.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_generator.py"
+},
+{
+"term": "anthropic",
+"path": "tests/recipes/autoenvscaling/test_autoenvscaling_claude_designer.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/recipes/autoenvscaling/test_autoenvscaling_claude_designer.py"
+},
+{
+"term": "ai-sdk",
+"path": "tests/harness/test_harness_render.py",
+"url": "https://raw.githubusercontent.com/Human-Agent-Society/reef/5d453e72b1ddff1cabc6799ce675f20e0ebd23eb/tests/harness/test_harness_render.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T20:35:44Z"
+}

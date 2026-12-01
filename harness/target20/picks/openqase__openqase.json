@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openqase/openqase/3e4e11376ec7e127ffd83c65e571643622ca8496/.github/workflows/ci.yml#L56 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openqase/openqase/3e4e11376ec7e127ffd83c65e571643622ca8496/.github/workflows/ci.yml#L101 step: npm run test:integration",
+     "https://raw.githubusercontent.com/openqase/openqase/3e4e11376ec7e127ffd83c65e571643622ca8496/package.json#L30 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {},
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/openqase/openqase/3e4e11376ec7e127ffd83c65e571643622ca8496/package.json#L30",
+  "https://raw.githubusercontent.com/openqase/openqase/3e4e11376ec7e127ffd83c65e571643622ca8496/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

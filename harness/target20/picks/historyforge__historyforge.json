@@ -1,0 +1,58 @@
+{
+ "workflow_file": "application-checks.yml",
+ "workflow_path": ".github/workflows/application-checks.yml",
+ "test_workflow_file": ".github/workflows/application-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/historyforge/historyforge/b3f6fe13b758717a8dfd13eea3befc23b88aa70b/.github/workflows/application-checks.yml#L23 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/historyforge/historyforge/b3f6fe13b758717a8dfd13eea3befc23b88aa70b/.github/workflows/application-checks.yml#L79 step: node --test spec/javascript/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test spec/javascript/*.test.cjs",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "BASE_URL": "localhost:3000",
+    "RECAPTCHA_SITE_KEY": "test-site-key",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/historyforge/historyforge/b3f6fe13b758717a8dfd13eea3befc23b88aa70b/.github/workflows/application-checks.yml#L79",
+  "",
+  ""
+ ]
+}

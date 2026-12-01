@@ -1,0 +1,59 @@
+{
+ "workflow_file": "main.yaml",
+ "workflow_path": ".github/workflows/main.yaml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / etl\\-test\\-check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "etl-test-check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/codeforjapan/BirdXplorer/68f3c912aaff3a1bd6733afcbd870bc370796d7e/.github/workflows/test.yml#L66 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codeforjapan/BirdXplorer/68f3c912aaff3a1bd6733afcbd870bc370796d7e/.github/workflows/test.yml#L95 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {
+    "X_USERNAME": "${{ secrets.X_USERNAME }}",
+    "X_PASSWORD": "${{ secrets.X_PASSWORD }}",
+    "X_EMAIL": "${{ secrets.X_EMAIL }}",
+    "X_EMAIL_PASSWORD": "${{ secrets.X_EMAIL_PASSWORD }}",
+    "BX_TEST_DB_URL": "postgresql://postgres:birdxplorer@localhost:5433/postgres"
+   },
+   "env": {
+    "X_USERNAME": "${{ secrets.X_USERNAME }}",
+    "X_PASSWORD": "${{ secrets.X_PASSWORD }}",
+    "X_EMAIL": "${{ secrets.X_EMAIL }}",
+    "X_EMAIL_PASSWORD": "${{ secrets.X_EMAIL_PASSWORD }}",
+    "BX_TEST_DB_URL": "postgresql://postgres:birdxplorer@localhost:5433/postgres"
+   },
+   "regex": "test / etl\\-test\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/codeforjapan/BirdXplorer/68f3c912aaff3a1bd6733afcbd870bc370796d7e/.github/workflows/test.yml#L95",
+  "https://raw.githubusercontent.com/codeforjapan/BirdXplorer/68f3c912aaff3a1bd6733afcbd870bc370796d7e/etl/pyproject.toml",
+  "config without -n"
+ ]
+}

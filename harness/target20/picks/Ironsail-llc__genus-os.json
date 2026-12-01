@@ -1,0 +1,138 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-autonomy",
+  "test\\-integration",
+  "bench\\-turn"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-autonomy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L263 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L296 step: pytest robothor/autonomy/tests/ robothor/engine/tests/test_browser_resources.py -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest robothor/autonomy/tests/ robothor/engine/tests/test_browser_resources.py -q",
+   "step_env": {},
+   "env": {
+    "AUTONOMY_TEST_DSN": "host=127.0.0.1 port=5432 user=autonomy password=autonomy dbname=autonomy_test",
+    "ROBOTHOR_DB_HOST": "127.0.0.1",
+    "ROBOTHOR_DB_PORT": "5432",
+    "ROBOTHOR_DB_NAME": "autonomy_test",
+    "ROBOTHOR_DB_USER": "autonomy",
+    "ROBOTHOR_DB_PASSWORD": "autonomy",
+    "ROBOTHOR_WORKSPACE": "${{ github.workspace }}"
+   },
+   "regex": "test\\-autonomy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L320 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L379 step: pytest tests/ robothor/ -m \"integration and not llm\" -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ robothor/ -m \"integration and not llm\" -v",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "robothor",
+    "ROBOTHOR_TEST_DB_DSN": "dbname=robothor_test user=robothor password=robothor host=localhost port=5432",
+    "ROBOTHOR_TEST_ADMIN_DSN": "dbname=postgres user=robothor password=robothor host=localhost port=5432",
+    "ROOMS_TESTS_REQUIRE_DB": "1",
+    "ROBOTHOR_DB_HOST": "127.0.0.1",
+    "ROBOTHOR_DB_PORT": "5432",
+    "ROBOTHOR_DB_NAME": "robothor_test",
+    "ROBOTHOR_DB_USER": "robothor",
+    "ROBOTHOR_DB_PASSWORD": "robothor"
+   },
+   "regex": "test\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "bench-turn",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L449 step: docker run -d --name bench-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L428 step: pytest bench/turn/tests -q"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "cmd": "pytest bench/turn/tests -q",
+   "step_env": {},
+   "env": {
+    "ROBOTHOR_DB_HOST": "127.0.0.1",
+    "ROBOTHOR_DB_PORT": "5432",
+    "ROBOTHOR_DB_NAME": "robothor_test",
+    "ROBOTHOR_DB_USER": "robothor",
+    "ROBOTHOR_DB_PASSWORD": "robothor",
+    "ROBOTHOR_REDIS_HOST": "127.0.0.1",
+    "ROBOTHOR_REDIS_PORT": "6379",
+    "ROBOTHOR_OLLAMA_URL": "http://127.0.0.1:11434",
+    "OLLAMA_API_BASE": "http://127.0.0.1:11434",
+    "OPENROUTER_API_BASE": "http://127.0.0.1:11434/v1",
+    "OPENROUTER_API_KEY": "mock-llm-not-a-key",
+    "BENCH_MODEL": "openrouter/deepseek/deepseek-v4-pro",
+    "PYTHONUNBUFFERED": "1",
+    "EVENT": "${{ github.event_name }}",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "bench\\-turn",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L296",
+  "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/pytest.ini",
+  "config without -n"
+ ]
+}
