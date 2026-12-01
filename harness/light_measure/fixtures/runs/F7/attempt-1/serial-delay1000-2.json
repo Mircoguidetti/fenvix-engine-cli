@@ -1,0 +1,157 @@
+{
+ "LM_DELAY_MS": 1000,
+ "app": "fixture:F7",
+ "cache": "none (fixture has no dependencies)",
+ "cmd": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay1000-2.jsonl tests/*.test.mjs",
+ "commit": "151b54a337f73c39e81f73e0413b80e792d5d9a4",
+ "engine": "not used",
+ "exit": 0,
+ "k": 2,
+ "kind": "serial-delay1000",
+ "machine": {
+  "boot_id": "f15223c3-71f2-45b6-9eb0-c2d3764b3d3a",
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "host": "vm",
+  "mem_total_kb": 16473216,
+  "nproc": 4
+ },
+ "postgres": {},
+ "runner_version": "v22.23.5",
+ "started_at": "2026-12-01T12:20:12Z",
+ "steps": [
+  {
+   "check": false,
+   "cmd": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay1000-2.jsonl tests/*.test.mjs",
+   "cwd": "",
+   "dropped_flags": [],
+   "exit": 0,
+   "files": [
+    {
+     "clock_skew_ms": -5.6341849999998885,
+     "complete_t": 1796127608334,
+     "dequeue_t": 1796127607257,
+     "file": "tests/f1.test.mjs",
+     "p4_s": 1.081695669,
+     "p5_s": 0.0009385160000000001,
+     "skew_flag": false,
+     "wall_ms": 1082.634185,
+     "wall_s": 1.0826341849999999
+    },
+    {
+     "clock_skew_ms": -0.059064000000034866,
+     "complete_t": 1796127609440,
+     "dequeue_t": 1796127608334,
+     "file": "tests/f2.test.mjs",
+     "p4_s": 1.1044723920000001,
+     "p5_s": 0.0015866720000000001,
+     "skew_flag": false,
+     "wall_ms": 1106.059064,
+     "wall_s": 1.106059064
+    },
+    {
+     "clock_skew_ms": -0.9900150000000849,
+     "complete_t": 1796127610545,
+     "dequeue_t": 1796127609440,
+     "file": "tests/f3.test.mjs",
+     "p4_s": 1.1042328030000002,
+     "p5_s": 0.001757212,
+     "skew_flag": false,
+     "wall_ms": 1105.990015,
+     "wall_s": 1.1059900150000002
+    },
+    {
+     "clock_skew_ms": -0.344716999999946,
+     "complete_t": 1796127611630,
+     "dequeue_t": 1796127610545,
+     "file": "tests/f4.test.mjs",
+     "p4_s": 1.084049068,
+     "p5_s": 0.001295649,
+     "skew_flag": false,
+     "wall_ms": 1085.344717,
+     "wall_s": 1.085344717
+    },
+    {
+     "clock_skew_ms": -2.0882870000000366,
+     "complete_t": 1796127612695,
+     "dequeue_t": 1796127611631,
+     "file": "tests/f5.test.mjs",
+     "p4_s": 1.0651604330000002,
+     "p5_s": 0.000927854,
+     "skew_flag": false,
+     "wall_ms": 1066.088287,
+     "wall_s": 1.0660882870000001
+    }
+   ],
+   "flags": [
+    "workflow runs parallel: --test-concurrency default"
+   ],
+   "index": 1,
+   "iso_flag": "--experimental-test-isolation",
+   "log_tail": "\n$ sh -c node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay1000-2.jsonl tests/*.test.mjs\n\u2714 f1 one (0.70276ms)\n\u2714 f1 two (0.098394ms)\n\u2714 f1 three (0.137362ms)\n\u2714 f2 one (1.093109ms)\n\u2714 f2 two (0.265209ms)\n\u2714 f2 three (0.228354ms)\n\u2714 f3 one (1.112522ms)\n\u2714 f3 two (0.267166ms)\n\u2714 f3 three (0.377524ms)\n\u2714 f4 one (0.881507ms)\n\u2714 f4 two (0.190896ms)\n\u2714 f4 three (0.223246ms)\n\u2714 f5 one (0.703705ms)\n\u2714 f5 two (0.096318ms)\n\u2714 f5 three (0.127831ms)\n\u2139 tests 15\n\u2139 suites 0\n\u2139 pass 15\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 5473.831728\n",
+   "mode": "process",
+   "n_files": 5,
+   "n_selected": 5,
+   "n_tests": 15,
+   "name": "F7",
+   "node": "v22.23.5",
+   "phases": {
+    "first_file": "tests/f1.test.mjs",
+    "isolation": 4.357914696,
+    "notes": [],
+    "p3": {
+     "in_runner_db_setup": "not applicable: no global setup before Node 24",
+     "startup_to_first_file": 0.105658203125,
+     "total": 0.13361559900110084
+    },
+    "p4": 5.439610365,
+    "p5": 0.006505903
+   },
+   "reporter_file_bytes": 13361,
+   "step": null,
+   "tests": {
+    "tests/f1.test.mjs:5:1:f1 one#0": "passed",
+    "tests/f1.test.mjs:6:1:f1 two#0": "passed",
+    "tests/f1.test.mjs:7:1:f1 three#0": "passed",
+    "tests/f2.test.mjs:5:1:f2 one#0": "passed",
+    "tests/f2.test.mjs:6:1:f2 two#0": "passed",
+    "tests/f2.test.mjs:7:1:f2 three#0": "passed",
+    "tests/f3.test.mjs:5:1:f3 one#0": "passed",
+    "tests/f3.test.mjs:6:1:f3 two#0": "passed",
+    "tests/f3.test.mjs:7:1:f3 three#0": "passed",
+    "tests/f4.test.mjs:5:1:f4 one#0": "passed",
+    "tests/f4.test.mjs:6:1:f4 two#0": "passed",
+    "tests/f4.test.mjs:7:1:f4 three#0": "passed",
+    "tests/f5.test.mjs:5:1:f5 one#0": "passed",
+    "tests/f5.test.mjs:6:1:f5 two#0": "passed",
+    "tests/f5.test.mjs:7:1:f5 three#0": "passed"
+   },
+   "timed_out": false,
+   "truncated": false,
+   "wall_s": 5.579731867001101,
+   "workflow_cmd": "node --test tests/*.test.mjs",
+   "workflow_mode": "process"
+  }
+ ],
+ "test_wall_s": 5.579731867001101,
+ "tests": {
+  "tests/f1.test.mjs:5:1:f1 one#0": "passed",
+  "tests/f1.test.mjs:6:1:f1 two#0": "passed",
+  "tests/f1.test.mjs:7:1:f1 three#0": "passed",
+  "tests/f2.test.mjs:5:1:f2 one#0": "passed",
+  "tests/f2.test.mjs:6:1:f2 two#0": "passed",
+  "tests/f2.test.mjs:7:1:f2 three#0": "passed",
+  "tests/f3.test.mjs:5:1:f3 one#0": "passed",
+  "tests/f3.test.mjs:6:1:f3 two#0": "passed",
+  "tests/f3.test.mjs:7:1:f3 three#0": "passed",
+  "tests/f4.test.mjs:5:1:f4 one#0": "passed",
+  "tests/f4.test.mjs:6:1:f4 two#0": "passed",
+  "tests/f4.test.mjs:7:1:f4 three#0": "passed",
+  "tests/f5.test.mjs:5:1:f5 one#0": "passed",
+  "tests/f5.test.mjs:6:1:f5 two#0": "passed",
+  "tests/f5.test.mjs:7:1:f5 three#0": "passed"
+ },
+ "toolchain": {
+  "node": "v22.23.5"
+ },
+ "wall_s": 5.579731867001101
+}

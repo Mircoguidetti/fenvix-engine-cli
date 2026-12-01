@@ -1,4 +1,4 @@
-# Fixtures: 5 of 5 PASS
+# Fixtures: 8 of 8 PASS
 
 All values MEASURED with the harness of `claude/light-measure` (engine not used); medians of 3 runs; each fixture ran through `measure.py` (`test_command_run`, the same pinned-command, reporter and phase path as an app). Raw run files: `fixtures/runs/<F>/attempt-<n>/`; summary: `fixtures/results.json`.
 
@@ -17,10 +17,26 @@ The coordinator answered the F5 doubt with reading (b), recorded as eng review /
 
 The per-file attribution is as designed: collectDuration is ~1.01 s in each of the 5 isolated files and in only the first `--no-isolate` file (the other four: 4-8 ms). The removable wall also contains the per-file worker start of isolation (Vitest 3 default `forks` pool), which `--no-isolate` removes too. Diagnostic run (not an attempt, same commands, LM_DELAY_MS=0): isolated walls 1.255 / 1.355 / 1.204 s (median 1.255), no-isolate 0.703 / 0.653 / 0.703 s (median 0.703): 0.55 s of the removable is not import time. Attempts 2 and 3 were re-runs without a harness change, because no defect was found. Doubt sent to the coordinator; answered by amendment A1 above.
 
+## F6-F8: amendment A2 (node:test, 2026-12-01)
+
+F6-F8 run on the same boot as Sefaria's measurement, after it ended (no app measured at the same time). Node is the
+toolchain v22.23.5 (first on PATH), so the fixtures do not depend on the system node. The command is the A2 pinned
+command built from `node --test tests/*.test.mjs` (`--test-concurrency=1`, `--experimental-test-isolation=process|none`,
+the light-measure reporter to a file next to spec on stdout).
+
+- F6 (phase 4 attribution, process isolation): a top-level 1000 ms `Atomics.wait` in a module all 5 files import lands in
+  each file's phase 4 (per-file delta 0.99-1.02 s) and not in phase 5 (delta of the phase-5 sum 0.0007 s).
+- F7 (removable of a process step): removable = median process wall - median none wall; removable(1000) 4.473 s -
+  removable(0) 0.352 s = 4.122 s, in 3.6-4.4. removable(0) is 0.070 s per file: node's own per-file process start.
+- F8 (one-sided hook rule): with a 200 ms file-level beforeEach in a.test.mjs and 2.0 s of test bodies elsewhere, phase 5
+  under none grows by 2.207 s (beforeEach runs before every test of every file once files share a process) and the rule
+  fires; at 0 ms the delta is -0.001 s and it does not fire. Walls: process 2.61 s, none 4.52 s (median, at 200 ms).
+
 ## Unit tests
 
-`python3 -m pytest harness/light_measure/test_light_measure.py -q` (after amendment A1) -> `13 passed in 0.04s`, exit 0 (12 formula/table tests + the fixture acceptance read-back).
-
+`python3 -m pytest harness/light_measure/test_light_measure.py -q` (after amendment A2, with F6-F8 in results.json) ->
+`30 passed in 0.12s`, exit 0 (formula, table, node:test parser, detector and value-option tests + the fixture
+acceptance read-back of F1-F8).
 
 ## F1: PASS (1 attempt(s))
 
@@ -399,6 +415,213 @@ The per-file attribution is as designed: collectDuration is ~1.01 s in each of t
  "removable_d0": 0.7050275520000184,
  "removable_d1000": 4.720129111999995,
  "removable_delta": 4.015101559999977
+}
+```
+
+## F6: PASS (1 attempt(s))
+
+### attempt 1: PASS
+
+- machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, MemTotal 16473216 kB, host vm, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a; commit 151b54a337f7; engine not used
+- tool versions: runner v22.23.5, toolchain {"node": "v22.23.5"}
+- command `serial-delay0` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F6/attempt-1/serial-delay0-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `serial-delay1000` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F6/attempt-1/serial-delay1000-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- expected / tolerance: per file phase 4 grows by 1.0 s (0.9-1.1); |delta phase 5| < 0.2 s
+- values:
+
+```json
+{
+ "delta_p5_sum_median": 0.0007394309999999996,
+ "p5_sum_with": [
+  0.007315403,
+  0.006847130999999999,
+  0.005946394
+ ],
+ "p5_sum_without": [
+  0.005220499,
+  0.007522876,
+  0.0061077
+ ],
+ "per_file": {
+  "tests/f1.test.mjs": {
+   "delta_p4_median": 1.014441324,
+   "p4_with": [
+    1.087444935,
+    1.090447991,
+    1.0976774230000002
+   ],
+   "p4_without": [
+    0.07600666700000001,
+    0.09652689099999999,
+    0.07039319599999999
+   ],
+   "pass": true
+  },
+  "tests/f2.test.mjs": {
+   "delta_p4_median": 0.9923800150000001,
+   "p4_with": [
+    1.0896461290000001,
+    1.065474047,
+    1.077541013
+   ],
+   "p4_without": [
+    0.075964296,
+    0.08516099800000002,
+    0.087885213
+   ],
+   "pass": true
+  },
+  "tests/f3.test.mjs": {
+   "delta_p4_median": 0.9946773680000001,
+   "p4_with": [
+    1.080800827,
+    1.0895280639999998,
+    1.076820841
+   ],
+   "p4_without": [
+    0.07260028,
+    0.097834539,
+    0.086123459
+   ],
+   "pass": true
+  },
+  "tests/f4.test.mjs": {
+   "delta_p4_median": 0.996548397,
+   "p4_with": [
+    1.087166157,
+    1.076114238,
+    1.0906645039999998
+   ],
+   "p4_without": [
+    0.06486355499999999,
+    0.099947072,
+    0.09061775999999999
+   ],
+   "pass": true
+  },
+  "tests/f5.test.mjs": {
+   "delta_p4_median": 0.989519386,
+   "p4_with": [
+    1.101646745,
+    1.081061207,
+    1.085056198
+   ],
+   "p4_without": [
+    0.10098527000000002,
+    0.06668809799999999,
+    0.095536812
+   ],
+   "pass": true
+  }
+ }
+}
+```
+
+## F7: PASS (1 attempt(s))
+
+### attempt 1: PASS
+
+- machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, MemTotal 16473216 kB, host vm, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a; commit 151b54a337f7; engine not used
+- tool versions: runner v22.23.5, toolchain {"node": "v22.23.5"}
+- command `none-delay0` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/none-delay0-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `none-delay1000` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/none-delay1000-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `serial-delay0` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay0-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `serial-delay1000` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay1000-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- expected / tolerance: removable(1000) - removable(0) = 4.0 s (3.6-4.4)
+- values:
+
+```json
+{
+ "none_walls_d0": [
+  0.15127862000008463,
+  0.15142308500071522,
+  0.15133616399907623
+ ],
+ "none_walls_d1000": [
+  1.1065879710004083,
+  1.156448346999241,
+  1.105974926998897
+ ],
+ "removable_d0": 0.35159651299909456,
+ "removable_d0_per_file": 0.07031930259981892,
+ "removable_d1000": 4.473143896000693,
+ "removable_delta": 4.121547383001598,
+ "serial_walls_d0": [
+  0.5029326769981708,
+  0.5530106969999906,
+  0.5026219680003123
+ ],
+ "serial_walls_d1000": [
+  5.528337765001197,
+  5.579731867001101,
+  5.581434381998406
+ ]
+}
+```
+
+## F8: PASS (1 attempt(s))
+
+### attempt 1: PASS
+
+- machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, MemTotal 16473216 kB, host vm, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a; commit 151b54a337f7; engine not used
+- tool versions: runner v22.23.5, toolchain {"node": "v22.23.5"}
+- command `none-hook0` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/none-hook0-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `none-hook200` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/none-hook200-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `serial-hook0` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/serial-hook0-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- command `serial-hook200` (env LM_DELAY_MS per tag): `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/serial-hook200-1.jsonl tests/*.test.mjs`; exits [0, 0, 0]
+- expected / tolerance: the hook rule fires at LM_HOOK_MS=200 and not at 0 (walls about 2.4 s process, 4.5 s none)
+- values:
+
+```json
+{
+ "LM_HOOK_MS=0": {
+  "delta_median": -0.001015614999999137,
+  "fires": false,
+  "none_p5": [
+   2.0043106880000003,
+   2.004832048,
+   2.0045065980000003
+  ],
+  "none_walls": [
+   2.1119976609988953,
+   2.1115663679993304,
+   2.1118207840008836
+  ],
+  "serial_p5": [
+   2.0055222129999994,
+   2.006189401,
+   2.0050762210000004
+  ],
+  "serial_walls": [
+   2.3618704810032796,
+   2.3633819469978334,
+   2.3674530450007296
+  ]
+ },
+ "LM_HOOK_MS=200": {
+  "delta_median": 2.2071927919999994,
+  "fires": true,
+  "none_p5": [
+   4.414438399,
+   4.4139138959999995,
+   4.415347313
+  ],
+  "none_walls": [
+   4.575019546002295,
+   4.523722580001049,
+   4.524448536001728
+  ],
+  "serial_p5": [
+   2.207148012,
+   2.207561929,
+   2.2072456070000004
+  ],
+  "serial_walls": [
+   2.6666876659983245,
+   2.564517055001488,
+   2.613305560997105
+  ]
+ }
 }
 ```
 

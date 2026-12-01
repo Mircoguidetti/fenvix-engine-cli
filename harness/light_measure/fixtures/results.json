@@ -581,5 +581,304 @@
    }
   ],
   "pass": true
+ },
+ "F6": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "serial-delay0": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F6/attempt-1/serial-delay0-1.jsonl tests/*.test.mjs",
+     "serial-delay1000": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F6/attempt-1/serial-delay1000-1.jsonl tests/*.test.mjs"
+    },
+    "commit": "151b54a337f73c39e81f73e0413b80e792d5d9a4",
+    "detail": {
+     "delta_p5_sum_median": 0.0007394309999999996,
+     "expected": "per file phase 4 grows by 1.0 s (0.9-1.1); |delta phase 5| < 0.2 s",
+     "p5_sum_with": [
+      0.007315403,
+      0.006847130999999999,
+      0.005946394
+     ],
+     "p5_sum_without": [
+      0.005220499,
+      0.007522876,
+      0.0061077
+     ],
+     "per_file": {
+      "tests/f1.test.mjs": {
+       "delta_p4_median": 1.014441324,
+       "p4_with": [
+        1.087444935,
+        1.090447991,
+        1.0976774230000002
+       ],
+       "p4_without": [
+        0.07600666700000001,
+        0.09652689099999999,
+        0.07039319599999999
+       ],
+       "pass": true
+      },
+      "tests/f2.test.mjs": {
+       "delta_p4_median": 0.9923800150000001,
+       "p4_with": [
+        1.0896461290000001,
+        1.065474047,
+        1.077541013
+       ],
+       "p4_without": [
+        0.075964296,
+        0.08516099800000002,
+        0.087885213
+       ],
+       "pass": true
+      },
+      "tests/f3.test.mjs": {
+       "delta_p4_median": 0.9946773680000001,
+       "p4_with": [
+        1.080800827,
+        1.0895280639999998,
+        1.076820841
+       ],
+       "p4_without": [
+        0.07260028,
+        0.097834539,
+        0.086123459
+       ],
+       "pass": true
+      },
+      "tests/f4.test.mjs": {
+       "delta_p4_median": 0.996548397,
+       "p4_with": [
+        1.087166157,
+        1.076114238,
+        1.0906645039999998
+       ],
+       "p4_without": [
+        0.06486355499999999,
+        0.099947072,
+        0.09061775999999999
+       ],
+       "pass": true
+      },
+      "tests/f5.test.mjs": {
+       "delta_p4_median": 0.989519386,
+       "p4_with": [
+        1.101646745,
+        1.081061207,
+        1.085056198
+       ],
+       "p4_without": [
+        0.10098527000000002,
+        0.06668809799999999,
+        0.095536812
+       ],
+       "pass": true
+      }
+     }
+    },
+    "exits": {
+     "serial-delay0": [
+      0,
+      0,
+      0
+     ],
+     "serial-delay1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "f15223c3-71f2-45b6-9eb0-c2d3764b3d3a",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473216,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "v22.23.5",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F7": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "none-delay0": "node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/none-delay0-1.jsonl tests/*.test.mjs",
+     "none-delay1000": "node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/none-delay1000-1.jsonl tests/*.test.mjs",
+     "serial-delay0": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay0-1.jsonl tests/*.test.mjs",
+     "serial-delay1000": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F7/attempt-1/serial-delay1000-1.jsonl tests/*.test.mjs"
+    },
+    "commit": "151b54a337f73c39e81f73e0413b80e792d5d9a4",
+    "detail": {
+     "expected": "removable(1000) - removable(0) = 4.0 s (3.6-4.4)",
+     "none_walls_d0": [
+      0.15127862000008463,
+      0.15142308500071522,
+      0.15133616399907623
+     ],
+     "none_walls_d1000": [
+      1.1065879710004083,
+      1.156448346999241,
+      1.105974926998897
+     ],
+     "removable_d0": 0.35159651299909456,
+     "removable_d0_per_file": 0.07031930259981892,
+     "removable_d1000": 4.473143896000693,
+     "removable_delta": 4.121547383001598,
+     "serial_walls_d0": [
+      0.5029326769981708,
+      0.5530106969999906,
+      0.5026219680003123
+     ],
+     "serial_walls_d1000": [
+      5.528337765001197,
+      5.579731867001101,
+      5.581434381998406
+     ]
+    },
+    "exits": {
+     "none-delay0": [
+      0,
+      0,
+      0
+     ],
+     "none-delay1000": [
+      0,
+      0,
+      0
+     ],
+     "serial-delay0": [
+      0,
+      0,
+      0
+     ],
+     "serial-delay1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "f15223c3-71f2-45b6-9eb0-c2d3764b3d3a",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473216,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "v22.23.5",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F8": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "none-hook0": "node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/none-hook0-1.jsonl tests/*.test.mjs",
+     "none-hook200": "node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/none-hook200-1.jsonl tests/*.test.mjs",
+     "serial-hook0": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/serial-hook0-1.jsonl tests/*.test.mjs",
+     "serial-hook200": "node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/fixtures/logs/F8/attempt-1/serial-hook200-1.jsonl tests/*.test.mjs"
+    },
+    "commit": "151b54a337f73c39e81f73e0413b80e792d5d9a4",
+    "detail": {
+     "LM_HOOK_MS=0": {
+      "delta_median": -0.001015614999999137,
+      "fires": false,
+      "none_p5": [
+       2.0043106880000003,
+       2.004832048,
+       2.0045065980000003
+      ],
+      "none_walls": [
+       2.1119976609988953,
+       2.1115663679993304,
+       2.1118207840008836
+      ],
+      "serial_p5": [
+       2.0055222129999994,
+       2.006189401,
+       2.0050762210000004
+      ],
+      "serial_walls": [
+       2.3618704810032796,
+       2.3633819469978334,
+       2.3674530450007296
+      ]
+     },
+     "LM_HOOK_MS=200": {
+      "delta_median": 2.2071927919999994,
+      "fires": true,
+      "none_p5": [
+       4.414438399,
+       4.4139138959999995,
+       4.415347313
+      ],
+      "none_walls": [
+       4.575019546002295,
+       4.523722580001049,
+       4.524448536001728
+      ],
+      "serial_p5": [
+       2.207148012,
+       2.207561929,
+       2.2072456070000004
+      ],
+      "serial_walls": [
+       2.6666876659983245,
+       2.564517055001488,
+       2.613305560997105
+      ]
+     },
+     "expected": "the hook rule fires at LM_HOOK_MS=200 and not at 0 (walls about 2.4 s process, 4.5 s none)"
+    },
+    "exits": {
+     "none-hook0": [
+      0,
+      0,
+      0
+     ],
+     "none-hook200": [
+      0,
+      0,
+      0
+     ],
+     "serial-hook0": [
+      0,
+      0,
+      0
+     ],
+     "serial-hook200": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "f15223c3-71f2-45b6-9eb0-c2d3764b3d3a",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473216,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "v22.23.5",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": true
  }
 }
