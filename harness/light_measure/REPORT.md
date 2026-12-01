@@ -171,3 +171,9 @@ counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
   retry." Not retried beyond one try per required message. Undelivered so far: "Fixtures ready:
   harness/light_measure/FIXTURES.md on claude/light-measure 5b8a82c: F6 PASS, F7 PASS, F8 PASS". The commits on
   `claude/light-measure` carry the same information.
+- Image clean-up after each app: `docker image rm postgres:16` was refused ("conflict: unable to delete postgres:16 (must
+  be forced) - container f94bdeb64b9d is using its referenced image"); that container is `lmtest`, the docker check of
+  Part 1 (exited). Skipped, not forced; the image stays. Every other image of batch 1 was removed. The fenvix-app
+  clone is kept in `/root/lm/Mircoguidetti__fenvix-app` (our own app); the Sefaria and langwatch directories were removed.
+- langwatch: the same 2 tests fail in all 3 serial runs here (`tests/test_http_client.py::test_get_hop_across_a_no_proxy_boundary_uses_the_mount_of_the_new_host`
+  and its `_async` variant); not investigated (they are counted in the reference set as failed, within the 10% rule).
