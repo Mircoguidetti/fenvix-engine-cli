@@ -1,4 +1,4 @@
-DONE: 1 measured, 0 failed of 3 apps
+DONE: 2 measured, 0 failed of 3 apps
 
 # light-measure report
 
@@ -29,6 +29,28 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 ## 2. Per-app table
 
 <!-- table:start -->
+### Mircoguidetti__fenvix-app
+
+- **app:** `Mircoguidetti/fenvix-app@1542d564ddc6`
+- **runner and version:** node_test v22.23.5
+- **files and tests (serial median run):** files 75; tests 787: passed 787 / failed 0 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit cffea093527a, engine not used)
+- **GitHub duration:** UNKNOWN (G missing (UNKNOWN in the coordinator's table)); runner ubuntu-24.04 (vCPU not given) (UNKNOWN vCPU)
+- **G used:** UNKNOWN (G missing)
+- **phases (median of 3, s, cold install; sums over the node:test steps):** 1 install 21.99 | 2 prepare 50.98 (prepare steps 23.06 + other commands 27.92) | 3 runner start-up 24.45 | 4 per-file setup 23.62 | 5 test bodies 188.15 | Rep 236.77 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473216 kB, boot f15223c3-71f2-45b6-9eb0-c2d3764b3d3a, commit cffea093527a, engine not used)
+- **isolation (phase 4 minus first file's, summed over the steps, information):** 22.52
+- **prepare per step (s, median):** `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color` 2.31; `node infra/bootstrap/build.mjs --check` 0.10; `python3 -m venv "$RUNNER_TEMP/cfn-lint" / "$RUNNER_TEMP/cfn-lint/bin/pip" install ` ... 9.65; `docker run -d --name scratch-pg -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:` ... 11.00
+- **node:test step 1 (github-app unit, `github-app`):** workflow `node --test --test-reporter=spec tests/unit/*.test.ts` (mode process); pinned serial `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/Mircoguidetti__fenvix-app/logs/serial-1-s1.jsonl tests/unit/*.test.ts`; serial walls [6.79, 6.68, 6.58] median 6.68 s (exits [0, 0, 0]); files 15, tests 237: passed 237 / failed 0 / skipped 0; phases (median s) 3 0.10 (start-up 0.08; in-runner DB setup not applicable: no global setup before Node 24) | 4 5.30 | 5 1.27; isolation (information) 4.80; extra (none) walls [2.47, 2.26, 2.51] (exits [0, 0, 0]); removable 4.209 MEASURED [median serial 6.683 - median none 2.473]; phase 5 extra minus serial (hook rule input) -0.299 MEASURED [median extra p5 - median serial p5]; lanes yes; test-set check: workflow's own command (own mode and concurrency): files 15, tests 237, exit 0; same test ids as serial-3: yes; dropped_flags ['--test-reporter=spec'] — MEASURED
+- **node:test step 2 (github-app integration, `github-app`):** workflow `node --test --test-reporter=spec --test-concurrency=1 tests/integration/*.test.ts` (mode process); pinned serial `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/Mircoguidetti__fenvix-app/logs/serial-1-s2.jsonl tests/integration/*.test.ts`; serial walls [107.8, 110.03, 107.24] median 107.80 s (exits [0, 0, 0]); files 21, tests 224: passed 224 / failed 0 / skipped 0; phases (median s) 3 0.09 (start-up 0.08; in-runner DB setup not applicable: no global setup before Node 24) | 4 13.26 | 5 94.41; isolation (information) 12.96; extra (none) walls [32.84, 33.69, 32.33] (exits [0, 0, 0]); removable 74.960 MEASURED [median serial 107.795 - median none 32.836]; phase 5 extra minus serial (hook rule input) -62.657 MEASURED [median extra p5 - median serial p5]; lanes yes; test-set check: workflow's own command (own mode and concurrency): files 21, tests 224, exit 0; same test ids as serial-3: yes; dropped_flags ['--test-reporter=spec', '--test-concurrency=1'] — MEASURED
+- **node:test step 3 (infra, `infra/github-app`):** workflow `node --test --experimental-test-isolation=none --test-reporter=spec --test-concurrency=1 test/*.test.ts` (mode none); pinned serial `node --test --test-concurrency=1 --experimental-test-isolation=none --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/Mircoguidetti__fenvix-app/logs/serial-1-s3.jsonl test/*.test.ts`; serial walls [70.07, 71.72, 70.83] median 70.83 s (exits [0, 0, 0]); files 16, tests 144: passed 144 / failed 0 / skipped 0; phases (median s) 3 24.02 (start-up UNKNOWN (isolation none); in-runner DB setup not applicable: no global setup before Node 24) | 4 0.00 (files share one process: imports are in phase 3) | 5 46.21; isolation (information) 0.00; extra (process) walls [131.98, 138.33, 141.68] (exits [1, 1, 1]); removable 0.000 MEASURED [already shared by the workflow]; process minus none (information) 67.502 MEASURED [138.328 - 70.826]; lanes no (node:test isolation none); test-set check: workflow's own command (own mode and concurrency): files 16, tests 144, exit 0; same test ids as serial-3: yes; dropped_flags ['--experimental-test-isolation=none', '--test-reporter=spec', '--test-concurrency=1'] — MEASURED
+- **node:test step 4 (deploy, `deploy`):** workflow `node --test --test-reporter=spec --test-concurrency=1 test/*.test.mjs` (mode process); pinned serial `node --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/Mircoguidetti__fenvix-app/logs/serial-1-s4.jsonl test/*.test.mjs`; serial walls [47.95, 48.96, 50.21] median 48.96 s (exits [0, 0, 0]); files 11, tests 91: passed 91 / failed 0 / skipped 0; phases (median s) 3 0.12 (start-up 0.08; in-runner DB setup not applicable: no global setup before Node 24) | 4 3.37 | 5 45.47; isolation (information) 3.21; extra (none) walls [46.59, 49.01, 48.0] (exits [0, 0, 0]); removable 0.958 MEASURED [median serial 48.958 - median none 48.000]; phase 5 extra minus serial (hook rule input) 1.408 MEASURED [median extra p5 - median serial p5]; lanes yes; test-set check: workflow's own command (own mode and concurrency): files 11, tests 91, exit 0; same test ids as serial-3: yes; dropped_flags ['--test-reporter=spec', '--test-concurrency=1'] — MEASURED
+- **node:test step 5 (dashboard unit, `.`):** workflow `node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts` (mode process); pinned serial `node --experimental-strip-types --disable-warning=ExperimentalWarning --test --test-concurrency=1 --experimental-test-isolation=process --test-reporter=spec --test-reporter-destination=stdout --test-reporter=/home/user/fenvix-engine-cli/harness/light_measure/node_test_reporter.mjs --test-reporter-destination=/root/lm/Mircoguidetti__fenvix-app/logs/serial-1-s5.jsonl tests/unit/*.test.ts`; serial walls [2.11, 2.16, 1.91] median 2.11 s (exits [0, 0, 0]); files 12, tests 91: passed 91 / failed 0 / skipped 0; phases (median s) 3 0.12 (start-up 0.09; in-runner DB setup not applicable: no global setup before Node 24) | 4 1.75 | 5 0.24; isolation (information) 1.59; extra (none) walls [0.5, 0.4, 0.5] (exits [0, 0, 0]); removable 1.608 MEASURED [median serial 2.111 - median none 0.503]; phase 5 extra minus serial (hook rule input) -0.017 MEASURED [median extra p5 - median serial p5]; lanes yes; test-set check: workflow's own command (own mode and concurrency): files 12, tests 91, exit 0; same test ids as serial-3: yes — MEASURED
+- **other commands up to the last node:test step (s, median; in P, never in s3):** `github-app: npm run typecheck` 5.85 (exits [0, 0, 0]); `.: TEST_DATABASE_URL=postgresql://postgres@localhost:54329/rls_scratch npm run test:rls` 3.36 (exits [0, 0, 0]); `infra/github-app: npm run typecheck` 5.08 (exits [0, 0, 0]); `.: npm run api:lint` 0.85 (exits [0, 0, 0]); `.: npm run build` 12.52 (exits [0, 0, 0])
+- **s3 (node:test, s3_app):** 0.346 MEASURED [sum of removable over the steps with lanes 81.736 / Rep 236.372]; Rep_p (steps with lanes) 165.55 s, Rep_n (steps without lanes) 70.83 s
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (G missing); R3 UNKNOWN (G missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **R3_lanes (ESTIMATED, information only, never read by L4):** UNKNOWN (G missing)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 20.650 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** our own app, not a customer; timeout: G missing, 90 min; step 1: workflow runs parallel: --test-concurrency default; step 3: workflow runs isolation none: removable 0; step 5: workflow runs parallel: --test-concurrency default; step without lanes: possible gain is lanes, not removed setup (R3_lanes); missing in table: GitHub duration, runner vCPU, S_E, per-step times
+
 ### Sefaria__Sefaria-Project
 
 - **app:** `Sefaria/Sefaria-Project@9f05fbbcf685`
@@ -48,6 +70,14 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
 
 ### Values the gate will use (listing only, no outcome)
+
+**node_test**
+
+| app | s3 | R0 | R3 | notes |
+|---|---|---|---|---|
+| Mircoguidetti__fenvix-app | 0.346 MEASURED [sum of removable over the steps with lanes 81.736 / Rep 236.372] | UNKNOWN (G missing) | UNKNOWN (G missing) | step without lanes: possible gain is lanes, not removed setup (R3_lanes) |
+
+counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 
 **pytest**
 
