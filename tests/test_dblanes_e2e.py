@@ -186,8 +186,8 @@ def test_t14_chains(pg, installed, tmp_path):
     assert ss["outcomes"], show(cs, ss, ls)
     assert ss["outcomes"]["tests/2_b.test.js::2_b"] == "failed" and ss["outcomes"]["tests/5_h.test.js::5_h"] == "failed"
     reset()
-    # one file per lane: the plan cannot put B in A's lane (B proven and red: R12 "red at once", which reports the
-    # lane records of the unproven files; see harness/dblanes/REPORT.md, open point on R12)
+    # one file per lane: R11 exercised independent of the planner's placement (the red-at-once path, a proven file
+    # red: test_t14_chains_red_at_once)
     code, s, log = job(pg, proj, "vitest", "t14db", tmp_path, "v1", args=["--det-workers=7"])
     d = dbl(s)
     assert d.get("used") and d.get("chains"), show(code, s, log)
@@ -200,6 +200,28 @@ def test_t14_chains(pg, installed, tmp_path):
     assert [x for x in head["parallel"]["plan"]["lanes"] if x] == d["chains"]
     ran = {json.loads(x)["nodeid"].split("::")[0] for x in ct.read_text().splitlines()[1:] if '"type":"test"' in x}
     assert ran == {f for c in d["chains"] for f in c}
+
+
+def test_t14_chains_red_at_once(pg, installed, tmp_path):
+    """protects: R11 + R12 red at once (review amendment A1). fails_when: with a proven file red, a reported outcome
+    of an unproven file is its lane outcome instead of its chain outcome (differs from serial), the chains do not run,
+    or the job is not red. no_claim: timing."""
+    reset = lambda: fresh(pg, "t14rdb", "CREATE TABLE app_schema.tags (name text PRIMARY KEY, n int)",  # noqa: E731
+                          "CREATE TABLE app_schema.src (x int)", "CREATE TABLE app_schema.dst (x int)")
+    # 7_r touches no table and fails on its own assertion: proven and red, in lanes and serially
+    files = {**P19_FILES,
+             "7_r": "const r = await q('SELECT 1 AS n'); check(r[0].n === 2);"}
+    proj = project(installed, tmp_path, "vitest", files)
+    cs, ss, ls = serial(pg, proj, "vitest", "t14rdb", tmp_path, reset=reset)
+    assert ss["outcomes"]["tests/7_r.test.js::7_r"] == "failed", show(cs, ss, ls)
+    assert ss["outcomes"]["tests/2_b.test.js::2_b"] == "failed" and ss["outcomes"]["tests/5_h.test.js::5_h"] == "failed"
+    reset()
+    code, s, log = job(pg, proj, "vitest", "t14rdb", tmp_path, "v1", args=["--det-workers=8"])
+    d = dbl(s)
+    assert d.get("used") and "tests/7_r.test.js" in d.get("proven", []), show(code, s, log)
+    assert d.get("chains") and d["result"].startswith("lanes + chains (a proven file failed"), show(code, s, log)
+    assert s["outcomes"] == ss["outcomes"], show(code, s, log)
+    assert code == cs == 1
 
 
 # ------------------------------------------------------------------------------------------------------------------ T8

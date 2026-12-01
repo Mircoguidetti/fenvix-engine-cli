@@ -1559,9 +1559,12 @@ def judge(p: Prepared, meta: dict, res: dict, code: int, incomplete: str | None,
                unproven=[f for f in order if not proven[f]])
     red_proven = [f for f in order if proven[f] and failed[f]]
     if red_proven:
+        # R12 red at once; review amendment A1: the job is red, and the unproven files' chains (R11) still run before
+        # the report, so every reported outcome is a proven lane outcome or a chain outcome (C12)
         j.cause = f"a proven file failed ({red_proven[0]}): red at once (R12)"
-        return j
-    if code != 0:
+        if not j.unproven:
+            return j
+    elif code != 0:
         return Judged("r6", f"lane exit {code} and every failed record belongs to unproven files, or none (R12)",
                       marks=marks)
     if not j.unproven:
@@ -1726,8 +1729,10 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
             if why:
                 judged = Judged("r6", why, r9=not run_checks(p).ok, marks=judged.marks)
             else:
-                info["result"] = "lanes + chains"
+                info["result"] = "lanes + chains" + (f" ({judged.cause})" if judged.cause else "")
                 code = merged_code(outcomes_p)
+                if judged.cause:  # A1: the job's colour does not change
+                    code = max(code, 1)
         elif judged.kind == "lanes":
             info["result"] = "lanes" + (f" ({judged.cause})" if judged.cause else "")
             if judged.cause and code == 0:

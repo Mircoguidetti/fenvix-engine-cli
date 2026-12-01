@@ -1,0 +1,7 @@
+A1 failing first: test_t14_chains_red_at_once on 38ca83f code (runner/dblanes.py before the A1 change), 'python3 -m pytest -q -p no:cacheprovider tests/test_dblanes_e2e.py -k red_at_once'
+        assert ss["outcomes"]["tests/7_r.test.js::7_r"] == "failed", show(cs, ss, ls)
+        assert ss["outcomes"]["tests/2_b.test.js::2_b"] == "failed" and ss["outcomes"]["tests/5_h.test.js::5_h"] == "failed"
+E       AssertionError: exit 1
+E         database_lanes={"used": true, "run": "e504e97bf1", "lanes": 8, "job_database": "t14rdb", "service_key": "34271", "prepare_seconds": 8.363, "proven": ["tests/0_z.test.js", "tests/1_a.test.js", "tests/7_r.test.js"], "unproven": ["tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.test.js", "tests/5_h.test.js", "tests/6_g.test.js"], "r8": [], "result": "lanes (a proven file failed (tests/7_r.test.js): red at once (R12))", "cleanup_faults": [], "seconds": 13.014}
+E         outcomes={'tests/0_z.test.js::0_z': 'passed', 'tests/1_a.test.js::1_a': 'passed', 'tests/2_b.test.js::2_b': 'passed', 'tests/3_e.test.js::3_e': 'passed', 'tests/4_f.test.js::4_f': 'passed', 'tests/5_h.test.js::5_h': 'passed', 'tests/6_g.test.js::6_g': 'passed', 'tests/7_r.test.js::7_r': 'failed'}
+E         envix] database lanes: 8 copies of t14rdb (run e504e97bf1) in 8.36 s
