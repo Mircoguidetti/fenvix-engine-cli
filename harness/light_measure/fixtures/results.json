@@ -1,0 +1,515 @@
+{
+ "F1": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "serial-d0": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f1_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d2000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f1_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "expected": "delta p4 = 2.0 s per file (1.8-2.2), |delta p5| < 0.2 s",
+     "per_file": {
+      "tests/f1.test.js": {
+       "delta_p4_median": 2.002324457,
+       "delta_p5_median": -2.0995000000226163e-05,
+       "p4_with": [
+        2.055386646,
+        2.075800956,
+        2.057892919
+       ],
+       "p4_without": [
+        0.05343833699999996,
+        0.055568462,
+        0.06300430800000001
+       ],
+       "pass": true
+      },
+      "tests/f2.test.js": {
+       "delta_p4_median": 2.0058356639999997,
+       "delta_p5_median": 0.0001187519999999438,
+       "p4_with": [
+        2.0789537100000004,
+        2.0578659889999993,
+        2.060763281
+       ],
+       "p4_without": [
+        0.054927617000000026,
+        0.06280903299999997,
+        0.05455808799999997
+       ],
+       "pass": true
+      },
+      "tests/f3.test.js": {
+       "delta_p4_median": 2.016774397,
+       "delta_p5_median": 0.0013643239999999823,
+       "p4_with": [
+        2.0724630559999997,
+        2.0604944919999997,
+        2.0768931459999997
+       ],
+       "p4_without": [
+        0.05387241999999996,
+        0.06559473499999999,
+        0.055688659000000015
+       ],
+       "pass": true
+      },
+      "tests/f4.test.js": {
+       "delta_p4_median": 2.017484502,
+       "delta_p5_median": 0.0008739070000003723,
+       "p4_with": [
+        2.074511376,
+        2.0842024919999997,
+        2.057722295
+       ],
+       "p4_without": [
+        0.07319255600000002,
+        0.05702687399999999,
+        0.052957987000000005
+       ],
+       "pass": true
+      },
+      "tests/f5.test.js": {
+       "delta_p4_median": 1.9914424949999998,
+       "delta_p5_median": -7.720700000007213e-05,
+       "p4_with": [
+        2.059168616,
+        2.055226709,
+        2.054400506
+       ],
+       "p4_without": [
+        0.06378421399999998,
+        0.05629376999999999,
+        0.07711270900000003
+       ],
+       "pass": true
+      }
+     }
+    },
+    "exits": {
+     "serial-d0": [
+      0,
+      0,
+      0
+     ],
+     "serial-d2000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "3.2.7",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F2": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "serial-d0": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f2_jest/node_modules/.bin/jest --runInBand --reporters=default --reporters=/home/user/fenvix-engine-cli/harness/light_measure/jest_reporter.js --globalSetup=/home/user/fenvix-engine-cli/harness/light_measure/jest_global_setup.js",
+     "serial-d2000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f2_jest/node_modules/.bin/jest --runInBand --reporters=default --reporters=/home/user/fenvix-engine-cli/harness/light_measure/jest_reporter.js --globalSetup=/home/user/fenvix-engine-cli/harness/light_measure/jest_global_setup.js"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "expected": "setupFiles part of phase 4 grows by 2.0 s per file (1.8-2.2)",
+     "per_file": {
+      "tests/f1.test.js": {
+       "delta_median": 2.0,
+       "pass": true,
+       "setupFiles_with": [
+        2.0,
+        2.0,
+        2.001
+       ],
+       "setupFiles_without": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "tests/f2.test.js": {
+       "delta_median": 2.0,
+       "pass": true,
+       "setupFiles_with": [
+        2.0,
+        2.0,
+        2.001
+       ],
+       "setupFiles_without": [
+        0.0,
+        0.0,
+        0.001
+       ]
+      },
+      "tests/f3.test.js": {
+       "delta_median": 2.0,
+       "pass": true,
+       "setupFiles_with": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "setupFiles_without": [
+        0.0,
+        0.001,
+        0.0
+       ]
+      },
+      "tests/f4.test.js": {
+       "delta_median": 2.0,
+       "pass": true,
+       "setupFiles_with": [
+        2.004,
+        2.004,
+        2.004
+       ],
+       "setupFiles_without": [
+        0.004,
+        0.004,
+        0.004
+       ]
+      },
+      "tests/f5.test.js": {
+       "delta_median": 2.001,
+       "pass": true,
+       "setupFiles_with": [
+        2.001,
+        2.001,
+        2.001
+       ],
+       "setupFiles_without": [
+        0.001,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "exits": {
+     "serial-d0": [
+      0,
+      0,
+      0
+     ],
+     "serial-d2000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "30.5.2",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F3": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "serial-d0": "/root/lm/fixtures/venv/bin/python -m pytest tests -n 0 -p light_measure_plugin --durations=0",
+     "serial-d2000": "/root/lm/fixtures/venv/bin/python -m pytest tests -n 0 -p light_measure_plugin --durations=0"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "delta_median": 1.9855195829999999,
+     "expected": "launch to collection finished grows by 2.0 s (1.8-2.2)",
+     "with": [
+      2.16133759,
+      2.225379656,
+      2.170292278
+     ],
+     "without": [
+      0.203096685,
+      0.169862007,
+      0.184772695
+     ]
+    },
+    "exits": {
+     "serial-d0": [
+      0,
+      0,
+      0
+     ],
+     "serial-d2000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "8.4.2",
+    "toolchain": {
+     "python": "Python 3.13.18"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F4": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "collect-d0": "/root/lm/fixtures/venv/bin/python -m pytest --collect-only -q tests -p light_measure_plugin -n 0",
+     "collect-d2000": "/root/lm/fixtures/venv/bin/python -m pytest --collect-only -q tests -p light_measure_plugin -n 0",
+     "trunc-d0": "/root/lm/fixtures/venv/bin/python -m pytest tests -n 4 -p light_measure_plugin --durations=0 -k light_measure_no_such_test",
+     "trunc-d2000": "/root/lm/fixtures/venv/bin/python -m pytest tests -n 4 -p light_measure_plugin --durations=0 -k light_measure_no_such_test"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "T_last_with": [
+      2.459731578,
+      2.507843742,
+      2.51890883
+     ],
+     "T_last_without": [
+      0.460870661,
+      0.500784205,
+      0.551801208
+     ],
+     "T_single_with": [
+      2.158739946,
+      2.162964241,
+      2.175747861
+     ],
+     "T_single_without": [
+      0.17787495,
+      0.155023681,
+      0.160346045
+     ],
+     "delta_T_last_median": 2.007059537,
+     "expected": "T_last grows by 1.8-2.2 s (not 8 s); 0 < removable_wall < 2.0 s",
+     "removable_wall_with_delay": 0.34487950099999987,
+     "tests_run_in_trunc": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "trunc_exits": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    },
+    "exits": {
+     "collect-d0": [
+      0,
+      0,
+      0
+     ],
+     "collect-d2000": [
+      0,
+      0,
+      0
+     ],
+     "trunc-d0": [
+      5,
+      5,
+      5
+     ],
+     "trunc-d2000": [
+      5,
+      5,
+      5
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": true,
+    "runner_version": "8.4.2",
+    "toolchain": {
+     "python": "Python 3.13.18"
+    }
+   }
+  ],
+  "pass": true
+ },
+ "F5": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "commands": {
+     "noiso-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "expected": "Vitest removable = 4.0 s (3.6-4.4)",
+     "isolated_walls": [
+      6.32648147499998,
+      6.274989927999968,
+      6.3236608760000195
+     ],
+     "noiso_walls": [
+      1.6573147159999735,
+      1.6561556330000258,
+      1.6591098480000142
+     ],
+     "removable_median": 4.666346160000046
+    },
+    "exits": {
+     "noiso-d1000": [
+      0,
+      0,
+      0
+     ],
+     "serial-d1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": false,
+    "runner_version": "3.2.7",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   },
+   {
+    "attempt": 2,
+    "commands": {
+     "noiso-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "expected": "Vitest removable = 4.0 s (3.6-4.4)",
+     "isolated_walls": [
+      6.271638641999971,
+      6.380109916999913,
+      6.427190239999959
+     ],
+     "noiso_walls": [
+      1.6589342190000025,
+      1.6563700809999773,
+      1.656209878000027
+     ],
+     "removable_median": 4.723739835999936
+    },
+    "exits": {
+     "noiso-d1000": [
+      0,
+      0,
+      0
+     ],
+     "serial-d1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": false,
+    "runner_version": "3.2.7",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   },
+   {
+    "attempt": 3,
+    "commands": {
+     "noiso-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --no-isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs",
+     "serial-d1000": "/home/user/fenvix-engine-cli/harness/light_measure/fixtures/f5_vitest/node_modules/.bin/vitest run --no-file-parallelism --isolate --config /home/user/fenvix-engine-cli/harness/light_measure/vitest_config.mjs --reporter=default --reporter=/home/user/fenvix-engine-cli/harness/light_measure/vitest_reporter.mjs"
+    },
+    "commit": "028dfbf65a8e65f18731ec7e234d77cbc7e4e73f",
+    "detail": {
+     "expected": "Vitest removable = 4.0 s (3.6-4.4)",
+     "isolated_walls": [
+      6.424285690000033,
+      6.324140754000041,
+      6.428818627000055
+     ],
+     "noiso_walls": [
+      1.706666197000004,
+      1.708538540999939,
+      1.7068811660000165
+     ],
+     "removable_median": 4.717404524000017
+    },
+    "exits": {
+     "noiso-d1000": [
+      0,
+      0,
+      0
+     ],
+     "serial-d1000": [
+      0,
+      0,
+      0
+     ]
+    },
+    "machine": {
+     "boot_id": "e06ca483-c88f-424f-9a23-8f07b7f2e7c6",
+     "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+     "host": "vm",
+     "mem_total_kb": 16473316,
+     "nproc": 4
+    },
+    "pass": false,
+    "runner_version": "3.2.7",
+    "toolchain": {
+     "node": "v22.23.5"
+    }
+   }
+  ],
+  "pass": false
+ }
+}
