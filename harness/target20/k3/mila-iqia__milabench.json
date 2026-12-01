@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+filename%3Atests_integration.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 15,
+"n_paths": 15,
+"test_paths": [
+"tests/regression/test_command_reg/test_command_reg_one_node.txt",
+"tests/regression/test_command_reg/test_command_reg_two_nodes.txt"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amila-iqia%2Fmilabench+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/regression/test_command_reg/test_command_reg_one_node.txt",
+"url": "https://raw.githubusercontent.com/mila-iqia/milabench/29faef5afdbcb79cd9efbf64e1982f2b75f968e4/tests/regression/test_command_reg/test_command_reg_one_node.txt"
+},
+{
+"term": "openai",
+"path": "tests/regression/test_command_reg/test_command_reg_two_nodes.txt",
+"url": "https://raw.githubusercontent.com/mila-iqia/milabench/29faef5afdbcb79cd9efbf64e1982f2b75f968e4/tests/regression/test_command_reg/test_command_reg_two_nodes.txt"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T22:02:18Z"
+}

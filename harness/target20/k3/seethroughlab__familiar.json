@@ -1,0 +1,96 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 11,
+"n_paths": 11,
+"test_paths": [
+"packages/web/e2e/settings-admin.spec.ts",
+"backend/tests/test_exceptions.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 19,
+"n_paths": 19,
+"test_paths": [
+"backend/tests/test_exceptions.py",
+"backend/tests/test_failure_report.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aseethroughlab%2Ffamiliar+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/web/e2e/settings-admin.spec.ts",
+"url": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/packages/web/e2e/settings-admin.spec.ts"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_exceptions.py",
+"url": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/backend/tests/test_exceptions.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/test_exceptions.py",
+"url": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/backend/tests/test_exceptions.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/test_failure_report.py",
+"url": "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/backend/tests/test_failure_report.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T22:13:47Z"
+}

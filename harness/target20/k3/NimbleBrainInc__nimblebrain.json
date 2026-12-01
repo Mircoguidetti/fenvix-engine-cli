@@ -1,0 +1,1631 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+filename%3Arelease-server-sdk-py.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 96,
+"n_paths": 96,
+"test_paths": [
+"test/unit/files/rehydrate-provider-wire.test.ts",
+"test/unit/openai-compatible-tool-call-index.test.ts",
+"test/unit/model-id.test.ts",
+"test/unit/model-auth.test.ts",
+"web/test/ModelPicker.test.tsx",
+"test/unit/default-model.test.ts",
+"test/eval/token-shape.eval.test.ts",
+"test/unit/files/rehydrate.test.ts",
+"test/unit/config/validation.test.ts",
+"test/unit/config/local-model.test.ts",
+"test/unit/usage/normalize-model.test.ts",
+"test/unit/config/model-providers.test.ts",
+"test/integration/get-config-tool.test.ts",
+"test/unit/catalog.test.ts",
+"test/unit/model-registry.test.ts",
+"test/helpers/acp/nimblebrain-agent-driver.ts",
+"test/unit/token-shape.test.ts",
+"test/unit/runtime/model-gateway-providers.test.ts",
+"test/unit/model-slots.test.ts",
+"web/test/ChatContext.test.tsx",
+"test/unit/context-overflow.test.ts",
+"packages/cli/test/help.test.ts",
+"test/unit/cache-policy.test.ts",
+"test/integration/runtime/model-qualification.test.ts",
+"test/unit/cost-estimate.test.ts",
+"test/integration/execution/acp-standard-fields.test.ts",
+"test/unit/window.test.ts",
+"test/unit/sync-models.test.ts",
+"test/helpers/echo-model.ts",
+"test/unit/execution/nimblebrain-agent-driver.test.ts",
+"test/unit/retry.test.ts",
+"test/unit/resolve-thinking.test.ts",
+"web/test/chat-store.test.ts",
+"test/unit/tools/tool-name-shape.test.ts",
+"test/unit/engine.test.ts",
+"packages/cli/test/use.test.ts",
+"test/unit/token-estimate-correction.test.ts",
+"packages/cli/test/lifecycle.test.ts",
+"test/unit/tools/namespace.test.ts",
+"packages/cli/test/subscription.test.ts",
+"test/unit/model-stream.test.ts",
+"test/unit/tool-schema-for-llm.test.ts",
+"test/unit/credential-references.test.ts",
+"test/unit/resolve-message-budget.test.ts",
+"test/integration/core-source.test.ts",
+"test/integration/detached-turn.test.ts",
+"test/unit/platform/tasks/domain.test.ts",
+"test/integration/runtime/request-model-policy.test.ts",
+"test/integration/execution/remote-agent.test.ts",
+"test/unit/sync-nebius.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 223,
+"n_paths": 223,
+"test_paths": [
+"test/unit/files/rehydrate-provider-wire.test.ts",
+"test/helpers/fake-anthropic.ts",
+"test/eval/helpers.ts",
+"test/unit/cli.test.ts",
+"test/unit/model-id.test.ts",
+"test/helpers/token-shape.ts",
+"test/unit/model-auth.test.ts",
+"test/unit/multi-model.test.ts",
+"test/unit/sync-models.test.ts",
+"web/test/ChatContext.test.tsx",
+"test/unit/token-shape.test.ts",
+"web/test/ModelPicker.test.tsx",
+"test/unit/inbound-fit.test.ts",
+"test/unit/conversation.test.ts",
+"packages/cli/test/open.test.ts",
+"test/unit/cache-policy.test.ts",
+"test/unit/cost-estimate.test.ts",
+"test/unit/default-model.test.ts",
+"test/eval/token-shape.eval.test.ts",
+"test/unit/config/overrides.test.ts",
+"test/unit/resolve-thinking.test.ts",
+"web/test/MessageList.retry.test.tsx",
+"web/test/ModelTab.autosave.test.tsx",
+"test/unit/config/validation.test.ts",
+"test/eval/runtime-parity.eval.test.ts",
+"web/test/ProfileTab.autosave.test.tsx",
+"test/eval/request-plugin.eval.test.ts",
+"test/unit/usage/normalize-model.test.ts",
+"test/unit/credential-references.test.ts",
+"test/unit/conversation-store-v2.test.ts",
+"test/unit/window.test.ts",
+"test/unit/resolve-message-budget.test.ts",
+"test/unit/config/model-providers.test.ts",
+"test/integration/get-config-tool.test.ts",
+"test/unit/catalog.test.ts",
+"test/unit/console-events-llm-done.test.ts",
+"test/unit/event-sourced-store.test.ts",
+"test/helpers/echo-model.ts",
+"test/unit/model-registry.test.ts",
+"test/unit/event-sourced-integration.test.ts",
+"test/unit/resolve-max-output-tokens.test.ts",
+"test/integration/run-cost-per-call.test.ts",
+"test/helpers/acp/nimblebrain-agent-driver.ts",
+"test/unit/runtime/model-gateway-fetch.test.ts",
+"test/integration/api/model-policy-http.test.ts",
+"test/unit/conversation/workspace-store.test.ts",
+"test/unit/config/local-model.test.ts",
+"test/integration/execution/worker-drain.test.ts",
+"test/integration/detached-turn.test.ts",
+"test/integration/conversation-integration.test.ts",
+"test/unit/runtime/model-gateway-providers.test.ts",
+"test/unit/conversation/binary-guard.test.ts",
+"test/unit/conversation-id-validation.test.ts",
+"test/integration/bootstrap-composer-config.test.ts",
+"test/integration/connector-skill-binding.test.ts",
+"test/unit/config/secrets-block.test.ts",
+"web/src/__tests__/chat-panel-model-control.test.tsx",
+"test/unit/model-slots.test.ts",
+"packages/cli/test/subscription.test.ts",
+"test/integration/runtime/model-qualification.test.ts",
+"test/unit/execution/nimblebrain-agent-driver.test.ts",
+"test/integration/chat-workspace-config-source.test.ts",
+"test/integration/runtime/request-model-policy.test.ts",
+"test/unit/engine-length-stop.test.ts",
+"test/unit/context-overflow.test.ts",
+"packages/cli/test/use.test.ts",
+"test/integration/execution/acp-standard-fields.test.ts",
+"test/unit/transform-context.test.ts",
+"test/integration/execution/remote-agent.test.ts",
+"test/unit/usage/aggregate.test.ts",
+"src/platform/tasks/ui/src/components/editor-form.test.ts",
+"test/unit/files/rehydrate.test.ts",
+"test/integration/execution/gateway-budget-refusal.test.ts",
+"test/unit/skills/events.test.ts",
+"packages/cli/test/help.test.ts",
+"test/unit/platform/tasks/domain.test.ts",
+"test/unit/engine-spend-accounts.test.ts",
+"test/unit/token-estimate.test.ts",
+"packages/cli/test/lifecycle.test.ts",
+"test/unit/auto-title.test.ts",
+"test/unit/context-assembled-images.test.ts",
+"web/test/MessageList.copy.test.tsx",
+"test/integration/task-e2e.test.ts",
+"web/test/chat-store.test.ts",
+"test/eval/platform-capabilities.eval.test.ts",
+"packages/cli/test/fake.ts",
+"test/unit/usage/ledger.test.ts",
+"web/test/WorkspaceOverviewPage.test.tsx",
+"test/unit/observability.test.ts",
+"test/integration/execute-task.test.ts",
+"test/unit/engine.test.ts",
+"test/integration/core-source.test.ts",
+"web/src/__tests__/AppWithChat.test.tsx",
+"test/eval/explicit-tool-promotion.eval.test.ts",
+"test/unit/runtime/spend.test.ts",
+"test/integration/conversation-model-pin.test.ts",
+"packages/cli/test/telemetry.test.ts",
+"test/unit/event-reconstructor.test.ts",
+"test/unit/token-estimate-correction.test.ts",
+"test/integration/compaction-wiring.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 103,
+"n_paths": 103,
+"test_paths": [
+"test/unit/google-stream-error.test.ts",
+"test/helpers/recording-model.ts",
+"test/unit/files/rehydrate-provider-wire.test.ts",
+"test/unit/model-auth.test.ts",
+"test/unit/openai-compatible-tool-call-index.test.ts",
+"test/unit/engine-length-stop.test.ts",
+"test/unit/transform-context.test.ts",
+"test/helpers/mock-model.ts",
+"test/unit/echo-model.test.ts",
+"test/unit/multi-model.test.ts",
+"test/eval/runtime-parity.eval.test.ts",
+"test/unit/token-shape.test.ts",
+"test/unit/context-assembled-images.test.ts",
+"test/helpers/echo-model.ts",
+"test/unit/inbound-fit.test.ts",
+"test/helpers/token-shape.ts",
+"test/unit/conversation.test.ts",
+"test/unit/window.test.ts",
+"test/unit/cache-policy.test.ts",
+"test/unit/usage-pipeline.test.ts",
+"test/integration/task-prefix-matches-chat.test.ts",
+"test/unit/cost-estimate.test.ts",
+"test/eval/token-shape.eval.test.ts",
+"test/integration/runtime/title-with-turn.test.ts",
+"test/integration/conversation-carry.test.ts",
+"test/unit/model-stream.test.ts",
+"test/unit/engine.test.ts",
+"test/unit/observability.test.ts",
+"test/unit/token-estimate.test.ts",
+"test/unit/compaction.test.ts",
+"test/integration/skill-agent-auto-load.test.ts",
+"test/integration/skill-off-here.test.ts",
+"test/unit/model-registry.test.ts",
+"test/unit/engine-skill-hold.test.ts",
+"test/unit/engine-supervisor.test.ts",
+"test/integration/mcp-task-runs.test.ts",
+"test/integration/skill-lifecycle.test.ts",
+"test/unit/mid-turn-compaction.test.ts",
+"test/integration/token-estimate-correction.test.ts",
+"test/integration/runtime/task-run-now-tools.test.ts",
+"test/unit/prompt-injection.test.ts",
+"test/integration/skill-before-call.test.ts",
+"test/integration/execute-task.test.ts",
+"test/integration/runtime/vision-multiturn.test.ts",
+"test/unit/engine-tool-concurrency.test.ts",
+"test/unit/engine-spend-accounts.test.ts",
+"test/integration/skill-mute-scope.test.ts",
+"test/integration/skills-always-loading.test.ts",
+"test/integration/runtime/resume-file-tool.test.ts",
+"test/integration/execution/nimblebrain-agent.test.ts",
+"test/integration/task-declared-skills.test.ts",
+"test/unit/execution/acp-translation.test.ts",
+"test/integration/multi-skill-appcontext.test.ts",
+"test/integration/connector-skills.test.ts",
+"test/integration/compose-assembled-context.test.ts",
+"test/integration/connector-skill-lifecycle.test.ts",
+"test/integration/connector-skill-triggers.test.ts",
+"test/integration/connector-skill-binding.test.ts",
+"test/integration/execution/runtime-selection.test.ts",
+"test/integration/execution/own-model-runtime.test.ts",
+"test/integration/connector-admin-tools.test.ts",
+"test/integration/connector-skill-surface-once.test.ts",
+"test/integration/skills-extension-discovery.test.ts",
+"test/integration/execution/runtime-parity.test.ts",
+"test/integration/runtime/resume-workspace-context.test.ts",
+"test/integration/compose-effective-context.test.ts",
+"test/integration/connector-lifecycle-host-only.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+ai-sdk&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+ai-sdk&per_page=100&page=2"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"test/unit/model-auth.test.ts",
+"test/unit/retry.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ANimbleBrainInc%2Fnimblebrain+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "test/unit/files/rehydrate-provider-wire.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/files/rehydrate-provider-wire.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/openai-compatible-tool-call-index.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/openai-compatible-tool-call-index.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/model-id.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-id.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/model-auth.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-auth.test.ts"
+},
+{
+"term": "openai",
+"path": "web/test/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ModelPicker.test.tsx"
+},
+{
+"term": "openai",
+"path": "test/unit/default-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/default-model.test.ts"
+},
+{
+"term": "openai",
+"path": "test/eval/token-shape.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/token-shape.eval.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/files/rehydrate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/files/rehydrate.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/config/validation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/validation.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/config/local-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/local-model.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/usage/normalize-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage/normalize-model.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/config/model-providers.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/model-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/get-config-tool.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/get-config-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/model-registry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "test/helpers/acp/nimblebrain-agent-driver.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/acp/nimblebrain-agent-driver.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/token-shape.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-shape.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/runtime/model-gateway-providers.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/runtime/model-gateway-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/model-slots.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-slots.test.ts"
+},
+{
+"term": "openai",
+"path": "web/test/ChatContext.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ChatContext.test.tsx"
+},
+{
+"term": "openai",
+"path": "test/unit/context-overflow.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/context-overflow.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/help.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/help.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/cache-policy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cache-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/runtime/model-qualification.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/model-qualification.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/cost-estimate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cost-estimate.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/execution/acp-standard-fields.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/acp-standard-fields.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/window.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/window.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/sync-models.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/sync-models.test.ts"
+},
+{
+"term": "openai",
+"path": "test/helpers/echo-model.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/echo-model.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/execution/nimblebrain-agent-driver.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/execution/nimblebrain-agent-driver.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/retry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/retry.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/resolve-thinking.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/resolve-thinking.test.ts"
+},
+{
+"term": "openai",
+"path": "web/test/chat-store.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/chat-store.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/tools/tool-name-shape.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/tools/tool-name-shape.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/engine.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/use.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/use.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/token-estimate-correction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-estimate-correction.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/lifecycle.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/tools/namespace.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/tools/namespace.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/subscription.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/subscription.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/model-stream.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/tool-schema-for-llm.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/tool-schema-for-llm.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/credential-references.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/credential-references.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/resolve-message-budget.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/resolve-message-budget.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/core-source.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/core-source.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/detached-turn.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/detached-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/platform/tasks/domain.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/tasks/domain.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/runtime/request-model-policy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/request-model-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "test/integration/execution/remote-agent.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/remote-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "test/unit/sync-nebius.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/sync-nebius.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/files/rehydrate-provider-wire.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/files/rehydrate-provider-wire.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/helpers/fake-anthropic.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/fake-anthropic.ts"
+},
+{
+"term": "anthropic",
+"path": "test/eval/helpers.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/helpers.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/cli.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cli.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/model-id.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-id.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/helpers/token-shape.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/token-shape.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/model-auth.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-auth.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/multi-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/multi-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/sync-models.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/sync-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/ChatContext.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ChatContext.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/unit/token-shape.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-shape.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/ModelPicker.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ModelPicker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/unit/inbound-fit.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/inbound-fit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/open.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/open.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/cache-policy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cache-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/cost-estimate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cost-estimate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/default-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/default-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/eval/token-shape.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/token-shape.eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/config/overrides.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/overrides.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/resolve-thinking.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/resolve-thinking.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/MessageList.retry.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/MessageList.retry.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "web/test/ModelTab.autosave.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ModelTab.autosave.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/unit/config/validation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/eval/runtime-parity.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/runtime-parity.eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/ProfileTab.autosave.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/ProfileTab.autosave.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/eval/request-plugin.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/request-plugin.eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/usage/normalize-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage/normalize-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/credential-references.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/credential-references.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation-store-v2.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation-store-v2.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/window.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/window.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/resolve-message-budget.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/resolve-message-budget.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/config/model-providers.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/model-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/get-config-tool.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/get-config-tool.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/console-events-llm-done.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/console-events-llm-done.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/event-sourced-store.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/event-sourced-store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/helpers/echo-model.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/echo-model.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/model-registry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-registry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/event-sourced-integration.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/event-sourced-integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/resolve-max-output-tokens.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/resolve-max-output-tokens.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/run-cost-per-call.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/run-cost-per-call.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/helpers/acp/nimblebrain-agent-driver.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/acp/nimblebrain-agent-driver.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/runtime/model-gateway-fetch.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/runtime/model-gateway-fetch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/api/model-policy-http.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/api/model-policy-http.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation/workspace-store.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation/workspace-store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/config/local-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/local-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/worker-drain.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/worker-drain.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/detached-turn.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/detached-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/conversation-integration.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/conversation-integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/runtime/model-gateway-providers.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/runtime/model-gateway-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation/binary-guard.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation/binary-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation-id-validation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation-id-validation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/bootstrap-composer-config.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/bootstrap-composer-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/connector-skill-binding.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skill-binding.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/config/secrets-block.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/config/secrets-block.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/chat-panel-model-control.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/chat-panel-model-control.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/unit/model-slots.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-slots.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/subscription.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/subscription.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime/model-qualification.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/model-qualification.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/execution/nimblebrain-agent-driver.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/execution/nimblebrain-agent-driver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/chat-workspace-config-source.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/chat-workspace-config-source.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime/request-model-policy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/request-model-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/engine-length-stop.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-length-stop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/context-overflow.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/context-overflow.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/use.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/use.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/acp-standard-fields.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/acp-standard-fields.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/transform-context.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/transform-context.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/remote-agent.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/remote-agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/usage/aggregate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage/aggregate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "src/platform/tasks/ui/src/components/editor-form.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/src/platform/tasks/ui/src/components/editor-form.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/files/rehydrate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/files/rehydrate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/gateway-budget-refusal.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/gateway-budget-refusal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/skills/events.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/skills/events.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/help.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/help.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/tasks/domain.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/tasks/domain.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/engine-spend-accounts.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-spend-accounts.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/token-estimate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-estimate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/lifecycle.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/auto-title.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/auto-title.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/context-assembled-images.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/context-assembled-images.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/MessageList.copy.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/MessageList.copy.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/integration/task-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/task-e2e.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/chat-store.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/chat-store.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/eval/platform-capabilities.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/platform-capabilities.eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/fake.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/fake.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/usage/ledger.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage/ledger.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/test/WorkspaceOverviewPage.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/test/WorkspaceOverviewPage.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/unit/observability.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/observability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execute-task.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execute-task.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/engine.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/core-source.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/core-source.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/AppWithChat.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/AppWithChat.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/eval/explicit-tool-promotion.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/explicit-tool-promotion.eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/runtime/spend.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/runtime/spend.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/conversation-model-pin.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/conversation-model-pin.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/cli/test/telemetry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/cli/test/telemetry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/event-reconstructor.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/event-reconstructor.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/token-estimate-correction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-estimate-correction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/compaction-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/compaction-wiring.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/model-stream.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/tools/namespace.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/tools/namespace.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/scripts/dev-env.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/scripts/dev-env.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation/store-corruption.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation/store-corruption.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/tool-schema-for-llm.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/tool-schema-for-llm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/credential-store-reseal.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/credential-store-reseal.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/telemetry-privacy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/telemetry-privacy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/top-bar.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/top-bar.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime/identity-stores.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/identity-stores.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/workspaces-identity.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/workspaces-identity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/own-model-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/own-model-runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime/vision-multiturn.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/vision-multiturn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/preview-cap.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/preview-cap.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/get-liveness.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/get-liveness.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/index-refresh.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/index-refresh.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/task-declared-skills.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/task-declared-skills.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/execution/acp-translation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/execution/acp-translation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/tasks/server.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/tasks/server.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/identity-server-notification-relay.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/identity-server-notification-relay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/runtime-selection.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/runtime-selection.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/list.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/list.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/export.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/export.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/get.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/get.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/stats.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/stats.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/index-refresh-lost-invalidation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/index-refresh-lost-invalidation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/model-config-patch.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/model-config-patch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/usage-pipeline.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage-pipeline.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/execution/nimblebrain-agent.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/nimblebrain-agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/sentry-preload.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/sentry-preload.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/runtime/user-model-preference.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/user-model-preference.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/conversation/event-sourced-store-onmutate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation/event-sourced-store-onmutate.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/posthog-sink.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/posthog-sink.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/identity/dev-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/identity/dev-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/skills/tools.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/skills/tools.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/jsonl-reader.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/jsonl-reader.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/token-estimate-correction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/token-estimate-correction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/list-liveness.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/list-liveness.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/integration/detached-turn-http.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/detached-turn-http.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/ambient-id.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/ambient-id.test.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/chat-panel-closed-inert.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/chat-panel-closed-inert.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "web/src/__tests__/chat-panel-composer-busy.test.tsx",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/web/src/__tests__/chat-panel-composer-busy.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "test/integration/status-reports-turn-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/status-reports-turn-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/search.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/search.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/tools/update.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/tools/update.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/output-schema.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/output-schema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/index-cache.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/index-cache.test.ts"
+},
+{
+"term": "anthropic",
+"path": "test/unit/platform/conversations/workspace-scope.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/platform/conversations/workspace-scope.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/google-stream-error.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/google-stream-error.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/helpers/recording-model.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/recording-model.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/files/rehydrate-provider-wire.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/files/rehydrate-provider-wire.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/model-auth.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-auth.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/openai-compatible-tool-call-index.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/openai-compatible-tool-call-index.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine-length-stop.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-length-stop.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/transform-context.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/transform-context.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/helpers/mock-model.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/mock-model.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/echo-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/echo-model.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/multi-model.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/multi-model.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/eval/runtime-parity.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/runtime-parity.eval.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/token-shape.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-shape.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/context-assembled-images.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/context-assembled-images.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/helpers/echo-model.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/echo-model.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/inbound-fit.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/inbound-fit.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/helpers/token-shape.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/helpers/token-shape.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/conversation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/conversation.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/window.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/window.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/cache-policy.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cache-policy.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/usage-pipeline.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/usage-pipeline.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/task-prefix-matches-chat.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/task-prefix-matches-chat.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/cost-estimate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/cost-estimate.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/eval/token-shape.eval.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/eval/token-shape.eval.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/runtime/title-with-turn.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/title-with-turn.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/conversation-carry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/conversation-carry.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/model-stream.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-stream.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/observability.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/observability.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/token-estimate.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/token-estimate.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/compaction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/compaction.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skill-agent-auto-load.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skill-agent-auto-load.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skill-off-here.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skill-off-here.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/model-registry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-registry.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine-skill-hold.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-skill-hold.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine-supervisor.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-supervisor.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/mcp-task-runs.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/mcp-task-runs.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skill-lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skill-lifecycle.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/mid-turn-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/mid-turn-compaction.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/token-estimate-correction.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/token-estimate-correction.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/runtime/task-run-now-tools.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/task-run-now-tools.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/prompt-injection.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/prompt-injection.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skill-before-call.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skill-before-call.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/execute-task.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execute-task.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/runtime/vision-multiturn.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/vision-multiturn.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine-tool-concurrency.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-tool-concurrency.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/engine-spend-accounts.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/engine-spend-accounts.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skill-mute-scope.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skill-mute-scope.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skills-always-loading.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skills-always-loading.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/runtime/resume-file-tool.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/resume-file-tool.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/execution/nimblebrain-agent.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/nimblebrain-agent.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/task-declared-skills.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/task-declared-skills.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/unit/execution/acp-translation.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/execution/acp-translation.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/multi-skill-appcontext.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/multi-skill-appcontext.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-skills.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skills.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/compose-assembled-context.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/compose-assembled-context.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-skill-lifecycle.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skill-lifecycle.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-skill-triggers.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skill-triggers.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-skill-binding.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skill-binding.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/execution/runtime-selection.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/runtime-selection.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/execution/own-model-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/own-model-runtime.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-admin-tools.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-admin-tools.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-skill-surface-once.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-skill-surface-once.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/skills-extension-discovery.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/skills-extension-discovery.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/execution/runtime-parity.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/execution/runtime-parity.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/runtime/resume-workspace-context.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/runtime/resume-workspace-context.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/compose-effective-context.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/compose-effective-context.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "test/integration/connector-lifecycle-host-only.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/integration/connector-lifecycle-host-only.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "test/unit/model-auth.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/model-auth.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "test/unit/retry.test.ts",
+"url": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/test/unit/retry.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-01T22:25:36Z"
+}
