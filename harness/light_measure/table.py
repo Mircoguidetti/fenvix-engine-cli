@@ -164,6 +164,8 @@ def compute(s, fixture_fail):
         if s["s3"] is None:
             s["s3"] = F.lab(0.0, "MEASURED", F.SHARED_WHY)
         s["noiso_med"] = Rep
+    elif runner == "vitest" and job.get("vitest_isolate", True) is None:
+        s["s3"] = s["s3"] or F.unknown(job.get("vitest_isolation_why") or "isolation not read")
     elif runner == "vitest":
         noiso = of(runs, "noiso")
         ok, why = F.noiso_ok(s["ref"], [r["tests"] for r in noiso], [p345(r) for r in noiso],

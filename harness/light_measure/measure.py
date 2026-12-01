@@ -160,7 +160,14 @@ def pinned(job, kind, ctx):
     env = {}
     if runner == "vitest":
         bin_ = job.get("runner_bin") or os.path.join(cwd, "node_modules", ".bin", "vitest")
-        iso = "--no-isolate" if kind == "noiso" else "--isolate"
+        if job.get("vitest_isolate") is False:
+            # A2 point 6: the workflow already shares modules: serial runs --no-isolate, the extra runs --isolate
+            # (a workflow --pool=... is left out of the extra --isolate runs)
+            iso = "--isolate" if kind == "iso" else "--no-isolate"
+            if kind == "iso":
+                args = [a for a in args if not a.startswith("--pool")]
+        else:
+            iso = "--no-isolate" if kind == "noiso" else "--isolate"
         cmd = [bin_, "run", "--no-file-parallelism", iso] + args
         if ctx.get("wrapper", True):
             cmd += ["--config", VITEST_CONFIG]
@@ -875,7 +882,7 @@ def write_status(P, failed, reason="", line="", extra=None):
 def required_kinds(job, runs_present):
     req = [("serial", k) for k in (1, 2, 3)]
     if job["runner"] == "vitest" and job.get("isolate_control", True):
-        req += [("noiso", k) for k in (1, 2, 3)]
+        req += [("iso" if job.get("vitest_isolate") is False else "noiso", k) for k in (1, 2, 3)]
     if job["runner"] == "pytest":
         req += [("collect", k) for k in (1, 2, 3)] + [("importtime", 1)]
         if not job.get("xdist_incompatible"):
@@ -1248,6 +1255,8 @@ def _measure_app(app, job, target, P, have):
 
         def body2(infos, k, ctx):
             I, Pw, psteps = install_and_prepare(job, P, ctx, "serial", k, True)
+            if job["runner"] == "vitest" and "vitest_isolate" not in job:
+                vitest_detect(job, P, ctx)
             rec = None
             for attempt in (1, 2):
                 rec = test_command_run(job, ctx, "serial", k, T_serial, P["logs"])
@@ -1292,7 +1301,7 @@ def _measure_app(app, job, target, P, have):
 
     if job["runner"] == "vitest" and job.get("isolate_control", True):
         for k in (1, 2, 3):
-            extra("noiso", k, 2 * F.med(walls))
+            extra("iso" if job.get("vitest_isolate") is False else "noiso", k, 2 * F.med(walls))
     if job["runner"] == "pytest":
         coll = [extra("collect", k, max(3 * F.med([r["phases"]["p3"]["launch_to_collection_finished"] or 0 for r in serial_recs]), 600)) for k in (1, 2, 3)]
         extra("importtime", 1, max(3 * F.med([r["phases"]["p3"]["launch_to_collection_finished"] or 0 for r in serial_recs]), 600))
@@ -1306,6 +1315,28 @@ def _measure_app(app, job, target, P, have):
         if not ok:
             for k in (1, 2, 3):
                 extra("trunc", k, max(3 * F.med([r["test_wall_s"] for r in coll]), 600))
+
+
+def vitest_detect(job, P, ctx):
+    """A2 point 6: read the resolved Vitest config (and its projects) once, after serial-1's install; the result
+    goes into job.json (vitest_isolate True / False / None, lanes, no_lanes_why, the detector's raw output)."""
+    out = os.path.join(P["base"], "vitest-detect.json")
+    env = dict(ctx["env"])
+    if job.get("app_config"):
+        env["LM_APP_CONFIG"] = os.path.join(ctx["cwd"], job["app_config"])
+    r = run_detached(["node", os.path.join(HERE, "vitest_detect.mjs"), out], ctx["cwd"], env, 300,
+                     os.path.join(P["logs"], "vitest-detect.log"))
+    raw = read_json(out, {}) or {}
+    wf = list(job.get("dropped_flags") or []) + list(job.get("test_args") or [])
+    if raw.get("test") is None:
+        d = {"isolate": None, "why": "project config not read", "lanes": True, "no_lanes_why": None}
+    else:
+        d = F.vitest_isolation({"test": raw["test"]}, raw.get("major") or 3, wf, raw.get("projects"),
+                               postgres=job.get("postgres_mode") not in (None, "none"))
+    job.update({"vitest_isolate": d["isolate"], "vitest_isolation_why": d["why"], "lanes": d["lanes"],
+                "no_lanes_why": d["no_lanes_why"], "vitest_detect": {"exit": r["exit"], **raw}})
+    with open(P["job"], "w") as f:
+        json.dump(job, f, indent=1)
 
 
 def ensure_xdist(job, P, ctx):
