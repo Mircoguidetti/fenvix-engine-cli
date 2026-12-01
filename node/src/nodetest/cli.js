@@ -300,6 +300,7 @@ async function main(argv) {
     // placement against the plan, hazards and the cost of serial (G-1458), parallel or not
     par.result = parallel.collect(root, run.dir, keyed.map((k) => k.fileId), par.plan, {
       shared: false, planned: { workers: par.workers, source: par.source, refused: par.refused },
+      coverage: Boolean(covFlags), // database lanes R12: --experimental-test-coverage
     });
     for (const l of par.result.lines) process.stderr.write(`${l}\n`);
   }

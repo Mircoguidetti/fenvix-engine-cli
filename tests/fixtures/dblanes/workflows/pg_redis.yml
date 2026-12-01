@@ -1,0 +1,15 @@
+# Postgres + Redis (E2 no: another stateful service, S1)
+name: ci
+on: push
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    services:
+      postgres:
+        image: postgres:16
+        ports: ["@PORT@:5432"]
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - run: fenvix-run node --project .

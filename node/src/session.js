@@ -244,6 +244,16 @@ function prepare(opts, root, runner) {
     DETJS_COLLECT: opts.collect ? '1' : '',
   };
   if (opts.order && !fs.existsSync(env.DETJS_ORDER)) throw new Error(`detjs: --det-order: no such file ${opts.order}`);
+  // database lanes (runner/dblanes.py): the runner's configuration goes into the run directory (0600, it holds the
+  // admin password) and leaves the environment, so test processes read it from the run directory only (src/parallel.js)
+  if (process.env.DETJS_DB_LANES) {
+    try {
+      fs.writeFileSync(path.join(dir, 'dblanes.json'), fs.readFileSync(process.env.DETJS_DB_LANES), { mode: 0o600 });
+    } catch (e) {
+      process.stderr.write(`detjs: WARNING: database lanes configuration not read: ${e && e.message}\n`);
+    }
+    delete process.env.DETJS_DB_LANES;
+  }
   Object.assign(process.env, env);
   // the mark of the run's epoch is for the detjs sessions of the run (bin/detjs.js), not for the tests' processes
   delete process.env.DETJS_EPOCH_RUN;

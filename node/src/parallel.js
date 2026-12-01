@@ -255,6 +255,56 @@ function alive(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e && e.code === 'EPERM'; }
 }
 
+// -- database lanes (runner/dblanes.py; eng review dbl-v1 R3, R4, R10) ------------------------------------------------
+// The runner (fenvix-run) writes the run's database-lane configuration and names it in DETJS_DB_LANES; the session
+// (src/session.js prepare) copies it into the run directory with mode 0600 and drops the variable, so the test
+// processes read it from `<DETJS_DIR>/dblanes.json`, not from the environment: {run, service_key, psql, admin: {host,
+// port, user, password}, lanes: [{db, env}], act_sql, measure_sql}.
+const DB = { cfg: undefined };
+
+function dbConfig(dir) {
+  if (DB.cfg !== undefined && DB.dir === dir) return DB.cfg;
+  DB.dir = dir;
+  try { DB.cfg = quiet(() => JSON.parse(fs.readFileSync(path.join(dir, 'dblanes.json'), 'utf8'))); } catch { DB.cfg = null; }
+  return DB.cfg;
+}
+
+/** R3: the lane's database in the variables the runner found (applied to this process's environment). */
+function applyLaneEnv(cfg, lane) {
+  const l = cfg && Array.isArray(cfg.lanes) ? cfg.lanes[lane] : null;
+  if (!l || !l.env) return false;
+  for (const [k, v] of Object.entries(l.env)) process.env[k] = String(v);
+  return true;
+}
+
+/**
+ * R10: the boundary measurement of the lane database (measure.sql as one psql session; statement 1 first, repeated
+ * until `ACT 0` or 2 s). Runs under quiet(): the psql child is detjs' own, not an event of a test. Errors stay in the
+ * text (the runner's rule reads any unknown line as an error: the file touched everything).
+ */
+function measureLane(cfg, lane) {
+  const l = cfg.lanes[lane];
+  const a = cfg.admin || {};
+  const env = {};
+  for (const [k, v] of Object.entries(process.env)) if (!k.startsWith('PG')) env[k] = v;
+  if (a.password !== null && a.password !== undefined) env.PGPASSWORD = String(a.password);
+  const base = ['-X', '-v', 'ON_ERROR_STOP=1', '-At', '-F', '|', '-h', String(a.host), '-p', String(a.port), '-U', String(a.user), '-d', l.db];
+  const { spawnSync } = require('node:child_process');
+  return quiet(() => {
+    const t0 = now();
+    for (;;) {
+      const r = spawnSync(cfg.psql, [...base, '-c', cfg.act_sql], { env, encoding: 'utf8' });
+      if (r.error || r.status !== 0 || String(r.stdout).trim() === 'ACT 0' || now() - t0 >= 2000) break;
+    }
+    const r = spawnSync(cfg.psql, [...base, '-f', '-'], { env, encoding: 'utf8', input: cfg.measure_sql });
+    let text = r.stdout || '';
+    const err = String(r.stderr || '').trim();
+    if (r.error) text += `ERR ${r.error.message}\n`;
+    else if (r.status !== 0 || err) text += (err ? err.split('\n') : [`exit ${r.status}`]).map((x) => `ERR ${x}\n`).join('');
+    return text;
+  });
+}
+
 /**
  * Wait for the lane predecessor of `label` (if the run has a plan), then mark the file as started. Returns
  * { lane, waited, note }.
@@ -311,6 +361,14 @@ function enter(label, { runner } = {}) {
       // the pool id is the lane (unique among files running at the same time, as Vitest's own)
       process.env.VITEST_POOL_ID = String(info.lane + 1);
     }
+    // database lanes: R3 (Vitest, node:test: the lane address here; Jest: at the worker preload, src/jest/worker.js)
+    // and R10 (the boundary measurement before the file)
+    const cfg = dbConfig(dir);
+    if (cfg && cfg.lanes && cfg.lanes[info.lane]) {
+      if (runner !== 'jest') applyLaneEnv(cfg, info.lane);
+      const at = now();
+      info.db = { lane: info.lane, db: cfg.lanes[info.lane].db, at, m: measureLane(cfg, info.lane) };
+    }
   }
   info.start = now();
   info.preds = PROC.run.slice();
@@ -345,6 +403,11 @@ function leave(label, extra = {}) {
     pool_id: ownEnv('VITEST_POOL_ID'), jest_worker_id: ownEnv('JEST_WORKER_ID'),
     footprint: fp, ...extra,
   };
+  if (info.db) {
+    const cfg = dbConfig(dir);
+    const key = cfg && cfg.service_key ? String(cfg.service_key) : null;
+    rec.db = { ...info.db, connect_service: Boolean(key && fp && Array.isArray(fp.connect) && fp.connect.includes(key)) };
+  }
   PROC.run.push(label);
   try {
     fs.mkdirSync(path.join(dir, 'lanes'), { recursive: true });
@@ -852,7 +915,8 @@ function sortedIndex(entries) {
  * hidden only when every location it rests on is at or under one of them (files that touch the directory directly); a
  * pair through a listing or a recursive write of a directory above it stays. Empty: release-1's pairs exactly.
  */
-function hazards(markers, laneOf, declared = []) {
+function hazards(markers, laneOf, declared = [], laneServices = []) {
+  const laneSvc = new Set((laneServices || []).map(String));
   const hid = declared.length
     ? (k) => typeof k === 'string' && declared.some((d) => k === d || k.startsWith(`${d}/`))
     : () => false;
@@ -911,6 +975,8 @@ function hazards(markers, laneOf, declared = []) {
     // without `pub`, an older marker, pairs: the safe side)
     if (process.env.DETJS_HAZARD_SHARED_SERVICE !== '0') {
       for (const p of S(f, 'connect')) {
+        // R4 (database lanes): after R2 the service's key does not pair: each lane has its own database on it
+        if (laneSvc.has(p)) continue;
         for (const o of connectors.get(p) || []) {
           if (p.startsWith('tcp:') && pubOf.get(label).has(p) && pubOf.get(o) && pubOf.get(o).has(p)) continue;
           addH(label, o, 'shared-service', p);
@@ -989,7 +1055,7 @@ function spansOf(markers, keys) {
  * `keys`: the files that ran, serial order; `plan`: null for a serial run; `shared`: files of one lane share a process
  * (Jest workers; Vitest isolate=false); `planned`: what the run was asked for ({workers, source, refused}).
  */
-function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}) {
+function collect(root, dir, keysIn, plan, { shared, planned, write = true, coverage = null } = {}) {
   const keys = [...new Set(keysIn)];
   const markers = readMarkers(dir);
   const state = loadState(root);
@@ -1032,7 +1098,9 @@ function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}
     // P2 D10: the project's declared not-shared directories, as the plan read them (D12 R2), hide the pairs among files
     // that touch them directly (D12 D2; the lanes still record every path)
     const declared = plan.declared || { source: DECLARED_SOURCE, dirs: [], refused: [] };
-    const hz = hazards(markers, laneOf, declared.dirs);
+    const dbc = dbConfig(dir);
+    const laneServices = dbc && dbc.service_key ? [String(dbc.service_key)] : [];
+    const hz = hazards(markers, laneOf, declared.dirs, laneServices);
     for (const h of hz) {
       const d = `${h.kind} ${h.what}: ${h.a} (lane ${laneOf.get(h.a) + 1}) and ${h.b} (lane ${laneOf.get(h.b) + 1})`;
       for (const f of [h.a, h.b]) if (!flags.has(f) || flags.get(f)[0] !== 'cross-worker') flags.set(f, ['cross-worker', d]);
@@ -1051,6 +1119,17 @@ function collect(root, dir, keysIn, plan, { shared, planned, write = true } = {}
       ...skipMeta(root),
       ...(declared.dirs.length || declared.refused.length ? { declared_not_shared: declared } : {}),
     });
+    if (dbc) {
+      // R4: the key the runner passed (never a job variable); R10: every file's boundary measurement, copied as
+      // `carried` is, for the runner's rule (runner/dblanes.py)
+      meta.lane_services = laneServices;
+      const files = {};
+      for (const k of keys) {
+        const m = markers.get(k);
+        files[k] = m && m.db ? { lane: m.db.lane, db: m.db.db, at: m.db.at, end: m.end, m: m.db.m, connect_service: m.db.connect_service } : null;
+      }
+      meta.db = { run: dbc.run || null, order: keys, files, coverage: coverage === null ? null : Boolean(coverage) };
+    }
     lines.push(`detjs: parallel: ${plan.workers} lanes, plan ${plan.digest}${plan.replayed ? ' (replayed)' : plan.sticky ? ' (sticky)' : ''}; `
       + `${keys.length} files; ${deviations.length} placement deviations; ${hz.length} cross-worker hazards; ${carried.length} files with carried state`);
     for (const d of deviations.slice(0, 20)) lines.push(`detjs: PLACEMENT ${d.file}: ${d.what}`);

@@ -179,6 +179,8 @@ async function main(argv) {
     par.plan = plan;
     par.result = parallel.collect(root, run.dir, readOrder().map((f) => f.key), plan, {
       shared: true, planned: { workers: par.workers, source: par.source, refused: par.refused },
+      // database lanes R12: coverage on (--coverage / collectCoverage, as --showConfig resolves them)
+      coverage: Boolean(shown && shown.globalConfig && shown.globalConfig.collectCoverage) || rest.some((a) => /^--(coverage|collectCoverage)(=true)?$/.test(a)),
     });
     if (pc) pc.parallelFlags = par.result.flags;
     for (const l of par.result.lines) fs.writeSync(2, `${l}\n`);

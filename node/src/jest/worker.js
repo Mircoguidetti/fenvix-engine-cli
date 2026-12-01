@@ -18,6 +18,14 @@ if (process.env.DETJS === '1' && process.env.DETJS_DIR) {
     // the Jest runner shell uses this worker's capture (src/jest/runner.js)
     globalThis[Symbol.for('detjs.cache.worker')] = true;
   }
+  // database lanes (R3): this worker is lane JEST_WORKER_ID - 1 (src/jest/cli.js binds lane k to worker k); its lane
+  // database goes into the variables before the test environment and setupFiles are built
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(process.env.DETJS_DIR, 'dblanes.json'), 'utf8'));
+    const lane = Number(process.env.JEST_WORKER_ID) - 1;
+    const l = cfg && Array.isArray(cfg.lanes) ? cfg.lanes[lane] : null;
+    if (l && l.env) for (const [k, v] of Object.entries(l.env)) process.env[k] = String(v);
+  } catch { /* no database lanes */ }
   let shown = null;
   try { shown = JSON.parse(fs.readFileSync(path.join(process.env.DETJS_DIR, 'jest-shown.json'), 'utf8')); } catch { /* none */ }
   // a worker's process.argv is the one plain Jest's workers have: kept (argv: null)

@@ -103,7 +103,11 @@ function flatIds(children, idOf, kidsOf) {
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 
-/** [exception type, phase, message (first lines, 200 chars), file:line of the first frame in the project]. */
+/**
+ * [exception type, phase, message (first lines, 200 chars), file:line of the first frame in the project, constructor
+ * name]. The constructor name (database lanes, R10 Proven, review Q1): Jest's `expect` throws a JestAssertionError
+ * whose `name` is `Error`.
+ */
 function exceptionOf(err, phase, root) {
   let e = err;
   if (Array.isArray(e)) e = e[0]; // jest-circus: [error, asyncError]
@@ -112,7 +116,9 @@ function exceptionOf(err, phase, root) {
   const name = String(e.name || (e.constructor && e.constructor.name) || 'Error');
   const msg = String(e.message === undefined ? e : e.message).replace(ANSI, '');
   const text = msg.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 4).join(' / ').slice(0, 200);
-  return [name, phase, text, whereOf(String(e.stack || ''), root)];
+  let ctor = '';
+  try { ctor = e.constructor && typeof e.constructor.name === 'string' ? e.constructor.name : ''; } catch { ctor = ''; }
+  return [name, phase, text, whereOf(String(e.stack || ''), root), ctor];
 }
 
 function whereOf(stack, root) {

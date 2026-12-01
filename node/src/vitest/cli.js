@@ -169,6 +169,8 @@ async function main(argv) {
     if (par.poll) clearInterval(par.poll);
     par.result = parallel.collect(root, run.dir, executed.map((e) => e.key), par.plan, {
       shared: false, planned: { workers: par.workers, source: par.source, refused: par.refused, ...(par.override ? { override: par.override } : {}) },
+      // database lanes R12: coverage on (a project's coverage.enabled, as configParts reads it below)
+      coverage: (projectsRef || []).some((pr) => { const c = pr.config || (pr.getConfig && pr.getConfig()); return Boolean(c && c.coverage && c.coverage.enabled); }),
     });
     if (pc) pc.parallelFlags = par.result.flags;
     for (const l of par.result.lines) fs.writeSync(2, `${l}\n`);
