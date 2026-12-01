@@ -41,9 +41,9 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **isolation (phase 4 minus first file's, information):** -
 - **prepare per step (s, median):** `bash build/ci/prepare-pytest-runner.sh` 0.05; `bash build/ci/restore-test-mongo.sh` 402.72
 - **sub-jobs (median s: test command / install / prepare; exits of the 3 runs):** pytest-no-mongo-job: 486.13 / 130.58 / 0.05 (exits [1, 1, 1]); pytest-job: 626.40 / 125.39 / 0.10 (exits [0, 0, 0]); pytest-linker-job: 26.63 / 118.09 / 0.05 (exits [0, 0, 0]); pytest-corpus-job: 1457.99 / 113.84 / 402.77 (exits [1, 1, 1])
-- **s3 (Python):** UNKNOWN (T_last or T_single missing); T_last 110.43 s, T_single - s (serial launch-to-collection 137.17 s), removable_wall UNKNOWN (T_last or T_single missing), W 1045.005 MEASURED [median par test-command wall]; par rule: ok
-- **core-seconds (Python, ESTIMATED):** UNKNOWN (T_single missing)
-- **R0 / R3 (ESTIMATED, the gate values):** R0 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 UNKNOWN (T_last or T_single missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **s3 (Python):** 0.011 MEASURED [11.666 / 1045.005]; T_last 110.43 s, T_single 98.76 s (serial launch-to-collection 137.17 s), removable_wall 11.666 MEASURED [110.429 - 98.763], W 1045.005 MEASURED [median par test-command wall]; par rule: ok
+- **core-seconds (Python, ESTIMATED):** 296.288 ESTIMATED [(4 - 1) x 98.763]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 234.847 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
 
@@ -53,9 +53,9 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 
 | app | s3 | R0 | R3 | notes |
 |---|---|---|---|---|
-| Sefaria__Sefaria-Project | UNKNOWN (T_last or T_single missing) | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | UNKNOWN (T_last or T_single missing) | - |
+| Sefaria__Sefaria-Project | 0.011 MEASURED [11.666 / 1045.005] | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
+counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 
 <!-- table:end -->
 
