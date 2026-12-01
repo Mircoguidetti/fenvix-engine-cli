@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IzignaMx/open-cycling-workshop/ed8057b2b473911574f97050ce24ac537716118f/.github/workflows/ci.yml#L132 services.postgres.image postgres:18.4-trixie",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IzignaMx/open-cycling-workshop/ed8057b2b473911574f97050ce24ac537716118f/.github/workflows/ci.yml#L355 step: node --test apps/web/tools/kernel-browser/check-production-isolation.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test apps/web/tools/kernel-browser/check-production-isolation.mjs",
+   "step_env": {},
+   "env": {
+    "OCWP_TEST_DATABASE_URL": "postgresql+psycopg://ocwp:ocwp-test@127.0.0.1:5432/ocwp_e2e",
+    "OCWP_E2E_DATABASE_URL": "postgresql+psycopg://ocwp:ocwp-test@127.0.0.1:5432/ocwp_e2e",
+    "OCWP_DATABASE_URL": "postgresql+psycopg://ocwp:ocwp-test@127.0.0.1:5432/ocwp_e2e",
+    "OCWP_AUTH_SECRET": "ci-e2e-secret-0000000000000000000000000000000000",
+    "OCWP_E2E_SERVICE_ID": "${{ job.services.postgres.id }}",
+    "OCWP_PLAYWRIGHT_OUTPUT_DIR": "test-results/inventory-expiry-repeat",
+    "PLAYWRIGHT_HTML_OUTPUT_DIR": "playwright-report/inventory-expiry-repeat",
+    "PLAYWRIGHT_JSON_OUTPUT_NAME": "test-results/inventory-expiry-repeat-proof/results.json",
+    "OCWP_BROWSER_PREP_INITIAL_OUTCOME": "${{ steps.browser_fixture_initial.outcome }}",
+    "OCWP_BROWSER_PREP_INITIAL_ACCEPTED": "${{ steps.browser_fixture_initial.outputs.fixture_prepared }}",
+    "OCWP_BROWSER_PREP_SYNC_ORDER_OUTCOME": "${{ steps.browser_repeat_sync_order.outcome }}",
+    "OCWP_BROWSER_PREP_SYNC_ORDER_ACCEPTED": "${{ steps.browser_repeat_sync_order.outputs.fixture_prepared }}",
+    "OCWP_BROWSER_PREP_CUTOVER_OUTCOME": "${{ steps.browser_repeat_cutover.outcome }}",
+    "OCWP_BROWSER_PREP_CUTOVER_ACCEPTED": "${{ steps.browser_repeat_cutover.outputs.fixture_prepared }}",
+    "OCWP_BROWSER_PREP_ADMINISTRATION_OUTCOME": "${{ steps.browser_repeat_administration.outcome }}",
+    "OCWP_BROWSER_PREP_ADMINISTRATION_ACCEPTED": "${{ steps.browser_repeat_administration.outputs.fixture_prepared }}",
+    "OCWP_BROWSER_PREP_INVENTORY_OUTCOME": "${{ steps.inventory_expiry_repeat.outcome }}",
+    "OCWP_BROWSER_PREP_INVENTORY_ACCEPTED": "${{ steps.inventory_expiry_repeat.outputs.fixture_prepared }}",
+    "OCWP_FULL_PYTHON_NONCE_A": "${{ needs.python-tests.outputs.nonce_a }}",
+    "OCWP_FULL_PYTHON_NONCE_B": "${{ needs.python-tests.outputs.nonce_b }}",
+    "OCWP_FULL_PYTHON_IMAGE_ID": "${{ needs.python-tests.outputs.image_id }}",
+    "OCWP_FULL_PYTHON_PG_IMAGE_ID": "${{ needs.python-tests.outputs.pg_image_id }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/IzignaMx/open-cycling-workshop/ed8057b2b473911574f97050ce24ac537716118f/.github/workflows/ci.yml#L355",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "migration-replay.yml",
+ "workflow_path": ".github/workflows/migration-replay.yml",
+ "test_workflow_file": ".github/workflows/migration-replay.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "replay\\-from\\-empty"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "replay-from-empty",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hadron-memory/hadron-server/2eee89cc14a270e745aec75a7a896573ec8b3ac2/.github/workflows/migration-replay.yml#L55 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hadron-memory/hadron-server/2eee89cc14a270e745aec75a7a896573ec8b3ac2/.github/workflows/migration-replay.yml#L135 step: pnpm vitest run scripts/db/migration-replay.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run scripts/db/migration-replay.test.ts",
+   "step_env": {
+    "MIGRATION_REPLAY_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/hadron_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/hadron_test"
+   },
+   "env": {
+    "EVENT": "${{ github.event_name }}",
+    "BASE_REF": "${{ github.base_ref }}",
+    "REPO": "${{ github.repository }}",
+    "SHA": "${{ github.sha }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "MIGRATION_REPLAY_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "MIGRATION_REPLAY_BASE_BASELINE": "${{ steps.base.outputs.path }}",
+    "MIGRATION_REPLAY_ALLOW_GROWTH": "${{ steps.base.outputs.allow }}",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/hadron_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/hadron_test"
+   },
+   "regex": "replay\\-from\\-empty",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "object-store-real.yml",
+   ".github/workflows/object-store-real.yml"
+  ],
+  [
+   "test.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/hadron-memory/hadron-server/2eee89cc14a270e745aec75a7a896573ec8b3ac2/vitest.config.ts#L27",
+  "https://raw.githubusercontent.com/hadron-memory/hadron-server/2eee89cc14a270e745aec75a7a896573ec8b3ac2/vitest.config.ts#L27",
+  "config not literal"
+ ]
+}

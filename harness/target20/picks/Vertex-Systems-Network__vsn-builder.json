@@ -1,0 +1,62 @@
+{
+ "workflow_file": "postgres-ephemeral-runtime-integration.yml",
+ "workflow_path": ".github/workflows/postgres-ephemeral-runtime-integration.yml",
+ "test_workflow_file": ".github/workflows/postgres-ephemeral-runtime-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ PostgreSQL\\ migration\\ and\\ Prisma\\ runtime"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ephemeral-postgres",
+   "name": "Verify PostgreSQL migration and Prisma runtime",
+   "postgres": "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-builder/221b3351c39cb2cc0b4b65b170fcb716ea89d1b4/.github/workflows/postgres-ephemeral-runtime-integration.yml#L34 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-builder/221b3351c39cb2cc0b4b65b170fcb716ea89d1b4/.github/workflows/postgres-ephemeral-runtime-integration.yml#L76 step: node --test tests/postgres-ephemeral-integration.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/postgres-ephemeral-integration.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://builder_ci:local_ephemeral_only@127.0.0.1:5432/neondb?schema=public",
+    "DIRECT_URL": "postgresql://builder_ci:local_ephemeral_only@127.0.0.1:5432/neondb?schema=public",
+    "NODE_ENV": "test",
+    "CI": "true",
+    "T018_PG18_REHEARSAL": "1",
+    "APP_ENV": "development",
+    "RESTORE_DATABASE_URL": "postgresql://builder_ci:local_ephemeral_only@127.0.0.1:5432/builder_restore?schema=public"
+   },
+   "regex": "Verify\\ PostgreSQL\\ migration\\ and\\ Prisma\\ runtime",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "workerd-local-compatibility.yml",
+   ".github/workflows/workerd-local-compatibility.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Vertex-Systems-Network/vsn-builder/221b3351c39cb2cc0b4b65b170fcb716ea89d1b4/.github/workflows/postgres-ephemeral-runtime-integration.yml#L76",
+  "",
+  ""
+ ]
+}

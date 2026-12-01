@@ -1,0 +1,58 @@
+{
+ "workflow_file": "portal-ci-guardrails.yml",
+ "workflow_path": ".github/workflows/portal-ci-guardrails.yml",
+ "test_workflow_file": ".github/workflows/portal-ci-guardrails.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "portal_guardrails"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "portal_guardrails",
+   "name": "portal_guardrails",
+   "postgres": "https://raw.githubusercontent.com/jai-nexus/dev-jai-nexus/66d7e91a0500c604f3eafc485270ec743e35182c/.github/workflows/portal-ci-guardrails.yml#L34 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jai-nexus/dev-jai-nexus/66d7e91a0500c604f3eafc485270ec743e35182c/.github/workflows/portal-ci-guardrails.yml#L93 step: node --test portal/scripts/role-guardrails-policy.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test portal/scripts/role-guardrails-policy.test.cjs",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "CI": "true",
+    "DATABASE_URL": "postgresql://prisma:prisma@localhost:5432/prisma?schema=public",
+    "DIRECT_URL": "postgresql://prisma:prisma@localhost:5432/prisma?schema=public",
+    "COMPARISON_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}"
+   },
+   "regex": "portal_guardrails",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/jai-nexus/dev-jai-nexus/66d7e91a0500c604f3eafc485270ec743e35182c/.github/workflows/portal-ci-guardrails.yml#L93",
+  "",
+  ""
+ ]
+}

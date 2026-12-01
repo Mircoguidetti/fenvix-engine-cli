@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/relayrtc/relayrtc/982903b5ea71f1af1b179e6182aff92e0e6ffe4b/.github/workflows/ci.yml#L31 services.postgres.image postgres:17.11-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayrtc/relayrtc/982903b5ea71f1af1b179e6182aff92e0e6ffe4b/.github/workflows/ci.yml#L54 step: pnpm test:database",
+     "https://raw.githubusercontent.com/relayrtc/relayrtc/982903b5ea71f1af1b179e6182aff92e0e6ffe4b/package.json#L35 test:database: vitest run --pool=threads --maxWorkers=1 --fileParallelism=false services/api/src/modules/reporting/project-usage.integration.test.ts services/api/src/modules/r"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:database",
+   "step_env": {},
+   "env": {
+    "RELAYRTC_TEST_DATABASE_URL": "postgresql://relayrtc_test:relayrtc_test@localhost:5432/relayrtc_usage_test"
+   },
+   "regex": "database\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/relayrtc/relayrtc/982903b5ea71f1af1b179e6182aff92e0e6ffe4b/package.json#L35",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "agent-handoffs.yml",
+ "workflow_path": ".github/workflows/agent-handoffs.yml",
+ "test_workflow_file": ".github/workflows/agent-handoffs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Art-of-Technology/collab/f16380c5e6178cda804e5e0f5f04071738729611/.github/workflows/agent-handoffs.yml#L16 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Art-of-Technology/collab/f16380c5e6178cda804e5e0f5f04071738729611/.github/workflows/agent-handoffs.yml#L38 step: node --test --test-concurrency=1 tests/agents/*.test.cjs tests/integration/issue-activity-scope.test.cjs tests/integration/agent-tokens-concurrency-db.test.cjs "
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test --test-concurrency=1 tests/agents/*.test.cjs tests/integration/issue-activity-scope.test.cjs tests/integration/agent-tokens-concurrency-db.test.cjs tests/integration/workspace-membership-db.test.cjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://collab:collab@localhost:5432/collab_test",
+    "COLLAB_REVIEW_GUARD_TEST_DATABASE_URL": "postgresql://collab:collab@localhost:5432/collab_test",
+    "COLLAB_REQUIRE_REVIEW_GUARD_DB": "1",
+    "COLLAB_BOOTSTRAP_TEST_SERVER_URL": "postgresql://collab:collab@127.0.0.1:5432/collab_test?sslmode=disable"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "database-diagnostics.yml",
+   ".github/workflows/database-diagnostics.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Art-of-Technology/collab/f16380c5e6178cda804e5e0f5f04071738729611/.github/workflows/agent-handoffs.yml#L38",
+  "",
+  ""
+ ]
+}

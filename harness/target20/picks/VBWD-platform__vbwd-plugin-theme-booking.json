@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \u2014\\ theme_booking"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration \u2014 theme_booking",
+   "postgres": "https://raw.githubusercontent.com/VBWD-platform/vbwd-plugin-theme-booking/6936ca53d3e01323f5b3ca08b47d457278ab3bbd/.github/workflows/tests.yml#L96 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VBWD-platform/vbwd-plugin-theme-booking/6936ca53d3e01323f5b3ca08b47d457278ab3bbd/.github/workflows/tests.yml#L174 step: python -m pytest \"plugins/${PLUGIN}/tests/integration/\" -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest \"plugins/${PLUGIN}/tests/integration/\" -v --tb=short",
+   "step_env": {},
+   "env": {
+    "INTEGRATION_PEER_PLUGINS": "email cms checkout booking stripe",
+    "DATABASE_URL": "postgresql://vbwd:vbwd@localhost:5432/vbwd",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "PYTHONPATH": "${{ github.workspace }}/vbwd-backend",
+    "VBWD_VAR_DIR": "${{ github.workspace }}/var"
+   },
+   "regex": "Integration\\ \u2014\\ theme_booking",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/VBWD-platform/vbwd-plugin-theme-booking/6936ca53d3e01323f5b3ca08b47d457278ab3bbd/.github/workflows/tests.yml#L174",
+  "",
+  ""
+ ]
+}

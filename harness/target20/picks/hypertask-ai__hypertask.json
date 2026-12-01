@@ -1,0 +1,61 @@
+{
+ "workflow_file": "visual-regression.yml",
+ "workflow_path": ".github/workflows/visual-regression.yml",
+ "test_workflow_file": ".github/workflows/visual-regression.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify\\-qa"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-qa",
+   "name": "verify-qa",
+   "postgres": "https://raw.githubusercontent.com/hypertask-ai/hypertask/d2b2537b68a2631859aa26ef1b1961c1fcadeea4/.github/workflows/visual-regression.yml#L47 services.postgres.image ghcr.io/hypertask-ai/ci-postgres:16-bookworm@sha256:bb3e1a57e5407e0a5280b4211980a5e537f4abd234a87014ac979849a78dd825",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hypertask-ai/hypertask/d2b2537b68a2631859aa26ef1b1961c1fcadeea4/.github/workflows/visual-regression.yml#L318 step: node --test tests/verify-qa.test.cjs tests/verify-qa-premerge.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/verify-qa.test.cjs tests/verify-qa-premerge.test.cjs",
+   "step_env": {},
+   "env": {
+    "VERIFY_QA_JOURNEY": "${{ github.event_name == 'schedule' && 'inbox-cycle' || inputs.journey }}",
+    "BROWSER_SMOKE_STATE_FILE": "e2e/smoke/.state/smoke-state.json",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NODE_OPTIONS": "--max-old-space-size=5120",
+    "VERIFY_QA_BASE": "http://127.0.0.1:3100",
+    "VERIFY_QA_STATE_FILE": "e2e/smoke/.state/smoke-state.json",
+    "VERIFY_QA_FIXTURE": "e2e/smoke/.state/inbox-cycle-fixture.json",
+    "VERIFY_QA_REPORT_ONLY": "0",
+    "PREMERGE_LOCAL": "1",
+    "VERIFY_QA_JOB_STATUS": "${{ job.status }}",
+    "ARTIFACT_URL": "${{ steps.evidence.outputs.artifact-url }}",
+    "HYPERTASK_MCP_TOKEN": "${{ secrets.HYPERTASK_FLEET_BOARD_MCP_TOKEN }}",
+    "FEATURE_MAP_LIVE_ARTIFACT_URL": "${{ steps.evidence.outputs.artifact-url }}"
+   },
+   "regex": "verify\\-qa",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hypertask-ai/hypertask/d2b2537b68a2631859aa26ef1b1961c1fcadeea4/.github/workflows/visual-regression.yml#L318",
+  "",
+  ""
+ ]
+}

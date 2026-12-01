@@ -1,0 +1,90 @@
+{
+ "workflow_file": "native-mutations.yml",
+ "workflow_path": ".github/workflows/native-mutations.yml",
+ "test_workflow_file": ".github/workflows/native-mutations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify \\(ubuntu\\-latest\\)",
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/native-mutations.yml#L93 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/native-mutations.yml#L51 step: node --experimental-transform-types --test apps/desktop/tests/native-export-store.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --experimental-transform-types --test apps/desktop/tests/native-export-store.test.ts",
+   "step_env": {},
+   "env": {},
+   "regex": "verify \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/native-mutations.yml#L151 services.postgres.image mirror.gcr.io/library/postgres:16-alpine@sha256:e013e867e712fec275706a6c51c966f0bb0c93cfa8f51000f85a15f9865a28cb",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/native-mutations.yml#L181 step: node --test --test-concurrency=1 backend/test/support-receipts.test.js backend/test/support-operator.test.js backend/test/commercial-*.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test --test-concurrency=1 backend/test/support-receipts.test.js backend/test/support-operator.test.js backend/test/commercial-*.test.js",
+   "step_env": {
+    "DATABASE_URL": "postgresql://passshare:passshare@127.0.0.1:5432/passshare",
+    "PASSSHARE_RECEIPTS_PG": "true",
+    "PASSSHARE_DELETION_RECOVERY_PG": "true",
+    "PASSSHARE_DELETION_RECOVERY_CONTAINER": "${{ job.services.postgres.id }}",
+    "PASSSHARE_MUTATIONS_BIN": "${{ github.workspace }}/backend/native/target/release/passshare-mutations"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://passshare:passshare@127.0.0.1:5432/passshare",
+    "PASSSHARE_RECEIPTS_PG": "true",
+    "PASSSHARE_DELETION_RECOVERY_PG": "true",
+    "PASSSHARE_DELETION_RECOVERY_CONTAINER": "${{ job.services.postgres.id }}",
+    "PASSSHARE_MUTATIONS_BIN": "${{ github.workspace }}/backend/native/target/release/passshare-mutations"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AutoDevJapan/PassShare/291c06f4dec18df9779a0d315fa855bfd7945b68/.github/workflows/native-mutations.yml#L51",
+  "",
+  ""
+ ]
+}

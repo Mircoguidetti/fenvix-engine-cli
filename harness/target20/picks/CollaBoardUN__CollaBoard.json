@@ -1,0 +1,84 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint,\\ tests,\\ migraciones\\)",
+  "Gateway\\ Nginx\\ \\(sintaxis\\ y\\ contrato\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint, tests, migraciones)",
+   "postgres": "https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/.github/workflows/ci.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/.github/workflows/ci.yml#L48 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {},
+   "env": {
+    "PG_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/pizarra_test",
+    "TEST_DATABASE_URL": "${{ env.PG_URL }}",
+    "DATABASE_URL": "${{ env.PG_URL }}"
+   },
+   "regex": "Backend\\ \\(lint,\\ tests,\\ migraciones\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "gateway",
+   "name": "Gateway Nginx (sintaxis y contrato)",
+   "postgres": "https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/.github/workflows/ci.yml#L230 compose step: docker compose -f gateway/tests/compose.test.yml up (postgres image in colaboracion-module/docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/.github/workflows/ci.yml#L236 step: node --test gateway/tests/contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test gateway/tests/contract.test.mjs",
+   "step_env": {
+    "NODE_EXTRA_CA_CERTS": "gateway/tests/certs/ca.crt"
+   },
+   "env": {
+    "NODE_EXTRA_CA_CERTS": "gateway/tests/certs/ca.crt"
+   },
+   "regex": "Gateway\\ Nginx\\ \\(sintaxis\\ y\\ contrato\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/.github/workflows/ci.yml#L48",
+  "https://raw.githubusercontent.com/CollaBoardUN/CollaBoard/3631df2eab44df8f8ad27461f73968cf7fbdab4b/pizarra-module/pizarra-backend/pyproject.toml",
+  "config without -n"
+ ]
+}

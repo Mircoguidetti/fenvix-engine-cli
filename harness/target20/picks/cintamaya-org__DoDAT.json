@@ -1,0 +1,67 @@
+{
+ "workflow_file": "tests_unitaire.yml",
+ "workflow_path": ".github/workflows/tests_unitaire.yml",
+ "test_workflow_file": ".github/workflows/tests_unitaire.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Django\\ \u2014\\ tests\\ applicatifs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "Django \u2014 tests applicatifs",
+   "postgres": "https://raw.githubusercontent.com/cintamaya-org/DoDAT/2a396a3329c9f902832239ba6bc8de5bd97dad44/.github/workflows/tests_unitaire.yml#L39 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cintamaya-org/DoDAT/2a396a3329c9f902832239ba6bc8de5bd97dad44/.github/workflows/tests_unitaire.yml step: node --test --experimental-test-coverage    --test-coverage-include='likec4/**/*.js'    --test-coverage-exclude='likec4/tests/**'    --test-reporter=spec --test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test --experimental-test-coverage    --test-coverage-include='likec4/**/*.js'    --test-coverage-exclude='likec4/tests/**'    --test-reporter=spec --test-reporter-destination=stdout    --test-reporter=lcov --test-reporter-destination=coverage/likec4.lcov    likec4/tests/*.test.js",
+   "step_env": {},
+   "env": {
+    "DJANGO_SECRET_KEY": "ci-secret-key-not-used-in-production",
+    "DJANGO_DEBUG": "0",
+    "DJANGO_ALLOWED_HOSTS": "localhost,127.0.0.1",
+    "DATABASE_NAME": "cintafactory_test",
+    "DATABASE_USER": "cintafactory",
+    "DATABASE_PASSWORD": "cintafactory",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "SONAR_HOST_URL": "${{ secrets.SONAR_HOST_URL }}"
+   },
+   "regex": "Django\\ \u2014\\ tests\\ applicatifs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cintamaya-org/DoDAT/2a396a3329c9f902832239ba6bc8de5bd97dad44/.github/workflows/tests_unitaire.yml",
+  "",
+  ""
+ ]
+}

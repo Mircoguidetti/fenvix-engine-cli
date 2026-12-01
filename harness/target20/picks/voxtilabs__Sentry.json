@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck\\ y\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "typecheck y build",
+   "postgres": "https://raw.githubusercontent.com/voxtilabs/Sentry/82533063c91c54030eb76efacdb6db545d98d076/.github/workflows/ci.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/voxtilabs/Sentry/82533063c91c54030eb76efacdb6db545d98d076/.github/workflows/ci.yml#L64 step: node --test scripts/validar-workflow-inputs.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/validar-workflow-inputs.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sentrycore_app:cambiar_app_en_ci@localhost:5432/sentrycore",
+    "DATABASE_TEST_URL": "postgresql://sentrycore:cambiar_en_ci@localhost:5432/sentrycore",
+    "DATABASE_APP_TEST_URL": "postgresql://sentrycore_app:cambiar_app_en_ci@localhost:5432/sentrycore",
+    "DATABASE_ADMIN_URL": "postgresql://sentrycore:cambiar_en_ci@localhost:5432/sentrycore",
+    "REDIS_URL": "redis://localhost:6379",
+    "REDIS_TEST_URL": "redis://localhost:6379",
+    "JWT_SECRET": "secreto-exclusivo-de-ci-con-mas-de-32-caracteres",
+    "DEMO_PASSWORD": "ci-only-not-a-real-credential",
+    "PGPASSWORD": "cambiar_en_ci"
+   },
+   "regex": "typecheck\\ y\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/voxtilabs/Sentry/82533063c91c54030eb76efacdb6db545d98d076/.github/workflows/ci.yml#L64",
+  "",
+  ""
+ ]
+}

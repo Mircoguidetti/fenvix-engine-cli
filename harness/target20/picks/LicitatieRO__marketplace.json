@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ and\\ browser\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Database and browser integration",
+   "postgres": "https://raw.githubusercontent.com/LicitatieRO/marketplace/bd1ce839a8c0344edd6fce46dbdefae3d4993f58/.github/workflows/ci.yml#L144 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LicitatieRO/marketplace/bd1ce839a8c0344edd6fce46dbdefae3d4993f58/.github/workflows/ci.yml#L199 step: node --env-file=.env.local --test tests/integration/signup-gotrue.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --env-file=.env.local --test tests/integration/signup-gotrue.test.mjs",
+   "step_env": {},
+   "env": {
+    "GITHUB_EVENT_NAME": "${{ github.event_name }}",
+    "GITHUB_REF": "${{ github.ref }}",
+    "CLASSIFY_BASE_SHA": "${{ github.event.pull_request.base.sha || '' }}",
+    "CLASSIFY_HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "POC_SWITCHER_ENABLED": "true",
+    "CI": "true",
+    "INTEGRATION_BASE_URL": "http://127.0.0.1:3000",
+    "APP_URL": "http://localhost:3000",
+    "PORT": "3000",
+    "EMAIL_DELIVERY_MODE": "staging_outbox",
+    "APP_SENT_RECOVERY_ENABLED": "true",
+    "E2E_BACKEND": "1"
+   },
+   "regex": "Database\\ and\\ browser\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LicitatieRO/marketplace/bd1ce839a8c0344edd6fce46dbdefae3d4993f58/.github/workflows/ci.yml#L199",
+  "",
+  ""
+ ]
+}

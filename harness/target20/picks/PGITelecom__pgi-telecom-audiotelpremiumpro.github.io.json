@@ -1,0 +1,75 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PGITelecom/pgi-telecom-audiotelpremiumpro.github.io/0548c1eeb984c7abfde70953d8e52a36fcb09b8a/.github/workflows/quality.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PGITelecom/pgi-telecom-audiotelpremiumpro.github.io/0548c1eeb984c7abfde70953d8e52a36fcb09b8a/.github/workflows/quality.yml#L155 step: node --test tests/postgres.integration.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/postgres.integration.test.mjs",
+   "step_env": {
+    "PGI_TEST_DATABASE_URL": "postgresql://pgi_test:pgi_test@127.0.0.1:5432/pgi_test"
+   },
+   "env": {
+    "PGI_BACKEND_MODE": "simulator",
+    "PGI_BACKEND_HOST": "127.0.0.1",
+    "PGI_BACKEND_PORT": "18081",
+    "PGI_PERF_TARGET": "http://127.0.0.1:18081",
+    "PGI_SYNTHETIC_TARGET": "http://127.0.0.1:18080",
+    "PGI_PERF_DURATION_SECONDS": "3",
+    "PGI_PERF_CONCURRENCY": "1",
+    "PGI_RATE_LIMIT_PER_MINUTE": "10000",
+    "PGI_HEAVY_READ_RATE_LIMIT_PER_MINUTE": "5000",
+    "PGI_WRITE_RATE_LIMIT_PER_MINUTE": "5000",
+    "PGI_PERF_P95_MS": "1500",
+    "PGI_PERF_ERROR_RATE": "0",
+    "PGI_PERF_MAX_RPS": "100",
+    "PGI_PERF_PATHS": "/api/v1/health,/api/v1/ready",
+    "PGPASSWORD": "pgi_test",
+    "PGI_DATABASE_URL": "postgresql://pgi_test:pgi_test@127.0.0.1:5432/pgi_test",
+    "PGI_DATABASE_SSL": "disable",
+    "PGI_TEST_DATABASE_URL": "postgresql://pgi_test:pgi_test@127.0.0.1:5432/pgi_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PGITelecom/pgi-telecom-audiotelpremiumpro.github.io/0548c1eeb984c7abfde70953d8e52a36fcb09b8a/.github/workflows/quality.yml#L155",
+  "",
+  ""
+ ]
+}

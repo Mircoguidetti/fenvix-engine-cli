@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint",
+   "name": "Lint",
+   "postgres": "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/ci.yml#L100 services.author-db.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/ci.yml#L168 step: node --test scripts/tests/changed-format.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/tests/changed-format.test.mjs",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "disposable-author-fixture",
+    "PROJECT_DOCUMENT_CONFIG_FIXTURE": "true",
+    "FORMAT_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}"
+   },
+   "regex": "Lint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "reading-scene.yml",
+   ".github/workflows/reading-scene.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Arcanea-Labs/arcanea-ai-app/c5c34a6074924ef283eba3ac3f14d55e7e7d32b1/.github/workflows/ci.yml#L168",
+  "",
+  ""
+ ]
+}

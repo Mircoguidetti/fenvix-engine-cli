@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Web",
+   "postgres": "https://raw.githubusercontent.com/ivRooom/ivrm-dashboard/91868d60b2ff582b1d6123717b77831dc48f93b3/.github/workflows/ci.yml#L17 services.cloud-test-db.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ivRooom/ivrm-dashboard/91868d60b2ff582b1d6123717b77831dc48f93b3/.github/workflows/ci.yml#L43 step: node --test tests/node-security-runtime.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/node-security-runtime.test.mjs",
+   "step_env": {},
+   "env": {},
+   "regex": "Web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ivRooom/ivrm-dashboard/91868d60b2ff582b1d6123717b77831dc48f93b3/.github/workflows/ci.yml#L43",
+  "",
+  ""
+ ]
+}

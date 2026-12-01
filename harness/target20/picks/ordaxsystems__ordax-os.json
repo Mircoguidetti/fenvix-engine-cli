@@ -1,0 +1,79 @@
+{
+ "workflow_file": "account-memory-sync-foundation.yml",
+ "workflow_path": ".github/workflows/account-memory-sync-foundation.yml",
+ "test_workflow_file": ".github/workflows/account-memory-sync-foundation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "account\\-memory\\-sync\\-foundation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "account-memory-sync-foundation",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ordaxsystems/ordax-os/9a0ea3552f3f08705d1684692003e1a21877af57/.github/workflows/account-memory-sync-foundation.yml#L146 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ordaxsystems/ordax-os/9a0ea3552f3f08705d1684692003e1a21877af57/.github/workflows/account-memory-sync-foundation.yml#L238 step: node --test tests/test_account_memory_authorization.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/test_account_memory_authorization.mjs",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "postgres"
+   },
+   "regex": "account\\-memory\\-sync\\-foundation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "network-multitenant-proof.yml",
+   ".github/workflows/network-multitenant-proof.yml"
+  ],
+  [
+   "product-oauth-authority-v1-proof.yml",
+   ".github/workflows/product-oauth-authority-v1-proof.yml"
+  ],
+  [
+   "service-quota-contract.yml",
+   ".github/workflows/service-quota-contract.yml"
+  ],
+  [
+   "space-creation-authority-v1-proof.yml",
+   ".github/workflows/space-creation-authority-v1-proof.yml"
+  ],
+  [
+   "user-cloud-storage-contract.yml",
+   ".github/workflows/user-cloud-storage-contract.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ordaxsystems/ordax-os/9a0ea3552f3f08705d1684692003e1a21877af57/.github/workflows/account-memory-sync-foundation.yml#L238",
+  "",
+  ""
+ ]
+}

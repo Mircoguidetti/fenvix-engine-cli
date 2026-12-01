@@ -1,0 +1,71 @@
+{
+ "workflow_file": "caja-app.yml",
+ "workflow_path": ".github/workflows/caja-app.yml",
+ "test_workflow_file": ".github/workflows/caja-app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "base"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "base",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mgstock-app/mgstock-app.github.io/ecce637537d13852aa4f92f5adbed6bf19cae7ee/.github/workflows/caja-app.yml#L20 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mgstock-app/mgstock-app.github.io/ecce637537d13852aa4f92f5adbed6bf19cae7ee/.github/workflows/caja-app.yml#L37 step: node --test caja-app/tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test caja-app/tests/*.test.mjs",
+   "step_env": {
+    "CAJA_PG_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "CAJA_PG_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "base",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "caja-diaria-db.yml",
+   ".github/workflows/caja-diaria-db.yml"
+  ],
+  [
+   "gestlok-chat-db.yml",
+   ".github/workflows/gestlok-chat-db.yml"
+  ],
+  [
+   "nfc-qr-db.yml",
+   ".github/workflows/nfc-qr-db.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mgstock-app/mgstock-app.github.io/ecce637537d13852aa4f92f5adbed6bf19cae7ee/.github/workflows/caja-app.yml#L37",
+  "",
+  ""
+ ]
+}

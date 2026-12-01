@@ -1,0 +1,116 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "H\\-05\\ inbox\\ integration\\ \\(PostgreSQL\\ 16\\ disposable\\)",
+  "Disposable\\ PostgreSQL\\ 16\\ integration\\ \\(migrate\\ \\+\\ doubles\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shipment-webhook-postgres",
+   "name": "H-05 inbox integration (PostgreSQL 16 disposable)",
+   "postgres": "https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/.github/workflows/backend-ci.yml#L46 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/.github/workflows/backend-ci.yml#L75 step: npx jest --config ./test/jest-integration.json --runInBand test/security-user-reactions.integration-spec.ts test/security-user-event-recovery.integration-spec.t"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --config ./test/jest-integration.json --runInBand test/security-user-reactions.integration-spec.ts test/security-user-event-recovery.integration-spec.ts",
+   "step_env": {
+    "H3_ALLOW_TEST_DATABASE_WRITES": "true",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "TEST_DATABASE_URL": "postgresql://h5_test:h5_local_test_only@127.0.0.1:5432/marketplace_h5_webhook_test?schema=public",
+    "H3_ALLOW_TEST_DATABASE_WRITES": "true"
+   },
+   "regex": "H\\-05\\ inbox\\ integration\\ \\(PostgreSQL\\ 16\\ disposable\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-postgres-ci",
+   "name": "Disposable PostgreSQL 16 integration (migrate + doubles)",
+   "postgres": "https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/.github/workflows/backend-ci.yml#L46 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/.github/workflows/backend-ci.yml#L125 step: npm run test:integration:ci",
+     "https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/package.json#L19 test:integration:ci: jest --config ./test/jest-integration.json --runInBand test/checkout.integration-spec.ts test/checkout-orders.integration-spec.ts test/csat.integration-spec.ts "
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration:ci",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://h5_test:h5_local_test_only@127.0.0.1:5432/marketplace_h3_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://h5_test:h5_local_test_only@127.0.0.1:5432/marketplace_h3_test?schema=public",
+    "H3_ALLOW_TEST_DATABASE_WRITES": "true",
+    "H3_SANDBOX_ENABLED": "true",
+    "H3_JWT_SECRET": "isolated-test-fixture-secret-not-for-deployment",
+    "AUTH_ENABLED": "false",
+    "G7_INTROSPECTION_ENABLED": "false",
+    "G7_REGISTRATION_ENABLED": "false",
+    "G7_RECOVERY_ENABLED": "false",
+    "USE_MOCKS": "true",
+    "WISHLIST_SOURCE": "sandbox",
+    "ORDERS_SOURCE": "unconfigured",
+    "CSAT_ENABLED": "false",
+    "CSAT_INTEGRATION_APPROVED": "false",
+    "CSAT_PROMPT_APPROVED": "false",
+    "RUN_H5_WEBHOOK_POSTGRES": "true"
+   },
+   "regex": "Disposable\\ PostgreSQL\\ 16\\ integration\\ \\(migrate\\ \\+\\ doubles\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "h3-f011.yml",
+   ".github/workflows/h3-f011.yml"
+  ],
+  [
+   "h3.yml",
+   ".github/workflows/h3.yml"
+  ],
+  [
+   "h4-catalog.yml",
+   ".github/workflows/h4-catalog.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Taller-SW-Web/G1-Marketplace-Backend/1bfd193082f82f1ddf16b75b4cd2f1b28212f707/.github/workflows/backend-ci.yml#L75",
+  "",
+  ""
+ ]
+}

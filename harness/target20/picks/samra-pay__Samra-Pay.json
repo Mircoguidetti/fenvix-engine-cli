@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ persistence\\ gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-persistence",
+   "name": "PostgreSQL persistence gate",
+   "postgres": "https://raw.githubusercontent.com/samra-pay/Samra-Pay/41039e8d3a60ca73a27f108d07887872d36e55c8/.github/workflows/ci.yml#L190 services.postgres.image postgres:16@sha256:f1c3376c26f2609ab9f29f71f824103fe2fcd8ee0346485cb6122a4f93df6f94",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/samra-pay/Samra-Pay/41039e8d3a60ca73a27f108d07887872d36e55c8/.github/workflows/ci.yml#L239 step: node --test lib/db/src/dev-test-database-integration.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test lib/db/src/dev-test-database-integration.mjs",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://samra_test:samra_test@127.0.0.1:5432/samra_test"
+   },
+   "regex": "PostgreSQL\\ persistence\\ gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "container-portability.yml",
+   ".github/workflows/container-portability.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/samra-pay/Samra-Pay/41039e8d3a60ca73a27f108d07887872d36e55c8/.github/workflows/ci.yml#L239",
+  "",
+  ""
+ ]
+}

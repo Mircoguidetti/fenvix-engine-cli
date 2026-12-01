@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Suites\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "suites",
+   "name": "Suites (${{ matrix.part }})",
+   "postgres": "https://raw.githubusercontent.com/VegaInteligence/Vega-Sport/c0e7532f10bd25de131c8dc583cb26b60e04a5f0/.github/workflows/ci.yml#L84 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VegaInteligence/Vega-Sport/c0e7532f10bd25de131c8dc583cb26b60e04a5f0/.github/workflows/ci.yml#L142 step: npm test --prefix backend/api 2>&1 | tee \"$RUNNER_TEMP/public-reads/tests.log\"",
+     "https://raw.githubusercontent.com/VegaInteligence/Vega-Sport/c0e7532f10bd25de131c8dc583cb26b60e04a5f0/backend/api/package.json#L7 test: node --test --test-concurrency=1 test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --prefix backend/api 2>&1 | tee \"$RUNNER_TEMP/public-reads/tests.log\"",
+   "step_env": {
+    "VEGA_COLD_READ_EVIDENCE": "${{ runner.temp }}/public-reads/cold-reads.json",
+    "VEGA_PUBLIC_READ_COVERAGE": "${{ runner.temp }}/public-reads/contract-reads.jsonl"
+   },
+   "env": {
+    "PYTHONPATH": "backend",
+    "VEGA_V2_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "VEGA_COLD_READ_EVIDENCE": "${{ runner.temp }}/public-reads/cold-reads.json",
+    "VEGA_PUBLIC_READ_COVERAGE": "${{ runner.temp }}/public-reads/contract-reads.jsonl"
+   },
+   "regex": "Suites\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/VegaInteligence/Vega-Sport/c0e7532f10bd25de131c8dc583cb26b60e04a5f0/backend/api/package.json#L7",
+  "",
+  ""
+ ]
+}

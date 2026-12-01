@@ -1,0 +1,123 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-node",
+  "frontend\\-backoffice",
+  "frontend\\-pubblico"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-node",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L13 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L114 step: node --test \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test \"src/**/*.test.ts\"",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "env": {
+    "PGPASSWORD": "test",
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "regex": "backend\\-node",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "frontend-backoffice",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L13 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L166 step: pnpm test",
+     "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/frontend-backoffice/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "env": {
+    "PGPASSWORD": "test",
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "regex": "frontend\\-backoffice",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "frontend-pubblico",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L13 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L166 step: pnpm test",
+     "https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/frontend-pubblico/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "env": {
+    "PGPASSWORD": "test",
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/palestre?sslmode=disable",
+    "JWT_SECRET": "ci-test-secret-non-per-produzione"
+   },
+   "regex": "frontend\\-pubblico",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L114",
+  "",
+  ""
+ ]
+}

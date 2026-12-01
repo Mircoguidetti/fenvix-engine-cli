@@ -1,0 +1,62 @@
+{
+ "workflow_file": "chat-admin-media-tests.yml",
+ "workflow_path": ".github/workflows/chat-admin-media-tests.yml",
+ "test_workflow_file": ".github/workflows/chat-admin-media-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ChatAdmin\\ media\\ catalogue\\ PostgreSQL\\ 17"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "chatadmin_media_catalogue_pg17",
+   "name": "ChatAdmin media catalogue PostgreSQL 17",
+   "postgres": "https://raw.githubusercontent.com/FanMind/FanMind/7c046c0d809eb5ddfadc42a6f731b035b5a81e8e/.github/workflows/chat-admin-media-tests.yml#L41 services.media_pg17.image postgres:17.11-trixie@sha256:e38411452a464af89e5adadb8d223bf53b898d47d6ef918b2d58c08707350449",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FanMind/FanMind/7c046c0d809eb5ddfadc42a6f731b035b5a81e8e/.github/workflows/chat-admin-media-tests.yml#L63 step: node --test tests/chat-admin-media-pg17.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/chat-admin-media-pg17.test.mjs",
+   "step_env": {
+    "FANMIND_CREATOR_PG17_CONTAINER_ID": "${{ job.services.media_pg17.id }}",
+    "FANMIND_CREATOR_PG17_REQUIRED": "true"
+   },
+   "env": {
+    "FANMIND_CREATOR_PG17_CONTAINER_ID": "${{ job.services.media_pg17.id }}",
+    "FANMIND_CREATOR_PG17_REQUIRED": "true"
+   },
+   "regex": "ChatAdmin\\ media\\ catalogue\\ PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "ci-fanmind.yml",
+   ".github/workflows/ci-fanmind.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FanMind/FanMind/7c046c0d809eb5ddfadc42a6f731b035b5a81e8e/.github/workflows/chat-admin-media-tests.yml#L63",
+  "",
+  ""
+ ]
+}

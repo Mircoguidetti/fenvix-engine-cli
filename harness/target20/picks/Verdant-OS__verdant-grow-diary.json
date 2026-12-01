@@ -1,0 +1,80 @@
+{
+ "workflow_file": "irrigation-evidence-gate.yml",
+ "workflow_path": ".github/workflows/irrigation-evidence-gate.yml",
+ "test_workflow_file": ".github/workflows/irrigation-evidence-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Irrigation\\ runtime\\ trust\\ boundary\\ \\(local\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "verdant-grow-diary"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "irrigation-rls-runtime",
+   "name": "Irrigation runtime trust boundary (local Supabase)",
+   "postgres": "https://raw.githubusercontent.com/Verdant-OS/verdant-grow-diary/56c8433bcd804ab6bb10624948f58b0f7df34202/.github/workflows/irrigation-evidence-gate.yml#L125 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Verdant-OS/verdant-grow-diary/56c8433bcd804ab6bb10624948f58b0f7df34202/.github/workflows/irrigation-evidence-gate.yml#L113 step: bun run test:local-supabase-replay",
+     "https://raw.githubusercontent.com/Verdant-OS/verdant-grow-diary/56c8433bcd804ab6bb10624948f58b0f7df34202/package.json#L65 test:local-supabase-replay: vitest run src/test/local-supabase-replay-compatibility.test.ts --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test:local-supabase-replay",
+   "step_env": {},
+   "env": {},
+   "regex": "Irrigation\\ runtime\\ trust\\ boundary\\ \\(local\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "mcp-local-rls-integration.yml",
+   ".github/workflows/mcp-local-rls-integration.yml"
+  ],
+  [
+   "security-db-local.yml",
+   ".github/workflows/security-db-local.yml"
+  ],
+  [
+   "native-manual-correction-local.yml",
+   ".github/workflows/native-manual-correction-local.yml"
+  ],
+  [
+   "native-save-retrieve-local.yml",
+   ".github/workflows/native-save-retrieve-local.yml"
+  ],
+  [
+   "native-sensor-idle-local.yml",
+   ".github/workflows/native-sensor-idle-local.yml"
+  ],
+  [
+   "pheno-ephemeral-role-e2e.yml",
+   ".github/workflows/pheno-ephemeral-role-e2e.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Verdant-OS/verdant-grow-diary/56c8433bcd804ab6bb10624948f58b0f7df34202/package.json#L65",
+  "https://raw.githubusercontent.com/Verdant-OS/verdant-grow-diary/56c8433bcd804ab6bb10624948f58b0f7df34202/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

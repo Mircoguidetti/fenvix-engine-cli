@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migration\\ preflight\\ /\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-integration",
+   "name": "Migration preflight / PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/kethalia/hive/483a4181e858594997c8263ef06074e3fa1a314d/.github/workflows/ci.yml#L72 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kethalia/hive/483a4181e858594997c8263ef06074e3fa1a314d/.github/workflows/ci.yml#L92 step: node --test services/migrate/test/migrate.integration.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test services/migrate/test/migrate.integration.test.mjs",
+   "step_env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://hive:hive-test-password@localhost:5432/hive_migrate_test"
+   },
+   "env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://hive:hive-test-password@localhost:5432/hive_migrate_test"
+   },
+   "regex": "Migration\\ preflight\\ /\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/kethalia/hive/483a4181e858594997c8263ef06074e3fa1a314d/.github/workflows/ci.yml#L92",
+  "",
+  ""
+ ]
+}

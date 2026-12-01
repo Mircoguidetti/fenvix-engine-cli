@@ -1,0 +1,56 @@
+{
+ "workflow_file": "nextjs.yml",
+ "workflow_path": ".github/workflows/nextjs.yml",
+ "test_workflow_file": ".github/workflows/nextjs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres \\(api\\.test\\.js\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/RCAAS-studio/RCAAS/11d82ab44daac1217f814510cfc636ab283de514/.github/workflows/nextjs.yml#L54 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RCAAS-studio/RCAAS/11d82ab44daac1217f814510cfc636ab283de514/.github/workflows/nextjs.yml#L78 step: node --test test/postgres.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test test/postgres.test.js",
+   "step_env": {},
+   "env": {
+    "API_TEST_DATABASE_URL": "postgresql://rcaas_test:disposable-ci-password@127.0.0.1:5432/rcaas_test"
+   },
+   "regex": "postgres \\(api\\.test\\.js\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "api.test.js"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/RCAAS-studio/RCAAS/11d82ab44daac1217f814510cfc636ab283de514/.github/workflows/nextjs.yml#L78",
+  "",
+  ""
+ ]
+}

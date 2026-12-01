@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/smzwaldorf/auth/f0d16e8341dbede0c4d4182ce1ee8401807146d8/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/smzwaldorf/auth/f0d16e8341dbede0c4d4182ce1ee8401807146d8/.github/workflows/ci.yml#L40 step: node --test scripts/cloudflare-config.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/cloudflare-config.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://smz:smz@localhost:5432/smz_magic_test_1",
+    "AUTH_ISSUER": "http://localhost:3000/api/auth",
+    "ENABLE_DEV_LOGIN": "false",
+    "NODE_ENV": "test"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/smzwaldorf/auth/f0d16e8341dbede0c4d4182ce1ee8401807146d8/.github/workflows/ci.yml#L40",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Sponsor\\ obligations\\ \\(real\\ disposable\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sponsor-obligation-postgres",
+   "name": "Sponsor obligations (real disposable PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/xgr-network/xgr-interchain/1a3736946f4ce1d935eadc3f09e988e9573246e7/.github/workflows/validate.yml#L18 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xgr-network/xgr-interchain/1a3736946f4ce1d935eadc3f09e988e9573246e7/.github/workflows/validate.yml#L40 step: node --test services/managed-relay/sponsor-obligation-audit.pg.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test services/managed-relay/sponsor-obligation-audit.pg.test.mjs",
+   "step_env": {},
+   "env": {
+    "XITA_SPONSOR_TEST_DATABASE_URL": "postgresql://xita_ci:local-ci-only@127.0.0.1:5432/xita_sponsor_ci"
+   },
+   "regex": "Sponsor\\ obligations\\ \\(real\\ disposable\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/xgr-network/xgr-interchain/1a3736946f4ce1d935eadc3f09e988e9573246e7/.github/workflows/validate.yml#L40",
+  "",
+  ""
+ ]
+}

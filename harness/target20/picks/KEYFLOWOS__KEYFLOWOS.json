@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Server\\ Tests\\ \\(shard\\ .+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master",
+    "develop",
+    "integration/2026-07-consolidation"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": "Run Server Tests (shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/ci-cd.yml#L697 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/.github/workflows/ci-cd.yml#L772 step: pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json",
+     "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/package.json#L15 test:unit: turbo run test:unit",
+     "https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/apps/server/package.json#L15 test:unit: vitest run -c vitest.unit.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://keyflow@localhost:5432/keyflowos",
+    "DIRECT_URL": "postgresql://keyflow@localhost:5432/keyflowos",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_OPTIONS": "--max-old-space-size=6144"
+   },
+   "regex": "Run\\ Server\\ Tests\\ \\(shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/KEYFLOWOS/KEYFLOWOS/d93e2ddf27f2c77681fb9a3adc1b173f16069786/apps/server/package.json#L15",
+  "",
+  ""
+ ]
+}

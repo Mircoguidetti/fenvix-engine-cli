@@ -1,0 +1,83 @@
+{
+ "workflow_file": "security-release.yml",
+ "workflow_path": ".github/workflows/security-release.yml",
+ "test_workflow_file": ".github/workflows/security-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/daski-io/provider-full/18cd0759cf3abe955affb8be3232c6874bef4805/.github/workflows/security-release.yml#L30 services.postgres.image postgres:16-bookworm@sha256:da788743d2060767375896de4d646f7576f5911461444b372616f19ea61db2ec",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/daski-io/provider-full/18cd0759cf3abe955affb8be3232c6874bef4805/.github/workflows/security-release.yml#L75 step: node --test scripts/security/audit.test.mjs"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "node --test scripts/security/audit.test.mjs",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "BASE_URL": "http://127.0.0.1:4000",
+    "GATEWAY_BASE_URL": "https://gateway.example.invalid",
+    "PROVIDER_NAME": "CI Provider",
+    "MARKETPLACE_TERMS_URL": "https://marketplace.example.invalid/terms",
+    "MARKETPLACE_PRIVACY_URL": "https://marketplace.example.invalid/privacy",
+    "PROVIDER_TERMS_URL": "https://provider.example.invalid/terms",
+    "PROVIDER_PRIVACY_URL": "https://provider.example.invalid/privacy",
+    "DATABASE_URL": "postgres://daski:daski@127.0.0.1:5432/daski",
+    "DATABASE_URL_TEST": "postgres://daski:daski@127.0.0.1:5432/daski",
+    "DATABASE_SSL_MODE": "disable",
+    "BASE_RPC_URL": "https://sepolia.base.org",
+    "CHAIN_ID": "84532",
+    "CHAIN_MODE": "mock",
+    "PROVIDER_WALLET_PRIVATE_KEY": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "IDENTITY_REGISTRY_ADDRESS": "0x1111111111111111111111111111111111111111",
+    "SERVICE_REGISTRY_ADDRESS": "0x2222222222222222222222222222222222222222",
+    "PROVIDER_AGENT_ID": "1",
+    "MOCK_BUYER_WALLET_ADDRESS": "0x9999999999999999999999999999999999999999",
+    "USDC_ADDRESS": "0x7777777777777777777777777777777777777777",
+    "OPENAI_API_KEY": "test-only",
+    "ADMIN_TOKEN": "test-only-admin-token-0123456789abcdef",
+    "PROVIDER_DATA_ENCRYPTION_KEY": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "PROVIDER_DATA_ENCRYPTION_KEY_ID": "ci",
+    "SUPPORT_EMAIL": "support@example.invalid"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/daski-io/provider-full/18cd0759cf3abe955affb8be3232c6874bef4805/.github/workflows/security-release.yml#L75",
+  "",
+  ""
+ ]
+}

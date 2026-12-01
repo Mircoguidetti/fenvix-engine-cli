@@ -1,0 +1,64 @@
+{
+ "workflow_file": "durable-core.yml",
+ "workflow_path": ".github/workflows/durable-core.yml",
+ "test_workflow_file": ".github/workflows/durable-core.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "durable\\-core"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "durable-core",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Optidigi/insignia/a98785112565e2c2803d83dd4159026269a7a8bd/.github/workflows/durable-core.yml#L32 services.postgres.image docker.io/library/postgres@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Optidigi/insignia/a98785112565e2c2803d83dd4159026269a7a8bd/.github/workflows/durable-core.yml#L59 step: node --test scripts/ci/status-docs.test.mts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/ci/status-docs.test.mts",
+   "step_env": {
+    "CI_BASE_SHA": "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}",
+    "CI_HEAD_SHA": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://insignia_test:insignia_test@localhost:5432/insignia_migration_rehearsal?sslmode=disable",
+    "CI_BASE_SHA": "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}",
+    "CI_HEAD_SHA": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "durable\\-core",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "runtime.yml",
+   ".github/workflows/runtime.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Optidigi/insignia/a98785112565e2c2803d83dd4159026269a7a8bd/.github/workflows/durable-core.yml#L59",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "app-validation.yml",
+ "workflow_path": ".github/workflows/app-validation.yml",
+ "test_workflow_file": ".github/workflows/app-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "App\\ tests,\\ database\\ and\\ browser"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "app",
+   "name": "App tests, database and browser",
+   "postgres": "https://raw.githubusercontent.com/witnessops/witnessops-web/cefd696f64ef626624e8f31cbbcd1ebea776b390/.github/workflows/app-validation.yml#L26 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/witnessops/witnessops-web/cefd696f64ef626624e8f31cbbcd1ebea776b390/.github/workflows/app-validation.yml#L126 step: node --test tests/publication/app-acceptance.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/publication/app-acceptance.test.mjs",
+   "step_env": {},
+   "env": {
+    "ADMISSION_RESULT": "${{ needs.supply_chain_gate.result }}",
+    "ADMISSION_STATUS": "${{ needs.supply_chain_gate.outputs.status }}",
+    "ADMITTED_SHA": "${{ needs.supply_chain_gate.outputs.commit_sha }}",
+    "EVENT_SHA": "${{ github.sha }}",
+    "ADMITTED_LOCK_SHA256": "${{ needs.supply_chain_gate.outputs.lockfile_sha256 }}",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "PR_BASE": "${{ github.event.pull_request.base.sha }}",
+    "PUSH_BEFORE": "${{ github.event.before }}",
+    "APP_STEP_RESULTS": "${{ toJSON(steps) }}"
+   },
+   "regex": "App\\ tests,\\ database\\ and\\ browser",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/witnessops/witnessops-web/cefd696f64ef626624e8f31cbbcd1ebea776b390/.github/workflows/app-validation.yml#L126",
+  "",
+  ""
+ ]
+}

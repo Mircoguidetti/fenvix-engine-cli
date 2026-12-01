@@ -1,0 +1,69 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint, build and test",
+   "postgres": "https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/.github/workflows/deploy.yml#L31 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/.github/workflows/deploy.yml#L65 step: npm test",
+     "https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sho:sho@localhost:5432/sho_test?schema=public",
+    "DIRECT_DATABASE_URL": "postgresql://sho:sho@localhost:5432/sho_test?schema=public",
+    "EMAIL_OUTBOX_DIR": "${{ github.workspace }}/.outbox-ci",
+    "SUPER_ADMIN_EMAILS": "root.test@aplyd.com",
+    "APP_URL": "http://localhost:3100",
+    "TASKBOARD_URL": "http://localhost:3100",
+    "JOB_SECRET": "ci-only-not-a-real-secret-0123"
+   },
+   "regex": "Lint,\\ build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "phone-checks.yml",
+   ".github/workflows/phone-checks.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "viewport.yml",
+   ".github/workflows/viewport.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/vitest.config.mts#L20",
+  "https://raw.githubusercontent.com/aplyd-org/sheet-happens-officer/57a9bd702dbaa801efede5f1c1261421d3a22472/vitest.config.mts#L20",
+  ""
+ ]
+}

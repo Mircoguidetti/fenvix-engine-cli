@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "images"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L72 step: npm run ingest:test",
+     "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/package.json#L26 ingest:test: uv --directory ingest run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run ingest:test",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "DATABASE_URL": "postgres://postgres:local@localhost:5432/finance",
+    "IMPORT_TOKEN_CAP": "400000",
+    "IMPORT_UPLOADS": ".imports",
+    "AUTH_MODE": "local",
+    "SERVICE_AGENT_REQUIRED": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "images",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/.github/workflows/ci.yml#L127 step: docker run --rm -e SERVICE_AGENT_REQUIRED=true -v \"$PWD/test:/app/test:ro\" -v \"$PWD/ingest/tests/fixtures:/app/ingest/tests/fixtures:ro\" finance-api node --test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm -e SERVICE_AGENT_REQUIRED=true -v \"$PWD/test:/app/test:ro\" -v \"$PWD/ingest/tests/fixtures:/app/ingest/tests/fixtures:ro\" finance-api node --test test/import/service-agent-contract.test.ts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:local@localhost:5432/finance",
+    "API_IMAGE": "ghcr.io/mastrocola-dev/finance-api:${{ github.sha }}",
+    "MCP_IMAGE": "ghcr.io/mastrocola-dev/finance-mcp:${{ github.sha }}",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "images",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mastrocola-dev/finance/242b0a0b4cdfafd9bec51ea1a11f90941c7acdd1/package.json#L26",
+  "",
+  ""
+ ]
+}

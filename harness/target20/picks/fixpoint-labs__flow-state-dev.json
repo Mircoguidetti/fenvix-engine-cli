@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/.github/workflows/ci.yml#L278 services.postgres.image postgres:16.12@sha256:23af655ba1ddf74eaa002e3deaf5fce022ab8791672336a7c1fb0ef2d57efb7f",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/.github/workflows/ci.yml#L347 step: pnpm turbo run test --concurrency=1 $(node scripts/test-shards.mjs ${{ matrix.shard }})",
+     "https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/apps/kitchen-sink/package.json#L16 test: vitest run --root ."
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm turbo run test --concurrency=1 $(node scripts/test-shards.mjs ${{ matrix.shard }})",
+   "step_env": {},
+   "env": {
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "FSD_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/fsd_test",
+    "MERGE_GROUP_BASE": "${{ github.event.merge_group.base_sha }}",
+    "EVENT": "${{ github.event_name }}",
+    "BEFORE": "${{ github.event.before }}"
+   },
+   "regex": "Test\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/apps/kitchen-sink/package.json#L16",
+  "",
+  ""
+ ]
+}

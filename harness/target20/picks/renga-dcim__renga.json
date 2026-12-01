@@ -1,0 +1,52 @@
+{
+ "workflow_file": "elixir.yml",
+ "workflow_path": ".github/workflows/elixir.yml",
+ "test_workflow_file": ".github/workflows/elixir.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/renga-dcim/renga/7cce583cba1a567f5a604b2d48cbbd1378b23300/.github/workflows/elixir.yml#L99 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/renga-dcim/renga/7cce583cba1a567f5a604b2d48cbbd1378b23300/.github/workflows/elixir.yml#L198 step: node --test ui/assets/js/overlay.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ui/assets/js/overlay.test.mjs",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/renga-dcim/renga/7cce583cba1a567f5a604b2d48cbbd1378b23300/.github/workflows/elixir.yml#L198",
+  "",
+  ""
+ ]
+}

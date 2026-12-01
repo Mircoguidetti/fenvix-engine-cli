@@ -1,0 +1,70 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fluxie-tech/fluxie-inbox/742050fe47b39a7587a977c47951585a40566aaf/.github/workflows/tests.yml#L31 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fluxie-tech/fluxie-inbox/742050fe47b39a7587a977c47951585a40566aaf/.github/workflows/tests.yml#L119 step: node --test tests/js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/js",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "fluxie_test",
+    "DB_USERNAME": "fluxie",
+    "DB_PASSWORD": "secret",
+    "REDIS_CLIENT": "predis",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379",
+    "QUEUE_CONNECTION": "redis",
+    "CACHE_STORE": "redis",
+    "SESSION_DRIVER": "redis",
+    "APP_ENV": "testing",
+    "GH_TOKEN": "${{ inputs.token }}",
+    "REPO": "${{ github.repository }}",
+    "SHA": "${{ github.sha }}",
+    "EVENT": "${{ github.event_name }}"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/fluxie-tech/fluxie-inbox/742050fe47b39a7587a977c47951585a40566aaf/.github/workflows/tests.yml#L119",
+  "",
+  ""
+ ]
+}

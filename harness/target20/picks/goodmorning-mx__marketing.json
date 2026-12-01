@@ -1,0 +1,63 @@
+{
+ "workflow_file": "account-flow.yml",
+ "workflow_path": ".github/workflows/account-flow.yml",
+ "test_workflow_file": ".github/workflows/account-flow.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "account\\-and\\-migration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "account-and-migration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/goodmorning-mx/marketing/f486daebcc8c81e996eaccf28d7a84b9612f8aea/.github/workflows/account-flow.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/goodmorning-mx/marketing/f486daebcc8c81e996eaccf28d7a84b9612f8aea/.github/workflows/account-flow.yml#L41 step: PYTHONPATH=. pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "PYTHONPATH=. pytest -q tests",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/marketing_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/marketing_test"
+   },
+   "regex": "account\\-and\\-migration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "adapters-preservation.yml",
+   ".github/workflows/adapters-preservation.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/goodmorning-mx/marketing/f486daebcc8c81e996eaccf28d7a84b9612f8aea/.github/workflows/account-flow.yml#L41",
+  "",
+  ""
+ ]
+}
