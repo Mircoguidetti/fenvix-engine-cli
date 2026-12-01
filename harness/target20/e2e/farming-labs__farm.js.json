@@ -1,0 +1,49 @@
+{
+ "repo": "farming-labs/farm.js",
+ "jobs": [
+  {
+   "job_id": "react-compiler-browser",
+   "name": "React Compiler Browser (${{ matrix.builder }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/playwright.config.ts",
+   "regex": "React\\ Compiler\\ Browser\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "wasm-e2e",
+   "name": "WebAssembly E2E (${{ matrix.builder }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/playwright.config.ts",
+   "regex": "WebAssembly\\ E2E\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "devtools-e2e",
+   "name": "DevTools E2E (${{ matrix.builder }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/playwright.config.ts",
+   "regex": "DevTools\\ E2E\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "framework-e2e",
+   "name": "Framework E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/farming-labs/farm.js/8b53f213686bff6b3690b1104e2169d30754998f/playwright.config.ts",
+   "regex": "Framework\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "repo": "koala73/worldmonitor",
+ "jobs": [
+  {
+   "job_id": "variant-smoke-shards",
+   "name": "variant-smoke (${{ matrix.shard }})",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml",
+   "regex": "variant\\-smoke\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "variant-smoke-pro-webmcp",
+   "name": "variant-smoke-pro-webmcp",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/koala73/worldmonitor/f1f20ae285f04ae8996ad44e19e5710ec0ea7dc5/.github/workflows/test.yml",
+   "regex": "variant\\-smoke\\-pro\\-webmcp( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ]
+}

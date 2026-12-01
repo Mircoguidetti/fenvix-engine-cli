@@ -1,0 +1,49 @@
+{
+ "repo": "evenfire-ai/evenfire",
+ "jobs": [
+  {
+   "job_id": "node-runtime-images",
+   "name": "Node image runtime (${{ matrix.variant.name }}, ${{ matrix.arch }})",
+   "file": ".github/workflows/ci-public.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 14 jobs",
+   "evidence": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml",
+   "regex": "Node\\ image\\ runtime\\ \\(.*?,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 14
+  },
+  {
+   "job_id": "test",
+   "name": "Build / test / typecheck (${{ matrix.service }})",
+   "file": ".github/workflows/ci-public.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 30 jobs",
+   "evidence": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml",
+   "regex": "Build\\ /\\ test\\ /\\ typecheck\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 30
+  },
+  {
+   "job_id": "e2e-vitest-node-unit",
+   "name": "E2E Vitest node-unit (tests/e2e)",
+   "file": ".github/workflows/ci-public.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml",
+   "regex": "E2E\\ Vitest\\ node\\-unit\\ \\(tests/e2e\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "shell-syntax",
+   "name": "Shell script syntax (bash -n)",
+   "file": ".github/workflows/ci-public.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml",
+   "regex": "Shell\\ script\\ syntax\\ \\(bash\\ \\-n\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

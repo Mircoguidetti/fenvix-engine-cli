@@ -1,0 +1,16 @@
+{
+ "repo": "OSSC-DBIT/openqz",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/OSSC-DBIT/openqz/919e4ca844b38a25fbb05ae8ec5c54466fddf097/.github/workflows/ci.yml",
+   "regex": "CI / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

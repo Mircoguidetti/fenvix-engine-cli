@@ -1,0 +1,16 @@
+{
+ "repo": "fixpoint-labs/flow-state-dev",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Kitchen-sink E2E (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/.github/workflows/ci.yml",
+   "regex": "Kitchen\\-sink\\ E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

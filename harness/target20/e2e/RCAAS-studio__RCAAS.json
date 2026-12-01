@@ -1,0 +1,16 @@
+{
+ "repo": "RCAAS-studio/RCAAS",
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "check",
+   "file": ".github/workflows/nextjs.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/RCAAS-studio/RCAAS/11d82ab44daac1217f814510cfc636ab283de514/playwright.config.ts",
+   "regex": "check( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

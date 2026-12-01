@@ -1,0 +1,93 @@
+{
+ "repo": "indxjp/agent-workspace",
+ "jobs": [
+  {
+   "job_id": "fast-checks",
+   "name": "fast checks \u00b7 PR contract \u00b7 workflow policy",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "ci / fast\\ checks\\ \u00b7\\ PR\\ contract\\ \u00b7\\ workflow\\ policy( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "generated-project-e2e",
+   "name": "generated project \u00b7 create, start, chat (API, CLI, browser), teardown",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "ci / generated\\ project\\ \u00b7\\ create,\\ start,\\ chat\\ \\(API,\\ CLI,\\ browser\\),\\ teardown( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "app-kit-e2e",
+   "name": "app kit \u00b7 aw dev runs a generated app, an agent writes as the person",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "ci / app\\ kit\\ \u00b7\\ aw\\ dev\\ runs\\ a\\ generated\\ app,\\ an\\ agent\\ writes\\ as\\ the\\ person( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "apps-e2e",
+   "name": "apps \u00b7 the example apps' benchmark cells, installed",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "ci / apps\\ \u00b7\\ the\\ example\\ apps'\\ benchmark\\ cells,\\ installed( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "journey-e2e",
+   "name": "developer journey \u00b7 ${{ matrix.part }}",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
+   "regex": "ci / developer\\ journey\\ \u00b7\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "tool-sandbox-e2e",
+   "name": "code tools \u00b7 push, run and promote on compose with the tool sandbox",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
+   "regex": "ci / code\\ tools\\ \u00b7\\ push,\\ run\\ and\\ promote\\ on\\ compose\\ with\\ the\\ tool\\ sandbox( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "full-e2e",
+   "name": "on-demand Docker Compose E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/.github/workflows/ci.yml",
+   "regex": "ci / on\\-demand\\ Docker\\ Compose\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser",
+   "name": "Browser keyboard and accessibility smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/indxjp/agent-workspace/1c47283657678eb178ec789f18a1ba8ee9628386/playwright.config.ts",
+   "regex": "ci / Browser\\ keyboard\\ and\\ accessibility\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

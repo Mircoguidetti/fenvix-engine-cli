@@ -1,0 +1,27 @@
+{
+ "repo": "open-manuscript-initiative/open-manuscript-studio",
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/.github/workflows/ci.yml",
+   "regex": "Build( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "collaboration-demo",
+   "name": "Collaboration demo checks",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores), demos/collaboration/playwright.config.js",
+   "evidence": "https://raw.githubusercontent.com/open-manuscript-initiative/open-manuscript-studio/d1c130095f0b25b2a7fd9343cc4616b8859c913b/.github/workflows/ci.yml",
+   "regex": "Collaboration\\ demo\\ checks( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "repo": "getopencrawl/opencrawl-core",
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "web",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getopencrawl/opencrawl-core/216f650226e94f7a45d87269e193cf19b3765a99/.github/workflows/ci.yml",
+   "regex": "web( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

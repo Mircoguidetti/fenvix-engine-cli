@@ -1,0 +1,27 @@
+{
+ "repo": "example42/pabawi",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/example42/pabawi/ac16351c5a86caed7cefcff1706cebb977cd334a/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "ldap-acceptance",
+   "name": "ldap-acceptance",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/example42/pabawi/ac16351c5a86caed7cefcff1706cebb977cd334a/.github/workflows/ci.yml",
+   "regex": "ldap\\-acceptance( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

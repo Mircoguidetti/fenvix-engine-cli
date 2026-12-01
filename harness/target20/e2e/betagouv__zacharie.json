@@ -1,0 +1,27 @@
+{
+ "repo": "betagouv/zacharie",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "merge-reports",
+   "name": "merge-reports",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml",
+   "regex": "merge\\-reports( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

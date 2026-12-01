@@ -1,0 +1,16 @@
+{
+ "repo": "xingyunqi-tech/organova-website",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/check-quality.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/xingyunqi-tech/organova-website/74feab11721c4b6c3f79e460e4f6fb7d88cc8b57/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

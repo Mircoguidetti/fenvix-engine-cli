@@ -1,0 +1,49 @@
+{
+ "repo": "LanternOps/breeze",
+ "jobs": [
+  {
+   "job_id": "recovery-media-e2e",
+   "name": "Recovery media E2E (QEMU)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
+   "regex": "Recovery\\ media\\ E2E\\ \\(QEMU\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "auth-browser-transition-browser-contract",
+   "name": "Auth Browser Transition (Chromium)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
+   "regex": "Auth\\ Browser\\ Transition\\ \\(Chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "topology-browser-gate",
+   "name": "Topology Production Browser Gate (Chromium)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
+   "regex": "Topology\\ Production\\ Browser\\ Gate\\ \\(Chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "portal-dev-e2e",
+   "name": "Portal Dev E2E (hydration, non-blocking)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml",
+   "regex": "Portal\\ Dev\\ E2E\\ \\(hydration,\\ non\\-blocking\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

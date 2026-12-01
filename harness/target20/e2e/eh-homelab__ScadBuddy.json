@@ -1,0 +1,49 @@
+{
+ "repo": "eh-homelab/ScadBuddy",
+ "jobs": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "Frontend Playwright (${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml",
+   "regex": "Frontend\\ Playwright\\ \\(.*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "frontend-e2e-split",
+   "name": "Frontend Playwright shards cover the suite",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml",
+   "regex": "Frontend\\ Playwright\\ shards\\ cover\\ the\\ suite( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "image",
+   "name": "Image build, backend checks, container smoke, real-backend e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml",
+   "regex": "Image\\ build,\\ backend\\ checks,\\ container\\ smoke,\\ real\\-backend\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "summary",
+   "name": "CI Summary",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml",
+   "regex": "CI\\ Summary( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

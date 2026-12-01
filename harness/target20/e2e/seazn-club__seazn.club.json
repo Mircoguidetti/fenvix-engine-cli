@@ -1,0 +1,16 @@
+{
+ "repo": "seazn-club/seazn.club",
+ "jobs": [
+  {
+   "job_id": "smoke-e2e",
+   "name": "Smoke \u2014 build + server + e2e (Postgres container)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/seazn-club/seazn.club/022f56f6f450f78b877a74b0439a6f88ed0150e2/.github/workflows/ci.yml",
+   "regex": "Smoke\\ \u2014\\ build\\ \\+\\ server\\ \\+\\ e2e\\ \\(Postgres\\ container\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

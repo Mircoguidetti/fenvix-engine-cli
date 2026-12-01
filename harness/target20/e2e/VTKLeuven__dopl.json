@@ -1,0 +1,16 @@
+{
+ "repo": "VTKLeuven/dopl",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/VTKLeuven/dopl/8462cc58ce05ad8ed2a4bb3dd2157a0e2d82f3b7/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(.*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

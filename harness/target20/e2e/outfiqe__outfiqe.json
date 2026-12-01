@@ -1,0 +1,16 @@
+{
+ "repo": "outfiqe/outfiqe",
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": "Browser tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/outfiqe/outfiqe/aeb244e1f2c24e88d83314c4264c0ed7bfd2dea0/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

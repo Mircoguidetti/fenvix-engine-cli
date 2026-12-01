@@ -1,0 +1,16 @@
+{
+ "repo": "DevOps-OTCR/otcr-dashboard",
+ "jobs": [
+  {
+   "job_id": "frontend",
+   "name": "Frontend typecheck and tests",
+   "file": ".github/workflows/pr-validation.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/DevOps-OTCR/otcr-dashboard/3b31baaca3b32b244ad5a87a59ca1101c2d5467d/.github/workflows/pr-validation.yml",
+   "regex": "Frontend\\ typecheck\\ and\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "repo": "kenlasko/monize",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (shard ${{ matrix.shard }}/4${{ matrix.cluster == 'true' && ', cluster' || '' }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/kenlasko/monize/3cd0d6d801fc6c458dd3c63e056965545efd7dca/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests\\ \\(shard\\ .*?/4.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "repo": "simstudioai/sim",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.group }})",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
+   "regex": "checks / e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-production",
+   "name": "e2e (${{ matrix.name }})",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
+   "regex": "checks / e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "desktop-live",
+   "name": "desktop-live (${{ matrix.tests }})",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
+   "regex": "checks / desktop\\-live\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-build",
+   "name": "build (e2e)",
+   "file": ".github/workflows/checks.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/simstudioai/sim/62b6433ed59760a256da4191c93821ef4224a74d/.github/workflows/checks.yml",
+   "regex": "checks / build\\ \\(e2e\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

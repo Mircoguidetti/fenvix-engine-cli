@@ -1,0 +1,71 @@
+{
+ "repo": "chase-sets/chase-sets",
+ "jobs": [
+  {
+   "job_id": "capture-hermetic-chromium",
+   "name": "Capture Hermetic Chromium",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: isCi ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/playwright.config.ts",
+   "regex": "Capture\\ Hermetic\\ Chromium( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "catalog-uat-synthetic",
+   "name": "Catalog UAT Synthetic Tests",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: isCi ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/playwright.config.ts",
+   "regex": "Catalog\\ UAT\\ Synthetic\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "corten-marketplace-browser",
+   "name": "Corten Marketplace Browser Tests",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: isCi ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/playwright.config.ts",
+   "regex": "Corten\\ Marketplace\\ Browser\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "corten-admin-browser",
+   "name": "Corten Admin Browser Tests (${{ matrix.shard }}/3)",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/.github/workflows/platform-pr.yml",
+   "regex": "Corten\\ Admin\\ Browser\\ Tests\\ \\(.*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "corten-public-browser",
+   "name": "Corten Public Browser Tests",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: isCi ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/playwright.config.ts",
+   "regex": "Corten\\ Public\\ Browser\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (${{ matrix.suite_batch }})",
+   "file": ".github/workflows/platform-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "playwright.config.ts workers: isCi ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/chase-sets/chase-sets/6b0f9411bf05799bd505e0f74494c1600c423e3a/playwright.config.ts",
+   "regex": "E2E\\ Tests\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}

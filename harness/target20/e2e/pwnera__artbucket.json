@@ -1,0 +1,16 @@
+{
+ "repo": "pwnera/artbucket",
+ "jobs": [
+  {
+   "job_id": "storybook",
+   "name": "storybook",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/pwnera/artbucket/84e34122c7eff9d401bef48edd20d21000464087/.github/workflows/ci.yml",
+   "regex": "storybook( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "repo": "witnessops/witnessops-web",
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": "App browser (${{ matrix.project }})",
+   "file": ".github/workflows/app-validation.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/witnessops/witnessops-web/cefd696f64ef626624e8f31cbbcd1ebea776b390/.github/workflows/app-validation.yml",
+   "regex": "App\\ browser\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "repo": "cinatra-ai/cinatra",
+ "jobs": [
+  {
+   "job_id": "archive-acceptance-gate",
+   "name": "Archive acceptance coverage-completeness gate (#1943)",
+   "file": ".github/workflows/build-image.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml",
+   "regex": "Archive\\ acceptance\\ coverage\\-completeness\\ gate\\ \\(\\#1943\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "steps-browser",
+   "name": "Step tests in a real browser",
+   "file": ".github/workflows/build-image.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml",
+   "regex": "Step\\ tests\\ in\\ a\\ real\\ browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-rbac",
+   "name": "RBAC browser e2e",
+   "file": ".github/workflows/build-image.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml",
+   "regex": "RBAC\\ browser\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "chat-hitl-held-turn-e2e",
+   "name": "Chat-HITL held-turn dev-runtime e2e",
+   "file": ".github/workflows/build-image.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml",
+   "regex": "Chat\\-HITL\\ held\\-turn\\ dev\\-runtime\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

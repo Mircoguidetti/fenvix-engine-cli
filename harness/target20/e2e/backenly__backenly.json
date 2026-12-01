@@ -1,0 +1,16 @@
+{
+ "repo": "backenly/backenly",
+ "jobs": [
+  {
+   "job_id": "self-host-one-command",
+   "name": "self-host one command",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/playwright.config.ts",
+   "regex": "self\\-host\\ one\\ command( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

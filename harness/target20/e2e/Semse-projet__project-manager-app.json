@@ -1,0 +1,27 @@
+{
+ "repo": "Semse-projet/project-manager-app",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Semse-projet/project-manager-app/3ed1e3553f67bfe1965cfe33ec838bacf6c6fe0b/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "pr973-authenticated-qa",
+   "name": "pr973-authenticated-qa",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Semse-projet/project-manager-app/3ed1e3553f67bfe1965cfe33ec838bacf6c6fe0b/.github/workflows/ci.yml",
+   "regex": "pr973\\-authenticated\\-qa( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

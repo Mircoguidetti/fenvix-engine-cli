@@ -1,0 +1,16 @@
+{
+ "repo": "mgstock-app/mgstock-app.github.io",
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "web",
+   "file": ".github/workflows/caja-app.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/mgstock-app/mgstock-app.github.io/ecce637537d13852aa4f92f5adbed6bf19cae7ee/.github/workflows/caja-app.yml",
+   "regex": "web( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

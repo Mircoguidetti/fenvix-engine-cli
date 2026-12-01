@@ -1,0 +1,16 @@
+{
+ "repo": "ukanhaupa/projx",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (format + lint + typecheck + playwright + audit)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml",
+   "regex": "CI\\ gate / E2E\\ \\(format\\ \\+\\ lint\\ \\+\\ typecheck\\ \\+\\ playwright\\ \\+\\ audit\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

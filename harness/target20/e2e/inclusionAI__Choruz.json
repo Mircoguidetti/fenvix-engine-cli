@@ -1,0 +1,27 @@
+{
+ "repo": "inclusionAI/Choruz",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Web E2E (${{ matrix.shard }}/${{ needs.changes.outputs.e2e_shard_count }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/.github/workflows/ci.yml",
+   "regex": "Web\\ E2E\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-full",
+   "name": "Web E2E full (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/inclusionAI/Choruz/50a3c978080cdaa1c981cd9683f6e2439afcd3a7/.github/workflows/ci.yml",
+   "regex": "Web\\ E2E\\ full\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ]
+}

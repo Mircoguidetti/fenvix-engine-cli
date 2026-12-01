@@ -1,0 +1,16 @@
+{
+ "repo": "guacsec/trustify",
+ "jobs": [
+  {
+   "job_id": "ui-e2e",
+   "name": "UI end-to-end tests",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/guacsec/trustify/adb7a5871c340d0f91f69f47dfe0bd55425655e0/.github/workflows/ci.yaml",
+   "regex": "UI\\ end\\-to\\-end\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

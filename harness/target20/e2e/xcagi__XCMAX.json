@@ -1,0 +1,27 @@
+{
+ "repo": "xcagi/XCMAX",
+ "jobs": [
+  {
+   "job_id": "browser-agent-integration",
+   "name": "Browser Agent real MCP integration",
+   "file": ".github/workflows/fhd-ci-cd.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/xcagi/XCMAX/ca5ced929be614d03e900a34f6df993e15f8eb0a/.github/workflows/fhd-ci-cd.yml",
+   "regex": "Browser\\ Agent\\ real\\ MCP\\ integration( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "frontend-e2e",
+   "name": "frontend-e2e",
+   "file": ".github/workflows/fhd-ci-cd.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/xcagi/XCMAX/ca5ced929be614d03e900a34f6df993e15f8eb0a/.github/workflows/fhd-ci-cd.yml",
+   "regex": "frontend\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

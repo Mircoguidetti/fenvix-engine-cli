@@ -1,0 +1,27 @@
+{
+ "repo": "logtide-dev/logtide",
+ "jobs": [
+  {
+   "job_id": "e2e-test",
+   "name": "E2E Tests (${{ matrix.shard }}/2)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests\\ \\(.*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-result",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

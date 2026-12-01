@@ -1,0 +1,16 @@
+{
+ "repo": "chive-pub/chive",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (unauthenticated)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : 2",
+   "evidence": "https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/playwright.config.ts",
+   "regex": "E2E\\ Tests\\ \\(unauthenticated\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
