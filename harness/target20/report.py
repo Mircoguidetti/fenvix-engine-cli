@@ -287,8 +287,11 @@ def main():
           "- A canary that fails in the session writes no K3 file; the row goes to the reader, which applies the grep "
           "fallback (`n1/canary_failed.json`).",
           "- Reusable workflows with several callers: one pick entry per caller (fix in commit c10872390).",
-          "- twentyhq/twenty and cal.com pick choices are as in phase 1 above; the phase-2 pick takes the workflow "
-          "triggered by push first, then merge_group, pull_request, pull_request_target, then file name.",
+          "- Phase-2 pick order, applied as written without hand-tuning: among workflows with a Postgres test job, the "
+          "one triggered by push first, then merge_group, pull_request, pull_request_target, then file name. So "
+          "twentyhq/twenty gets `ci-main.yaml` -> `ci-example-app-hello-world.yaml` (not the server integration-test "
+          "workflow of phase 1), and topoteretes/cognee gets `test_suites.yml` -> `e2e_tests.yml`, because none of its "
+          "jobs there is flagged as end-to-end by the job/step text.",
           "- Amendment N1 applied from commit 8331e2fe: node:test runner, `ci_parallel` order, query 6, re-pick of the "
           "rule 1/3 rows, and the serial-today filter. Rows read by B before N1 keep every read cell; only decision "
           "and reason change (9f).", "",
