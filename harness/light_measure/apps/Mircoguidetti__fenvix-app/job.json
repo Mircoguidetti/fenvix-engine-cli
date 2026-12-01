@@ -8,7 +8,7 @@
  "services": [],
  "postgres_mode": "docker",
  "pg_version": "postgres:16 (scratch-pg) and supabase/postgres:15.8.1.085 (local Supabase), both started by the workflow's own prepare step",
- "env_names": ["NODE_VERSION", "GITHUB_SHA", "GITHUB_REF", "CI", "RUNNER_TEMP", "LOCAL_SUPABASE_STATE"],
+ "env_names": ["NODE_VERSION", "GITHUB_SHA", "GITHUB_REF", "CI", "RUNNER_TEMP"],
  "secrets_emptied": [],
  "install": [
   "npm ci --no-audit --no-fund",
@@ -17,28 +17,33 @@
   "(cd deploy && npm ci --no-audit --no-fund)"
  ],
  "prepare": [
-  "docker run --rm -v \"$PWD:/repo\" -w /repo rhysd/actionlint:1.7.12 -color",
-  "node infra/bootstrap/build.mjs --check",
-  "python3 -m venv \"$RUNNER_TEMP/cfn-lint\"\n\"$RUNNER_TEMP/cfn-lint/bin/pip\" install --quiet --disable-pip-version-check cfn-lint==1.60.1\n\"$RUNNER_TEMP/cfn-lint/bin/python\" -I infra/bootstrap/lint.py\n\"$RUNNER_TEMP/cfn-lint/bin/python\" -I infra/github-app/scripts/cfn-handler-permissions.py --check",
-  "docker run -d --name scratch-pg -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:54329:5432 postgres:16\nfor _ in $(seq 1 60); do psql postgresql://postgres@localhost:54329/postgres -Atc \"select 1\" >/dev/null 2>&1 && break; sleep 1; done\npsql postgresql://postgres@localhost:54329/postgres -qc \"create database gh_test\" -qc \"create database rls_scratch\"\nbash scripts/local-supabase/up.sh"
+  {"run": "docker run --rm -v \"$PWD:/repo\" -w /repo rhysd/actionlint:1.7.12 -color"},
+  {"run": "node infra/bootstrap/build.mjs --check"},
+  {"run": "python3 -m venv \"$RUNNER_TEMP/cfn-lint\"\n\"$RUNNER_TEMP/cfn-lint/bin/pip\" install --quiet --disable-pip-version-check cfn-lint==1.60.1\n\"$RUNNER_TEMP/cfn-lint/bin/python\" -I infra/bootstrap/lint.py\n\"$RUNNER_TEMP/cfn-lint/bin/python\" -I infra/github-app/scripts/cfn-handler-permissions.py --check"},
+  {"run": "docker run -d --name scratch-pg -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:54329:5432 postgres:16\nfor _ in $(seq 1 60); do psql postgresql://postgres@localhost:54329/postgres -Atc \"select 1\" >/dev/null 2>&1 && break; sleep 1; done\npsql postgresql://postgres@localhost:54329/postgres -qc \"create database gh_test\" -qc \"create database rls_scratch\"\nbash scripts/local-supabase/up.sh", "service": true, "name": "Databases for the tests (scratch Postgres 16, local Supabase)"}
  ],
  "cleanup": ["bash /home/user/fenvix-engine-cli/harness/light_measure/apps/Mircoguidetti__fenvix-app/cleanup.sh"],
- "workflow_test_cmd": "the 5 steps after 'Databases for the tests' (coordinator batch 1), see test_steps",
- "test_steps": [
-  {"name": "GitHub App and dashboard API (typecheck, unit, integration)", "cwd": "github-app", "run": "npm test"},
-  {"name": "Row level security", "cwd": "", "run": "TEST_DATABASE_URL=postgresql://postgres@localhost:54329/rls_scratch npm run test:rls"},
-  {"name": "Infrastructure (CDK synth, cdk-nag, policies)", "cwd": "infra/github-app", "run": "npm test"},
-  {"name": "Deploy steps (migrations, secrets, DNS)", "cwd": "deploy", "run": "npm test"},
-  {"name": "Dashboard (contract check, typecheck, build, unit)", "cwd": "", "run": "npm run api:lint\nnpm run build\nnpm run test:unit"}
+ "workflow_test_cmd": "the 5 steps after 'Databases for the tests' (coordinator batch 1); amendment A2: each `node --test` call is a node:test step, every other command up to the last node:test step is timed on its own (&& chains of the npm scripts that call node --test split), see commands",
+ "commands": [
+  {"step": "GitHub App and dashboard API (typecheck, unit, integration)", "cwd": "github-app", "kind": "other", "run": "npm run typecheck", "from": "npm test = npm run typecheck && npm run test:unit && npm run test:integration"},
+  {"step": "GitHub App and dashboard API (typecheck, unit, integration)", "cwd": "github-app", "kind": "node_test", "name": "github-app unit", "run": "node --test --test-reporter=spec tests/unit/*.test.ts", "from": "npm run test:unit"},
+  {"step": "GitHub App and dashboard API (typecheck, unit, integration)", "cwd": "github-app", "kind": "node_test", "name": "github-app integration", "run": "node --test --test-reporter=spec --test-concurrency=1 tests/integration/*.test.ts", "from": "npm run test:integration"},
+  {"step": "Row level security", "cwd": "", "kind": "other", "run": "TEST_DATABASE_URL=postgresql://postgres@localhost:54329/rls_scratch npm run test:rls"},
+  {"step": "Infrastructure (CDK synth, cdk-nag, policies)", "cwd": "infra/github-app", "kind": "other", "run": "npm run typecheck", "from": "npm test = npm run typecheck && node --test ..."},
+  {"step": "Infrastructure (CDK synth, cdk-nag, policies)", "cwd": "infra/github-app", "kind": "node_test", "name": "infra", "run": "node --test --experimental-test-isolation=none --test-reporter=spec --test-concurrency=1 test/*.test.ts", "from": "npm test"},
+  {"step": "Deploy steps (migrations, secrets, DNS)", "cwd": "deploy", "kind": "node_test", "name": "deploy", "run": "node --test --test-reporter=spec --test-concurrency=1 test/*.test.mjs", "from": "npm test"},
+  {"step": "Dashboard (contract check, typecheck, build, unit)", "cwd": "", "kind": "other", "run": "npm run api:lint"},
+  {"step": "Dashboard (contract check, typecheck, build, unit)", "cwd": "", "kind": "other", "run": "npm run build"},
+  {"step": "Dashboard (contract check, typecheck, build, unit)", "cwd": "", "kind": "node_test", "name": "dashboard unit", "run": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts", "from": "npm run test:unit"}
  ],
- "pinned_test_cmd": "the same 5 steps unchanged (runner not covered: no pinned serial form for node:test in this spec)",
  "dropped_flags": [],
  "g_scope": "not_sharded",
- "runner": "other",
+ "runner": "node_test",
  "node_bin": "/root/lm/toolchains/node-v22.23.5-linux-x64/bin",
  "needs_docker": true,
  "env": {"NODE_VERSION": "22", "GITHUB_SHA": "1542d564ddc6c1deb2522d585b999e098506954a", "GITHUB_REF": "refs/heads/main", "GITHUB_WORKSPACE": "/root/lm/Mircoguidetti__fenvix-app/src", "CI": "true"},
- "env_paths": {"LOCAL_SUPABASE_STATE": "supabase-state"},
- "flags": ["our own app, not a customer", "runner not covered (node:test): s3 UNKNOWN until the node:test amendment", "workflow runs parallel: node:test default concurrency in the unit steps; integration, infra and deploy steps use --test-concurrency=1", "timeout: G missing, 90 min"],
- "notes": "Coordinator batch 1: the 'Databases for the tests' step is prepare; the 5 later steps are the test command, timed together, each step recorded. The lint/check steps before it are prepare steps too (each recorded). Steps that run no tests (typecheck, api:lint, build) stay inside their step's time. Docker images (actionlint, postgres:16, supabase images) are pulled on the first run of a boot; package caches are cold every run. LOCAL_SUPABASE_STATE points to a per-app folder instead of /tmp."
+ "env_paths": {},
+ "unset_env": ["TMPDIR"],
+ "flags": ["our own app, not a customer", "timeout: G missing, 90 min"],
+ "notes": "Coordinator batch 1 and amendment A2. The 'Databases for the tests' step is prepare and the only service step (scratch-pg, gh_test, rls_scratch, up.sh with its migrations and auth proxy); the lint/check steps before it are prepare steps too (each recorded). Each `node --test` call runs directly (not through npm run) with the pinned command of A2 point 2, through sh -c in its working directory, with node_modules/.bin of that directory and its parents first on PATH as npm run sets it. Other commands run as written (npm run ...). The local Supabase keeps its default state path ${TMPDIR:-/tmp}/fenvix-local-supabase (A2 point 5; TMPDIR not set). Docker images (actionlint, postgres:16, supabase images) are pulled on the first run of a boot; package caches are cold every serial run."
 }

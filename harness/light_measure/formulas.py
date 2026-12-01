@@ -254,3 +254,177 @@ def core_minutes(vcpu, G, I, P, Rep):
     gh = unknown("table has no runner size") if (vcpu is None or G is None) else lab(vcpu * G / 60.0, "ESTIMATED", f"{vcpu} x G")
     ours = unknown("phases missing") if None in (I, P, Rep) else lab(LANES * (I + P + Rep) / 60.0, "ESTIMATED", "4 x (I + P + Rep)")
     return gh, ours
+
+
+# ---------------------------------------------------------------- amendment A2 (2026-12-01): node:test, lanes
+
+HOOK_SHARE = 0.10           # hook rule: 10% of the median serial phase 5 sum ...
+HOOK_FLOOR_S = 0.2          # ... or 0.2 s, whichever is larger
+SHARED_WHY = "already shared by the workflow"
+HOOK_WHY = "none changes test bodies (file-level hooks)"
+
+
+def hook_rule(serial_p5, extra_p5):
+    """One-sided: fires when median extra phase 5 - median serial phase 5 > max(10% of the serial median, 0.2 s).
+    Returns (fires, delta). A decrease (per-file warm-up) never fires."""
+    ms, me = med(serial_p5), med(extra_p5)
+    if ms is None or me is None:
+        return False, None
+    d = me - ms
+    return d > max(HOOK_SHARE * ms, HOOK_FLOOR_S), d
+
+
+def truncated_tests(ref):
+    """A2 point 4: a none run whose reporter file is missing or truncated counts every reference test as failed."""
+    return {i: "failed" for i in ref}
+
+
+def node_step_s3(mode, serial_walls, extra_walls, ref, extra_tests, serial_p5, extra_p5, extra_killed=False,
+                 isolation_est=None):
+    """removable and its notes for one node:test (or isolate=false Vitest) step (A2 points 4 and 6).
+    mode: the workflow's own mode ('process' | 'none'; for Vitest 'isolate' | 'no-isolate').
+    extra_p5 must already exclude truncated none runs. Returns dict with removable (lab), lanes (bool), info list,
+    isolation_estimated (lab or None)."""
+    ms, me = med(serial_walls), med(extra_walls)
+    info = []
+    if mode in ("none", "no-isolate"):
+        if extra_killed or me is None:
+            info.append(("process minus none (information)" if mode == "none" else "isolate minus no-isolate (information)",
+                         unknown("extra runs killed at 2x the serial median" if extra_killed else "extra runs missing")))
+        else:
+            info.append(("process minus none (information)" if mode == "none" else "isolate minus no-isolate (information)",
+                         lab(me - ms, "MEASURED", f"{me:.3f} - {ms:.3f}")))
+        return {"removable": lab(0.0, "MEASURED", SHARED_WHY), "info": info, "isolation_estimated": None}
+    reasons = []
+    if extra_killed:
+        reasons.append("extra (none) runs killed at 2x the serial median")
+    mt = med_tests(extra_tests)
+    if mt is not None and fails_reference(ref, mt):
+        reasons.append("extra (none) median run fails more than 10% of the step's reference set")
+    if too_slow(me, ms):
+        reasons.append("extra (none) median exceeds 2x the serial median")
+    fires, d = hook_rule(serial_p5, extra_p5)
+    if d is not None:
+        info.append(("phase 5 extra minus serial (hook rule input)", lab(d, "MEASURED", "median extra p5 - median serial p5")))
+    if fires:
+        reasons.append(HOOK_WHY)
+    iso = None
+    if reasons:
+        if isolation_est is not None:
+            iso = lab(isolation_est, "ESTIMATED", "phase 4 sum minus the first file's (median of the serial runs)")
+        return {"removable": unknown("; ".join(reasons)), "info": info, "isolation_estimated": iso}
+    if ms is None or me is None:
+        return {"removable": unknown("serial or extra runs missing"), "info": info, "isolation_estimated": None}
+    return {"removable": lab(ms - me, "MEASURED", f"median serial {ms:.3f} - median none {me:.3f}"), "info": info,
+            "isolation_estimated": None}
+
+
+def lanes_projection(G, I, P, steps, S_E=None, gh_steps=None, se_whole_job=False):
+    """A2 point 4/5. steps: list of {"rep": median serial wall, "lanes": bool, "removable": lab, "no_lanes_why": str}.
+    Returns dict with s3_app, partial, R0, R3 (gate values), R3_lanes (information), Rep_p, Rep_n, notes."""
+    out = {"notes": []}
+    Rep_p = sum(s["rep"] for s in steps if s["lanes"] and s["rep"] is not None)
+    Rep_n = sum(s["rep"] for s in steps if not s["lanes"] and s["rep"] is not None)
+    Rep = Rep_p + Rep_n
+    out.update({"Rep_p": Rep_p, "Rep_n": Rep_n, "Rep": Rep})
+    lane_rems = [s["removable"] for s in steps if s["lanes"]]
+    unknowns = [r for r in lane_rems if r["value"] is None]
+    part = sum(r["value"] for r in lane_rems if r["value"] is not None)
+    if any(s["rep"] is None for s in steps) or Rep <= 0:
+        out["s3_app"] = unknown("serial runs missing")
+    elif unknowns:
+        out["s3_app"] = unknown("a step's s3 is UNKNOWN: " + "; ".join(sorted({r["why"] for r in unknowns})))
+        out["partial"] = lab(part / Rep, "MEASURED", f"partial: {part:.3f} / {Rep:.3f} over the steps with lanes that are known")
+    else:
+        out["s3_app"] = lab(part / Rep, "MEASURED", f"sum of removable over the steps with lanes {part:.3f} / Rep {Rep:.3f}")
+    se, se_src = (S_E, "Database D") if S_E else (S_E_P2, S_E_P2_LABEL)
+    nl = sorted({s.get("no_lanes_why") or "" for s in steps if not s["lanes"]})
+    rn_label = (f"Rep_n {Rep_n:.3f}: engine refuses lanes under {', '.join(nl)}: S_E 1, engine overhead under --det not "
+                f"counted (leans optimistic)") if Rep_n else ""
+    if Rep_n and se_whole_job and S_E:
+        out["notes"].append("S_E per app includes the step without lanes: R0/R3 lean low")
+    if Rep_n:
+        out["notes"].append("step without lanes: possible gain is lanes, not removed setup (R3_lanes)")
+    if G is None:
+        u = unknown("G missing")
+        out.update({"R0": u, "R3": u, "R3_lanes": u})
+        return out
+    g, add_i, note = _g_side(G, gh_steps, I)
+    if (add_i and I is None) or P is None:
+        u = unknown("phases missing")
+        out.update({"R0": u, "R3": u, "R3_lanes": u})
+        return out
+    base = (I if add_i else 0.0) + P
+    why = "; ".join(x for x in (f"S_E={se} ({se_src})", note, rn_label) if x)
+    out["R0"] = lab(g / (base + Rep_p / se + Rep_n), "ESTIMATED", why)
+    if unknowns:
+        u = unknown("s3 UNKNOWN")
+        out["R3"], out["R3_lanes"] = u, u
+        return out
+    red = Rep_p - PROVEN_SHARE * part
+    out["R3"] = lab(g / (base + red / se + Rep_n), "ESTIMATED", why)
+    out["R3_lanes"] = lab(g / (base + red / se + Rep_n * (1 - PROVEN_SHARE + PROVEN_SHARE / se)), "ESTIMATED",
+                          "information only (never read by L4): if the light provides shared-process lanes; " + why)
+    return out
+
+
+# ---------------------------------------------------------------- A2 point 6: Vitest isolation detector
+
+VM_POOLS = ("vmThreads", "vmForks")
+
+
+def _vitest_one(test, major):
+    """(isolate bool, lanes bool, no_lanes_why) of one resolved `test` config object."""
+    test = test or {}
+    pool = test.get("pool") or "forks"     # Vitest 2.x and later default to forks
+    if major >= 4:
+        iso = test.get("isolate", True)
+    else:
+        po = ((test.get("poolOptions") or {}).get(pool) or {})
+        iso = po.get("isolate", test.get("isolate", True))
+        if test.get("isolate") is False:
+            iso = False
+    iso = iso is not False
+    why = None
+    if not iso:
+        why = "Vitest isolate=false"
+    elif pool in VM_POOLS:
+        why = f"Vitest pool {pool}"
+    elif (test.get("browser") or {}).get("enabled"):
+        why = "Vitest browser mode"
+    elif (test.get("typecheck") or {}).get("enabled"):
+        why = "Vitest typescript pool (typecheck)"
+    return iso, why is None, why, pool
+
+
+def vitest_isolation(config, major=3, workflow_args=(), projects=None, postgres=False):
+    """A2 point 6. config: the resolved Vitest config (a plain object with `test`); projects: list of resolved
+    project configs (inline `test.projects` or workspace entries), or the string 'unreadable'.
+    Returns dict isolate (True | False | None), why (for None), lanes (bool), no_lanes_why."""
+    args = list(workflow_args)
+    if projects == "unreadable":
+        return {"isolate": None, "why": "project config not read", "lanes": True, "no_lanes_why": None}
+    tops = [(config or {}).get("test") or {}]
+    cli_pool = next((a.split("=", 1)[1] for a in args if a.startswith("--pool=")), None)
+    if projects:
+        base = tops[0]
+        tops = [{**{k: v for k, v in base.items() if k != "projects"}, **((p or {}).get("test") or {})} for p in projects]
+    if cli_pool:
+        tops = [{**t, "pool": cli_pool} for t in tops]
+    res = [_vitest_one(t, major) for t in tops]
+    isos = {r[0] for r in res}
+    if "--no-isolate" in args:
+        isos = {False}
+    if len(isos) > 1:
+        return {"isolate": None, "why": "mixed isolation across projects", "lanes": True, "no_lanes_why": None}
+    iso = isos.pop()
+    why = None if iso else "Vitest isolate=false"
+    if iso:
+        if "--typecheck" in args:
+            why = "Vitest typescript pool (typecheck)"
+        for r in res:
+            if r[2]:
+                why = r[2]
+        if postgres and any(r[3] == "threads" for r in res) and why is None:
+            why = "Vitest pool threads in a job that starts Postgres (no lanes under Database D)"
+    return {"isolate": iso, "why": None, "lanes": why is None, "no_lanes_why": why}

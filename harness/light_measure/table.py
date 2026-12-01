@@ -86,7 +86,16 @@ def summarize(app, runs, job, target, status):
         ph = lambda key: M([r["phases"].get(key) for r in serial])  # noqa: E731
         p3 = lambda key: M([(r["phases"].get("p3") or {}).get(key) for r in serial])  # noqa: E731
         s["I"] = ph("install")
-        s["P"] = ph("prepare")
+        s["P"] = ph("P") if job and job.get("runner") == "node_test" else ph("prepare")
+        s["P_prepare"] = ph("prepare")
+        s["P_others"] = ph("other_commands_s")
+        oc = {}
+        for r in serial:
+            for o in r["phases"].get("other_commands") or []:
+                d = oc.setdefault(f"{o['cwd'] or '.'}: {o['cmd']}", {"walls": [], "exits": []})
+                d["walls"].append(o["wall_s"])
+                d["exits"].append(o["exit"])
+        s["other_commands"] = oc
         s["p3"] = p3("total")
         s["p3_startup"] = p3("startup_to_first_file")
         s["p3_db"] = p3("in_runner_db_setup")
@@ -133,7 +142,7 @@ def compute(s, fixture_fail):
     job, target = s["job"] or {}, s["target"] or {}
     runner = job.get("runner")
     s["s3"] = s["s3_upper"] = None
-    if s.get("status", {}).get("failed"):
+    if (s.get("status") or {}).get("failed"):
         s["s3"] = F.unknown(f"app failed: {s['status']['reason']}")
     if s.get("n_serial", 0) < 3:
         s.setdefault("s3", None)
@@ -146,7 +155,16 @@ def compute(s, fixture_fail):
     G, steps, I, P, Rep = s.get("G"), target.get("steps"), s["I"], s["P"], s["Rep"]
     if job.get("g_scope") == "per_shard":
         G = None
-    if runner == "vitest":
+    if runner == "vitest" and job.get("vitest_isolate") is False:
+        # A2 point 6: the workflow already runs --no-isolate: serial runs are no-isolate, the 3 extra runs --isolate
+        iso = of(runs, "iso")
+        r = F.node_step_s3("no-isolate", [p345(x) for x in serial], [p345(x) for x in iso], s["ref"],
+                           [x["tests"] for x in iso], [], [], extra_killed=any(x.get("timed_out") for x in iso))
+        s["removable"], s["step_info"] = r["removable"], r["info"]
+        if s["s3"] is None:
+            s["s3"] = F.lab(0.0, "MEASURED", F.SHARED_WHY)
+        s["noiso_med"] = Rep
+    elif runner == "vitest":
         noiso = of(runs, "noiso")
         ok, why = F.noiso_ok(s["ref"], [r["tests"] for r in noiso], [p345(r) for r in noiso],
                              [p345(r) for r in serial], killed=any(r.get("timed_out") for r in noiso))
@@ -195,17 +213,115 @@ def compute(s, fixture_fail):
             s["R0"], s["R3"] = F.python_ratios(G, I, P, s["W"], rem, steps)
             if ff:
                 s["R3"] = F.unknown(f"fixture {ff} FAIL")
+    elif runner == "node_test":
+        node_compute(s, runs, serial, fixture_fail, G, I, P, target, steps)
+        s["core_gh"], s["core_ours"] = F.core_minutes(target.get("vcpu"), s.get("G"), I, P, Rep)
+        return s
     else:
         s["s3"] = s["s3"] or F.unknown("runner not covered")
-    if runner in ("vitest", "jest") or runner not in ("pytest",):
+    if runner == "vitest" or (runner == "jest" and job.get("lanes") is False):
+        # A2 points 4 and 6: Vitest (and a Jest step the engine refuses to split) through the lanes projection
+        rem = s.get("removable") or F.unknown((s.get("s3") or {}).get("why") or "s3 UNKNOWN")
+        if runner == "jest":
+            rem = F.unknown("Jest bounds")
+        lane = job.get("lanes", True)
+        pr = F.lanes_projection(G if job.get("g_scope") != "per_shard" else None, I, P,
+                                [{"rep": Rep, "lanes": lane, "removable": rem, "no_lanes_why": job.get("no_lanes_why")}],
+                                target.get("S_E"), steps, se_whole_job=bool(target.get("S_E")))
+        s["R0"], s["R3"], s["R3_lanes"], s["proj_notes"] = pr["R0"], pr["R3"], pr.get("R3_lanes"), pr["notes"]
+        if job.get("g_scope") == "per_shard":
+            s["R0"] = s["R3"] = F.unknown("G is per shard")
+    elif runner == "jest":
         if job.get("g_scope") == "per_shard":
             s["R0"] = s["R3"] = F.unknown("G is per shard")
         else:
-            s["R0"] = F.node_ratio(G, I, P, Rep, 0.0, target.get("S_E"), steps) if runner in ("vitest", "jest") else F.unknown("runner not covered")
+            s["R0"] = F.node_ratio(G, I, P, Rep, 0.0, target.get("S_E"), steps)
             s3v = s["s3"]["value"] if s["s3"] else None
-            s["R3"] = F.node_ratio(G, I, P, Rep, s3v, target.get("S_E"), steps) if runner in ("vitest", "jest") else F.unknown("runner not covered")
+            s["R3"] = F.node_ratio(G, I, P, Rep, s3v, target.get("S_E"), steps)
+    elif runner != "pytest":
+        s["R0"] = s["R3"] = F.unknown("runner not covered")
     s["core_gh"], s["core_ours"] = F.core_minutes(target.get("vcpu"), s.get("G"), I, P, Rep)
     return s
+
+
+def _step(r, i):
+    return next((x for x in r.get("steps") or [] if x.get("index") == i), None)
+
+
+def node_compute(s, runs, serial, fixture_fail, G, I, P, target, gh_steps):
+    """A2 points 3-5: per node:test step s3, then s3_app, R0, R3 (gate values) and R3_lanes (information)."""
+    ff = next((f for f in ("F6", "F7", "F8") if fixture_fail.get(f)), None)
+    out = []
+    for i in sorted({x["index"] for x in serial[0].get("steps") or []}):
+        ss = [_step(r, i) for r in serial]
+        sw = [x["wall_s"] for x in ss]
+        ref = F.reference_set([x["tests"] for x in ss])
+        mode = ss[0]["workflow_mode"]
+        ex = of(runs, f"extra-{i}")
+        es = [_step(r, i) for r in ex]
+        r = F.node_step_s3(mode, sw, [x["wall_s"] for x in es], ref, [r_["tests"] for r_ in ex],
+                           [x["phases"]["p5"] for x in ss],
+                           [x["phases"]["p5"] for x in es if not x.get("truncated")],
+                           extra_killed=any(x.get("timed_out") for x in es), isolation_est=M([x["phases"].get("isolation") for x in ss]))
+        rem = r["removable"]
+        if mode == "process":
+            if len(ex) < 3:
+                rem = F.unknown("extra (none) runs missing")
+            if ss[0].get("iso_unknown"):
+                rem = F.unknown(ss[0]["iso_unknown"])
+            if ff:
+                rem = F.unknown(f"fixture {ff} FAIL")
+        chk = of(runs, f"check-{i}")
+        mt = F.med_tests([x["tests"] for x in ss]) or {}
+        d = {"index": i, "name": ss[0].get("name"), "cwd": ss[0].get("cwd"), "workflow_cmd": ss[0]["workflow_cmd"],
+             "cmd": ss[0]["cmd"], "mode": mode, "extra_mode": "none" if mode == "process" else "process",
+             "rep": M(sw), "walls": sw, "exits": [x["exit"] for x in ss], "extra_walls": [x["wall_s"] for x in es],
+             "extra_exits": [x["exit"] for x in es], "extra_truncated": [bool(x.get("truncated")) for x in es],
+             "lanes": mode == "process", "no_lanes_why": None if mode == "process" else "node:test isolation none",
+             "removable": rem, "info": r["info"], "isolation_estimated": r["isolation_estimated"],
+             "p3": M([x["phases"]["p3"]["total"] for x in ss]), "p4": M([x["phases"]["p4"] for x in ss]),
+             "p5": M([x["phases"]["p5"] for x in ss]), "isolation": M([x["phases"].get("isolation") for x in ss]),
+             "startup": M([x["phases"]["p3"].get("startup_to_first_file") for x in ss]),
+             "files": M([x.get("n_files") for x in ss]), "tests": len(mt),
+             "counts": {o: sum(1 for v in mt.values() if v == o) for o in ("passed", "failed", "skipped", "error")},
+             "dropped": ss[0].get("dropped_flags") or [], "flags": ss[0].get("flags") or [],
+             "notes": sorted({n for x in ss for n in x["phases"].get("notes") or []}), "node": ss[0].get("node")}
+        if chk:
+            c = _step(chk[0], i)
+            same = set(c["tests"]) == set(ss[-1]["tests"])
+            d["check"] = (f"workflow's own command (own mode and concurrency): files {c.get('n_files')}, tests {c.get('n_tests')}, "
+                          f"exit {c['exit']}; same test ids as serial-3: {'yes' if same else 'no'}"
+                          + ("" if same else f" (only in check {len(set(c['tests']) - set(ss[-1]['tests']))}, only in serial-3 {len(set(ss[-1]['tests']) - set(c['tests']))})"))
+        out.append(d)
+    s["node_steps"] = out
+    s["files"] = sum(x["files"] or 0 for x in out)
+    pr = F.lanes_projection(G, I, P, out, target.get("S_E"), gh_steps, se_whole_job=bool(target.get("S_E")))
+    if s.get("s3") is None:
+        s["s3"] = pr["s3_app"]
+    s["s3_partial"] = pr.get("partial")
+    s["R0"], s["R3"], s["R3_lanes"], s["proj_notes"] = pr["R0"], pr["R3"], pr.get("R3_lanes"), pr["notes"]
+    s["Rep_p"], s["Rep_n"] = pr["Rep_p"], pr["Rep_n"]
+
+
+def node_rows(s, add):
+    for d in s.get("node_steps") or []:
+        info = "; ".join(f"{k} {flab(v)}" for k, v in d["info"])
+        add(f"node:test step {d['index']} ({d['name']}, `{d['cwd'] or '.'}`)",
+            f"workflow `{d['workflow_cmd']}` (mode {d['mode']}); pinned serial `{d['cmd']}`; serial walls {[round(w, 2) for w in d['walls']]} "
+            f"median {fmt(d['rep'])} s (exits {d['exits']}); files {fmt(d['files'])}, tests {d['tests']}: passed {d['counts']['passed']} / "
+            f"failed {d['counts']['failed'] + d['counts']['error']} / skipped {d['counts']['skipped']}; phases (median s) 3 {fmt(d['p3'])} "
+            f"(start-up {fmt(d['startup']) if d['mode'] == 'process' else 'UNKNOWN (isolation none)'}; in-runner DB setup {'not applicable: no global setup before Node 24'}) "
+            f"| 4 {fmt(d['p4'])}{' (files share one process: imports are in phase 3)' if d['mode'] == 'none' else ''} | 5 {fmt(d['p5'])}; "
+            f"isolation (information) {fmt(d['isolation'])}; extra ({d['extra_mode']}) walls {[round(w, 2) for w in d['extra_walls']]} "
+            f"(exits {d['extra_exits']}{', truncated ' + str(d['extra_truncated']) if any(d['extra_truncated']) else ''}); "
+            f"removable {flab(d['removable'])}" + (f"; isolation {flab(d['isolation_estimated'])}" if d.get('isolation_estimated') else "")
+            + (f"; {info}" if info else "") + f"; lanes {'yes' if d['lanes'] else 'no (' + d['no_lanes_why'] + ')'}"
+            + (f"; test-set check: {d['check']}" if d.get('check') else "; test-set check: not run")
+            + (f"; dropped_flags {d['dropped']}" if d['dropped'] else "") + (f"; notes: {'; '.join(d['notes'])}" if d['notes'] else "")
+            + " — MEASURED")
+    if s.get("other_commands"):
+        add("other commands up to the last node:test step (s, median; in P, never in s3)",
+            "; ".join(f"`{k[:90]}` {fmt(M(v['walls']))} (exits {v['exits']})" for k, v in s["other_commands"].items()))
 
 
 def trunc_ok(trunc):
@@ -239,7 +355,7 @@ def row(s):
     lines = [f"### {s['app']}", ""]
     add = lambda k, v: lines.append(f"- **{k}:** {v}")  # noqa: E731
     add("app", f"`{t.get('repo', s['app'])}@{(j.get('sha') or t.get('sha') or '?')[:12]}`")
-    other = j.get("runner") not in ("vitest", "jest", "pytest")
+    other = j.get("runner") not in ("vitest", "jest", "pytest", "node_test")
     rv = s.get("runner_version") or (json.dumps(j.get("toolchain")) if other and s.get("n_serial") else "UNKNOWN (no serial run)")
     add("runner and version", f"{t.get('runner') if other else j.get('runner', t.get('runner', '?'))} {rv}")
     if st.get("failed"):
@@ -266,7 +382,14 @@ def row(s):
     else:
         gu = f"{fmt(s.get('G'))} s ({j.get('g_scope', 'not_sharded')}); " + ("GitHub setup/install steps subtracted, install not added on our side" if t.get("steps") else "cold install I added on our side")
     add("G used", gu)
-    if s.get("n_serial"):
+    if s.get("n_serial") and j.get("runner") == "node_test":
+        add("phases (median of 3, s, cold install; sums over the node:test steps)",
+            f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} (prepare steps {fmt(s.get('P_prepare'))} + other commands {fmt(s.get('P_others'))}) "
+            f"| 3 runner start-up {fmt(s['p3'])} | 4 per-file setup {fmt(s['p4'])} | 5 test bodies {fmt(s['p5'])} | Rep {fmt(s['Rep'])} — {meas}")
+        add("isolation (phase 4 minus first file's, summed over the steps, information)", fmt(s["isolation"]))
+        add("prepare per step (s, median)", "; ".join(f"`{k[:80].replace(chr(10), ' / ')}`{' ...' if len(k) > 80 else ''} {fmt(v)}" for k, v in s["prepare_steps"].items()) or "none")
+        node_rows(s, add)
+    elif s.get("n_serial"):
         add("phases (median of 3, s, cold install)",
             (f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} | test-command total {fmt(s['Rep'])} (phases 3-5 not split: runner not covered)" if other else
              f"1 install {fmt(s['I'])} | 2 prepare {fmt(s['P'])} | 3 runner start-up {fmt(s['p3'])} | 4 per-file setup {fmt(s['p4'])}")
@@ -288,12 +411,18 @@ def row(s):
     elif runner == "pytest":
         add("s3 (Python)", f"{flab(s.get('s3'))}; T_last {fmt(s.get('T_last'))} s, T_single {fmt(s.get('T_single'))} s (serial launch-to-collection {fmt(s.get('T_serial_coll'))} s), removable_wall {flab(s.get('removable'))}, W {flab(s.get('W'))}; par rule: {'ok' if s.get('par_ok') else s.get('par_why')}")
         add("core-seconds (Python, ESTIMATED)", flab(s.get("core_s")))
+    elif runner == "node_test":
+        add("s3 (node:test, s3_app)", flab(s.get("s3")) + (f"; {flab(s.get('s3_partial'))}" if s.get("s3_partial") else "")
+            + f"; Rep_p (steps with lanes) {fmt(s.get('Rep_p'))} s, Rep_n (steps without lanes) {fmt(s.get('Rep_n'))} s")
     else:
         add("s3", flab(s.get("s3")))
     se = t.get("S_E")
-    add("R0 / R3 (ESTIMATED)", f"R0 {flab(s.get('R0'))}; R3 {flab(s.get('R3'))}; S_E {se if se else F.S_E_P2} ({'Database D' if se else F.S_E_P2_LABEL})" + ("; no proof yet" if runner == "pytest" else ""))
+    add("R0 / R3 (ESTIMATED, the gate values)", f"R0 {flab(s.get('R0'))}; R3 {flab(s.get('R3'))}; S_E {se if se else F.S_E_P2} ({'Database D' if se else F.S_E_P2_LABEL})" + ("; no proof yet" if runner == "pytest" else ""))
+    if s.get("R3_lanes") is not None:
+        add("R3_lanes (ESTIMATED, information only, never read by L4)", flab(s.get("R3_lanes")))
     add("core-minutes (ESTIMATED)", f"GitHub {flab(s.get('core_gh'))}; ours serial on 4 vCPU {flab(s.get('core_ours'))}")
-    add("flags", "; ".join(j.get("flags", []) + (t.get("missing_fields") and [f"missing in table: {', '.join(t['missing_fields'])}"] or [])) or "none")
+    stf = [f"step {d['index']}: {f}" for d in s.get("node_steps") or [] for f in d["flags"]]
+    add("flags", "; ".join(j.get("flags", []) + stf + (s.get("proj_notes") or []) + (t.get("missing_fields") and [f"missing in table: {', '.join(t['missing_fields'])}"] or [])) or "none")
     lines.append("")
     return "\n".join(lines)
 
@@ -307,14 +436,14 @@ def gate_inputs(sums):
         cnt = {"MEASURED": 0, "ESTIMATED": 0, "UNKNOWN": 0, "failed": 0}
         out.append(f"**{runner}**")
         out.append("")
-        out.append("| app | s3 | R0 | R3 |")
-        out.append("|---|---|---|---|")
+        out.append("| app | s3 | R0 | R3 | notes |")
+        out.append("|---|---|---|---|---|")
         for s in ss:
             if (s.get("status") or {}).get("failed"):
                 cnt["failed"] += 1
             else:
                 cnt[(s.get("s3") or {"label": "UNKNOWN"})["label"]] += 1
-            out.append(f"| {s['app']} | {flab(s.get('s3'))} | {flab(s.get('R0'))} | {flab(s.get('R3'))} |")
+            out.append(f"| {s['app']} | {flab(s.get('s3'))} | {flab(s.get('R0'))} | {flab(s.get('R3'))} | {'; '.join(s.get('proj_notes') or []) or '-'} |")
         out.append("")
         out.append(f"counts: MEASURED {cnt['MEASURED']}, ESTIMATED {cnt['ESTIMATED']}, UNKNOWN {cnt['UNKNOWN']}, failed {cnt['failed']}")
         out.append("")

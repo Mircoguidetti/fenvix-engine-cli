@@ -18,6 +18,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import formulas as F  # noqa: E402
+import node_test as NT  # noqa: E402
 import table as T  # noqa: E402
 
 approx = pytest.approx
@@ -174,12 +175,214 @@ def test_table_build_exits_nonzero_on_mixed_boot(tmp_path, monkeypatch):
 # ---------------------------------------------------------------- fixture acceptance (read-back)
 
 def test_fixture_acceptance():
-    """Reads fixtures/results.json written by `measure.py fixtures` and requires the last attempt of F1-F5 to pass.
+    """Reads fixtures/results.json written by `measure.py fixtures` and requires the last attempt of F1-F8 to pass (A2).
     (Card: see the module docstring.)"""
     p = os.path.join(HERE, "fixtures", "results.json")
     if not os.path.exists(p):
         pytest.fail("fixtures/results.json missing: run `python3 measure.py fixtures` first")
     res = json.load(open(p))
-    assert sorted(res) == ["F1", "F2", "F3", "F4", "F5"]
+    assert sorted(res) == ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
     for name, v in res.items():
         assert v["attempts"][-1]["pass"] is True, (name, v["attempts"][-1]["detail"])
+
+
+# ---------------------------------------------------------------- amendment A2: node:test
+
+CWD = "/w"
+
+
+def _ev(ev, t, name, file=None, nesting=0, dur=None, **kw):
+    e = {"ev": ev, "t": t, "name": name, "nesting": nesting}
+    if file:
+        e["file"] = file
+    if dur is not None:
+        e["duration_ms"] = dur
+        e["type"] = kw.pop("type", "test")
+    e.update(kw)
+    return e
+
+
+def _process_run():
+    """Two files under isolation process: file-level events carry data.file and name = the normalized path."""
+    a, b = "/w/t/a.test.mjs", "/w/t/b.test.mjs"
+    return [
+        {"ev": "reporter:start", "t": 1000, "cwd": CWD},
+        _ev("test:dequeue", 1100, "t/a.test.mjs", a),
+        _ev("test:complete", 1400, "x", a, dur=50), _ev("test:pass", 1400, "x", a, dur=50),
+        _ev("test:complete", 1401, "y", a, dur=100, type="suite"), _ev("test:pass", 1401, "y", a, dur=100, type="suite"),
+        _ev("test:pass", 1401, "inner", a, nesting=1, dur=90),
+        _ev("test:complete", 1500, "t/a.test.mjs", a, dur=400), _ev("test:pass", 1500, "t/a.test.mjs", a, dur=400),
+        _ev("test:dequeue", 1500, "t/b.test.mjs", b),
+        _ev("test:complete", 1700, "z", b, dur=20), _ev("test:pass", 1700, "z", b, dur=20, skip=True),
+        _ev("test:complete", 1800, "t/b.test.mjs", b, dur=300), _ev("test:pass", 1800, "t/b.test.mjs", b, dur=300),
+        {"ev": "test:summary", "t": 1801, "counts": {}},
+    ]
+
+
+def test_node_test_file_level_vs_top_level_and_phases():
+    """File-level tests are never tests; phase 5 = sum of top-level test:complete (suites included); phase 4 per file =
+    file wall - its phase 5; phase 3 = wall - sums; start-up = launch to the first file-level dequeue."""
+    r = NT.parse_events(_process_run(), CWD, ["/w/t/a.test.mjs", "/w/t/b.test.mjs"], "process", 2.0, 1000)
+    assert set(r["tests"]) == {"t/a.test.mjs:None:None:x#0", "t/a.test.mjs:None:None:inner#0", "t/b.test.mjs:None:None:z#0"}
+    assert r["tests"]["t/b.test.mjs:None:None:z#0"] == "skipped" and r["n_files"] == 2 and not r["truncated"]
+    ph = r["phases"]
+    assert ph["p5"] == approx(0.17) and ph["p4"] == approx((0.4 - 0.15) + (0.3 - 0.02))
+    assert ph["p3"]["total"] == approx(2.0 - ph["p4"] - ph["p5"]) and ph["p3"]["startup_to_first_file"] == approx(0.1)
+    assert ph["isolation"] == approx(0.3 - 0.02) and ph["p3"]["in_runner_db_setup"] == NT.DB_NA
+
+
+def test_node_test_none_mode_file_events_and_repeat_ids():
+    """Under none a file-level event has no data.file (zero-test file: pass; load failure: fail -> '(file error)');
+    repeat count separates identical (file, line, column, name)."""
+    a = "/w/a.test.mjs"
+    ev = [_ev("test:complete", 1, "bad.test.mjs", dur=1), _ev("test:fail", 1, "bad.test.mjs", dur=1, error="boom"),
+          _ev("test:pass", 2, "empty.test.mjs", dur=0),
+          _ev("test:complete", 3, "t", a, dur=100, line=2, column=1), _ev("test:pass", 3, "t", a, dur=100, line=2, column=1),
+          _ev("test:complete", 4, "t", a, dur=100, line=2, column=1), _ev("test:fail", 4, "t", a, dur=100, line=2, column=1),
+          {"ev": "test:summary", "t": 5}]
+    r = NT.parse_events(ev, CWD, ["/w/bad.test.mjs", "/w/empty.test.mjs", a], "none", 1.0, 0)
+    assert r["tests"] == {"bad.test.mjs (file error)": "error", "a.test.mjs:2:1:t#0": "passed", "a.test.mjs:2:1:t#1": "failed"}
+    assert r["phases"]["p4"] == 0.0 and r["phases"]["p5"] == approx(0.2) and r["phases"]["p3"]["total"] == approx(0.8)
+    assert r["phases"]["p3"]["startup_to_first_file"] is None
+
+
+def test_node_test_truncated_and_empty_reporter_file():
+    """No test:summary without data.file = truncated (a process.exit under none leaves the file short or empty);
+    the run then counts every reference test as failed."""
+    a = "/w/a.test.mjs"
+    short = [_ev("test:pass", 1, "t", a, dur=1), {"ev": "test:summary", "t": 2, "file": a}]
+    assert NT.parse_events(short, CWD, [a], "none", 1.0, 0)["truncated"] is True
+    assert NT.parse_events([], CWD, [a], "none", 1.0, 0)["truncated"] is True
+    ref = {"x", "y"}
+    assert F.truncated_tests(ref) == {"x": "failed", "y": "failed"}
+    assert F.fails_reference(ref, F.truncated_tests(ref))
+
+
+def test_reference_test_absent_from_a_run_counts_as_not_passed():
+    ref = {f"t{i}" for i in range(10)}
+    run = {f"t{i}": "passed" for i in range(8)}       # t8, t9 absent
+    assert F.fails_reference(ref, run)
+
+
+def test_node_step_s3_process_none_and_hook_rule():
+    """Process step: removable = median serial - median none (MEASURED, negative kept); none step: removable 0
+    'already shared by the workflow'; hook rule fires above max(10%, 0.2 s) and stays quiet on a 0.3 s decrease."""
+    ref = {"a", "b"}
+    ok = {"a": "passed", "b": "passed"}
+    r = F.node_step_s3("process", [10, 11, 12], [7, 8, 9], ref, [ok] * 3, [2.0] * 3, [2.1] * 3)
+    assert r["removable"] == {"value": 3.0, "label": "MEASURED", "why": "median serial 11.000 - median none 8.000"}
+    r2 = F.node_step_s3("process", [10] * 3, [10.5] * 3, ref, [ok] * 3, [2.0] * 3, [1.7] * 3)
+    assert r2["removable"]["value"] == approx(-0.5)
+    r3 = F.node_step_s3("process", [10] * 3, [8] * 3, ref, [ok] * 3, [2.0] * 3, [2.3] * 3, isolation_est=1.5)
+    assert r3["removable"]["label"] == "UNKNOWN" and F.HOOK_WHY in r3["removable"]["why"]
+    assert r3["isolation_estimated"]["label"] == "ESTIMATED"
+    assert F.hook_rule([5.0] * 3, [5.49] * 3) == (False, approx(0.49)) and F.hook_rule([5.0] * 3, [5.51] * 3)[0]
+    n = F.node_step_s3("none", [10] * 3, [12] * 3, ref, [ok] * 3, [2.0] * 3, [2.0] * 3)
+    assert n["removable"] == {"value": 0.0, "label": "MEASURED", "why": F.SHARED_WHY}
+    k = F.node_step_s3("process", [10] * 3, [20] * 3, ref, [ok] * 3, [2.0] * 3, [2.0] * 3, extra_killed=True)
+    assert k["removable"]["label"] == "UNKNOWN"
+
+
+def test_lanes_projection_none_step():
+    """G 200, P 10, one none step Rep_n 100, S_E 1.89: R0 = R3 = 1.82 (L4: no go), R3_lanes = 2.96 (flag set).
+    A projection that gave R3 = 3.18 (the none step treated as a step with lanes) fails here."""
+    steps = [{"rep": 100.0, "lanes": False, "removable": F.lab(0.0, "MEASURED", F.SHARED_WHY),
+              "no_lanes_why": "node:test isolation none"}]
+    p = F.lanes_projection(200.0, 0.0, 10.0, steps)
+    assert round(p["R0"]["value"], 2) == 1.82 and round(p["R3"]["value"], 2) == 1.82
+    assert round(p["R3"]["value"], 2) != 3.18
+    assert round(p["R3_lanes"]["value"], 2) == 2.96 and "information only" in p["R3_lanes"]["why"]
+    assert "step without lanes: possible gain is lanes, not removed setup (R3_lanes)" in p["notes"]
+    assert p["s3_app"]["value"] == 0.0 and "engine refuses lanes under node:test isolation none" in p["R0"]["why"]
+
+
+def test_lanes_projection_step_sums_and_unknown():
+    """Multi-step: Rep = sum of median serial walls; s3_app = sum of removable over the steps with lanes / Rep; one
+    step UNKNOWN makes s3_app UNKNOWN with the partial sum shown."""
+    s = [{"rep": 60.0, "lanes": True, "removable": F.lab(6.0, "MEASURED")},
+         {"rep": 30.0, "lanes": True, "removable": F.lab(3.0, "MEASURED")},
+         {"rep": 10.0, "lanes": False, "removable": F.lab(0.0, "MEASURED"), "no_lanes_why": "none"}]
+    p = F.lanes_projection(None, None, None, s)
+    assert p["Rep"] == 100.0 and p["Rep_p"] == 90.0 and p["s3_app"]["value"] == approx(0.09)
+    s[1]["removable"] = F.unknown(F.HOOK_WHY)
+    p = F.lanes_projection(300.0, 20.0, 10.0, s)
+    assert p["s3_app"]["label"] == "UNKNOWN" and p["partial"]["value"] == approx(0.06)
+    assert p["R3"]["label"] == "UNKNOWN" and p["R0"]["value"] == approx(300 / (30 + 90 / 1.89 + 10))
+
+
+# ---------------------------------------------------------------- A2 detectors on fenvix-app's commands at 1542d564
+
+ISO = "--experimental-test-isolation"
+OUT = "/o/s.jsonl"
+TAIL = f"--test-reporter=spec --test-reporter-destination=stdout --test-reporter={NT.REPORTER} --test-reporter-destination={OUT}"
+
+
+def test_detector_a_infra_none():
+    p = NT.parse_cmd("node --test --experimental-test-isolation=none --test-reporter=spec --test-concurrency=1 test/*.test.ts")
+    assert p["mode"] == "none"
+    assert p["dropped_flags"] == ["--experimental-test-isolation=none", "--test-reporter=spec", "--test-concurrency=1"]
+    assert NT.pinned(p, ISO, p["mode"], OUT) == f"node --test --test-concurrency=1 {ISO}=none {TAIL} test/*.test.ts"
+    assert NT.pinned(p, ISO, NT.other_mode(p["mode"]), OUT) == f"node --test --test-concurrency=1 {ISO}=process {TAIL} test/*.test.ts"
+    assert NT.flags(p) == ["workflow runs isolation none: removable 0"]
+
+
+def test_detector_b_infra_none_space_form():
+    p = NT.parse_cmd("node --test --experimental-test-isolation none --test-reporter=spec --test-concurrency=1 test/*.test.ts")
+    assert p["mode"] == "none" and p["files"] == ["test/*.test.ts"]
+    assert NT.pinned(p, ISO, p["mode"], OUT) == f"node --test --test-concurrency=1 {ISO}=none {TAIL} test/*.test.ts"
+
+
+def test_detector_c_github_app_unit():
+    p = NT.parse_cmd("node --test --test-reporter=spec tests/unit/*.test.ts")
+    assert p["mode"] == "process" and NT.flags(p) == ["workflow runs parallel: --test-concurrency default"]
+
+
+def test_detector_d_dashboard_node_options():
+    p = NT.parse_cmd("node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts")
+    assert p["mode"] == "process" and "workflow runs parallel: --test-concurrency default" in NT.flags(p)
+    assert NT.pinned(p, ISO, "process", OUT) == (f"node --experimental-strip-types --disable-warning=ExperimentalWarning --test "
+                                                 f"--test-concurrency=1 {ISO}=process {TAIL} tests/unit/*.test.ts")
+
+
+def test_detector_e_deploy():
+    p = NT.parse_cmd("node --test --test-reporter=spec --test-concurrency=1 test/*.test.mjs")
+    assert p["mode"] == "process" and NT.flags(p) == []
+
+
+def test_detector_f_flag_after_files():
+    p = NT.parse_cmd("node --test tests/a.test.ts --test-name-pattern=db")
+    assert "--test-name-pattern=db" not in NT.pinned(p, ISO, "process", OUT)
+    assert "--test-name-pattern=db: after the file selection, not applied by node (as on GitHub)" in p["dropped_flags"]
+
+
+def test_detector_g_vitest_isolation():
+    assert F.vitest_isolation({})["isolate"] is True
+    assert F.vitest_isolation({"test": {"poolOptions": {"forks": {"isolate": False}}}}, major=3)["isolate"] is False
+    assert F.vitest_isolation({"test": {"isolate": False}})["isolate"] is False
+    mixed = F.vitest_isolation({"test": {}}, projects=[{"test": {"isolate": False}}, {"test": {}}])
+    assert mixed["isolate"] is None and mixed["why"] == "mixed isolation across projects"
+    vm = F.vitest_isolation({"test": {"pool": "vmThreads"}})
+    assert vm["isolate"] is True and vm["lanes"] is False
+    sf = F.vitest_isolation({"test": {"poolOptions": {"forks": {"singleFork": True}}}})
+    assert sf["isolate"] is True and sf["lanes"] is True
+
+
+def test_detector_h_space_form_value():
+    p = NT.parse_cmd("node --test --test-reporter spec tests/a.test.ts")
+    assert p["files"] == ["tests/a.test.ts"] and p["mode"] == "process"
+    assert any(d.startswith("--test-reporter") for d in p["dropped_flags"])
+    assert NT.pinned(p, ISO, "process", OUT) == f"node --test --test-concurrency=1 {ISO}=process {TAIL} tests/a.test.ts"
+    assert NT.flags(p) == ["workflow runs parallel: --test-concurrency default"]
+
+
+def test_isolation_mode_after_first_file_is_process():
+    p = NT.parse_cmd("node --test tests/a.test.ts --experimental-test-isolation=none")
+    assert p["mode"] == "process"
+
+
+def test_value_opts_from_help():
+    help_text = "\n".join(["  -r, --require=...           CommonJS module", "  --test-reporter=...  x", "  --test   launch"])
+    vo = NT.value_opts(help_text)
+    assert {"-r", "--require", "--test-reporter"} <= vo and "--test" not in vo
+    assert NT.value_opts(NT.node_help("/root/lm/toolchains/node-v22.23.5-linux-x64/bin/node")) == NT.NODE22_VALUE_OPTS \
+        if os.path.exists("/root/lm/toolchains/node-v22.23.5-linux-x64/bin/node") else True

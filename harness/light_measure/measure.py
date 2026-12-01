@@ -5,7 +5,7 @@ Every install, prepare, test and fixture run goes through run_detached(): the co
 group with a pid file, the driver polls until it exits, and on timeout kills the group through the pid file.
 
 Usage:
-  measure.py fixtures [F1 F2 F3 F4 F5]     run the fixture acceptance (writes fixtures/runs/ and fixtures/results.json)
+  measure.py fixtures [F1 ... F8]     run the fixture acceptance (writes fixtures/runs/ and fixtures/results.json)
   measure.py app <owner__repo>             run every run of one app from apps/<app>/job.json (writes runs/<app>/)
 """
 import json
@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import formulas as F  # noqa: E402
 import machine  # noqa: E402
+import node_test as NT  # noqa: E402
 
 LM_ROOT = "/root/lm"
 VITEST_REPORTER = os.path.join(HERE, "vitest_reporter.mjs")
@@ -505,13 +506,101 @@ def check_fixture(name, recs):
     raise ValueError(name)
 
 
+# ------------------------------------------------------------------ node:test fixtures (amendment A2 point 8)
+
+NODE_FIX = {"F6": ("f6_node_test", "LM_DELAY_MS", [("serial", 0), ("serial", 1000)]),
+            "F7": ("f6_node_test", "LM_DELAY_MS", [("serial", 0), ("none", 0), ("serial", 1000), ("none", 1000)]),
+            "F8": ("f8_node_test_hooks", "LM_HOOK_MS", [("serial", 0), ("none", 0), ("serial", 200), ("none", 200)])}
+NODE_FIX_CMD = "node --test tests/*.test.mjs"
+
+
+def run_node_fixture(name, attempt):
+    d, var, series = NODE_FIX[name]
+    root = os.path.join(FIX, d)
+    base = os.path.join(FIX, "runs", name, f"attempt-{attempt}")
+    logs = os.path.join(LM_ROOT, "fixtures", "logs", name, f"attempt-{attempt}")
+    recs = {}
+    for kind, val in series:
+        for k in (1, 2, 3):
+            env = {k2: v for k2, v in os.environ.items() if not k2.startswith("LM_") and not AGENT_VAR.match(k2)}
+            env[var] = str(val)
+            env["PATH"] = os.path.join(TOOLS, "node-v22.23.5-linux-x64", "bin") + os.pathsep + env["PATH"]  # A2: v22.23.5 pinned
+            ctx = {"root": root, "env": env}
+            tag = f"{kind}-{var.split('_')[1].lower()}{val}"
+            log(f"{name} attempt {attempt}: {tag} #{k}")
+            # fixture timeout 600 s per run, no 2x kill (A2 point 8)
+            sr = node_step_run({"run": NODE_FIX_CMD, "cwd": "", "name": name}, 1, ctx,
+                               "process" if kind == "serial" else "none", f"{tag}-{k}", 600, logs)
+            sr = {kk: v for kk, v in sr.items() if kk != "log_path"}
+            rec = finalize({"cmd": sr["cmd"], "exit": sr["exit"], "test_wall_s": sr["wall_s"], "wall_s": sr["wall_s"],
+                            "steps": [sr], "tests": sr["tests"], "runner_version": sr["node"],
+                            "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+                           f"fixture:{name}", tag, k, {"toolchain": {"node": sr["node"]},
+                                                       "cache": "none (fixture has no dependencies)"})
+            rec[var] = val
+            write_run(os.path.join(base, f"{tag}-{k}.json"), rec)
+            recs.setdefault(tag, []).append(rec)
+    return recs
+
+
+def check_node_fixture(name, recs):
+    M = F.med
+    st = lambda r: r["steps"][0]  # noqa: E731
+    if name == "F6":
+        def per_file(rs):
+            out = {}
+            for r in rs:
+                for f in st(r)["files"]:
+                    out.setdefault(f["file"], []).append(f.get("p4_s"))
+            return out
+        w, o = per_file(recs["serial-delay1000"]), per_file(recs["serial-delay0"])
+        p5w = [st(r)["phases"]["p5"] for r in recs["serial-delay1000"]]
+        p5o = [st(r)["phases"]["p5"] for r in recs["serial-delay0"]]
+        d5 = M(p5w) - M(p5o)
+        rows, ok = {}, len(w) == 5 and abs(d5) < 0.2
+        for f in sorted(w):
+            d4 = M(w[f]) - M(o.get(f) or [float("nan")])
+            good = 0.9 <= d4 <= 1.1
+            ok &= good
+            rows[f] = {"p4_with": w[f], "p4_without": o.get(f), "delta_p4_median": d4, "pass": good}
+        return ok, {"per_file": rows, "p5_sum_with": p5w, "p5_sum_without": p5o, "delta_p5_sum_median": d5,
+                    "expected": "per file phase 4 grows by 1.0 s (0.9-1.1); |delta phase 5| < 0.2 s"}
+    if name == "F7":
+        wall = lambda tag: [r["test_wall_s"] for r in recs[tag]]  # noqa: E731
+        rem1 = M(wall("serial-delay1000")) - M(wall("none-delay1000"))
+        rem0 = M(wall("serial-delay0")) - M(wall("none-delay0"))
+        d = rem1 - rem0
+        n_files = len(st(recs["serial-delay0"][0])["files"])
+        return 3.6 <= d <= 4.4, {"serial_walls_d1000": wall("serial-delay1000"), "none_walls_d1000": wall("none-delay1000"),
+                                 "serial_walls_d0": wall("serial-delay0"), "none_walls_d0": wall("none-delay0"),
+                                 "removable_d1000": rem1, "removable_d0": rem0, "removable_delta": d,
+                                 "removable_d0_per_file": rem0 / n_files if n_files else None,
+                                 "expected": "removable(1000) - removable(0) = 4.0 s (3.6-4.4)"}
+    if name == "F8":
+        out, ok = {}, True
+        for v, want in ((0, False), (200, True)):
+            s = [st(r)["phases"]["p5"] for r in recs[f"serial-hook{v}"]]
+            n = [st(r)["phases"]["p5"] for r in recs[f"none-hook{v}"] if not st(r)["truncated"]]
+            fires, delta = F.hook_rule(s, n)
+            ok &= fires == want
+            out[f"LM_HOOK_MS={v}"] = {"serial_p5": s, "none_p5": n, "delta_median": delta, "fires": fires,
+                                      "serial_walls": [r["test_wall_s"] for r in recs[f"serial-hook{v}"]],
+                                      "none_walls": [r["test_wall_s"] for r in recs[f"none-hook{v}"]]}
+        return ok, dict(out, expected="the hook rule fires at LM_HOOK_MS=200 and not at 0 (walls about 2.4 s process, 4.5 s none)")
+    raise ValueError(name)
+
+
 def cmd_fixtures(names):
     results = read_json(os.path.join(FIX, "results.json"), {}) or {}
     for name in names:
         prev = results.get(name, {"attempts": []})
         attempt = len(prev["attempts"]) + 1
-        recs = run_fixture(name, attempt)
-        ok, detail = check_fixture(name, recs)
+        if name in NODE_FIX:
+            recs = run_node_fixture(name, attempt)
+            ok, detail = check_node_fixture(name, recs)
+        else:
+            recs = run_fixture(name, attempt)
+            ok, detail = check_fixture(name, recs)
         any_rec = next(iter(recs.values()))[0]
         prev["attempts"].append({"attempt": attempt, "pass": ok, "detail": detail, "commands": {t: v[0]["cmd"] for t, v in recs.items()},
                                  "exits": {t: [r["exit"] for r in v] for t, v in recs.items()},
@@ -650,6 +739,8 @@ def build_env(job, P, cache_tag):
     # "AI agent detected" into `cdk ls` output when AI_AGENT / CLAUDECODE is set), so they are dropped.
     env = {k: v for k, v in os.environ.items() if not k.startswith("LM_") and not AGENT_VAR.match(k)}
     env.update({k: str(v) for k, v in (job.get("env") or {}).items()})
+    for k in job.get("unset_env") or []:   # A2 point 5: fenvix-app sets no TMPDIR
+        env.pop(k, None)
     cache = os.path.join(P["base"], "cache", cache_tag)
     for k, sub in (("npm_config_cache", "npm"), ("YARN_CACHE_FOLDER", "yarn"), ("npm_config_store_dir", "pnpm"),
                    ("PIP_CACHE_DIR", "pip"), ("UV_CACHE_DIR", "uv"), ("POETRY_CACHE_DIR", "poetry"),
@@ -967,9 +1058,177 @@ def _measure_multi(app, job, target, P, have):
             extra("trunc", k, max(3 * F.med([r["test_wall_s"] for r in coll]), 600))
 
 
+# ------------------------------------------------------------------ node:test (amendment A2)
+
+def _bin_path(cwd, root):
+    """node_modules/.bin of the step's directory and its parents up to the repository root, as `npm run` sets PATH."""
+    out, d = [], os.path.abspath(cwd)
+    root = os.path.abspath(root)
+    while True:
+        out.append(os.path.join(d, "node_modules", ".bin"))
+        if d == root or d == os.path.dirname(d):
+            break
+        d = os.path.dirname(d)
+    return out
+
+
+def node_bin_of(env):
+    return shutil.which("node", path=env.get("PATH"))
+
+
+def node_step_run(st, idx, ctx, mode, tag, timeout_s, rundir, check=False):
+    """One `node --test` call (A2 point 2) in `mode`, or (check=True) the workflow's own command with only the
+    reporter flags replaced (point 7). Returns the step record."""
+    os.makedirs(rundir, exist_ok=True)
+    out = os.path.join(rundir, f"{tag}.jsonl")
+    if os.path.exists(out):
+        os.remove(out)
+    logp = os.path.join(rundir, f"{tag}.log")
+    wd = os.path.join(ctx["root"], st.get("cwd", ""))
+    env = dict(ctx["env"])
+    env["PATH"] = os.pathsep.join(_bin_path(wd, ctx["root"]) + [env["PATH"]])
+    node = node_bin_of(env)
+    help_text = NT.node_help(node)
+    iso = NT.iso_flag(help_text)
+    p = NT.parse_cmd(st["run"], NT.value_opts(help_text))
+    version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()
+    bad = NT.type_stripping_problem(p, version)
+    if bad:
+        raise AppFailed(bad, st["run"])
+    mode = mode or p["mode"]          # serial runs: the workflow's own mode
+    rec = {"index": idx, "name": st.get("name"), "step": st.get("step"), "cwd": st.get("cwd", ""),
+           "workflow_cmd": st["run"], "workflow_mode": p["mode"], "mode": mode, "dropped_flags": p["dropped_flags"],
+           "flags": NT.flags(p), "node": version, "iso_flag": iso, "check": check}
+    if iso is None:
+        rec["iso_unknown"] = f"no isolation control in node {version}"
+    if check:
+        cmd = NT.check_cmd(p, out)
+        rec["mode"] = p["mode"]
+    else:
+        cmd = NT.pinned(p, iso or ISO_FALLBACK, mode, out)
+    rec["cmd"] = cmd
+    selected = NT.expand_selection(p, wd, env)
+    r = run_detached(["sh", "-c", cmd], wd, env, timeout_s, logp)
+    parsed = NT.parse_events(NT.read_lines(out), wd, selected, rec["mode"], r["wall_s"], r["launch_ns"] / 1e6,
+                             global_setup=p["global_setup"])
+    rec.update({"exit": r["exit"], "timed_out": r["timed_out"], "wall_s": r["wall_s"], "n_selected": len(selected),
+                "reporter_file_bytes": os.path.getsize(out) if os.path.exists(out) else None,
+                "log_tail": tail(logp, 60), "log_path": logp})
+    rec.update(parsed)
+    return rec
+
+
+ISO_FALLBACK = "--experimental-test-isolation"
+
+
+def node_steps_of(job):
+    return [(i, c) for i, c in enumerate([c for c in job["commands"] if c["kind"] == "node_test"], start=1)]
+
+
+def _node_serial(job, P, ctx, k, T_serial):
+    """One full serial run of a node:test job: install, prepare (each step timed), then every command in job order;
+    node:test calls in the workflow's own mode (A2 points 2, 3, 5). Every command runs (exit codes recorded)."""
+    I, Pw, psteps = install_and_prepare(job, P, ctx, "serial", k, True)
+    logp = os.path.join(P["logs"], f"serial-{k}.log")
+    others, steps, tests = [], [], {}
+    total_cmds, i_node = 0.0, 0
+    for c in job["commands"]:
+        if c["kind"] == "node_test":
+            i_node += 1
+            sr = node_step_run(c, i_node, ctx, None, f"serial-{k}-s{i_node}", T_serial, P["logs"])
+            steps.append(sr)
+            total_cmds += sr["wall_s"]
+            tests.update({f"[s{i_node}] {t}": o for t, o in sr["tests"].items()})
+        else:
+            wd = os.path.join(ctx["root"], c.get("cwd", ""))
+            r = run_detached(["bash", "-eo", "pipefail", "-c", c["run"]], wd, ctx["env"], T_serial, logp)
+            others.append({"step": c.get("step"), "cmd": c["run"], "cwd": c.get("cwd", ""), "wall_s": r["wall_s"],
+                           "exit": r["exit"], "timed_out": r["timed_out"]})
+            total_cmds += r["wall_s"]
+    others_s = sum(o["wall_s"] for o in others)
+    rep = sum(s["wall_s"] for s in steps)
+    sum_or_none = lambda key: sum(s["phases"][key] for s in steps) if all(s["phases"].get(key) is not None for s in steps) else None  # noqa: E731
+    p3 = {"total": sum(s["phases"]["p3"]["total"] for s in steps)}
+    ph = {"install": I, "prepare": Pw, "prepare_steps": psteps, "other_commands": others, "other_commands_s": others_s,
+          "P": Pw + others_s, "p3": p3, "p4": sum_or_none("p4"), "p5": sum_or_none("p5"),
+          "isolation": sum_or_none("isolation")}
+    ex = next((s["exit"] for s in steps if s["exit"] != 0), 0) or next((o["exit"] for o in others if o["exit"] != 0), 0)
+    return {"cmd": " ; ".join(f"[s{s['index']}] {s['cmd']}" for s in steps), "exit": ex,
+            "timed_out": any(s["timed_out"] for s in steps) or any(o["timed_out"] for o in others),
+            "test_wall_s": rep, "wall_s": I + Pw + total_cmds, "phases": ph, "steps": steps, "tests": tests,
+            "files": [], "runner_version": steps[0]["node"] if steps else None, "log_tail": tail(logp, 60), "log_path": logp}
+
+
+def _strip_step(sr):
+    return {k: v for k, v in sr.items() if k != "log_path"}
+
+
+def _measure_node(app, job, target, P, have):
+    T_serial = timeout_serial(target)
+    serial_recs = [read_json(os.path.join(P["runs"], f"serial-{k}.json")) for k in (1, 2, 3) if ("serial", k) in have]
+    for k in (1, 2, 3):
+        if ("serial", k) in have:
+            continue
+        ctx = app_ctx(job, P, f"serial-{k}")
+        reset_tree(job, P, ctx["cache_dir"])
+        started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+        def body(infos, k=k, ctx=ctx):
+            ctx["postgres"] = {"mode": job.get("postgres_mode"), "version": job.get("pg_version"), "services": infos}
+            cleanup(job, P, ctx, f"serial-{k}")
+            try:
+                rec = _node_serial(job, P, ctx, k, T_serial)
+            finally:
+                cleanup(job, P, ctx, f"serial-{k}")
+            rec["started_at"] = started
+            rec["steps"] = [_strip_step(s) for s in rec["steps"]]
+            return save(P, "serial", k, rec, ctx)
+        serial_recs.append(with_services(job, P, f"serial-{k}", body))
+    mt = F.med_tests([r["tests"] for r in serial_recs])
+    failed = sum(1 for v in mt.values() if v in ("failed", "error"))
+    if F.too_many_failed(failed, len(mt)):
+        raise AppFailed(f"serial suite does not pass here ({failed} of {len(mt)})", "")
+    ctx = app_ctx(job, P, "serial-3")   # extra runs reuse serial-3's checkout and install as they stand
+    ctx["cache"] = "warm (reuses serial-3 checkout and install)"
+    service = [s for s in job.get("prepare", []) if isinstance(s, dict) and s.get("service")]
+    for i, st in node_steps_of(job):
+        s_walls = [next(s for s in r["steps"] if s["index"] == i)["wall_s"] for r in serial_recs]
+        s_tests = [next(s for s in r["steps"] if s["index"] == i)["tests"] for r in serial_recs]
+        ref = F.reference_set(s_tests)
+        own = next(s for s in serial_recs[0]["steps"] if s["index"] == i)["workflow_mode"]
+        runs = [("extra", kk, NT.other_mode(own), False) for kk in (1, 2, 3)] + [("check", 1, own, True)]
+        for kind, kk, mode, is_check in runs:
+            if (f"{kind}-{i}", kk) in have:
+                continue
+
+            def body(infos, kind=kind, kk=kk, mode=mode, is_check=is_check):
+                ctx["postgres"] = {"mode": job.get("postgres_mode"), "version": job.get("pg_version"), "services": infos}
+                tag = f"{kind}-{i}-{kk}"
+                cleanup(job, P, ctx, tag)
+                try:
+                    _, _, bad = run_steps(service, P["src"], ctx["env"], os.path.join(P["logs"], f"{tag}.log"))
+                    if bad:
+                        raise AppFailed("service step fails", bad["cmd"][:200])
+                    to = 2 * F.med(s_walls) if not is_check else max(3 * F.med(s_walls), 600)
+                    sr = node_step_run(st, i, ctx, mode, tag, to, P["logs"], check=is_check)
+                finally:
+                    cleanup(job, P, ctx, tag)
+                if sr["mode"] == "none" and sr["truncated"]:
+                    sr["tests_parsed"] = sr["tests"]
+                    sr["tests"] = F.truncated_tests(ref)    # A2 point 4: every reference test counts as failed
+                rec = {"cmd": sr["cmd"], "exit": sr["exit"], "timed_out": sr["timed_out"], "test_wall_s": sr["wall_s"],
+                       "wall_s": sr["wall_s"], "steps": [_strip_step(sr)], "tests": sr["tests"], "files": [],
+                       "phases": sr["phases"], "runner_version": sr["node"], "step_index": i,
+                       "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                return save(P, f"{kind}-{i}", kk, rec, ctx)
+            with_services(job, P, f"{kind}-{i}-{kk}", body)
+
+
 def _measure_app(app, job, target, P, have):
     if job.get("subjobs"):
         return _measure_multi(app, job, target, P, have)
+    if job["runner"] == "node_test":
+        return _measure_node(app, job, target, P, have)
     T_serial = timeout_serial(target)
     serial_recs = [read_json(os.path.join(P["runs"], f"serial-{k}.json")) for k in (1, 2, 3) if ("serial", k) in have]
     for k in (1, 2, 3):
@@ -1117,7 +1376,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "fixtures-report":
         print(cmd_fixtures_report(open(sys.argv[2]).read()))
     elif len(sys.argv) >= 2 and sys.argv[1] == "fixtures":
-        cmd_fixtures(sys.argv[2:] or ["F1", "F2", "F3", "F4", "F5"])
+        cmd_fixtures(sys.argv[2:] or ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"])
     elif len(sys.argv) in (3, 4) and sys.argv[1] == "app":
         if len(sys.argv) == 4 and sys.argv[3] == "--fresh":
             # a harness fix invalidates the app's earlier runs: they are deleted and all its runs measured again
