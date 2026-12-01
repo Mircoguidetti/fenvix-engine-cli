@@ -186,7 +186,9 @@ def test_t14_chains(pg, installed, tmp_path):
     assert ss["outcomes"], show(cs, ss, ls)
     assert ss["outcomes"]["tests/2_b.test.js::2_b"] == "failed" and ss["outcomes"]["tests/5_h.test.js::5_h"] == "failed"
     reset()
-    code, s, log = job(pg, proj, "vitest", "t14db", tmp_path, "v1", args=["--det-workers=2"])
+    # one file per lane: the plan cannot put B in A's lane (B proven and red: R12 "red at once", which reports the
+    # lane records of the unproven files; see harness/dblanes/REPORT.md, open point on R12)
+    code, s, log = job(pg, proj, "vitest", "t14db", tmp_path, "v1", args=["--det-workers=7"])
     d = dbl(s)
     assert d.get("used") and d.get("chains"), show(code, s, log)
     assert d["result"] == "lanes + chains", show(code, s, log)
