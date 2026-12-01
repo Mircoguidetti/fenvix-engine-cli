@@ -12,6 +12,12 @@ other section is written by hand. No gate outcome is written here: the gate L4 i
   tolerance 3.6-4.4 s. Justification: the wall method also (correctly) counts the per-file worker start that isolation
   adds, which the original expected value left out (diagnosis in `FIXTURES.md`). The Vitest s3 formula for apps is
   unchanged.
+- Amendment A2 (coordinator, approved by the founder 2026-12-01): node:test measured like Vitest (reporter
+  `node_test_reporter.mjs`, pinned command, phases, s3 per step, fixtures F6-F8); the projection becomes R0 / R3 with
+  steps with and without lanes (Rep_p, Rep_n) plus R3_lanes (information only); a Vitest step whose config or command
+  already turns isolation off is measured the other way round (serial `--no-isolate`, extra `--isolate`, removable 0).
+  fenvix-app's runs measured as "other runner" (commit `ce611d34`) are kept unchanged in `runs/<app>/pre-a2/` and its
+  runs are measured again under A2.
 - No other change.
 
 ## 1. Machine
@@ -86,6 +92,21 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
   workflow's by construction; the collected count of each run is in its run file (`collected`).
 - Python toolchain: the declared minor from the distribution's interpreter (`/usr/bin/python3.<minor>`); the patch level
   may differ from what `actions/setup-python` would install (same minor, recorded in `job.json`).
+
+- node:test (A2): each `node --test` call runs directly with the pinned command (not through `npm run`), through
+  `sh -c` in its working directory, with `node_modules/.bin` of that directory and its parents first on PATH as `npm run`
+  sets it; the other commands of the job (typecheck, RLS, api:lint, build) run as written. `&&` chains are split only
+  in the npm scripts that call `node --test` (fenvix-app: `github-app` and `infra/github-app` `npm test`); the
+  dashboard's `npm run build` (itself a chain with no `node --test`) is timed as one command.
+- node:test classification (file-level vs top-level, outcomes, repeat counts, phases) is done in `node_test.py` from the
+  reporter's JSON lines (the reporter only records, one line per event as it arrives, with `Date.now()`), so the rules
+  are unit-tested. A failing `todo` test counts as "skipped" (node does not count it as a failure).
+- node:test on Node 22.23.5 under isolation none emits no file-level event for a file that has tests (only for a file
+  with zero tests or a load failure, as A2 describes); phase 4 is 0 there by definition, so nothing is lost.
+- node:test fixtures F6-F8 run with the toolchain's Node v22.23.5 first on PATH (A2: pinned).
+- Vitest isolation detector (A2 point 6): `vitest_detect.mjs` runs once after serial-1's install; its raw output and the
+  decision go into `job.json`. A workspace/projects glob entry is expanded to matching directories (and files); a
+  project directory without a config file counts as Vitest defaults.
 
 ## 5. What could not be checked
 
