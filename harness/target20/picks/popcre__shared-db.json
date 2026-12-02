@@ -1,0 +1,69 @@
+{
+ "workflow_file": "tools-offline-tests.yml",
+ "workflow_path": ".github/workflows/tools-offline-tests.yml",
+ "test_workflow_file": ".github/workflows/tools-offline-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  ".*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "${{ inputs.lane && format('Tools offline tests [lane {0}]', inputs.lane) || 'Tools offline tests' }}",
+   "postgres": "https://raw.githubusercontent.com/popcre/shared-db/44af35113965560f82a9f4d0f96c1f7b7ffa3668/.github/workflows/tools-offline-tests.yml#L330 step: docker run -d --rm --name \"$container\" --memory 512m -e POSTGRES_HOST_AUTH_METHOD=trust postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/popcre/shared-db/44af35113965560f82a9f4d0f96c1f7b7ffa3668/.github/workflows/tools-offline-tests.yml#L160 step: node --test scripts/check-documents-ci-route.test.mjs scripts/documents-fast-ci-workflow.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/check-documents-ci-route.test.mjs scripts/documents-fast-ci-workflow.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/check-documents-ci-route.test.mjs scripts/documents-fast-ci-workflow.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "LANE": "${{ inputs.lane }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}",
+    "AI_DEVOPS_DIR": "${{ github.workspace }}/.ai-devops-checkout"
+   },
+   "regex": ".*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "designflow-db-release.yml",
+   ".github/workflows/designflow-db-release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/popcre/shared-db/44af35113965560f82a9f4d0f96c1f7b7ffa3668/.github/workflows/tools-offline-tests.yml#L160",
+  "",
+  ""
+ ]
+}

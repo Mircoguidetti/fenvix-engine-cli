@@ -1,0 +1,148 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api",
+  "shared",
+  "worker",
+  "tracker"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L20 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L51 step: poetry run python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run python -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `poetry run python -m pytest tests -q` in apps/api",
+   "step_env": {},
+   "env": {},
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "shared",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L20 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L51 step: poetry run python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run python -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `poetry run python -m pytest tests -q` in apps/shared",
+   "step_env": {},
+   "env": {
+    "SHARED_TEST_PG_DSN": "postgresql://postgres:postgres@localhost:5432/season_pass_shared_test"
+   },
+   "regex": "shared",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "worker",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L20 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L51 step: poetry run python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run python -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `poetry run python -m pytest tests -q` in apps/worker",
+   "step_env": {},
+   "env": {
+    "WORKER_KMS_KEY_ID": "test-key",
+    "AWS_ACCESS_KEY_ID": "test",
+    "AWS_SECRET_ACCESS_KEY": "test",
+    "AWS_DEFAULT_REGION": "us-east-2",
+    "WORKER_TEST_PG_DSN": "postgresql://postgres:postgres@localhost:5432/season_pass_worker_test"
+   },
+   "regex": "worker",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tracker",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L20 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L51 step: poetry run python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run python -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `poetry run python -m pytest tests -q` in apps/tracker",
+   "step_env": {},
+   "env": {
+    "TRACKER_ARENA_SERVICE_JWT_PUBLIC_KEY": "dGVzdA==",
+    "TRACKER_TEST_PG_DSN": "postgresql://postgres:postgres@localhost:5432/season_pass_tracker_test"
+   },
+   "regex": "tracker",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/.github/workflows/test.yml#L51",
+  "https://raw.githubusercontent.com/planetarium/NineChronicles.SeasonPass/0bbcf366d661a47791b1630d13771410b83cfbbe/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

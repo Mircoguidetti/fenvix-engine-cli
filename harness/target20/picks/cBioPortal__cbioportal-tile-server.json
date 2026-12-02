@@ -1,0 +1,57 @@
+{
+ "workflow_file": "postgres-integration.yml",
+ "workflow_path": ".github/workflows/postgres-integration.yml",
+ "test_workflow_file": ".github/workflows/postgres-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cBioPortal/cbioportal-tile-server/061b20f2fddf3db4910340ff2be219ddbecfb1f1/.github/workflows/postgres-integration.yml#L15 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cBioPortal/cbioportal-tile-server/061b20f2fddf3db4910340ff2be219ddbecfb1f1/.github/workflows/postgres-integration.yml#L45 step: uv run pytest -m integration tests/test_postgres_integration.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m integration tests/test_postgres_integration.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m integration tests/test_postgres_integration.py` in .",
+   "step_env": {
+    "POSTGRES_TEST_DSN": "postgresql://tile_server:tile_server@127.0.0.1:5432/tile_server_test"
+   },
+   "env": {
+    "POSTGRES_TEST_DSN": "postgresql://tile_server:tile_server@127.0.0.1:5432/tile_server_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cBioPortal/cbioportal-tile-server/061b20f2fddf3db4910340ff2be219ddbecfb1f1/.github/workflows/postgres-integration.yml#L45",
+  "https://raw.githubusercontent.com/cBioPortal/cbioportal-tile-server/061b20f2fddf3db4910340ff2be219ddbecfb1f1/pyproject.toml",
+  "config without -n"
+ ]
+}

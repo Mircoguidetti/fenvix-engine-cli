@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ tipos\\ e\\ testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint, tipos e testes",
+   "postgres": "https://raw.githubusercontent.com/espaco-4-0/sistema_4.0/678766e716784b6b3d6a4015ef9854707b83635e/.github/workflows/ci.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/espaco-4-0/sistema_4.0/678766e716784b6b3d6a4015ef9854707b83635e/.github/workflows/ci.yml#L104 step: pnpm test:run",
+     "https://raw.githubusercontent.com/espaco-4-0/sistema_4.0/678766e716784b6b3d6a4015ef9854707b83635e/package.json#L18 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:run",
+   "library": null,
+   "app_test": "test target: `pnpm test:run` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sistema40_test",
+    "NEXTAUTH_SECRET": "ci-secret-nao-usar-em-producao",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "SUPABASE_URL": "https://placeholder.supabase.co",
+    "SUPABASE_SERVICE_ROLE_KEY": "ci-placeholder-service-role-key"
+   },
+   "regex": "Lint,\\ tipos\\ e\\ testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/espaco-4-0/sistema_4.0/678766e716784b6b3d6a4015ef9854707b83635e/package.json#L18",
+  "https://raw.githubusercontent.com/espaco-4-0/sistema_4.0/678766e716784b6b3d6a4015ef9854707b83635e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

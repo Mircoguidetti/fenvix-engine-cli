@@ -1,0 +1,63 @@
+{
+ "workflow_file": "axxium-ci.yml",
+ "workflow_path": ".github/workflows/axxium-ci.yml",
+ "test_workflow_file": ".github/workflows/axxium-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-hax/eta-mu/790a74ebd3b677024e3dc07c5ece2d1e2e385c37/.github/workflows/axxium-ci.yml#L34 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-hax/eta-mu/790a74ebd3b677024e3dc07c5ece2d1e2e385c37/.github/workflows/axxium-ci.yml#L75 step: node --test .github/scripts/package-warning-gates.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/package-warning-gates.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/package-warning-gates.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "AXXIUM_TEST_DB": "true",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "axxium",
+    "DB_USER": "axxium",
+    "DB_PASSWORD": "axxium"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/open-hax/eta-mu/790a74ebd3b677024e3dc07c5ece2d1e2e385c37/.github/workflows/axxium-ci.yml#L75",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "workflow_file": "integration-fixture.yml",
+ "workflow_path": ".github/workflows/integration-fixture.yml",
+ "test_workflow_file": ".github/workflows/integration-fixture.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ that\\ run\\ against\\ the\\ synthetic\\ fixture\\ catalog"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Tests that run against the synthetic fixture catalog",
+   "postgres": "https://raw.githubusercontent.com/Aubrey-Law/cornerstone-drafting/ece878f0ff0aa6af47982b86158bc876734c9a9f/.github/workflows/integration-fixture.yml#L20 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Aubrey-Law/cornerstone-drafting/ece878f0ff0aa6af47982b86158bc876734c9a9f/.github/workflows/integration-fixture.yml#L153 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Aubrey-Law/cornerstone-drafting/ece878f0ff0aa6af47982b86158bc876734c9a9f/package.json#L56 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "INTEGRATION_SUPABASE_URL": "http://127.0.0.1:9",
+    "INTEGRATION_SUPABASE_SERVICE_ROLE_KEY": "synthetic",
+    "INTEGRATION_DATABASE_URL": "postgresql://postgres:synthetic-fixture@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGDATABASE": "postgres",
+    "PGPASSWORD": "synthetic-fixture",
+    "INTEGRATION_SUPABASE_URL": "http://127.0.0.1:9",
+    "INTEGRATION_SUPABASE_SERVICE_ROLE_KEY": "synthetic",
+    "INTEGRATION_DATABASE_URL": "postgresql://postgres:synthetic-fixture@127.0.0.1:5432/postgres"
+   },
+   "regex": "Tests\\ that\\ run\\ against\\ the\\ synthetic\\ fixture\\ catalog",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "integration-schema.yml",
+   ".github/workflows/integration-schema.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Aubrey-Law/cornerstone-drafting/ece878f0ff0aa6af47982b86158bc876734c9a9f/vitest.integration.config.ts#L29",
+  "https://raw.githubusercontent.com/Aubrey-Law/cornerstone-drafting/ece878f0ff0aa6af47982b86158bc876734c9a9f/vitest.integration.config.ts#L29",
+  ""
+ ]
+}

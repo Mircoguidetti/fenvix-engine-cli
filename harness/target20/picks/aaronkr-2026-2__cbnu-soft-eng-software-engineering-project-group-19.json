@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ application\\ and\\ container\\ config"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate application and container config",
+   "postgres": "https://raw.githubusercontent.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-19/ba38d8dd96a01d144f977f04bcf64e9bc23d47c2/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-19/ba38d8dd96a01d144f977f04bcf64e9bc23d47c2/.github/workflows/ci.yml#L68 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/studyflow_ci"
+   },
+   "regex": "Validate\\ application\\ and\\ container\\ config",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-19/ba38d8dd96a01d144f977f04bcf64e9bc23d47c2/.github/workflows/ci.yml#L68",
+  "https://raw.githubusercontent.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-19/ba38d8dd96a01d144f977f04bcf64e9bc23d47c2/pytest.ini",
+  "config without -n"
+ ]
+}

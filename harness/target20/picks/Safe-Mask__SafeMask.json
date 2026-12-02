@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\+\\ ruff"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "pytest + ruff",
+   "postgres": "https://raw.githubusercontent.com/Safe-Mask/SafeMask/803ff27828bbe11da2d1a2da8b2cbf2b6148f25d/.github/workflows/ci-backend.yml#L25 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Safe-Mask/SafeMask/803ff27828bbe11da2d1a2da8b2cbf2b6148f25d/.github/workflows/ci-backend.yml#L64 step: python -m pytest -q --cov=app --cov=scanner --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --cov=app --cov=scanner --cov-report=term",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --cov=app --cov=scanner --cov-report=term` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://safemask:safemask@localhost:5432/safemask_test",
+    "SECRET_KEY": "ci-only-secret-key-not-used-in-production-000000"
+   },
+   "regex": "pytest\\ \\+\\ ruff",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Safe-Mask/SafeMask/803ff27828bbe11da2d1a2da8b2cbf2b6148f25d/.github/workflows/ci-backend.yml#L64",
+  "https://raw.githubusercontent.com/Safe-Mask/SafeMask/803ff27828bbe11da2d1a2da8b2cbf2b6148f25d/backend/pytest.ini",
+  "config without -n"
+ ]
+}

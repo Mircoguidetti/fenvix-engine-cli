@@ -1,0 +1,58 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/clinicforce-ai/clinicforce/6798dd5da550c1e4834f3b7fd5180978559d20a2/.github/workflows/deploy.yml#L46 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/clinicforce-ai/clinicforce/6798dd5da550c1e4834f3b7fd5180978559d20a2/.github/workflows/deploy.yml#L78 step: .venv/bin/pip install -r backend/requirements.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/pip install -r backend/requirements.txt pytest",
+   "library": null,
+   "app_test": "test target: `.venv/bin/pip install -r backend/requirements.txt pytest` in .",
+   "step_env": {},
+   "env": {
+    "STAFF_TEST_DATABASE_URL": "postgresql://clinicforce_test:synthetic-ci-password@localhost:5432/stafftest"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/clinicforce-ai/clinicforce/6798dd5da550c1e4834f3b7fd5180978559d20a2/.github/workflows/deploy.yml#L78",
+  "",
+  ""
+ ]
+}

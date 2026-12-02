@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "TypeScript\\ demo\\ \\(install\\ \\+\\ build/typecheck\\ \\+\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ts-tests",
+   "name": "TypeScript demo (install + build/typecheck + tests)",
+   "postgres": "https://raw.githubusercontent.com/sol-fab/sol/fc3af1c90894847013ccbc9cf81eff9c55c1aac7/.github/workflows/ci.yml#L718 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sol-fab/sol/fc3af1c90894847013ccbc9cf81eff9c55c1aac7/.github/workflows/ci.yml#L751 step: npm test",
+     "https://raw.githubusercontent.com/sol-fab/sol/fc3af1c90894847013ccbc9cf81eff9c55c1aac7/examples/pluto/app/demo_ts/package.json#L15 test: node --import tsx --test --test-concurrency=1 test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in examples/pluto/app/demo_ts",
+   "step_env": {},
+   "env": {
+    "POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "REQUIRE_NODE": "1"
+   },
+   "regex": "TypeScript\\ demo\\ \\(install\\ \\+\\ build/typecheck\\ \\+\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/sol-fab/sol/fc3af1c90894847013ccbc9cf81eff9c55c1aac7/examples/pluto/app/demo_ts/package.json#L15",
+  "",
+  ""
+ ]
+}

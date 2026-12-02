@@ -1,0 +1,70 @@
+{
+ "workflow_file": "royalty-rule-pg-oracle-v1.yml",
+ "workflow_path": ".github/workflows/royalty-rule-pg-oracle-v1.yml",
+ "test_workflow_file": ".github/workflows/royalty-rule-pg-oracle-v1.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "capture \\(24\\.22\\.1\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "capture",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eosrio/hyperion-atomicassets-plugin/b55fab683828cddeba292f9e5a7761e14a008aa1/.github/workflows/royalty-rule-pg-oracle-v1.yml#L18 services.postgres.image docker.io/library/postgres@sha256:cbf42f0edc946c0bc1b8eeed62403734e1f25dc67a3491455d07a92fdb558b28",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eosrio/hyperion-atomicassets-plugin/b55fab683828cddeba292f9e5a7761e14a008aa1/.github/workflows/royalty-rule-pg-oracle-v1.yml#L41 step: node --test harness/atomicassets/postgres/royalty-rule-source.test.mjs harness/atomicassets/postgres/royalty-rule-original-dml.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test harness/atomicassets/postgres/royalty-rule-source.test.mjs harness/atomicassets/postgres/royalty-rule-original-dml.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test harness/atomicassets/postgres/royalty-rule-source.test.mjs harness/atomicassets/postgres/royalty-rule-original-dml.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "AA_REFERENCE_ROOT": "${{ runner.temp }}/atomicassets-api-2.7.0",
+    "AA_CI_CONTAINER_ID": "${{ job.services.postgres.id }}",
+    "AA_EXPECTED_HEAD": "${{ github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "capture \\(24\\.22\\.1\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "24.22.1"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "schema-id-json39-oracle-v1.yml",
+   ".github/workflows/schema-id-json39-oracle-v1.yml"
+  ],
+  [
+   "schema-sql-oracle.yml",
+   ".github/workflows/schema-sql-oracle.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/eosrio/hyperion-atomicassets-plugin/b55fab683828cddeba292f9e5a7761e14a008aa1/.github/workflows/royalty-rule-pg-oracle-v1.yml#L41",
+  "",
+  ""
+ ]
+}

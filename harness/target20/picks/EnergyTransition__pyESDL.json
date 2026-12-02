@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(3\\.10,\\ core\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.python-version }}, ${{ matrix.extra }})",
+   "postgres": "https://raw.githubusercontent.com/EnergyTransition/pyESDL/628ff1e4855a0ea59609fd190f26c7014e2c37ac/.github/workflows/ci.yml#L40 services.postgres.image ${{ (matrix.extra == 'profiles' || matrix.extra == 'all') && 'postgis/postgis:17-master@sha256:d47fe8c1bf27fa2a498899e7a2bc572af002a7f882b91c07795f0509f96ef027' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EnergyTransition/pyESDL/628ff1e4855a0ea59609fd190f26c7014e2c37ac/.github/workflows/ci.yml#L92 step: \"$RUNNER_TEMP/package-venv/bin/python\" -m pip install pytest \"$wheel\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "\"$RUNNER_TEMP/package-venv/bin/python\" -m pip install pytest \"$wheel\"",
+   "library": null,
+   "app_test": "test target: `\"$RUNNER_TEMP/package-venv/bin/python\" -m pip install pytest \"$wheel\"` in .",
+   "step_env": {},
+   "env": {
+    "PYESDL_TEST_EXTRA": "${{ matrix.extra }}",
+    "POSTGRES_DB": "energy_profiles",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "password",
+    "INFLUXDB_ADMIN_USER": "admin",
+    "INFLUXDB_ADMIN_PASSWORD": "admin",
+    "PYESDL_POSTGRES_HOST": "postgres",
+    "PYESDL_POSTGRES_PORT": "5432",
+    "PYESDL_POSTGRES_USER": "postgres",
+    "PYESDL_POSTGRES_PASSWORD": "password",
+    "PYESDL_POSTGRES_PROFILE_DB": "timeseries_profile",
+    "PYESDL_INFLUXDB_HOST": "influxdb",
+    "PYESDL_INFLUXDB_PORT": "8086",
+    "PYESDL_INFLUXDB_USER": "admin",
+    "PYESDL_INFLUXDB_PASSWORD": "admin"
+   },
+   "regex": "test\\ \\(3\\.10,\\ core\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10",
+     "extra": "core"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/EnergyTransition/pyESDL/628ff1e4855a0ea59609fd190f26c7014e2c37ac/.github/workflows/ci.yml#L92",
+  "https://raw.githubusercontent.com/EnergyTransition/pyESDL/628ff1e4855a0ea59609fd190f26c7014e2c37ac/setup.cfg",
+  "config without -n"
+ ]
+}

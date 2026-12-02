@@ -1,0 +1,57 @@
+{
+ "workflow_file": "data-layer.yml",
+ "workflow_path": ".github/workflows/data-layer.yml",
+ "test_workflow_file": ".github/workflows/data-layer.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "schema\\-and\\-seed"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema-and-seed",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/adaptive-engineering-lab/azure-dp-700/e624b9b1cfe4068553973e27dc5d11ac69eeefb5/.github/workflows/data-layer.yml#L49 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adaptive-engineering-lab/azure-dp-700/e624b9b1cfe4068553973e27dc5d11ac69eeefb5/.github/workflows/data-layer.yml#L72 step: pnpm test",
+     "https://raw.githubusercontent.com/adaptive-engineering-lab/azure-dp-700/e624b9b1cfe4068553973e27dc5d11ac69eeefb5/tools/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in tools",
+   "step_env": {},
+   "env": {},
+   "regex": "schema\\-and\\-seed",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/adaptive-engineering-lab/azure-dp-700/e624b9b1cfe4068553973e27dc5d11ac69eeefb5/tools/vitest.config.ts#L10",
+  "https://raw.githubusercontent.com/adaptive-engineering-lab/azure-dp-700/e624b9b1cfe4068553973e27dc5d11ac69eeefb5/tools/vitest.config.ts#L10",
+  ""
+ ]
+}

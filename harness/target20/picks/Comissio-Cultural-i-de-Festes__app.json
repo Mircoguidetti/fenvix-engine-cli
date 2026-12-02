@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rls\\ and\\ check\\-in"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "rls and check-in",
+   "postgres": "https://raw.githubusercontent.com/Comissio-Cultural-i-de-Festes/app/2960121ebea478051a82e2fa5f25d21b61a873c3/.github/workflows/ci.yml#L109 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Comissio-Cultural-i-de-Festes/app/2960121ebea478051a82e2fa5f25d21b61a873c3/.github/workflows/ci.yml#L133 step: npm run test:rls",
+     "https://raw.githubusercontent.com/Comissio-Cultural-i-de-Festes/app/2960121ebea478051a82e2fa5f25d21b61a873c3/package.json#L48 test:rls: vitest run --config vitest.rls.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:rls",
+   "library": null,
+   "app_test": "test target: `npm run test:rls` in .",
+   "step_env": {},
+   "env": {
+    "TZ": "UTC"
+   },
+   "regex": "rls\\ and\\ check\\-in",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Comissio-Cultural-i-de-Festes/app/2960121ebea478051a82e2fa5f25d21b61a873c3/vitest.rls.config.ts#L19",
+  "https://raw.githubusercontent.com/Comissio-Cultural-i-de-Festes/app/2960121ebea478051a82e2fa5f25d21b61a873c3/vitest.rls.config.ts#L19",
+  ""
+ ]
+}

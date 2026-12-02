@@ -1,0 +1,55 @@
+{
+ "workflow_file": "recollect-release.yml",
+ "workflow_path": ".github/workflows/recollect-release.yml",
+ "test_workflow_file": ".github/workflows/recollect-ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / types\\-and\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "types-and-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CLX-Labs/cognition-curator/0e977a69678f682e94855b4401dd4f6b3beae89d/.github/workflows/recollect-ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CLX-Labs/cognition-curator/0e977a69678f682e94855b4401dd4f6b3beae89d/.github/workflows/recollect-ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/CLX-Labs/cognition-curator/0e977a69678f682e94855b4401dd4f6b3beae89d/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://recollect:recollect@127.0.0.1:5432/recollect_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "checks / types\\-and\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/CLX-Labs/cognition-curator/0e977a69678f682e94855b4401dd4f6b3beae89d/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/CLX-Labs/cognition-curator/0e977a69678f682e94855b4401dd4f6b3beae89d/vitest.config.ts#L16",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "staging-upgrade-qualification.yml",
+ "workflow_path": ".github/workflows/staging-upgrade-qualification.yml",
+ "test_workflow_file": ".github/workflows/staging-upgrade-qualification.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "expansion\\-and\\-rollback"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "expansion-and-rollback",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/StradaverseHub/ai-hr/94df278051842294e8986dbf2e484884f567a89e/.github/workflows/staging-upgrade-qualification.yml#L15 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StradaverseHub/ai-hr/94df278051842294e8986dbf2e484884f567a89e/.github/workflows/staging-upgrade-qualification.yml#L37 step: node --test deploy/upgrade/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test deploy/upgrade/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test deploy/upgrade/*.test.mjs` in .",
+   "step_env": {
+    "AIHR_UPGRADE_SQL": "${{ github.ref_name == 'codex/staging-index-pilot-20261121' && 'db/migrations/7080_job_run_deterministic_order.sql' || '' }}"
+   },
+   "env": {
+    "AIHR_UPGRADE_FIXTURE_URL": "postgresql://postgres:fixture-admin@127.0.0.1:5432/upgrade_fixture",
+    "AIHR_UPGRADE_SQL": "${{ github.ref_name == 'codex/staging-index-pilot-20261121' && 'db/migrations/7080_job_run_deterministic_order.sql' || '' }}"
+   },
+   "regex": "expansion\\-and\\-rollback",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "staging-schema-only.yml",
+   ".github/workflows/staging-schema-only.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/StradaverseHub/ai-hr/94df278051842294e8986dbf2e484884f567a89e/.github/workflows/staging-upgrade-qualification.yml#L37",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "repo": "Agent-StrongHold/Project-mAIstro",
+ "jobs": [
+  {
+   "job_id": "hive-conductor-e2e-ui",
+   "name": "hive-conductor-e2e-ui",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Agent-StrongHold/Project-mAIstro/cc61449ae619dcb6ab974ab0349230b3e1b6033d/.github/workflows/ci.yml",
+   "regex": "hive\\-conductor\\-e2e\\-ui( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "hive-conductor-e2e",
+   "name": "hive-conductor-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Agent-StrongHold/Project-mAIstro/cc61449ae619dcb6ab974ab0349230b3e1b6033d/.github/workflows/ci.yml",
+   "regex": "hive\\-conductor\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "windows-detection-e2e",
+   "name": "windows-detection-e2e",
+   "file": ".github/workflows/release-installer.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "windows-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Agent-StrongHold/Project-mAIstro/cc61449ae619dcb6ab974ab0349230b3e1b6033d/.github/workflows/release-installer.yml",
+   "regex": "windows\\-detection\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/feature-suite.yml",
+ "caller_job": "feature-suite",
+ "test_job_names": [
+  "feature\\-suite / features"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "features",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/the-cloud-clockwork/agentihooks/5b48a2e0ebc4b78b9caf5bd0a3e871811964428d/.github/workflows/feature-suite.yml#L66 step: docker run --pull never --rm -d --name \"feature-postgres-$GITHUB_RUN_ID\" -p 127.0.0.1:5434:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=ledger public.ecr.aws/docker/library/postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-cloud-clockwork/agentihooks/5b48a2e0ebc4b78b9caf5bd0a3e871811964428d/.github/workflows/feature-suite.yml#L87 step: python -m pytest tests/features --confcutdir=tests/features -m feature -n 0 -v -rs --tb=long --basetemp=\"$RUNNER_TEMP/feature-suite\" --junitxml=\"$RUNNER_TEMP/fe"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/features --confcutdir=tests/features -m feature -n 0 -v -rs --tb=long --basetemp=\"$RUNNER_TEMP/feature-suite\" --junitxml=\"$RUNNER_TEMP/feature-suite.xml\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/features --confcutdir=tests/features -m feature -n 0 -v -rs --tb=long --basetemp=\"$RUNNER_TEMP/feature-suite\" --junitxml=\"$RUNNER_TEMP/fe` in .",
+   "step_env": {},
+   "env": {
+    "AGENTIHOOKS_FEATURE_SUITE": "1",
+    "AGENTIHOOKS_SWARM_REDIS_URL": "redis://127.0.0.1:6380/0",
+    "AGENTIHOOKS_SWARM_DATABASE_URL": "postgresql://postgres@127.0.0.1:5434/ledger",
+    "SEGMENT_DOWNLOAD_TIMEOUT_MINS": "2",
+    "PULL_RETRY_SECONDS": "60",
+    "SETUPTOOLS_SCM_PRETEND_VERSION_FOR_AGENTIHOOKS": "0.dev${{ github.run_number }}"
+   },
+   "regex": "feature\\-suite / features",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test.yml",
+   ".github/workflows/writer-lock.yml"
+  ],
+  [
+   "writer-lock.yml",
+   ".github/workflows/feature-suite.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest -n 0 https://raw.githubusercontent.com/the-cloud-clockwork/agentihooks/5b48a2e0ebc4b78b9caf5bd0a3e871811964428d/.github/workflows/feature-suite.yml#L87",
+  "",
+  ""
+ ]
+}

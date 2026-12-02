@@ -1,0 +1,18 @@
+{
+ "repo": "zveltio-devs/zveltio",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "Browser smoke",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/playwright.config.ts",
+   "regex": "Browser\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AttitudeFactory/Qualify/75aa9675e666522204c54181de903501a18cd485/.github/workflows/ci.yml#L54 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AttitudeFactory/Qualify/75aa9675e666522204c54181de903501a18cd485/.github/workflows/ci.yml step: uv run pytest -m \"not integration and not db and not slow\" --cov=packages/api/src --cov=packages/shared/src --cov=packages/scraper/src --cov=packages/creative/s"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m \"not integration and not db and not slow\" --cov=packages/api/src --cov=packages/shared/src --cov=packages/scraper/src --cov=packages/creative/src --cov=Qualify --cov-report=xml:coverage.xml --cov-report=term-missing:skip-covered",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m \"not integration and not db and not slow\" --cov=packages/api/src --cov=packages/shared/src --cov=packages/scraper/src --cov=packages/creative/s` in .",
+   "step_env": {},
+   "env": {
+    "QUALIFY_MIGRATION_DSN": "postgresql+psycopg://qualify_owner:ci@localhost:5432/qualify_test",
+    "QUALIFY_APP_DSN": "postgresql+psycopg://qualify_app:app_dev@localhost:5432/qualify_test",
+    "QUALIFY_ADMIN_DSN": "postgresql+psycopg://qualify_admin:admin_dev@localhost:5432/qualify_test",
+    "QUALIFY_CREDENTIAL_DSN": "postgresql+psycopg://qualify_credential:credential_dev@localhost:5432/qualify_test",
+    "QUALIFY_WEBHOOK_DSN": "postgresql+psycopg://qualify_webhook:webhook_dev@localhost:5432/qualify_test",
+    "QUALIFY_WEBHOOK_WORKER_DSN": "postgresql+psycopg://qualify_webhook_worker:webhook_worker_dev@localhost:5432/qualify_test",
+    "QUALIFY_CREATIVE_WORKER_DSN": "postgresql+psycopg://qualify_creative_worker:creative_worker_dev@localhost:5432/qualify_test",
+    "QUALIFY_REDIS_URL": "redis://localhost:6379/15",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "REFLEX_TELEMETRY_ENABLED": "false",
+    "PYTHONPATH": "packages/models/src",
+    "GH_TOKEN": "${{ github.token }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AttitudeFactory/Qualify/75aa9675e666522204c54181de903501a18cd485/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/AttitudeFactory/Qualify/75aa9675e666522204c54181de903501a18cd485/pyproject.toml",
+  "config without -n"
+ ]
+}

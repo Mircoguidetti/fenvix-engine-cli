@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/digitalutsc/arks-service/62439ea598f8d989b92e95748a8633b9fc4b072d/.github/workflows/ci.yml#L31 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/digitalutsc/arks-service/62439ea598f8d989b92e95748a8633b9fc4b072d/.github/workflows/ci.yml#L78 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ matrix.engine == 'postgres' && 'postgres://ark:ark@127.0.0.1:5432/ark' || 'mysql://root:root@127.0.0.1:3306/ark' }}"
+   },
+   "env": {
+    "DATABASE_URL": "${{ matrix.engine == 'postgres' && 'postgres://ark:ark@127.0.0.1:5432/ark' || 'mysql://root:root@127.0.0.1:3306/ark' }}"
+   },
+   "regex": "test \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "engine": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/digitalutsc/arks-service/62439ea598f8d989b92e95748a8633b9fc4b072d/.github/workflows/ci.yml#L78",
+  "https://raw.githubusercontent.com/digitalutsc/arks-service/62439ea598f8d989b92e95748a8633b9fc4b072d/pyproject.toml",
+  "config without -n"
+ ]
+}

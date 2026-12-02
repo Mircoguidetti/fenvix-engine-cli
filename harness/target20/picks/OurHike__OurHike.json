@@ -1,0 +1,72 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OurHike/OurHike/677fbe53c5294f5f097b58ff1f7b14783bb1eec7/.github/workflows/backend-tests.yml#L69 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OurHike/OurHike/677fbe53c5294f5f097b58ff1f7b14783bb1eec7/.github/workflows/backend-tests.yml#L226 step: python -m pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://ourhike:ourhike@localhost:5432/ourhike_test",
+    "POOLER_DATABASE_URL": "postgresql+psycopg://ourhike:ourhike@127.0.0.1:6432/ourhike_test",
+    "PATHS": "${{ inputs.paths }}",
+    "OURHIKE_BACKUP_TEST_ADMIN_URL": "postgresql://backup_tests:backup@localhost:5433/postgres",
+    "OURHIKE_BACKUP_TEST_PG_IMAGE": "postgres:17"
+   },
+   "regex": "pytest\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pipeline-tests.yml",
+   ".github/workflows/pipeline-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OurHike/OurHike/677fbe53c5294f5f097b58ff1f7b14783bb1eec7/.github/workflows/backend-tests.yml#L226",
+  "https://raw.githubusercontent.com/OurHike/OurHike/677fbe53c5294f5f097b58ff1f7b14783bb1eec7/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

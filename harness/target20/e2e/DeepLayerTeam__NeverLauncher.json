@@ -1,0 +1,179 @@
+{
+ "repo": "DeepLayerTeam/NeverLauncher",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "component-e2e",
+   "name": "component-e2e",
+   "file": ".github/workflows/certification.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/certification.yml",
+   "regex": "component\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "production-e2e",
+   "name": "PostgreSQL, Redis \u0438 \u0440\u0435\u0430\u043b\u044c\u043d\u0430\u044f \u0441\u043a\u0432\u043e\u0437\u043d\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043a\u043b\u0438\u0435\u043d\u0442\u0430 Minecraft",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/ci.yml",
+   "regex": "PostgreSQL,\\ Redis\\ \u0438\\ \u0440\u0435\u0430\u043b\u044c\u043d\u0430\u044f\\ \u0441\u043a\u0432\u043e\u0437\u043d\u0430\u044f\\ \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430\\ \u043a\u043b\u0438\u0435\u043d\u0442\u0430\\ Minecraft( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "minimal-live-e2e-0378",
+   "name": "\u041e\u0411\u042f\u0417\u0410\u0422\u0415\u041b\u042c\u041d\u041e: \u0440\u0435\u0430\u043b\u044c\u043d\u044b\u0439 \u043f\u0440\u043e\u0446\u0435\u0441\u0441 SQLite, \u0441\u0431\u043e\u0439 \u0438 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 (\u0442\u0435\u043a\u0443\u0449\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/ci.yml",
+   "regex": "\u041e\u0411\u042f\u0417\u0410\u0422\u0415\u041b\u042c\u041d\u041e:\\ \u0440\u0435\u0430\u043b\u044c\u043d\u044b\u0439\\ \u043f\u0440\u043e\u0446\u0435\u0441\u0441\\ SQLite,\\ \u0441\u0431\u043e\u0439\\ \u0438\\ \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435\\ \\(\u0442\u0435\u043a\u0443\u0449\u0430\u044f\\ \u0432\u0435\u0440\u0441\u0438\u044f\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "compatibility-e2e",
+   "name": "${{ matrix.loader }} ${{ matrix.minecraft }} \u00b7 ${{ matrix.os }}/${{ matrix.arch }}",
+   "file": ".github/workflows/compatibility.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/compatibility.yml",
+   "regex": ".*?\\ .*?\\ \u00b7\\ .*?/.*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "compatibility-e2e-b",
+   "name": "\u0427\u0430\u0441\u0442\u044c \u0411 \u00b7 ${{ matrix.loader }} ${{ matrix.minecraft }} \u00b7 ${{ matrix.os }}/${{ matrix.arch }}",
+   "file": ".github/workflows/compatibility.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/compatibility.yml",
+   "regex": "\u0427\u0430\u0441\u0442\u044c\\ \u0411\\ \u00b7\\ .*?\\ .*?\\ \u00b7\\ .*?/.*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "ga-e2e",
+   "name": "ga-e2e",
+   "file": ".github/workflows/extensions-ga.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/extensions-ga.yml",
+   "regex": "ga\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "cross-platform-e2e",
+   "name": "cross-platform-e2e",
+   "file": ".github/workflows/extensions-trust-recovery.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/extensions-trust-recovery.yml",
+   "regex": "cross\\-platform\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "revoke-e2e",
+   "name": "revoke-e2e",
+   "file": ".github/workflows/global-session-revocation.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/global-session-revocation.yml",
+   "regex": "revoke\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "isolated-gravit-e2e",
+   "name": "isolated-gravit-e2e",
+   "file": ".github/workflows/gravit-migration-ga.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": [
+    "self-hosted",
+    "linux",
+    "x64",
+    "migration-ga-isolated"
+   ],
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/gravit-migration-ga.yml",
+   "regex": "isolated\\-gravit\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "postgres-security-e2e",
+   "name": "postgres-security-e2e",
+   "file": ".github/workflows/gravit-security-migration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/gravit-security-migration.yml",
+   "regex": "postgres\\-security\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "backend-e2e",
+   "name": "backend-e2e",
+   "file": ".github/workflows/hwid-risk-recovery.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/hwid-risk-recovery.yml",
+   "regex": "backend\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "java-process-e2e",
+   "name": "java-process-e2e",
+   "file": ".github/workflows/java-sdk-core.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/java-sdk-core.yml",
+   "regex": "java\\-process\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "java-two-process-e2e",
+   "name": "java-two-process-e2e",
+   "file": ".github/workflows/java-sdk-runtime.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/java-sdk-runtime.yml",
+   "regex": "java\\-two\\-process\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "runtime-e2e-gate",
+   "name": "runtime-e2e-gate",
+   "file": ".github/workflows/runtime-e2e-certification.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/runtime-e2e-certification.yml",
+   "regex": "runtime\\-e2e\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

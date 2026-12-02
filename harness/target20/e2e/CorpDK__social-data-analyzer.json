@@ -1,0 +1,18 @@
+{
+ "repo": "CorpDK/social-data-analyzer",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

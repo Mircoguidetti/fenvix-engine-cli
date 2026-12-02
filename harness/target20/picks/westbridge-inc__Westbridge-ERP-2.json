@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/westbridge-inc/Westbridge-ERP-2/71a5ff3913023cdb754df39c103beb8b99c81dc4/.github/workflows/ci.yml#L96 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/westbridge-inc/Westbridge-ERP-2/71a5ff3913023cdb754df39c103beb8b99c81dc4/.github/workflows/ci.yml#L172 step: npx vitest run --config vitest.integration.config.ts src/__tests__/integration/database.integration.test.ts src/__tests__/integration/api-contract.integration.t"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.integration.config.ts src/__tests__/integration/database.integration.test.ts src/__tests__/integration/api-contract.integration.test.ts --reporter=verbose",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.integration.config.ts src/__tests__/integration/database.integration.test.ts src/__tests__/integration/api-contract.integration.t` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/westbridge_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/westbridge_test",
+    "MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/westbridge_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_RLS_DATABASE_URL": "postgresql://westbridge_app:ci-rls-password-not-for-production@localhost:5432/westbridge_test?schema=public",
+    "TEST_MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/westbridge_test",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "westbridge_test",
+    "WESTBRIDGE_APP_PASSWORD": "ci-rls-password-not-for-production"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "deploy.yml",
+   ".github/workflows/deploy.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/westbridge-inc/Westbridge-ERP-2/71a5ff3913023cdb754df39c103beb8b99c81dc4/.github/workflows/ci.yml#L172",
+  "https://raw.githubusercontent.com/westbridge-inc/Westbridge-ERP-2/71a5ff3913023cdb754df39c103beb8b99c81dc4/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

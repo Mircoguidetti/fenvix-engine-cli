@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/A-Liminal-Company/more-eyes/84644a525995af25c88fb6d278d37c1e6223cb3e/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/A-Liminal-Company/more-eyes/84644a525995af25c88fb6d278d37c1e6223cb3e/.github/workflows/ci.yml#L55 step: npm test",
+     "https://raw.githubusercontent.com/A-Liminal-Company/more-eyes/84644a525995af25c88fb6d278d37c1e6223cb3e/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/code_review_test"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/A-Liminal-Company/more-eyes/84644a525995af25c88fb6d278d37c1e6223cb3e/package.json#L13",
+  "https://raw.githubusercontent.com/A-Liminal-Company/more-eyes/84644a525995af25c88fb6d278d37c1e6223cb3e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

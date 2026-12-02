@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Shared\\ stores"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shared-stores",
+   "name": "Shared stores",
+   "postgres": "https://raw.githubusercontent.com/overnightworks/hopin/bc8739cda160ec7cfa44591c0f22f34ae2bded68/.github/workflows/ci.yml#L98 services.postgres.image postgres:17.11-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/overnightworks/hopin/bc8739cda160ec7cfa44591c0f22f34ae2bded68/.github/workflows/ci.yml#L136 step: pytest -n auto -m \"shared_stores and not live\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -n auto -m \"shared_stores and not live\"",
+   "library": null,
+   "app_test": "test target: `pytest -n auto -m \"shared_stores and not live\"` in .",
+   "step_env": {
+    "HOPIN_TEST_REDIS_URL": "redis://localhost:6379",
+    "HOPIN_TEST_POSTGRES_URL": "postgresql://postgres:${{ github.run_id }}@localhost:5432/postgres",
+    "COVERAGE_FILE": ".coverage.shared-stores"
+   },
+   "env": {
+    "HOPIN_TEST_REDIS_URL": "redis://localhost:6379",
+    "HOPIN_TEST_POSTGRES_URL": "postgresql://postgres:${{ github.run_id }}@localhost:5432/postgres",
+    "COVERAGE_FILE": ".coverage.shared-stores"
+   },
+   "regex": "Shared\\ stores",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/overnightworks/hopin/bc8739cda160ec7cfa44591c0f22f34ae2bded68/.github/workflows/ci.yml#L136",
+  "",
+  ""
+ ]
+}

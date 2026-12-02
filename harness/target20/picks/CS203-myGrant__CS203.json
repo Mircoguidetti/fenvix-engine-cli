@@ -1,0 +1,67 @@
+{
+ "workflow_file": "pr-test.yml",
+ "workflow_path": ".github/workflows/pr-test.yml",
+ "test_workflow_file": ".github/workflows/pr-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Maven\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Maven tests",
+   "postgres": "https://raw.githubusercontent.com/CS203-myGrant/CS203/21da675ae7ac89661a54158fe9eb5ac95fb5aeb6/.github/workflows/pr-test.yml#L17 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CS203-myGrant/CS203/21da675ae7ac89661a54158fe9eb5ac95fb5aeb6/.github/workflows/pr-test.yml#L85 step: node --test src/test/js/*.test.cjs"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "node --test src/test/js/*.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test src/test/js/*.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "jdbc:postgresql://localhost:5432/policy_impact",
+    "DATABASE_USERNAME": "policy_user",
+    "DATABASE_PASSWORD": "policy_password",
+    "JWT_SECRET": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "OPENAI_API_KEY": "ci-not-configured",
+    "OPENAI_BASE_URL": "http://127.0.0.1:9",
+    "ANTHROPIC_API_KEY": "ci-not-configured",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:9",
+    "RESEND_API_KEY": "",
+    "WORKOS_API_KEY": ""
+   },
+   "regex": "Maven\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CS203-myGrant/CS203/21da675ae7ac89661a54158fe9eb5ac95fb5aeb6/.github/workflows/pr-test.yml#L85",
+  "",
+  ""
+ ]
+}

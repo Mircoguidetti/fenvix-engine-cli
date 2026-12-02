@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AurorixAI/diagnostics-service/9cab8218e5510eb4881bec3b6995a703702d2e8c/.github/workflows/deploy.yml#L78 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AurorixAI/diagnostics-service/9cab8218e5510eb4881bec3b6995a703702d2e8c/.github/workflows/deploy.yml#L114 step: pytest tests/ -q --tb=short"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest tests/ -q --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -q --tb=short` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "DATABASE_URL": "postgresql+psycopg2://algo:ci-tests-only@localhost:5432/a2_diagnostic",
+    "A2_TEST_DATABASE_URL": "postgresql+psycopg2://algo:ci-tests-only@localhost:5432/a2_diagnostic",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "INTERNAL_SERVICE_TOKEN": "ci-tests-only-internal-token",
+    "GEMINI_API_KEY": "",
+    "AZURE_DEEPSEEK_API_KEY": ""
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AurorixAI/diagnostics-service/9cab8218e5510eb4881bec3b6995a703702d2e8c/.github/workflows/deploy.yml#L114",
+  "",
+  ""
+ ]
+}

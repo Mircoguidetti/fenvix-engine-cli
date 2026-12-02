@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/.github/workflows/ci.yml#L42 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/.github/workflows/ci.yml#L82 step: npm run test:unit",
+     "https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/package.json#L129 test:unit: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/.github/workflows/ci.yml#L73 step `Wait for Mailpit`: timeout 60 sh -c 'until curl -sf http://localhost:58025/api/v1/info; do sleep 1; done'",
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {
+    "MAILPIT_URL": "http://localhost:58025",
+    "MAILPIT_SMTP": "localhost:51025",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:55442/ctf_unit",
+    "WIREMOCK_URL": "http://localhost:58445"
+   },
+   "env": {
+    "REDIS_URL": "redis://localhost:56391",
+    "MAILPIT_URL": "http://localhost:58025",
+    "MAILPIT_SMTP": "localhost:51025",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:55442/ctf_unit",
+    "WIREMOCK_URL": "http://localhost:58445",
+    "VALKEY_URL": "redis://localhost:56393"
+   },
+   "regex": "unit\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/package.json#L129",
+  "https://raw.githubusercontent.com/bearingsoftware/component-test-framework/75d4b3cccbe61e8d37550f8ae13e71d0d2973dae/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

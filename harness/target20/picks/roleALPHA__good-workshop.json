@@ -1,0 +1,100 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Schema\\ \\&\\ Tenant\\ Isolation",
+  "Cloud\\ tenancy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "Schema & Tenant Isolation",
+   "postgres": "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/.github/workflows/ci.yml#L195 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/.github/workflows/ci.yml#L243 step: pnpm test:db",
+     "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/package.json#L35 test:db: vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {
+    "GW_APP_URL": "http://localhost:3000"
+   },
+   "env": {
+    "ADMIN_DATABASE_URL": "postgres://postgres@127.0.0.1:5433/goodworkshop",
+    "MIGRATION_DATABASE_URL": "postgres://gw_owner@127.0.0.1:5433/goodworkshop",
+    "DATABASE_URL": "postgres://gw_app@127.0.0.1:5433/goodworkshop",
+    "OPS_DATABASE_URL": "postgres://gw_ops@127.0.0.1:5433/goodworkshop",
+    "GW_APP_URL": "http://localhost:3000"
+   },
+   "regex": "Schema\\ \\&\\ Tenant\\ Isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "cloud",
+   "name": "Cloud tenancy",
+   "postgres": "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/.github/workflows/ci.yml#L195 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/.github/workflows/ci.yml#L307 step: pnpm test:db:cloud",
+     "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/package.json#L36 test:db:cloud: vitest run --config vitest.cloud.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db:cloud",
+   "library": null,
+   "app_test": "test target: `pnpm test:db:cloud` in .",
+   "step_env": {},
+   "env": {
+    "ADMIN_DATABASE_URL": "postgres://postgres@127.0.0.1:5433/goodworkshop",
+    "MIGRATION_DATABASE_URL": "postgres://gw_owner@127.0.0.1:5433/goodworkshop",
+    "DATABASE_URL": "postgres://gw_app@127.0.0.1:5433/goodworkshop",
+    "OPS_DATABASE_URL": "postgres://gw_ops@127.0.0.1:5433/goodworkshop",
+    "GW_EDITION": "cloud",
+    "GW_BILLING_ADAPTERS": "./private-adapters/index.ts"
+   },
+   "regex": "Cloud\\ tenancy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/vitest.db.config.ts#L35",
+  "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/vitest.db.config.ts#L35",
+  ""
+ ]
+}

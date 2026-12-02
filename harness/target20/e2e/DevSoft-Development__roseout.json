@@ -1,0 +1,30 @@
+{
+ "repo": "DevSoft-Development/roseout",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "verify",
+   "name": "verify",
+   "file": ".github/workflows/production-browser-verification.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/playwright.config.ts",
+   "regex": "verify( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Required browser smoke tests",
+   "file": ".github/workflows/production-ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/playwright.config.ts",
+   "regex": "Required\\ browser\\ smoke\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck & Test",
+   "postgres": "https://raw.githubusercontent.com/suzuran-workshop/homura/3d497ea4d61a370dfc571289b4d66f4f38f0d795/.github/workflows/test.yml#L15 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/suzuran-workshop/homura/3d497ea4d61a370dfc571289b4d66f4f38f0d795/.github/workflows/test.yml#L84 step: pnpm test",
+     "https://raw.githubusercontent.com/suzuran-workshop/homura/3d497ea4d61a370dfc571289b4d66f4f38f0d795/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PG_TEST_URL": "postgresql://homura:homura@localhost:5432/homura_test",
+    "S3_TEST_ENDPOINT": "http://localhost:9000",
+    "S3_TEST_ACCESS_KEY": "minioadmin",
+    "S3_TEST_SECRET_KEY": "minioadmin"
+   },
+   "regex": "Typecheck\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/suzuran-workshop/homura/3d497ea4d61a370dfc571289b4d66f4f38f0d795/package.json#L14",
+  "https://raw.githubusercontent.com/suzuran-workshop/homura/3d497ea4d61a370dfc571289b4d66f4f38f0d795/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

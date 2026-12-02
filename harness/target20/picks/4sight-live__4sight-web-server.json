@@ -1,0 +1,52 @@
+{
+ "workflow_file": "merge-template.yml",
+ "workflow_path": ".github/workflows/merge-template.yml",
+ "test_workflow_file": ".github/workflows/testing-unit.yml",
+ "caller_job": "unit-tests",
+ "test_job_names": [
+  "unit\\-tests / unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/4sight-live/4sight-web-server/5d28994ec94e4cf94b8b0aea20cf27a36d934c0c/.github/workflows/testing-unit.yml#L27 services.postgres.image postgres:latest",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/4sight-live/4sight-web-server/5d28994ec94e4cf94b8b0aea20cf27a36d934c0c/.github/workflows/testing-unit.yml#L77 step: npm run test:unit",
+     "https://raw.githubusercontent.com/4sight-live/4sight-web-server/5d28994ec94e4cf94b8b0aea20cf27a36d934c0c/package.json#L18 test:unit: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "unit\\-tests / unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/4sight-live/4sight-web-server/5d28994ec94e4cf94b8b0aea20cf27a36d934c0c/package.json#L18",
+  "https://raw.githubusercontent.com/4sight-live/4sight-web-server/5d28994ec94e4cf94b8b0aea20cf27a36d934c0c/vite.config.ts",
+  "config without a serial key"
+ ]
+}

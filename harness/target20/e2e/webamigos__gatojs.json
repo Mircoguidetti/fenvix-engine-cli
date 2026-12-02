@@ -1,0 +1,18 @@
+{
+ "repo": "webamigos/gatojs",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test-e2e",
+   "name": "test-e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/webamigos/gatojs/1bc8f2157073da4594e064b4f16f07aa62cf9c10/playwright.config.ts",
+   "regex": "test\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "repo": "cleat-team/cleat",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "setup-wasmtime-e2e",
+   "name": "setup-wasmtime end to end",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cleat-team/cleat/ec0c734a7b1372e33516f4084aac809733d9d164/.github/workflows/ci.yml",
+   "regex": "setup\\-wasmtime\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-cross-language",
+   "name": "Cross-Language WASM E2E shard ${{ matrix.shard }}",
+   "file": ".github/workflows/e2e-cross-language.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/cleat-team/cleat/ec0c734a7b1372e33516f4084aac809733d9d164/.github/workflows/e2e-cross-language.yml",
+   "regex": "Cross\\-Language\\ WASM\\ E2E\\ shard\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "e2e-cross-language-summary",
+   "name": "Cross-Language WASM E2E",
+   "file": ".github/workflows/e2e-cross-language.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cleat-team/cleat/ec0c734a7b1372e33516f4084aac809733d9d164/.github/workflows/e2e-cross-language.yml",
+   "regex": "Cross\\-Language\\ WASM\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

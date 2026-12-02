@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tigerduck-app/tigerduck-backend/1f4a03b2cbfb6845af65c11ec0eea345f5431a75/.github/workflows/ci.yaml#L73 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tigerduck-app/tigerduck-backend/1f4a03b2cbfb6845af65c11ec0eea345f5431a75/.github/workflows/ci.yaml#L114 step: uv run --frozen pytest server/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest server/tests -q",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest server/tests -q` in .",
+   "step_env": {},
+   "env": {
+    "TIGERDUCK_TEST_DATABASE_URL": "postgresql+asyncpg://tigerduck:tigerduck@localhost:5432/tigerduck_test"
+   },
+   "regex": "server\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/tigerduck-app/tigerduck-backend/1f4a03b2cbfb6845af65c11ec0eea345f5431a75/.github/workflows/ci.yaml#L114",
+  "https://raw.githubusercontent.com/tigerduck-app/tigerduck-backend/1f4a03b2cbfb6845af65c11ec0eea345f5431a75/pyproject.toml",
+  "config without -n"
+ ]
+}

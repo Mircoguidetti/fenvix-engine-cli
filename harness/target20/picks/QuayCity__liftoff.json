@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Core,\\ CLI\\ and\\ VS\\ Code\\ extension"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core",
+   "name": "Core, CLI and VS Code extension",
+   "postgres": "https://raw.githubusercontent.com/QuayCity/liftoff/7ec5cf0e11ec2b56f8286d7e1b04ee7cf841fbf7/.github/workflows/test.yml#L29 services.pg.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/QuayCity/liftoff/7ec5cf0e11ec2b56f8286d7e1b04ee7cf841fbf7/.github/workflows/test.yml#L86 step: npm test",
+     "https://raw.githubusercontent.com/QuayCity/liftoff/7ec5cf0e11ec2b56f8286d7e1b04ee7cf841fbf7/packages/liftoff/package.json#L24 test: node --test \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in packages/liftoff",
+   "step_env": {},
+   "env": {
+    "LIFTOFF_TEST_PG": "postgres://postgres:liftoff@localhost:55432",
+    "LIFTOFF_TEST_PGBOUNCER": "postgres://postgres:liftoff@localhost:56432",
+    "LIFTOFF_TEST_MSSQL": "sqlserver://localhost:51433;encrypt=true;trustServerCertificate=true;user=sa;password=Liftoff!2026"
+   },
+   "regex": "Core,\\ CLI\\ and\\ VS\\ Code\\ extension",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/QuayCity/liftoff/7ec5cf0e11ec2b56f8286d7e1b04ee7cf841fbf7/packages/liftoff/package.json#L24",
+  "",
+  ""
+ ]
+}

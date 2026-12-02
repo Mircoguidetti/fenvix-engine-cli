@@ -1,0 +1,80 @@
+{
+ "workflow_file": "api-release.yml",
+ "workflow_path": ".github/workflows/api-release.yml",
+ "test_workflow_file": ".github/workflows/api-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "qualify \\(go\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "qualify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sankaHQ/extensions/fd0e33eed9fc32283d49aac178321c078fdefd9a/.github/workflows/api-release.yml#L51 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sankaHQ/extensions/fd0e33eed9fc32283d49aac178321c078fdefd9a/.github/workflows/api-release.yml step: uv run python -m pytest packages/sanka-extension-python-to-golang/tests/test_golang_cli.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest packages/sanka-extension-python-to-golang/tests/test_golang_cli.py -q",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest packages/sanka-extension-python-to-golang/tests/test_golang_cli.py -q` in .",
+   "step_env": {
+    "SANKA_GO_CLI_TESTS": "1",
+    "SANKA_GO_TESTS": "1",
+    "SANKA_MIGRATE_TEST_POSTGRES_DSN": "postgresql://sanka:sanka@localhost:5432/sanka_go_cli_test"
+   },
+   "env": {
+    "SANKA_API_RELEASE_CLI_VERSION": "0.3.6",
+    "SANKA_GO_CLI_TESTS": "1",
+    "SANKA_GO_TESTS": "1",
+    "SANKA_MIGRATE_TEST_POSTGRES_DSN": "postgresql://sanka:sanka@localhost:5432/sanka_go_cli_test"
+   },
+   "regex": "qualify \\(go\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "target": "go"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "java.yml",
+   ".github/workflows/java.yml"
+  ],
+  [
+   "python-to-golang.yml",
+   ".github/workflows/python-to-golang.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sankaHQ/extensions/fd0e33eed9fc32283d49aac178321c078fdefd9a/.github/workflows/api-release.yml",
+  "https://raw.githubusercontent.com/sankaHQ/extensions/fd0e33eed9fc32283d49aac178321c078fdefd9a/pyproject.toml",
+  "config without -n"
+ ]
+}

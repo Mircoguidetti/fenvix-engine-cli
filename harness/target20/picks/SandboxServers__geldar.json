@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration",
+   "postgres": "https://raw.githubusercontent.com/SandboxServers/geldar/5c1c96ceacaf13496cb15fa7d4c4e909b804e24e/.github/workflows/ci.yml#L327 services.postgres.image pgvector/pgvector:0.8.6-pg16@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SandboxServers/geldar/5c1c96ceacaf13496cb15fa7d4c4e909b804e24e/.github/workflows/ci.yml step: pnpm vitest run threshold/mcp/test/it/pg-stores.it.test.ts threshold/mcp/test/it/sleep-marks-grants.it.test.ts threshold/mcp/test/it/pg-migrate.it.test.ts thres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/SandboxServers/geldar/5c1c96ceacaf13496cb15fa7d4c4e909b804e24e/.github/workflows/ci.yml#L462 step `start the eventsink (it creates GELDAR_EVENTS and its consumer, as in compose)`: node eventsink/src/main.ts > \"$RUNNER_TEMP/eventsink.log\" 2>&1 &",
+   "cmd": "pnpm vitest run threshold/mcp/test/it/pg-stores.it.test.ts threshold/mcp/test/it/sleep-marks-grants.it.test.ts threshold/mcp/test/it/pg-migrate.it.test.ts threshold/mcp/test/it/scram-login.it.test.ts threshold/mcp/test/it/schema-check.it.test.ts threshold/mcp/test/it/append-only.it.test.ts threshold/mcp/test/it/scratch-pool.it.test.ts tools/mcp-tokens/test/cli.it.test.ts tools/mcp-tokens/test/owner-cap.it.test.ts glass/test/glass.it.test.ts tools/adam-report/test/report.it.test.ts eventsink/test/eventsink.it.test.ts eventsink/test/projection.it.test.ts eventsink/test/audit.it.test.ts eventsink/test/xp.it.test.ts eventsink/test/state.it.test.ts golem/src/mind-link/server.it.test.ts threshold/mcp/test/nats-auth.it.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run threshold/mcp/test/it/pg-stores.it.test.ts threshold/mcp/test/it/sleep-marks-grants.it.test.ts threshold/mcp/test/it/pg-migrate.it.test.ts thres` in .",
+   "step_env": {
+    "GELDAR_IT_ALLOW_SHARED_DB": "1"
+   },
+   "env": {
+    "GELDAR_IT": "1",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "PGPASSWORD": "ci",
+    "GELDAR_NATS_URL": "nats://127.0.0.1:4222",
+    "POSTGRES_PASSWORD_FILE": "compose/secrets/postgres.txt",
+    "GELDAR_IT_ALLOW_SHARED_DB": "1"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SandboxServers/geldar/5c1c96ceacaf13496cb15fa7d4c4e909b804e24e/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/SandboxServers/geldar/5c1c96ceacaf13496cb15fa7d4c4e909b804e24e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

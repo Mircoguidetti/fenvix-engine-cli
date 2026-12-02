@@ -1,0 +1,69 @@
+{
+ "workflow_file": "node.js.yml",
+ "workflow_path": ".github/workflows/node.js.yml",
+ "test_workflow_file": ".github/workflows/node.js.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(24\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/anephenix/job-queue/b7863a56602e58999b101ebe26937c07b1a22043/.github/workflows/node.js.yml#L28 services.postgres.image postgres:latest",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/anephenix/job-queue/b7863a56602e58999b101ebe26937c07b1a22043/.github/workflows/node.js.yml#L57 step: npm run cover",
+     "https://raw.githubusercontent.com/anephenix/job-queue/b7863a56602e58999b101ebe26937c07b1a22043/package.json#L27 cover: npm t",
+     "https://raw.githubusercontent.com/anephenix/job-queue/b7863a56602e58999b101ebe26937c07b1a22043/package.json#L34 test: NODE_ENV=test vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run cover",
+   "library": null,
+   "app_test": "test target: `npm run cover` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test"
+   },
+   "regex": "build \\(24\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/anephenix/job-queue/b7863a56602e58999b101ebe26937c07b1a22043/package.json#L34",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/caselogtech/caselog/339b8521f319883d689d330fa49dd0f0b69013ba/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/caselogtech/caselog/339b8521f319883d689d330fa49dd0f0b69013ba/.github/workflows/ci.yml#L47 step: pnpm test",
+     "https://raw.githubusercontent.com/caselogtech/caselog/339b8521f319883d689d330fa49dd0f0b69013ba/package.json#L37 test: node --test scripts/tests/*.test.mjs && pnpm -r --if-present test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "MIGRATION_DATABASE_URL": "postgresql://caselog:caselog@localhost:5432/caselog?schema=public",
+    "DATABASE_URL": "postgresql://caselog:caselog@localhost:5432/caselog?schema=public&options=-c%20role%3Dcaselog_app"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/caselogtech/caselog/339b8521f319883d689d330fa49dd0f0b69013ba/package.json#L37",
+  "",
+  ""
+ ]
+}

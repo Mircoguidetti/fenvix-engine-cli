@@ -1,0 +1,18 @@
+{
+ "repo": "codesydney/bluehex",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/playwright.config.ts",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

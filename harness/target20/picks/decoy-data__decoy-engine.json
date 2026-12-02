@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pg\\-gate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decoy-data/decoy-engine/aba3db69c0943b7f19e4192e2fc45f07668ccaef/.github/workflows/ci.yml#L462 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decoy-data/decoy-engine/aba3db69c0943b7f19e4192e2fc45f07668ccaef/.github/workflows/ci.yml step: pytest tests/connectors/test_postgres_snapshot.py -m pg_integration --tb=short --junitxml=pg.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/connectors/test_postgres_snapshot.py -m pg_integration --tb=short --junitxml=pg.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/connectors/test_postgres_snapshot.py -m pg_integration --tb=short --junitxml=pg.xml` in .",
+   "step_env": {},
+   "env": {
+    "DECOY_REQUIRE_PG": "1",
+    "DECOY_TEST_PG_DSN": "host=127.0.0.1 port=5432 user=postgres password=pw dbname=postgres",
+    "EXTRAS": "${{ inputs.extras }}",
+    "PYTHON": "${{ inputs.python }}",
+    "BOOTSTRAP": "${{ inputs.bootstrap }}"
+   },
+   "regex": "pg\\-gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/decoy-data/decoy-engine/aba3db69c0943b7f19e4192e2fc45f07668ccaef/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/decoy-data/decoy-engine/aba3db69c0943b7f19e4192e2fc45f07668ccaef/pyproject.toml",
+  "config without -n"
+ ]
+}

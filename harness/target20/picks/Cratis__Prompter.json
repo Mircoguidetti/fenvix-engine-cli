@@ -1,0 +1,61 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "dotnet\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "dotnet-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Cratis/Prompter/2528b987691814168b5a12c07bdccc915bc58b33/.github/workflows/build.yml#L88 services.ledger.image pgvector/pgvector:0.8.7-pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cratis/Prompter/2528b987691814168b5a12c07bdccc915bc58b33/.github/workflows/build.yml#L117 step: node --test Specs/PostgresBackups/offline.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test Specs/PostgresBackups/offline.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test Specs/PostgresBackups/offline.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PROMPTER_LEDGER_TEST_PORT": "5432",
+    "PROMPTER_RETRIEVAL_TEST_PORT": "5432"
+   },
+   "regex": "dotnet\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Cratis/Prompter/2528b987691814168b5a12c07bdccc915bc58b33/.github/workflows/build.yml#L117",
+  "",
+  ""
+ ]
+}

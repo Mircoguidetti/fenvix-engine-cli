@@ -1,0 +1,84 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ pytest\\ \\(database\\ dialects\\ \u2014\\ real\\ Postgres,\\ MySQL,\\ SQL\\ Server\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-pytest-dialects",
+   "name": "Backend pytest (database dialects \u2014 real Postgres, MySQL, SQL Server)",
+   "postgres": "https://raw.githubusercontent.com/revoluzen-io/revoluzen-flow/6f33bd058d97bbb3ab54eabc160b6996e49427a3/.github/workflows/ci.yml#L385 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/revoluzen-io/revoluzen-flow/6f33bd058d97bbb3ab54eabc160b6996e49427a3/.github/workflows/ci.yml step: python -m pytest tests/test_db_sink_merge_dialects.py    tests/integration/test_cdc_postgres.py    tests/test_event_bus_nats.py    -m external -ra --tb=short | "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/test_db_sink_merge_dialects.py    tests/integration/test_cdc_postgres.py    tests/test_event_bus_nats.py    -m external -ra --tb=short | tee pytest-dialects.log",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/test_db_sink_merge_dialects.py    tests/integration/test_cdc_postgres.py    tests/test_event_bus_nats.py    -m external -ra --tb=short | ` in backend",
+   "step_env": {
+    "REVOLUZEN_FLOW_MODE": "dev",
+    "PYTHONPATH": ".",
+    "REVOLUZEN_FLOW_TEST_PG": "postgresql://postgres:flowtest@127.0.0.1:5432/flowtest",
+    "REVOLUZEN_FLOW_TEST_MYSQL": "mysql://root:flowtest@127.0.0.1:3306/flowtest",
+    "REVOLUZEN_FLOW_TEST_MSSQL": "mssql://sa:FlowTest!2026x@127.0.0.1:1433/master",
+    "REVOLUZEN_FLOW_TEST_PG_HOST": "127.0.0.1",
+    "REVOLUZEN_FLOW_TEST_PG_PORT": "5432",
+    "REVOLUZEN_FLOW_TEST_PG_USER": "postgres",
+    "REVOLUZEN_FLOW_TEST_PG_PASS": "flowtest",
+    "REVOLUZEN_FLOW_TEST_PG_DB": "flowtest",
+    "REVOLUZEN_FLOW_NATS_E2E": "1",
+    "REVOLUZEN_FLOW_NATS_SERVERS": "nats://127.0.0.1:4222"
+   },
+   "env": {
+    "PYTHONPATH": ".",
+    "REVOLUZEN_FLOW_TEST_PG": "postgresql://postgres:flowtest@127.0.0.1:5432/flowtest",
+    "REVOLUZEN_FLOW_TEST_MYSQL": "mysql://root:flowtest@127.0.0.1:3306/flowtest",
+    "REVOLUZEN_FLOW_TEST_MSSQL": "mssql://sa:FlowTest!2026x@127.0.0.1:1433/master",
+    "REVOLUZEN_FLOW_MODE": "dev",
+    "REVOLUZEN_FLOW_TEST_PG_HOST": "127.0.0.1",
+    "REVOLUZEN_FLOW_TEST_PG_PORT": "5432",
+    "REVOLUZEN_FLOW_TEST_PG_USER": "postgres",
+    "REVOLUZEN_FLOW_TEST_PG_PASS": "flowtest",
+    "REVOLUZEN_FLOW_TEST_PG_DB": "flowtest",
+    "REVOLUZEN_FLOW_NATS_E2E": "1",
+    "REVOLUZEN_FLOW_NATS_SERVERS": "nats://127.0.0.1:4222"
+   },
+   "regex": "Backend\\ pytest\\ \\(database\\ dialects\\ \u2014\\ real\\ Postgres,\\ MySQL,\\ SQL\\ Server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/revoluzen-io/revoluzen-flow/6f33bd058d97bbb3ab54eabc160b6996e49427a3/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/revoluzen-io/revoluzen-flow/6f33bd058d97bbb3ab54eabc160b6996e49427a3/backend/pytest.ini",
+  "config without -n"
+ ]
+}

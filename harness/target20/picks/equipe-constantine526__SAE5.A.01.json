@@ -1,0 +1,58 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(pytest\\ \\+\\ doc\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (pytest + doc)",
+   "postgres": "https://raw.githubusercontent.com/equipe-constantine526/SAE5.A.01/95e8b5d2b4648bbb1703f912455bbb17cf590d0d/.github/workflows/tests.yml#L19 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/equipe-constantine526/SAE5.A.01/95e8b5d2b4648bbb1703f912455bbb17cf590d0d/.github/workflows/tests.yml#L52 step: pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v",
+   "library": null,
+   "app_test": "test target: `pytest -v` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://rigmatch:rigmatch@localhost:5432/rigmatch"
+   },
+   "regex": "Backend\\ \\(pytest\\ \\+\\ doc\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/equipe-constantine526/SAE5.A.01/95e8b5d2b4648bbb1703f912455bbb17cf590d0d/.github/workflows/tests.yml#L52",
+  "",
+  ""
+ ]
+}

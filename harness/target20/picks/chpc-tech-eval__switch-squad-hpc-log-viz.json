@@ -1,0 +1,58 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/chpc-tech-eval/switch-squad-hpc-log-viz/60b15c6c22cf073108a84289a90db3c82d1c37a4/.github/workflows/tests.yml#L40 services.timescaledb.image timescale/timescaledb@sha256:b56a3f51991df1f79d0c1a0841cad5c5fa8058fdd6a3ee6886394a6d4c174538",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chpc-tech-eval/switch-squad-hpc-log-viz/60b15c6c22cf073108a84289a90db3c82d1c37a4/.github/workflows/tests.yml#L33 step: python -m pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_DSN": "postgresql://postgres:integration-only@localhost:5432/hpc_test"
+   },
+   "regex": "database\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/chpc-tech-eval/switch-squad-hpc-log-viz/60b15c6c22cf073108a84289a90db3c82d1c37a4/.github/workflows/tests.yml#L33",
+  "",
+  ""
+ ]
+}

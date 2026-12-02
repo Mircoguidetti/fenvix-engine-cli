@@ -1,0 +1,52 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/espoon-voltti/nutakortti/b6e1d805eb4640b42851f39589780c499d8af88d/.github/workflows/build.yml#L96 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/espoon-voltti/nutakortti/b6e1d805eb4640b42851f39589780c499d8af88d/.github/workflows/build.yml#L122 step: npm test",
+     "https://raw.githubusercontent.com/espoon-voltti/nutakortti/b6e1d805eb4640b42851f39589780c499d8af88d/backend/package.json#L19 test: NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/espoon-voltti/nutakortti/b6e1d805eb4640b42851f39589780c499d8af88d/backend/package.json#L19",
+  "",
+  ""
+ ]
+}

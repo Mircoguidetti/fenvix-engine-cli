@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\ Postgres\\ \\(migrations,\\ data\\ layer\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Real Postgres (migrations, data layer)",
+   "postgres": "https://raw.githubusercontent.com/agenticghx/neolibrary/0680b4a1a0f37317c4bafaa1c269eb6697f56b84/.github/workflows/ci.yml#L62 services.postgres.image public.ecr.aws/docker/library/postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agenticghx/neolibrary/0680b4a1a0f37317c4bafaa1c269eb6697f56b84/.github/workflows/ci.yml#L80 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/agenticghx/neolibrary/0680b4a1a0f37317c4bafaa1c269eb6697f56b84/package.json#L21 test:postgres: REQUIRE_POSTGRES=1 vitest run lib/db/postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Real\\ Postgres\\ \\(migrations,\\ data\\ layer\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/agenticghx/neolibrary/0680b4a1a0f37317c4bafaa1c269eb6697f56b84/package.json#L21",
+  "https://raw.githubusercontent.com/agenticghx/neolibrary/0680b4a1a0f37317c4bafaa1c269eb6697f56b84/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

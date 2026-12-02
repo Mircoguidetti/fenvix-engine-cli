@@ -1,0 +1,57 @@
+{
+ "workflow_file": "estabilidad.yml",
+ "workflow_path": ".github/workflows/estabilidad.yml",
+ "test_workflow_file": ".github/workflows/estabilidad.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "corrida\\ 1"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "suite",
+   "name": "corrida ${{ matrix.corrida }}",
+   "postgres": "https://raw.githubusercontent.com/DAI2-Modulo-de-rentas-deudas-y-tributos/Modulo-5/d5ce020614f7e835cd5dfb0d217db9eefe13bcc5/.github/workflows/estabilidad.yml#L26 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DAI2-Modulo-de-rentas-deudas-y-tributos/Modulo-5/d5ce020614f7e835cd5dfb0d217db9eefe13bcc5/.github/workflows/estabilidad.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/DAI2-Modulo-de-rentas-deudas-y-tributos/Modulo-5/d5ce020614f7e835cd5dfb0d217db9eefe13bcc5/frontend/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {},
+   "env": {
+    "SPRING_DATASOURCE_URL": "jdbc:postgresql://localhost:5432/rentas",
+    "SPRING_DATASOURCE_USERNAME": "rentas"
+   },
+   "regex": "corrida\\ 1",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "corrida": 1
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DAI2-Modulo-de-rentas-deudas-y-tributos/Modulo-5/d5ce020614f7e835cd5dfb0d217db9eefe13bcc5/frontend/package.json#L10",
+  "https://raw.githubusercontent.com/DAI2-Modulo-de-rentas-deudas-y-tributos/Modulo-5/d5ce020614f7e835cd5dfb0d217db9eefe13bcc5/frontend/vite.config.js",
+  "config without a serial key"
+ ]
+}

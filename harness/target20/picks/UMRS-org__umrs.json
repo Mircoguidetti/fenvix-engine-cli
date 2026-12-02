@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Suite\\ \\(core\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-core",
+   "name": "Suite (${{ matrix.variant }})",
+   "postgres": "https://raw.githubusercontent.com/UMRS-org/umrs/d3b1456b231670454b77cf024d06858e73a47092/.github/workflows/ci.yml#L106 services.postgres.image pgvector/pgvector:pg15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UMRS-org/umrs/d3b1456b231670454b77cf024d06858e73a47092/.github/workflows/ci.yml#L217 step: python -m pytest ${{ matrix.paths }} -n 4 -q -p no:cacheprovider -o asyncio_mode=auto    --ignore=tests/test_rag_pipeline.py -rfEs    --junitxml=\"$RUNNER_TEMP/j"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/UMRS-org/umrs/d3b1456b231670454b77cf024d06858e73a47092/.github/workflows/ci.yml#L160 step `Start SeaweedFS (S3 + IAM, the production backend)`: timeout 90 bash -c \"until curl -sf http://localhost:9000/status; do sleep 2; done\"",
+   "cmd": "python -m pytest ${{ matrix.paths }} -n 4 -q -p no:cacheprovider -o asyncio_mode=auto    --ignore=tests/test_rag_pipeline.py -rfEs    --junitxml=\"$RUNNER_TEMP/junit-${{ matrix.variant }}.xml\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest ${{ matrix.paths }} -n 4 -q -p no:cacheprovider -o asyncio_mode=auto    --ignore=tests/test_rag_pipeline.py -rfEs    --junitxml=\"$RUNNER_TEMP/j` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "test",
+    "POSTGRES_PASSWORD": "test",
+    "POSTGRES_DB": "umrs_test",
+    "S3_BACKEND": "seaweedfs",
+    "S3_ENDPOINT_URL": "http://localhost:9000",
+    "S3_IAM_ENDPOINT_URL": "http://localhost:8111",
+    "S3_ACCESS_KEY": "seaweedadmin",
+    "S3_SECRET_KEY": "seaweedadmin",
+    "UMRS_S3_CONFORMANCE_ENDPOINT": "http://localhost:9000",
+    "UMRS_S3_CONFORMANCE_IAM_ENDPOINT": "http://localhost:8111",
+    "UMRS_S3_CONFORMANCE_ACCESS_KEY": "seaweedadmin",
+    "UMRS_S3_CONFORMANCE_SECRET_KEY": "seaweedadmin",
+    "UMRS_S3_CONFORMANCE_BUCKET": "umrs-files",
+    "UMRS_TEST_DB_URL": "postgresql://test:test@localhost:5432/umrs_test",
+    "UMRS_TEST_S3_ENDPOINT": "http://localhost:9000",
+    "UMRS_TEST_S3_ACCESS_KEY": "seaweedadmin",
+    "UMRS_TEST_S3_SECRET_KEY": "seaweedadmin",
+    "UMRS_PROJECT_STORAGE_IT_S3_URL": "http://seaweedadmin:seaweedadmin@localhost:9000",
+    "UMRS_PROJECT_STORAGE_IT_PG_URI": "postgresql://test:test@localhost:5432/umrs_test"
+   },
+   "regex": "Suite\\ \\(core\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "variant": "core",
+     "paths": "tests/",
+     "allowlist": "tests/allowed_skips.txt"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/UMRS-org/umrs/d3b1456b231670454b77cf024d06858e73a47092/.github/workflows/ci.yml#L217",
+  "",
+  ""
+ ]
+}

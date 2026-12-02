@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ API"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-api",
+   "name": "Test API",
+   "postgres": "https://raw.githubusercontent.com/dhis2/certification-app/4971d4ac919c382a92af12fee6b6d8249b266fd1/.github/workflows/ci.yml#L63 services.postgres.image postgres:18.1",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dhis2/certification-app/4971d4ac919c382a92af12fee6b6d8249b266fd1/.github/workflows/ci.yml#L92 step: npm test -- --ci --coverage --maxWorkers=2",
+     "https://raw.githubusercontent.com/dhis2/certification-app/4971d4ac919c382a92af12fee6b6d8249b266fd1/api/package.json#L15 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci --coverage --maxWorkers=2",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci --coverage --maxWorkers=2` in api",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "test"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "test"
+   },
+   "regex": "Test\\ API",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/dhis2/certification-app/4971d4ac919c382a92af12fee6b6d8249b266fd1/api/package.json#L15",
+  "",
+  ""
+ ]
+}

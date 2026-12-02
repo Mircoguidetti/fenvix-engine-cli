@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/COSC-499-W2026/capstone-project-team-7/bad9f0c2234eb508bf546446578aa2c1ddbc20af/.github/workflows/ci.yml#L14 services.postgres.image mirror.gcr.io/library/postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/COSC-499-W2026/capstone-project-team-7/bad9f0c2234eb508bf546446578aa2c1ddbc20af/.github/workflows/ci.yml#L37 step: pip install pytest httpx pytest-html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest httpx pytest-html",
+   "library": null,
+   "app_test": "test target: `pip install pytest httpx pytest-html` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://lit_test:lit_test_password@localhost:5432/lit_test",
+    "TEST_DATABASE_URL": "postgresql://lit_test:lit_test_password@localhost:5432/lit_test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/COSC-499-W2026/capstone-project-team-7/bad9f0c2234eb508bf546446578aa2c1ddbc20af/.github/workflows/ci.yml#L37",
+  "https://raw.githubusercontent.com/COSC-499-W2026/capstone-project-team-7/bad9f0c2234eb508bf546446578aa2c1ddbc20af/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vitalos-technologies/sobautofix/fcf152e66bf686007b7087287048d643bcd36248/.github/workflows/ci.yml#L54 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vitalos-technologies/sobautofix/fcf152e66bf686007b7087287048d643bcd36248/.github/workflows/ci.yml#L67 step: pnpm exec vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --config vitest.integration.config.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --config vitest.integration.config.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "database\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/vitalos-technologies/sobautofix/fcf152e66bf686007b7087287048d643bcd36248/vitest.integration.config.ts#L8",
+  "https://raw.githubusercontent.com/vitalos-technologies/sobautofix/fcf152e66bf686007b7087287048d643bcd36248/vitest.integration.config.ts#L8",
+  ""
+ ]
+}

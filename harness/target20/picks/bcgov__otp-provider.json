@@ -1,0 +1,62 @@
+{
+ "workflow_file": "otp-provider-tests.yml",
+ "workflow_path": ".github/workflows/otp-provider-tests.yml",
+ "test_workflow_file": ".github/workflows/otp-provider-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "otp\\-provider\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "otp-provider-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bcgov/otp-provider/bc1253c7d7740438b71a40a1d8243e4812eb9082/.github/workflows/otp-provider-tests.yml#L54 step: pg_ctl",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bcgov/otp-provider/bc1253c7d7740438b71a40a1d8243e4812eb9082/.github/workflows/otp-provider-tests.yml#L63 step: yarn test",
+     "https://raw.githubusercontent.com/bcgov/otp-provider/bc1253c7d7740438b71a40a1d8243e4812eb9082/package.json#L13 test: cross-env NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {
+    "PGUSER": "postgres",
+    "CHES_USERNAME": "${{ secrets.CHES_USERNAME }}",
+    "CHES_PASSWORD": "${{ secrets.CHES_PASSWORD }}",
+    "EMAIL_PROVIDER": "ches",
+    "MAIL_FROM": "bcgov.sso@gov.bc.ca"
+   },
+   "regex": "otp\\-provider\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/bcgov/otp-provider/bc1253c7d7740438b71a40a1d8243e4812eb9082/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify",
+   "postgres": "https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/.github/workflows/ci.yml#L30 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/.github/workflows/ci.yml#L85 step: pnpm test --concurrency=1",
+     "https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/apps/web/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test --concurrency=1",
+   "library": null,
+   "app_test": "test target: `pnpm test --concurrency=1` in .",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "GB_TEST_DATABASE_URL": "postgres://genomebrowser:genomebrowser@127.0.0.1:5432/postgres",
+    "GB_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "Verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/apps/web/package.json#L16",
+  "https://raw.githubusercontent.com/weng-lab/genomebrowser/9371208fdb90bdb7889656cc7d66b477cfaa4816/apps/web/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

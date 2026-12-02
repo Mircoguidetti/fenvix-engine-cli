@@ -1,0 +1,64 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "mosaic\\-postgres \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "mosaic-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/datahelix-platform/mosaic/877c487e5859c2d663ff8dab73d51b74c43422d9/.github/workflows/tests.yml#L50 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datahelix-platform/mosaic/877c487e5859c2d663ff8dab73d51b74c43422d9/.github/workflows/tests.yml#L77 step: uv run --no-sync pytest tests/integration -k postgres -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest tests/integration -k postgres -v",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest tests/integration -k postgres -v` in .",
+   "step_env": {
+    "MOSAIC_DATABASE_URL": "postgresql://hippo_test:hippo_test@localhost:5432/hippo_test"
+   },
+   "env": {
+    "MOSAIC_DATABASE_URL": "postgresql://hippo_test:hippo_test@localhost:5432/hippo_test"
+   },
+   "regex": "mosaic\\-postgres \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/datahelix-platform/mosaic/877c487e5859c2d663ff8dab73d51b74c43422d9/.github/workflows/tests.yml#L77",
+  "https://raw.githubusercontent.com/datahelix-platform/mosaic/877c487e5859c2d663ff8dab73d51b74c43422d9/pyproject.toml",
+  "config without -n"
+ ]
+}

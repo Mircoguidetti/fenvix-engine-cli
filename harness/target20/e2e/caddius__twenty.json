@@ -1,0 +1,42 @@
+{
+ "repo": "caddius/twenty",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "create-app-e2e-minimal",
+   "name": "create-app-e2e-minimal",
+   "file": ".github/workflows/ci-create-app-e2e-minimal.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest-4-cores",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-create-app-e2e-minimal.yaml",
+   "regex": "create\\-app\\-e2e\\-minimal( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-test",
+   "name": "e2e-test",
+   "file": ".github/workflows/ci-merge-queue.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest-8-cores",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-merge-queue.yaml",
+   "regex": "e2e\\-test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "sdk-e2e-test",
+   "name": "sdk-e2e-test",
+   "file": ".github/workflows/ci-sdk.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-sdk.yaml",
+   "regex": "sdk\\-e2e\\-test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

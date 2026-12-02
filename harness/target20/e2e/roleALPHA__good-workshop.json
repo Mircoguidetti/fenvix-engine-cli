@@ -1,0 +1,18 @@
+{
+ "repo": "roleALPHA/good-workshop",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (shard ${{ matrix.shard }}/2)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/roleALPHA/good-workshop/25ddff602d5e1db9e0df5d02d4bc5a04651e9cc0/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(shard\\ .*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

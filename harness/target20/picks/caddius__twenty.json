@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci-zapier.yaml",
+ "workflow_path": ".github/workflows/ci-zapier.yaml",
+ "test_workflow_file": ".github/workflows/ci-zapier.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-setup"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-setup",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-zapier.yaml#L32 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-zapier.yaml step: nx affected -t test",
+     "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/packages/create-twenty-app/project.json#L30 nx create-twenty-app:test executor"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-zapier.yaml#L72 step `Server / Start`: npx nx start twenty-server &",
+   "affected": "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/.github/workflows/ci-zapier.yaml#L85 ./.github/actions/nx-affected",
+   "cmd": "nx affected -t test",
+   "library": null,
+   "app_test": "test target: `nx affected -t test` in .",
+   "step_env": {},
+   "env": {
+    "NX_CONFIGURATION": "${{ inputs.configuration }}",
+    "NX_TASKS": "${{ inputs.tasks }}",
+    "NX_PARALLEL": "${{ inputs.parallel }}",
+    "NX_TAG": "${{ inputs.tag }}",
+    "NX_ARGS": "${{ inputs.args }}"
+   },
+   "regex": "server\\-setup",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci-server.yaml job server-integration-test: runner resolved in packages/twenty-sdk/project.json; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/packages/create-twenty-app/project.json#L30",
+  "https://raw.githubusercontent.com/caddius/twenty/8049bb3531a3001ea2002e8c9f6bd5074cd388da/package.json",
+  "config without a serial key"
+ ]
+}

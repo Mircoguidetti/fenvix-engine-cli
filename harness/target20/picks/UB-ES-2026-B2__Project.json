@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UB-ES-2026-B2/Project/b99c1442058f8f56a2399794ad8bd73d9f464da3/.github/workflows/ci.yml#L77 services.db.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UB-ES-2026-B2/Project/b99c1442058f8f56a2399794ad8bd73d9f464da3/.github/workflows/ci.yml#L136 step: pytest --cov=app --cov-report=term --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=app --cov-report=term --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest --cov=app --cov-report=term --cov-report=xml` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "ci",
+    "DATABASE_URL": "postgresql+psycopg://app:app@localhost:5432/app",
+    "MEDIA_BUCKET": "es-b2-media-891377256343",
+    "MEDIA_BASE_URL": "/media",
+    "AWS_REGION": "eu-west-1",
+    "SECRET_KEY": "ci-no-es-secreto",
+    "CORS_ORIGINS": "http://localhost:5173"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UB-ES-2026-B2/Project/b99c1442058f8f56a2399794ad8bd73d9f464da3/.github/workflows/ci.yml#L136",
+  "https://raw.githubusercontent.com/UB-ES-2026-B2/Project/b99c1442058f8f56a2399794ad8bd73d9f464da3/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

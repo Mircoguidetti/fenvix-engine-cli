@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TERAFALK/tikkr/016799b557b6aa0053f59353826a27a43ff2ea43/.github/workflows/ci.yml#L46 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TERAFALK/tikkr/016799b557b6aa0053f59353826a27a43ff2ea43/.github/workflows/ci.yml#L110 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://tikkr:tikkr@localhost:5432/tikkr_test?schema=public",
+    "NODE_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/TERAFALK/tikkr/016799b557b6aa0053f59353826a27a43ff2ea43/vitest.config.ts#L14",
+  "https://raw.githubusercontent.com/TERAFALK/tikkr/016799b557b6aa0053f59353826a27a43ff2ea43/vitest.config.ts#L14",
+  ""
+ ]
+}

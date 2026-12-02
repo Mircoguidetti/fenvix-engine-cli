@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "MCP\\ server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "mcp-server",
+   "name": "MCP server",
+   "postgres": "https://raw.githubusercontent.com/openNTL/ntl/fd895d1e4b5be72458583f0564942d2b49375a94/.github/workflows/ci.yml#L202 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openNTL/ntl/fd895d1e4b5be72458583f0564942d2b49375a94/.github/workflows/ci.yml#L227 step: npm test",
+     "https://raw.githubusercontent.com/openNTL/ntl/fd895d1e4b5be72458583f0564942d2b49375a94/mcp/ntl-postgres-mcp-server/package.json#L24 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in mcp/ntl-postgres-mcp-server",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://ntl:ntl@localhost:5432/ntl"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://ntl:ntl@localhost:5432/ntl"
+   },
+   "regex": "MCP\\ server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/openNTL/ntl/fd895d1e4b5be72458583f0564942d2b49375a94/mcp/ntl-postgres-mcp-server/vitest.config.ts#L29",
+  "https://raw.githubusercontent.com/openNTL/ntl/fd895d1e4b5be72458583f0564942d2b49375a94/mcp/ntl-postgres-mcp-server/vitest.config.ts#L29",
+  ""
+ ]
+}

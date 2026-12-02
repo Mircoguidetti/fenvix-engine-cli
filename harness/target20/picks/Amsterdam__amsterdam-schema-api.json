@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Pytest \\(14\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run Pytest",
+   "postgres": "https://raw.githubusercontent.com/Amsterdam/amsterdam-schema-api/9cc7be6652189a14be8b669f609e4494261afff5/.github/workflows/test.yaml#L33 compose step: docker compose -f \"docker-compose.yml\" up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Amsterdam/amsterdam-schema-api/9cc7be6652189a14be8b669f609e4494261afff5/.github/workflows/test.yaml#L36 step: docker compose exec -T web pytest -v --ds=tests.settings --show-capture=no"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose exec -T web pytest -v --ds=tests.settings --show-capture=no",
+   "library": null,
+   "app_test": "test target: `docker compose exec -T web pytest -v --ds=tests.settings --show-capture=no` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_VERSION": "${{ matrix.postgres-version }}"
+   },
+   "regex": "Run\\ Pytest \\(14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-version": 14
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Amsterdam/amsterdam-schema-api/9cc7be6652189a14be8b669f609e4494261afff5/.github/workflows/test.yaml#L36",
+  "https://raw.githubusercontent.com/Amsterdam/amsterdam-schema-api/9cc7be6652189a14be8b669f609e4494261afff5/pyproject.toml",
+  "config without -n"
+ ]
+}

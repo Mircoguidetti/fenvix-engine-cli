@@ -1,0 +1,66 @@
+{
+ "workflow_file": "cms-ci.yml",
+ "workflow_path": ".github/workflows/cms-ci.yml",
+ "test_workflow_file": ".github/workflows/cms-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Type\\-check,\\ test\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Type-check, test and build",
+   "postgres": "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/.github/workflows/cms-ci.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/.github/workflows/cms-ci.yml#L90 step: pnpm test",
+     "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/cms/package.json#L14 test: vitest run --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in cms",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://payload:payload@localhost:5432/payload",
+    "PAYLOAD_SECRET": "ci-only-secret-not-for-production",
+    "S3_BUCKET": "dummy",
+    "S3_ENDPOINT": "https://example.invalid",
+    "S3_REGION": "dummy",
+    "S3_ACCESS_KEY_ID": "dummy",
+    "S3_SECRET_ACCESS_KEY": "dummy",
+    "AUTHENTIK_ISSUER_URL": "https://example.invalid"
+   },
+   "regex": "Type\\-check,\\ test\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/cms/vitest.config.mts#L10",
+  "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/cms/vitest.config.mts#L10",
+  ""
+ ]
+}

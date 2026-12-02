@@ -1,0 +1,65 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/atomstobits/opengen/9bb9eb8ac37bcb5ed6f461531ae935dac6247f47/.github/workflows/check.yml#L23 services.postgres.image postgres:17-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/atomstobits/opengen/9bb9eb8ac37bcb5ed6f461531ae935dac6247f47/.github/workflows/check.yml#L48 step: npm test -- --no-file-parallelism",
+     "https://raw.githubusercontent.com/atomstobits/opengen/9bb9eb8ac37bcb5ed6f461531ae935dac6247f47/package.json#L22 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/atomstobits/opengen/9bb9eb8ac37bcb5ed6f461531ae935dac6247f47/.github/workflows/check.yml#L99 step `Start local read-only catalog services`: npm run dev:api > /tmp/opengen-api.log 2>&1 &",
+   "cmd": "npm test -- --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `npm test -- --no-file-parallelism` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://opengen:test-only@127.0.0.1:5432/opengen_core_qualification_ci",
+    "TEST_NATIVE_POSTGRES": "1",
+    "EXECUTION_NATIVE_DATABASE_URL": "postgresql://opengen:test-only@127.0.0.1:5432/opengen_test",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "OPENGEN_PUBLIC_URL": "http://127.0.0.1:4320",
+    "OPENGEN_CORE_QUALIFICATION": "1",
+    "OPENGEN_CORE_QUALIFICATION_PG_BIN": "${{ runner.temp }}/opengen-core-pg-tools"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/atomstobits/opengen/9bb9eb8ac37bcb5ed6f461531ae935dac6247f47/package.json#L22",
+  "",
+  ""
+ ]
+}

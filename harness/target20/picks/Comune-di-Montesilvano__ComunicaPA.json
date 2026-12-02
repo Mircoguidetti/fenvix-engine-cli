@@ -1,0 +1,66 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Comune-di-Montesilvano/ComunicaPA/202fa71b4ae7004fc52957c4a7da71af4cc07060/.github/workflows/tests.yml#L226 services.postgres.image ${{ needs.images.outputs.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Comune-di-Montesilvano/ComunicaPA/202fa71b4ae7004fc52957c4a7da71af4cc07060/.github/workflows/tests.yml#L313 step: pnpm --filter backend exec vitest run integration parity global-setup"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter backend exec vitest run integration parity global-setup",
+   "library": null,
+   "app_test": "test target: `pnpm --filter backend exec vitest run integration parity global-setup` in .",
+   "step_env": {
+    "TZ": "UTC"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://comunicapa:comunicapa@localhost:5432/comunicapa_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_DB_MIGRATE": "1",
+    "IMAGES_RESULT": "${{ needs.images.result }}",
+    "TZ": "Europe/Rome"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Comune-di-Montesilvano/ComunicaPA/202fa71b4ae7004fc52957c4a7da71af4cc07060/.github/workflows/tests.yml#L313",
+  "",
+  ""
+ ]
+}

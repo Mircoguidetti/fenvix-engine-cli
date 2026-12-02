@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "live\\ PostgreSQL\\ contracts"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "live PostgreSQL contracts",
+   "postgres": "https://raw.githubusercontent.com/Egzakta-AILab/GluoMem/fe97d254851327bba28ae4e10bf73505c7f281af/.github/workflows/ci.yml#L76 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Egzakta-AILab/GluoMem/fe97d254851327bba28ae4e10bf73505c7f281af/.github/workflows/ci.yml#L95 step: uv run pytest -m postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m postgres",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m postgres` in .",
+   "step_env": {},
+   "env": {
+    "GLUOMEM_TEST_PG_DSN": "postgresql://postgres:pg@127.0.0.1:5432/postgres"
+   },
+   "regex": "live\\ PostgreSQL\\ contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Egzakta-AILab/GluoMem/fe97d254851327bba28ae4e10bf73505c7f281af/.github/workflows/ci.yml#L95",
+  "https://raw.githubusercontent.com/Egzakta-AILab/GluoMem/fe97d254851327bba28ae4e10bf73505c7f281af/pyproject.toml",
+  "config without -n"
+ ]
+}

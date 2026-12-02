@@ -1,0 +1,18 @@
+{
+ "repo": "cdc-platform-org/cdc-platform",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/qa-nightly.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/.github/workflows/qa-nightly.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

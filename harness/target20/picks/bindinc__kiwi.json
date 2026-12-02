@@ -1,0 +1,53 @@
+{
+ "workflow_file": "pr-checks.yaml",
+ "workflow_path": ".github/workflows/pr-checks.yaml",
+ "test_workflow_file": ".github/workflows/pr-checks.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bindinc/kiwi/42ae733573e3c443fb020977a9abbb31b728ad36/.github/workflows/pr-checks.yaml#L13 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bindinc/kiwi/42ae733573e3c443fb020977a9abbb31b728ad36/.github/workflows/pr-checks.yaml#L52 step: node --test tests/codex-hooks/secret-guard.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/codex-hooks/secret-guard.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/codex-hooks/secret-guard.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/bindinc/kiwi/42ae733573e3c443fb020977a9abbb31b728ad36/.github/workflows/pr-checks.yaml#L52",
+  "",
+  ""
+ ]
+}

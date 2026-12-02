@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release-checks.yml",
+ "caller_job": "release-checks",
+ "test_job_names": [
+  "release\\-checks / postgres\\-migration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-migration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dtxSuite/dtxWiki/95fa4145be06ad0d800b2b8ec94f995e74fd26f8/.github/workflows/release-checks.yml#L16 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dtxSuite/dtxWiki/95fa4145be06ad0d800b2b8ec94f995e74fd26f8/.github/workflows/release-checks.yml step: .venv/bin/python -m pytest backend/tests -q -n 4 --dist loadgroup -m \"xdist_group and not release_migration\" --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/python -m pytest backend/tests -q -n 4 --dist loadgroup -m \"xdist_group and not release_migration\" --tb=short",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pytest backend/tests -q -n 4 --dist loadgroup -m \"xdist_group and not release_migration\" --tb=short` in .",
+   "step_env": {},
+   "env": {
+    "DTXWIKI_POSTGRES_MIGRATION_TEST_DATABASE_URL": "postgresql+pg8000://postgres:postgres@127.0.0.1:5432/dtxwiki_migration",
+    "DTXWIKI_POSTGRES_TEST_DATABASE_URL": "postgresql+pg8000://postgres:postgres@127.0.0.1:5432/dtxwiki_test",
+    "DTXWIKI_POSTGRES_CONCURRENCY_TEST_DATABASE_URL": "postgresql+pg8000://postgres:postgres@127.0.0.1:5432/dtxwiki_concurrency",
+    "DTXWIKI_REQUIRE_POSTGRES_CONCURRENCY": "1"
+   },
+   "regex": "release\\-checks / postgres\\-migration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/dtxSuite/dtxWiki/95fa4145be06ad0d800b2b8ec94f995e74fd26f8/.github/workflows/release-checks.yml",
+  "",
+  ""
+ ]
+}

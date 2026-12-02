@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Handler\\ Coverage\\ \\(in\\-process\\ harness\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "handler-coverage",
+   "name": "Handler Coverage (in-process harness)",
+   "postgres": "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/.github/workflows/ci.yml#L247 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/.github/workflows/ci.yml#L1346 step: cd packages/engine && bun test src/tests/harness/storage-s3.test.ts",
+     "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/package.json#L62 test: turbo run test",
+     "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/packages/client/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/.github/workflows/ci.yml#L1263 step `Start SeaweedFS (best-effort S3 endpoint \u2014 the object store production runs)`: -dir=/tmp/seaweed-data -volume.max=5 -master.volumeSizeLimitMB=64 >/tmp/seaweed.log 2>&1 &",
+   "cmd": "cd packages/engine && bun test src/tests/harness/storage-s3.test.ts",
+   "library": "runner resolved in packages/client/package.json",
+   "app_test": "test target: `cd packages/engine && bun test src/tests/harness/storage-s3.test.ts` in .; library target (runner resolved in packages/client/package.json) counts: the job starts the app backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/zveltio_test",
+    "BETTER_AUTH_SECRET": "ci-test-secret-minimum-32-characters-long",
+    "FIELD_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "NODE_ENV": "test",
+    "ZVELTIO_REGISTRATION_ENABLED": "1",
+    "S3_ENDPOINT": "http://127.0.0.1:8333",
+    "S3_ACCESS_KEY": "zveltiotest",
+    "S3_SECRET_KEY": "zveltiotestsecret",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "zveltio",
+    "S3_PUBLIC_URL": "http://127.0.0.1:8333/zveltio"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/zveltio_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/zveltio_test",
+    "BETTER_AUTH_SECRET": "ci-test-secret-minimum-32-characters-long",
+    "FIELD_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "NODE_ENV": "test",
+    "SLOW_QUERY_THRESHOLD_MS": "0",
+    "ZVELTIO_REGISTRATION_ENABLED": "1",
+    "S3_ENDPOINT": "http://127.0.0.1:8333",
+    "S3_ACCESS_KEY": "zveltiotest",
+    "S3_SECRET_KEY": "zveltiotestsecret",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "zveltio",
+    "S3_PUBLIC_URL": "http://127.0.0.1:8333/zveltio",
+    "HARNESS_VALKEY_URL": "redis://localhost:6379"
+   },
+   "regex": "Handler\\ Coverage\\ \\(in\\-process\\ harness\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci.yml job installed-schema: runner resolved in packages/client/package.json; no step starts the app backend",
+  ".github/workflows/ci.yml job extension-contract: runner resolved in packages/client/package.json; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/packages/client/package.json#L17",
+  "https://raw.githubusercontent.com/zveltio-devs/zveltio/9825b06db88d4db88aecec970a25e17f88338f91/packages/client/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

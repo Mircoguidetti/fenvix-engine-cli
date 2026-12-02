@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Additor/MiaSDR/48caec501557676456604ec68c8ac9aaac846847/.github/workflows/ci.yml#L59 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Additor/MiaSDR/48caec501557676456604ec68c8ac9aaac846847/.github/workflows/ci.yml#L87 step: pnpm test",
+     "https://raw.githubusercontent.com/Additor/MiaSDR/48caec501557676456604ec68c8ac9aaac846847/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/miasdr_test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "DATABASE_SSL": "disable"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Additor/MiaSDR/48caec501557676456604ec68c8ac9aaac846847/vitest.config.mts#L11",
+  "https://raw.githubusercontent.com/Additor/MiaSDR/48caec501557676456604ec68c8ac9aaac846847/vitest.config.mts#L11",
+  ""
+ ]
+}

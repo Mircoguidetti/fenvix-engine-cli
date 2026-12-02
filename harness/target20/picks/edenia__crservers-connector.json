@@ -1,0 +1,54 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/edenia/crservers-connector/d1578f713133983f71261db7b90f065798c1674d/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edenia/crservers-connector/d1578f713133983f71261db7b90f065798c1674d/.github/workflows/ci.yml#L37 step: pnpm test",
+     "https://raw.githubusercontent.com/edenia/crservers-connector/d1578f713133983f71261db7b90f065798c1674d/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/connector"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/edenia/crservers-connector/d1578f713133983f71261db7b90f065798c1674d/package.json#L15",
+  "",
+  ""
+ ]
+}

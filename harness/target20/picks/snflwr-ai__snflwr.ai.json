@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/snflwr-ai/snflwr.ai/7feea47e475909134e92d359fe9e2916fd0cb451/.github/workflows/ci.yml#L197 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/snflwr-ai/snflwr.ai/7feea47e475909134e92d359fe9e2916fd0cb451/.github/workflows/ci.yml step: pytest tests/    -m \"not integration\"    --cov-report=xml    -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/    -m \"not integration\"    --cov-report=xml    -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/    -m \"not integration\"    --cov-report=xml    -v` in .",
+   "step_env": {
+    "REDIS_ENABLED": "true",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "snflwr",
+    "POSTGRES_PASSWORD": "snflwr_test",
+    "POSTGRES_DATABASE": "snflwr_test"
+   },
+   "env": {
+    "REDIS_ENABLED": "true",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "snflwr",
+    "POSTGRES_PASSWORD": "snflwr_test",
+    "POSTGRES_DATABASE": "snflwr_test"
+   },
+   "regex": "Run\\ Tests \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/snflwr-ai/snflwr.ai/7feea47e475909134e92d359fe9e2916fd0cb451/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/snflwr-ai/snflwr.ai/7feea47e475909134e92d359fe9e2916fd0cb451/pytest.ini",
+  "config without -n"
+ ]
+}

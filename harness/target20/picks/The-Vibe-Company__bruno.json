@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "V\u00e9rifications"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verifier",
+   "name": "V\u00e9rifications",
+   "postgres": "https://raw.githubusercontent.com/The-Vibe-Company/bruno/81b624a457479b7b75f58a68e1f4c918b4ed5905/.github/workflows/ci.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-Vibe-Company/bruno/81b624a457479b7b75f58a68e1f4c918b4ed5905/.github/workflows/ci.yml#L67 step: pnpm test",
+     "https://raw.githubusercontent.com/The-Vibe-Company/bruno/81b624a457479b7b75f58a68e1f4c918b4ed5905/web/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in web",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://bruno:bruno@localhost:5432/bruno"
+   },
+   "regex": "V\u00e9rifications",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/The-Vibe-Company/bruno/81b624a457479b7b75f58a68e1f4c918b4ed5905/web/vitest.config.mts#L9",
+  "https://raw.githubusercontent.com/The-Vibe-Company/bruno/81b624a457479b7b75f58a68e1f4c918b4ed5905/web/vitest.config.mts#L9",
+  ""
+ ]
+}

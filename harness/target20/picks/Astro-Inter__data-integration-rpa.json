@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testes",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Astro-Inter/data-integration-rpa/f420eef6035d293bd21d545f8ba5e9bf7bd9f3e5/.github/workflows/ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Astro-Inter/data-integration-rpa/f420eef6035d293bd21d545f8ba5e9bf7bd9f3e5/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/Astro-Inter/data-integration-rpa/f420eef6035d293bd21d545f8ba5e9bf7bd9f3e5/cloudflare/package.json#L9 test: node --experimental-strip-types --test firestore-state.test.ts policy.test.ts domain.test.ts repositories.test.ts postgres-legacy.test.ts firebase-auth.test.ts "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in cloudflare",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql://rpa_test:rpa_test@127.0.0.1:5432/rpa_test"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://rpa_test:rpa_test@127.0.0.1:5432/rpa_test"
+   },
+   "regex": "testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Astro-Inter/data-integration-rpa/f420eef6035d293bd21d545f8ba5e9bf7bd9f3e5/cloudflare/package.json#L9",
+  "",
+  ""
+ ]
+}

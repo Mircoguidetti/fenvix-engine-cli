@@ -1,0 +1,126 @@
+{
+ "workflow_file": "branch-ci.yaml",
+ "workflow_path": ".github/workflows/branch-ci.yaml",
+ "test_workflow_file": ".github/workflows/branch-ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "shorts",
+  "db\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shorts",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/.github/workflows/branch-ci.yaml#L50 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/.github/workflows/branch-ci.yaml#L191 step: NODE_OPTIONS=\"--test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=$RUNNER_TEMP/shorts.xml\" npm run test:sh",
+     "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/package.json#L22 test:shorts: npm run build && node -r ts-node/register/transpile-only -r tsconfig-paths/register --test --test-concurrency=1 \"src/shorts/**/*.test.cjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/.github/workflows/branch-ci.yaml#L167 step `Run Shorts tests`: \"$ipfs\" daemon --offline > \"$RUNNER_TEMP/shorts-ipfs.log\" 2>&1 &",
+   "cmd": "NODE_OPTIONS=\"--test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=$RUNNER_TEMP/shorts.xml\" npm run test:shorts",
+   "library": null,
+   "app_test": "test target: `NODE_OPTIONS=\"--test-reporter=spec --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=$RUNNER_TEMP/shorts.xml\" npm run test:sh` in .",
+   "step_env": {
+    "MINIO_ROOT_USER": "${{ env.SHORTS_TEST_S3_ACCESS_KEY }}",
+    "MINIO_ROOT_PASSWORD": "${{ env.SHORTS_TEST_S3_SECRET_KEY }}",
+    "IPFS_PATH": "${{ runner.temp }}/shorts-ipfs",
+    "MINIO_BROWSER": "off",
+    "MINIO_UPDATE": "off"
+   },
+   "env": {
+    "SHORTS_TEST_REQUIRE_ASSEMBLED": "1",
+    "SHORTS_TEST_COMPILED": "1",
+    "SHORTS_TEST_REDIS_URL": "redis://127.0.0.1:16379/0",
+    "SHORTS_TEST_REDIS_DISPOSABLE": "1",
+    "SHORTS_TEST_SERVICE_REDIS_PORT": "16379",
+    "SHORTS_TEST_KUBO_API": "http://127.0.0.1:15001/api/v0",
+    "SHORTS_TEST_MULTIPART_S3_ENDPOINT": "http://127.0.0.1:19002",
+    "SHORTS_TEST_EDGE_FIXTURE_IMAGE": "postgres:16",
+    "SHORTS_TEST_PG_URL": "postgresql://shorts_qa:local-test-only@127.0.0.1:5432/shorts_quality",
+    "SHORTS_TEST_S3_ENDPOINT": "http://127.0.0.1:19000",
+    "SHORTS_TEST_S3_ACCESS_KEY": "shorts-local-test",
+    "SHORTS_TEST_S3_SECRET_KEY": "shorts-local-test-only-secret",
+    "SHORTS_TEST_MINIO_STS": "1",
+    "CXXFLAGS": "-std=gnu++17",
+    "GOBIN": "${{ runner.temp }}/shorts-tools",
+    "GOTOOLCHAIN": "local",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "768MiB",
+    "GOFLAGS": "-p=2",
+    "CGO_ENABLED": "0",
+    "MINIO_ROOT_USER": "${{ env.SHORTS_TEST_S3_ACCESS_KEY }}",
+    "MINIO_ROOT_PASSWORD": "${{ env.SHORTS_TEST_S3_SECRET_KEY }}",
+    "IPFS_PATH": "${{ runner.temp }}/shorts-ipfs",
+    "MINIO_BROWSER": "off",
+    "MINIO_UPDATE": "off"
+   },
+   "regex": "shorts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "db-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/.github/workflows/branch-ci.yaml#L201 services.postgres.image postgres:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/.github/workflows/branch-ci.yaml#L239 step: npx jest --runInBand --testPathPatterns 'integration\\.spec\\.ts$' --testPathIgnorePatterns social-graph"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --runInBand --testPathPatterns 'integration\\.spec\\.ts$' --testPathIgnorePatterns social-graph",
+   "library": null,
+   "app_test": "test target: `npx jest --runInBand --testPathPatterns 'integration\\.spec\\.ts$' --testPathIgnorePatterns social-graph` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_DATABASE": "api",
+    "CXXFLAGS": "-std=gnu++17",
+    "PROFILE_MEDIA_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/profile_media_test"
+   },
+   "regex": "db\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/superhero-com/superhero-api/776a59f0e9baafe5b08930b9734a36304e57f20f/package.json#L22",
+  "",
+  ""
+ ]
+}

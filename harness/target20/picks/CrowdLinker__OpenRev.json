@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ test\\ \\&\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck, test & build",
+   "postgres": "https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/.github/workflows/ci.yml#L36 step: npm test",
+     "https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/package.json#L27 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/.github/workflows/ci.yml#L42 step `Smoke test the Node server`: DATA_DIR=$RUNNER_TEMP/data GEOIP_AUTO_DOWNLOAD=false PORT=3000 node dist/server/node.js &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://openrev:openrev@localhost:5432/openrev_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://openrev:openrev@localhost:5432/openrev_test",
+    "DATABASE_URL": "postgres://openrev:openrev@localhost:5432/openrev_test"
+   },
+   "regex": "Typecheck,\\ test\\ \\&\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/package.json#L27",
+  "https://raw.githubusercontent.com/CrowdLinker/OpenRev/0b2de19163a16dfe332f9d2701b83a0eec19cedb/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

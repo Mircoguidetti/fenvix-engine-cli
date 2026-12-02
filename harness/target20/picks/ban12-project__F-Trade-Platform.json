@@ -1,0 +1,64 @@
+{
+ "workflow_file": "browser-images.yml",
+ "workflow_path": ".github/workflows/browser-images.yml",
+ "test_workflow_file": ".github/workflows/pr-review.yml",
+ "caller_job": "release-validation",
+ "test_job_names": [
+  "release\\-validation / review"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "review",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ban12-project/F-Trade-Platform/2900650fc3c24653d8c887f64ef9987f6dde4d2e/.github/workflows/pr-review.yml#L29 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ban12-project/F-Trade-Platform/2900650fc3c24653d8c887f64ef9987f6dde4d2e/.github/workflows/pr-review.yml#L56 step: node --import tsx --test scripts/test-browser-fleet.mjs scripts/test-browser-fleet-protocol.ts scripts/test-browser-node.mjs scripts/test-browser-request-queue."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --import tsx --test scripts/test-browser-fleet.mjs scripts/test-browser-fleet-protocol.ts scripts/test-browser-node.mjs scripts/test-browser-request-queue.mjs scripts/test-browser-startup-diagnostics.mjs scripts/test-browser-egress.mjs scripts/test-browser-review-gateway.mjs scripts/test-browser-review-lease.mjs",
+   "library": null,
+   "app_test": "test target: `node --import tsx --test scripts/test-browser-fleet.mjs scripts/test-browser-fleet-protocol.ts scripts/test-browser-node.mjs scripts/test-browser-request-queue.` in .",
+   "step_env": {},
+   "env": {
+    "REVIEW_REVISION": "${{ github.sha }}",
+    "BROWSER_FLEET_TEST_DATABASE_URL": "postgresql://synthetic:synthetic@127.0.0.1:5432/browser_fleet_test"
+   },
+   "regex": "release\\-validation / review",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "browser-node.yml",
+   ".github/workflows/browser-node.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ban12-project/F-Trade-Platform/2900650fc3c24653d8c887f64ef9987f6dde4d2e/.github/workflows/pr-review.yml#L56",
+  "",
+  ""
+ ]
+}

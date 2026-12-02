@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration",
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/.github/workflows/ci.yml#L192 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/.github/workflows/ci.yml#L268 step: yarn test:integration",
+     "https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/package.json#L40 test:integration: jest -c jest.integration.config.ts --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:integration",
+   "library": null,
+   "app_test": "test target: `yarn test:integration` in .",
+   "step_env": {},
+   "env": {
+    "MONGOOSE": "mongodb://reactory:reactorycore@localhost:27017/reactory-integration?authSource=admin",
+    "REACTORY_POSTGRES_HOST": "localhost",
+    "REACTORY_POSTGRES_PORT": "5432",
+    "REACTORY_POSTGRES_USER": "reactory",
+    "REACTORY_POSTGRES_PASSWORD": "reactory",
+    "REACTORY_POSTGRES_DB": "reactory",
+    "API_URI_ROOT": "http://localhost:4000"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/.github/workflows/ci.yml#L192 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/.github/workflows/ci.yml#L349 step: yarn jest src/database/__tests__/migrationGovernance.test.ts --ci --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn jest src/database/__tests__/migrationGovernance.test.ts --ci --forceExit",
+   "library": null,
+   "app_test": "test target: `yarn jest src/database/__tests__/migrationGovernance.test.ts --ci --forceExit` in .",
+   "step_env": {
+    "REACTORY_TEST_POSTGRES_DB": "reactory_governance_test"
+   },
+   "env": {
+    "REACTORY_POSTGRES_HOST": "localhost",
+    "REACTORY_POSTGRES_PORT": "5432",
+    "REACTORY_POSTGRES_USER": "reactory",
+    "REACTORY_POSTGRES_PASSWORD": "reactory",
+    "PGPASSWORD": "reactory",
+    "REACTORY_POSTGRES_DB": "reactory_migrations_check",
+    "REACTORY_TEST_POSTGRES_DB": "reactory_governance_test"
+   },
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/reactorynet/reactory-express-server/b389b871990a386cd382473bf581e4a6f4bd964b/package.json#L40",
+  "",
+  ""
+ ]
+}

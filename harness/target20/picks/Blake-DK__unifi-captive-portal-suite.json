@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Blake-DK/unifi-captive-portal-suite/46b754e8ed1f20f1d0aa826ad8a385d7d2521e28/.github/workflows/ci.yml#L32 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Blake-DK/unifi-captive-portal-suite/46b754e8ed1f20f1d0aa826ad8a385d7d2521e28/.github/workflows/ci.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/Blake-DK/unifi-captive-portal-suite/46b754e8ed1f20f1d0aa826ad8a385d7d2521e28/package.json#L14 test: node --test src/lib/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/portal"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Blake-DK/unifi-captive-portal-suite/46b754e8ed1f20f1d0aa826ad8a385d7d2521e28/package.json#L14",
+  "",
+  ""
+ ]
+}

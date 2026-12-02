@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/suite-tests.yml",
+ "caller_job": "suite",
+ "test_job_names": [
+  "suite / Part\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "part",
+   "name": "Part ${{ matrix.part }}",
+   "postgres": "https://raw.githubusercontent.com/otomata-tech/oto-backend/b47461376473a6a672d68a812500199fd30f0ac3/.github/workflows/suite-tests.yml#L206 step: pg_ctlcluster",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/otomata-tech/oto-backend/b47461376473a6a672d68a812500199fd30f0ac3/.github/workflows/suite-tests.yml#L242 step: pytest -q -n \"$OTO_SUITE_WORKERS\" --dist loadgroup --durations=25 --junitxml=\"$RUNNER_TEMP/junit-shard-$PART/junit-shard-$PART.xml\" \"${FICHIERS[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -n \"$OTO_SUITE_WORKERS\" --dist loadgroup --durations=25 --junitxml=\"$RUNNER_TEMP/junit-shard-$PART/junit-shard-$PART.xml\" \"${FICHIERS[@]}\"",
+   "library": null,
+   "app_test": "test target: `pytest -q -n \"$OTO_SUITE_WORKERS\" --dist loadgroup --durations=25 --junitxml=\"$RUNNER_TEMP/junit-shard-$PART/junit-shard-$PART.xml\" \"${FICHIERS[@]}\"` in .",
+   "step_env": {
+    "PART": "${{ matrix.part }}"
+   },
+   "env": {
+    "EXTRA": "${{ inputs.extra }}",
+    "AU_PLUS_RECENT": "${{ inputs.au-plus-recent }}",
+    "UV_PYTHON_DOWNLOADS": "never",
+    "OTO_FUNCTIONS_ISOLATION": "direct",
+    "CIBLE": "${{ inputs.cible }}",
+    "NOMBRE": "${{ needs.plan.outputs.nombre }}",
+    "PART": "${{ matrix.part }}"
+   },
+   "regex": "suite / Part\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy.yml",
+   ".github/workflows/suite-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/otomata-tech/oto-backend/b47461376473a6a672d68a812500199fd30f0ac3/.github/workflows/suite-tests.yml#L242",
+  "",
+  ""
+ ]
+}

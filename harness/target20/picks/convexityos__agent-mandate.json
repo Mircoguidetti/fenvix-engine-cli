@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/convexityos/agent-mandate/ee1f824b26478d2f02ff6bb4fca8106e74be464a/.github/workflows/ci.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/convexityos/agent-mandate/ee1f824b26478d2f02ff6bb4fca8106e74be464a/.github/workflows/ci.yml#L60 step: npx vitest run --reporter=default --reporter=json --outputFile=vitest-results.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --reporter=default --reporter=json --outputFile=vitest-results.json",
+   "library": null,
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=json --outputFile=vitest-results.json` in .",
+   "step_env": {},
+   "env": {
+    "PG_URL": "postgres://postgres:am@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/convexityos/agent-mandate/ee1f824b26478d2f02ff6bb4fca8106e74be464a/.github/workflows/ci.yml#L60",
+  "https://raw.githubusercontent.com/convexityos/agent-mandate/ee1f824b26478d2f02ff6bb4fca8106e74be464a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

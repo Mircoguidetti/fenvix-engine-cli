@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eventcally/eventcally-ical-importer/15db25bbc55898ce2c13aa78261062789d21504e/.github/workflows/test.yml#L13 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eventcally/eventcally-ical-importer/15db25bbc55898ce2c13aa78261062789d21504e/.github/workflows/test.yml#L49 step: uv run --no-sync pytest --cov=project --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest --cov=project --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest --cov=project --cov-report=term-missing` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://eventcally:pass@localhost/eventcally_ical_importer_tests",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "EVENTCALLY_URL": "http://eventcally.test",
+    "EVENTCALLY_PRIVATE_KEY": "unused"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eventcally/eventcally-ical-importer/15db25bbc55898ce2c13aa78261062789d21504e/.github/workflows/test.yml#L49",
+  "https://raw.githubusercontent.com/eventcally/eventcally-ical-importer/15db25bbc55898ce2c13aa78261062789d21504e/pytest.ini",
+  "config without -n"
+ ]
+}

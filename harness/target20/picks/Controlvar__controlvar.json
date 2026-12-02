@@ -1,0 +1,127 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests\\ \\(shard\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shard",
+   "name": "integration-tests (shard ${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/Controlvar/controlvar/7e73012902b1921749b77894bcaaf6767f1529d9/.github/workflows/integration-tests.yml#L54 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Controlvar/controlvar/7e73012902b1921749b77894bcaaf6767f1529d9/.github/workflows/integration-tests.yml step: python -m pytest backend/tests/integration/ -v    --tb=short    --junit-xml=\"test-results/integration-${{ matrix.shard }}.xml\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest backend/tests/integration/ -v    --tb=short    --junit-xml=\"test-results/integration-${{ matrix.shard }}.xml\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest backend/tests/integration/ -v    --tb=short    --junit-xml=\"test-results/integration-${{ matrix.shard }}.xml\"` in .",
+   "step_env": {
+    "APP_ENV": "test",
+    "TESTING": "true",
+    "POSTGRES_DB": "experimentation_test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_SCHEMA": "test_experimentation",
+    "DATABASE_URI": "postgresql://postgres:postgres@localhost:5432/experimentation_test",
+    "EXPERIMENTLY_REQUIRE_EDITABLE": "1",
+    "EXPERIMENTLY_REQUIRE_REDIS_AUTH": "1",
+    "EXPERIMENTLY_REQUIRE_REDIS": "1",
+    "EXPERIMENTLY_TEST_SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "EXPERIMENTLY_TEST_SHARD_REPORT": "${{ runner.temp }}/shard-integration-${{ matrix.shard }}.json"
+   },
+   "env": {
+    "APP_ENV": "test",
+    "TESTING": "true",
+    "POSTGRES_DB": "experimentation_test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_SCHEMA": "test_experimentation",
+    "DATABASE_URI": "postgresql://postgres:postgres@localhost:5432/experimentation_test",
+    "EXPERIMENTLY_REQUIRE_EDITABLE": "1",
+    "EXPERIMENTLY_REQUIRE_REDIS_AUTH": "1",
+    "EXPERIMENTLY_REQUIRE_REDIS": "1",
+    "EXPERIMENTLY_TEST_SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "EXPERIMENTLY_TEST_SHARD_REPORT": "${{ runner.temp }}/shard-integration-${{ matrix.shard }}.json"
+   },
+   "regex": "integration\\-tests\\ \\(shard\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ground-truth.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "pr-qa-gate.yml",
+   ".github/workflows/pr-qa-gate.yml"
+  ],
+  [
+   "pr-qa-gate.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "fuzz.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "fuzz.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "fuzz.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "nightly-qa.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "nightly-qa.yml",
+   ".github/workflows/_platform.yml"
+  ],
+  [
+   "nightly-qa.yml",
+   ".github/workflows/_platform.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Controlvar/controlvar/7e73012902b1921749b77894bcaaf6767f1529d9/.github/workflows/integration-tests.yml",
+  "",
+  ""
+ ]
+}

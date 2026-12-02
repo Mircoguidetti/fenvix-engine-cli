@@ -1,0 +1,59 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/donkit-ai/agentbox/dcccf393baaff6ee0382e46b610922019f3cfd42/.github/workflows/ci.yml#L26 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/donkit-ai/agentbox/dcccf393baaff6ee0382e46b610922019f3cfd42/.github/workflows/ci.yml#L53 step: uv run pytest -q --tb=short --show-capture=no"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q --tb=short --show-capture=no",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q --tb=short --show-capture=no` in .",
+   "step_env": {
+    "AGENTBOX_TEST_DATABASE_URL": "postgresql+asyncpg://agentbox:agentbox@localhost:5434/agentbox_test",
+    "AGENTBOX_OUTBOUND_SMTP_HOST": "localhost",
+    "AGENTBOX_OUTBOUND_SMTP_PORT": "1025"
+   },
+   "env": {
+    "AGENTBOX_TEST_DATABASE_URL": "postgresql+asyncpg://agentbox:agentbox@localhost:5434/agentbox_test",
+    "AGENTBOX_OUTBOUND_SMTP_HOST": "localhost",
+    "AGENTBOX_OUTBOUND_SMTP_PORT": "1025"
+   },
+   "regex": "verify / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/donkit-ai/agentbox/dcccf393baaff6ee0382e46b610922019f3cfd42/.github/workflows/ci.yml#L53",
+  "https://raw.githubusercontent.com/donkit-ai/agentbox/dcccf393baaff6ee0382e46b610922019f3cfd42/pyproject.toml",
+  "config without -n"
+ ]
+}

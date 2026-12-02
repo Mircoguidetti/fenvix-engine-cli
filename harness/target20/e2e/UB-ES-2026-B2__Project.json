@@ -1,0 +1,18 @@
+{
+ "repo": "UB-ES-2026-B2/Project",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/UB-ES-2026-B2/Project/b99c1442058f8f56a2399794ad8bd73d9f464da3/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ the\\ API"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Test the API",
+   "postgres": "https://raw.githubusercontent.com/blacktagdevs/creative-vision-consultancy/0453f24a838bee9d0be3c35638aec99a489c028a/.github/workflows/ci.yml#L19 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blacktagdevs/creative-vision-consultancy/0453f24a838bee9d0be3c35638aec99a489c028a/.github/workflows/ci.yml#L40 step: npm test",
+     "https://raw.githubusercontent.com/blacktagdevs/creative-vision-consultancy/0453f24a838bee9d0be3c35638aec99a489c028a/backend/package.json#L15 test: NODE_ENV=test DATABASE_URL=\"${TEST_DATABASE_URL:-postgres://localhost:5432/cvc_test}\" ALLOWED_ORIGIN=http://localhost:5173 ADMIN_APP_URL=http://localhost:5173/a"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/cvc_test"
+   },
+   "regex": "Test\\ the\\ API",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/blacktagdevs/creative-vision-consultancy/0453f24a838bee9d0be3c35638aec99a489c028a/backend/package.json#L15",
+  "",
+  ""
+ ]
+}

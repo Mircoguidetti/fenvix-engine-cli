@@ -1,0 +1,59 @@
+{
+ "workflow_file": "pull-request-check.yml",
+ "workflow_path": ".github/workflows/pull-request-check.yml",
+ "test_workflow_file": ".github/workflows/pull-request-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vektorprogrammet/api/1d1e3e8396b1ee4baec83421b1409d86ccd17e4b/.github/workflows/pull-request-check.yml#L47 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vektorprogrammet/api/1d1e3e8396b1ee4baec83421b1409d86ccd17e4b/.github/workflows/pull-request-check.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/vektorprogrammet/api/1d1e3e8396b1ee4baec83421b1409d86ccd17e4b/package.json#L13 test: tsc --noEmit && node --import tsx --test --test-force-exit ./src/test/*.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/vektorprogrammet/api/1d1e3e8396b1ee4baec83421b1409d86ccd17e4b/package.json#L13",
+  "",
+  ""
+ ]
+}

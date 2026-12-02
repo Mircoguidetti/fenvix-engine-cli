@@ -1,0 +1,109 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "WAB\\ Tests\\ \\(Shard\\ .+?/4\\)",
+  "WAB\\ Loader\\ HTML\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-wab",
+   "name": "WAB Tests (Shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/.github/workflows/tests.yml#L96 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/.github/workflows/tests.yml#L153 step: yarn test:ci --shard=${{ matrix.shard }}/4 --testPathIgnorePatterns='loader.spec.ts'",
+     "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/platform/wab/package.json#L43 test:ci: NODE_OPTIONS='--max-old-space-size=8192' jest --maxWorkers=1 --workerIdleMemoryLimit=4096MB --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:ci --shard=${{ matrix.shard }}/4 --testPathIgnorePatterns='loader.spec.ts'",
+   "library": null,
+   "app_test": "test target: `yarn test:ci --shard=${{ matrix.shard }}/4 --testPathIgnorePatterns='loader.spec.ts'` in platform/wab",
+   "step_env": {
+    "CI": "True",
+    "NODE_OPTIONS": "--max-old-space-size=8192"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "CI": "True",
+    "NODE_OPTIONS": "--max-old-space-size=8192"
+   },
+   "regex": "WAB\\ Tests\\ \\(Shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "test-wab-loader",
+   "name": "WAB Loader HTML Tests",
+   "postgres": "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/.github/workflows/tests.yml#L96 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/.github/workflows/tests.yml#L244 step: yarn test:ci --testPathPattern='loader.spec.ts'",
+     "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/platform/wab/package.json#L43 test:ci: NODE_OPTIONS='--max-old-space-size=8192' jest --maxWorkers=1 --workerIdleMemoryLimit=4096MB --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:ci --testPathPattern='loader.spec.ts'",
+   "library": null,
+   "app_test": "test target: `yarn test:ci --testPathPattern='loader.spec.ts'` in platform/wab",
+   "step_env": {
+    "CI": "True",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "HTML_PREVIEW_POOL_SIZE": "1"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "CI": "True",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "HTML_PREVIEW_POOL_SIZE": "1"
+   },
+   "regex": "WAB\\ Loader\\ HTML\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/platform/wab/package.json#L43",
+  "",
+  ""
+ ]
+}

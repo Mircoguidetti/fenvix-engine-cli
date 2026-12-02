@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci-pr-develop.yml",
+ "workflow_path": ".github/workflows/ci-pr-develop.yml",
+ "test_workflow_file": ".github/workflows/ci-pr-develop.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verificar\\-calidad"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar-calidad",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/.github/workflows/ci-pr-develop.yml#L69 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/.github/workflows/ci-pr-develop.yml#L111 step: npm run test:vitest",
+     "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/package.json#L17 test:vitest: npm run test:integration && npm run test:coverage",
+     "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/package.json#L14 test:integration: npm run db:seed:test && vitest run --project integration --fileParallelism=false"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:vitest",
+   "library": null,
+   "app_test": "test target: `npm run test:vitest` in .",
+   "step_env": {
+    "DATABASE_URL": ""
+   },
+   "env": {
+    "DATABASE_URL": "",
+    "DATABASE_URL_TEST": "postgresql://uam:uam_local@localhost:5432/uam_bp25?schema=public",
+    "E2E_OPERADOR_USU": "${{ secrets.E2E_OPERADOR_USU }}",
+    "E2E_OPERADOR_PASS": "${{ secrets.E2E_OPERADOR_PASS }}",
+    "E2E_PRODUCTOR_USU": "${{ secrets.E2E_PRODUCTOR_USU }}",
+    "E2E_PRODUCTOR_PASS": "${{ secrets.E2E_PRODUCTOR_PASS }}",
+    "E2E_ADMINISTRADOR_USU": "${{ secrets.E2E_ADMINISTRADOR_USU }}",
+    "E2E_ADMINISTRADOR_PASS": "${{ secrets.E2E_ADMINISTRADOR_PASS }}",
+    "E2E_INHABILITADO_USU": "${{ secrets.E2E_INHABILITADO_USU }}",
+    "E2E_INHABILITADO_PASS": "${{ secrets.E2E_INHABILITADO_PASS }}"
+   },
+   "regex": "verificar\\-calidad",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci-pr-main.yml",
+   ".github/workflows/ci-pr-main.yml"
+  ],
+  [
+   "ci-cd-release-pipeline.yml",
+   ".github/workflows/ci-cd-release-pipeline.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/package.json#L14",
+  "",
+  ""
+ ]
+}

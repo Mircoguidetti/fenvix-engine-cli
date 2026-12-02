@@ -1,0 +1,64 @@
+{
+ "workflow_file": "build-kubernetes-images.yml",
+ "workflow_path": ".github/workflows/build-kubernetes-images.yml",
+ "test_workflow_file": ".github/workflows/kubernetes-database-checks.yml",
+ "caller_job": "preview-schema-compatibility",
+ "test_job_names": [
+  "Preview\\ schema\\ compatibility\\ \\(PostgreSQL\\ 17/18\\) / PostgreSQL\\ 17\\ and\\ 18"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "preview-schema-compatibility",
+   "name": "PostgreSQL 17 and 18",
+   "postgres": "https://raw.githubusercontent.com/Usernode-Labs/social-vibecoding/1415654a0757e5b14b59f9c778e7461dc479f16e/.github/workflows/kubernetes-database-checks.yml#L23 services.postgres17.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Usernode-Labs/social-vibecoding/1415654a0757e5b14b59f9c778e7461dc479f16e/.github/workflows/kubernetes-database-checks.yml#L83 step: node --test --test-timeout=60000 tests/workflow-event-authority-postgres.test.js tests/turn-publication-postgres.test.js tests/worker-release-workflow-postgres."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-timeout=60000 tests/workflow-event-authority-postgres.test.js tests/turn-publication-postgres.test.js tests/worker-release-workflow-postgres.test.js",
+   "library": null,
+   "app_test": "test target: `node --test --test-timeout=60000 tests/workflow-event-authority-postgres.test.js tests/turn-publication-postgres.test.js tests/worker-release-workflow-postgres.` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres17.ports['5432'] }}/postgres",
+    "TEST_PREVIEW_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres18.ports['5432'] }}/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres17.ports['5432'] }}/postgres",
+    "TEST_PREVIEW_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres18.ports['5432'] }}/postgres",
+    "DATABASE_ROLES_TEST_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres17.ports['5432'] }}/postgres",
+    "DATABASE_ROLES_TEST_PREVIEW_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres18.ports['5432'] }}/postgres"
+   },
+   "regex": "Preview\\ schema\\ compatibility\\ \\(PostgreSQL\\ 17/18\\) / PostgreSQL\\ 17\\ and\\ 18",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "kubernetes-pr-checks.yml",
+   ".github/workflows/kubernetes-database-checks.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Usernode-Labs/social-vibecoding/1415654a0757e5b14b59f9c778e7461dc479f16e/.github/workflows/kubernetes-database-checks.yml#L83",
+  "",
+  ""
+ ]
+}

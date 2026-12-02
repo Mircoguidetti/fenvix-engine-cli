@@ -1,0 +1,18 @@
+{
+ "repo": "cincotree/fireons",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cincotree/fireons/530df72cf42e0123436a5ea71609b640218faa10/.github/workflows/ci.yml",
+   "regex": "E2E\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

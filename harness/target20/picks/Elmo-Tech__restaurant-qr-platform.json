@@ -1,0 +1,81 @@
+{
+ "workflow_file": "onboarding-import-grants-postgres.yml",
+ "workflow_path": ".github/workflows/onboarding-import-grants-postgres.yml",
+ "test_workflow_file": ".github/workflows/onboarding-import-grants-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "onboarding\\-import\\-grants \\(UTC\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "onboarding-import-grants",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Elmo-Tech/restaurant-qr-platform/1693be4f5881b9671df2703a9edae89a4eb9d317/.github/workflows/onboarding-import-grants-postgres.yml#L24 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Elmo-Tech/restaurant-qr-platform/1693be4f5881b9671df2703a9edae89a4eb9d317/.github/workflows/onboarding-import-grants-postgres.yml step: npm exec --workspace=apps/api -- jest --runInBand --runTestsByPath src/config/env.schema.rate-limit.spec.ts src/platform/onboarding/onboarding-details.spec.ts s"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm exec --workspace=apps/api -- jest --runInBand --runTestsByPath src/config/env.schema.rate-limit.spec.ts src/platform/onboarding/onboarding-details.spec.ts src/platform/onboarding/onboarding-import-grant.spec.ts src/platform/onboarding/onboarding-menu-import.spec.ts src/platform/onboarding/onboarding-menu.spec.ts src/platform/onboarding/onboarding-transitions.spec.ts",
+   "library": null,
+   "app_test": "test target: `npm exec --workspace=apps/api -- jest --runInBand --runTestsByPath src/config/env.schema.rate-limit.spec.ts src/platform/onboarding/onboarding-details.spec.ts s` in .",
+   "step_env": {},
+   "env": {
+    "TZ": "UTC",
+    "EXPECTED_POSTGRES_TIMEZONE": "${{ matrix.postgres_timezone }}",
+    "NODE_ENV": "test",
+    "CORS_ORIGIN": "http://localhost:3000",
+    "PLATFORM_ORIGIN": "http://localhost:3001",
+    "DATABASE_URL": "postgresql://restaurant_qr_it:ci_disposable_only@127.0.0.1:5432/restaurant_qr_onboarding_ci_test?schema=public",
+    "TABLE_SESSION_IT_DATABASE_URL": "postgresql://restaurant_qr_it:ci_disposable_only@127.0.0.1:5432/restaurant_qr_onboarding_ci_test?schema=public",
+    "NODE_OPTIONS": "--experimental-vm-modules"
+   },
+   "regex": "onboarding\\-import\\-grants \\(UTC\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres_timezone": "UTC"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "promotions-postgres.yml",
+   ".github/workflows/promotions-postgres.yml"
+  ],
+  [
+   "wayta-combined-integration-qa.yml",
+   ".github/workflows/wayta-combined-integration-qa.yml"
+  ],
+  [
+   "wayta-modifiers-by-size.yml",
+   ".github/workflows/wayta-modifiers-by-size.yml"
+  ],
+  [
+   "a4-demo-cancel-review-qa.yml",
+   ".github/workflows/a4-demo-cancel-review-qa.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Elmo-Tech/restaurant-qr-platform/1693be4f5881b9671df2703a9edae89a4eb9d317/.github/workflows/onboarding-import-grants-postgres.yml",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Active\\ Record\\ PostgreSQL\\ Tests \\(.+?\\)",
+  "Action\\ Cable\\ PostgreSQL\\ Tests",
+  "Trailties\\ PostgreSQL\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-tests",
+   "name": "Active Record PostgreSQL Tests",
+   "postgres": "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L1816 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L1902 step: pnpm vitest run packages/pg"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run packages/pg",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run packages/pg` in .",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails"
+   },
+   "env": {
+    "EXPECTED": "${{ inputs.pnpm-version }}",
+    "STORE_DIR": "${{ inputs.store-dir }}",
+    "DEBS": "${{ steps.probe.outputs.debs }}",
+    "PACKAGES": "${{ steps.probe.outputs.packages }}",
+    "CACHE_HIT": "${{ steps.restore.outputs.cache-hit }}",
+    "AR_SCOPE": "${{ needs.changes.outputs.ar_scope }}",
+    "ARCONN": "postgresql",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails",
+    "PG_TEST_URL": "postgres://rails@localhost:5432/activerecord_unittest",
+    "VITEST_SHARD_DURATIONS": "postgresql",
+    "GITHUB_TOKEN": "${{ github.token }}",
+    "AR_SPLIT": "${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'all' || 'rest' }}"
+   },
+   "regex": "Active\\ Record\\ PostgreSQL\\ Tests \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "actioncable-postgres-tests",
+   "name": "Action Cable PostgreSQL Tests",
+   "postgres": "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L1816 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L2096 step: pnpm vitest run packages/actioncable/test/subscription-adapter/postgresql.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run packages/actioncable/test/subscription-adapter/postgresql.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run packages/actioncable/test/subscription-adapter/postgresql.test.ts` in .",
+   "step_env": {
+    "ARCONN": "postgresql",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails"
+   },
+   "env": {
+    "EXPECTED": "${{ inputs.pnpm-version }}",
+    "STORE_DIR": "${{ inputs.store-dir }}",
+    "ARCONN": "postgresql",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails"
+   },
+   "regex": "Action\\ Cable\\ PostgreSQL\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "trailties-postgres-tests",
+   "name": "Trailties PostgreSQL Tests",
+   "postgres": "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L1816 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L2138 step: pnpm vitest run packages/trailties/test/application/rake/multi-dbs.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run packages/trailties/test/application/rake/multi-dbs.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run packages/trailties/test/application/rake/multi-dbs.test.ts` in .",
+   "step_env": {
+    "ARCONN": "postgresql",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails"
+   },
+   "env": {
+    "EXPECTED": "${{ inputs.pnpm-version }}",
+    "STORE_DIR": "${{ inputs.store-dir }}",
+    "ARCONN": "postgresql",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "rails"
+   },
+   "regex": "Trailties\\ PostgreSQL\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/blazetrailsdev/trails/077074bc92580c4f43715da53568721b1d81bbb6/.github/workflows/ci.yml#L1902",
+  "",
+  ""
+ ]
+}

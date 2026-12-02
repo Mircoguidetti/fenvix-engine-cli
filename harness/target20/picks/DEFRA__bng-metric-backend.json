@@ -1,0 +1,92 @@
+{
+ "workflow_file": "check-pull-request.yml",
+ "workflow_path": ".github/workflows/check-pull-request.yml",
+ "test_workflow_file": ".github/workflows/check-pull-request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "minimal"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration-tests",
+   "name": "${{ matrix.check }}",
+   "postgres": "https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/.github/workflows/check-pull-request.yml#L53 services.postgres.image postgis/postgis:16-3.5@sha256:b33f597940e56d9388447c96214cf1b906f10a1c462149dcb79666b1acf012e7",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/.github/workflows/check-pull-request.yml#L209 step: npm run test:integration:full",
+     "https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/package.json#L44 test:integration:full: npm run test:integration:coverage && npm run test:integration:routes",
+     "https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/package.json#L42 test:integration:coverage: cross-env TZ=UTC vitest run --config vitest.integration.config.js --coverage --coverage.enabled"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:full",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:full` in .",
+   "step_env": {
+    "SKIP_MIGRATIONS": "1",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_USER": "dev",
+    "DB_LOCAL_PASSWORD": "dev",
+    "DB_DATABASE": "bng_metric_backend",
+    "CDP_UPLOADER_URL": "http://127.0.0.1:7337",
+    "S3_ENDPOINT": "http://127.0.0.1:4566",
+    "SERVICE_TEMPLATE_ENABLED": "${{ matrix.service-template }}"
+   },
+   "env": {
+    "BNG_LIQUIBASE_VERSION": "5.0.1",
+    "POSTGRES_JDBC_VERSION": "42.7.8",
+    "CDP_UPLOADER_IMAGE": "defradigital/cdp-uploader:1.16.0@sha256:eb1627b60690ec24d41a17ed82e80c28d009aaaeb19dc179c6a3887da7e6a5bd",
+    "AWS_ACCESS_KEY_ID": "test",
+    "AWS_SECRET_ACCESS_KEY": "test",
+    "AWS_REGION": "eu-west-2",
+    "AWS_DEFAULT_REGION": "eu-west-2",
+    "SKIP_MIGRATIONS": "1",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_USER": "dev",
+    "DB_LOCAL_PASSWORD": "dev",
+    "DB_DATABASE": "bng_metric_backend",
+    "CDP_UPLOADER_URL": "http://127.0.0.1:7337",
+    "S3_ENDPOINT": "http://127.0.0.1:4566",
+    "SERVICE_TEMPLATE_ENABLED": "${{ matrix.service-template }}"
+   },
+   "regex": "Backend\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "check": "Backend Integration Tests",
+     "service-template": "false",
+     "coverage-artifact": "integration-coverage"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/vitest.integration.config.js#L11",
+  "https://raw.githubusercontent.com/DEFRA/bng-metric-backend/508535984c4eb4ae1416187efd1ef9fa332b347f/vitest.integration.config.js#L11",
+  ""
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests",
+  "backend\\-property\\-tests",
+  "test\\-media\\-curation",
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "development_main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L16 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml step: pytest -m \"not property\" --cov=. --cov-report=xml    --cov-report=html --durations=25"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m \"not property\" --cov=. --cov-report=xml    --cov-report=html --durations=25",
+   "library": null,
+   "app_test": "test target: `pytest -m \"not property\" --cov=. --cov-report=xml    --cov-report=html --durations=25` in .",
+   "step_env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "DEBUG": "True"
+   },
+   "env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "DEBUG": "True"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-property-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L16 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L192 step: pytest -m property --durations=25"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m property --durations=25",
+   "library": null,
+   "app_test": "test target: `pytest -m property --durations=25` in .",
+   "step_env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "DEBUG": "True"
+   },
+   "env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "DEBUG": "True"
+   },
+   "regex": "backend\\-property\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-media-curation",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L16 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L258 step: pytest media_curation/tests/ -v --cov=media_curation --cov-report=xml --cov-report=html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest media_curation/tests/ -v --cov=media_curation --cov-report=xml --cov-report=html",
+   "library": null,
+   "app_test": "test target: `pytest media_curation/tests/ -v --cov=media_curation --cov-report=xml --cov-report=html` in .",
+   "step_env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DEBUG": "True"
+   },
+   "env": {
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "DB_NAME": "test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_SSLMODE": "disable",
+    "DB_CHANNEL_BINDING": "disable",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DEBUG": "True"
+   },
+   "regex": "test\\-media\\-curation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L578 compose step: docker compose -f docker-compose.test.yml up (postgres image in ai-brand-automator/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml#L591 step: pytest -c tests/integration/pytest.ini tests/integration/phase1_contracts/ -v --timeout=60"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -c tests/integration/pytest.ini tests/integration/phase1_contracts/ -v --timeout=60",
+   "library": null,
+   "app_test": "test target: `pytest -c tests/integration/pytest.ini tests/integration/phase1_contracts/ -v --timeout=60` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ZorvenAI/Zorven_WS/c825674a9f4ecf82b86ef77cc80eb7ba0dec4fb4/.github/workflows/ci-cd.yml",
+  "",
+  ""
+ ]
+}

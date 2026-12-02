@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-tests",
+   "name": "Postgres tests",
+   "postgres": "https://raw.githubusercontent.com/DeadantCo/answerLoopsdev/ec0cc094b35d51b37e2ae28ff9cd6da7fcf026ef/.github/workflows/ci.yml#L102 services.postgres.image pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DeadantCo/answerLoopsdev/ec0cc094b35d51b37e2ae28ff9cd6da7fcf026ef/.github/workflows/ci.yml#L139 step: pnpm exec vitest run --reporter=default --reporter=json --outputFile=postgres-results.json tests/unit/*.postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --reporter=default --reporter=json --outputFile=postgres-results.json tests/unit/*.postgres.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --reporter=default --reporter=json --outputFile=postgres-results.json tests/unit/*.postgres.test.ts` in .",
+   "step_env": {
+    "TEST_ACTIVITY_DATABASE_URL": "postgres://community:community@localhost:5432/community"
+   },
+   "env": {
+    "TEST_ACTIVITY_DATABASE_URL": "postgres://community:community@localhost:5432/community"
+   },
+   "regex": "Postgres\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DeadantCo/answerLoopsdev/ec0cc094b35d51b37e2ae28ff9cd6da7fcf026ef/.github/workflows/ci.yml#L139",
+  "https://raw.githubusercontent.com/DeadantCo/answerLoopsdev/ec0cc094b35d51b37e2ae28ff9cd6da7fcf026ef/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

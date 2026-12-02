@@ -1,0 +1,60 @@
+{
+ "workflow_file": "finalize-detail-actions-clean.yml",
+ "workflow_path": ".github/workflows/finalize-detail-actions-clean.yml",
+ "test_workflow_file": ".github/workflows/finalize-detail-actions-clean.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "finalize"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "finalize",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/WildflowerSchools/Development-CRM/534fc6a43bc9afbe01c42f10d81a4eddcb19c4fc/.github/workflows/finalize-detail-actions-clean.yml#L24 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WildflowerSchools/Development-CRM/534fc6a43bc9afbe01c42f10d81a4eddcb19c4fc/.github/workflows/finalize-detail-actions-clean.yml#L166 step: pnpm --filter @workspace/api-server exec vitest run \"${existing[@]}\" --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @workspace/api-server exec vitest run \"${existing[@]}\" --reporter=verbose",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @workspace/api-server exec vitest run \"${existing[@]}\" --reporter=verbose` in .",
+   "step_env": {},
+   "env": {
+    "TARGET_BRANCH": "agent/detail-action-lifecycle-final",
+    "SOURCE_BRANCH": "agent/detail-action-lifecycle-v2",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/wildflower_detail_actions_final",
+    "AI_INTEGRATIONS_ANTHROPIC_BASE_URL": "http://127.0.0.1:9",
+    "AI_INTEGRATIONS_ANTHROPIC_API_KEY": "detail-actions-test-key",
+    "CLERK_PUBLISHABLE_KEY": "pk_test_dGVzdC5jbGVyay5hY2NvdW50cy5kZXYk",
+    "GH_TOKEN": "${{ github.token }}",
+    "RESULT": "${{ job.status }}"
+   },
+   "regex": "finalize",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/WildflowerSchools/Development-CRM/534fc6a43bc9afbe01c42f10d81a4eddcb19c4fc/.github/workflows/finalize-detail-actions-clean.yml#L166",
+  "",
+  ""
+ ]
+}

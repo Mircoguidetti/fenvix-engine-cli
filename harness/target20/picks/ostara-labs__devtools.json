@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/python-ci.yml",
+ "caller_job": "python",
+ "test_job_names": [
+  "python / test\\-postgis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgis",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ostara-labs/devtools/6c30b94d9325258fc307754dd2867dcb5e168647/.github/workflows/python-ci.yml#L88 services.postgis.image ${{ inputs.postgis-image }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ostara-labs/devtools/6c30b94d9325258fc307754dd2867dcb5e168647/.github/workflows/python-ci.yml#L71 step: uv run --directory \"$STACK_DIR\" pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --directory \"$STACK_DIR\" pytest",
+   "library": null,
+   "app_test": "test target: `uv run --directory \"$STACK_DIR\" pytest` in .",
+   "step_env": {},
+   "env": {
+    "STACK_DIR": "${{ inputs['stack-dir'] }}",
+    "CI_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres",
+    "CI_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "python / test\\-postgis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ostara-labs/devtools/6c30b94d9325258fc307754dd2867dcb5e168647/.github/workflows/python-ci.yml#L71",
+  "",
+  ""
+ ]
+}

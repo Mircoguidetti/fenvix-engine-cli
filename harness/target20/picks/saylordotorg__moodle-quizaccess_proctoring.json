@@ -1,0 +1,60 @@
+{
+ "workflow_file": "moodle-ci.yml",
+ "workflow_path": ".github/workflows/moodle-ci.yml",
+ "test_workflow_file": ".github/workflows/moodle-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Static\\ checks\\ \\(lint\\ /\\ validate\\ /\\ savepoints\\ /\\ mustache\\ /\\ codechecker\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "static",
+   "name": "Static checks (lint / validate / savepoints / mustache / codechecker)",
+   "postgres": "https://raw.githubusercontent.com/saylordotorg/moodle-quizaccess_proctoring/90fde17274823754b0921ca0984a78e6b8a1c094/.github/workflows/moodle-ci.yml#L22 services.database.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/saylordotorg/moodle-quizaccess_proctoring/90fde17274823754b0921ca0984a78e6b8a1c094/.github/workflows/moodle-ci.yml#L68 step: node --test plugin/tests/js/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test plugin/tests/js/*.test.js",
+   "library": null,
+   "app_test": "test target: `node --test plugin/tests/js/*.test.js` in .",
+   "step_env": {},
+   "env": {
+    "DB": "pgsql",
+    "DB_USER": "postgres",
+    "MOODLE_BRANCH": "MOODLE_405_STABLE"
+   },
+   "regex": "Static\\ checks\\ \\(lint\\ /\\ validate\\ /\\ savepoints\\ /\\ mustache\\ /\\ codechecker\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/saylordotorg/moodle-quizaccess_proctoring/90fde17274823754b0921ca0984a78e6b8a1c094/.github/workflows/moodle-ci.yml#L68",
+  "",
+  ""
+ ]
+}

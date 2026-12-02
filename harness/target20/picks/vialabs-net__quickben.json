@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ adapter\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres adapter tests",
+   "postgres": "https://raw.githubusercontent.com/vialabs-net/quickben/08a3fd3ccceec123219cf37bf9a2556c0801958d/.github/workflows/ci.yml#L115 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vialabs-net/quickben/08a3fd3ccceec123219cf37bf9a2556c0801958d/.github/workflows/ci.yml#L138 step: pnpm turbo run test --filter=@quickben/db-drizzle",
+     "https://raw.githubusercontent.com/vialabs-net/quickben/08a3fd3ccceec123219cf37bf9a2556c0801958d/packages/admin/package.json#L58 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --filter=@quickben/db-drizzle",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --filter=@quickben/db-drizzle` in .",
+   "step_env": {},
+   "env": {
+    "QUICKBEN_TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Postgres\\ adapter\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vialabs-net/quickben/08a3fd3ccceec123219cf37bf9a2556c0801958d/packages/admin/package.json#L58",
+  "https://raw.githubusercontent.com/vialabs-net/quickben/08a3fd3ccceec123219cf37bf9a2556c0801958d/packages/admin/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

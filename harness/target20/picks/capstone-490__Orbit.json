@@ -1,0 +1,74 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": "backend-ci",
+ "test_job_names": [
+  "backend\\-ci / test\\-backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/capstone-490/Orbit/c6e4170fc76fa28a184523b4b8323b726297b7eb/.github/workflows/backend.yml#L53 services.postgres.image postgres:18.6-alpine3.24",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/capstone-490/Orbit/c6e4170fc76fa28a184523b4b8323b726297b7eb/.github/workflows/backend.yml#L106 step: uv run --locked --no-build pytest --cov=. --cov-report=xml:coverage.xml --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked --no-build pytest --cov=. --cov-report=xml:coverage.xml --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `uv run --locked --no-build pytest --cov=. --cov-report=xml:coverage.xml --cov-report=term-missing` in backend",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DB_NAME": "orbit_db",
+    "DB_USER": "${{ secrets.APP_DB_USER }}",
+    "DB_PASSWORD": "${{ secrets.APP_DB_PASSWORD }}",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "POSTGRES_USER": "${{ secrets.POSTGRES_USER }}",
+    "POSTGRES_PASSWORD": "${{ secrets.POSTGRES_PASSWORD }}",
+    "ORBIT_ANONYMIZATION_SECRET": "ci-only-anonymization-secret-for-tests",
+    "ORBIT_AUTH_SECRET": "ci-only-auth-secret-for-tests-2026",
+    "COOKIE_SECURE": "False",
+    "VITE_API_URL": "/api/v1",
+    "FRONTEND_URL": "http://127.0.0.1:5173",
+    "BACKEND_URL": "http://127.0.0.1:8001",
+    "GOOGLE_TOKEN_ENCRYPTION_KEY": "o-T_6ASAnerX6yN7bnOPjmZBpuXwoXfONcLt1UqEVJM="
+   },
+   "regex": "backend\\-ci / test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/capstone-490/Orbit/c6e4170fc76fa28a184523b4b8323b726297b7eb/.github/workflows/backend.yml#L106",
+  "https://raw.githubusercontent.com/capstone-490/Orbit/c6e4170fc76fa28a184523b4b8323b726297b7eb/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

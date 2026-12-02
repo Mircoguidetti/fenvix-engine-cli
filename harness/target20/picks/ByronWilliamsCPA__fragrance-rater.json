@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL Integration",
+   "postgres": "https://raw.githubusercontent.com/ByronWilliamsCPA/fragrance-rater/2d5809bdc2589c1ab6a5db5983ba2986efceb11f/.github/workflows/ci.yml#L156 services.postgres.image postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ByronWilliamsCPA/fragrance-rater/2d5809bdc2589c1ab6a5db5983ba2986efceb11f/.github/workflows/ci.yml#L324 step: uv run pytest tests/integration -m integration -v --no-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/integration -m integration -v --no-cov",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration -m integration -v --no-cov` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://fragrance_rater:fragrance_rater_ci@localhost:5432/fragrance_rater",
+    "P1_DATABASE_URL": "postgresql+asyncpg://fragrance_rater:fragrance_rater_ci@localhost:5432/fragrance_rater",
+    "PGPASSWORD": "fragrance_rater_ci"
+   },
+   "regex": "PostgreSQL\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ByronWilliamsCPA/fragrance-rater/2d5809bdc2589c1ab6a5db5983ba2986efceb11f/.github/workflows/ci.yml#L324",
+  "https://raw.githubusercontent.com/ByronWilliamsCPA/fragrance-rater/2d5809bdc2589c1ab6a5db5983ba2986efceb11f/pyproject.toml",
+  "config without -n"
+ ]
+}

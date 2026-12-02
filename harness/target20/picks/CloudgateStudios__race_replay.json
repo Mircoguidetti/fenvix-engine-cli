@@ -1,0 +1,58 @@
+{
+ "workflow_file": "validate_pr.yaml",
+ "workflow_path": ".github/workflows/validate_pr.yaml",
+ "test_workflow_file": ".github/workflows/validate_pr.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ Code"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate_code",
+   "name": "Validate Code",
+   "postgres": "https://raw.githubusercontent.com/CloudgateStudios/race_replay/dd0a18ee29bd00f7f57880eae94c1e37ac289b86/.github/workflows/validate_pr.yaml#L49 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CloudgateStudios/race_replay/dd0a18ee29bd00f7f57880eae94c1e37ac289b86/.github/workflows/validate_pr.yaml#L93 step: npm test",
+     "https://raw.githubusercontent.com/CloudgateStudios/race_replay/dd0a18ee29bd00f7f57880eae94c1e37ac289b86/app/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in app",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/racereplay"
+   },
+   "regex": "Validate\\ Code",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CloudgateStudios/race_replay/dd0a18ee29bd00f7f57880eae94c1e37ac289b86/app/package.json#L13",
+  "https://raw.githubusercontent.com/CloudgateStudios/race_replay/dd0a18ee29bd00f7f57880eae94c1e37ac289b86/app/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tier1"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tier1",
+   "name": "tier1",
+   "postgres": "https://raw.githubusercontent.com/shifter-io/atlas/b18fba55c6ed74656076b84e358d6e2dc3393b2a/.github/workflows/ci.yml#L435 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/shifter-io/atlas/b18fba55c6ed74656076b84e358d6e2dc3393b2a/.github/workflows/ci.yml#L293 step: background scope uv run --no-editable pytest -p no:xdist -p no:cacheprovider    --basetemp=\"$RUNNER_TEMP/scope-tmp\" tests/test_campaign_scope*.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/shifter-io/atlas/b18fba55c6ed74656076b84e358d6e2dc3393b2a/.github/workflows/ci.yml#L62 step `Checks in the background, tests in parallel`: ) &",
+   "cmd": "background scope uv run --no-editable pytest -p no:xdist -p no:cacheprovider    --basetemp=\"$RUNNER_TEMP/scope-tmp\" tests/test_campaign_scope*.py -q",
+   "library": null,
+   "app_test": "test target: `background scope uv run --no-editable pytest -p no:xdist -p no:cacheprovider    --basetemp=\"$RUNNER_TEMP/scope-tmp\" tests/test_campaign_scope*.py -q` in .",
+   "step_env": {
+    "COVERAGE_FILE": "${{ runner.temp }}/ev/.coverage"
+   },
+   "env": {
+    "BASE": "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event_name == 'merge_group' && github.event.merge_group.base_sha || github.event.before }}",
+    "TITLE": "${{ github.event.pull_request.title }}",
+    "BODY": "${{ github.event.pull_request.body }}",
+    "COVERAGE_FILE": "${{ runner.temp }}/ev/.coverage",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "tier1",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/shifter-io/atlas/b18fba55c6ed74656076b84e358d6e2dc3393b2a/.github/workflows/ci.yml#L293",
+  "https://raw.githubusercontent.com/shifter-io/atlas/b18fba55c6ed74656076b84e358d6e2dc3393b2a/pyproject.toml",
+  "config without -n"
+ ]
+}

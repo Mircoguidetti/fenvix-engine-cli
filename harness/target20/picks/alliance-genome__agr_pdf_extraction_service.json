@@ -1,0 +1,69 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "${{ matrix.suite }} tests",
+   "postgres": "https://raw.githubusercontent.com/alliance-genome/agr_pdf_extraction_service/b1e875cf56549d10af3ee37b0e0e87d2a8a63a83/.github/workflows/tests.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alliance-genome/agr_pdf_extraction_service/b1e875cf56549d10af3ee37b0e0e87d2a8a63a83/.github/workflows/tests.yml#L76 step: python -m pytest -q -ra tests --ignore=tests/services/test_marker_service.py --junitxml=test-results/backend.xml"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -ra tests --ignore=tests/services/test_marker_service.py --junitxml=test-results/backend.xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -ra tests --ignore=tests/services/test_marker_service.py --junitxml=test-results/backend.xml` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://pdfx:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/pdfx_test",
+    "PDFX_TEST_DATABASE_URL": "postgresql://pdfx:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/pdfx_test",
+    "AWS_EC2_METADATA_DISABLED": "true",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "AWS_ACCESS_KEY_ID": "testing",
+    "AWS_SECRET_ACCESS_KEY": "testing",
+    "SENTRY_ENABLED": "false",
+    "OPENAI_API_KEY": ""
+   },
+   "regex": "Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "Backend"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/alliance-genome/agr_pdf_extraction_service/b1e875cf56549d10af3ee37b0e0e87d2a8a63a83/.github/workflows/tests.yml#L76",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  ".*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "${{ format('Integration Tests (shard {0}/2)', matrix.shard) }}",
+   "postgres": "https://raw.githubusercontent.com/Ebda-AI-Studio/ebda-store/8b26b9944e2b9ada51c905f46bbd2a06355cb8a5/.github/workflows/ci.yml#L595 services.postgres.image ${{ !contains(vars.EBDA_RUNS_ON, 'ebda-mac') && 'pgvector/pgvector:0.8.0-pg17' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ebda-AI-Studio/ebda-store/8b26b9944e2b9ada51c905f46bbd2a06355cb8a5/.github/workflows/ci.yml#L1676 step: npx vitest run $targets $PLANNER_EXCLUDES --passWithNoTests --reporter=verbose --retry=1 --shard=\"$SHARD/$SHARDS\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Ebda-AI-Studio/ebda-store/8b26b9944e2b9ada51c905f46bbd2a06355cb8a5/.github/workflows/ci.yml#L1607 step `Start API server`: node apps/api/dist/index.js > \"$RUNNER_TEMP\"/api-server.log 2>&1 &",
+   "cmd": "npx vitest run $targets $PLANNER_EXCLUDES --passWithNoTests --reporter=verbose --retry=1 --shard=\"$SHARD/$SHARDS\"",
+   "library": null,
+   "app_test": "test target: `npx vitest run $targets $PLANNER_EXCLUDES --passWithNoTests --reporter=verbose --retry=1 --shard=\"$SHARD/$SHARDS\"` in .",
+   "step_env": {
+    "EVENT_NAME": "${{ github.event_name }}",
+    "INTEGRATION_PATHS": "${{ needs.changes.outputs.integration_paths }}",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARDS": "2",
+    "DATABASE_URL": "${{ env.CI_PG_URL }}",
+    "DIRECT_URL": "${{ env.CI_PG_URL }}",
+    "REDIS_URL": "${{ env.CI_REDIS_URL }}",
+    "JWT_SECRET": "test-jwt-secret-for-ci-only-32chars",
+    "ENCRYPTION_KEY": "test-encryption-key-for-ci-32chars",
+    "NODE_ENV": "test",
+    "ADMIN_PASSWORD": "test-admin-password-ci",
+    "ADMIN_EMAIL": "admin@ebda.app"
+   },
+   "env": {
+    "CI_PG_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "CI_REDIS_PORT": "${{ job.services.redis.ports['6379'] }}",
+    "EBDA_RUNS_ON": "${{ runner.environment == 'self-hosted' && '1' || '' }}",
+    "DATABASE_URL": "${{ env.CI_PG_URL }}",
+    "DIRECT_URL": "${{ env.CI_PG_URL }}",
+    "ADMIN_PASSWORD": "test-admin-password-ci",
+    "ADMIN_EMAIL": "admin@ebda.app",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "PORT": "4000",
+    "REDIS_URL": "${{ env.CI_REDIS_URL }}",
+    "JWT_SECRET": "test-jwt-secret-for-ci-only-32chars",
+    "ENCRYPTION_KEY": "test-encryption-key-for-ci-32chars",
+    "NODE_ENV": "test",
+    "EBDA_INSTAPAY_HANDLE": "ebda@instapay",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "INTEGRATION_PATHS": "${{ needs.changes.outputs.integration_paths }}",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARDS": "2"
+   },
+   "regex": ".*?",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Ebda-AI-Studio/ebda-store/8b26b9944e2b9ada51c905f46bbd2a06355cb8a5/.github/workflows/ci.yml#L1676",
+  "",
+  ""
+ ]
+}

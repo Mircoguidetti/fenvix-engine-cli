@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Algorythmos-AI/algominutes/a2eadf418c7ce1107eda76dd30d45151979bc1d3/.github/workflows/ci.yml#L169 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Algorythmos-AI/algominutes/a2eadf418c7ce1107eda76dd30d45151979bc1d3/.github/workflows/ci.yml#L188 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Algorythmos-AI/algominutes/a2eadf418c7ce1107eda76dd30d45151979bc1d3/package.json#L26 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/algominutes",
+    "PG_POOL_MAX": "1"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Algorythmos-AI/algominutes/a2eadf418c7ce1107eda76dd30d45151979bc1d3/vitest.integration.config.ts#L13",
+  "https://raw.githubusercontent.com/Algorythmos-AI/algominutes/a2eadf418c7ce1107eda76dd30d45151979bc1d3/vitest.integration.config.ts#L13",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "Bali-Zero/Rakyat",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (Playwright)",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Bali-Zero/Rakyat/7636f5a962be824161468c9ea8f9f720c1b4cf29/.github/workflows/tests.yml",
+   "regex": "E2E\\ Tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

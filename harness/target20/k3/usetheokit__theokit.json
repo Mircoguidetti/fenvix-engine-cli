@@ -1,0 +1,1299 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+filename%3Apostgres-jobs-ci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 217,
+"n_paths": 217,
+"test_paths": [
+"tests/unit/scaffold-no-openai-anti-stack.test.ts",
+"packages/agents/tests/bridge/openai-compatible-routes.test.ts",
+"tests/unit/bundle-audit.test.ts",
+"tests/unit/doctor-command.test.ts",
+"apps/theoclaw/tests/model-stub.ts",
+"tests/unit/provider-resolver.test.ts",
+"tests/unit/vendor-agent-tool.test.ts",
+"tests/unit/theo-fetch-envelope.test.ts",
+"apps/theoclaw/tests/session-model-stub.ts",
+"apps/theoclaw/tests/memory-sdk-support.ts",
+"tests/unit/config-ui-theme.test.ts",
+"tests/unit/error-envelope.test.ts",
+"apps/theoclaw/tests/live/http-api.live.test.ts",
+"packages/agents/tests/unit/auth-parity.test.ts",
+"apps/theocode/tools/vitest-live-config.test.mjs",
+"packages/agents/tests/unit/auth-provider.test.ts",
+"tests/unit/provider-resolver-gateway-hint.test.ts",
+"apps/theoclaw/tests/subscription-model-key.test.ts",
+"packages/agents/tests/unit/device-provider.test.ts",
+"tests/integration/tool-builder-agent-wiring.test.ts",
+"packages/agents/tests/unit/inspect-compiled.test.ts",
+"packages/agents/tests/unit/capability.test.ts",
+"packages/agents/tests/unit/sdk-adapter-thunk.test.ts",
+"apps/theoclaw/tests/http-api.test.ts",
+"tests/unit/create-theo-default-template.test.ts",
+"tests/unit/sdk-builtin-providers-are-reachable.test.ts",
+"apps/theoclaw/tests/control-no-home-transcript.test.ts",
+"apps/theocode/packages/shared/tests/turn-error.test.ts",
+"apps/theoclaw/tests/channel-no-home-transcript.test.ts",
+"packages/agents/tests/unit/define-agent-memory.test.ts",
+"packages/agents/tests/unit/subagent-registration.test.ts",
+"apps/theocode/packages/cli/tests/run-composition.test.ts",
+"apps/theoclaw/tests/sms-no-transcript.test.ts",
+"packages/agents/tests/live/live-m52-capability.test.ts",
+"packages/agents/tests/unit/refresh-failure-is-typed.test.ts",
+"packages/agents/tests/unit/capability-zero-behavior.test.ts",
+"apps/theocode/packages/agent/tests/auth/credentials.test.ts",
+"tests/integration/envelope-roundtrip.test.ts",
+"apps/theocode/packages/cli/tests/commands/run-target.test.ts",
+"tests/unit/terminal-harness-invariant-guard.test.ts",
+"apps/theocode/packages/agent/tests/config/hooks-shape.test.ts",
+"apps/theoclaw/tests/session-restart.test.ts",
+"apps/theocode/packages/cli/tests/commands/goal-context.test.ts",
+"tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts",
+"apps/theocode/packages/cli/tests/commands/doctor.test.ts",
+"packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts",
+"packages/agents/tests/unit/auth-provider-refresh-margin.test.ts",
+"packages/agents/tests/unit/compat-sources-reach-the-sdk.test.ts",
+"apps/theocode/packages/agent/tests/config/settings-load.test.ts",
+"apps/theocode/packages/cli/tests/commands/migrate-config.test.ts",
+"apps/theocode/packages/agent/tests/config/migrate-config.test.ts",
+"apps/theoclaw/tests/turn-usage.test.ts",
+"packages/agents/tests/unit/resolve-credential.test.ts",
+"apps/theocode/packages/agent/tests/config/foreign-keys.test.ts",
+"apps/theoclaw/tests/memory-backend.test.ts",
+"apps/theocode/packages/agent/tests/config/settings-json.test.ts",
+"apps/theocode/tools/side-by-side.test.mjs",
+"apps/theoclaw/tests/session-queue.test.ts",
+"tests/unit/harness-invariant-guard.test.ts",
+"apps/theocode/packages/agent/tests/review/create-agent.oauth.test.ts",
+"packages/http/tests/unit/controller-construction-is-contained.test.ts",
+"apps/theoclaw/tests/live/usage.live.test.ts",
+"apps/theocode/packages/agent/tests/auth/login.test.ts",
+"packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts",
+"apps/theocode/packages/agent/tests/config/effective-config-env.test.ts",
+"tests/unit/an-agent-whose-provider-is-unconfigured-answers-json.test.ts",
+"apps/theocode/packages/cli/tests/output-style-e2e.test.ts",
+"tests/unit/mount-agent-provider-routing.test.ts",
+"packages/agents/src/bridge/run-agent-turn.test.ts",
+"tests/unit/scaffold-default-agent.test.ts",
+"apps/theocode/packages/tui/tests/agent-session/credential-helpers.test.ts",
+"apps/theocode/packages/agent/tests/delegation/named-subagents-model.test.ts",
+"tests/unit/agent-endpoint-policy.test.ts",
+"apps/theoclaw/tests/voice-replies.test.ts",
+"packages/create-theokit/tests/unit/template-model-matches-declared-key.test.ts",
+"apps/theocode/packages/cli/tests/session-start-e2e.test.ts",
+"apps/theoclaw/tools/parity/parity.test.mjs",
+"packages/agents/tests/live/live-m54-loop-strategy.test.ts",
+"packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts",
+"apps/theocode/packages/agent/tests/config/hooks-delivery.test.ts",
+"packages/agents/tests/unit/doctor.test.ts",
+"apps/theoclaw/tests/tool-registry.test.ts",
+"packages/agents/tests/integration/effective-model-on-the-wire.test.ts",
+"apps/theoclaw/tests/session-agent-real-sdk.test.ts",
+"packages/agents/tests/integration/tool-name-sdk-contract.test.ts",
+"apps/theocode/packages/tui/tests/agent-session/session-start.test.ts",
+"apps/theocode/packages/agent/tests/delegation/role-setting-sources.test.ts",
+"apps/theoclaw/tests/webchat-stream.test.ts",
+"packages/agents/tests/live/live-m55-tool-name.test.ts",
+"packages/agents/tests/unit/telemetry-is-reachable.test.ts",
+"packages/agents/tests/smoke/sdk-real-llm.test.ts",
+"packages/agents/tests/integration/project-skill-wiring.test.ts",
+"apps/theocode/packages/tui/tests/session-ui/statusline-session.test.tsx",
+"tests/unit/provider-resolver-keyless-local-model.test.ts",
+"apps/theocode/packages/agent/tests/doctor/doctor.test.ts",
+"packages/agents/tests/integration/agent-creation-cache.test.ts",
+"apps/theocode/packages/agent/tests/chat/chat-acp.test.ts",
+"apps/theocode/packages/agent/tests/chat/permissions-reach-the-run.test.ts",
+"apps/theocode/packages/agent/tests/config/effective-passthrough.test.ts",
+"apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 112,
+"n_paths": 112,
+"test_paths": [
+"tests/unit/bundle-audit.test.ts",
+"tests/unit/provider-resolver.test.ts",
+"apps/theocode/standalone/auth.test.mjs",
+"tests/unit/config-ui-theme.test.ts",
+"tests/unit/mount-agent-provider-routing.test.ts",
+"apps/theocode/tools/vitest-live-config.test.mjs",
+"tests/unit/thread-path-provider-routing.test.ts",
+"tests/unit/scaffold-no-openai-anti-stack.test.ts",
+"tests/unit/provider-resolver-gateway-hint.test.ts",
+"apps/theoclaw/tests/custom-providers.test.ts",
+"packages/agents/tests/unit/sdk-adapter-thunk.test.ts",
+"apps/theocode/packages/agent/tests/auth/login.test.ts",
+"tests/unit/agent-route-telemetry-parity.test.ts",
+"tests/unit/sdk-builtin-providers-are-reachable.test.ts",
+"packages/agents/tests/live/live-prompt-caching.test.ts",
+"packages/agents/tests/live/live-m52-capability.test.ts",
+"apps/theoclaw/tests/chat-routing.test.ts",
+"tests/unit/every-live-step-resolves-the-same-model.test.ts",
+"apps/theocode/tools/side-by-side.test.mjs",
+"tests/unit/readme-tutorial-snippet.test.ts",
+"packages/agents/tests/smoke/sdk-real-llm.test.ts",
+"tests/unit/terminal-harness-invariant-guard.test.ts",
+"packages/agents/tests/unit/setting-sources-wiring.test.ts",
+"apps/theocode/tools/released-auth-consumer.test.mjs",
+"tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts",
+"packages/agents/tests/unit/api-key-login.test.ts",
+"packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts",
+"packages/agents/tests/unit/resolve-credential.test.ts",
+"packages/agents/tests/unit/agent-shape.test.ts",
+"tests/lint/otlp-delivery.test.ts",
+"packages/agents/tests/integration/runtime-overrides.test.ts",
+"tests/unit/harness-invariant-guard.test.ts",
+"apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts",
+"packages/agents/tests/integration/effective-model-on-the-wire.test.ts",
+"packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts",
+"packages/presenter/tests/wire/chunk-schema.test.ts",
+"packages/http/tests/unit/agent-runtime-required.test.ts",
+"apps/theocode/packages/cli/tests/run-composition.test.ts",
+"tests/integration/the-a2a-client-is-admitted-by-a-default-agent-route.test.ts",
+"apps/theoclaw/tests/voice-call-route.test.ts",
+"packages/agents/tests/live/live-m54-loop-strategy.test.ts",
+"packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts",
+"tests/unit/scaffold-default-agent.test.ts",
+"packages/agents/tests/unit/mcp-health-sink.test.ts",
+"packages/agents/tests/unit/the-routed-provider-is-read-from-the-event-stream.test.ts",
+"tests/unit/run-span-model-attribute.test.ts",
+"packages/agents/tests/unit/live-provider-text-is-redacted-before-it-is-cut.test.ts",
+"packages/agents/tests/live/live-m55-tool-name.test.ts",
+"tests/integration/a-static-action-override-is-refused-by-a-default-agent-route.test.ts",
+"tests/unit/served-run-trace-continuation.test.ts",
+"tests/unit/provider-resolver-keyless-local-model.test.ts",
+"apps/theocode/packages/cli/tests/runtime/args.test.ts",
+"tests/integration/durable-approvals-restart.test.ts",
+"apps/theocode/packages/agent/tests/auth/credentials.test.ts",
+"tests/unit/create-theo-default-template.test.ts",
+"packages/agents/tests/unit/mcp-file-remote.test.ts",
+"packages/agents/tests/unit/a-path-shaped-plugin-is-refused.test.ts",
+"packages/http/tests/unit/undeclared-route-access.test.ts",
+"tests/integration/a-deploy-target-scopes-the-approvals-listing.test.ts",
+"apps/theocode/packages/agent/tests/live/an-a2a-call-reaches-a-real-model.test.ts",
+"tests/integration/agent-endpoints-refuse-an-unauthenticated-caller.test.ts",
+"packages/agents/tests/unit/the-declared-sdk-range-delivers-what-the-code-assumes.test.ts",
+"tests/unit/claude-workflow-trigger-rationale.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [
+"tests/unit/bundle-audit.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 56,
+"n_paths": 56,
+"test_paths": [
+"tests/unit/bundle-audit.test.ts",
+"tests/unit/ui-message-stream-response.test.ts",
+"tests/unit/clean-break-grep-gate.test.ts",
+"tests/unit/consume-ui-message-stream.test.ts",
+"tests/unit/mount-agent.test.ts",
+"packages/agents/tests/integration/ui-message-stream-e2e.test.ts",
+"packages/presenter/tests/wire/read-message-stream.test.ts",
+"packages/presenter/tests/wire/differential.test.ts",
+"tests/integration/unified-agent-surface.test.ts",
+"packages/agents/tests/unit/present-141-signals.test.ts",
+"packages/presenter/tests/ui-message-stream.test.ts",
+"packages/agents/tests/unit/ui-message-stream-translator.test.ts",
+"tests/unit/zod-is-past-the-memory-exhaustion-advisory.test.ts",
+"packages/agents/tests/integration/hitl-harness.test.ts",
+"tests/integration/hitl-durable-continuation.test.ts",
+"packages/agents/tests/unit/agent-endpoint.test.ts",
+"packages/create-theokit/tests/unit/scaffold-surface.test.ts",
+"packages/create-theokit/tests/integration/surface-matrix.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ausetheokit%2Ftheokit+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/scaffold-no-openai-anti-stack.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/scaffold-no-openai-anti-stack.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/bridge/openai-compatible-routes.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/bridge/openai-compatible-routes.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/bundle-audit.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/bundle-audit.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/doctor-command.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/doctor-command.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/model-stub.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/model-stub.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/provider-resolver.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/vendor-agent-tool.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/vendor-agent-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/theo-fetch-envelope.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/theo-fetch-envelope.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/session-model-stub.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/session-model-stub.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/memory-sdk-support.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/memory-sdk-support.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/config-ui-theme.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/config-ui-theme.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/error-envelope.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/error-envelope.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/live/http-api.live.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/live/http-api.live.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/auth-parity.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/auth-parity.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/tools/vitest-live-config.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/vitest-live-config.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/auth-provider.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/auth-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/provider-resolver-gateway-hint.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver-gateway-hint.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/subscription-model-key.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/subscription-model-key.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/device-provider.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/device-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/tool-builder-agent-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/tool-builder-agent-wiring.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/inspect-compiled.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/inspect-compiled.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/capability.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/capability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/sdk-adapter-thunk.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/sdk-adapter-thunk.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/http-api.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/http-api.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/create-theo-default-template.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/create-theo-default-template.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/sdk-builtin-providers-are-reachable.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/sdk-builtin-providers-are-reachable.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/control-no-home-transcript.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/control-no-home-transcript.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/shared/tests/turn-error.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/shared/tests/turn-error.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/channel-no-home-transcript.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/channel-no-home-transcript.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/define-agent-memory.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/define-agent-memory.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/subagent-registration.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/subagent-registration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/run-composition.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/run-composition.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/sms-no-transcript.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/sms-no-transcript.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/live/live-m52-capability.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m52-capability.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/refresh-failure-is-typed.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/refresh-failure-is-typed.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/capability-zero-behavior.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/capability-zero-behavior.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/auth/credentials.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/envelope-roundtrip.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/envelope-roundtrip.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/commands/run-target.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/commands/run-target.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/terminal-harness-invariant-guard.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/terminal-harness-invariant-guard.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/hooks-shape.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/hooks-shape.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/session-restart.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/session-restart.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/commands/goal-context.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/commands/goal-context.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/commands/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/commands/doctor.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/auth-provider-refresh-margin.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/auth-provider-refresh-margin.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/compat-sources-reach-the-sdk.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/compat-sources-reach-the-sdk.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/settings-load.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/settings-load.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/commands/migrate-config.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/commands/migrate-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/migrate-config.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/migrate-config.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/turn-usage.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/turn-usage.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/resolve-credential.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/resolve-credential.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/foreign-keys.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/foreign-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/memory-backend.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/memory-backend.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/settings-json.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/settings-json.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/tools/side-by-side.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/side-by-side.test.mjs"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/session-queue.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/session-queue.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/harness-invariant-guard.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/harness-invariant-guard.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/review/create-agent.oauth.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/review/create-agent.oauth.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/http/tests/unit/controller-construction-is-contained.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/http/tests/unit/controller-construction-is-contained.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/live/usage.live.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/live/usage.live.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/auth/login.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/login.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/effective-config-env.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/effective-config-env.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/an-agent-whose-provider-is-unconfigured-answers-json.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/an-agent-whose-provider-is-unconfigured-answers-json.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/output-style-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/output-style-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/mount-agent-provider-routing.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/mount-agent-provider-routing.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/src/bridge/run-agent-turn.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/src/bridge/run-agent-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/scaffold-default-agent.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/scaffold-default-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/tui/tests/agent-session/credential-helpers.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/tui/tests/agent-session/credential-helpers.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/delegation/named-subagents-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/delegation/named-subagents-model.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/agent-endpoint-policy.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/agent-endpoint-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/voice-replies.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/voice-replies.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/create-theokit/tests/unit/template-model-matches-declared-key.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/create-theokit/tests/unit/template-model-matches-declared-key.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/cli/tests/session-start-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/session-start-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tools/parity/parity.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tools/parity/parity.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/live/live-m54-loop-strategy.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m54-loop-strategy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/hooks-delivery.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/hooks-delivery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/doctor.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/tool-registry.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/tool-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/effective-model-on-the-wire.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/effective-model-on-the-wire.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/session-agent-real-sdk.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/session-agent-real-sdk.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/tool-name-sdk-contract.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/tool-name-sdk-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/tui/tests/agent-session/session-start.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/tui/tests/agent-session/session-start.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/delegation/role-setting-sources.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/delegation/role-setting-sources.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/webchat-stream.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/webchat-stream.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/live/live-m55-tool-name.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m55-tool-name.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/telemetry-is-reachable.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/telemetry-is-reachable.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/smoke/sdk-real-llm.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/smoke/sdk-real-llm.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/project-skill-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/project-skill-wiring.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/tui/tests/session-ui/statusline-session.test.tsx",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/tui/tests/session-ui/statusline-session.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/unit/provider-resolver-keyless-local-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver-keyless-local-model.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/doctor/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/doctor/doctor.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/agent-creation-cache.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/agent-creation-cache.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/chat/chat-acp.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/chat/chat-acp.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/chat/permissions-reach-the-run.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/chat/permissions-reach-the-run.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/effective-passthrough.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/effective-passthrough.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/integration/control-tools.integration.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/integration/control-tools.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theoclaw/tests/integration/code-mode.integration.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/integration/code-mode.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/http/tests/integration/template-app-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/http/tests/integration/template-app-e2e.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/chat/withheld-builtin-shell.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/chat/withheld-builtin-shell.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/tui/tests/components/Banner.test.tsx",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/tui/tests/components/Banner.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/sdk-adapter-streaming.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/sdk-adapter-streaming.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/composition-review-role.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/composition-review-role.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/an-agent-is-served-over-acp.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/an-agent-is-served-over-acp.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/live/an-a2a-call-reaches-a-real-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/live/an-a2a-call-reaches-a-real-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/model-route.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/model-route.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/readme-tutorial-snippet.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/readme-tutorial-snippet.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/live/live-prompt-caching.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-prompt-caching.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/tui/tests/components/SessionFooter.test.tsx",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/tui/tests/components/SessionFooter.test.tsx"
+},
+{
+"term": "openai",
+"path": "apps/theocode/tools/check-codex-parity.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/check-codex-parity.test.mjs"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/m8-adapter-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/m8-adapter-wiring.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/doctor/doctor-stray.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/doctor/doctor-stray.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/doctor/doctor-foreign-surfaces.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/doctor/doctor-foreign-surfaces.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/integration/sdk-adapter-translation.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/sdk-adapter-translation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/doctor/doctor-settings.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/doctor/doctor-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/delegation/memory-reaches-the-member.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/delegation/memory-reaches-the-member.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/config/shell-timeout.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/config/shell-timeout.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/live/one-real-turn.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/live/one-real-turn.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/agents/tests/unit/configuration-errors-reach-the-operator.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/configuration-errors-reach-the-operator.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/theocode/packages/agent/tests/hooks/foreign-hook-refusal.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/hooks/foreign-hook-refusal.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/the-lambda-handler-answers-where-it-is-uploaded.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/the-lambda-handler-answers-where-it-is-uploaded.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/every-generated-kind-runs-in-a-scaffolded-app.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/every-generated-kind-runs-in-a-scaffolded-app.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/bundle-audit.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/bundle-audit.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/provider-resolver.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/standalone/auth.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/standalone/auth.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config-ui-theme.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/config-ui-theme.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/mount-agent-provider-routing.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/mount-agent-provider-routing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/tools/vitest-live-config.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/vitest-live-config.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/thread-path-provider-routing.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/thread-path-provider-routing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/scaffold-no-openai-anti-stack.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/scaffold-no-openai-anti-stack.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/provider-resolver-gateway-hint.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver-gateway-hint.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theoclaw/tests/custom-providers.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/custom-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/sdk-adapter-thunk.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/sdk-adapter-thunk.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/agent/tests/auth/login.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/login.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/agent-route-telemetry-parity.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/agent-route-telemetry-parity.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/sdk-builtin-providers-are-reachable.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/sdk-builtin-providers-are-reachable.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/live/live-prompt-caching.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-prompt-caching.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/live/live-m52-capability.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m52-capability.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theoclaw/tests/chat-routing.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/chat-routing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/every-live-step-resolves-the-same-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/every-live-step-resolves-the-same-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/tools/side-by-side.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/side-by-side.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/readme-tutorial-snippet.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/readme-tutorial-snippet.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/smoke/sdk-real-llm.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/smoke/sdk-real-llm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/terminal-harness-invariant-guard.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/terminal-harness-invariant-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/setting-sources-wiring.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/setting-sources-wiring.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/tools/released-auth-consumer.test.mjs",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/tools/released-auth-consumer.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/unregistered-prefix-is-refused-not-rerouted.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/api-key-login.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/api-key-login.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/sdk-adapter-model-resolution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/resolve-credential.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/resolve-credential.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/agent-shape.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/agent-shape.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/lint/otlp-delivery.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/lint/otlp-delivery.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/integration/runtime-overrides.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/runtime-overrides.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/harness-invariant-guard.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/harness-invariant-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/credential-provenance.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/integration/effective-model-on-the-wire.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/effective-model-on-the-wire.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/theoapp-agent-entry-mounting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/presenter/tests/wire/chunk-schema.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/presenter/tests/wire/chunk-schema.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/http/tests/unit/agent-runtime-required.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/http/tests/unit/agent-runtime-required.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/cli/tests/run-composition.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/run-composition.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/the-a2a-client-is-admitted-by-a-default-agent-route.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/the-a2a-client-is-admitted-by-a-default-agent-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theoclaw/tests/voice-call-route.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theoclaw/tests/voice-call-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/live/live-m54-loop-strategy.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m54-loop-strategy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/the-live-suite-fails-without-a-key-when-required.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/scaffold-default-agent.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/scaffold-default-agent.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/mcp-health-sink.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/mcp-health-sink.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/the-routed-provider-is-read-from-the-event-stream.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/the-routed-provider-is-read-from-the-event-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/run-span-model-attribute.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/run-span-model-attribute.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/live-provider-text-is-redacted-before-it-is-cut.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/live-provider-text-is-redacted-before-it-is-cut.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/live/live-m55-tool-name.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/live/live-m55-tool-name.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/a-static-action-override-is-refused-by-a-default-agent-route.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/a-static-action-override-is-refused-by-a-default-agent-route.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/served-run-trace-continuation.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/served-run-trace-continuation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/provider-resolver-keyless-local-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/provider-resolver-keyless-local-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/cli/tests/runtime/args.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/cli/tests/runtime/args.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/durable-approvals-restart.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/durable-approvals-restart.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/agent/tests/auth/credentials.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/auth/credentials.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/create-theo-default-template.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/create-theo-default-template.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/mcp-file-remote.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/mcp-file-remote.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/a-path-shaped-plugin-is-refused.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/a-path-shaped-plugin-is-refused.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/http/tests/unit/undeclared-route-access.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/http/tests/unit/undeclared-route-access.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/a-deploy-target-scopes-the-approvals-listing.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/a-deploy-target-scopes-the-approvals-listing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/theocode/packages/agent/tests/live/an-a2a-call-reaches-a-real-model.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/apps/theocode/packages/agent/tests/live/an-a2a-call-reaches-a-real-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/agent-endpoints-refuse-an-unauthenticated-caller.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/agent-endpoints-refuse-an-unauthenticated-caller.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/agents/tests/unit/the-declared-sdk-range-delivers-what-the-code-assumes.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/the-declared-sdk-range-delivers-what-the-code-assumes.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/claude-workflow-trigger-rationale.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/claude-workflow-trigger-rationale.test.ts"
+},
+{
+"term": "langchain",
+"path": "tests/unit/bundle-audit.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/bundle-audit.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/bundle-audit.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/bundle-audit.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/ui-message-stream-response.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/ui-message-stream-response.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/clean-break-grep-gate.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/clean-break-grep-gate.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/consume-ui-message-stream.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/consume-ui-message-stream.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/mount-agent.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/mount-agent.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/agents/tests/integration/ui-message-stream-e2e.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/ui-message-stream-e2e.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/presenter/tests/wire/read-message-stream.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/presenter/tests/wire/read-message-stream.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/presenter/tests/wire/differential.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/presenter/tests/wire/differential.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/integration/unified-agent-surface.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/unified-agent-surface.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/agents/tests/unit/present-141-signals.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/present-141-signals.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/presenter/tests/ui-message-stream.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/presenter/tests/ui-message-stream.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/agents/tests/unit/ui-message-stream-translator.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/ui-message-stream-translator.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/unit/zod-is-past-the-memory-exhaustion-advisory.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/unit/zod-is-past-the-memory-exhaustion-advisory.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/agents/tests/integration/hitl-harness.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/integration/hitl-harness.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "tests/integration/hitl-durable-continuation.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/tests/integration/hitl-durable-continuation.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/agents/tests/unit/agent-endpoint.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/agents/tests/unit/agent-endpoint.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/create-theokit/tests/unit/scaffold-surface.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/create-theokit/tests/unit/scaffold-surface.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/create-theokit/tests/integration/surface-matrix.test.ts",
+"url": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/packages/create-theokit/tests/integration/surface-matrix.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T22:02:39Z"
+}

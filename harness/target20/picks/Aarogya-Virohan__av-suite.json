@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/Aarogya-Virohan/av-suite/4905965efd01de408c515334c2a89a2b0f1baa6e/.github/workflows/ci.yml#L102 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Aarogya-Virohan/av-suite/4905965efd01de408c515334c2a89a2b0f1baa6e/.github/workflows/ci.yml#L175 step: python -m pytest tests -q -p no:cacheprovider \"${deselect[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests -q -p no:cacheprovider \"${deselect[@]}\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests -q -p no:cacheprovider \"${deselect[@]}\"` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/avsuite_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/avsuite_test"
+   },
+   "env": {
+    "JWT_SECRET_KEY": "c1f230d789abcec1f230d789abcec1f230d789abcec1f230d789abcec1f230d7",
+    "PLATFORM_MFA_KEY": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "SUPABASE_URL": "http://localhost",
+    "SUPABASE_SECRET_KEY": "c1f230d789abcec1f230d789abcec1f230d789abcec1f230d789abcec1f230d7",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/avsuite_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/avsuite_test"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Aarogya-Virohan/av-suite/4905965efd01de408c515334c2a89a2b0f1baa6e/.github/workflows/ci.yml#L175",
+  "https://raw.githubusercontent.com/Aarogya-Virohan/av-suite/4905965efd01de408c515334c2a89a2b0f1baa6e/backend/pytest.ini",
+  "config without -n"
+ ]
+}

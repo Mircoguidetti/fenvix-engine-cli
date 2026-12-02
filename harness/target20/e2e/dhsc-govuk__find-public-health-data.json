@@ -1,0 +1,42 @@
+{
+ "repo": "dhsc-govuk/find-public-health-data",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E tests (${{ matrix.suite }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/.github/workflows/ci.yml",
+   "regex": "E2E\\ tests\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 5
+  },
+  {
+   "job_id": "e2e-coverage",
+   "name": "E2E route coverage",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/.github/workflows/ci.yml",
+   "regex": "E2E\\ route\\ coverage( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-changes-need-e2e",
+   "name": "Web changes carry e2e changes",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/.github/workflows/ci.yml",
+   "regex": "Web\\ changes\\ carry\\ e2e\\ changes( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

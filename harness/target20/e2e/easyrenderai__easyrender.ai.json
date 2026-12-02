@@ -1,0 +1,43 @@
+{
+ "repo": "easyrenderai/easyrender.ai",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Paid flow (e2e)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/.github/workflows/ci.yml",
+   "regex": "Verify / Paid\\ flow\\ \\(e2e\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "woocommerce",
+   "name": "WooCommerce (${{ matrix.theme }})",
+   "file": ".github/workflows/plugin-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/.github/workflows/plugin-e2e.yml",
+   "regex": "WooCommerce\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "prestashop",
+   "name": "PrestaShop ${{ matrix.version }}",
+   "file": ".github/workflows/plugin-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/.github/workflows/plugin-e2e.yml",
+   "regex": "PrestaShop\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

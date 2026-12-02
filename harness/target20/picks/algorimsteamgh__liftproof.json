@@ -1,0 +1,72 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/charset.yml",
+ "caller_job": "charset",
+ "test_job_names": [
+  "charset / oracle\\-single\\-byte"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "oracle-single-byte",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/algorimsteamgh/liftproof/5ea2b5d92fd7c355c9df7d3fdb70e1948f322b1f/.github/workflows/charset.yml#L37 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/algorimsteamgh/liftproof/5ea2b5d92fd7c355c9df7d3fdb70e1948f322b1f/.github/workflows/charset.yml step: python -m pytest -p no:cacheprovider -rs -m \"not mysql\"    tests/test_charset_oracle.py tests/test_oracle_parity.py | tee pytest.log"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -p no:cacheprovider -rs -m \"not mysql\"    tests/test_charset_oracle.py tests/test_oracle_parity.py | tee pytest.log",
+   "library": null,
+   "app_test": "test target: `python -m pytest -p no:cacheprovider -rs -m \"not mysql\"    tests/test_charset_oracle.py tests/test_oracle_parity.py | tee pytest.log` in .",
+   "step_env": {},
+   "env": {
+    "ORACLE_IMAGE": "container-registry.oracle.com/database/free:23.26.0.0",
+    "LIFTPROOF_TEST_PG_HOST": "localhost",
+    "LIFTPROOF_TEST_PG_PORT": "5432",
+    "LIFTPROOF_TEST_PG_USER": "postgres",
+    "LIFTPROOF_TEST_PG_PASSWORD": "ci-only-local-service",
+    "LIFTPROOF_TEST_ORACLE_HOST": "127.0.0.1",
+    "LIFTPROOF_TEST_ORACLE_PORT": "1521",
+    "LIFTPROOF_TEST_ORACLE_SERVICE": "FREEPDB1",
+    "LIFTPROOF_TEST_ORACLE_USER": "system",
+    "LIFTPROOF_TEST_ORACLE_PASSWORD": "ci-only-local-service",
+    "LIFTPROOF_TEST_ORACLE_CHARSET": "WE8MSWIN1252"
+   },
+   "regex": "charset / oracle\\-single\\-byte",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/perf.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/algorimsteamgh/liftproof/5ea2b5d92fd7c355c9df7d3fdb70e1948f322b1f/.github/workflows/charset.yml",
+  "https://raw.githubusercontent.com/algorimsteamgh/liftproof/5ea2b5d92fd7c355c9df7d3fdb70e1948f322b1f/pyproject.toml",
+  "config without -n"
+ ]
+}

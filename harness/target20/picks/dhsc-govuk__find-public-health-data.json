@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/.github/workflows/ci.yml#L78 services.postgres.image postgres:18.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/.github/workflows/ci.yml#L133 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/package.json#L44 test:integration: cross-env INTEGRATION_DB=1 APP_ENV=test vitest run integration.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "POSTGRES_DB": "fphd",
+    "POSTGRES_USER": "fphd",
+    "POSTGRES_PASSWORD": "fphd",
+    "PUBLIC_API_PASSWORD": "public_api",
+    "INTERNAL_API_PASSWORD": "internal_api",
+    "SESSION_JWT_SECRET": "ci-only-jwt-session-secret-at-least-32-bytes",
+    "STORAGE_CONTAINER": "uploads",
+    "STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"
+   },
+   "env": {
+    "APP_ENV": "test",
+    "DB_HOST": "localhost",
+    "POSTGRES_DB": "fphd",
+    "POSTGRES_USER": "fphd",
+    "POSTGRES_PASSWORD": "fphd",
+    "PUBLIC_API_PASSWORD": "public_api",
+    "INTERNAL_API_PASSWORD": "internal_api",
+    "DB_PORT": "5432",
+    "SESSION_JWT_SECRET": "ci-only-jwt-session-secret-at-least-32-bytes",
+    "STORAGE_CONTAINER": "uploads",
+    "STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/package.json#L44",
+  "https://raw.githubusercontent.com/dhsc-govuk/find-public-health-data/02e12e1c92f1d9ae369475099f0fa861a3b80e94/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

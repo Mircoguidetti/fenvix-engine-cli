@@ -1,0 +1,65 @@
+{
+ "workflow_file": "nodejs.yml",
+ "workflow_path": ".github/workflows/nodejs.yml",
+ "test_workflow_file": ".github/workflows/nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bervProject/koa-Boilerplate/4c5ee3acb7dc205aa260bd2092d2c8e62c41df44/.github/workflows/nodejs.yml#L16 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bervProject/koa-Boilerplate/4c5ee3acb7dc205aa260bd2092d2c8e62c41df44/.github/workflows/nodejs.yml#L45 step: yarn test --forceExit",
+     "https://raw.githubusercontent.com/bervProject/koa-Boilerplate/4c5ee3acb7dc205aa260bd2092d2c8e62c41df44/package.json#L49 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test --forceExit",
+   "library": null,
+   "app_test": "test target: `yarn test --forceExit` in .",
+   "step_env": {
+    "CI": "True"
+   },
+   "env": {
+    "CI": "True"
+   },
+   "regex": "build \\(22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/bervProject/koa-Boilerplate/4c5ee3acb7dc205aa260bd2092d2c8e62c41df44/package.json#L49",
+  "https://raw.githubusercontent.com/bervProject/koa-Boilerplate/4c5ee3acb7dc205aa260bd2092d2c8e62c41df44/jest.config.js",
+  "config without a serial key"
+ ]
+}

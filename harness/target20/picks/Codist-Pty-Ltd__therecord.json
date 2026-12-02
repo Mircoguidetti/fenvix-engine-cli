@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-smoke\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-smoke-test",
+   "name": "api-smoke-test",
+   "postgres": "https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/.github/workflows/ci.yml#L96 services.postgres.image pgvector/pgvector:0.8.0-pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/.github/workflows/ci.yml#L155 step: npm run test:smoke --workspace=apps/api",
+     "https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/apps/api/package.json#L22 test:smoke: jest src/test/smoke.spec.ts --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/.github/workflows/ci.yml#L141 step `Start API`: nohup node dist/main.js > /tmp/therecord-api.log 2>&1 &",
+   "cmd": "npm run test:smoke --workspace=apps/api",
+   "library": null,
+   "app_test": "test target: `npm run test:smoke --workspace=apps/api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://therecord_test:testpass@localhost:5432/therecord_test",
+    "NODE_ENV": "test",
+    "INGESTION_API_KEY": "ci-smoke-ingestion-key",
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}"
+   },
+   "regex": "api\\-smoke\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/apps/api/package.json#L22",
+  "https://raw.githubusercontent.com/Codist-Pty-Ltd/therecord/27e92fab143627a179ba3092c64714e1c73e12c0/apps/api/package.json",
+  "config without a serial key"
+ ]
+}

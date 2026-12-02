@@ -1,0 +1,58 @@
+{
+ "workflow_file": "native-website-api.yml",
+ "workflow_path": ".github/workflows/native-website-api.yml",
+ "test_workflow_file": ".github/workflows/native-website-api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ native\\ Rumata\\ API"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify native Rumata API",
+   "postgres": "https://raw.githubusercontent.com/Autopilots-AI-Agency/website-autopilots/2dab2bb18af55e02686f30de1df940780783246e/.github/workflows/native-website-api.yml#L14 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Autopilots-AI-Agency/website-autopilots/2dab2bb18af55e02686f30de1df940780783246e/.github/workflows/native-website-api.yml#L38 step: node --test tests/consultant-runtime.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/consultant-runtime.test.js",
+   "library": null,
+   "app_test": "test target: `node --test tests/consultant-runtime.test.js` in autopilots-platform",
+   "step_env": {},
+   "env": {
+    "CAMPAIGN_TEST_DATABASE_URL": "postgres://campaign_test:synthetic_local_test_only@127.0.0.1:5432/campaign_test"
+   },
+   "regex": "Verify\\ native\\ Rumata\\ API",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Autopilots-AI-Agency/website-autopilots/2dab2bb18af55e02686f30de1df940780783246e/.github/workflows/native-website-api.yml#L38",
+  "",
+  ""
+ ]
+}

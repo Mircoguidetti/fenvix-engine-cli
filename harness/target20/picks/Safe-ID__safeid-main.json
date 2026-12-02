@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Backend integration tests",
+   "postgres": "https://raw.githubusercontent.com/Safe-ID/safeid-main/f4caa87bfb81ea50f229aefaac09f9930f5d55a2/.github/workflows/ci.yml#L90 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Safe-ID/safeid-main/f4caa87bfb81ea50f229aefaac09f9930f5d55a2/.github/workflows/ci.yml#L113 step: npm run test:integration -- --runInBand",
+     "https://raw.githubusercontent.com/Safe-ID/safeid-main/f4caa87bfb81ea50f229aefaac09f9930f5d55a2/server/package.json#L24 test:integration: jest --config jest.integration.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm run test:integration -- --runInBand` in server",
+   "step_env": {
+    "DATABASE_URL": "postgresql://safeid_user:ci_password@localhost:5432/safeid_db"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "JWT_SECRET": "ci-jwt-secret",
+    "REFRESH_TOKEN_SECRET": "ci-refresh-token-secret",
+    "SESSION_SECRET": "ci-session-secret",
+    "HIBP_USE_MOCK": "True",
+    "DATABASE_URL": "postgresql://safeid_user:ci_password@localhost:5432/safeid_db"
+   },
+   "regex": "Backend\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Safe-ID/safeid-main/f4caa87bfb81ea50f229aefaac09f9930f5d55a2/server/package.json#L24",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "workflow_file": "onlyfans-earnings-history.yml",
+ "workflow_path": ".github/workflows/onlyfans-earnings-history.yml",
+ "test_workflow_file": ".github/workflows/onlyfans-earnings-history.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "earnings"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "earnings",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/twinagency/twin-onlyfans-backend/0af4132ee90bb1886ec64367f1445e337ba5d14d/.github/workflows/onlyfans-earnings-history.yml#L20 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/twinagency/twin-onlyfans-backend/0af4132ee90bb1886ec64367f1445e337ba5d14d/.github/workflows/onlyfans-earnings-history.yml#L53 step: python -m pytest -q service/tests/test_native_pilot_receipt_recovery.py service/tests/test_onlyfans_send_recovery_pg.py service/tests/test_onlyfans_text_deliver"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q service/tests/test_native_pilot_receipt_recovery.py service/tests/test_onlyfans_send_recovery_pg.py service/tests/test_onlyfans_text_delivery_pg.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q service/tests/test_native_pilot_receipt_recovery.py service/tests/test_onlyfans_send_recovery_pg.py service/tests/test_onlyfans_text_deliver` in .",
+   "step_env": {},
+   "env": {
+    "ONLYFANS_TEST_PG_URL": "postgresql://postgres:disposable_test_only@127.0.0.1:5432/postgres",
+    "PYTHONPATH": "service:service/tests",
+    "PYTHON_DOTENV_DISABLED": "1"
+   },
+   "regex": "earnings",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "onlyfans-launch-integration.yml",
+   ".github/workflows/onlyfans-rollback-image.yml"
+  ],
+  [
+   "onlyfans-offer-import.yml",
+   ".github/workflows/onlyfans-launch-integration.yml"
+  ],
+  [
+   "admin-onlyfans-sign-in.yml",
+   ".github/workflows/admin-onlyfans-sign-in.yml"
+  ],
+  [
+   "creator-platforms.yml",
+   ".github/workflows/creator-platforms.yml"
+  ],
+  [
+   "fastt-launch-readiness.yml",
+   ".github/workflows/fastt-launch-readiness.yml"
+  ],
+  [
+   "managed-proxy.yml",
+   ".github/workflows/managed-proxy.yml"
+  ],
+  [
+   "moxy-crm-scope.yml",
+   ".github/workflows/moxy-crm-scope.yml"
+  ],
+  [
+   "onlyfans-preupgrade-backup.yml",
+   ".github/workflows/onlyfans-preupgrade-backup.yml"
+  ],
+  [
+   "onlyfans-preupgrade-backup.yml",
+   ".github/workflows/onlyfans-launch-integration.yml"
+  ],
+  [
+   "onlyfans-preupgrade-backup.yml",
+   ".github/workflows/onlyfans-preupgrade-rollback.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/twinagency/twin-onlyfans-backend/0af4132ee90bb1886ec64367f1445e337ba5d14d/.github/workflows/onlyfans-earnings-history.yml#L53",
+  "",
+  ""
+ ]
+}

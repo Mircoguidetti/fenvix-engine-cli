@@ -1,0 +1,55 @@
+{
+ "workflow_file": "database-tests.yml",
+ "workflow_path": ".github/workflows/database-tests.yml",
+ "test_workflow_file": ".github/workflows/database-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/203Projects/gallr/9394786a5fdb613424be68bb1124ac610df293f3/.github/workflows/database-tests.yml#L114 step: supabase db start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/203Projects/gallr/9394786a5fdb613424be68bb1124ac610df293f3/.github/workflows/database-tests.yml#L61 step: node --test scripts/staging-rehearsal/lib/validate-migration-lineage.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/staging-rehearsal/lib/validate-migration-lineage.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/staging-rehearsal/lib/validate-migration-lineage.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_DB_CONTAINER": "supabase_db_gallr"
+   },
+   "regex": "database\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/203Projects/gallr/9394786a5fdb613424be68bb1124ac610df293f3/.github/workflows/database-tests.yml#L61",
+  "",
+  ""
+ ]
+}

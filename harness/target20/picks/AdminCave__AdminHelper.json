@@ -1,0 +1,220 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ \\(pytest,\\ py.+?,\\ shard\\ .+?/4\\)",
+  "Monitoring\\ \\(pytest\\)",
+  "CA\\-Issuer\\ \\(pytest\\)",
+  "Server\\ \\(pytest,\\ image\\ lock,\\ shard\\ .+?/4\\)",
+  "Monitoring\\ \\(pytest,\\ image\\ lock\\)",
+  "CA\\-Issuer\\ \\(pytest,\\ image\\ lock\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server (pytest, py${{ matrix.python-version }}, shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L157 step: pytest -q -rs -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\" --cov=app --cov=ah_common --cov-report=term --du"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -rs -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\" --cov=app --cov=ah_common --cov-report=term --durations=25 --junitxml=\"$RUNNER_TEMP/pytest-server.xml\"",
+   "library": null,
+   "app_test": "test target: `pytest -q -rs -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\" --cov=app --cov=ah_common --cov-report=term --du` in apps/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper",
+    "DATA_DIR": "/tmp/adminhelper-test-data",
+    "SECRET_KEY": "ci-test-secret-key",
+    "ADMIN_PASSWORD": "ciadmin",
+    "PYTEST_SHARD": "${{ matrix.shard }}/4"
+   },
+   "regex": "Server\\ \\(pytest,\\ py.+?,\\ shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "python-version": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "monitoring",
+   "name": "Monitoring (pytest)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L326 step: python -m pytest -q -m \"not schemathesis\" --cov=app --cov=ah_common --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m \"not schemathesis\" --cov=app --cov=ah_common --cov-report=term",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m \"not schemathesis\" --cov=app --cov=ah_common --cov-report=term` in apps/monitoring",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper_monitor"
+   },
+   "regex": "Monitoring\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "ca-issuer",
+   "name": "CA-Issuer (pytest)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L326 step: python -m pytest -q -m \"not schemathesis\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m \"not schemathesis\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m \"not schemathesis\"` in apps/ca-issuer",
+   "step_env": {},
+   "env": {
+    "AH_TEST_DB": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper"
+   },
+   "regex": "CA\\-Issuer\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-lock-server",
+   "name": "Server (pytest, image lock, shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L440 step: pytest -q -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\"",
+   "library": null,
+   "app_test": "test target: `pytest -q -m \"not schemathesis\" --shard \"$PYTEST_SHARD\" --shard-manifest \"$RUNNER_TEMP/shard-manifest.json\"` in apps/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper",
+    "DATA_DIR": "/tmp/adminhelper-test-data",
+    "SECRET_KEY": "ci-test-secret-key",
+    "ADMIN_PASSWORD": "ciadmin",
+    "PYTEST_SHARD": "${{ matrix.shard }}/4"
+   },
+   "regex": "Server\\ \\(pytest,\\ image\\ lock,\\ shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-lock-monitoring",
+   "name": "Monitoring (pytest, image lock)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L326 step: python -m pytest -q -m \"not schemathesis\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m \"not schemathesis\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m \"not schemathesis\"` in apps/monitoring",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper_monitor"
+   },
+   "regex": "Monitoring\\ \\(pytest,\\ image\\ lock\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-lock-ca-issuer",
+   "name": "CA-Issuer (pytest, image lock)",
+   "postgres": "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L88 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L326 step: python -m pytest -q -m \"not schemathesis\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m \"not schemathesis\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m \"not schemathesis\"` in apps/ca-issuer",
+   "step_env": {},
+   "env": {
+    "AH_TEST_DB": "postgresql+psycopg://adminhelper:cipw@localhost:5432/adminhelper"
+   },
+   "regex": "CA\\-Issuer\\ \\(pytest,\\ image\\ lock\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/AdminCave/AdminHelper/e61f4064831dd9484a79819cc56f1d200492302e/.github/workflows/ci.yml#L157",
+  "",
+  ""
+ ]
+}

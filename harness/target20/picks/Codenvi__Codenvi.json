@@ -1,0 +1,68 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Codenvi/Codenvi/be1862786f23412f2c7cfc5b983d9f1589870490/.github/workflows/publish.yml#L74 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Codenvi/Codenvi/be1862786f23412f2c7cfc5b983d9f1589870490/.github/workflows/publish.yml#L107 step: npm test",
+     "https://raw.githubusercontent.com/Codenvi/Codenvi/be1862786f23412f2c7cfc5b983d9f1589870490/server/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {
+    "CODENVI_TEST_PG": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "ENV_VARS": "${{ secrets.ENV_VARS }}",
+    "CODENVI_TEST_PG": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "VPS_HOST": "${{ secrets.VPS_HOST }}",
+    "VPS_USER": "${{ secrets.VPS_USER }}",
+    "VPS_SSH_PRIVATE_KEY": "${{ secrets.VPS_SSH_PRIVATE_KEY }}",
+    "APP_NAME": "${{ steps.cfg.outputs.name }}",
+    "DOMAIN": "${{ steps.cfg.outputs.domain }}",
+    "PORT": "${{ steps.cfg.outputs.port }}"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Codenvi/Codenvi/be1862786f23412f2c7cfc5b983d9f1589870490/server/vitest.config.mts#L9",
+  "https://raw.githubusercontent.com/Codenvi/Codenvi/be1862786f23412f2c7cfc5b983d9f1589870490/server/vitest.config.mts#L9",
+  ""
+ ]
+}

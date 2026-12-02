@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/stratuslabs/agentboard/5871152c201aafaeb367f63f578dfa23871ab92b/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stratuslabs/agentboard/5871152c201aafaeb367f63f578dfa23871ab92b/.github/workflows/ci.yml#L48 step: npm test",
+     "https://raw.githubusercontent.com/stratuslabs/agentboard/5871152c201aafaeb367f63f578dfa23871ab92b/package.json#L38 test: node --test test/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "AGENTBOARD_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "AGENTBOARD_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "ci / build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/stratuslabs/agentboard/5871152c201aafaeb367f63f578dfa23871ab92b/package.json#L38",
+  "",
+  ""
+ ]
+}

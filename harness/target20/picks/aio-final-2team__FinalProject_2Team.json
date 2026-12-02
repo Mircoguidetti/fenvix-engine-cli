@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ API\\ \\(PostgreSQL\\)",
+  "Test\\ API\\ \\(shared\\ HTTP\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": "Test API (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/.github/workflows/ci.yml#L42 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/.github/workflows/ci.yml#L81 step: python -m pytest -q -rs tests/integration/db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -rs tests/integration/db",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -rs tests/integration/db` in .",
+   "step_env": {
+    "DATA_BACKEND": "db"
+   },
+   "env": {
+    "DAILY_NOTE_WRITER": "app.modules.daily_notes.stub_writer:write",
+    "RUN_IN": "api",
+    "TEST_PG_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "TEST_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "DATA_BACKEND": "db"
+   },
+   "regex": "Test\\ API\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-http",
+   "name": "Test API (shared HTTP)",
+   "postgres": "https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/.github/workflows/ci.yml#L42 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/.github/workflows/ci.yml#L134 step: python -m pytest -q -rs $files"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -rs $files",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -rs $files` in .",
+   "step_env": {
+    "DATA_BACKEND": "mock"
+   },
+   "env": {
+    "DAILY_NOTE_WRITER": "app.modules.daily_notes.stub_writer:write",
+    "RUN_IN": "api",
+    "TEST_PG_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "TEST_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "DATA_BACKEND": "mock"
+   },
+   "regex": "Test\\ API\\ \\(shared\\ HTTP\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/.github/workflows/ci.yml#L81",
+  "https://raw.githubusercontent.com/aio-final-2team/FinalProject_2Team/72bd014e1d060411c0a60a6e4f964d1eb6838236/pyproject.toml",
+  "config without -n"
+ ]
+}

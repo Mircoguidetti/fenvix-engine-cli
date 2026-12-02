@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ tipos,\\ pruebas\\ y\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar",
+   "name": "Lint, tipos, pruebas y build",
+   "postgres": "https://raw.githubusercontent.com/Contrum-Projects/Backend/91bccd8b6845df4827c08704ff72bf0def0b7f29/.github/workflows/ci.yml#L18 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Contrum-Projects/Backend/91bccd8b6845df4827c08704ff72bf0def0b7f29/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/Contrum-Projects/Backend/91bccd8b6845df4827c08704ff72bf0def0b7f29/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://cp:cp@localhost:5432/cabello_perfecto?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_ACCESS_SECRET": "secreto-de-acceso-solo-para-ci-0123456789",
+    "JWT_REFRESH_SECRET": "secreto-de-refresco-solo-para-ci-0123456789"
+   },
+   "regex": "Lint,\\ tipos,\\ pruebas\\ y\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Contrum-Projects/Backend/91bccd8b6845df4827c08704ff72bf0def0b7f29/package.json#L17",
+  "https://raw.githubusercontent.com/Contrum-Projects/Backend/91bccd8b6845df4827c08704ff72bf0def0b7f29/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

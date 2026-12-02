@@ -1,0 +1,61 @@
+{
+ "workflow_file": "lint-format-test.yml",
+ "workflow_path": ".github/workflows/lint-format-test.yml",
+ "test_workflow_file": ".github/workflows/lint-format-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/acoruss/acoruss.github.io/54f64036061104e688b724516c6ac8323b3f585b/.github/workflows/lint-format-test.yml#L35 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/acoruss/acoruss.github.io/54f64036061104e688b724516c6ac8323b3f585b/.github/workflows/lint-format-test.yml#L79 step: cd src && python -m pytest ../tests/ -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd src && python -m pytest ../tests/ -v --tb=short",
+   "library": null,
+   "app_test": "test target: `cd src && python -m pytest ../tests/ -v --tb=short` in .",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "DATABASE_URL": "postgres://acoruss:acoruss@localhost:5432/acoruss_test"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "DATABASE_URL": "postgres://acoruss:acoruss@localhost:5432/acoruss_test"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/acoruss/acoruss.github.io/54f64036061104e688b724516c6ac8323b3f585b/.github/workflows/lint-format-test.yml#L79",
+  "",
+  ""
+ ]
+}

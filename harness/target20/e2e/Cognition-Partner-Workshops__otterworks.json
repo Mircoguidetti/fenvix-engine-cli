@@ -1,0 +1,18 @@
+{
+ "repo": "Cognition-Partner-Workshops/otterworks",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "client-e2e",
+   "name": "client-e2e",
+   "file": ".github/workflows/client-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "frontend/client-app/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Cognition-Partner-Workshops/otterworks/c3382397fe0547abb9b05400c7003410871b79e0/frontend/client-app/playwright.config.ts",
+   "regex": "client\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

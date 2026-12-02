@@ -1,0 +1,119 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests",
+  "Tenant\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feat/issue-505-usage-metering"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/.github/workflows/ci.yml#L150 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/.github/workflows/ci.yml#L235 step: pnpm test --filter=\"$TURBO_FILTER\"",
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/apps/admin-ui/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test --filter=\"$TURBO_FILTER\"",
+   "library": null,
+   "app_test": "test target: `pnpm test --filter=\"$TURBO_FILTER\"` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ env.DATABASE_MIGRATION_URL }}",
+    "DATABASE_MIGRATION_URL": "postgresql://platform:platform_test_password@localhost:5432/platform_test",
+    "ANALYTICS_DATABASE_URL": "postgresql://analytics_user:analytics_user_test_password@localhost:5432/platform_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "OPENBAO_ADDR": "http://localhost:8200",
+    "OPENBAO_TRANSIT_KEY": "platform-test",
+    "OPENBAO_TOKEN": "dev-root-token",
+    "ANTHROPIC_API_KEY": "test_key_not_used_in_tests",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_BUCKET": "test-bucket",
+    "S3_ACCESS_KEY": "test",
+    "S3_SECRET_KEY": "test",
+    "ZITADEL_ISSUER": "http://localhost:8080",
+    "ZITADEL_AUDIENCE": "platform-api",
+    "NOVU_API_KEY": "test_key",
+    "NOVU_API_URL": "http://localhost:3010",
+    "APP_URL": "https://platform.example.com"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "isolation-tests",
+   "name": "Tenant isolation",
+   "postgres": "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/.github/workflows/ci.yml#L150 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/.github/workflows/ci.yml#L336 step: pnpm test:isolation --filter=\"$TURBO_FILTER\"",
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/package.json#L14 test:isolation: turbo run test:isolation",
+     "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/apps/api/package.json#L14 test:isolation: vitest run tests/isolation --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:isolation --filter=\"$TURBO_FILTER\"",
+   "library": null,
+   "app_test": "test target: `pnpm test:isolation --filter=\"$TURBO_FILTER\"` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ env.DATABASE_MIGRATION_URL }}",
+    "DATABASE_MIGRATION_URL": "postgresql://platform:platform_test_password@localhost:5432/platform_test",
+    "ANALYTICS_DATABASE_URL": "postgresql://analytics_user:analytics_user_test_password@localhost:5432/platform_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "APP_URL": "https://platform.example.com"
+   },
+   "regex": "Tenant\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/apps/admin-ui/package.json#L14",
+  "https://raw.githubusercontent.com/TinyPhi/OpenWind/601cddafe826c86977f1c069923877a186107b6f/apps/admin-ui/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

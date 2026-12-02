@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/CampDenman/freeholder/236b762283babd6ebc0e81fd1f4e3f3de3796f2a/.github/workflows/ci.yml#L273 services.postgres.image postgres:16@sha256:f1c3376c26f2609ab9f29f71f824103fe2fcd8ee0346485cb6122a4f93df6f94",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CampDenman/freeholder/236b762283babd6ebc0e81fd1f4e3f3de3796f2a/.github/workflows/ci.yml#L313 step: pnpm exec vitest run --shard=${{ matrix.shard }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --shard=${{ matrix.shard }}",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --shard=${{ matrix.shard }}` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/freeholder_test",
+    "PG": "${{ job.services.postgres.id }}"
+   },
+   "regex": "Tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/CampDenman/freeholder/236b762283babd6ebc0e81fd1f4e3f3de3796f2a/.github/workflows/ci.yml#L313",
+  "",
+  ""
+ ]
+}

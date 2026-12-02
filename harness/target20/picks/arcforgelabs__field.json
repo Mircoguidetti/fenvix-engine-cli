@@ -1,0 +1,54 @@
+{
+ "workflow_file": "field-full-release-validation.yml",
+ "workflow_path": ".github/workflows/field-full-release-validation.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / postgres"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "postgres",
+   "postgres": "https://raw.githubusercontent.com/arcforgelabs/field/c344bb18a114003d6573904a0fb956b17c168d99/.github/workflows/ci.yml#L155 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arcforgelabs/field/c344bb18a114003d6573904a0fb956b17c168d99/.github/workflows/ci.yml#L200 step: node --test --test-concurrency=4 \"${files[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-concurrency=4 \"${files[@]}\"",
+   "library": null,
+   "app_test": "test target: `node --test --test-concurrency=4 \"${files[@]}\"` in .",
+   "step_env": {},
+   "env": {
+    "FIELD_DB_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/field_db_test"
+   },
+   "regex": "ci / postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "field-release-checks.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/arcforgelabs/field/c344bb18a114003d6573904a0fb956b17c168d99/.github/workflows/ci.yml#L200",
+  "",
+  ""
+ ]
+}

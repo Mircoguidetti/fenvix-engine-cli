@@ -1,0 +1,62 @@
+{
+ "workflow_file": "lint_and_test.yml",
+ "workflow_path": ".github/workflows/lint_and_test.yml",
+ "test_workflow_file": ".github/workflows/lint_and_test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-alembic"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-alembic",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/yupp-ai/yupp-agent/55eb6bbdedb7ff5b4150984a6b18ccf2812f10d6/.github/workflows/lint_and_test.yml#L109 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yupp-ai/yupp-agent/55eb6bbdedb7ff5b4150984a6b18ccf2812f10d6/.github/workflows/lint_and_test.yml#L137 step: poetry run pytest --test-alembic tests/conftest.py tests/alembic/test_db_datetime_timezone.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest --test-alembic tests/conftest.py tests/alembic/test_db_datetime_timezone.py",
+   "library": null,
+   "app_test": "test target: `poetry run pytest --test-alembic tests/conftest.py tests/alembic/test_db_datetime_timezone.py` in .",
+   "step_env": {
+    "ENVIRONMENT": "test",
+    "ALEMBIC_TEST_DB_URL": "postgresql://postgres:postgres@localhost:5432/test_yadb"
+   },
+   "env": {
+    "ENVIRONMENT": "test",
+    "ALEMBIC_TEST_DB_URL": "postgresql://postgres:postgres@localhost:5432/test_yadb"
+   },
+   "regex": "test\\-alembic",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/yupp-ai/yupp-agent/55eb6bbdedb7ff5b4150984a6b18ccf2812f10d6/.github/workflows/lint_and_test.yml#L137",
+  "https://raw.githubusercontent.com/yupp-ai/yupp-agent/55eb6bbdedb7ff5b4150984a6b18ccf2812f10d6/pyproject.toml",
+  "config without -n"
+ ]
+}

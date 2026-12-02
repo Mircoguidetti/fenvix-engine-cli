@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \\(Node\\.js\\ 26\\.x,\\ Postgres\\ 18,\\ Redis\\ 8\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-postgres",
+   "name": "API (Node.js ${{ matrix.node-version }}, Postgres ${{ matrix.postgres-version }}, Redis ${{ matrix.redis-version }})",
+   "postgres": "https://raw.githubusercontent.com/BFSSI-Bioinformatics-Lab/intake24/3ee832f7ca2c4fd74db849ad19387cb42ffd4d71/.github/workflows/ci.yml#L78 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BFSSI-Bioinformatics-Lab/intake24/3ee832f7ca2c4fd74db849ad19387cb42ffd4d71/.github/workflows/ci.yml#L138 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/BFSSI-Bioinformatics-Lab/intake24/3ee832f7ca2c4fd74db849ad19387cb42ffd4d71/apps/api/package.json#L27 test:integration: vitest ./__tests__/integration/index.test.ts --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in apps/api",
+   "step_env": {},
+   "env": {
+    "DB_TEST_SYSTEM_HOST": "localhost",
+    "DB_TEST_SYSTEM_PORT": "5432",
+    "DB_TEST_FOODS_HOST": "localhost",
+    "DB_TEST_FOODS_PORT": "5432"
+   },
+   "regex": "API\\ \\(Node\\.js\\ 26\\.x,\\ Postgres\\ 18,\\ Redis\\ 8\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "26.x",
+     "postgres-version": 18,
+     "redis-version": 8
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/BFSSI-Bioinformatics-Lab/intake24/3ee832f7ca2c4fd74db849ad19387cb42ffd4d71/apps/api/package.json#L27",
+  "https://raw.githubusercontent.com/BFSSI-Bioinformatics-Lab/intake24/3ee832f7ca2c4fd74db849ad19387cb42ffd4d71/apps/api/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

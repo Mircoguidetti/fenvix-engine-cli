@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ashniva-Technologies/marketing/7d3e6605b9558d2902ff02da3395996d08a60519/.github/workflows/ci.yml#L18 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ashniva-Technologies/marketing/7d3e6605b9558d2902ff02da3395996d08a60519/.github/workflows/ci.yml#L54 step: pnpm test",
+     "https://raw.githubusercontent.com/Ashniva-Technologies/marketing/7d3e6605b9558d2902ff02da3395996d08a60519/package.json#L9 test: vitest run --project unit --project web && pnpm --filter @ashniva/connectors test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ashniva:ashniva@127.0.0.1:5432/ashniva_ci",
+    "TEST_DATABASE_URL": "postgresql://ashniva:ashniva@127.0.0.1:5432/ashniva_test",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379/15",
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "API_URL": "http://localhost:4100"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Ashniva-Technologies/marketing/7d3e6605b9558d2902ff02da3395996d08a60519/vitest.config.ts#L39",
+  "https://raw.githubusercontent.com/Ashniva-Technologies/marketing/7d3e6605b9558d2902ff02da3395996d08a60519/vitest.config.ts#L39",
+  ""
+ ]
+}

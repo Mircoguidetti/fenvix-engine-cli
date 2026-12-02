@@ -1,0 +1,18 @@
+{
+ "repo": "overnightworks/hopin",
+ "jobs": [
+  {
+   "job_id": "e2e-shard",
+   "name": "End-to-end shard ${{ matrix.shard }}",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/overnightworks/hopin/bc8739cda160ec7cfa44591c0f22f34ae2bded68/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ shard\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 5
+  }
+ ],
+ "other_workflows": []
+}

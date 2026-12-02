@@ -1,0 +1,67 @@
+{
+ "workflow_file": "sonar.yml",
+ "workflow_path": ".github/workflows/sonar.yml",
+ "test_workflow_file": ".github/workflows/sonar.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "SonarQube\\ analysis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sonarqube",
+   "name": "SonarQube analysis",
+   "postgres": "https://raw.githubusercontent.com/30Blackbirds/resotone/2f39a833de2c910f07ece7315a8f1ca90554580e/.github/workflows/sonar.yml#L57 services.postgres.image postgres:16-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/30Blackbirds/resotone/2f39a833de2c910f07ece7315a8f1ca90554580e/.github/workflows/sonar.yml#L124 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/30Blackbirds/resotone/2f39a833de2c910f07ece7315a8f1ca90554580e/studio/package.json#L15 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in studio",
+   "step_env": {},
+   "env": {
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "SONAR_HOST_URL": "${{ secrets.SONAR_HOST_URL }}",
+    "GOTOOLCHAIN": "local",
+    "RESONANS_TEST_DB_URL": "postgres://ci:ci@localhost:5432/ci?sslmode=disable",
+    "RESONANS_TEST_SCOPE": "sonar${{ github.run_id }}a${{ github.run_attempt }}",
+    "SONAR_PROJECT_KEY": "KlangHaus_resonans_7e9bb7e1-ee71-479d-9904-a02be28f4d30",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}"
+   },
+   "regex": "SonarQube\\ analysis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/30Blackbirds/resotone/2f39a833de2c910f07ece7315a8f1ca90554580e/studio/package.json#L15",
+  "https://raw.githubusercontent.com/30Blackbirds/resotone/2f39a833de2c910f07ece7315a8f1ca90554580e/studio/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

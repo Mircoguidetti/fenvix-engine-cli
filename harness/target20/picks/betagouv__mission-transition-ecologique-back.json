@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ \\&\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit & integration tests",
+   "postgres": "https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/.github/workflows/ci.yml#L66 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/.github/workflows/ci.yml#L88 step: pnpm test:unit",
+     "https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/package.json#L35 test:unit: nx run @tee-backoffice/cms:test:unit",
+     "https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/apps/cms/project.json#L68 nx @tee-backoffice/cms:test:unit: {\"executor\": \"nx:run-commands\", \"options\": {\"command\": \"vitest run --config vitest.unit.config.mts\", \"cwd\": \"{projectRoot}\"}}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:unit",
+   "library": null,
+   "app_test": "test target: `pnpm test:unit` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URI": "postgres://tee:tee@localhost:5432/tee_test"
+   },
+   "regex": "Unit\\ \\&\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/apps/cms/vitest.config.mts#L12",
+  "https://raw.githubusercontent.com/betagouv/mission-transition-ecologique-back/ad79fd83abf771eea65aa492577c77f8b576f1c3/apps/cms/vitest.config.mts#L12",
+  ""
+ ]
+}

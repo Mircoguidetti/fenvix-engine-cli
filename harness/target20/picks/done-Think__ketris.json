@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/done-Think/ketris/dcabdbf63d6344a00fee96e9df0e61ad7f0cd860/.github/workflows/ci.yml#L54 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/done-Think/ketris/dcabdbf63d6344a00fee96e9df0e61ad7f0cd860/.github/workflows/ci.yml#L89 step: node --test scripts/tests/ci-validation.test.mjs scripts/tests/ci-local-attestation.test.mjs scripts/tests/local-validation.test.mjs scripts/tests/commitlint-co"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/tests/ci-validation.test.mjs scripts/tests/ci-local-attestation.test.mjs scripts/tests/local-validation.test.mjs scripts/tests/commitlint-config.test.mjs scripts/tests/staging-release.test.mjs scripts/tests/explore-staging-rate-limit.test.mjs scripts/tests/face-check-retention.test.mjs scripts/tests/face-check-invitation-emails.test.mjs scripts/tests/face-check-analysis.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/tests/ci-validation.test.mjs scripts/tests/ci-local-attestation.test.mjs scripts/tests/local-validation.test.mjs scripts/tests/commitlint-co` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ketris:ketris@localhost:55432/ketris?schema=public",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "NEXTAUTH_SECRET": "ci-nextauth-secret",
+    "AUTH_TOKEN_SECRET": "ci-auth-token-secret",
+    "PLATFORM_TOKEN_SECRET": "ci-platform-token-secret",
+    "PASSWORD_RESET_TOKEN_SECRET": "ci-password-reset-token-secret",
+    "CONTRACTS_DATA_ENCRYPTION_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "RENAME_REHEARSAL_SERVER_URL": "postgresql://ketris:ketris@127.0.0.1:55432/postgres",
+    "FACE_CHECK_TEST_SERVER_URL": "postgresql://ketris:ketris@127.0.0.1:55432/postgres"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/done-Think/ketris/dcabdbf63d6344a00fee96e9df0e61ad7f0cd860/.github/workflows/ci.yml#L89",
+  "",
+  ""
+ ]
+}

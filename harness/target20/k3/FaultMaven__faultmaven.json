@@ -1,0 +1,1310 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+filename%3Aci-cd.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 233,
+"n_paths": 233,
+"test_paths": [
+"tests/unit/infrastructure/llm/providers/test_openai_temperature_correction.py",
+"tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py",
+"tests/unit/infrastructure/llm/providers/test_openai_prompt_cache_breakpoint.py",
+"tests/unit/infrastructure/llm/providers/test_openai_messages.py",
+"tests/offline_tiktoken.py",
+"tests/infrastructure/test_router.py",
+"tests/unit/config/test_role_routing.py",
+"tests/unit/config/test_llm_validation.py",
+"tests/unit/utils/test_token_estimation.py",
+"tests/unit/utils/test_schema_converter.py",
+"tests/unit/config/test_turn_ceiling_1905.py",
+"tests/unit/config/test_da_model_resolution_2142.py",
+"tests/unit/infrastructure/llm/test_router_metrics.py",
+"tests/unit/config/test_override_read_failure_2987.py",
+"tests/unit/infrastructure/llm/test_router_messages.py",
+"tests/unit/infrastructure/llm/test_router_caching_e2e.py",
+"tests/unit/infrastructure/llm/test_role_model_routing.py",
+"tests/unit/infrastructure/llm/test_pricing.py",
+"tests/unit/config/test_presets.py",
+"tests/unit/core/investigation/test_work_gate_crossing.py",
+"tests/unit/config/test_investigation_capability.py",
+"tests/infrastructure/test_llm_providers.py",
+"tests/unit/config/test_presets_read_the_settings_view_2008.py",
+"tests/unit/infrastructure/llm/test_provider_override.py",
+"tests/unit/infrastructure/llm/test_billing_structured_codes.py",
+"tests/unit/infrastructure/llm/providers/test_azure_provider.py",
+"tests/eval/conversion_splitting/README.md",
+"tests/unit/infrastructure/llm/test_router_live_settings_2320.py",
+"tests/unit/core/investigation/test_intent_resolver_classifier.py",
+"tests/unit/infrastructure/llm/providers/test_local_tool_calls.py",
+"tests/conftest.py",
+"tests/unit/infrastructure/llm/providers/test_extract_tool_calls.py",
+"tests/unit/config/test_llm_config_propagation.py",
+"tests/unit/core/investigation/test_evidence_analyzed_wording_1769.py",
+"tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py",
+"tests/unit/infrastructure/llm/providers/test_stop_reason.py",
+"tests/unit/test_run_server_options.py",
+"tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py",
+"tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py",
+"tests/unit/utils/test_plain_encoding_2948.py",
+"tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py",
+"tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py",
+"tests/unit/test_test_data_root.py",
+"tests/unit/config/test_provider_timeout_overrides.py",
+"tests/unit/infrastructure/llm/test_output_floor.py",
+"tests/unit/infrastructure/llm/providers/test_id_less_tool_call_1998.py",
+"tests/unit/test_network_guard.py",
+"tests/unit/infrastructure/llm/test_metering.py",
+"tests/integration/test_main_app.py",
+"tests/unit/infrastructure/llm/providers/test_local_messages_transport_2016.py",
+"tests/unit/infrastructure/llm/providers/test_local_transport_errors.py",
+"tests/unit/architecture/test_configuration_compliance.py",
+"tests/unit/infrastructure/llm/test_response_cache.py",
+"tests/integration/test_coherence_refused_command_mints_no_secret_2705.py",
+"tests/unit/architecture/test_model_dispatch_lexical_1998.py",
+"tests/unit/core/investigation/test_kb_push_policy_1360_1361.py",
+"tests/infrastructure/test_redaction.py",
+"tests/unit/infrastructure/llm/test_provider_capability_overrides.py",
+"tests/integration/test_event_loop_lag_is_scraped.py",
+"tests/unit/infrastructure/shims/test_metrics.py",
+"tests/unit/api/test_admin_config_endpoints.py",
+"tests/unit/scripts/test_security_alert_sweep.py",
+"tests/infrastructure/test_llm_registry_comprehensive.py",
+"tests/infrastructure/test_observability_integration.py",
+"tests/unit/api/test_request_validation_handler.py",
+"tests/unit/core/investigation/test_toolless_turn_single_shot_routing.py",
+"tests/unit/infrastructure/llm/test_log_lines_name_exceptions_2889.py",
+"tests/integration/core/test_llm_retry_chain.py",
+"tests/unit/config/test_agent_provider_timeout_overrides.py",
+"tests/unit/infrastructure/llm/test_usage_ledger.py",
+"tests/unit/core/investigation/test_kb_context_fetch_turn.py",
+"tests/unit/infrastructure/llm/providers/test_reasoning_intent.py",
+"tests/unit/core/investigation/test_evidence_trail_wording_1751.py",
+"tests/unit/infrastructure/llm/test_llm_exception_retryable.py",
+"tests/unit/core/investigation/test_prompt_renders_hypothesis_ids.py",
+"tests/unit/infrastructure/test_base_client_reraise.py",
+"tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py",
+"tests/unit/core/investigation/test_tool_call_echo_shapes_1998.py",
+"tests/unit/api/test_log_lines_exc_info_2889_sweep.py",
+"tests/unit/core/investigation/test_llm_error_handler.py",
+"tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py",
+"tests/unit/test_container_integration_comprehensive.py",
+"tests/unit/core/investigation/test_prompt_budget_allocator.py",
+"tests/integration/test_revocation_watermark_gauge_is_scraped.py",
+"tests/unit/modules/case/test_title_source_limit_3135.py",
+"tests/unit/core/investigation/test_narration_overclaim_apply.py",
+"tests/unit/core/investigation/test_agent_meta_prompt_1328.py",
+"tests/unit/core/investigation/test_requested_forcing_1755.py",
+"tests/unit/modules/agent/test_investigation_service.py",
+"tests/unit/architecture/test_model_refusal_propagates_1998.py",
+"tests/unit/core/investigation/prompts/test_unseen_text_rule_2401.py",
+"tests/unit/infrastructure/llm/providers/test_chain_failure_order_2833.py",
+"tests/unit/core/investigation/prompts/test_unrunnable_check_blocker_2101.py",
+"tests/unit/core/investigation/prompts/test_investigation_prefix_613.py",
+"tests/unit/modules/preprocessing/extractors/config_redaction_oracle_3174.json",
+"tests/unit/infrastructure/llm/providers/test_openai_token_param_correction.py",
+"tests/README.md",
+"tests/unit/infrastructure/llm/test_route_per_provider_2836.py",
+"tests/unit/core/investigation/test_schema_strict_mode.py",
+"tests/unit/infrastructure/llm/providers/test_huggingface_router_2111.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 163,
+"n_paths": 163,
+"test_paths": [
+"tests/unit/scripts/test_anthropic_thinking_controls.py",
+"tests/unit/config/test_anthropic_thinking_mode_setting.py",
+"tests/unit/infrastructure/llm/providers/test_anthropic_messages.py",
+"tests/unit/infrastructure/llm/providers/test_anthropic_request_shape.py",
+"tests/unit/infrastructure/llm/providers/test_anthropic_thinking.py",
+"tests/README.md",
+"tests/integration/real_llm/conftest.py",
+"tests/integration/real_llm/__init__.py",
+"tests/unit/config/test_llm_validation.py",
+"tests/unit/utils/test_token_estimation.py",
+"tests/eval/conversion_splitting/README.md",
+"tests/unit/container/test_da_tool_registry.py",
+"tests/unit/infrastructure/llm/test_metering.py",
+"tests/unit/config/test_da_model_resolution_2142.py",
+"tests/unit/infrastructure/llm/test_router_caching_e2e.py",
+"tests/unit/infrastructure/llm/test_pricing.py",
+"tests/unit/infrastructure/llm/test_router_opik_span_613.py",
+"tests/unit/infrastructure/llm/test_usage_ledger.py",
+"tests/unit/config/test_investigation_capability.py",
+"tests/unit/infrastructure/llm/test_provider_override.py",
+"tests/unit/infrastructure/llm/test_billing_structured_codes.py",
+"tests/unit/infrastructure/llm/test_router_live_settings_2320.py",
+"tests/unit/config/test_role_routing.py",
+"tests/conftest.py",
+"tests/unit/core/investigation/test_milestone_engine_function_calling.py",
+"tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py",
+"tests/unit/modules/case/test_turn_deadline_binding.py",
+"tests/unit/infrastructure/llm/test_json_response.py",
+"tests/unit/infrastructure/llm/providers/test_stop_reason.py",
+"tests/unit/test_network_guard.py",
+"tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py",
+"tests/unit/utils/test_plain_encoding_2948.py",
+"tests/unit/config/test_presets.py",
+"tests/unit/infrastructure/llm/test_llm_exception_retryable.py",
+"tests/unit/config/test_provider_timeout_overrides.py",
+"tests/unit/config/test_turn_ceiling_1905.py",
+"tests/integration/api/test_admin_llm_usage_api.py",
+"tests/unit/core/investigation/test_work_gate_crossing.py",
+"tests/integration/real_llm/test_inv01_gate1_presentation.py",
+"tests/infrastructure/test_llm_providers.py",
+"tests/unit/infrastructure/llm/virtual_time/test_usage_ledger_drain_deadline.py",
+"tests/unit/infrastructure/llm/test_provider_capability_overrides.py",
+"tests/integration/test_event_loop_lag_is_scraped.py",
+"tests/unit/config/test_override_read_failure_2987.py",
+"tests/unit/core/investigation/test_refusal_reduced_retry_1770.py",
+"tests/integration/test_llm_usage_retention.py",
+"tests/unit/api/test_admin_config_endpoints.py",
+"tests/unit/infrastructure/llm/test_output_floor.py",
+"tests/integration/test_admin_llm_usage_postgres.py",
+"tests/infrastructure/test_llm_registry_comprehensive.py",
+"tests/infrastructure/logging/test_config.py",
+"tests/unit/config/test_agent_provider_timeout_overrides.py",
+"tests/unit/infrastructure/llm/providers/test_reasoning_intent.py",
+"tests/integration/test_alembic_migrations.py",
+"tests/unit/core/investigation/test_requested_forcing_1755.py",
+"tests/integration/test_llm_usage_ledger_coverage.py",
+"tests/unit/infrastructure/llm/test_route_per_provider_2836.py",
+"tests/unit/test_container_integration_comprehensive.py",
+"tests/unit/infrastructure/llm/test_router_remints_1998.py",
+"tests/integration/test_revocation_watermark_gauge_is_scraped.py",
+"tests/unit/infrastructure/installation/test_packaging.py",
+"tests/unit/core/investigation/test_narration_overclaim_apply.py",
+"tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py",
+"tests/unit/core/investigation/test_response_synthesis_1442.py",
+"tests/unit/core/investigation/test_agent_meta_prompt_1328.py",
+"tests/integration/security/test_llm_usage_ledger_postgres.py",
+"tests/unit/core/investigation/test_context_overflow_degrade.py",
+"tests/unit/modules/agent/test_investigation_service.py",
+"tests/unit/core/investigation/test_prompt_budget_allocator.py",
+"tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py",
+"tests/unit/infrastructure/llm/test_provider_schema_invariants.py",
+"tests/unit/core/investigation/test_state_drop_notice_2811.py",
+"tests/unit/architecture/test_server_written_rows_census_1660.py",
+"tests/unit/core/investigation/test_evidence_trail_wording_1751.py",
+"tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py",
+"tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py",
+"tests/unit/infrastructure/llm/providers/test_provider_boundary_1998.py",
+"tests/unit/infrastructure/security/test_secret_patterns_1980.py",
+"tests/unit/core/investigation/test_milestone_engine_tool_loop.py",
+"tests/unit/core/investigation/prompts/test_investigation_prefix_613.py",
+"tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py",
+"tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py",
+"tests/ci_shard_durations.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/conftest.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AFaultMaven%2Ffaultmaven+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_temperature_correction.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_temperature_correction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_prompt_cache_breakpoint.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_prompt_cache_breakpoint.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_messages.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/offline_tiktoken.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/offline_tiktoken.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_router.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_router.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_role_routing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_role_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_llm_validation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_llm_validation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/utils/test_token_estimation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/utils/test_token_estimation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/utils/test_schema_converter.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/utils/test_schema_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_turn_ceiling_1905.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_turn_ceiling_1905.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_da_model_resolution_2142.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_da_model_resolution_2142.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_router_metrics.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_metrics.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_override_read_failure_2987.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_override_read_failure_2987.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_router_messages.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_router_caching_e2e.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_caching_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_role_model_routing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_role_model_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_pricing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_pricing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_presets.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_presets.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_work_gate_crossing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_work_gate_crossing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_investigation_capability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_investigation_capability.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_llm_providers.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_presets_read_the_settings_view_2008.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_presets_read_the_settings_view_2008.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_provider_override.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_override.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_billing_structured_codes.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_billing_structured_codes.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_azure_provider.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_azure_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/eval/conversion_splitting/README.md",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/eval/conversion_splitting/README.md"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_router_live_settings_2320.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_live_settings_2320.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_intent_resolver_classifier.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_intent_resolver_classifier.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_local_tool_calls.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_local_tool_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_extract_tool_calls.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_extract_tool_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_llm_config_propagation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_llm_config_propagation.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_evidence_analyzed_wording_1769.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_evidence_analyzed_wording_1769.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_stop_reason.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_stop_reason.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_run_server_options.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_run_server_options.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/utils/test_plain_encoding_2948.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/utils/test_plain_encoding_2948.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_test_data_root.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_test_data_root.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_provider_timeout_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_provider_timeout_overrides.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_output_floor.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_output_floor.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_id_less_tool_call_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_id_less_tool_call_1998.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_network_guard.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_network_guard.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_metering.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_metering.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_main_app.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_main_app.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_local_messages_transport_2016.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_local_messages_transport_2016.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_local_transport_errors.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_local_transport_errors.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/architecture/test_configuration_compliance.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/architecture/test_configuration_compliance.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_response_cache.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_response_cache.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_coherence_refused_command_mints_no_secret_2705.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_coherence_refused_command_mints_no_secret_2705.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/architecture/test_model_dispatch_lexical_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/architecture/test_model_dispatch_lexical_1998.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_kb_push_policy_1360_1361.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_kb_push_policy_1360_1361.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_redaction.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_redaction.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_provider_capability_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_capability_overrides.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_event_loop_lag_is_scraped.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_event_loop_lag_is_scraped.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/shims/test_metrics.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/shims/test_metrics.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/api/test_admin_config_endpoints.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/api/test_admin_config_endpoints.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/scripts/test_security_alert_sweep.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/scripts/test_security_alert_sweep.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_llm_registry_comprehensive.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_llm_registry_comprehensive.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_observability_integration.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_observability_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/api/test_request_validation_handler.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/api/test_request_validation_handler.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_toolless_turn_single_shot_routing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_toolless_turn_single_shot_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_log_lines_name_exceptions_2889.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_log_lines_name_exceptions_2889.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/core/test_llm_retry_chain.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/core/test_llm_retry_chain.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/config/test_agent_provider_timeout_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_agent_provider_timeout_overrides.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_usage_ledger.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_usage_ledger.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_kb_context_fetch_turn.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_kb_context_fetch_turn.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_reasoning_intent.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_reasoning_intent.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_evidence_trail_wording_1751.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_evidence_trail_wording_1751.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_llm_exception_retryable.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_llm_exception_retryable.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_prompt_renders_hypothesis_ids.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_prompt_renders_hypothesis_ids.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/test_base_client_reraise.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/test_base_client_reraise.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_tool_call_echo_shapes_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_tool_call_echo_shapes_1998.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/api/test_log_lines_exc_info_2889_sweep.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/api/test_log_lines_exc_info_2889_sweep.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_llm_error_handler.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_llm_error_handler.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/test_container_integration_comprehensive.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_container_integration_comprehensive.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_prompt_budget_allocator.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_prompt_budget_allocator.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_revocation_watermark_gauge_is_scraped.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_revocation_watermark_gauge_is_scraped.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/case/test_title_source_limit_3135.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/case/test_title_source_limit_3135.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_narration_overclaim_apply.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_narration_overclaim_apply.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_agent_meta_prompt_1328.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_agent_meta_prompt_1328.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_requested_forcing_1755.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_requested_forcing_1755.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/agent/test_investigation_service.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/agent/test_investigation_service.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/architecture/test_model_refusal_propagates_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/architecture/test_model_refusal_propagates_1998.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/prompts/test_unseen_text_rule_2401.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/prompts/test_unseen_text_rule_2401.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_chain_failure_order_2833.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_chain_failure_order_2833.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/prompts/test_unrunnable_check_blocker_2101.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/prompts/test_unrunnable_check_blocker_2101.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/prompts/test_investigation_prefix_613.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/prompts/test_investigation_prefix_613.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/preprocessing/extractors/config_redaction_oracle_3174.json",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/preprocessing/extractors/config_redaction_oracle_3174.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_token_param_correction.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_token_param_correction.py"
+},
+{
+"term": "openai",
+"path": "tests/README.md",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/README.md"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_route_per_provider_2836.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_route_per_provider_2836.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_schema_strict_mode.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_schema_strict_mode.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_huggingface_router_2111.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_huggingface_router_2111.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/case/test_turn_deadline_binding.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/case/test_turn_deadline_binding.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_provider_schema_invariants.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_schema_invariants.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/test_json_response.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_json_response.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/cli/test_wipe_redis_families_2958.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/cli/test_wipe_redis_families_2958.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_metrics_exporter.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_metrics_exporter.py"
+},
+{
+"term": "openai",
+"path": "tests/infrastructure/test_security_processing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_security_processing.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_llm_usage_ledger_coverage.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_llm_usage_ledger_coverage.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/container/test_no_eager_embedding_load.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/container/test_no_eager_embedding_load.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/installation/test_packaging.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/installation/test_packaging.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/prompts/test_fenced_channels.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/prompts/test_fenced_channels.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_gemini_function_calling.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_gemini_function_calling.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/health/test_component_monitor_probes.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/health/test_component_monitor_probes.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_exclusion_narration_1911.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_exclusion_narration_1911.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_milestone_engine_tool_loop.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_milestone_engine_tool_loop.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_response_synthesis_1442.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_response_synthesis_1442.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_context_sliding_window.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_context_sliding_window.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_output_truncation_retry.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_output_truncation_retry.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/core/investigation/test_schema_constraints_reach_the_provider.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_schema_constraints_reach_the_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_provider_boundary_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_provider_boundary_1998.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/security/test_secret_patterns_1980.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/security/test_secret_patterns_1980.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/llm/providers/test_anthropic_messages.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_anthropic_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/preprocessing/extractors/test_config_extractor.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/preprocessing/extractors/test_config_extractor.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/modules/knowledge/test_item_title_scrubbed_on_create_1981.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/knowledge/test_item_title_scrubbed_on_create_1981.py"
+},
+{
+"term": "openai",
+"path": "tests/unit/infrastructure/logging/test_log_lines_hold_no_case_content_2890.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/logging/test_log_lines_hold_no_case_content_2890.py"
+},
+{
+"term": "openai",
+"path": "tests/ci_shard_durations.json",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/ci_shard_durations.json"
+},
+{
+"term": "openai",
+"path": "tests/unit/architecture/test_llm_call_metering_census.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/architecture/test_llm_call_metering_census.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/scripts/test_anthropic_thinking_controls.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/scripts/test_anthropic_thinking_controls.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_anthropic_thinking_mode_setting.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_anthropic_thinking_mode_setting.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_anthropic_messages.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_anthropic_messages.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_anthropic_request_shape.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_anthropic_request_shape.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_anthropic_thinking.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_anthropic_thinking.py"
+},
+{
+"term": "anthropic",
+"path": "tests/README.md",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/README.md"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/real_llm/conftest.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/real_llm/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/real_llm/__init__.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/real_llm/__init__.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_llm_validation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_llm_validation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/utils/test_token_estimation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/utils/test_token_estimation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/eval/conversion_splitting/README.md",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/eval/conversion_splitting/README.md"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/container/test_da_tool_registry.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/container/test_da_tool_registry.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_metering.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_metering.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_da_model_resolution_2142.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_da_model_resolution_2142.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_router_caching_e2e.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_caching_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_pricing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_pricing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_router_opik_span_613.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_opik_span_613.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_usage_ledger.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_usage_ledger.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_investigation_capability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_investigation_capability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_provider_override.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_override.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_billing_structured_codes.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_billing_structured_codes.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_router_live_settings_2320.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_live_settings_2320.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_role_routing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_role_routing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_milestone_engine_function_calling.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_milestone_engine_function_calling.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_provider_error_retryable.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/modules/case/test_turn_deadline_binding.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/case/test_turn_deadline_binding.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_json_response.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_json_response.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_stop_reason.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_stop_reason.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_network_guard.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_network_guard.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_token_extraction_and_caching.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/utils/test_plain_encoding_2948.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/utils/test_plain_encoding_2948.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_presets.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_presets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_llm_exception_retryable.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_llm_exception_retryable.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_provider_timeout_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_provider_timeout_overrides.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_turn_ceiling_1905.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_turn_ceiling_1905.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/api/test_admin_llm_usage_api.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/api/test_admin_llm_usage_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_work_gate_crossing.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_work_gate_crossing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/real_llm/test_inv01_gate1_presentation.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/real_llm/test_inv01_gate1_presentation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/infrastructure/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_llm_providers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/virtual_time/test_usage_ledger_drain_deadline.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/virtual_time/test_usage_ledger_drain_deadline.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_provider_capability_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_capability_overrides.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_event_loop_lag_is_scraped.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_event_loop_lag_is_scraped.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_override_read_failure_2987.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_override_read_failure_2987.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_refusal_reduced_retry_1770.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_refusal_reduced_retry_1770.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_llm_usage_retention.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_llm_usage_retention.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/api/test_admin_config_endpoints.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/api/test_admin_config_endpoints.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_output_floor.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_output_floor.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_admin_llm_usage_postgres.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_admin_llm_usage_postgres.py"
+},
+{
+"term": "anthropic",
+"path": "tests/infrastructure/test_llm_registry_comprehensive.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/test_llm_registry_comprehensive.py"
+},
+{
+"term": "anthropic",
+"path": "tests/infrastructure/logging/test_config.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/infrastructure/logging/test_config.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config/test_agent_provider_timeout_overrides.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/config/test_agent_provider_timeout_overrides.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_reasoning_intent.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_reasoning_intent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_alembic_migrations.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_alembic_migrations.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_requested_forcing_1755.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_requested_forcing_1755.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_llm_usage_ledger_coverage.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_llm_usage_ledger_coverage.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_route_per_provider_2836.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_route_per_provider_2836.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/test_container_integration_comprehensive.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/test_container_integration_comprehensive.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_router_remints_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_remints_1998.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_revocation_watermark_gauge_is_scraped.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/test_revocation_watermark_gauge_is_scraped.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/installation/test_packaging.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/installation/test_packaging.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_narration_overclaim_apply.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_narration_overclaim_apply.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_router_knobs_never_reach_a_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_response_synthesis_1442.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_response_synthesis_1442.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_agent_meta_prompt_1328.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_agent_meta_prompt_1328.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/security/test_llm_usage_ledger_postgres.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/integration/security/test_llm_usage_ledger_postgres.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_context_overflow_degrade.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_context_overflow_degrade.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/modules/agent/test_investigation_service.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/modules/agent/test_investigation_service.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_prompt_budget_allocator.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_prompt_budget_allocator.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_tool_loop_request_stability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/test_provider_schema_invariants.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/test_provider_schema_invariants.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_state_drop_notice_2811.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_state_drop_notice_2811.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/architecture/test_server_written_rows_census_1660.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/architecture/test_server_written_rows_census_1660.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_evidence_trail_wording_1751.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_evidence_trail_wording_1751.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_error_category_at_the_boundary.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_rate_limit_wait_2793.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_provider_boundary_1998.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_provider_boundary_1998.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/security/test_secret_patterns_1980.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/security/test_secret_patterns_1980.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/test_milestone_engine_tool_loop.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/test_milestone_engine_tool_loop.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/core/investigation/prompts/test_investigation_prefix_613.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/core/investigation/prompts/test_investigation_prefix_613.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_local_tool_calling_capability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/unit/infrastructure/llm/providers/test_openai_reasoning_effort_config.py"
+},
+{
+"term": "anthropic",
+"path": "tests/ci_shard_durations.json",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/ci_shard_durations.json"
+},
+{
+"term": "langchain",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/tests/conftest.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T22:11:32Z"
+}

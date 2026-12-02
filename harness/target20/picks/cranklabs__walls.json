@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "Full\\ CI\\ on\\ the\\ release\\ commit / Authentication\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "auth-tests",
+   "name": "Authentication Tests",
+   "postgres": "https://raw.githubusercontent.com/cranklabs/walls/76989f98d1ca1b6f9c1665755c02b2778f3ace45/.github/workflows/ci.yml#L26 services.postgres.image postgres:17.9-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cranklabs/walls/76989f98d1ca1b6f9c1665755c02b2778f3ace45/.github/workflows/ci.yml#L48 step: npm test",
+     "https://raw.githubusercontent.com/cranklabs/walls/76989f98d1ca1b6f9c1665755c02b2778f3ace45/package.json#L22 test: node --experimental-strip-types --test tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://walls_test:walls_test_fixture@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/walls_auth_test"
+   },
+   "regex": "Full\\ CI\\ on\\ the\\ release\\ commit / Authentication\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cranklabs/walls/76989f98d1ca1b6f9c1665755c02b2778f3ace45/package.json#L22",
+  "",
+  ""
+ ]
+}

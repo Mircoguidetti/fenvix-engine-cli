@@ -1,0 +1,58 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ pytest"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend pytest",
+   "postgres": "https://raw.githubusercontent.com/PolicyEngine/policyengine-uk-chat/c1941810f8334c2201edfe800636b1139d8ab7f8/.github/workflows/tests.yml#L27 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PolicyEngine/policyengine-uk-chat/c1941810f8334c2201edfe800636b1139d8ab7f8/.github/workflows/tests.yml#L55 step: make test-backend",
+     "https://raw.githubusercontent.com/PolicyEngine/policyengine-uk-chat/c1941810f8334c2201edfe800636b1139d8ab7f8/Makefile#L58 make test-backend"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-backend",
+   "library": null,
+   "app_test": "test target: `make test-backend` in .",
+   "step_env": {},
+   "env": {
+    "CAPABILITY_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/capability_test"
+   },
+   "regex": "Backend\\ pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PolicyEngine/policyengine-uk-chat/c1941810f8334c2201edfe800636b1139d8ab7f8/Makefile#L58",
+  "",
+  ""
+ ]
+}

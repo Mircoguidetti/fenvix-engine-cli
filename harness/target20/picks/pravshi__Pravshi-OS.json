@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pravshi/Pravshi-OS/ad69e8044051e8f9be613f6c06416460d59b4d48/.github/workflows/ci.yml#L70 services.postgres.image postgres:18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pravshi/Pravshi-OS/ad69e8044051e8f9be613f6c06416460d59b4d48/.github/workflows/ci.yml#L254 step: pnpm test",
+     "https://raw.githubusercontent.com/pravshi/Pravshi-OS/ad69e8044051e8f9be613f6c06416460d59b4d48/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NEON_LOCAL_WSPROXY": "localhost:8080",
+    "NEON_LOCAL_PG_ADDRESS": "postgres:5432",
+    "APP_URL": "http://localhost:3000",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "neondb"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/pravshi/Pravshi-OS/ad69e8044051e8f9be613f6c06416460d59b4d48/vitest.config.mts#L38",
+  "https://raw.githubusercontent.com/pravshi/Pravshi-OS/ad69e8044051e8f9be613f6c06416460d59b4d48/vitest.config.mts#L38",
+  ""
+ ]
+}

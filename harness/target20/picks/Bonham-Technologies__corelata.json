@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "engine",
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "engine",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine@sha256:1d5b02d3a9941fbd52437db4107f8c52d6297dac553ca1e5c299ebb3756b4857",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/.github/workflows/ci.yml#L46 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in engine",
+   "step_env": {},
+   "env": {
+    "CORELATA_TEST_DATABASE_URL": "postgresql://corelata:corelata@127.0.0.1:5432/postgres"
+   },
+   "regex": "engine",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine@sha256:1d5b02d3a9941fbd52437db4107f8c52d6297dac553ca1e5c299ebb3756b4857",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/.github/workflows/ci.yml#L46 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in api",
+   "step_env": {},
+   "env": {
+    "CORELATA_TEST_DATABASE_URL": "postgresql://corelata:corelata@127.0.0.1:5432/postgres"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/.github/workflows/ci.yml#L46",
+  "https://raw.githubusercontent.com/Bonham-Technologies/corelata/2354f4790e4127daa6843a199aa67bda9f65e910/engine/pyproject.toml",
+  "config without -n"
+ ]
+}

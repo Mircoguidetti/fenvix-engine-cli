@@ -1,0 +1,60 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BetterCorp/BetterFrame/58d7b9ae5b0c91c237aba36c28f5d8d8732b207e/.github/workflows/validate.yml#L38 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BetterCorp/BetterFrame/58d7b9ae5b0c91c237aba36c28f5d8d8732b207e/.github/workflows/validate.yml#L72 step: node --test deploy/nodered-manager/display-scope.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test deploy/nodered-manager/display-scope.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test deploy/nodered-manager/display-scope.test.cjs` in .",
+   "step_env": {
+    "BF_NODERED_MANAGER_SECRET": "0123456789abcdef0123456789abcdef",
+    "BF_NODERED_MANAGER_SELF_TEST": "1"
+   },
+   "env": {
+    "BF_TEST_PG_URL": "postgres://betterframe:integration-only@127.0.0.1:5432/betterframe_test",
+    "BF_NODERED_MANAGER_SECRET": "0123456789abcdef0123456789abcdef",
+    "BF_NODERED_MANAGER_SELF_TEST": "1"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/BetterCorp/BetterFrame/58d7b9ae5b0c91c237aba36c28f5d8d8732b207e/.github/workflows/validate.yml#L72",
+  "",
+  ""
+ ]
+}

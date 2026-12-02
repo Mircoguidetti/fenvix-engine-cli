@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database",
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/.github/workflows/ci.yml#L22 services.postgres.image postgres:17.12@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/.github/workflows/ci.yml#L72 step: pnpm test src/db/assessmentIntegrity.test.ts",
+     "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/package.json#L25 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test src/db/assessmentIntegrity.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm test src/db/assessmentIntegrity.test.ts` in .",
+   "step_env": {
+    "RUN_DB_TESTS": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://kelsier:kelsier@localhost:5432/kelsier_dev",
+    "ALLOW_SEED": "true",
+    "RUN_DB_TESTS": "true"
+   },
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/.github/workflows/ci.yml#L22 services.postgres.image postgres:17.12@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/.github/workflows/ci.yml#L72 step: pnpm test",
+     "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/package.json#L25 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://kelsier:kelsier@localhost:5432/kelsier_dev",
+    "ALLOW_SEED": "true",
+    "CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE": "postgres://kelsier:kelsier@localhost:5432/kelsier_dev"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/package.json#L25",
+  "https://raw.githubusercontent.com/Project-Kelsier/project-kelsier/f08a62f3d9b960e7374dcd2fbbb1660b0b1c8036/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

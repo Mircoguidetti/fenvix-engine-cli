@@ -1,0 +1,110 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api",
+  "epreuves"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/.github/workflows/ci.yml#L105 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/.github/workflows/ci.yml#L145 step: npm run test --workspace @malica/api",
+     "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/apps/api/package.json#L10 test: node --experimental-strip-types --env-file-if-exists=.env --env-file-if-exists=.env.test --import ./src/garde-base-de-test.ts --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace @malica/api",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace @malica/api` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://malica_api:ci@localhost:5432/malica",
+    "DATABASE_URL_ADMIN": "postgres://postgres:postgres@localhost:5432/malica",
+    "JWT_SECRET": "integration_continue_seulement_32_caracteres",
+    "STOCKAGE_RACINE": "${{ runner.temp }}/pieces",
+    "MALICA_SUDOKU_EXIGE": "1"
+   },
+   "env": {
+    "MALICA_API_PASSWORD": "ci",
+    "DATABASE_URL": "postgres://malica_api:ci@localhost:5432/malica",
+    "DATABASE_URL_ADMIN": "postgres://postgres:postgres@localhost:5432/malica",
+    "JWT_SECRET": "integration_continue_seulement_32_caracteres",
+    "STOCKAGE_RACINE": "${{ runner.temp }}/pieces",
+    "MALICA_SUDOKU_EXIGE": "1"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "epreuves",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/.github/workflows/ci.yml#L105 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/.github/workflows/ci.yml#L272 step: npm run test --workspace @malica/api -- src/la-base-tient-son-integrite.test.ts",
+     "https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/apps/api/package.json#L10 test: node --experimental-strip-types --env-file-if-exists=.env --env-file-if-exists=.env.test --import ./src/garde-base-de-test.ts --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace @malica/api -- src/la-base-tient-son-integrite.test.ts",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace @malica/api -- src/la-base-tient-son-integrite.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://malica_api:ci@localhost:5432/malica",
+    "DATABASE_URL_ADMIN": "postgres://postgres:postgres@localhost:5432/malica",
+    "JWT_SECRET": "integration_continue_seulement_32_caracteres",
+    "STOCKAGE_RACINE": "/tmp/malica-pieces",
+    "JOURNAL_ATTENTE": "/tmp/malica-journal",
+    "AUTH_ESSAIS_PAR_MINUTE": "1000",
+    "CORS_ORIGINS": "http://localhost:8080",
+    "MALICA_PORTES_D_ESSAI": "1",
+    "MALICA_API_PASSWORD": "ci",
+    "MALICA_API_URL": "http://localhost:3000",
+    "MALICA_BASE": "http://localhost:8080"
+   },
+   "regex": "epreuves",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ALGORIA-FACTORY/malica-office/d8f2695f191f9cca5d5b3cea63a01be179e20685/apps/api/package.json#L10",
+  "",
+  ""
+ ]
+}

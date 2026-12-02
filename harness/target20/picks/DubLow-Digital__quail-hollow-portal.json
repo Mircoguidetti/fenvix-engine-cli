@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "RLS\\ and\\ database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "RLS and database tests",
+   "postgres": "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/.github/workflows/ci.yml#L41 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/.github/workflows/ci.yml#L58 step: npm run test:db",
+     "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/package.json#L20 test:db: vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "RLS\\ and\\ database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/vitest.db.config.ts#L10",
+  "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/vitest.db.config.ts#L10",
+  ""
+ ]
+}

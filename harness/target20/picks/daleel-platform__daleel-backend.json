@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Test\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Lint, Test & Build",
+   "postgres": "https://raw.githubusercontent.com/daleel-platform/daleel-backend/5507de5f8ad6ffbcb5646cf114737f98b1b9a5b7/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/daleel-platform/daleel-backend/5507de5f8ad6ffbcb5646cf114737f98b1b9a5b7/.github/workflows/ci.yml#L57 step: pnpm test",
+     "https://raw.githubusercontent.com/daleel-platform/daleel-backend/5507de5f8ad6ffbcb5646cf114737f98b1b9a5b7/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Lint,\\ Test\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/daleel-platform/daleel-backend/5507de5f8ad6ffbcb5646cf114737f98b1b9a5b7/package.json#L18",
+  "https://raw.githubusercontent.com/daleel-platform/daleel-backend/5507de5f8ad6ffbcb5646cf114737f98b1b9a5b7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

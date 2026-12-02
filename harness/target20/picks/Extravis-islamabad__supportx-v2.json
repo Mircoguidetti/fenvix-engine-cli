@@ -1,0 +1,138 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ checks",
+  "backend\\ tests\\ .+?/.*?"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-checks",
+   "name": "backend checks",
+   "postgres": "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/ci.yml#L45 services.postgres.image pgvector/pgvector:0.8.7-pg16-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/ci.yml#L120 step: uv run pytest tests/test_*.py --no-cov -q -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/test_*.py --no-cov -q -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/test_*.py --no-cov -q -p no:cacheprovider` in backend",
+   "step_env": {},
+   "env": {
+    "SUPPORTX_TEST_ADMIN_URL": "postgresql://postgres:ci-admin-${{ github.run_id }}@127.0.0.1:5432/postgres",
+    "SUPPORTX_TEST_APP_PASSWORD": "ci-app-${{ github.run_id }}",
+    "SUPPORTX_TEST_MIGRATOR_PASSWORD": "ci-migrator-${{ github.run_id }}",
+    "SUPPORTX_TEST_RELAY_PASSWORD": "ci-relay-${{ github.run_id }}",
+    "SUPPORTX_MIGRATION_DATABASE_URL": "postgresql://supportx_migrator:ci-migrator-${{ github.run_id }}@127.0.0.1:5432/supportx",
+    "GH_TOKEN": "${{ github.token }}",
+    "EVENT": "${{ github.event_name }}",
+    "PR": "${{ github.event.pull_request.number }}",
+    "QUEUE_BASE": "${{ github.event.merge_group.base_sha }}",
+    "QUEUE_HEAD": "${{ github.event.merge_group.head_sha }}",
+    "QUEUE_REF": "${{ github.event.merge_group.head_ref }}",
+    "REPO": "${{ github.repository }}",
+    "LIGHT": "${{ inputs.light }}",
+    "NEEDS": "${{ inputs.needs }}",
+    "SKIPPED": "${{ inputs.skipped }}"
+   },
+   "regex": "backend\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-tests",
+   "name": "backend tests ${{ matrix.shard }}/${{ needs.backend-paths.outputs.count }}",
+   "postgres": "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/ci.yml#L45 services.postgres.image pgvector/pgvector:0.8.7-pg16-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/ci.yml#L510 step: uv run pytest -n 4 --dist loadfile --cov-report= --cov-fail-under=0 --durations=15 --timeout=300 --timeout-method=thread"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 4 --dist loadfile --cov-report= --cov-fail-under=0 --durations=15 --timeout=300 --timeout-method=thread",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 4 --dist loadfile --cov-report= --cov-fail-under=0 --durations=15 --timeout=300 --timeout-method=thread` in backend",
+   "step_env": {
+    "SUPPORTX_TEST_WEIGHTS": "${{ runner.temp }}/shard-weights/shard_weights.json",
+    "SUPPORTX_TEST_SELECT": "${{ github.event_name == 'pull_request' && needs.backend-paths.outputs.partial == 'true' && format('{0}/test-selection/selection.json', runner.temp) || '' }}",
+    "SUPPORTX_PERF_REPORT": "${{ runner.temp }}/event-perf.json",
+    "SUPPORTX_TEST_TIMINGS": "${{ runner.temp }}/timings.json",
+    "SUPPORTX_TEMPORAL_TEST_SERVER_DIR": "${{ runner.temp }}/temporal-test-server"
+   },
+   "env": {
+    "SUPPORTX_TEST_SHARD": "${{ matrix.shard }}/${{ needs.backend-paths.outputs.count }}",
+    "SUPPORTX_TEST_ADMIN_URL": "postgresql://postgres:ci-admin-${{ github.run_id }}@127.0.0.1:5432/postgres",
+    "SUPPORTX_TEST_APP_PASSWORD": "ci-app-${{ github.run_id }}",
+    "SUPPORTX_TEST_MIGRATOR_PASSWORD": "ci-migrator-${{ github.run_id }}",
+    "SUPPORTX_TEST_RELAY_PASSWORD": "ci-relay-${{ github.run_id }}",
+    "SUPPORTX_TEST_PGBOUNCER": "127.0.0.1:6432",
+    "SUPPORTX_REQUIRE_DB_TESTS": "1",
+    "SUPPORTX_TEST_NATS_URL": "nats://127.0.0.1:4222",
+    "SUPPORTX_REQUIRE_NATS_TESTS": "1",
+    "SUPPORTX_TEST_VALKEY_URL": "valkey://127.0.0.1:6379/0",
+    "SUPPORTX_REQUIRE_VALKEY_TESTS": "1",
+    "SUPPORTX_TEST_S3_ENDPOINT": "http://127.0.0.1:8333",
+    "SUPPORTX_REQUIRE_S3_TESTS": "1",
+    "SUPPORTX_MIGRATION_DATABASE_URL": "postgresql://supportx_migrator:ci-migrator-${{ github.run_id }}@127.0.0.1:5432/supportx",
+    "COVERAGE_FILE": "${{ github.workspace }}/backend/.coverage.shard${{ matrix.shard }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "EVENT": "${{ github.event_name }}",
+    "PR": "${{ github.event.pull_request.number }}",
+    "QUEUE_BASE": "${{ github.event.merge_group.base_sha }}",
+    "QUEUE_HEAD": "${{ github.event.merge_group.head_sha }}",
+    "QUEUE_REF": "${{ github.event.merge_group.head_ref }}",
+    "REPO": "${{ github.repository }}",
+    "LIGHT": "${{ inputs.light }}",
+    "NEEDS": "${{ inputs.needs }}",
+    "SKIPPED": "${{ inputs.skipped }}",
+    "SUPPORTX_TEST_WEIGHTS": "${{ runner.temp }}/shard-weights/shard_weights.json",
+    "SUPPORTX_TEST_SELECT": "${{ github.event_name == 'pull_request' && needs.backend-paths.outputs.partial == 'true' && format('{0}/test-selection/selection.json', runner.temp) || '' }}",
+    "SUPPORTX_PERF_REPORT": "${{ runner.temp }}/event-perf.json",
+    "SUPPORTX_TEST_TIMINGS": "${{ runner.temp }}/timings.json",
+    "SUPPORTX_TEMPORAL_TEST_SERVER_DIR": "${{ runner.temp }}/temporal-test-server"
+   },
+   "regex": "backend\\ tests\\ .+?/.*?",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/ci.yml#L120",
+  "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

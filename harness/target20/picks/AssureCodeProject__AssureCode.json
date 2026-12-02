@@ -1,0 +1,62 @@
+{
+ "workflow_file": "production-ci-cd.yml",
+ "workflow_path": ".github/workflows/production-ci-cd.yml",
+ "test_workflow_file": ".github/workflows/production-ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\&\\ Verification\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test & Verification Suite",
+   "postgres": "https://raw.githubusercontent.com/AssureCodeProject/AssureCode/a86bc2d485a2b96d54216e673efe13d4e8f1d1e2/.github/workflows/production-ci-cd.yml#L82 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AssureCodeProject/AssureCode/a86bc2d485a2b96d54216e673efe13d4e8f1d1e2/.github/workflows/production-ci-cd.yml#L168 step: pip install psycopg2-binary pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install psycopg2-binary pytest pytest-cov",
+   "library": null,
+   "app_test": "test target: `pip install psycopg2-binary pytest pytest-cov` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://assurecode:assurecode_local_dev@localhost:5432/assurecode",
+    "KAFKA_BROKERS": "localhost:9092",
+    "NODE_ENV": "test"
+   },
+   "regex": "Test\\ \\&\\ Verification\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AssureCodeProject/AssureCode/a86bc2d485a2b96d54216e673efe13d4e8f1d1e2/.github/workflows/production-ci-cd.yml#L168",
+  "",
+  ""
+ ]
+}

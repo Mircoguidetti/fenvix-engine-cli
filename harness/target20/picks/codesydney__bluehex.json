@@ -1,0 +1,57 @@
+{
+ "workflow_file": "schema.yml",
+ "workflow_path": ".github/workflows/schema.yml",
+ "test_workflow_file": ".github/workflows/schema.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Schema\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema",
+   "name": "Schema tests",
+   "postgres": "https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/.github/workflows/schema.yml#L7 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/.github/workflows/schema.yml#L136 step: pnpm test:db",
+     "https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/package.json#L16 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Schema\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/vitest.config.mts#L61",
+  "https://raw.githubusercontent.com/codesydney/bluehex/812324c39e17d0b3dddd029f864655f55b753a2f/vitest.config.mts#L61",
+  ""
+ ]
+}

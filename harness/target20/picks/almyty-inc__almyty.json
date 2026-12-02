@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ \\(unit\\ \\+\\ DB\\ integration\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "development",
+    "staging",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend tests (unit + DB integration)",
+   "postgres": "https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/.github/workflows/ci.yml#L99 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/.github/workflows/ci.yml#L168 step: npm test -- --forceExit",
+     "https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/backend/package.json#L21 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --forceExit",
+   "library": null,
+   "app_test": "test target: `npm test -- --forceExit` in backend",
+   "step_env": {
+    "RUN_DB_INTEGRATION": "1",
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "postgres",
+    "DATABASE_NAME": "almyty_test",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "RUN_DB_INTEGRATION": "1",
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "postgres",
+    "DATABASE_NAME": "almyty_test",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379"
+   },
+   "regex": "Backend\\ tests\\ \\(unit\\ \\+\\ DB\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/backend/package.json#L21",
+  "https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/backend/package.json",
+  "config without a serial key"
+ ]
+}

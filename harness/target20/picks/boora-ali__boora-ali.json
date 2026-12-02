@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "Test Backend",
+   "postgres": "https://raw.githubusercontent.com/boora-ali/boora-ali/6e011fde27b25c868feca45cc46327f5ca47b96c/.github/workflows/ci.yml#L180 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boora-ali/boora-ali/6e011fde27b25c868feca45cc46327f5ca47b96c/.github/workflows/ci.yml#L229 step: python -m pytest --tb=short -q --cov=. --cov-report=term-missing --cov-fail-under=70"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest --tb=short -q --cov=. --cov-report=term-missing --cov-fail-under=70",
+   "library": null,
+   "app_test": "test target: `python -m pytest --tb=short -q --cov=. --cov-report=term-missing --cov-fail-under=70` in backend",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "config.test_settings",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "${{ secrets.CI_POSTGRES_DB }}",
+    "POSTGRES_USER": "${{ secrets.CI_POSTGRES_USER }}",
+    "POSTGRES_PASSWORD": "${{ secrets.CI_POSTGRES_PASSWORD }}",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "CELERY_BROKER_URL": "redis://localhost:6379/2",
+    "DJANGO_SECRET_KEY": "${{ secrets.DJANGO_SECRET_KEY_CI }}"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.test_settings",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "${{ secrets.CI_POSTGRES_DB }}",
+    "POSTGRES_USER": "${{ secrets.CI_POSTGRES_USER }}",
+    "POSTGRES_PASSWORD": "${{ secrets.CI_POSTGRES_PASSWORD }}",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "CELERY_BROKER_URL": "redis://localhost:6379/2",
+    "DJANGO_SECRET_KEY": "${{ secrets.DJANGO_SECRET_KEY_CI }}"
+   },
+   "regex": "Test\\ Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/boora-ali/boora-ali/6e011fde27b25c868feca45cc46327f5ca47b96c/.github/workflows/ci.yml#L229",
+  "https://raw.githubusercontent.com/boora-ali/boora-ali/6e011fde27b25c868feca45cc46327f5ca47b96c/backend/pytest.ini",
+  "config without -n"
+ ]
+}

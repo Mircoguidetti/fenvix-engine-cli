@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/public-ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ShipFast-Syndicate/enterprise/93c282eb3dcc00a6b0e296b78e218701198b4c4e/.github/workflows/public-ci.yml#L81 services.postgres.image postgres:17-alpine@sha256:3540c0362c809df084ffac0ae69fe794515f9de92692f02178bcdce0ef0302ac",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ShipFast-Syndicate/enterprise/93c282eb3dcc00a6b0e296b78e218701198b4c4e/.github/workflows/public-ci.yml#L106 step: pnpm test:pg",
+     "https://raw.githubusercontent.com/ShipFast-Syndicate/enterprise/93c282eb3dcc00a6b0e296b78e218701198b4c4e/package.json#L76 test:pg: vitest run --project server-pg"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:pg",
+   "library": null,
+   "app_test": "test target: `pnpm test:pg` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "regex": "ci / postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ShipFast-Syndicate/enterprise/93c282eb3dcc00a6b0e296b78e218701198b4c4e/package.json#L76",
+  "https://raw.githubusercontent.com/ShipFast-Syndicate/enterprise/93c282eb3dcc00a6b0e296b78e218701198b4c4e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

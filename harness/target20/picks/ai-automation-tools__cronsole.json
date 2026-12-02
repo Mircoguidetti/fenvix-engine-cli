@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ integration\\ tests\\ \\(real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": "Backend integration tests (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/.github/workflows/ci.yml#L158 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/.github/workflows/ci.yml#L202 step: npm run test:integration",
+     "https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/backend/package.json#L22 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://taskhub:password@localhost:5432/taskhub_test",
+    "JWT_SECRET": "ci-jwt-secret-not-for-production-use",
+    "ENCRYPTION_KEY": "12345678901234567890123456789012",
+    "AGENT_PAIRING_SECRET": "ci-agent-pairing-secret-not-real"
+   },
+   "regex": "Backend\\ integration\\ tests\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/backend/vitest.integration.config.ts#L18",
+  "https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/backend/vitest.integration.config.ts#L18",
+  ""
+ ]
+}

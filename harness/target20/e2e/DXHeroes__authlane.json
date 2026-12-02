@@ -1,0 +1,18 @@
+{
+ "repo": "DXHeroes/authlane",
+ "jobs": [
+  {
+   "job_id": "demo",
+   "name": "Turnkey demo E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : 1",
+   "evidence": "https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/playwright.config.ts",
+   "regex": "Turnkey\\ demo\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

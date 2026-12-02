@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ persistence\\ and\\ tenant\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL persistence and tenant isolation",
+   "postgres": "https://raw.githubusercontent.com/doron-org/Propbrew/ab969786cbe5179ddebe2ed1a44d184e467f7613/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/doron-org/Propbrew/ab969786cbe5179ddebe2ed1a44d184e467f7613/.github/workflows/ci.yml#L45 step: npx vitest run --no-file-parallelism tests/data/native-postgres.integration.test.ts tests/data/workspace-postgres.integration.test.ts tests/data/company-account"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --no-file-parallelism tests/data/native-postgres.integration.test.ts tests/data/workspace-postgres.integration.test.ts tests/data/company-accounts.integration.test.ts tests/data/company-ai-budget.integration.test.ts tests/data/demo-sandboxes.integration.test.ts tests/data/company-onboarding.integration.test.ts tests/data/estate-operational-setup.integration.test.ts tests/data/facility-operational-setup.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --no-file-parallelism tests/data/native-postgres.integration.test.ts tests/data/workspace-postgres.integration.test.ts tests/data/company-account` in .",
+   "step_env": {
+    "PROPBREW_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/propbrew_integration"
+   },
+   "env": {
+    "PROPBREW_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/propbrew_integration"
+   },
+   "regex": "PostgreSQL\\ persistence\\ and\\ tenant\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/doron-org/Propbrew/ab969786cbe5179ddebe2ed1a44d184e467f7613/.github/workflows/ci.yml#L45",
+  "",
+  ""
+ ]
+}

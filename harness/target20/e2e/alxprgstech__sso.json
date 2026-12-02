@@ -1,0 +1,42 @@
+{
+ "repo": "alxprgstech/sso",
+ "jobs": [
+  {
+   "job_id": "email-e2e-credentials",
+   "name": "Check availability of CI AWS credentials",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml",
+   "regex": "Full\\ CI\\ on\\ release\\ commit / Check\\ availability\\ of\\ CI\\ AWS\\ credentials( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "email-e2e",
+   "name": "Real SES email integration and browser E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml",
+   "regex": "Full\\ CI\\ on\\ release\\ commit / Real\\ SES\\ email\\ integration\\ and\\ browser\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright-e2e",
+   "name": "Playwright E2E Browser Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml",
+   "regex": "Full\\ CI\\ on\\ release\\ commit / Playwright\\ E2E\\ Browser\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

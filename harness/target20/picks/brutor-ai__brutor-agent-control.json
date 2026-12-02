@@ -1,0 +1,103 @@
+{
+ "workflow_file": "control-plane.yml",
+ "workflow_path": ".github/workflows/control-plane.yml",
+ "test_workflow_file": ".github/workflows/control-plane.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Community\\ Edition\\)",
+  "Fresh\\-install\\ schema"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-community",
+   "name": "Tests (Community Edition)",
+   "postgres": "https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/.github/workflows/control-plane.yml#L63 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/.github/workflows/control-plane.yml#L144 step: pytest -q --cov tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q --cov tests/",
+   "library": null,
+   "app_test": "test target: `pytest -q --cov tests/` in .",
+   "step_env": {
+    "BRUTOR_CORE_REPO": "${{ github.workspace }}/core-gateway",
+    "BRUTOR_TEST_EDITION": "community",
+    "BRUTOR_PG_TESTS": "1",
+    "BRUTOR_TEST_TLS": "required",
+    "BRUTOR_PG_TEST_URL": "postgresql://brutor:throwaway@localhost:5432/brutor_suite_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/15"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://nobody:nothing@127.0.0.1:1/none",
+    "BRUTOR_CORE_REPO": "${{ github.workspace }}/core-gateway",
+    "BRUTOR_TEST_EDITION": "community",
+    "BRUTOR_PG_TESTS": "1",
+    "BRUTOR_TEST_TLS": "required",
+    "BRUTOR_PG_TEST_URL": "postgresql://brutor:throwaway@localhost:5432/brutor_suite_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/15"
+   },
+   "regex": "Tests\\ \\(Community\\ Edition\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "fresh-install",
+   "name": "Fresh-install schema",
+   "postgres": "https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/.github/workflows/control-plane.yml#L63 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/.github/workflows/control-plane.yml#L242 step: pytest tests/test_fresh_install_schema.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_fresh_install_schema.py -q",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_fresh_install_schema.py -q` in .",
+   "step_env": {},
+   "env": {
+    "BRUTOR_TEST_EDITION": "community",
+    "BRUTOR_PG_TESTS": "1",
+    "BRUTOR_PG_TEST_URL": "postgresql://brutor:throwaway@localhost:5432/brutor_fresh_test",
+    "ENCRYPTION_KEY": "ci-test-encryption-key-32chars-padding======"
+   },
+   "regex": "Fresh\\-install\\ schema",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/.github/workflows/control-plane.yml#L144",
+  "https://raw.githubusercontent.com/brutor-ai/brutor-agent-control/7d9dd08dae05c3087bb6e43665d335519708a5c8/control-plane/pyproject.toml",
+  "config without -n"
+ ]
+}

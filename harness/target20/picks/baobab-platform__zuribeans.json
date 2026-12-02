@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Quality gates",
+   "postgres": "https://raw.githubusercontent.com/baobab-platform/zuribeans/01ff94e96eac79ba4f2cf3f0c7b8224eee085ecc/.github/workflows/ci.yml#L29 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/baobab-platform/zuribeans/01ff94e96eac79ba4f2cf3f0c7b8224eee085ecc/.github/workflows/ci.yml#L92 step: pnpm test",
+     "https://raw.githubusercontent.com/baobab-platform/zuribeans/01ff94e96eac79ba4f2cf3f0c7b8224eee085ecc/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PLAYWRIGHT_BROWSERS_PATH": "/root/.cache/ms-playwright",
+    "SUPPLIER_DB_URL": "postgres://zuribeans:zuribeans_ci@postgres:5432/zuribeans_ci",
+    "DEV11_EXPECTED_SOURCE_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "NODE_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "MEDUSA_BACKEND_URL": "http://localhost:9000",
+    "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY": "pk_ci_e2e_only",
+    "NEXT_PUBLIC_SITE_URL": "http://127.0.0.1:3000",
+    "NEXT_PUBLIC_ENABLED_MARKETS": "zuribeans_ug,zuribeans_za",
+    "NEXT_PUBLIC_DEFAULT_MARKET": "zuribeans_za",
+    "CI": "true",
+    "DEV11_EVIDENCE_GATE": "visual"
+   },
+   "regex": "Quality\\ gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "dev10-r3-lts-probe.yml",
+   ".github/workflows/dev10-r3-lts-probe.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/baobab-platform/zuribeans/01ff94e96eac79ba4f2cf3f0c7b8224eee085ecc/package.json#L19",
+  "https://raw.githubusercontent.com/baobab-platform/zuribeans/01ff94e96eac79ba4f2cf3f0c7b8224eee085ecc/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

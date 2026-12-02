@@ -1,0 +1,18 @@
+{
+ "repo": "CampDenman/freeholder",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "capture",
+   "name": "Capture every screen",
+   "file": ".github/workflows/screenshots.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/CampDenman/freeholder/236b762283babd6ebc0e81fd1f4e3f3de3796f2a/.github/workflows/screenshots.yml",
+   "regex": "Capture\\ every\\ screen( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

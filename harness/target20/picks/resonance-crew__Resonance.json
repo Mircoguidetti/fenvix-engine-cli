@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/resonance-crew/Resonance/08b18364f2aabc5fba2905b5181be52014d74a1e/.github/workflows/ci.yml#L85 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/resonance-crew/Resonance/08b18364f2aabc5fba2905b5181be52014d74a1e/.github/workflows/ci.yml#L107 step: npx vitest run src/server/infra/postgres src/server/app/replicate.test.ts src/server/app/anonymousBlocks.pg.test.ts src/server/app/shadow.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/server/infra/postgres src/server/app/replicate.test.ts src/server/app/anonymousBlocks.pg.test.ts src/server/app/shadow.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/server/infra/postgres src/server/app/replicate.test.ts src/server/app/anonymousBlocks.pg.test.ts src/server/app/shadow.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "PG_TEST_URL": "postgres://postgres:postgres@localhost:5432/resonance_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/resonance-crew/Resonance/08b18364f2aabc5fba2905b5181be52014d74a1e/.github/workflows/ci.yml#L107",
+  "https://raw.githubusercontent.com/resonance-crew/Resonance/08b18364f2aabc5fba2905b5181be52014d74a1e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

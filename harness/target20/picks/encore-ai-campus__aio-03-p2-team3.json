@@ -1,0 +1,64 @@
+{
+ "workflow_file": "rules-check.yml",
+ "workflow_path": ".github/workflows/rules-check.yml",
+ "test_workflow_file": ".github/workflows/rules-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests",
+   "postgres": "https://raw.githubusercontent.com/encore-ai-campus/aio-03-p2-team3/a3bcee2cb1948b096ed143ee9f4b75083fd34f72/.github/workflows/rules-check.yml#L56 services.postgres.image ${{ needs.check.outputs.run_tests == 'true' && 'pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/encore-ai-campus/aio-03-p2-team3/a3bcee2cb1948b096ed143ee9f4b75083fd34f72/.github/workflows/rules-check.yml#L89 step: uv run --locked pytest -m 'not slow' -n 4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked pytest -m 'not slow' -n 4",
+   "library": null,
+   "app_test": "test target: `uv run --locked pytest -m 'not slow' -n 4` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "CHECK_RESULT": "${{ needs.check.result }}",
+    "RUN_TESTS": "${{ needs.check.outputs.run_tests }}",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/encore-ai-campus/aio-03-p2-team3/a3bcee2cb1948b096ed143ee9f4b75083fd34f72/.github/workflows/rules-check.yml#L89",
+  "",
+  ""
+ ]
+}

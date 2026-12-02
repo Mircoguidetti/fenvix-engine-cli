@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ unit\\ and\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build, unit and integration tests",
+   "postgres": "https://raw.githubusercontent.com/2026-2-rising-sun/Backend/0c47d8d5656a6ddd21dd269cd3dda55100b009a4/.github/workflows/ci.yml#L95 step: docker run --detach --name ci-migration-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/2026-2-rising-sun/Backend/0c47d8d5656a6ddd21dd269cd3dda55100b009a4/.github/workflows/ci.yml#L66 step: node --test scripts/local/auth-env.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/local/auth-env.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/local/auth-env.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "GRADLE_TASKS": "${{ steps.changes.outputs.gradle_tasks }}",
+    "DATABASE_SERVICES": "${{ steps.changes.outputs.database_services }}",
+    "MIGRATION_TASKS": "${{ steps.changes.outputs.migration_tasks }}",
+    "MEMBER_TEST_DB_URL": "jdbc:postgresql://localhost:55432/member_test",
+    "MEMBER_TEST_DB_DRIVER": "org.postgresql.Driver",
+    "MEMBER_TEST_DB_USER": "postgres",
+    "MEMBER_TEST_DB_PASSWORD": "test",
+    "PAYMENT_TEST_POSTGRES_URL": "jdbc:postgresql://localhost:55432/payment_test",
+    "PAYMENT_TEST_POSTGRES_USER": "postgres",
+    "PAYMENT_TEST_POSTGRES_PASSWORD": "test",
+    "COMMERCECORE_TEST_POSTGRES_URL": "jdbc:postgresql://localhost:55432/commercecore_test",
+    "COMMERCECORE_TEST_POSTGRES_USER": "postgres",
+    "COMMERCECORE_TEST_POSTGRES_PASSWORD": "test",
+    "CATALOG_TEST_POSTGRES_URL": "jdbc:postgresql://localhost:55432/catalog_test",
+    "CATALOG_TEST_POSTGRES_USER": "postgres",
+    "CATALOG_TEST_POSTGRES_PASSWORD": "test",
+    "NOTIFICATION_TEST_POSTGRES_URL": "jdbc:postgresql://localhost:55432/notification_test",
+    "NOTIFICATION_TEST_DB_DRIVER": "org.postgresql.Driver",
+    "NOTIFICATION_TEST_DB_USER": "postgres",
+    "NOTIFICATION_TEST_DB_PASSWORD": "test",
+    "LIVE_PG_TEST": "1",
+    "LIVE_PG_PORT": "55432",
+    "POSTGRES_TASKS": "${{ steps.changes.outputs.postgres_tasks }}",
+    "REDIS_TASKS": "${{ steps.changes.outputs.redis_tasks }}",
+    "LIVE_REDIS_TEST": "1",
+    "LIVE_REDIS_PORT": "56379",
+    "MEMBER_REDIS_TEST": "1",
+    "MEMBER_REDIS_PORT": "56379",
+    "CATALOG_REDIS_TEST": "1",
+    "CATALOG_REDIS_PORT": "56379",
+    "COMMERCECORE_REDIS_TEST": "1",
+    "COMMERCECORE_REDIS_PORT": "56379",
+    "NOTIFICATION_REDIS_TEST": "1",
+    "NOTIFICATION_REDIS_PORT": "56379",
+    "ELASTICSEARCH_TASKS": "${{ steps.changes.outputs.elasticsearch_tasks }}",
+    "CATALOG_TEST_ES_URL": "http://127.0.0.1:59200"
+   },
+   "regex": "Build,\\ unit\\ and\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/2026-2-rising-sun/Backend/0c47d8d5656a6ddd21dd269cd3dda55100b009a4/.github/workflows/ci.yml#L66",
+  "",
+  ""
+ ]
+}

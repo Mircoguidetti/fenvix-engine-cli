@@ -1,0 +1,18 @@
+{
+ "repo": "Synqonix/synqonix",
+ "jobs": [
+  {
+   "job_id": "web-e2e",
+   "name": "web-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/.github/workflows/ci.yml",
+   "regex": "web\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

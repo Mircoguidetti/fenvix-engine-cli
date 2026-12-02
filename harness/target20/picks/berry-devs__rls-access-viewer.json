@@ -1,0 +1,57 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(local\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (local Supabase)",
+   "postgres": "https://raw.githubusercontent.com/berry-devs/rls-access-viewer/9634c39af77c952fefdaa7f253860b603c538fa1/.github/workflows/integration.yml#L50 step: Supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/berry-devs/rls-access-viewer/9634c39af77c952fefdaa7f253860b603c538fa1/.github/workflows/integration.yml#L85 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/berry-devs/rls-access-viewer/9634c39af77c952fefdaa7f253860b603c538fa1/package.json#L53 test:integration: node --import tsx --test test/integration/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ tests\\ \\(local\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/berry-devs/rls-access-viewer/9634c39af77c952fefdaa7f253860b603c538fa1/package.json#L53",
+  "",
+  ""
+ ]
+}

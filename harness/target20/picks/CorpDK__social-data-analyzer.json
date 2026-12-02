@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contracts\\-pg"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contracts-pg",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/.github/workflows/ci.yml#L84 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/.github/workflows/ci.yml#L112 step: pnpm test:pg",
+     "https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/package.json#L13 test:pg: vitest run src/lib/storage/contracts.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:pg",
+   "library": null,
+   "app_test": "test target: `pnpm test:pg` in .",
+   "step_env": {
+    "CI": "true",
+    "INSTAGRAM_SAVES_DATABASE_URL": "postgres://instagram_saves:instagram_saves_dev@127.0.0.1:5432/instagram_saves",
+    "INSTAGRAM_SAVES_KEYRING": "memory",
+    "EMBEDDING_WORKER_INLINE": "1"
+   },
+   "env": {
+    "CI": "true",
+    "INSTAGRAM_SAVES_DATABASE_URL": "postgres://instagram_saves:instagram_saves_dev@127.0.0.1:5432/instagram_saves",
+    "INSTAGRAM_SAVES_KEYRING": "memory",
+    "EMBEDDING_WORKER_INLINE": "1"
+   },
+   "regex": "contracts\\-pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/package.json#L13",
+  "https://raw.githubusercontent.com/CorpDK/social-data-analyzer/1699cef166f7bc5480a1b196c92714e6763b1ea4/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

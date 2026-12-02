@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eneo-ai/planroom/c47dbe5fa2a7005712a1291acbbb985f91d57581/.github/workflows/ci.yml#L20 services.postgres.image postgres:17-bookworm@sha256:639ab7ceb90e13123085b741fb31ef493fba25463002f6da665352e7b534b652",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eneo-ai/planroom/c47dbe5fa2a7005712a1291acbbb985f91d57581/.github/workflows/ci.yml#L53 step: npm test",
+     "https://raw.githubusercontent.com/eneo-ai/planroom/c47dbe5fa2a7005712a1291acbbb985f91d57581/package.json#L22 test: vitest run --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "DATABASE_URL": "postgres://planroom:planroom_ci_only@localhost:5432/planroom_test",
+    "TEST_DATABASE_URL": "postgres://planroom:planroom_ci_only@localhost:5432/planroom_test",
+    "POSTGRES_PASSWORD": "planroom_ci_only",
+    "APP_URL": "http://localhost:3210",
+    "SEED_EXAMPLE": "true"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/eneo-ai/planroom/c47dbe5fa2a7005712a1291acbbb985f91d57581/package.json#L22",
+  "",
+  ""
+ ]
+}

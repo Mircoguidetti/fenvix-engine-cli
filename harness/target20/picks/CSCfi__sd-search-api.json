@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CSCfi/sd-search-api/eb6fce4e80f720e76e2a9e38fee4641f355cb504/.github/workflows/ci.yml#L44 compose step: docker compose --env-file tests/integration/.env --profile dev up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CSCfi/sd-search-api/eb6fce4e80f720e76e2a9e38fee4641f355cb504/.github/workflows/ci.yml#L41 step: uv sync --extra tox",
+     "https://raw.githubusercontent.com/CSCfi/sd-search-api/eb6fce4e80f720e76e2a9e38fee4641f355cb504/tox.ini#L2 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv sync --extra tox",
+   "library": null,
+   "app_test": "test target: `uv sync --extra tox` in .",
+   "step_env": {},
+   "env": {
+    "SKIP_SNOWSTORM_TESTS": "true"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CSCfi/sd-search-api/eb6fce4e80f720e76e2a9e38fee4641f355cb504/tox.ini#L2",
+  "https://raw.githubusercontent.com/CSCfi/sd-search-api/eb6fce4e80f720e76e2a9e38fee4641f355cb504/pyproject.toml",
+  "config without -n"
+ ]
+}

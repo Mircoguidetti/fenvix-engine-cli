@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "API (pytest)",
+   "postgres": "https://raw.githubusercontent.com/wysebee/wysebee-cloud/f0f70b4936a35a895d9e6ba7b4cce96122bd0778/.github/workflows/ci.yml#L24 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wysebee/wysebee-cloud/f0f70b4936a35a895d9e6ba7b4cce96122bd0778/.github/workflows/ci.yml#L48 step: uv run pytest -q --cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q --cov",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q --cov` in .",
+   "step_env": {},
+   "env": {
+    "WYSEBEE_TEST_DATABASE_URL": "postgresql://wysebee:wysebee@localhost:5432/wysebee_test",
+    "WYSEBEE_TEST_AZURITE_CONNECTION_STRING": "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;"
+   },
+   "regex": "API\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/wysebee/wysebee-cloud/f0f70b4936a35a895d9e6ba7b4cce96122bd0778/.github/workflows/ci.yml#L48",
+  "https://raw.githubusercontent.com/wysebee/wysebee-cloud/f0f70b4936a35a895d9e6ba7b4cce96122bd0778/pyproject.toml",
+  "config without -n"
+ ]
+}

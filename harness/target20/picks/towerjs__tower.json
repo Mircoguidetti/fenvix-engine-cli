@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/towerjs/tower/1e2d9a6c33dc91fab7e741ec108c4cf1c2a91987/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/towerjs/tower/1e2d9a6c33dc91fab7e741ec108c4cf1c2a91987/.github/workflows/ci.yml#L54 step: pnpm test",
+     "https://raw.githubusercontent.com/towerjs/tower/1e2d9a6c33dc91fab7e741ec108c4cf1c2a91987/package.json#L11 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://tower:tower@localhost:5432/tower",
+    "GATEHOUSE_SECRET": "ci-test-secret-at-least-32-characters-long"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/towerjs/tower/1e2d9a6c33dc91fab7e741ec108c4cf1c2a91987/vitest.config.ts#L58",
+  "https://raw.githubusercontent.com/towerjs/tower/1e2d9a6c33dc91fab7e741ec108c4cf1c2a91987/vitest.config.ts#L58",
+  ""
+ ]
+}

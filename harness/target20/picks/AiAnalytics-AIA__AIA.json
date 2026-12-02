@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint,\\ types,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint, types, tests)",
+   "postgres": "https://raw.githubusercontent.com/AiAnalytics-AIA/AIA/9cf1f5855dd248337ac17b71aeddc21342735dba/.github/workflows/ci.yml#L32 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AiAnalytics-AIA/AIA/9cf1f5855dd248337ac17b71aeddc21342735dba/.github/workflows/ci.yml#L104 step: pytest packages/aia_core -q --junit-xml=tmp/junit/core-postgres.xml -o junit_family=xunit1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest packages/aia_core -q --junit-xml=tmp/junit/core-postgres.xml -o junit_family=xunit1",
+   "library": null,
+   "app_test": "test target: `pytest packages/aia_core -q --junit-xml=tmp/junit/core-postgres.xml -o junit_family=xunit1` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "",
+    "AIA_ENV": "test",
+    "AIA_REQUIRE_POSTGRES": "1"
+   },
+   "regex": "Backend\\ \\(lint,\\ types,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AiAnalytics-AIA/AIA/9cf1f5855dd248337ac17b71aeddc21342735dba/.github/workflows/ci.yml#L104",
+  "https://raw.githubusercontent.com/AiAnalytics-AIA/AIA/9cf1f5855dd248337ac17b71aeddc21342735dba/pyproject.toml",
+  "config without -n"
+ ]
+}

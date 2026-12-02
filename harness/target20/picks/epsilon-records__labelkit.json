@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/epsilon-records/labelkit/e4289bf6143c5b07fcf6e70891b24328f6372114/.github/workflows/ci.yml#L51 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/epsilon-records/labelkit/e4289bf6143c5b07fcf6e70891b24328f6372114/.github/workflows/ci.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/epsilon-records/labelkit/e4289bf6143c5b07fcf6e70891b24328f6372114/package.json#L12 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_CLI_VERSION": "3.1.0-beta.26",
+    "PUBLIC_SUPABASE_URL": "https://example.supabase.co",
+    "PUBLIC_SUPABASE_PUBLISHABLE_KEY": "ci",
+    "AUDIOKIT_OPENAPI_URL": "${{ vars.AUDIOKIT_OPENAPI_URL }}",
+    "AUDIOKIT_READ_TOKEN": "${{ secrets.AUDIOKIT_READ_TOKEN }}",
+    "METRICS_PROOF_PATH": "${{ runner.temp }}/app-metrics-proof.json",
+    "SENTRY_AUTH_TOKEN": "${{ github.ref == 'refs/heads/main' && secrets.SENTRY_AUTH_TOKEN || '' }}"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/epsilon-records/labelkit/e4289bf6143c5b07fcf6e70891b24328f6372114/package.json#L12",
+  "https://raw.githubusercontent.com/epsilon-records/labelkit/e4289bf6143c5b07fcf6e70891b24328f6372114/vite.config.ts",
+  "config without a serial key"
+ ]
+}

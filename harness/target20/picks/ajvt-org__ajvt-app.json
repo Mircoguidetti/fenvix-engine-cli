@@ -1,0 +1,61 @@
+{
+ "workflow_file": "node.js.yml",
+ "workflow_path": ".github/workflows/node.js.yml",
+ "test_workflow_file": ".github/workflows/node.js.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api",
+   "postgres": "https://raw.githubusercontent.com/ajvt-org/ajvt-app/e494706a818ccd69f4e2cf28faae66db4793d491/.github/workflows/node.js.yml#L101 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ajvt-org/ajvt-app/e494706a818ccd69f4e2cf28faae66db4793d491/.github/workflows/node.js.yml#L116 step: npm run test:api",
+     "https://raw.githubusercontent.com/ajvt-org/ajvt-app/e494706a818ccd69f4e2cf28faae66db4793d491/package.json#L25 test:api: vitest run --config vitest.api.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:api",
+   "library": null,
+   "app_test": "test target: `npm run test:api` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://ajvt:ajvt@localhost:5432/ajvt_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://ajvt:ajvt@localhost:5432/ajvt_test"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/ajvt-org/ajvt-app/e494706a818ccd69f4e2cf28faae66db4793d491/vitest.api.config.mts#L21",
+  "https://raw.githubusercontent.com/ajvt-org/ajvt-app/e494706a818ccd69f4e2cf28faae66db4793d491/vitest.api.config.mts#L21",
+  "config not literal"
+ ]
+}

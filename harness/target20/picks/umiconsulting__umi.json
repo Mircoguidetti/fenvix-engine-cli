@@ -1,0 +1,69 @@
+{
+ "workflow_file": "umi-api-ci.yml",
+ "workflow_path": ".github/workflows/umi-api-ci.yml",
+ "test_workflow_file": ".github/workflows/umi-api-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "gate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/umiconsulting/umi/ad6f1648eb45895a222db71db0202ad12900b47e/.github/workflows/umi-api-ci.yml#L108 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/umiconsulting/umi/ad6f1648eb45895a222db71db0202ad12900b47e/.github/workflows/umi-api-ci.yml#L273 step: pnpm run test:integration:schema",
+     "https://raw.githubusercontent.com/umiconsulting/umi/ad6f1648eb45895a222db71db0202ad12900b47e/apps/umi-api/package.json#L25 test:integration:schema: vitest run --config vitest.integration.config.ts src/modules/realtime/tender-nudge.integration.ts src/modules/devices/device-credential.integration.ts src/modul"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:integration:schema",
+   "library": null,
+   "app_test": "test target: `pnpm run test:integration:schema` in apps/umi-api",
+   "step_env": {
+    "DATABASE_URL_APP": "postgresql://api_login:harness_api@localhost:5432/umi_build_v3_ci",
+    "DATABASE_URL_WORKER": "postgresql://worker_login:harness_worker@localhost:5432/umi_build_v3_ci",
+    "DATABASE_URL_ADMIN": "postgresql://postgres:postgres@localhost:5432/umi_build_v3_ci",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "GATE_DB": "umi_build_v3_ci",
+    "DATABASE_URL_APP": "postgresql://api_login:harness_api@localhost:5432/umi_build_v3_ci",
+    "DATABASE_URL_WORKER": "postgresql://worker_login:harness_worker@localhost:5432/umi_build_v3_ci",
+    "DATABASE_URL_ADMIN": "postgresql://postgres:postgres@localhost:5432/umi_build_v3_ci",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/umiconsulting/umi/ad6f1648eb45895a222db71db0202ad12900b47e/apps/umi-api/vitest.integration.config.ts#L43",
+  "https://raw.githubusercontent.com/umiconsulting/umi/ad6f1648eb45895a222db71db0202ad12900b47e/apps/umi-api/vitest.integration.config.ts#L43",
+  ""
+ ]
+}

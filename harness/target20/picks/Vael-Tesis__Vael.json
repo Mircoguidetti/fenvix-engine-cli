@@ -1,0 +1,85 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ y\\ lint\\ \\(backend\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests y lint (backend)",
+   "postgres": "https://raw.githubusercontent.com/Vael-Tesis/Vael/28d9550d2c4d17c77f1f1b2d890725308cb65959/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vael-Tesis/Vael/28d9550d2c4d17c77f1f1b2d890725308cb65959/.github/workflows/ci.yml#L87 step: pytest -v"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest -v",
+   "library": null,
+   "app_test": "test target: `pytest -v` in backend",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DEBUG": "true",
+    "DATABASE_ADMIN_URL": "postgresql+asyncpg://vael:vael@localhost:5432/vael_db",
+    "DATABASE_URL": "postgresql+asyncpg://vael_app:vael_app_ci@localhost:5432/vael_db",
+    "DATABASE_SYSTEM_URL": "postgresql+asyncpg://vael_system:vael_system_ci@localhost:5432/vael_db",
+    "DATABASE_OWNER_URL": "postgresql+asyncpg://vael_owner:vael_owner_ci@localhost:5432/vael_db",
+    "SECRET_KEY": "ci-test-secret-key-minimo-32-caracteres",
+    "ALGORITHM": "HS256",
+    "ACCESS_TOKEN_EXPIRE_MINUTES": "15",
+    "REFRESH_TOKEN_EXPIRE_DAYS": "7",
+    "GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}",
+    "GEMINI_MODEL": "gemini-3.8-flash",
+    "GEMINI_LIVE_MODEL": "gemini-2.5-flash-native-audio-preview-12-2025",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "AWS_REGION": "us-east-1",
+    "S3_BUCKET_NAME": "vael-storage-test",
+    "SES_REGION": "us-east-1",
+    "EMAIL_FROM": "noreply@vael.ai",
+    "EMAIL_FROM_NAME": "VAEL",
+    "INTERNAL_SERVICE_KEY": "ci-internal-secret",
+    "FRONTEND_URL": "http://localhost:5173",
+    "ALLOWED_ORIGINS": "http://localhost:5173"
+   },
+   "regex": "Tests\\ y\\ lint\\ \\(backend\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Vael-Tesis/Vael/28d9550d2c4d17c77f1f1b2d890725308cb65959/.github/workflows/ci.yml#L87",
+  "https://raw.githubusercontent.com/Vael-Tesis/Vael/28d9550d2c4d17c77f1f1b2d890725308cb65959/backend/pytest.ini",
+  "config without -n"
+ ]
+}

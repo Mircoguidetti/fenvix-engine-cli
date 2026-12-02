@@ -1,0 +1,55 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "pytest",
+   "postgres": "https://raw.githubusercontent.com/conjectures-io/conjectures-validator/122006919778163895802615208441b9333bbdd9/.github/workflows/ci.yml#L139 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/conjectures-io/conjectures-validator/122006919778163895802615208441b9333bbdd9/.github/workflows/ci.yml#L350 step: pytest -q -n auto -m \"not integration and not subnet_integration and not needs_checkouts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -n auto -m \"not integration and not subnet_integration and not needs_checkouts\"",
+   "library": null,
+   "app_test": "test target: `pytest -q -n auto -m \"not integration and not subnet_integration and not needs_checkouts\"` in .",
+   "step_env": {},
+   "env": {
+    "SERVICE_CONTAINER": "${{ job.services.postgres.id }}",
+    "SERVICE_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PGPASSWORD": "conjectures-pytest-pw"
+   },
+   "regex": "CI / pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/conjectures-io/conjectures-validator/122006919778163895802615208441b9333bbdd9/.github/workflows/ci.yml#L350",
+  "",
+  ""
+ ]
+}

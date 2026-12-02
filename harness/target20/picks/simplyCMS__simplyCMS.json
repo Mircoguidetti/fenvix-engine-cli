@@ -1,0 +1,68 @@
+{
+ "workflow_file": "workflow.yml",
+ "workflow_path": ".github/workflows/workflow.yml",
+ "test_workflow_file": ".github/workflows/workflow.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Schema\\ \\(PG\\ harness\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema",
+   "name": "Schema (PG harness)",
+   "postgres": "https://raw.githubusercontent.com/simplyCMS/simplyCMS/2b8bb855877d59e4eca9fd75dd11533a82de0172/.github/workflows/workflow.yml#L225 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/simplyCMS/simplyCMS/2b8bb855877d59e4eca9fd75dd11533a82de0172/.github/workflows/workflow.yml#L296 step: pnpm test:schema",
+     "https://raw.githubusercontent.com/simplyCMS/simplyCMS/2b8bb855877d59e4eca9fd75dd11533a82de0172/package.json#L27 test:schema: vitest run --config vitest.schema.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:schema",
+   "library": null,
+   "app_test": "test target: `pnpm test:schema` in .",
+   "step_env": {},
+   "env": {
+    "PG_HARNESS_URL": "postgresql://pgtest@localhost:5432/postgres",
+    "S3_ENDPOINT": "http://localhost:4192",
+    "S3_REGION": "garage",
+    "S3_BUCKET": "simplycms-harness",
+    "S3_ACCESS_KEY": "GK73696d706c79636d73303030",
+    "S3_SECRET_KEY": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "HARNESS_SMTP_URL": "smtp://localhost:54325",
+    "HARNESS_MAILPIT_URL": "http://localhost:54326"
+   },
+   "regex": "Schema\\ \\(PG\\ harness\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/simplyCMS/simplyCMS/2b8bb855877d59e4eca9fd75dd11533a82de0172/vitest.schema.config.ts#L44",
+  "https://raw.githubusercontent.com/simplyCMS/simplyCMS/2b8bb855877d59e4eca9fd75dd11533a82de0172/vitest.schema.config.ts#L44",
+  ""
+ ]
+}

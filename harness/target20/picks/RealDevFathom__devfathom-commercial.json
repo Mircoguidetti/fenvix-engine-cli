@@ -1,0 +1,133 @@
+{
+ "workflow_file": "qa.yml",
+ "workflow_path": ".github/workflows/qa.yml",
+ "test_workflow_file": ".github/workflows/qa.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "WHA\\-1125\\ automated\\ gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "integration/**",
+    "develop",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "automated-gate",
+   "name": "WHA-1125 automated gate",
+   "postgres": "https://raw.githubusercontent.com/RealDevFathom/devfathom-commercial/0c2af448e966e76f17e18a49f278b69fb54e107d/.github/workflows/qa.yml#L35 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RealDevFathom/devfathom-commercial/0c2af448e966e76f17e18a49f278b69fb54e107d/.github/workflows/qa.yml#L266 step: DATABASE_URL=\"$COHORT_RUNTIME_URL\" TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" PHARMACY_REPEAT_PURCHASING_TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" run vitest-cohort "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "DATABASE_URL=\"$COHORT_RUNTIME_URL\" TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" PHARMACY_REPEAT_PURCHASING_TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" run vitest-cohort bunx vitest run src/lib/pharmacy/repeat-purchasing.db.test.ts --maxWorkers=1 --no-file-parallelism --reporter=json --outputFile=gate/vitest-cohort.json",
+   "library": null,
+   "app_test": "test target: `DATABASE_URL=\"$COHORT_RUNTIME_URL\" TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" PHARMACY_REPEAT_PURCHASING_TEST_DATABASE_URL=\"$COHORT_RUNTIME_URL\" run vitest-cohort ` in .",
+   "step_env": {},
+   "env": {
+    "OWNER_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "MIGRATION_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RUNTIME_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "COHORT_OWNER_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/pharmacy_cohort_test",
+    "COHORT_SETUP_URL": "postgresql://postgres:gate-postgres-ci-only@127.0.0.1:55432/pharmacy_cohort_test",
+    "COHORT_RUNTIME_URL": "postgresql://cohort_runtime:cohort-runtime-ci-only@127.0.0.1:55432/pharmacy_cohort_test",
+    "PHARMACY_REPEAT_PURCHASING_TEST_DATABASE_URL": "postgresql://cohort_runtime:cohort-runtime-ci-only@127.0.0.1:55432/pharmacy_cohort_test",
+    "CATERING_OWNER_URL": "postgresql://catering_owner:catering-owner-ci-only@127.0.0.1:55675/devfathom_catering_disposable",
+    "CATERING_SETUP_URL": "postgresql://postgres:gate-postgres-ci-only@127.0.0.1:55675/devfathom_catering_disposable",
+    "CATERING_RUNTIME_URL": "postgresql://catering_runtime:catering-runtime-ci-only@127.0.0.1:55675/devfathom_catering_disposable",
+    "CATERING_TEST_DATABASE_URL": "postgresql://catering_runtime:catering-runtime-ci-only@127.0.0.1:55675/devfathom_catering_disposable",
+    "CATERING_TEST_ORG_ID": "org_catering_ci",
+    "CATERING_TEST_BRANCH_ID": "branch_catering_ci",
+    "CATERING_TEST_STAFF_ID": "staff_catering_ci",
+    "WALLET_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WALLET_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RECEIPT_OWNER_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/wha1364_receipt_test",
+    "RECEIPT_RUNTIME_URL": "postgresql://receipt_runtime:receipt-runtime-ci-only@127.0.0.1:55432/wha1364_receipt_test",
+    "SUPERUSER_URL": "postgresql://postgres:gate-postgres-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "CATALOG_TEST_DATABASE_URL": "postgresql://postgres:gate-postgres-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "TEST_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "SHADOW_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_shadow_test",
+    "RESTAURANT_E2E_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "AGENCY_E2E_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "AGENCY_E2E_SEED_TEST_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "AGENCY_E2E_ADMIN_EMAIL": "agency-admin@agency-e2e.test",
+    "AGENCY_E2E_ADMIN_PASSWORD": "gate-agency-admin-ci-only",
+    "APP_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "CAMERA_TEST_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "INVENTORY_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "M8_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "MEETING_BACKFILL_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "MENU_IMPORT_TEST_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "PHARMACY_E2E_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RESTAURANT_ACTOR_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA288_TEST_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA434_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA910_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1198_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1316_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1339_TEST_RUNTIME_DATABASE_URL": "postgresql://gate_runtime:gate-runtime-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "DELIVERY_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "EXTENSION_ADMIN_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "M8_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "PHARMACY_ORDERING_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "PHARMACY_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RESTAURANT_ACTOR_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1168_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1198_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA1316_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA434_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA566_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA874_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "WHA910_TEST_OWNER_DATABASE_URL": "postgresql://gate_owner:gate-owner-ci-only@127.0.0.1:55432/devfathom_gate_test",
+    "RESTAURANT_E2E_RESTORATION_DB": "1",
+    "RESTAURANT_ACTOR_ADMIN_EMAIL": "alex@company.com",
+    "RESTAURANT_ACTOR_ADMIN_PASSWORD": "gate-seed-ci-only",
+    "RESTAURANT_ACTOR_OPERATOR_EMAIL": "operator@restaurant-e2e.test",
+    "RESTAURANT_ACTOR_OPERATOR_PASSWORD": "gate-operator-ci-only",
+    "AUTH_SECRET": "gate-auth-secret-ci-only-000000000000000000000000",
+    "AUTH_TRUST_HOST": "true",
+    "AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "PLATFORM_BASE_DOMAIN": "localhost",
+    "PLATFORM_ENCRYPTION_KEY": "0",
+    "CAMERA_CREDENTIAL_KEY": "1111111111111111111111111111111111111111111111111111111111111111",
+    "DEFAULT_ORGANIZATION_ID": "org_devfathom",
+    "SEED_PASSWORD": "gate-seed-ci-only"
+   },
+   "regex": "WHA\\-1125\\ automated\\ gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/RealDevFathom/devfathom-commercial/0c2af448e966e76f17e18a49f278b69fb54e107d/.github/workflows/qa.yml#L266",
+  "",
+  ""
+ ]
+}

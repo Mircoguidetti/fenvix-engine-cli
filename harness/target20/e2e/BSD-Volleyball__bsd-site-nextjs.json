@@ -1,0 +1,18 @@
+{
+ "repo": "BSD-Volleyball/bsd-site-nextjs",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/BSD-Volleyball/bsd-site-nextjs/beda2bdb6f90735a01b9a6c35f094c1ccab3f34f/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

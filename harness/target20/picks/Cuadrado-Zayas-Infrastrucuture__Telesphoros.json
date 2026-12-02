@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "service\\-postgres \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "service-postgres",
+   "name": "service-postgres",
+   "postgres": "https://raw.githubusercontent.com/Cuadrado-Zayas-Infrastrucuture/Telesphoros/78b0d3398f9bb5907c48a6f7b7e17216bdea7a3b/.github/workflows/ci.yml#L177 services.postgres.image postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cuadrado-Zayas-Infrastrucuture/Telesphoros/78b0d3398f9bb5907c48a6f7b7e17216bdea7a3b/.github/workflows/ci.yml#L696 step: pnpm test:demo-seed",
+     "https://raw.githubusercontent.com/Cuadrado-Zayas-Infrastrucuture/Telesphoros/78b0d3398f9bb5907c48a6f7b7e17216bdea7a3b/package.json#L25 test:demo-seed: node --test scripts/local-review/personas.test.cjs scripts/local-review/seed.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Cuadrado-Zayas-Infrastrucuture/Telesphoros/78b0d3398f9bb5907c48a6f7b7e17216bdea7a3b/.github/workflows/ci.yml#L551 step `Start the S3 emulator`: moto_server -H 127.0.0.1 -p 5555 > moto.log 2>&1 &",
+   "cmd": "pnpm test:demo-seed",
+   "library": null,
+   "app_test": "test target: `pnpm test:demo-seed` in .",
+   "step_env": {},
+   "env": {
+    "SERVICE_WATCHDOG_REQUIRED": "1",
+    "SERVICE_HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "TEST_S3_ENDPOINT": "http://127.0.0.1:5555",
+    "GH_TOKEN": "${{ github.token }}"
+   },
+   "regex": "service\\-postgres \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Cuadrado-Zayas-Infrastrucuture/Telesphoros/78b0d3398f9bb5907c48a6f7b7e17216bdea7a3b/package.json#L25",
+  "",
+  ""
+ ]
+}

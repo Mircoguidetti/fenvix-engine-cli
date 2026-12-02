@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests (${{ matrix.db }})",
+   "postgres": "https://raw.githubusercontent.com/ThinkHumanDotDev/marmot/fbf0c7551bea41cc124076f6ad1e9198538e1819/.github/workflows/ci.yml#L67 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ThinkHumanDotDev/marmot/fbf0c7551bea41cc124076f6ad1e9198538e1819/.github/workflows/ci.yml#L114 step: pnpm test:int --reporter=default --reporter=junit --outputFile=test-results/int-junit.xml",
+     "https://raw.githubusercontent.com/ThinkHumanDotDev/marmot/fbf0c7551bea41cc124076f6ad1e9198538e1819/package.json#L41 test:int: cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int --reporter=default --reporter=junit --outputFile=test-results/int-junit.xml",
+   "library": null,
+   "app_test": "test target: `pnpm test:int --reporter=default --reporter=junit --outputFile=test-results/int-junit.xml` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ env.INT_DATABASE_URL }}",
+    "OTEL_COLLECTOR_URL": "http://127.0.0.1:4318"
+   },
+   "env": {
+    "DATABASE_ADAPTER": "${{ matrix.db }}",
+    "DATABASE_URL": "${{ env.INT_DATABASE_URL }}",
+    "INT_DATABASE_URL": "${{ matrix.db == 'postgres' && 'postgres://marmot:marmot@localhost:5432/marmot_test' || 'mongodb://localhost:27017/marmot_test' }}",
+    "NEXT_PUBLIC_REALTIME_URL": "http://localhost:3001",
+    "CI": "True",
+    "OTEL_COLLECTOR_URL": "http://127.0.0.1:4318",
+    "NODE_ENV": "production",
+    "E2E_WEB_COMMAND": "pnpm start"
+   },
+   "regex": "Tests\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ThinkHumanDotDev/marmot/fbf0c7551bea41cc124076f6ad1e9198538e1819/./vitest.config.mts#L12",
+  "https://raw.githubusercontent.com/ThinkHumanDotDev/marmot/fbf0c7551bea41cc124076f6ad1e9198538e1819/./vitest.config.mts#L12",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\ typecheck\\ \\+\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api typecheck + tests",
+   "postgres": "https://raw.githubusercontent.com/Art-of-Technology/maestro-desk/e7eaa01b2de92b7635ff84850af017a1e43a07bd/.github/workflows/ci.yml#L271 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Art-of-Technology/maestro-desk/e7eaa01b2de92b7635ff84850af017a1e43a07bd/.github/workflows/ci.yml#L311 step: node --import tsx --test scripts/maestro-oidc.node.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --import tsx --test scripts/maestro-oidc.node.ts",
+   "library": null,
+   "app_test": "test target: `node --import tsx --test scripts/maestro-oidc.node.ts` in api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/maestro_test?sslmode=disable",
+    "RUN_DB_TESTS": "1",
+    "EXPECT_LEGACY_KYC": "absent"
+   },
+   "regex": "api\\ typecheck\\ \\+\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Art-of-Technology/maestro-desk/e7eaa01b2de92b7635ff84850af017a1e43a07bd/.github/workflows/ci.yml#L311",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bleu/byos-service-ts/9019d05039d616a2049fabd42d6421a4a998d8e7/.github/workflows/test.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bleu/byos-service-ts/9019d05039d616a2049fabd42d6421a4a998d8e7/.github/workflows/test.yml#L49 step: pnpm test",
+     "https://raw.githubusercontent.com/bleu/byos-service-ts/9019d05039d616a2049fabd42d6421a4a998d8e7/package.json#L14 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/byos_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bleu/byos-service-ts/9019d05039d616a2049fabd42d6421a4a998d8e7/package.json#L14",
+  "https://raw.githubusercontent.com/bleu/byos-service-ts/9019d05039d616a2049fabd42d6421a4a998d8e7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

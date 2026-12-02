@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Type\\ Check\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feat/remediation-orchestrator"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint, Type Check & Test",
+   "postgres": "https://raw.githubusercontent.com/crlabs-ai/akesis/b4209a719d5d8e1e9a16b0cfe03775445d406a01/.github/workflows/ci.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/crlabs-ai/akesis/b4209a719d5d8e1e9a16b0cfe03775445d406a01/.github/workflows/ci.yml#L90 step: uv run pytest -v -rs --cov=src --cov-report=term-missing tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v -rs --cov=src --cov-report=term-missing tests/",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v -rs --cov=src --cov-report=term-missing tests/` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgrespassword@localhost:5436/akesis_test",
+    "AKESIS_DISPOSABLE_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgrespassword@localhost:5436/akesis_test",
+    "GITHUB_WEBHOOK_SECRET": "test_webhook_secret",
+    "SLACK_SIGNING_SECRET": "test_slack_signing_secret",
+    "AKESIS_REQUIRE_DOCKER_TESTS": "1",
+    "AKESIS_TEST_SECOND_USER": "akesis-ci-peer"
+   },
+   "regex": "Lint,\\ Type\\ Check\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/crlabs-ai/akesis/b4209a719d5d8e1e9a16b0cfe03775445d406a01/.github/workflows/ci.yml#L90",
+  "https://raw.githubusercontent.com/crlabs-ai/akesis/b4209a719d5d8e1e9a16b0cfe03775445d406a01/pyproject.toml",
+  "config without -n"
+ ]
+}

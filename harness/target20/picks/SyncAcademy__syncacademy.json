@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint,\\ Test\\ \\&\\ Verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "testing"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build, Lint, Test & Verify",
+   "postgres": "https://raw.githubusercontent.com/SyncAcademy/syncacademy/4dc6a8d7217eb2c9d7ccdeda68bf0fa4016e0f20/.github/workflows/ci.yml#L28 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SyncAcademy/syncacademy/4dc6a8d7217eb2c9d7ccdeda68bf0fa4016e0f20/.github/workflows/ci.yml#L82 step: npm run test",
+     "https://raw.githubusercontent.com/SyncAcademy/syncacademy/4dc6a8d7217eb2c9d7ccdeda68bf0fa4016e0f20/package.json#L15 test: node --test apps/api/test/email-templates.test.cjs apps/api/test/platform-settings.test.cjs apps/api/test/communication-providers.test.cjs apps/api/test/phase2-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3101",
+    "APP_ORIGIN": "http://localhost:4200",
+    "API_URL": "http://localhost:3101",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/syncacademy_auth_test",
+    "REALTIME_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/syncacademy_auth_test",
+    "SESSION_SECRET": "syncacademy-ci-testing-session-secret-32-chars-long",
+    "DATA_ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "SMTP_HOST": "localhost",
+    "MAIL_FROM": "noreply@syncacademy.test",
+    "CONTACT_NOTIFICATION_EMAIL": "",
+    "EMAIL_PROVIDER": "mock",
+    "COMMUNICATION_MOCK_DISPATCH": "true"
+   },
+   "regex": "Build,\\ Lint,\\ Test\\ \\&\\ Verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/SyncAcademy/syncacademy/4dc6a8d7217eb2c9d7ccdeda68bf0fa4016e0f20/package.json#L15",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "workflow_file": "full-pipelane-ci.yml",
+ "workflow_path": ".github/workflows/full-pipelane-ci.yml",
+ "test_workflow_file": ".github/workflows/full-pipelane-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Suite",
+  "Integration\\ Extended"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Suite",
+   "postgres": "https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/.github/workflows/full-pipelane-ci.yml#L74 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/.github/workflows/full-pipelane-ci.yml step: poetry run pytest tests/unit/ -v    --cov=src    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=70    --junitxml=reports/unit-junit.xml    --"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY",
+    "GOOGLE_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "poetry run pytest tests/unit/ -v    --cov=src    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=70    --junitxml=reports/unit-junit.xml    --durations=20    --durations-min=0.5 2>&1 | tee reports/unit-timing.txt",
+   "library": null,
+   "app_test": "test target: `poetry run pytest tests/unit/ -v    --cov=src    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=70    --junitxml=reports/unit-junit.xml    --` in .",
+   "step_env": {
+    "OPENROUTER_API_KEY": "sk-fake-key-for-testing",
+    "GOOGLE_API_KEY": "fake-google-key",
+    "JWT_SECRET_KEY": "fake-super-secret-key-for-testing-only",
+    "MINIO_SECRET_KEY": "fake-minio-key",
+    "POSTGRES_PASSWORD": "fake-password",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "agent_ecosystem_test",
+    "POSTGRES_USER": "agent_user",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379"
+   },
+   "env": {
+    "OPENROUTER_API_KEY": "sk-fake-key-for-testing",
+    "GOOGLE_API_KEY": "fake-google-key",
+    "JWT_SECRET_KEY": "fake-super-secret-key-for-testing-only",
+    "MINIO_SECRET_KEY": "fake-minio-key",
+    "POSTGRES_PASSWORD": "agent_password_secure_123",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "agent_ecosystem_test",
+    "POSTGRES_USER": "agent_user",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "REPORT_DIR": "reports"
+   },
+   "regex": "Test\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-extended",
+   "name": "Integration Extended",
+   "postgres": "https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/.github/workflows/full-pipelane-ci.yml#L74 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/.github/workflows/full-pipelane-ci.yml step: poetry run pytest tests/integration/ -v --no-cov    --reruns 2    --reruns-delay 1    --junitxml=reports/integration-extended-junit.xml    --durations=20    --d"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY",
+    "GOOGLE_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "poetry run pytest tests/integration/ -v --no-cov    --reruns 2    --reruns-delay 1    --junitxml=reports/integration-extended-junit.xml    --durations=20    --durations-min=0.5 2>&1 | tee reports/integration-extended-timing.txt",
+   "library": null,
+   "app_test": "test target: `poetry run pytest tests/integration/ -v --no-cov    --reruns 2    --reruns-delay 1    --junitxml=reports/integration-extended-junit.xml    --durations=20    --d` in .",
+   "step_env": {
+    "RUN_INTEGRATION": "1",
+    "RUN_GIT": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "agent_ecosystem_test",
+    "POSTGRES_USER": "agent_user",
+    "POSTGRES_PASSWORD": "agent_password_secure_123",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "OPENROUTER_API_KEY": "sk-fake-key-for-testing",
+    "GOOGLE_API_KEY": "fake-google-key",
+    "JWT_SECRET_KEY": "fake-super-secret-key-for-testing-only",
+    "MINIO_SECRET_KEY": "fake-minio-key"
+   },
+   "env": {
+    "RUN_INTEGRATION": "1",
+    "RUN_GIT": "1",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "agent_ecosystem_test",
+    "POSTGRES_USER": "agent_user",
+    "POSTGRES_PASSWORD": "agent_password_secure_123",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "OPENROUTER_API_KEY": "sk-fake-key-for-testing",
+    "GOOGLE_API_KEY": "fake-google-key",
+    "JWT_SECRET_KEY": "fake-super-secret-key-for-testing-only",
+    "MINIO_SECRET_KEY": "fake-minio-key",
+    "REPORT_DIR": "reports"
+   },
+   "regex": "Integration\\ Extended",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "baseline-ci.yml",
+   ".github/workflows/baseline-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/.github/workflows/full-pipelane-ci.yml",
+  "https://raw.githubusercontent.com/PipeLaneLabs/ordo-ai/c052239be3bc8410f4d81c053c2465b430cd9537/pyproject.toml",
+  "config without -n"
+ ]
+}

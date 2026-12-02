@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AmandaOrg/udara/a14307d22486f218aefd861075aff8a77ddc2377/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AmandaOrg/udara/a14307d22486f218aefd861075aff8a77ddc2377/.github/workflows/ci.yml#L53 step: npm test",
+     "https://raw.githubusercontent.com/AmandaOrg/udara/a14307d22486f218aefd861075aff8a77ddc2377/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://kedu:kedu@localhost:5433/kedu?schema=public",
+    "DAILY_WINDOW_START_HOUR": "11",
+    "DAILY_WINDOW_END_HOUR": "20",
+    "EARLY_ACCESS_FLAT_FEE": "1000",
+    "EARLY_ACCESS_PERCENT_FEE": "0.002",
+    "BORROW_FLAT_FEE": "1000",
+    "BORROW_PERCENT_FEE": "0.004",
+    "SETTINGS_CHANGE_MIN_DAYS": "7",
+    "PORT": "3000"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/AmandaOrg/udara/a14307d22486f218aefd861075aff8a77ddc2377/package.json#L16",
+  "https://raw.githubusercontent.com/AmandaOrg/udara/a14307d22486f218aefd861075aff8a77ddc2377/jest.config.js",
+  "config without a serial key"
+ ]
+}

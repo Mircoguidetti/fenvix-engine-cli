@@ -1,0 +1,18 @@
+{
+ "repo": "ai-automation-tools/cronsole",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser tests (Playwright, real stack)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/ai-automation-tools/cronsole/3383cb2bb944b87b2eaa0cbfb70dc502fd1a11bf/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(Playwright,\\ real\\ stack\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

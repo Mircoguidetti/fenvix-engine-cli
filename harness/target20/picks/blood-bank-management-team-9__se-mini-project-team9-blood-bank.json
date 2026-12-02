@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/blood-bank-management-team-9/se-mini-project-team9-blood-bank/ea4f6821f6b85fe8caba2e69cb84ae75ea6321b0/.github/workflows/ci.yml#L12 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blood-bank-management-team-9/se-mini-project-team9-blood-bank/ea4f6821f6b85fe8caba2e69cb84ae75ea6321b0/.github/workflows/ci.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/blood-bank-management-team-9/se-mini-project-team9-blood-bank/ea4f6821f6b85fe8caba2e69cb84ae75ea6321b0/backend/package.json#L13 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "blood_bank_test",
+    "CSRF_SECRET": "ci-csrf-secret-for-tests",
+    "SESSION_SECRET": "ci-session-secret-for-tests",
+    "NODE_ENV": "test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/blood-bank-management-team-9/se-mini-project-team9-blood-bank/ea4f6821f6b85fe8caba2e69cb84ae75ea6321b0/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

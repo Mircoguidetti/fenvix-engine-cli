@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(test\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (test)",
+   "postgres": "https://raw.githubusercontent.com/Analytic-Sages/analytic-sages-edutech/d091ddfabc26d419fb37f0b03ff864010bf7c899/.github/workflows/ci.yml#L83 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Analytic-Sages/analytic-sages-edutech/d091ddfabc26d419fb37f0b03ff864010bf7c899/.github/workflows/ci.yml#L122 step: pytest -q --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest -q --tb=short` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://analyticsages:changeme@localhost:5432/analyticsages",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "SECRET_KEY": "ci-secret-key-not-for-production-use-ok",
+    "ENVIRONMENT": "development",
+    "FRONTEND_URL": "http://localhost:3000",
+    "PAYMENT_MODE": "mock"
+   },
+   "regex": "Backend\\ \\(test\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Analytic-Sages/analytic-sages-edutech/d091ddfabc26d419fb37f0b03ff864010bf7c899/.github/workflows/ci.yml#L122",
+  "https://raw.githubusercontent.com/Analytic-Sages/analytic-sages-edutech/d091ddfabc26d419fb37f0b03ff864010bf7c899/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

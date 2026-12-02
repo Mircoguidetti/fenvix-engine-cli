@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/AI-Assisted-Autograder/ai-assisted-autograder/48596f3612d8d543ef23c338cbced40c81f3e3df/.github/workflows/ci.yml#L349 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AI-Assisted-Autograder/ai-assisted-autograder/48596f3612d8d543ef23c338cbced40c81f3e3df/.github/workflows/ci.yml#L387 step: pytest tests/integration/ai_grading_workflow -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/integration/ai_grading_workflow -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration/ai_grading_workflow -v` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://autograder:autograder@localhost:5432/autograder_test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AI-Assisted-Autograder/ai-assisted-autograder/48596f3612d8d543ef23c338cbced40c81f3e3df/.github/workflows/ci.yml#L387",
+  "",
+  ""
+ ]
+}

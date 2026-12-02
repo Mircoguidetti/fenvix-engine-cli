@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck\\ and\\ verify\\ production\\ boundaries"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "boundaries",
+   "name": "Typecheck and verify production boundaries",
+   "postgres": "https://raw.githubusercontent.com/amerged-org/ohmyhost/d07a5e8e18e4238d0fdecdca4f39e933bec523d0/.github/actions/setup-workspace/action.yml#L121 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amerged-org/ohmyhost/d07a5e8e18e4238d0fdecdca4f39e933bec523d0/.github/workflows/ci.yml#L154 step: pnpm phase1:product-cli-boundary:test",
+     "https://raw.githubusercontent.com/amerged-org/ohmyhost/d07a5e8e18e4238d0fdecdca4f39e933bec523d0/package.json#L67 phase1:product-cli-boundary:test: node --test tests/product-cli-boundary.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm phase1:product-cli-boundary:test",
+   "library": null,
+   "app_test": "test target: `pnpm phase1:product-cli-boundary:test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Typecheck\\ and\\ verify\\ production\\ boundaries",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci.yml job node-tests: job `Verify Node and packaged-client tests` names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/amerged-org/ohmyhost/d07a5e8e18e4238d0fdecdca4f39e933bec523d0/package.json#L67",
+  "",
+  ""
+ ]
+}

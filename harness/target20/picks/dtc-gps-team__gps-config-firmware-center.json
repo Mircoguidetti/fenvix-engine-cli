@@ -1,0 +1,70 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ /\\ lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Backend / lint-and-test",
+   "postgres": "https://raw.githubusercontent.com/dtc-gps-team/gps-config-firmware-center/a1712c21a136d2874d3b8bd5e280b6c3d7604c28/.github/workflows/backend-ci.yml#L29 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dtc-gps-team/gps-config-firmware-center/a1712c21a136d2874d3b8bd5e280b6c3d7604c28/.github/workflows/backend-ci.yml#L292 step: npm test --if-present",
+     "https://raw.githubusercontent.com/dtc-gps-team/gps-config-firmware-center/a1712c21a136d2874d3b8bd5e280b6c3d7604c28/backend/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --if-present",
+   "library": null,
+   "app_test": "test target: `npm test --if-present` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://gps_user:gps_password@localhost:5432/gps_config_firmware_test",
+    "DATABASE_URL_TEST": "postgresql://gps_user:gps_password@localhost:5432/gps_config_firmware_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "LEGACY_SYNC_MODE": "mock",
+    "JWT_SECRET": "ci-test-secret",
+    "OBJECT_STORAGE_ENDPOINT": "http://localhost:9000",
+    "OBJECT_STORAGE_ACCESS_KEY": "gps_minio_admin",
+    "OBJECT_STORAGE_SECRET_KEY": "gps_minio_password",
+    "OBJECT_STORAGE_BUCKET": "gps-firmware-ci",
+    "MIGRATION_BASE_SHA": "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
+   },
+   "regex": "Backend\\ /\\ lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/dtc-gps-team/gps-config-firmware-center/a1712c21a136d2874d3b8bd5e280b6c3d7604c28/backend/package.json#L16",
+  "https://raw.githubusercontent.com/dtc-gps-team/gps-config-firmware-center/a1712c21a136d2874d3b8bd5e280b6c3d7604c28/backend/package.json",
+  "config without a serial key"
+ ]
+}

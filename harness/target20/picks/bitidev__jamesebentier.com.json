@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/bitidev/jamesebentier.com/736c95f03aca64b2ab7346f4134a53a080b04b08/.github/workflows/ci.yml#L68 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bitidev/jamesebentier.com/736c95f03aca64b2ab7346f4134a53a080b04b08/.github/workflows/ci.yml#L105 step: yarn test:js",
+     "https://raw.githubusercontent.com/bitidev/jamesebentier.com/736c95f03aca64b2ab7346f4134a53a080b04b08/package.json#L23 test:js: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:js",
+   "library": null,
+   "app_test": "test target: `yarn test:js` in .",
+   "step_env": {},
+   "env": {
+    "RUBY_YJIT_ENABLE": "1",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_USERNAME": "postgres",
+    "DATABASE_PASSWORD": "postgres",
+    "RAILS_ENV": "test",
+    "SECRET_KEY_BASE": "we-dont-need-a-secret-here",
+    "CI": "True",
+    "CUPRITE_CHROME_PATH": "${{ steps.setup_chrome.outputs.chrome-path }}"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bitidev/jamesebentier.com/736c95f03aca64b2ab7346f4134a53a080b04b08/package.json#L23",
+  "https://raw.githubusercontent.com/bitidev/jamesebentier.com/736c95f03aca64b2ab7346f4134a53a080b04b08/vitest.config.js",
+  "config without a serial key"
+ ]
+}

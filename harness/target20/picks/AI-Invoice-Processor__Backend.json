@@ -1,0 +1,56 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify\\-and\\-deploy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-and-deploy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AI-Invoice-Processor/Backend/2c25b9539d85275148045ccaac27f4e36fd3407e/.github/workflows/deploy.yml#L84 compose step: docker compose --env-file ../.env -f docker-compose.prod.yml up (postgres image in docker-compose.local.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AI-Invoice-Processor/Backend/2c25b9539d85275148045ccaac27f4e36fd3407e/.github/workflows/deploy.yml#L38 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {
+    "DEPLOY_SSH_KEY": "${{ secrets.DEPLOY_SSH_KEY }}",
+    "DEPLOY_KNOWN_HOSTS": "${{ secrets.DEPLOY_KNOWN_HOSTS }}",
+    "DEPLOY_HOST": "${{ secrets.DEPLOY_HOST }}",
+    "DEPLOY_USER": "${{ secrets.DEPLOY_USER }}"
+   },
+   "regex": "verify\\-and\\-deploy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AI-Invoice-Processor/Backend/2c25b9539d85275148045ccaac27f4e36fd3407e/.github/workflows/deploy.yml#L38",
+  "https://raw.githubusercontent.com/AI-Invoice-Processor/Backend/2c25b9539d85275148045ccaac27f4e36fd3407e/pytest.ini",
+  "config without -n"
+ ]
+}

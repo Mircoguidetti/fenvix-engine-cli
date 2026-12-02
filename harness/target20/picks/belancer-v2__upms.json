@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/belancer-v2/upms/61b0e606591f9c8705b5d0ed554e5afe251e1230/.github/workflows/ci.yml#L32 services.pg.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/belancer-v2/upms/61b0e606591f9c8705b5d0ed554e5afe251e1230/.github/workflows/ci.yml#L25 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q` in backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://flatwise:flatwise@127.0.0.1:5432/flatwise_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://flatwise:flatwise@127.0.0.1:5432/flatwise_test"
+   },
+   "regex": "backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/belancer-v2/upms/61b0e606591f9c8705b5d0ed554e5afe251e1230/.github/workflows/ci.yml#L25",
+  "https://raw.githubusercontent.com/belancer-v2/upms/61b0e606591f9c8705b5d0ed554e5afe251e1230/backend/pytest.ini",
+  "config without -n"
+ ]
+}

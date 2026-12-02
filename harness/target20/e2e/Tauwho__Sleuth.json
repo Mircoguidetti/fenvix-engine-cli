@@ -1,0 +1,18 @@
+{
+ "repo": "Tauwho/Sleuth",
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": "browser",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Tauwho/Sleuth/a64c78ad9208cfcc86e2c0de205d2b48a52e0823/playwright.config.ts",
+   "regex": "browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

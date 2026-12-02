@@ -1,0 +1,30 @@
+{
+ "repo": "pureidlelabs/IncidentCompanion",
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": "browser",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/pureidlelabs/IncidentCompanion/f03305508c3c018430b1c76cbb8ae3f60490b202/.github/workflows/ci.yml",
+   "regex": "nightly / browser( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "gallery",
+   "name": "gallery",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/pureidlelabs/IncidentCompanion/f03305508c3c018430b1c76cbb8ae3f60490b202/.github/workflows/ci.yml",
+   "regex": "nightly / gallery( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ],
+ "other_workflows": []
+}

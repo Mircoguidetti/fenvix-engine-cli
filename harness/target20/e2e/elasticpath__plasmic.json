@@ -1,0 +1,18 @@
+{
+ "repo": "elasticpath/plasmic",
+ "jobs": [
+  {
+   "job_id": "test-e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/elasticpath/plasmic/55375d9115f19a7129e9e3c094fc9b1b488941b1/.github/workflows/tests.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(shard\\ .+?/8\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (shard ${{ matrix.shard }}/8)",
+   "postgres": "https://raw.githubusercontent.com/AurorixAI/auth-services/c29d087827b222df90226a0fa774a3c63a4ce02e/.github/workflows/deploy.yml#L91 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AurorixAI/auth-services/c29d087827b222df90226a0fa774a3c63a4ce02e/.github/workflows/deploy.yml#L152 step: pytest $FILES -q --tb=short -rfE -o faulthandler_timeout=1800 --junitxml=junit-${{ matrix.shard }}.xml 2>&1 | tee pytest-${{ matrix.shard }}.log"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest $FILES -q --tb=short -rfE -o faulthandler_timeout=1800 --junitxml=junit-${{ matrix.shard }}.xml 2>&1 | tee pytest-${{ matrix.shard }}.log",
+   "library": null,
+   "app_test": "test target: `pytest $FILES -q --tb=short -rfE -o faulthandler_timeout=1800 --junitxml=junit-${{ matrix.shard }}.xml 2>&1 | tee pytest-${{ matrix.shard }}.log` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "SECRET_KEY": "ci-tests-only-secret-at-least-32-characters",
+    "DATABASE_URL": "postgresql+psycopg2://algo:ci-tests-only@localhost:5432/a2_auth",
+    "A2_AUTH_TEST_DATABASE_URL": "postgresql+psycopg2://algo:ci-tests-only@localhost:5432/a2_auth",
+    "A5_AUTH_MIGRATION_TEST_DATABASE_URL": "postgresql+psycopg2://algo:ci-tests-only@localhost:5432/a5_auth_migrations",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "INTERNAL_SERVICE_TOKEN": "ci-tests-only-internal-token",
+    "GEMINI_API_KEY": ""
+   },
+   "regex": "test\\ \\(shard\\ .+?/8\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/AurorixAI/auth-services/c29d087827b222df90226a0fa774a3c63a4ce02e/.github/workflows/deploy.yml#L152",
+  "",
+  ""
+ ]
+}

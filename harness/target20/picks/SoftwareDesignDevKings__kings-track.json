@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SoftwareDesignDevKings/kings-track/1e1bc3afd80baf04d4b855db3244c39c6c100740/.github/workflows/ci.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SoftwareDesignDevKings/kings-track/1e1bc3afd80baf04d4b855db3244c39c6c100740/.github/workflows/ci.yml#L73 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://kings:kings@127.0.0.1:5432/kings_analytics"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SoftwareDesignDevKings/kings-track/1e1bc3afd80baf04d4b855db3244c39c6c100740/.github/workflows/ci.yml#L73",
+  "https://raw.githubusercontent.com/SoftwareDesignDevKings/kings-track/1e1bc3afd80baf04d4b855db3244c39c6c100740/backend/pytest.ini",
+  "config without -n"
+ ]
+}

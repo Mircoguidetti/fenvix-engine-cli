@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/8xsocial/starter-monorepo-template/eca0df273a210a8e461f6b129a1919c0fae1b01f/.github/workflows/ci.yml#L137 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/8xsocial/starter-monorepo-template/eca0df273a210a8e461f6b129a1919c0fae1b01f/.github/workflows/ci.yml#L213 step: npm run test:db --workspace=@app/web",
+     "https://raw.githubusercontent.com/8xsocial/starter-monorepo-template/eca0df273a210a8e461f6b129a1919c0fae1b01f/apps/web/package.json#L13 test:db: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --conditions=react-server --import ./scripts/register-ts.mjs --test --test-concurrency=1 \"src/server/db/**/*"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db --workspace=@app/web",
+   "library": null,
+   "app_test": "test target: `npm run test:db --workspace=@app/web` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "PGOPTIONS": "-c client_min_messages=warning",
+    "HEAD_REF": "${{ github.head_ref }}",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/8xsocial/starter-monorepo-template/eca0df273a210a8e461f6b129a1919c0fae1b01f/apps/web/package.json#L13",
+  "",
+  ""
+ ]
+}

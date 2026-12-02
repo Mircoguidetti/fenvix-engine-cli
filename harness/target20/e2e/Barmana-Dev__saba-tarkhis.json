@@ -1,0 +1,18 @@
+{
+ "repo": "Barmana-Dev/saba-tarkhis",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "browser journeys",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "apps/web/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/apps/web/playwright.config.ts",
+   "regex": "browser\\ journeys( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

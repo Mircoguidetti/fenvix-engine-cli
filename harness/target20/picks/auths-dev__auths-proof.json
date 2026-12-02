@@ -1,0 +1,99 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "opentofu\\-live\\ implementation",
+  "records\\-api\\-live\\ implementation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "opentofu-live-run",
+   "name": "opentofu-live implementation",
+   "postgres": "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/.github/workflows/ci.yml#L1024 compose step: docker compose run (postgres image in demos/postgresql-data-change/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/.github/workflows/ci.yml#L1004 step: npm run check",
+     "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/demos/opentofu-plan/package.json#L5 check: node --check web/app.js && node --check web/receipt.js && node --check tests/live-e2e.mjs && node --check tests/live-contract.mjs && node --check tests/live-rec"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run check",
+   "library": null,
+   "app_test": "test target: `npm run check` in demos/opentofu-plan",
+   "step_env": {},
+   "env": {
+    "AUTHS_DEMO_IMAGE_TAG": "ci",
+    "AUTHS_DEMO_PREBUILT": "true",
+    "AUTHS_PHASE": "${{ inputs.phase }}",
+    "AUTHS_STARTED_AT": "${{ inputs.started-at }}",
+    "AUTHS_WARNING_PERCENT": "${{ inputs.warning-percent }}"
+   },
+   "regex": "opentofu\\-live\\ implementation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "records-api-live-run",
+   "name": "records-api-live implementation",
+   "postgres": "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/.github/workflows/ci.yml#L1207 compose step: docker compose -f demos/rest-api-authorization/compose.yaml up (postgres image in demos/postgresql-data-change/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/.github/workflows/ci.yml#L1004 step: npm run check",
+     "https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/demos/rest-api-authorization/package.json#L5 check: node --check web/app.js && node --test tests/web-smoke.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run check",
+   "library": null,
+   "app_test": "test target: `npm run check` in demos/rest-api-authorization",
+   "step_env": {},
+   "env": {
+    "AUTHS_ADDITIONAL_TOOLCHAINS": "${{ inputs.additional-toolchains }}",
+    "AUTHS_DEMO_IMAGE_TAG": "ci",
+    "AUTHS_PHASE": "${{ inputs.phase }}",
+    "AUTHS_STARTED_AT": "${{ inputs.started-at }}",
+    "AUTHS_WARNING_PERCENT": "${{ inputs.warning-percent }}"
+   },
+   "regex": "records\\-api\\-live\\ implementation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/auths-dev/auths-proof/55a3e015d211aa06469eb2ed504fb3c3ae872bcd/demos/opentofu-plan/package.json#L5",
+  "",
+  ""
+ ]
+}

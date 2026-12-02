@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CSCI-GA-2820-FA26-003/orders/19985353e5e9b3977f5d49e43debf0aea5177bd4/.github/workflows/ci.yml#L24 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CSCI-GA-2820-FA26-003/orders/19985353e5e9b3977f5d49e43debf0aea5177bd4/.github/workflows/ci.yml#L64 step: pytest --pspec --cov=service --cov-fail-under=95 --cov-report=xml --disable-warnings"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --pspec --cov=service --cov-fail-under=95 --cov-report=xml --disable-warnings",
+   "library": null,
+   "app_test": "test target: `pytest --pspec --cov=service --cov-fail-under=95 --cov-report=xml --disable-warnings` in .",
+   "step_env": {
+    "RETRY_COUNT": "1"
+   },
+   "env": {
+    "DATABASE_URI": "postgresql+psycopg://postgres:pgs3cr3t@postgres:5432/testdb",
+    "RETRY_COUNT": "1"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CSCI-GA-2820-FA26-003/orders/19985353e5e9b3977f5d49e43debf0aea5177bd4/.github/workflows/ci.yml#L64",
+  "https://raw.githubusercontent.com/CSCI-GA-2820-FA26-003/orders/19985353e5e9b3977f5d49e43debf0aea5177bd4/setup.cfg",
+  "config without -n"
+ ]
+}

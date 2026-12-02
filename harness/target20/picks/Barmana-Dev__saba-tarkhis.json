@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\ \\(types,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api (types, tests)",
+   "postgres": "https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/.github/workflows/ci.yml#L39 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/.github/workflows/ci.yml#L28 step: npm test",
+     "https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/apps/api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in apps/api",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/saba_tarkhis_test?schema=public"
+   },
+   "regex": "api\\ \\(types,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/apps/api/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/Barmana-Dev/saba-tarkhis/121f42b0e50f7eaca4dd41eb9524e89106c58f57/apps/api/vitest.config.ts#L6",
+  ""
+ ]
+}

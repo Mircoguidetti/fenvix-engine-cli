@@ -1,0 +1,147 @@
+{
+ "workflow_file": "b0542-refresh-executor.yml",
+ "workflow_path": ".github/workflows/b0542-refresh-executor.yml",
+ "test_workflow_file": ".github/workflows/b0542-refresh-executor.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "B0\\.5\\.4\\.2\\ Gates\\ \\(G2A/G2B/G2C\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "b0542-gates",
+   "name": "B0.5.4.2 Gates (G2A/G2B/G2C)",
+   "postgres": "https://raw.githubusercontent.com/Synergyscape-V1/skeldir-2.0/d81af0f6df205f12ea2111da28d16ebc44b7c02c/.github/workflows/b0542-refresh-executor.yml#L43 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Synergyscape-V1/skeldir-2.0/d81af0f6df205f12ea2111da28d16ebc44b7c02c/.github/workflows/b0542-refresh-executor.yml#L101 step: pytest tests/test_b0542_refresh_executor.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_b0542_refresh_executor.py -q",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_b0542_refresh_executor.py -q` in .",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": "${{ github.workspace }}/backend",
+    "DATABASE_URL": "${{ env.MIGRATION_DATABASE_URL }}",
+    "MIGRATION_DATABASE_URL": "${{ env.MIGRATION_DATABASE_URL }}",
+    "TESTING": "1",
+    "CI": "true",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "B0\\.5\\.4\\.2\\ Gates\\ \\(G2A/G2B/G2C\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "b0543-matview-task-layer.yml",
+   ".github/workflows/b0543-matview-task-layer.yml"
+  ],
+  [
+   "b057-p3-webhook-ingestion-least-privilege.yml",
+   ".github/workflows/b057-p3-webhook-ingestion-least-privilege.yml"
+  ],
+  [
+   "b057-p4-llm-audit-persistence.yml",
+   ".github/workflows/b057-p4-llm-audit-persistence.yml"
+  ],
+  [
+   "b057-p5-full-chain.yml",
+   ".github/workflows/b057-p5-full-chain.yml"
+  ],
+  [
+   "b060_phase2_adjudication.yml",
+   ".github/workflows/b060_phase2_adjudication.yml"
+  ],
+  [
+   "b06_phase0_adjudication.yml",
+   ".github/workflows/b06_phase0_adjudication.yml"
+  ],
+  [
+   "b07-p4-e2e-operational-readiness.yml",
+   ".github/workflows/b07-p4-e2e-operational-readiness.yml"
+  ],
+  [
+   "b11-p4-db-provider-ci-audit-adjudication.yml",
+   ".github/workflows/b11-p4-db-provider-ci-audit-adjudication.yml"
+  ],
+  [
+   "b11-p6-end-to-end-closure-pack.yml",
+   ".github/workflows/b11-p6-end-to-end-closure-pack.yml"
+  ],
+  [
+   "b2_4-gate-dry-run.yml",
+   ".github/workflows/b2_4-gate-dry-run.yml"
+  ],
+  [
+   "b2_5-p10-trust-api-surface.yml",
+   ".github/workflows/b2_5-p10-trust-api-surface.yml"
+  ],
+  [
+   "b2_5-p11-export-compatibility.yml",
+   ".github/workflows/b2_5-p11-export-compatibility.yml"
+  ],
+  [
+   "b2_5-p13-e2e-trust-closure.yml",
+   ".github/workflows/b2_5-p13-e2e-trust-closure.yml"
+  ],
+  [
+   "b2_5-p7-provenance-audit.yml",
+   ".github/workflows/b2_5-p7-provenance-audit.yml"
+  ],
+  [
+   "b2_5-p8-signing-verification.yml",
+   ".github/workflows/b2_5-p8-signing-verification.yml"
+  ],
+  [
+   "b2_5-p9-machine-identity.yml",
+   ".github/workflows/b2_5-p9-machine-identity.yml"
+  ],
+  [
+   "b2_6-p1-finance-reconciliation-adjudication.yml",
+   ".github/workflows/b2_6-p1-finance-reconciliation-adjudication.yml"
+  ],
+  [
+   "channel_governance_ci.yml",
+   ".github/workflows/channel_governance_ci.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "contract-artifacts.yml",
+   ".github/workflows/contract-artifacts.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Synergyscape-V1/skeldir-2.0/d81af0f6df205f12ea2111da28d16ebc44b7c02c/.github/workflows/b0542-refresh-executor.yml#L101",
+  "https://raw.githubusercontent.com/Synergyscape-V1/skeldir-2.0/d81af0f6df205f12ea2111da28d16ebc44b7c02c/pytest.ini",
+  "config without -n"
+ ]
+}

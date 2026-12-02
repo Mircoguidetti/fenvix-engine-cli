@@ -1,0 +1,61 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "celuma-1.3"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/celuma/celuma-backend/36dbb29c68df83097962b3239b10b1fdef289aec/.github/workflows/pr.yml#L22 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/celuma/celuma-backend/36dbb29c68df83097962b3239b10b1fdef289aec/.github/workflows/pr.yml#L65 step: make test-unit",
+     "https://raw.githubusercontent.com/celuma/celuma-backend/36dbb29c68df83097962b3239b10b1fdef289aec/Makefile#L21 make test-unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-unit",
+   "library": null,
+   "app_test": "test target: `make test-unit` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/celuma_test",
+    "JWT_SECRET": "ci-only-secret-not-used-outside-tests",
+    "JWT_EXPIRES_MIN": "30"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/celuma/celuma-backend/36dbb29c68df83097962b3239b10b1fdef289aec/Makefile#L21",
+  "https://raw.githubusercontent.com/celuma/celuma-backend/36dbb29c68df83097962b3239b10b1fdef289aec/pytest.ini",
+  "config without -n"
+ ]
+}

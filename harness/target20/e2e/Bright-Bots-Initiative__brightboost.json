@@ -1,0 +1,43 @@
+{
+ "repo": "Bright-Bots-Initiative/brightboost",
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "build-and-test",
+   "file": ".github/workflows/ci-cd.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/ci-cd.yml",
+   "regex": "build\\-and\\-test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-flows",
+   "name": "e2e-flows",
+   "file": ".github/workflows/ci-cd.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/ci-cd.yml",
+   "regex": "e2e\\-flows( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "smoke",
+   "file": ".github/workflows/cypress-staging.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/cypress-staging.yml",
+   "regex": "smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-suites",
+   "name": "PostgreSQL suites",
+   "postgres": "https://raw.githubusercontent.com/bogd3v/micelio-plugin-fediverse/94020d13e23cd662d234b4c9a7aea1345208c511/.github/workflows/ci.yml#L56 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bogd3v/micelio-plugin-fediverse/94020d13e23cd662d234b4c9a7aea1345208c511/.github/workflows/ci.yml#L78 step: npm test -- test/fediverse-queue-postgres.test.ts test/fediverse-delivery-restart.test.ts --reporter=default --reporter=json --outputFile.json=.tmp/postgres-sui",
+     "https://raw.githubusercontent.com/bogd3v/micelio-plugin-fediverse/94020d13e23cd662d234b4c9a7aea1345208c511/package.json#L53 test: UV_THREADPOOL_SIZE=64 vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- test/fediverse-queue-postgres.test.ts test/fediverse-delivery-restart.test.ts --reporter=default --reporter=json --outputFile.json=.tmp/postgres-suites.json",
+   "library": null,
+   "app_test": "test target: `npm test -- test/fediverse-queue-postgres.test.ts test/fediverse-delivery-restart.test.ts --reporter=default --reporter=json --outputFile.json=.tmp/postgres-sui` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "PostgreSQL\\ suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bogd3v/micelio-plugin-fediverse/94020d13e23cd662d234b4c9a7aea1345208c511/package.json#L53",
+  "https://raw.githubusercontent.com/bogd3v/micelio-plugin-fediverse/94020d13e23cd662d234b4c9a7aea1345208c511/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

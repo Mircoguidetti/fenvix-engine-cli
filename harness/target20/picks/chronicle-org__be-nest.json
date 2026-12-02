@@ -1,0 +1,66 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pr\\-check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pr-check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/.github/workflows/pr-check.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/.github/workflows/pr-check.yml#L124 step: npm test",
+     "https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/.github/workflows/pr-check.yml#L97 step `Validate dev server (app runs)`: npm run start &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://chronicle:chronicle@localhost:5432/chronicle_ci",
+    "DB_SSL": "false",
+    "JWT_SECRET": "ci-only-secret",
+    "SUPABASE_URL": "http://localhost:54321",
+    "SUPABASE_SERVICE_ROLE_KEY": "ci-only-key",
+    "SUPABASE_BUCKET": "ci",
+    "PORT": "3000",
+    "NODE_ENV": "test",
+    "CORS_ORIGIN": "http://localhost:3000"
+   },
+   "regex": "pr\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/package.json#L16",
+  "https://raw.githubusercontent.com/chronicle-org/be-nest/29d85790d7fd941c7a7440be21c4264b6d39109d/package.json",
+  "config without a serial key"
+ ]
+}

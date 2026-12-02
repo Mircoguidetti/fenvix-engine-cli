@@ -1,0 +1,132 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Node\\.js\\ 22\\)",
+  "Database\\ suites\\ \\(PostgreSQL\\ 17\\)",
+  "Admin\\ console\\ in\\ a\\ browser"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Node.js ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L35 services.postgres.image postgres:16.15@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L59 step: npm test",
+     "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/package.json#L59 test: vitest run && npm run build && npm run verify:package"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://slotlock_ci:ci-only-password@localhost:5432/slotlock"
+   },
+   "regex": "Test\\ \\(Node\\.js\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres",
+   "name": "Database suites (PostgreSQL ${{ matrix.postgres }})",
+   "postgres": "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L76 services.postgres.image ${{ matrix.postgres-image }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L100 step: npx vitest run .integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run .integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run .integration.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://slotlock_ci:ci-only-password@localhost:5432/slotlock"
+   },
+   "regex": "Database\\ suites\\ \\(PostgreSQL\\ 17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "17",
+     "postgres-image": "postgres:17.11@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "browser",
+   "name": "Admin console in a browser",
+   "postgres": "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L35 services.postgres.image postgres:16.15@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/.github/workflows/ci.yml#L141 step: npx vitest run src/__tests__/admin-console-visual.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/__tests__/admin-console-visual.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/__tests__/admin-console-visual.integration.test.ts` in .",
+   "step_env": {
+    "SLOTLOCK_BROWSER_TESTS": "required",
+    "SLOTLOCK_ADMIN_SHOTS": "${{ runner.temp }}/admin-shots"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://slotlock_ci:ci-only-password@localhost:5432/slotlock",
+    "SLOTLOCK_BROWSER_TESTS": "required",
+    "SLOTLOCK_ADMIN_SHOTS": "${{ runner.temp }}/admin-shots"
+   },
+   "regex": "Admin\\ console\\ in\\ a\\ browser",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/vitest.config.ts#L14",
+  "https://raw.githubusercontent.com/PILOTAAI/slotlock/f7fd4215948c63393f2fb3b5d1466fe77270bdaf/vitest.config.ts#L14",
+  ""
+ ]
+}

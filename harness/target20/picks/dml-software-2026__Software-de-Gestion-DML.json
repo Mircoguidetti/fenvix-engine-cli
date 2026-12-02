@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dml-software-2026/Software-de-Gestion-DML/99be83e89ae98adc44135e070600e43f830b67ab/.github/workflows/ci.yml#L33 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dml-software-2026/Software-de-Gestion-DML/99be83e89ae98adc44135e070600e43f830b67ab/.github/workflows/ci.yml#L82 step: pip install ruff pytest  # linter \u2014 no lo agregamos a requirements.txt porque solo lo usa CI y devs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install ruff pytest  # linter \u2014 no lo agregamos a requirements.txt porque solo lo usa CI y devs",
+   "library": null,
+   "app_test": "test target: `pip install ruff pytest  # linter \u2014 no lo agregamos a requirements.txt porque solo lo usa CI y devs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/dml_test",
+    "PGPASSWORD": "postgres",
+    "SEED_ADMIN_PASSWORD": "admin-ci",
+    "SEED_RAYPAC_PASSWORD": "raypac-ci",
+    "SEED_TECNICO_PASSWORD": "tecnico-ci",
+    "SEED_REPUESTOS_PASSWORD": "repuestos-ci",
+    "TEST_USER_EMAIL": "admin@dml.local",
+    "TEST_USER_PASSWORD": "admin-ci"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/dml-software-2026/Software-de-Gestion-DML/99be83e89ae98adc44135e070600e43f830b67ab/.github/workflows/ci.yml#L82",
+  "https://raw.githubusercontent.com/dml-software-2026/Software-de-Gestion-DML/99be83e89ae98adc44135e070600e43f830b67ab/pyproject.toml",
+  "config without -n"
+ ]
+}

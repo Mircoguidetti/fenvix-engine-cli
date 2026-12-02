@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ \u00b7\\ postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "Migrations \u00b7 postgres",
+   "postgres": "https://raw.githubusercontent.com/beyondles-ai/beyondles-lab/94dd17c11db37a3127c683f1b210ec01a83e14b8/.github/workflows/ci.yml#L138 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/beyondles-ai/beyondles-lab/94dd17c11db37a3127c683f1b210ec01a83e14b8/.github/workflows/ci.yml#L160 step: npm run test:db",
+     "https://raw.githubusercontent.com/beyondles-ai/beyondles-lab/94dd17c11db37a3127c683f1b210ec01a83e14b8/package.json#L17 test:db: vitest run --config tests/db/vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/labtemplate_ci",
+    "TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/labtemplate_ci"
+   },
+   "regex": "Migrations\\ \u00b7\\ postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/beyondles-ai/beyondles-lab/94dd17c11db37a3127c683f1b210ec01a83e14b8/package.json#L17",
+  "https://raw.githubusercontent.com/beyondles-ai/beyondles-lab/94dd17c11db37a3127c683f1b210ec01a83e14b8/tests/db/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

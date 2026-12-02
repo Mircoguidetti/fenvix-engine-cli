@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CSE416-Project/CampusReserve/87e755cc4e9f6bdcddcf51adb42ec72000227ecf/.github/workflows/ci.yml#L13 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CSE416-Project/CampusReserve/87e755cc4e9f6bdcddcf51adb42ec72000227ecf/.github/workflows/ci.yml#L39 step: pip install ruff pytest httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install ruff pytest httpx",
+   "library": null,
+   "app_test": "test target: `pip install ruff pytest httpx` in server",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/campusreserve_test",
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/campusreserve_test",
+    "JWT_SECRET_KEY": "test-secret-not-for-production"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CSE416-Project/CampusReserve/87e755cc4e9f6bdcddcf51adb42ec72000227ecf/.github/workflows/ci.yml#L39",
+  "https://raw.githubusercontent.com/CSE416-Project/CampusReserve/87e755cc4e9f6bdcddcf51adb42ec72000227ecf/server/pyproject.toml",
+  "config without -n"
+ ]
+}

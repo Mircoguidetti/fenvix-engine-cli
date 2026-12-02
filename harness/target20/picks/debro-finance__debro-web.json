@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "development",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Database integration tests",
+   "postgres": "https://raw.githubusercontent.com/debro-finance/debro-web/078e1a41bb2db84f7a9c3d37a17b10f7535eddb8/.github/workflows/ci.yml#L72 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/debro-finance/debro-web/078e1a41bb2db84f7a9c3d37a17b10f7535eddb8/.github/workflows/ci.yml#L95 step: npm run test:db",
+     "https://raw.githubusercontent.com/debro-finance/debro-web/078e1a41bb2db84f7a9c3d37a17b10f7535eddb8/package.json#L16 test:db: vitest run tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/debro_test",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Database\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/debro-finance/debro-web/078e1a41bb2db84f7a9c3d37a17b10f7535eddb8/package.json#L16",
+  "https://raw.githubusercontent.com/debro-finance/debro-web/078e1a41bb2db84f7a9c3d37a17b10f7535eddb8/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

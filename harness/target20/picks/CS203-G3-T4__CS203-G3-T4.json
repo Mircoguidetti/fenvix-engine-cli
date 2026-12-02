@@ -1,0 +1,92 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests\\ \\(.*?\\)",
+  "Portable\\ weekly\\ container"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python tests (${{ matrix.shard.name }})",
+   "postgres": "https://raw.githubusercontent.com/CS203-G3-T4/CS203-G3-T4/6ba707aff824b765a1d353bb24748bf6367a9137/.github/workflows/ci.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CS203-G3-T4/CS203-G3-T4/6ba707aff824b765a1d353bb24748bf6367a9137/.github/workflows/ci.yml#L163 step: python -m pytest -q \"$@\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q \"$@\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q \"$@\"` in .",
+   "step_env": {},
+   "env": {
+    "WATTLY_WEEKLY_TEST_DATABASE_URL": "postgresql://wattly_test@localhost:5432/postgres",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "SHARD_FILES": "${{ matrix.shard.files }}",
+    "SHARDED_FILES": "${{ needs.shards.outputs.sharded }}"
+   },
+   "regex": "Python\\ tests\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "weekly-container",
+   "name": "Portable weekly container",
+   "postgres": "https://raw.githubusercontent.com/CS203-G3-T4/CS203-G3-T4/6ba707aff824b765a1d353bb24748bf6367a9137/.github/workflows/ci.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CS203-G3-T4/CS203-G3-T4/6ba707aff824b765a1d353bb24748bf6367a9137/.github/workflows/ci.yml step: docker run --rm --read-only --network host --cpus 1 --memory 2g    --cap-drop ALL --security-opt no-new-privileges    --tmpfs /tmp:rw,nosuid,nodev,size=26843545"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --read-only --network host --cpus 1 --memory 2g    --cap-drop ALL --security-opt no-new-privileges    --tmpfs /tmp:rw,nosuid,nodev,size=268435456    -e WATTLY_WEEKLY_TEST_DATABASE_URL=postgresql://wattly_test@127.0.0.1:5432/postgres    -v \"$PWD/ml/tests:/opt/wattly-ml/tests:ro\"    --entrypoint python wattly-weekly:ci -m pytest -q -p no:cacheprovider    --basetemp /tmp/pytest tests/test_portable_weekly.py tests/test_weekly_postgres.py",
+   "library": null,
+   "app_test": "test target: `docker run --rm --read-only --network host --cpus 1 --memory 2g    --cap-drop ALL --security-opt no-new-privileges    --tmpfs /tmp:rw,nosuid,nodev,size=26843545` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Portable\\ weekly\\ container",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CS203-G3-T4/CS203-G3-T4/6ba707aff824b765a1d353bb24748bf6367a9137/.github/workflows/ci.yml#L163",
+  "",
+  ""
+ ]
+}

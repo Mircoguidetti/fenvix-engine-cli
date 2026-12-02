@@ -1,0 +1,56 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "publish"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "publish",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bastion-one/aits-n8n/1b6859c6e9accb7a731ac6b473b02176d812d32c/.github/workflows/publish.yml#L29 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bastion-one/aits-n8n/1b6859c6e9accb7a731ac6b473b02176d812d32c/.github/workflows/publish.yml#L48 step: npm test",
+     "https://raw.githubusercontent.com/bastion-one/aits-n8n/1b6859c6e9accb7a731ac6b473b02176d812d32c/package.json#L24 test: npm run build && node --test test/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "RELEASE_TAG": "${{ inputs.release_tag || github.ref_name }}",
+    "NODE_AUTH_TOKEN": "${{ secrets.NPM_TOKEN }}"
+   },
+   "regex": "publish",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/bastion-one/aits-n8n/1b6859c6e9accb7a731ac6b473b02176d812d32c/package.json#L24",
+  "",
+  ""
+ ]
+}

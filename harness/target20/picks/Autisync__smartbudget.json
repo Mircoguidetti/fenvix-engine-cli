@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ lint\\ \\&\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 lint & test",
+   "postgres": "https://raw.githubusercontent.com/Autisync/smartbudget/f5301dbb2844668d14486ddd6a3d20033b9624cd/.github/workflows/ci.yml#L54 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Autisync/smartbudget/f5301dbb2844668d14486ddd6a3d20033b9624cd/.github/workflows/ci.yml step: pytest --verbose --strict-markers --tb=short --durations=10 --junitxml=pytest-report.xml --cov=app --cov-report=term-missing --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --verbose --strict-markers --tb=short --durations=10 --junitxml=pytest-report.xml --cov=app --cov-report=term-missing --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest --verbose --strict-markers --tb=short --durations=10 --junitxml=pytest-report.xml --cov=app --cov-report=term-missing --cov-report=xml` in backend",
+   "step_env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+psycopg://smartbudget_test:test_password@localhost:5432/smartbudget_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/2",
+    "JWT_SECRET_KEY": "ci-test-secret-key-not-for-production"
+   },
+   "env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+psycopg://smartbudget_test:test_password@localhost:5432/smartbudget_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://localhost:6379/2",
+    "JWT_SECRET_KEY": "ci-test-secret-key-not-for-production"
+   },
+   "regex": "Backend\\ \u2014\\ lint\\ \\&\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Autisync/smartbudget/f5301dbb2844668d14486ddd6a3d20033b9624cd/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Autisync/smartbudget/f5301dbb2844668d14486ddd6a3d20033b9624cd/backend/pytest.ini",
+  "config without -n"
+ ]
+}

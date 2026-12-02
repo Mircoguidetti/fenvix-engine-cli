@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(server\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": "Test (server)",
+   "postgres": "https://raw.githubusercontent.com/1275-B24-Academy/inventory-system/a331923881cd087041807b2f74975e32ea20fe10/.github/workflows/ci.yml#L57 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/1275-B24-Academy/inventory-system/a331923881cd087041807b2f74975e32ea20fe10/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/1275-B24-Academy/inventory-system/a331923881cd087041807b2f74975e32ea20fe10/server/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/inventory_test"
+   },
+   "regex": "Test\\ \\(server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/1275-B24-Academy/inventory-system/a331923881cd087041807b2f74975e32ea20fe10/server/vitest.config.js#L27",
+  "https://raw.githubusercontent.com/1275-B24-Academy/inventory-system/a331923881cd087041807b2f74975e32ea20fe10/server/vitest.config.js#L27",
+  ""
+ ]
+}

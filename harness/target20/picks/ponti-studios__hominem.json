@@ -1,0 +1,94 @@
+{
+ "workflow_file": "validate-api.yml",
+ "workflow_path": ".github/workflows/validate-api.yml",
+ "test_workflow_file": ".github/workflows/_validate-app.yml",
+ "caller_job": "validate-api",
+ "test_job_names": [
+  "validate\\-api / validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/.github/workflows/_validate-app.yml#L58 services.postgres.image ghcr.io/ponti-studios/foundation/postgres@sha256:578d34f82b21752b9e749776e955fadc85e1cba8d962e78bce1bd60878a9c316",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/.github/workflows/_validate-app.yml#L118 step: pnpm test --filter=${{ inputs.package-filter }}...",
+     "https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/package.json#L36 test: DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:4433/hominem-test turbo run test --concurrency=1",
+     "https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/apps/omiro/package.json#L24 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test --filter=${{ inputs.package-filter }}...",
+   "library": null,
+   "app_test": "test target: `pnpm test --filter=${{ inputs.package-filter }}...` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "NODE_ENV": "test",
+    "OPENROUTER_API_KEY": "ci-test-openrouter-key",
+    "REDIS_URL": "redis://localhost:6379",
+    "RESEND_API_KEY": "ci-test-resend-key",
+    "RESEND_FROM_EMAIL": "test@example.com",
+    "RESEND_FROM_NAME": "Test Sender",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:4433/hominem-test",
+    "BETTER_AUTH_SECRET": "ci-test-better-auth-secret-32-characters",
+    "API_URL": "http://localhost:4040",
+    "HOMINEM_INTERNAL_API_URL": "http://localhost:3000",
+    "PUBLIC_APP_URL": "${{ inputs.public-app-url }}",
+    "VITE_PUBLIC_API_URL": "http://localhost:3000",
+    "GH_PACKAGES_TOKEN": "${{ github.token }}"
+   },
+   "regex": "validate\\-api / validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "validate-cli.yml",
+   ".github/workflows/_validate-app.yml"
+  ],
+  [
+   "validate-mobile.yml",
+   ".github/workflows/_validate-app.yml"
+  ],
+  [
+   "validate-proactivity.yml",
+   ".github/workflows/_validate-app.yml"
+  ],
+  [
+   "validate-web.yml",
+   ".github/workflows/_validate-app.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/apps/omiro/package.json#L24",
+  "https://raw.githubusercontent.com/ponti-studios/hominem/2311cb5218d51b2560b93ab849734aa967b4b14f/apps/omiro/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

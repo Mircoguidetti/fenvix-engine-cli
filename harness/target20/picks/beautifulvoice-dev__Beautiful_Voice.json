@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/beautifulvoice-dev/Beautiful_Voice/70a1b99e59cdc9f355d3a2d88d6e89cae5cf30d7/.github/workflows/ci.yml#L27 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/beautifulvoice-dev/Beautiful_Voice/70a1b99e59cdc9f355d3a2d88d6e89cae5cf30d7/.github/workflows/ci.yml#L34 step: pnpm test",
+     "https://raw.githubusercontent.com/beautifulvoice-dev/Beautiful_Voice/70a1b99e59cdc9f355d3a2d88d6e89cae5cf30d7/package.json#L13 test: turbo run test",
+     "https://raw.githubusercontent.com/beautifulvoice-dev/Beautiful_Voice/70a1b99e59cdc9f355d3a2d88d6e89cae5cf30d7/apps/server/package.json#L9 test: node --test test/health.test.cjs test/conventions.test.cjs test/kakao-login.test.cjs test/owner-auth.test.cjs test/post-visit-queue.test.cjs test/s6-completion-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://bv_local:bv_local_only@127.0.0.1:5432/beautifulvoice"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://bv_local:bv_local_only@127.0.0.1:5432/beautifulvoice"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/beautifulvoice-dev/Beautiful_Voice/70a1b99e59cdc9f355d3a2d88d6e89cae5cf30d7/apps/server/package.json#L9",
+  "",
+  ""
+ ]
+}

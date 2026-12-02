@@ -1,0 +1,18 @@
+{
+ "repo": "AXIORAPEOPLE-TOOLS/LMS",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright, phone + desktop)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/AXIORAPEOPLE-TOOLS/LMS/b92c5118651981f1e097b04328de7bcbd9926499/.github/workflows/ci.yml",
+   "regex": "ci / End\\-to\\-end\\ \\(Playwright,\\ phone\\ \\+\\ desktop\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

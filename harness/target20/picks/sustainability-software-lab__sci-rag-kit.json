@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sustainability-software-lab/sci-rag-kit/26b3990c6264b68f29e833e22b04eb323e06e11b/.github/workflows/ci.yml#L22 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sustainability-software-lab/sci-rag-kit/26b3990c6264b68f29e833e22b04eb323e06e11b/.github/workflows/ci.yml#L57 step: uv run pytest -q --cov=sci_rag --cov-report=term --cov-fail-under=78"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q --cov=sci_rag --cov-report=term --cov-fail-under=78",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q --cov=sci_rag --cov-report=term --cov-fail-under=78` in .",
+   "step_env": {},
+   "env": {
+    "SCI_RAG_TEST_DATABASE_URL": "postgresql+asyncpg://sci_rag:sci_rag@localhost:5433/sci_rag_test"
+   },
+   "regex": "checks \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "docker-free-postgres.yml",
+   ".github/workflows/docker-free-postgres.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sustainability-software-lab/sci-rag-kit/26b3990c6264b68f29e833e22b04eb323e06e11b/.github/workflows/ci.yml#L57",
+  "https://raw.githubusercontent.com/sustainability-software-lab/sci-rag-kit/26b3990c6264b68f29e833e22b04eb323e06e11b/pyproject.toml",
+  "config without -n"
+ ]
+}

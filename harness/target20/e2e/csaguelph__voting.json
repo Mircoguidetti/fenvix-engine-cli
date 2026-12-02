@@ -1,0 +1,18 @@
+{
+ "repo": "csaguelph/voting",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/csaguelph/voting/0084c464d77be524bb91ba61a52385fd26bd63be/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

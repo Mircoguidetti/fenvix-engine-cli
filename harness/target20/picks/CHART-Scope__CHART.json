@@ -1,0 +1,66 @@
+{
+ "workflow_file": "app-deploy.yml",
+ "workflow_path": ".github/workflows/app-deploy.yml",
+ "test_workflow_file": ".github/workflows/app-deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate",
+   "postgres": "https://raw.githubusercontent.com/CHART-Scope/CHART/872d5be79109760d7df5fdf5f608b1a7700f7b66/.github/workflows/app-deploy.yml#L54 services.postgres.image postgis/postgis:16-3.5",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CHART-Scope/CHART/872d5be79109760d7df5fdf5f608b1a7700f7b66/.github/workflows/app-deploy.yml#L78 step: npm run identity:test",
+     "https://raw.githubusercontent.com/CHART-Scope/CHART/872d5be79109760d7df5fdf5f608b1a7700f7b66/package.json#L17 identity:test: node --test infra/keycloak/sync-realm.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run identity:test",
+   "library": null,
+   "app_test": "test target: `npm run identity:test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://chart:chart@127.0.0.1:5432/chart",
+    "PUBLIC_ORIGIN": "http://example.test",
+    "POSTGRES_PASSWORD": "test-password",
+    "KEYCLOAK_ADMIN_PASSWORD": "test-password",
+    "CHART_BOOTSTRAP_TOKEN": "test-token",
+    "MODEL_CONTROL_TOKEN": "test-token",
+    "SMTP_HOST": "smtp.example.test",
+    "SMTP_FROM": "no-reply@example.test"
+   },
+   "regex": "Validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CHART-Scope/CHART/872d5be79109760d7df5fdf5f608b1a7700f7b66/package.json#L17",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-paper-evaluation/c43a2522afe1822150f296b635541fb9cc1922cd/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-paper-evaluation/c43a2522afe1822150f296b635541fb9cc1922cd/.github/workflows/ci.yml#L74 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://eduvijna:eduvijna_local_dev_only@localhost:5432/eduvijna",
+    "AUTH_TOKEN_SECRET": "ci-only-secret-not-for-production",
+    "APP_ENV": "test",
+    "S3_ENDPOINT_URL": "http://127.0.0.1:19000",
+    "S3_ACCESS_KEY": "eduvijna_minio",
+    "S3_SECRET_KEY": "eduvijna_minio_dev_only",
+    "S3_BUCKET": "eduvijna-papers",
+    "S3_REGION": "us-east-1",
+    "CELERY_TASK_ALWAYS_EAGER": "true"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eduvijna-ai/eduvijna-paper-evaluation/c43a2522afe1822150f296b635541fb9cc1922cd/.github/workflows/ci.yml#L74",
+  "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-paper-evaluation/c43a2522afe1822150f296b635541fb9cc1922cd/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

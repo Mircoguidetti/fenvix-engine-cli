@@ -1,0 +1,59 @@
+{
+ "workflow_file": "salonops.yml",
+ "workflow_path": ".github/workflows/salonops.yml",
+ "test_workflow_file": ".github/workflows/salonops.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Bizla-My-Coach/Salon-Operation/f0091fbdae0027c640bbc9284773c71922a9dc9b/.github/workflows/salonops.yml#L40 compose step: docker compose up (postgres image in .devcontainer/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bizla-My-Coach/Salon-Operation/f0091fbdae0027c640bbc9284773c71922a9dc9b/.github/workflows/salonops.yml#L44 step: node --test tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/*.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/*.test.cjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Bizla-My-Coach/Salon-Operation/f0091fbdae0027c640bbc9284773c71922a9dc9b/.github/workflows/salonops.yml#L44",
+  "",
+  ""
+ ]
+}

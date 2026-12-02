@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "unit",
+   "postgres": "https://raw.githubusercontent.com/BTL-IT3180/gearloop/08416c9120a3997c9c876b990df029f2bb771830/.github/workflows/ci.yml#L27 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BTL-IT3180/gearloop/08416c9120a3997c9c876b990df029f2bb771830/.github/workflows/ci.yml#L76 step: npm test",
+     "https://raw.githubusercontent.com/BTL-IT3180/gearloop/08416c9120a3997c9c876b990df029f2bb771830/package.json#L1 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgres://gearloop:gearloop@localhost:5432/gearloop_test",
+    "AUTH_SECRET": "ci-secret-not-for-prod"
+   },
+   "regex": "unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/BTL-IT3180/gearloop/08416c9120a3997c9c876b990df029f2bb771830/vitest.config.ts#L17",
+  "https://raw.githubusercontent.com/BTL-IT3180/gearloop/08416c9120a3997c9c876b990df029f2bb771830/vitest.config.ts#L17",
+  ""
+ ]
+}

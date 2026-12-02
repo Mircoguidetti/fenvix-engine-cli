@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/edutap-collective/fastapi-auth-openid-federated/a363b3edfb4d251f1956bb92ec3f318bcc468067/.github/workflows/ci.yml#L29 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edutap-collective/fastapi-auth-openid-federated/a363b3edfb4d251f1956bb92ec3f318bcc468067/.github/workflows/ci.yml#L38 step: pytest -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m integration",
+   "library": null,
+   "app_test": "test target: `pytest -m integration` in .",
+   "step_env": {
+    "IT_REDIS_URL": "redis://localhost:6379/0",
+    "IT_DB_URL": "postgresql+asyncpg://postgres:pw@localhost:5432/fa"
+   },
+   "env": {
+    "IT_REDIS_URL": "redis://localhost:6379/0",
+    "IT_DB_URL": "postgresql+asyncpg://postgres:pw@localhost:5432/fa"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/edutap-collective/fastapi-auth-openid-federated/a363b3edfb4d251f1956bb92ec3f318bcc468067/.github/workflows/ci.yml#L38",
+  "https://raw.githubusercontent.com/edutap-collective/fastapi-auth-openid-federated/a363b3edfb4d251f1956bb92ec3f318bcc468067/pyproject.toml",
+  "config without -n"
+ ]
+}

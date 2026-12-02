@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "integration-tests",
+   "postgres": "https://raw.githubusercontent.com/CRMini/CRMini/7c1e44bd6af3f98db2103dd16df4ff261595dc8c/.github/workflows/ci.yml#L82 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CRMini/CRMini/7c1e44bd6af3f98db2103dd16df4ff261595dc8c/.github/workflows/ci.yml#L115 step: npx vitest run src/lib/repositories/postgres/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/lib/repositories/postgres/",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/lib/repositories/postgres/` in .",
+   "step_env": {},
+   "env": {
+    "CRM_TEST_POSTGRES_URL": "postgres://test:test@127.0.0.1:5432/crm_test"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/CRMini/CRMini/7c1e44bd6af3f98db2103dd16df4ff261595dc8c/vitest.config.mts#L17",
+  "https://raw.githubusercontent.com/CRMini/CRMini/7c1e44bd6af3f98db2103dd16df4ff261595dc8c/vitest.config.mts#L17",
+  "config not literal"
+ ]
+}

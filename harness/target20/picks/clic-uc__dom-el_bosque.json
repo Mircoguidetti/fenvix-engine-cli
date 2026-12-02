@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tipos,\\ lint,\\ tests\\ y\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Tipos, lint, tests y build",
+   "postgres": "https://raw.githubusercontent.com/clic-uc/dom-el_bosque/67b2468116b6d2b00c7b536a29e6eca75aa1f6fc/.github/workflows/ci.yml#L33 services.db.image postgis/postgis:17-3.5",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/clic-uc/dom-el_bosque/67b2468116b6d2b00c7b536a29e6eca75aa1f6fc/.github/workflows/ci.yml#L71 step: pnpm test",
+     "https://raw.githubusercontent.com/clic-uc/dom-el_bosque/67b2468116b6d2b00c7b536a29e6eca75aa1f6fc/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Tipos,\\ lint,\\ tests\\ y\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/clic-uc/dom-el_bosque/67b2468116b6d2b00c7b536a29e6eca75aa1f6fc/vitest.config.mts#L31",
+  "https://raw.githubusercontent.com/clic-uc/dom-el_bosque/67b2468116b6d2b00c7b536a29e6eca75aa1f6fc/vitest.config.mts#L31",
+  ""
+ ]
+}

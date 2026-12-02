@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Full\\ CI\\ Quality\\ Gate\\ \\&\\ Test\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate-and-test",
+   "name": "Full CI Quality Gate & Test Suite",
+   "postgres": "https://raw.githubusercontent.com/agentic-hr-orgn/agentic-hr/acd8f58e1c710d63c2eb5b4787ab03380749cf27/.github/workflows/ci.yml#L16 services.postgres.image pgvector/pgvector:0.8.0-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentic-hr-orgn/agentic-hr/acd8f58e1c710d63c2eb5b4787ab03380749cf27/.github/workflows/ci.yml#L143 step: uv run --package agentic-hr-api pytest apps/api/tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --package agentic-hr-api pytest apps/api/tests/ -v",
+   "library": null,
+   "app_test": "test target: `uv run --package agentic-hr-api pytest apps/api/tests/ -v` in .",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "USE_FAKE_INTEGRATIONS": "true",
+    "CLERK_ISSUER": "https://clerk.ci.agentic-hr.local",
+    "CLERK_JWKS_URL": "https://clerk.ci.agentic-hr.local/.well-known/jwks.json",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "STRONG_MODEL_API_KEY": "fake-ci-test-key",
+    "CHEAP_MODEL_API_KEY": "fake-ci-test-key",
+    "EMBEDDING_MODEL_API_KEY": "fake-ci-test-key",
+    "FIELD_ENCRYPTION_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "FIELD_ENCRYPTION_KEY_ID": "ci-test-kek-v1",
+    "NEXT_PUBLIC_API_URL": "http://localhost:8000",
+    "CI": "true"
+   },
+   "regex": "Full\\ CI\\ Quality\\ Gate\\ \\&\\ Test\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agentic-hr-orgn/agentic-hr/acd8f58e1c710d63c2eb5b4787ab03380749cf27/.github/workflows/ci.yml#L143",
+  "",
+  ""
+ ]
+}

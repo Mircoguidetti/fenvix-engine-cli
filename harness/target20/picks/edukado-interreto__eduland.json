@@ -1,0 +1,57 @@
+{
+ "workflow_file": "docker-image.yaml",
+ "workflow_path": ".github/workflows/docker-image.yaml",
+ "test_workflow_file": ".github/workflows/docker-image.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/edukado-interreto/eduland/41b8eba38ee1f1c536399679725b1803f1b04308/.github/workflows/docker-image.yaml#L14 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edukado-interreto/eduland/41b8eba38ee1f1c536399679725b1803f1b04308/.github/workflows/docker-image.yaml#L44 step: uv run --no-sync pytest --cov-report markdown-append:$GITHUB_STEP_SUMMARY"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest --cov-report markdown-append:$GITHUB_STEP_SUMMARY",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest --cov-report markdown-append:$GITHUB_STEP_SUMMARY` in src",
+   "step_env": {
+    "EDULAND_DATABASE_URL": "postgres://eduland:_@localhost:5432/eduland",
+    "EDULAND_POSTGRES_PASSWORD": "eduland"
+   },
+   "env": {
+    "EDULAND_DATABASE_URL": "postgres://eduland:_@localhost:5432/eduland",
+    "EDULAND_POSTGRES_PASSWORD": "eduland"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/edukado-interreto/eduland/41b8eba38ee1f1c536399679725b1803f1b04308/.github/workflows/docker-image.yaml#L44",
+  "https://raw.githubusercontent.com/edukado-interreto/eduland/41b8eba38ee1f1c536399679725b1803f1b04308/src/pytest.ini",
+  "config without -n"
+ ]
+}

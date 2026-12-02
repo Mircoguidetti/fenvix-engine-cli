@@ -1,0 +1,60 @@
+{
+ "workflow_file": "v1-integration.yml",
+ "workflow_path": ".github/workflows/v1-integration.yml",
+ "test_workflow_file": ".github/workflows/v1-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "persistence"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "persistence",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/20260528-skn-family-ai-33/SKN33-Final-1Team/df3cf14834b3bea39219852495903f812d40b97e/.github/workflows/v1-integration.yml#L15 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/20260528-skn-family-ai-33/SKN33-Final-1Team/df3cf14834b3bea39219852495903f812d40b97e/.github/workflows/v1-integration.yml#L41 step: uv run pytest tests/creative_checker -m integration -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/creative_checker -m integration -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/creative_checker -m integration -q` in .",
+   "step_env": {},
+   "env": {
+    "CC_INTEGRATION_DATABASE_URL": "postgresql+psycopg://checker:ci-only-disposable@127.0.0.1:25429/checker_rebuild",
+    "CC_TEST_NEO4J_URI": "bolt://127.0.0.1:57629",
+    "CC_TEST_NEO4J_PASSWORD": "ci-only-disposable"
+   },
+   "regex": "persistence",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/20260528-skn-family-ai-33/SKN33-Final-1Team/df3cf14834b3bea39219852495903f812d40b97e/.github/workflows/v1-integration.yml#L41",
+  "https://raw.githubusercontent.com/20260528-skn-family-ai-33/SKN33-Final-1Team/df3cf14834b3bea39219852495903f812d40b97e/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "core.yml",
+ "workflow_path": ".github/workflows/core.yml",
+ "test_workflow_file": ".github/workflows/core.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-authority"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-authority",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Agoragentic/risk-fork/2123603955fbfb361501933751e38e694335bbb4/.github/workflows/core.yml#L164 services.postgres.image docker.io/library/postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agoragentic/risk-fork/2123603955fbfb361501933751e38e694335bbb4/.github/workflows/core.yml#L257 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/Agoragentic/risk-fork/2123603955fbfb361501933751e38e694335bbb4/risk-fork/package.json#L114 test:postgres: node --test test/postgres-audit-checkpoint.test.mjs test/postgres-clean-commit-contract.test.mjs test/postgres-clean-commit-integration.test.mjs test/postgres-d"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in risk-fork",
+   "step_env": {},
+   "env": {
+    "AGORAGENTIC_NO_SPEND": "1",
+    "AGORAGENTIC_ALLOW_REAL_SPEND": "0",
+    "AGORAGENTIC_ALLOW_NETWORK_CANARIES": "0",
+    "RISK_FORK_TEST_POSTGRES_URL": "postgresql://risk_fork:risk_fork_ci@127.0.0.1:5432/risk_fork_test",
+    "RISK_FORK_REQUIRE_POSTGRES_TESTS": "1",
+    "RISK_FORK_TEST_POSTGRES_TLS_URL": "postgresql://risk_fork:risk_fork_ci@127.0.0.1:5432/risk_fork_test",
+    "RISK_FORK_REQUIRE_POSTGRES_TLS_TESTS": "1",
+    "POSTGRES_CONTAINER_ID": "${{ job.services.postgres.id }}"
+   },
+   "regex": "postgres\\-authority",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "risk-fork-managed-service.yml",
+   ".github/workflows/risk-fork-managed-service.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Agoragentic/risk-fork/2123603955fbfb361501933751e38e694335bbb4/risk-fork/package.json#L114",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "flow-full-release-validation.yml",
+ "workflow_path": ".github/workflows/flow-full-release-validation.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / test"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/arcforgelabs/flow/70f1a47699a9b8588d6ac303d740d96448a9ac5b/.github/workflows/ci.yml#L94 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arcforgelabs/flow/70f1a47699a9b8588d6ac303d740d96448a9ac5b/.github/workflows/ci.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/arcforgelabs/flow/70f1a47699a9b8588d6ac303d740d96448a9ac5b/package.json#L34 test: node --test --test-concurrency=1 test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "FLOW_TEST_DATABASE_URL": "postgres://flow:flow@localhost:5432/flow_test"
+   },
+   "regex": "ci / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "flow-release-checks.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/arcforgelabs/flow/70f1a47699a9b8588d6ac303d740d96448a9ac5b/package.json#L34",
+  "",
+  ""
+ ]
+}

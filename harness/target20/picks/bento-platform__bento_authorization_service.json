@@ -1,0 +1,60 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bento-platform/bento_authorization_service/c0eb4b3f4f8fb0e01f91bdb9640542b809092bdf/.github/workflows/test.yml#L16 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bento-platform/bento_authorization_service/c0eb4b3f4f8fb0e01f91bdb9640542b809092bdf/.github/workflows/test.yml#L45 step: poetry run pytest -svv --cov=bento_authorization_service --cov-branch --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -svv --cov=bento_authorization_service --cov-branch --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -svv --cov=bento_authorization_service --cov-branch --cov-report=xml` in .",
+   "step_env": {},
+   "env": {
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bento-platform/bento_authorization_service/c0eb4b3f4f8fb0e01f91bdb9640542b809092bdf/.github/workflows/test.yml#L45",
+  "",
+  ""
+ ]
+}

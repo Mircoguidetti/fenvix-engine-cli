@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Aidomex-Group-Ltd/medveris-evolution/a9d1634278448e0ce76979fd173cb5901092eb06/.github/workflows/ci.yml#L32 services.postgres.image postgres:14",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Aidomex-Group-Ltd/medveris-evolution/a9d1634278448e0ce76979fd173cb5901092eb06/.github/workflows/ci.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/Aidomex-Group-Ltd/medveris-evolution/a9d1634278448e0ce76979fd173cb5901092eb06/package.json#L36 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "test",
+    "APP_ORIGIN": "http://localhost:5173",
+    "DEV_SHOW_TOTP_SECRETS": "true",
+    "PGADMIN_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "MIGRATION_DATABASE_URL": "postgres://medveris_migrator:medveris_migrator_dev@localhost:5432/medveris_test",
+    "DATABASE_URL": "postgres://medveris_runtime:medveris_runtime_dev@localhost:5432/medveris_test",
+    "JOBS_DATABASE_URL": "postgres://medveris_jobs:medveris_jobs_dev@localhost:5432/medveris_test",
+    "SESSION_SECRET": "ci-session-secret-ci-session-secret",
+    "MFA_ENCRYPTION_KEY": "ci-mfa-encryption-key-ci-mfa-encryption-key",
+    "AUDIT_SIGNING_KEY": "ci-audit-signing-key-ci-audit-signing-key",
+    "AUDIT_SIGNING_KEY_ID": "ci-key-1",
+    "TERMINOLOGY_MODE": "synthetic"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Aidomex-Group-Ltd/medveris-evolution/a9d1634278448e0ce76979fd173cb5901092eb06/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/Aidomex-Group-Ltd/medveris-evolution/a9d1634278448e0ce76979fd173cb5901092eb06/vitest.config.ts#L16",
+  ""
+ ]
+}

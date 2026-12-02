@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DHBern/historic.localsearch.ch/cb345e474eb33d33b87e242d559f65ba1d0c94dc/.github/workflows/ci.yml#L18 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DHBern/historic.localsearch.ch/cb345e474eb33d33b87e242d559f65ba1d0c94dc/.github/workflows/ci.yml#L47 step: pnpm test:unit",
+     "https://raw.githubusercontent.com/DHBern/historic.localsearch.ch/cb345e474eb33d33b87e242d559f65ba1d0c94dc/package.json#L14 test:unit: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:unit",
+   "library": null,
+   "app_test": "test target: `pnpm test:unit` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DHBern/historic.localsearch.ch/cb345e474eb33d33b87e242d559f65ba1d0c94dc/package.json#L14",
+  "https://raw.githubusercontent.com/DHBern/historic.localsearch.ch/cb345e474eb33d33b87e242d559f65ba1d0c94dc/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

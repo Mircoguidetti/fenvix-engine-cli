@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/unc-discrete-modules/discrete-modules/86368bbcaaeffcd35b21cb3034bf31f9566b1a51/.github/workflows/ci.yml#L42 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unc-discrete-modules/discrete-modules/86368bbcaaeffcd35b21cb3034bf31f9566b1a51/.github/workflows/ci.yml#L74 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/discrete_modules"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unc-discrete-modules/discrete-modules/86368bbcaaeffcd35b21cb3034bf31f9566b1a51/.github/workflows/ci.yml#L74",
+  "https://raw.githubusercontent.com/unc-discrete-modules/discrete-modules/86368bbcaaeffcd35b21cb3034bf31f9566b1a51/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

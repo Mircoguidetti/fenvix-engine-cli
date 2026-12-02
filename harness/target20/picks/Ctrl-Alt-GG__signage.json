@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pipeline.yml",
+ "workflow_path": ".github/workflows/pipeline.yml",
+ "test_workflow_file": ".github/workflows/pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ on\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": "Backend tests on PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/Ctrl-Alt-GG/signage/58c997ba409c90520cea81bddadefe4de5ae28f4/.github/workflows/pipeline.yml#L71 services.postgres.image postgres:18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ctrl-Alt-GG/signage/58c997ba409c90520cea81bddadefe4de5ae28f4/.github/workflows/pipeline.yml#L52 step: uv run --frozen pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://signage:signage@localhost:5432/signage"
+   },
+   "regex": "Backend\\ tests\\ on\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ctrl-Alt-GG/signage/58c997ba409c90520cea81bddadefe4de5ae28f4/.github/workflows/pipeline.yml#L52",
+  "https://raw.githubusercontent.com/Ctrl-Alt-GG/signage/58c997ba409c90520cea81bddadefe4de5ae28f4/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "cse416-fa26-sixseven/bug-bounty-marketplace",
+ "jobs": [
+  {
+   "job_id": "e2e-chain",
+   "name": "e2e-chain",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/cse416-fa26-sixseven/bug-bounty-marketplace/447eed4adf9bb56ea5c1bb69c6ba51dcce006a23/.github/workflows/ci.yml",
+   "regex": "e2e\\-chain( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "security.yml",
+ "workflow_path": ".github/workflows/security.yml",
+ "test_workflow_file": ".github/workflows/security.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bnecko/auth/ce9c1d6931324e4248a59aa555a6d2713f660455/.github/workflows/security.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bnecko/auth/ce9c1d6931324e4248a59aa555a6d2713f660455/.github/workflows/security.yml#L56 step: npm run test:run",
+     "https://raw.githubusercontent.com/bnecko/auth/ce9c1d6931324e4248a59aa555a6d2713f660455/package.json#L17 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:run",
+   "library": null,
+   "app_test": "test target: `npm run test:run` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "REDIS_URL": "redis://localhost:6379",
+    "AUTH_BASE_URL": "http://localhost:3000",
+    "OIDC_KEY_ID": "ci",
+    "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:3000"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/bnecko/auth/ce9c1d6931324e4248a59aa555a6d2713f660455/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/bnecko/auth/ce9c1d6931324e4248a59aa555a6d2713f660455/vitest.config.ts#L13",
+  ""
+ ]
+}

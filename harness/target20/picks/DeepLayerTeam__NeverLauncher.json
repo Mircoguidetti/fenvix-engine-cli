@@ -1,0 +1,60 @@
+{
+ "workflow_file": "auth-provider-wizard.yml",
+ "workflow_path": ".github/workflows/auth-provider-wizard.yml",
+ "test_workflow_file": ".github/workflows/auth-provider-wizard.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "provider\\-wizard"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "provider-wizard",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/auth-provider-wizard.yml#L23 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/.github/workflows/auth-provider-wizard.yml#L66 step: npm test",
+     "https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/apps/admin/package.json#L9 test: node --experimental-strip-types --test tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in apps/admin",
+   "step_env": {},
+   "env": {
+    "LAUNCHER_DATABASE_URL": "postgres://launcher:integration-only@localhost:5432/launcher?sslmode=disable",
+    "LAUNCHER_PROVIDER_WIZARD_POSTGRES_DSN": "postgres://launcher:integration-only@localhost:5432/launcher?sslmode=disable"
+   },
+   "regex": "provider\\-wizard",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/DeepLayerTeam/NeverLauncher/6bdccfcb09cd064af61ca717fbf0fd21f493c231/apps/admin/package.json#L9",
+  "",
+  ""
+ ]
+}

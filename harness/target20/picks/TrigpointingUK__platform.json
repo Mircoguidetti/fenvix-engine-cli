@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TrigpointingUK/platform/07bf098246dbd73a92b5c105f1eb651109cef793/.github/workflows/ci.yml#L29 services.postgres.image postgis/postgis:16-3.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TrigpointingUK/platform/07bf098246dbd73a92b5c105f1eb651109cef793/.github/workflows/ci.yml#L110 step: pytest --cov=api --cov-report=xml --cov-report=html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=api --cov-report=xml --cov-report=html",
+   "library": null,
+   "app_test": "test target: `pytest --cov=api --cov-report=xml --cov-report=html` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg2://test_user:test_password@localhost:5432/test_db",
+    "PROJ_NETWORK": "OFF"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://test_user:test_password@localhost:5432/test_db",
+    "PROJ_NETWORK": "OFF"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TrigpointingUK/platform/07bf098246dbd73a92b5c105f1eb651109cef793/.github/workflows/ci.yml#L110",
+  "https://raw.githubusercontent.com/TrigpointingUK/platform/07bf098246dbd73a92b5c105f1eb651109cef793/pytest.ini",
+  "config without -n"
+ ]
+}

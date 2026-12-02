@@ -1,0 +1,18 @@
+{
+ "repo": "app-appero/fantappero",
+ "jobs": [
+  {
+   "job_id": "e2e-critical-flow",
+   "name": "E2E critical flow (EP12-01, informative)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/app-appero/fantappero/6406768ec2e0916bc3b30262e16c2d6906ffb8f7/.github/workflows/ci.yml",
+   "regex": "E2E\\ critical\\ flow\\ \\(EP12\\-01,\\ informative\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/exploration-games/4e786eeb3d16217ae0f53ab7cdc864a1b9693a6a/.github/workflows/build.yml#L24 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/exploration-games/4e786eeb3d16217ae0f53ab7cdc864a1b9693a6a/.github/workflows/build.yml#L53 step: yarn test",
+     "https://raw.githubusercontent.com/decentraland/exploration-games/4e786eeb3d16217ae0f53ab7cdc864a1b9693a6a/package.json#L7 test: jest --forceExit --detectOpenHandles --coverage --verbose"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "PG_COMPONENT_PSQL_CONNECTION_STRING": "postgres://postgres:pass1234@localhost/db"
+   },
+   "env": {
+    "PG_COMPONENT_PSQL_CONNECTION_STRING": "postgres://postgres:pass1234@localhost/db"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/decentraland/exploration-games/4e786eeb3d16217ae0f53ab7cdc864a1b9693a6a/package.json#L7",
+  "https://raw.githubusercontent.com/decentraland/exploration-games/4e786eeb3d16217ae0f53ab7cdc864a1b9693a6a/jest.config.js",
+  "config without a serial key"
+ ]
+}

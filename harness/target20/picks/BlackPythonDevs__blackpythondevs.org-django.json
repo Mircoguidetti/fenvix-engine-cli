@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BlackPythonDevs/blackpythondevs.org-django/4c6a66374f0de3afb9de0acf3d6d3730e8415f73/.github/workflows/tests.yml#L14 services.db.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BlackPythonDevs/blackpythondevs.org-django/4c6a66374f0de3afb9de0acf3d6d3730e8415f73/.github/workflows/tests.yml#L57 step: uv run pytest -n auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n auto",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n auto` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://bpd:bpd@localhost:5432/bpd",
+    "VALKEY_URL": "redis://localhost:6379/0",
+    "UV_PYTHON": "3.14"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/BlackPythonDevs/blackpythondevs.org-django/4c6a66374f0de3afb9de0acf3d6d3730e8415f73/.github/workflows/tests.yml#L57",
+  "",
+  ""
+ ]
+}

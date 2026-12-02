@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ \u2014\\ typecheck,\\ migrate,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "API \u2014 typecheck, migrate, test, build",
+   "postgres": "https://raw.githubusercontent.com/Codenico-Nicoflow/logistics-gdud8239/a2ff94c711f3400eed985f7a5b2b93343618eaa2/.github/workflows/ci.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Codenico-Nicoflow/logistics-gdud8239/a2ff94c711f3400eed985f7a5b2b93343618eaa2/.github/workflows/ci.yml#L70 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://logistics:ci_only_password@localhost:5432/logistics?schema=public",
+    "APP_DATABASE_URL": "postgresql://logistics_app:ci_only_app_password@localhost:5432/logistics?schema=public",
+    "JWT_ACCESS_SECRET": "ci-only-access-secret-0123456789-abcdef",
+    "JWT_REFRESH_SECRET": "ci-only-refresh-secret-0123456789-uvwxyz",
+    "NODE_ENV": "development",
+    "WEB_ORIGIN": "http://localhost:5173"
+   },
+   "regex": "API\\ \u2014\\ typecheck,\\ migrate,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Codenico-Nicoflow/logistics-gdud8239/a2ff94c711f3400eed985f7a5b2b93343618eaa2/apps/api/vitest.config.ts#L15",
+  "https://raw.githubusercontent.com/Codenico-Nicoflow/logistics-gdud8239/a2ff94c711f3400eed985f7a5b2b93343618eaa2/apps/api/vitest.config.ts#L15",
+  ""
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "prerelease.yml",
+ "workflow_path": ".github/workflows/prerelease.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Test\\ \\(Node\\ 22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/copperbox/tracemap/5a8c518d60da4d98294421af5d91ddf80d82febc/.github/workflows/ci.yml#L30 services.db.image timescale/timescaledb-ha:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/copperbox/tracemap/5a8c518d60da4d98294421af5d91ddf80d82febc/.github/workflows/ci.yml#L54 step: npm test",
+     "https://raw.githubusercontent.com/copperbox/tracemap/5a8c518d60da4d98294421af5d91ddf80d82febc/package.json#L18 test: npm run test --workspace server && npm run test --workspace web && npm run test:release",
+     "https://raw.githubusercontent.com/copperbox/tracemap/5a8c518d60da4d98294421af5d91ddf80d82febc/server/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://tracemap:tracemap@127.0.0.1:5432/tm_test"
+   },
+   "regex": "ci / Test\\ \\(Node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/copperbox/tracemap/5a8c518d60da4d98294421af5d91ddf80d82febc/server/package.json#L14",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\(Postgres\\ .+?,\\ .*?\\)",
+  "Tests\\ that\\ read\\ the\\ changed\\ docs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests (Postgres ${{ matrix.postgres }}, ${{ matrix.shard == 'changed' && 'what the change reaches' || format('shard {0} of {1}', matrix.shard, matrix.of) }})",
+   "postgres": "https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/.github/workflows/ci.yml#L266 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/.github/workflows/ci.yml#L294 step: node scripts/quarantine.mjs vitest run --changed \"${{ needs.scope.outputs.base }}\" --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node scripts/quarantine.mjs vitest run --changed \"${{ needs.scope.outputs.base }}\" --passWithNoTests",
+   "library": null,
+   "app_test": "test target: `node scripts/quarantine.mjs vitest run --changed \"${{ needs.scope.outputs.base }}\" --passWithNoTests` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "UNIT_TIMES": "unit-times.json"
+   },
+   "regex": "Unit\\ tests\\ \\(Postgres\\ .+?,\\ .*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "docs-readers",
+   "name": "Tests that read the changed docs",
+   "postgres": "https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/.github/workflows/ci.yml#L325 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/.github/workflows/ci.yml#L349 step: node scripts/quarantine.mjs vitest run ${{ needs.scope.outputs.docs_reads }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node scripts/quarantine.mjs vitest run ${{ needs.scope.outputs.docs_reads }}",
+   "library": null,
+   "app_test": "test target: `node scripts/quarantine.mjs vitest run ${{ needs.scope.outputs.docs_reads }}` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Tests\\ that\\ read\\ the\\ changed\\ docs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/.github/workflows/ci.yml#L294",
+  "https://raw.githubusercontent.com/volveldev/Volvel/e01e7cb8017a4f7a95eb8b1de148e28ae7d46918/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

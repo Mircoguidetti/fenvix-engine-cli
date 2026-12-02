@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Django\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Django tests",
+   "postgres": "https://raw.githubusercontent.com/turva-uk/turva/ce4ab2b12963ea2aa8dc56cd2e0d0b11ae55e823/.github/workflows/ci.yml#L365 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/turva-uk/turva/ce4ab2b12963ea2aa8dc56cd2e0d0b11ae55e823/.github/workflows/ci.yml#L399 step: docker compose exec -T web pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose exec -T web pytest -v",
+   "library": null,
+   "app_test": "test target: `docker compose exec -T web pytest -v` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Django\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/turva-uk/turva/ce4ab2b12963ea2aa8dc56cd2e0d0b11ae55e823/.github/workflows/ci.yml#L399",
+  "https://raw.githubusercontent.com/turva-uk/turva/ce4ab2b12963ea2aa8dc56cd2e0d0b11ae55e823/pyproject.toml",
+  "config without -n"
+ ]
+}

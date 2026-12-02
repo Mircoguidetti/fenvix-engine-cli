@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "nodejs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "nodejs",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BetterCorp/BetterPortal/ad1c881073bcbdd513233d87572c7580540f2a14/.github/workflows/ci.yml#L21 services.auth-postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BetterCorp/BetterPortal/ad1c881073bcbdd513233d87572c7580540f2a14/.github/workflows/ci.yml#L41 step: node --test .github/actions/preview-environment/index.test.mjs scripts/deploy/easy1.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/actions/preview-environment/index.test.mjs scripts/deploy/easy1.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/actions/preview-environment/index.test.mjs scripts/deploy/easy1.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "BP_AUTH_TEST_POSTGRES": "postgres://postgres:bp-test-only@127.0.0.1:5432/bp_auth_test",
+    "BP_CONFIG_TEST_POSTGRES": "postgres://postgres:bp-test-only@127.0.0.1:5432/bp_auth_test"
+   },
+   "regex": "nodejs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/BetterCorp/BetterPortal/ad1c881073bcbdd513233d87572c7580540f2a14/.github/workflows/ci.yml#L41",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scrapers"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scrapers",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TheAxiomFoundation/axiom-bills/29e13a982712478bbafc0a92c420c173a28726bf/.github/workflows/test.yml#L18 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheAxiomFoundation/axiom-bills/29e13a982712478bbafc0a92c420c173a28726bf/.github/workflows/test.yml#L40 step: uv run python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest -q` in .",
+   "step_env": {
+    "AXIOM_BILLS_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "AXIOM_BILLS_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "scrapers",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TheAxiomFoundation/axiom-bills/29e13a982712478bbafc0a92c420c173a28726bf/.github/workflows/test.yml#L40",
+  "",
+  ""
+ ]
+}

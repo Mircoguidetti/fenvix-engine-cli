@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/discovery-server/6ec11aa38670847ce5211c7bf1b60f4856786246/.github/workflows/ci.yml#L28 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.test.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/discovery-server/6ec11aa38670847ce5211c7bf1b60f4856786246/.github/workflows/ci.yml#L26 step: yarn test:unit",
+     "https://raw.githubusercontent.com/decentraland/discovery-server/6ec11aa38670847ce5211c7bf1b60f4856786246/package.json#L13 test:unit: jest --forceExit --detectOpenHandles --verbose -c jest.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:unit",
+   "library": null,
+   "app_test": "test target: `yarn test:unit` in .",
+   "step_env": {},
+   "env": {
+    "PG_COMPONENT_PSQL_CONNECTION_STRING": "postgres://postgres:postgres@localhost:5432/discovery",
+    "AWS_ENDPOINT": "http://localhost:4566",
+    "AWS_REGION": "us-east-1",
+    "CONTENT_MODERATION_BUCKET_NAME": "moderation-reports",
+    "POSTER_BUCKET_NAME": "event-posters",
+    "SNAPSHOT_SCORE_URL": "http://localhost:1/"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/decentraland/discovery-server/6ec11aa38670847ce5211c7bf1b60f4856786246/package.json#L13",
+  "https://raw.githubusercontent.com/decentraland/discovery-server/6ec11aa38670847ce5211c7bf1b60f4856786246/jest.config.js",
+  "config without a serial key"
+ ]
+}

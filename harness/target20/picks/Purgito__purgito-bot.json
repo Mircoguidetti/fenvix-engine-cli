@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(pytest\\) \\(3\\.14, 18\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/Purgito/purgito-bot/3e2d4d7ab363ecdcda856c3f1c3d4b072bc08005/.github/workflows/ci.yml#L63 services.postgres.image postgres:${{ matrix.pg }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Purgito/purgito-bot/3e2d4d7ab363ecdcda856c3f1c3d4b072bc08005/.github/workflows/ci.yml#L111 step: coverage run --source=src -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run --source=src -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `coverage run --source=src -m pytest tests -q` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://purgito_app:ci-password@127.0.0.1:5432/purgito_test"
+   },
+   "regex": "Tests\\ \\(pytest\\) \\(3\\.14, 18\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.14",
+     "pg": "18"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Purgito/purgito-bot/3e2d4d7ab363ecdcda856c3f1c3d4b072bc08005/.github/workflows/ci.yml#L111",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,705 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+filename%3Abackend.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 131,
+"n_paths": 131,
+"test_paths": [
+"scripts/e2e_agent_test.py",
+"sdk/scripts/ci_smoke_test.py",
+"sdk/tests/test_llm_binding.py",
+"sdk/tests/test_setup_wizard.py",
+"sdk/tests/test_llm_providers.py",
+"sdk/tests/test_auth_cli_vault.py",
+"sdk/tests/test_agent_llm_broker.py",
+"sdk/tests/test_credential_vault.py",
+"sdk/tests/test_llm_vault_binding.py",
+"backend/tests/test_assembler_connector.py",
+"sdk/tests/test_mcp_sandbox.py",
+"sdk/tests/conftest.py",
+"sdk/tests/test_runtime.py",
+"sdk/tests/test_runner.py",
+"starter-packs/text-to-speech-pack/tests/test_tool.py",
+"starter-packs/speech-to-text-pack/tests/test_tool.py",
+"sdk/tests/test_cli.py",
+"sdk/tests/test_provider_matrix.py",
+"sdk/tests/test_e2e_runtime.py",
+"sdk/tests/test_policy.py",
+"backend/tests/test_import_convert.py",
+"backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py",
+"backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py",
+"sdk/tests/test_compatibility.py",
+"sdk/tests/test_agent_sandbox_e2e.py",
+"backend/tests/test_verification.py",
+"sdk/tests/test_agent_sandbox_hardening.py",
+"sdk/tests/test_mcp_credentialed_launch.py",
+"backend/tests/test_skill_content_check.py",
+"sdk/tests/test_agent_sandbox_routing.py",
+"sdk/tests/test_mcp_preinstall_run.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 80,
+"n_paths": 80,
+"test_paths": [
+"sdk/tests/test_auth_cli_vault.py",
+"sdk/tests/test_agent_llm_broker.py",
+"sdk/tests/test_llm_vault_binding.py",
+"backend/tests/test_builder_openrouter.py",
+"sdk/tests/conftest.py",
+"sdk/tests/test_llm_providers.py",
+"sdk/tests/test_runtime.py",
+"sdk/tests/test_provider_matrix.py",
+"sdk/tests/test_e2e_runtime.py",
+"sdk/tests/test_setup_wizard.py",
+"sdk/scripts/ci_smoke_test.py",
+"scripts/e2e_agent_test.py",
+"sdk/tests/test_policy.py",
+"sdk/tests/lanes/freeze_inventory.py",
+"sdk/tests/test_compatibility.py",
+"sdk/tests/test_agent_sandbox_e2e.py",
+"sdk/tests/test_agent_sandbox_hardening.py",
+"sdk/tests/test_agent_sandbox_routing.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 158,
+"n_paths": 158,
+"test_paths": [
+"backend/tests/import_smoke/fixtures/blk01_langchain_async_tool.py",
+"backend/tests/import_smoke/fixtures/rw08_mixed_langchain_crewai.py",
+"backend/tests/import_smoke/fixtures/blk04_relative_import_langchain.py",
+"backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py",
+"adapter-langchain/tests/test_tools.py",
+"backend/tests/test_resolution.py",
+"backend/tests/import_smoke/test_smoke.py",
+"sdk/tests/test_async_client.py",
+"cli/tests/commands.test.ts",
+"web/src/__tests__/PackageCard.test.tsx",
+"backend/tests/import_real_world/test_import_real_world.py",
+"backend/tests/import_smoke/fixtures/lc10_env_var_usage.py",
+"backend/tests/import_real_world/fixtures/lc09_env_vars.py",
+"backend/tests/import_real_world/fixtures/lc03_two_tools.py",
+"backend/tests/import_real_world/fixtures/lc13_async_tool.py",
+"backend/tests/test_search.py",
+"backend/tests/import_smoke/fixtures/lc01_simple_dict_tool.py",
+"backend/tests/import_real_world/fixtures/lc08_helper_class.py",
+"backend/tests/import_smoke/fixtures/lc15_helper_class_used.py",
+"backend/tests/import_smoke/fixtures/lc13_missing_type_hints.py",
+"backend/tests/import_smoke/fixtures/lc02_tool_with_defaults.py",
+"backend/tests/import_smoke/fixtures/lc08_basetool_str_return.py",
+"backend/tests/import_real_world/fixtures/lc14_self_reference.py",
+"backend/tests/test_import_convert.py",
+"backend/tests/import_smoke/fixtures/lc04_helper_function_used.py",
+"backend/tests/import_smoke/fixtures/lc09_args_schema_pydantic.py",
+"backend/tests/import_smoke/fixtures/blk03_basetool_self_usage.py",
+"backend/tests/import_smoke/fixtures/lc07_basetool_dict_return.py",
+"backend/tests/import_smoke/fixtures/rw03_basetool_args_schema.py",
+"backend/tests/import_real_world/fixtures/lc15_relative_import.py",
+"backend/tests/import_smoke/fixtures/rw02_basetool_list_return.py",
+"backend/tests/import_real_world/fixtures/lc16_structured_tool.py",
+"backend/tests/import_real_world/fixtures/lc07_helper_functions.py",
+"backend/tests/import_smoke/fixtures/lc03_two_tools_shared_file.py",
+"backend/tests/import_smoke/fixtures/lc12_unknown_import_unused.py",
+"backend/tests/import_smoke/fixtures/lc06_nested_import_in_tool.py",
+"backend/tests/import_smoke/fixtures/lc05_module_constants_used.py",
+"backend/tests/import_smoke/fixtures/lc16_lambda_usage_in_helper.py",
+"backend/tests/import_smoke/fixtures/rw09_structured_tool_direct.py",
+"backend/tests/import_real_world/fixtures/lc01_simple_word_count.py",
+"backend/tests/import_real_world/fixtures/lc12_try_except_import.py",
+"backend/tests/import_smoke/fixtures/blk06_unknown_import_active.py",
+"backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py",
+"backend/tests/import_real_world/fixtures/lc02_tool_with_defaults.py",
+"backend/tests/import_real_world/fixtures/lc11_missing_type_hints.py",
+"backend/tests/import_real_world/fixtures/lc10_unresolved_symbols.py",
+"backend/tests/import_smoke/fixtures/lc14_single_unresolved_symbol.py",
+"backend/tests/import_real_world/fixtures/lc05_basetool_str_return.py",
+"backend/tests/import_real_world/fixtures/lc04_basetool_dict_return.py",
+"backend/tests/import_real_world/fixtures/lc06_basetool_args_schema.py",
+"backend/tests/import_smoke/fixtures/lc11_try_except_optional_import.py",
+"backend/tests/import_real_world/fixtures/lc17_unknown_import_active.py",
+"backend/tests/import_smoke/fixtures/rw07_crewai_basetool_self_service.py",
+"backend/tests/import_smoke/fixtures/rw05_crewai_basetool_field_factory.py",
+"backend/tests/import_smoke/fixtures/blk05_structured_tool_from_function.py",
+"backend/tests/test_p0_security.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+langchain&per_page=100&page=2"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aagentnode-ai%2Fagentnode+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "scripts/e2e_agent_test.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/scripts/e2e_agent_test.py"
+},
+{
+"term": "openai",
+"path": "sdk/scripts/ci_smoke_test.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/scripts/ci_smoke_test.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_llm_binding.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_llm_binding.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_setup_wizard.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_setup_wizard.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_llm_providers.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_auth_cli_vault.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_auth_cli_vault.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_agent_llm_broker.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_llm_broker.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_credential_vault.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_credential_vault.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_llm_vault_binding.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_llm_vault_binding.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_assembler_connector.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_assembler_connector.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_mcp_sandbox.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_mcp_sandbox.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_runtime.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_runtime.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_runner.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_runner.py"
+},
+{
+"term": "openai",
+"path": "starter-packs/text-to-speech-pack/tests/test_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/starter-packs/text-to-speech-pack/tests/test_tool.py"
+},
+{
+"term": "openai",
+"path": "starter-packs/speech-to-text-pack/tests/test_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/starter-packs/speech-to-text-pack/tests/test_tool.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_cli.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_cli.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_provider_matrix.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_provider_matrix.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_e2e_runtime.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_e2e_runtime.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_policy.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_policy.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_import_convert.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_import_convert.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_compatibility.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_compatibility.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_agent_sandbox_e2e.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_e2e.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_verification.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_verification.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_agent_sandbox_hardening.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_hardening.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_mcp_credentialed_launch.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_mcp_credentialed_launch.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_skill_content_check.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_skill_content_check.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_agent_sandbox_routing.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_routing.py"
+},
+{
+"term": "openai",
+"path": "sdk/tests/test_mcp_preinstall_run.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_mcp_preinstall_run.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_auth_cli_vault.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_auth_cli_vault.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_agent_llm_broker.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_llm_broker.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_llm_vault_binding.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_llm_vault_binding.py"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/test_builder_openrouter.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_builder_openrouter.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_llm_providers.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_runtime.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_runtime.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_provider_matrix.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_provider_matrix.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_e2e_runtime.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_e2e_runtime.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_setup_wizard.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_setup_wizard.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/scripts/ci_smoke_test.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/scripts/ci_smoke_test.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/e2e_agent_test.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/scripts/e2e_agent_test.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_policy.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_policy.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/lanes/freeze_inventory.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/lanes/freeze_inventory.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_compatibility.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_compatibility.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_agent_sandbox_e2e.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_agent_sandbox_hardening.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_hardening.py"
+},
+{
+"term": "anthropic",
+"path": "sdk/tests/test_agent_sandbox_routing.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_agent_sandbox_routing.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/blk01_langchain_async_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/blk01_langchain_async_tool.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw08_mixed_langchain_crewai.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw08_mixed_langchain_crewai.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/blk04_relative_import_langchain.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/blk04_relative_import_langchain.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw04_tool_constructor_langchain.py"
+},
+{
+"term": "langchain",
+"path": "adapter-langchain/tests/test_tools.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/adapter-langchain/tests/test_tools.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/test_resolution.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_resolution.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/test_smoke.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/test_smoke.py"
+},
+{
+"term": "langchain",
+"path": "sdk/tests/test_async_client.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/sdk/tests/test_async_client.py"
+},
+{
+"term": "langchain",
+"path": "cli/tests/commands.test.ts",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/cli/tests/commands.test.ts"
+},
+{
+"term": "langchain",
+"path": "web/src/__tests__/PackageCard.test.tsx",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/web/src/__tests__/PackageCard.test.tsx"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/test_import_real_world.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/test_import_real_world.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc10_env_var_usage.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc10_env_var_usage.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc09_env_vars.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc09_env_vars.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc03_two_tools.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc03_two_tools.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc13_async_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc13_async_tool.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/test_search.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_search.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc01_simple_dict_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc01_simple_dict_tool.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc08_helper_class.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc08_helper_class.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc15_helper_class_used.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc15_helper_class_used.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc13_missing_type_hints.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc13_missing_type_hints.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc02_tool_with_defaults.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc02_tool_with_defaults.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc08_basetool_str_return.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc08_basetool_str_return.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc14_self_reference.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc14_self_reference.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/test_import_convert.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_import_convert.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc04_helper_function_used.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc04_helper_function_used.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc09_args_schema_pydantic.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc09_args_schema_pydantic.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/blk03_basetool_self_usage.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/blk03_basetool_self_usage.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc07_basetool_dict_return.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc07_basetool_dict_return.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw03_basetool_args_schema.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw03_basetool_args_schema.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc15_relative_import.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc15_relative_import.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw02_basetool_list_return.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw02_basetool_list_return.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc16_structured_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc16_structured_tool.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc07_helper_functions.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc07_helper_functions.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc03_two_tools_shared_file.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc03_two_tools_shared_file.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc12_unknown_import_unused.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc12_unknown_import_unused.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc06_nested_import_in_tool.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc06_nested_import_in_tool.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc05_module_constants_used.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc05_module_constants_used.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc16_lambda_usage_in_helper.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc16_lambda_usage_in_helper.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw09_structured_tool_direct.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw09_structured_tool_direct.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc01_simple_word_count.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc01_simple_word_count.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc12_try_except_import.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc12_try_except_import.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/blk06_unknown_import_active.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/blk06_unknown_import_active.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw01_structured_tool_dynamic.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc02_tool_with_defaults.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc02_tool_with_defaults.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc11_missing_type_hints.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc11_missing_type_hints.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc10_unresolved_symbols.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc10_unresolved_symbols.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc14_single_unresolved_symbol.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc14_single_unresolved_symbol.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc05_basetool_str_return.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc05_basetool_str_return.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc04_basetool_dict_return.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc04_basetool_dict_return.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc06_basetool_args_schema.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc06_basetool_args_schema.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/lc11_try_except_optional_import.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/lc11_try_except_optional_import.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_real_world/fixtures/lc17_unknown_import_active.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_real_world/fixtures/lc17_unknown_import_active.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw07_crewai_basetool_self_service.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw07_crewai_basetool_self_service.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/rw05_crewai_basetool_field_factory.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/rw05_crewai_basetool_field_factory.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/import_smoke/fixtures/blk05_structured_tool_from_function.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/import_smoke/fixtures/blk05_structured_tool_from_function.py"
+},
+{
+"term": "langchain",
+"path": "backend/tests/test_p0_security.py",
+"url": "https://raw.githubusercontent.com/agentnode-ai/agentnode/b045d599585bddfa3329ee1abde7903f3b171c4f/backend/tests/test_p0_security.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T22:03:37Z"
+}

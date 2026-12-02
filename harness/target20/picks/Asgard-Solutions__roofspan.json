@@ -1,0 +1,77 @@
+{
+ "workflow_file": "control-plane-release-gate.yml",
+ "workflow_path": ".github/workflows/control-plane-release-gate.yml",
+ "test_workflow_file": ".github/workflows/control-plane-release-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "real\\-postgresql"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "real-postgresql",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Asgard-Solutions/roofspan/baf945860966cc0e592c17f8f2de210309ec3174/.github/workflows/control-plane-release-gate.yml#L88 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Asgard-Solutions/roofspan/baf945860966cc0e592c17f8f2de210309ec3174/.github/workflows/control-plane-release-gate.yml#L53 step: pip install pytest pytest-xdist sqlalchemy==2.0.50 alembic==1.19.0 asyncpg psycopg[binary] fastapi==0.110.1 httpx requests cryptography PyJWT python-dotenv pyda"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-xdist sqlalchemy==2.0.50 alembic==1.19.0 asyncpg psycopg[binary] fastapi==0.110.1 httpx requests cryptography PyJWT python-dotenv pydantic passlib bcrypt qrcode pillow",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-xdist sqlalchemy==2.0.50 alembic==1.19.0 asyncpg psycopg[binary] fastapi==0.110.1 httpx requests cryptography PyJWT python-dotenv pyda` in .",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": "backend",
+    "CP_RUN_INTEGRATION": "1",
+    "ROOFSPAN_TEST_PG_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "real\\-postgresql",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "measurement-sync-p0-contract.yml",
+   ".github/workflows/measurement-sync-p0-contract.yml"
+  ],
+  [
+   "roof-takeoff-contract.yml",
+   ".github/workflows/roof-takeoff-contract.yml"
+  ],
+  [
+   "windows-build-scripts.yml",
+   ".github/workflows/windows-build-scripts.yml"
+  ],
+  [
+   "windows-installer-matrix.yml",
+   ".github/workflows/windows-installer-matrix.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Asgard-Solutions/roofspan/baf945860966cc0e592c17f8f2de210309ec3174/.github/workflows/control-plane-release-gate.yml#L53",
+  "",
+  ""
+ ]
+}

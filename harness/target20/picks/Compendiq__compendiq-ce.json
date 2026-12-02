@@ -1,0 +1,64 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/Compendiq/compendiq-ce/29f659675fed78b4e5c4a5aff03916ba8ef511d0/.github/workflows/pr-check.yml#L151 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Compendiq/compendiq-ce/29f659675fed78b4e5c4a5aff03916ba8ef511d0/.github/workflows/pr-check.yml#L227 step: npm test -w backend",
+     "https://raw.githubusercontent.com/Compendiq/compendiq-ce/29f659675fed78b4e5c4a5aff03916ba8ef511d0/package.json#L16 test: npm run build -w @compendiq/contracts && npm run test -w @compendiq/contracts && npm run test -w backend && npm run test -w frontend && vitest run --config e2e/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -w backend",
+   "library": null,
+   "app_test": "test target: `npm test -w backend` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_TEST_URL": "postgresql://kb_user:changeme-postgres@localhost:5433/kb_creator_test",
+    "POSTGRES_URL": "postgresql://kb_user:changeme-postgres@localhost:5433/kb_creator_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-test-secret-that-is-at-least-32-characters-long",
+    "PAT_ENCRYPTION_KEY": "ci-test-encryption-key-at-least-32-chars",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Compendiq/compendiq-ce/29f659675fed78b4e5c4a5aff03916ba8ef511d0/package.json#L16",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pytest\\ \\(stores\\-postgres\\)",
+  "Pytest\\ \\(stores\\-crdb\\-23\\.2\\.28\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stores-postgres",
+   "name": "Pytest (stores-postgres)",
+   "postgres": "https://raw.githubusercontent.com/Egzakta-AILab/omnigent/a006785a6f43f9b0b193915f21076d1579611162/.github/workflows/ci.yml#L240 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Egzakta-AILab/omnigent/a006785a6f43f9b0b193915f21076d1579611162/.github/workflows/ci.yml step: uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-postgres.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-postgres.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-postgres.xml` in .",
+   "step_env": {
+    "OMNIGENT_TEST_DB_URI": "postgresql+psycopg://postgres:omnigent@localhost:5432/omnigent_root"
+   },
+   "env": {
+    "UV_TOOL_CACHE_ROOT": "${{ runner.tool_cache }}/uv/${{ inputs.version }}",
+    "UV_CACHE_PLATFORM": "${{ runner.os }}-${{ runner.arch }}",
+    "UV_CACHE_KEY": "uv-tool-v3-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}",
+    "UV_CACHE_RECOVER_ON_FAILURE": "true",
+    "EXPECTED_UV_VERSION": "${{ inputs.version }}",
+    "OMNIGENT_TEST_DB_URI": "postgresql+psycopg://postgres:omnigent@localhost:5432/omnigent_root"
+   },
+   "regex": "Pytest\\ \\(stores\\-postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "stores-cockroachdb",
+   "name": "Pytest (stores-crdb-${{ matrix.crdb_version }})",
+   "postgres": "https://raw.githubusercontent.com/Egzakta-AILab/omnigent/a006785a6f43f9b0b193915f21076d1579611162/.github/workflows/ci.yml#L308 compose step: docker compose -f deploy/cockroachdb/docker-compose.yml up (postgres image in deploy/docker/docker-compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Egzakta-AILab/omnigent/a006785a6f43f9b0b193915f21076d1579611162/.github/workflows/ci.yml step: uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-crdb-${{ matrix.crd"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-crdb-${{ matrix.crdb_version }}.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/stores tests/db    -m \"not databricks\"    -n 4    --dist=loadfile    --timeout=300    --junitxml=artifacts/pytest-stores-crdb-${{ matrix.crd` in .",
+   "step_env": {
+    "OMNIGENT_TEST_DB_URI": "cockroachdb+psycopg://root@localhost:${{ matrix.crdb_port }}/defaultdb?sslmode=disable",
+    "OMNIGENT_TEST_CRDB_VERSION": "${{ matrix.crdb_version }}"
+   },
+   "env": {
+    "UV_TOOL_CACHE_ROOT": "${{ runner.tool_cache }}/uv/${{ inputs.version }}",
+    "UV_CACHE_PLATFORM": "${{ runner.os }}-${{ runner.arch }}",
+    "UV_CACHE_KEY": "uv-tool-v3-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}",
+    "UV_CACHE_RECOVER_ON_FAILURE": "true",
+    "EXPECTED_UV_VERSION": "${{ inputs.version }}",
+    "OMNIGENT_TEST_DB_URI": "cockroachdb+psycopg://root@localhost:${{ matrix.crdb_port }}/defaultdb?sslmode=disable",
+    "OMNIGENT_TEST_CRDB_VERSION": "${{ matrix.crdb_version }}"
+   },
+   "regex": "Pytest\\ \\(stores\\-crdb\\-23\\.2\\.28\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "crdb_version": "23.2.28",
+     "crdb_service": "crdb-23-2-28",
+     "crdb_port": 26323,
+     "timeout_minutes": 30
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/Egzakta-AILab/omnigent/a006785a6f43f9b0b193915f21076d1579611162/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

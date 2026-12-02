@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(Node\\ 20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (Node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/creo-proposals/connector-wire/53113cd5d991a72d64fd638b6db1a2153e1f9c6c/.github/workflows/ci.yml#L26 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/creo-proposals/connector-wire/53113cd5d991a72d64fd638b6db1a2153e1f9c6c/.github/workflows/ci.yml#L46 step: npm test",
+     "https://raw.githubusercontent.com/creo-proposals/connector-wire/53113cd5d991a72d64fd638b6db1a2153e1f9c6c/package.json#L33 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://ci:ci@localhost:5432/wire_test"
+   },
+   "regex": "test\\ \\(Node\\ 20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "20"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/creo-proposals/connector-wire/53113cd5d991a72d64fd638b6db1a2153e1f9c6c/package.json#L33",
+  "",
+  ""
+ ]
+}

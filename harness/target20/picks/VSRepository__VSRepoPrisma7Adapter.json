@@ -1,0 +1,60 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Integration\\ \\(PostgreSQL,\\ MySQL,\\ SQLite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (PostgreSQL, MySQL, SQLite)",
+   "postgres": "https://raw.githubusercontent.com/VSRepository/VSRepoPrisma7Adapter/f56dfcbf7066bf1122a0382d2f55e842c6567c5f/.github/workflows/ci.yml#L77 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VSRepository/VSRepoPrisma7Adapter/f56dfcbf7066bf1122a0382d2f55e842c6567c5f/.github/workflows/ci.yml#L141 step: bun run test:integration test/postgres test/mysql test/sqlite",
+     "https://raw.githubusercontent.com/VSRepository/VSRepoPrisma7Adapter/f56dfcbf7066bf1122a0382d2f55e842c6567c5f/package.json#L87 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:integration test/postgres test/mysql test/sqlite",
+   "library": null,
+   "app_test": "test target: `bun run test:integration test/postgres test/mysql test/sqlite` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_URL": "postgresql://vsrepo:vsrepo@localhost:5432/vsrepo_test",
+    "MYSQL_URL": "mysql://vsrepo:vsrepo@localhost:3306/vsrepo_test",
+    "MYSQL_HOST": "localhost",
+    "MYSQL_PORT": "3306",
+    "MYSQL_USER": "vsrepo",
+    "MYSQL_PASSWORD": "vsrepo",
+    "MYSQL_NAME": "vsrepo_test"
+   },
+   "regex": "CI / Integration\\ \\(PostgreSQL,\\ MySQL,\\ SQLite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VSRepository/VSRepoPrisma7Adapter/f56dfcbf7066bf1122a0382d2f55e842c6567c5f/package.json#L87",
+  "https://raw.githubusercontent.com/VSRepository/VSRepoPrisma7Adapter/f56dfcbf7066bf1122a0382d2f55e842c6567c5f/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

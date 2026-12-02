@@ -1,0 +1,61 @@
+{
+ "workflow_file": "integration_tests.yml",
+ "workflow_path": ".github/workflows/integration_tests.yml",
+ "test_workflow_file": ".github/workflows/integration_tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/taskbadger/taskbadger-python/39c26185192dc828d0ce6c9e49e96f65ab417e1f/.github/workflows/integration_tests.yml#L21 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taskbadger/taskbadger-python/39c26185192dc828d0ce6c9e49e96f65ab417e1f/.github/workflows/integration_tests.yml#L47 step: uv run --no-sync pytest integration_tests -vs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest integration_tests -vs",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest integration_tests -vs` in .",
+   "step_env": {
+    "TASKBADGER_ORG": "${{ vars.TASKBADGER_ORG }}",
+    "TASKBADGER_PROJECT": "${{ vars.TASKBADGER_PROJECT }}",
+    "TASKBADGER_API_KEY": "${{ secrets.TASKBADGER_API_KEY }}",
+    "PROCRASTINATE_DSN": "postgresql://postgres:postgres@localhost:5432/procrastinate"
+   },
+   "env": {
+    "TASKBADGER_ORG": "${{ vars.TASKBADGER_ORG }}",
+    "TASKBADGER_PROJECT": "${{ vars.TASKBADGER_PROJECT }}",
+    "TASKBADGER_API_KEY": "${{ secrets.TASKBADGER_API_KEY }}",
+    "PROCRASTINATE_DSN": "postgresql://postgres:postgres@localhost:5432/procrastinate"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/taskbadger/taskbadger-python/39c26185192dc828d0ce6c9e49e96f65ab417e1f/.github/workflows/integration_tests.yml#L47",
+  "https://raw.githubusercontent.com/taskbadger/taskbadger-python/39c26185192dc828d0ce6c9e49e96f65ab417e1f/pyproject.toml",
+  "config without -n"
+ ]
+}

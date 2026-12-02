@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Cohvera/Portal/dfb0df9852292539eb687b5bb9d210af20ac75a2/.github/workflows/ci.yml#L12 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cohvera/Portal/dfb0df9852292539eb687b5bb9d210af20ac75a2/.github/workflows/ci.yml#L48 step: pnpm test:sales",
+     "https://raw.githubusercontent.com/Cohvera/Portal/dfb0df9852292539eb687b5bb9d210af20ac75a2/package.json#L15 test:sales: pnpm --filter @cohvera/api exec tsx --tsconfig ../../apps/web/tsconfig.test.json --test ../../apps/web/lib/sales-quotations.test.ts ../../apps/web/lib/sales-ren"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:sales",
+   "library": null,
+   "app_test": "test target: `pnpm test:sales` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://cohvera:cohvera@localhost:5432/cohvera",
+    "AUTH_MODE": "development",
+    "WEB_URL": "http://localhost:3000"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Cohvera/Portal/dfb0df9852292539eb687b5bb9d210af20ac75a2/package.json#L15",
+  "",
+  ""
+ ]
+}

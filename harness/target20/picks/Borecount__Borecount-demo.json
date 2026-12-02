@@ -1,0 +1,51 @@
+{
+ "workflow_file": "public-release.yml",
+ "workflow_path": ".github/workflows/public-release.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / verify"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Borecount/Borecount-demo/3793aa3e07a3bce5b19570dadf2c9ea2ddd3f2a1/.github/workflows/verify.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Borecount/Borecount-demo/3793aa3e07a3bce5b19570dadf2c9ea2ddd3f2a1/.github/workflows/verify.yml#L29 step: npm test",
+     "https://raw.githubusercontent.com/Borecount/Borecount-demo/3793aa3e07a3bce5b19570dadf2c9ea2ddd3f2a1/package.json#L27 test: npm run test:unit && npm run verify:openapi && npm run verify:schema && npm run typecheck && npm run build && npm run test:integration && npm run test:e2e",
+     "https://raw.githubusercontent.com/Borecount/Borecount-demo/3793aa3e07a3bce5b19570dadf2c9ea2ddd3f2a1/package.json#L24 test:unit: node --test tests/unit/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "PUBLIC_HOST_TEST_ADMIN_URL": "postgresql://luxledger:luxledger@127.0.0.1:5433/postgres"
+   },
+   "regex": "verify / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Borecount/Borecount-demo/3793aa3e07a3bce5b19570dadf2c9ea2ddd3f2a1/package.json#L24",
+  "",
+  ""
+ ]
+}

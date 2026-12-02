@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Widget\\ and\\ server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Widget and server",
+   "postgres": "https://raw.githubusercontent.com/dartmouth-cs52/project-other-idea/aac941d2a4fdb7e6656f789b6e4d17e4d40e8d6b/.github/workflows/ci.yml#L14 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dartmouth-cs52/project-other-idea/aac941d2a4fdb7e6656f789b6e4d17e4d40e8d6b/.github/workflows/ci.yml#L30 step: npm test",
+     "https://raw.githubusercontent.com/dartmouth-cs52/project-other-idea/aac941d2a4fdb7e6656f789b6e4d17e4d40e8d6b/package.json#L18 test: tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Widget\\ and\\ server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "dashboard-tests.yml",
+   ".github/workflows/dashboard-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/dartmouth-cs52/project-other-idea/aac941d2a4fdb7e6656f789b6e4d17e4d40e8d6b/package.json#L18",
+  "",
+  ""
+ ]
+}

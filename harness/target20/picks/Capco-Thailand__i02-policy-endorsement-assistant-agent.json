@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ticket-check.yml",
+ "workflow_path": ".github/workflows/ticket-check.yml",
+ "test_workflow_file": ".github/workflows/ticket-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Capco-Thailand/i02-policy-endorsement-assistant-agent/279453259fe15bfdc8cf0d56a55b5abb090327a0/.github/workflows/ticket-check.yml#L14 services.postgres.image pgvector/pgvector:0.8.7-pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Capco-Thailand/i02-policy-endorsement-assistant-agent/279453259fe15bfdc8cf0d56a55b5abb090327a0/.github/workflows/ticket-check.yml#L52 step: npm test",
+     "https://raw.githubusercontent.com/Capco-Thailand/i02-policy-endorsement-assistant-agent/279453259fe15bfdc8cf0d56a55b5abb090327a0/package.json#L18 test: node --test scripts/*.test.mjs && npm run test --workspaces --if-present"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://pea:synthetic_test_only@localhost:5432/pea_test",
+    "TEST_DATABASE_URL": "postgresql://pea:synthetic_test_only@localhost:5432/pea_test",
+    "GH_TOKEN": "${{ github.token }}",
+    "GITHUB_REPOSITORY": "${{ github.repository }}",
+    "GITHUB_EVENT_PATH": "${{ github.event_path }}"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Capco-Thailand/i02-policy-endorsement-assistant-agent/279453259fe15bfdc8cf0d56a55b5abb090327a0/package.json#L18",
+  "",
+  ""
+ ]
+}

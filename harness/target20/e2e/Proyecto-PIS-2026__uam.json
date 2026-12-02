@@ -1,0 +1,30 @@
+{
+ "repo": "Proyecto-PIS-2026/uam",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "ci-release",
+   "name": "ci-release",
+   "file": ".github/workflows/ci-cd-release-pipeline.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/playwright.config.ts",
+   "regex": "ci\\-release( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "verificar-main",
+   "name": "verificar-main",
+   "file": ".github/workflows/ci-pr-main.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Proyecto-PIS-2026/uam/d71a37c2d77024ba8df7eaeff535cceec45fe9da/playwright.config.ts",
+   "regex": "verificar\\-main( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

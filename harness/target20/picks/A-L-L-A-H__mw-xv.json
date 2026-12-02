@@ -1,0 +1,72 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/A-L-L-A-H/mw-xv/cea34d5bc6a5d5ed590a9bd39ea74d2d6f55f627/.github/workflows/release.yml#L43 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/A-L-L-A-H/mw-xv/cea34d5bc6a5d5ed590a9bd39ea74d2d6f55f627/.github/workflows/release.yml#L130 step: bun run docs:check:built",
+     "https://raw.githubusercontent.com/A-L-L-A-H/mw-xv/cea34d5bc6a5d5ed590a9bd39ea74d2d6f55f627/package.json#L98 docs:check:built: node --test scripts/docs/generate-reference.test.mjs scripts/docs/update-readme.test.mjs scripts/docs/build-guide.test.mjs && node scripts/docs/generate-referen"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run docs:check:built",
+   "library": null,
+   "app_test": "test target: `bun run docs:check:built` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/moonwitness_test",
+    "DATABASE_URL": "postgresql://moonwitness:ci-password@postgres.example:5432/moonwitness",
+    "REQUIRE_POSTGRES_TESTS": "true",
+    "WHATSAPP_GATEWAY_URL": "http://127.0.0.1:3001",
+    "WHATSAPP_GATEWAY_USERNAME": "ci-only-whatsapp-username",
+    "WHATSAPP_GATEWAY_PASSWORD": "ci-only-whatsapp-password",
+    "ATTACHMENT_S3_ACCESS_KEY": "GKci-only-access-key-id",
+    "ATTACHMENT_S3_SECRET_KEY": "ci-only-attachment-secret-that-is-at-least-32-characters-long",
+    "RELEASE_VERSION": "${{ steps.version.outputs.version }}",
+    "SMOKE_USE_PREBUILT_IMAGES": "true",
+    "JWT_SECRET": "ci-only-secret-that-is-at-least-32-characters-long",
+    "WHATSAPP_INTERNAL_TOKEN": "ci-only-whatsapp-token-that-is-at-least-32-characters-long",
+    "WHATSAPP_DATABASE_ENCRYPTED_AT_REST": "true",
+    "MW_AI_FREELLM_KEY": "ci-only-freellm-inference-key",
+    "AGENT_SANDBOX_TOKEN": "ci-only-agent-sandbox-token",
+    "ENCRYPTION_KEY": "ci-only-freellm-encryption-key",
+    "ARTIFACT_ID": "${{ steps.upload_images.outputs.artifact-id }}",
+    "ARTIFACT_DIGEST": "${{ steps.upload_images.outputs.artifact-digest }}",
+    "SOURCE_SHA": "${{ github.sha }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/A-L-L-A-H/mw-xv/cea34d5bc6a5d5ed590a9bd39ea74d2d6f55f627/package.json#L98",
+  "",
+  ""
+ ]
+}

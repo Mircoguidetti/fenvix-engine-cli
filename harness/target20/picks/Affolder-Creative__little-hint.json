@@ -1,0 +1,58 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Affolder-Creative/little-hint/75416b17296c53fefa37c615b3d382aa834c3ccf/.github/workflows/ci.yml#L105 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Affolder-Creative/little-hint/75416b17296c53fefa37c615b3d382aa834c3ccf/.github/workflows/ci.yml#L129 step: npx vitest run tests/sms.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/sms.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/sms.integration.test.ts` in .",
+   "step_env": {
+    "SMS_TEST_DATABASE_URL": "postgres://little_hint:ci-only@localhost:5432/little_hint_sms_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://little_hint:ci-only@localhost:5432/little_hint_test",
+    "SMS_TEST_DATABASE_URL": "postgres://little_hint:ci-only@localhost:5432/little_hint_sms_test",
+    "STAGING_TEST_DATABASE_URL": "postgres://little_hint_staging:ci-staging-only@localhost:5432/little_hint_staging",
+    "PREVIEW_TEST_DATABASE_URL": "postgres://little_hint_preview:ci-preview-only@localhost:5432/little_hint_preview"
+   },
+   "regex": "checks / integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Affolder-Creative/little-hint/75416b17296c53fefa37c615b3d382aa834c3ccf/.github/workflows/ci.yml#L129",
+  "https://raw.githubusercontent.com/Affolder-Creative/little-hint/75416b17296c53fefa37c615b3d382aa834c3ccf/vite.config.ts",
+  "config without a serial key"
+ ]
+}

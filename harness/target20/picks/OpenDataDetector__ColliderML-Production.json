@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenDataDetector/ColliderML-Production/351ae166fa663d43b67b862fa95311bc7c0a4577/.github/workflows/test.yml#L30 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenDataDetector/ColliderML-Production/351ae166fa663d43b67b862fa95311bc7c0a4577/.github/workflows/test.yml#L66 step: pip install pytest pytest-asyncio polars pyarrow"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio polars pyarrow",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio polars pyarrow` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/colliderml",
+    "ADMIN_TOKEN": "dev-admin-token",
+    "COLLIDERML_TRACKING_DATASET": "ttbar_pu0",
+    "COLLIDERML_TRACKING_EVAL_RANGE": "0:1000",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenDataDetector/ColliderML-Production/351ae166fa663d43b67b862fa95311bc7c0a4577/.github/workflows/test.yml#L66",
+  "https://raw.githubusercontent.com/OpenDataDetector/ColliderML-Production/351ae166fa663d43b67b862fa95311bc7c0a4577/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

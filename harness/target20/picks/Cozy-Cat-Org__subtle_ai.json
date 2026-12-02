@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "validate",
+   "postgres": "https://raw.githubusercontent.com/Cozy-Cat-Org/subtle_ai/34217978ac7315e67c71f51286a23fcaa7783bca/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cozy-Cat-Org/subtle_ai/34217978ac7315e67c71f51286a23fcaa7783bca/.github/workflows/ci.yml#L84 step: npm test",
+     "https://raw.githubusercontent.com/Cozy-Cat-Org/subtle_ai/34217978ac7315e67c71f51286a23fcaa7783bca/package.json#L13 test: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/subtle_ai_test"
+   },
+   "env": {
+    "PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "PR_BASE_REF": "${{ github.event.pull_request.base.ref }}",
+    "CANDIDATE_SHA": "${{ github.sha }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/subtle_ai_test"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Cozy-Cat-Org/subtle_ai/34217978ac7315e67c71f51286a23fcaa7783bca/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Hosted\\ pages\\ and\\ demonstration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pages",
+   "name": "Hosted pages and demonstration",
+   "postgres": "https://raw.githubusercontent.com/ortisun/hodor/86622f9de33a92210fa1b723a70a99c3cc1c99bf/.github/workflows/ci.yml#L129 compose step: docker compose -f deploy/docker/compose.yaml up (postgres image in deploy/conformance/compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ortisun/hodor/86622f9de33a92210fa1b723a70a99c3cc1c99bf/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/ortisun/hodor/86622f9de33a92210fa1b723a70a99c3cc1c99bf/frontend/auth-ui/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend/auth-ui",
+   "step_env": {},
+   "env": {
+    "HODOR_KEY_PROVIDER": "openbao"
+   },
+   "regex": "Hosted\\ pages\\ and\\ demonstration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ortisun/hodor/86622f9de33a92210fa1b723a70a99c3cc1c99bf/frontend/auth-ui/package.json#L14",
+  "https://raw.githubusercontent.com/ortisun/hodor/86622f9de33a92210fa1b723a70a99c3cc1c99bf/frontend/auth-ui/vite.config.ts",
+  "config without a serial key"
+ ]
+}

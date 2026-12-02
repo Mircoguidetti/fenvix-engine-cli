@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/.github/workflows/ci.yml#L107 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/.github/workflows/ci.yml#L198 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/ethree10/package.json#L19 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in ethree10",
+   "step_env": {},
+   "env": {
+    "REDIS_TEST_URL": "redis://localhost:6379",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/ethree10_test?schema=public",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/ethree10_test?schema=public",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5433/ethree10_test?schema=public",
+    "AUTH_SECRET": "ci-test-secret-32-chars-long-enoughx",
+    "AUTH_URL": "http://localhost:3000",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "RESEND_API_KEY": "re_ci_test_key",
+    "EMAIL_FROM": "noreply@test.com",
+    "REDIS_URL": "redis://localhost:6379",
+    "INTEGRATION_SECRET_KEY": "${{ secrets.INTEGRATION_SECRET_KEY || 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }}",
+    "STORAGE_ENDPOINT": "http://127.0.0.1:9000",
+    "STORAGE_ACCESS_KEY": "minioadmin",
+    "STORAGE_SECRET_KEY": "minioadmin",
+    "STORAGE_BUCKET": "ethree10-test",
+    "STORAGE_PUBLIC_URL": "http://localhost:3000/api/files",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_STORAGE_URL": "http://localhost:3000/api/files"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/ethree10/vitest.integration.config.ts#L15",
+  "https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/ethree10/vitest.integration.config.ts#L15",
+  ""
+ ]
+}

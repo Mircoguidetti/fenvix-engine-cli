@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Abenor-Labs/llm-chess-agentic/9f427a7956cb2c2d21819b0f6f21fd182070572c/.github/workflows/ci.yml#L13 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Abenor-Labs/llm-chess-agentic/9f427a7956cb2c2d21819b0f6f21fd182070572c/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/Abenor-Labs/llm-chess-agentic/9f427a7956cb2c2d21819b0f6f21fd182070572c/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://chess:chess@localhost:5432/chess",
+    "DATABASE_URL": "postgresql://chess:chess@localhost:5432/chess",
+    "CI": "true"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Abenor-Labs/llm-chess-agentic/9f427a7956cb2c2d21819b0f6f21fd182070572c/vitest.config.ts#L32",
+  "https://raw.githubusercontent.com/Abenor-Labs/llm-chess-agentic/9f427a7956cb2c2d21819b0f6f21fd182070572c/vitest.config.ts#L32",
+  ""
+ ]
+}

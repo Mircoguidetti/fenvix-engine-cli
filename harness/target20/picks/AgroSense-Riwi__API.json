@@ -1,0 +1,60 @@
+{
+ "workflow_file": "build-airflow-image.yml",
+ "workflow_path": ".github/workflows/build-airflow-image.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AgroSense-Riwi/API/037237e1df43e19cc360e468b42d43fbcb700650/.github/workflows/ci.yml#L19 services.postgres.image postgis/postgis:16-3.4-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgroSense-Riwi/API/037237e1df43e19cc360e468b42d43fbcb700650/.github/workflows/ci.yml#L63 step: uv run pytest -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -rs",
+   "library": null,
+   "app_test": "test target: `uv run pytest -rs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://agrosense_ci:agrosense_ci@localhost:5432/agrosense_test_db",
+    "TEST_MIGRATED_DATABASE_URL": "postgresql+psycopg://agrosense_ci:agrosense_ci@localhost:5432/agrosense_migrated_test_db",
+    "DATABASE_URL": "${{ env.TEST_MIGRATED_DATABASE_URL }}"
+   },
+   "regex": "ci / quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy-ecs.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AgroSense-Riwi/API/037237e1df43e19cc360e468b42d43fbcb700650/.github/workflows/ci.yml#L63",
+  "https://raw.githubusercontent.com/AgroSense-Riwi/API/037237e1df43e19cc360e468b42d43fbcb700650/pyproject.toml",
+  "config without -n"
+ ]
+}

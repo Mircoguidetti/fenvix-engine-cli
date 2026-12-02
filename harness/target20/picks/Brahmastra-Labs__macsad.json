@@ -1,0 +1,62 @@
+{
+ "workflow_file": "foundation-ci.yml",
+ "workflow_path": ".github/workflows/foundation-ci.yml",
+ "test_workflow_file": ".github/workflows/foundation-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Credential\\-free\\ governance\\ and\\ PostgreSQL\\ 16"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "credential-free-foundation",
+   "name": "Credential-free governance and PostgreSQL 16",
+   "postgres": "https://raw.githubusercontent.com/Brahmastra-Labs/macsad/021c617971d9a9aea94510fdb852c3473a2a15d0/.github/workflows/foundation-ci.yml#L22 services.postgres.image postgres:16.15-bookworm@sha256:bb3e1a57e5407e0a5280b4211980a5e537f4abd234a87014ac979849a78dd825",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Brahmastra-Labs/macsad/021c617971d9a9aea94510fdb852c3473a2a15d0/.github/workflows/foundation-ci.yml step: node --test    tests/scripts/logos-project.test.mjs    tests/scripts/logos-pages.test.mjs    tests/scripts/logos-test-runner.test.mjs    tests/scripts/logos-sou"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test    tests/scripts/logos-project.test.mjs    tests/scripts/logos-pages.test.mjs    tests/scripts/logos-test-runner.test.mjs    tests/scripts/logos-source-lint.test.mjs    tests/scripts/compose-guardrails.test.mjs    tests/scripts/artifact-manifest.test.mjs    tests/scripts/browser-probe.test.mjs    tests/scripts/firebat2-contract.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test    tests/scripts/logos-project.test.mjs    tests/scripts/logos-pages.test.mjs    tests/scripts/logos-test-runner.test.mjs    tests/scripts/logos-sou` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "macsad_deployer",
+    "PGDATABASE": "macsad",
+    "PGAPPNAME": "macsad-foundation-ci"
+   },
+   "regex": "Credential\\-free\\ governance\\ and\\ PostgreSQL\\ 16",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Brahmastra-Labs/macsad/021c617971d9a9aea94510fdb852c3473a2a15d0/.github/workflows/foundation-ci.yml",
+  "",
+  ""
+ ]
+}

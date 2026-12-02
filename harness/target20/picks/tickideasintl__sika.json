@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/tickideasintl/sika/9ba0647ba8eb31deba1bf9ab3966382269f31e37/.github/workflows/ci.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tickideasintl/sika/9ba0647ba8eb31deba1bf9ab3966382269f31e37/.github/workflows/ci.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/tickideasintl/sika/9ba0647ba8eb31deba1bf9ab3966382269f31e37/package.json#L13 test: node --import tsx --test --test-concurrency=1 \"lib/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sika:localdev@localhost:5432/sika"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/tickideasintl/sika/9ba0647ba8eb31deba1bf9ab3966382269f31e37/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/angletools/social/4158953b0c65d7c3e335bd80c975e88d763e9e78/.github/workflows/verify.yml#L11 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/angletools/social/4158953b0c65d7c3e335bd80c975e88d763e9e78/.github/workflows/verify.yml#L38 step: npm test",
+     "https://raw.githubusercontent.com/angletools/social/4158953b0c65d7c3e335bd80c975e88d763e9e78/package.json#L13 test: VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://rasd:test-only@localhost:5432/rasd_test_ci",
+    "ANTHROPIC_API_KEY": "",
+    "MONID_API_KEY": "",
+    "SMTP_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/angletools/social/4158953b0c65d7c3e335bd80c975e88d763e9e78/package.json#L13",
+  "https://raw.githubusercontent.com/angletools/social/4158953b0c65d7c3e335bd80c975e88d763e9e78/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

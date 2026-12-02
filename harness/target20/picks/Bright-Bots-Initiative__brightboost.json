@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/ci-cd.yml#L140 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/ci-cd.yml#L206 step: cd backend && REQUIRE_TEST_DATABASE=1 npx vitest run db.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd backend && REQUIRE_TEST_DATABASE=1 npx vitest run db.test",
+   "library": null,
+   "app_test": "test target: `cd backend && REQUIRE_TEST_DATABASE=1 npx vitest run db.test` in .",
+   "step_env": {
+    "SESSION_SECRET": "ci-only-session-secret-not-production",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test",
+    "POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test",
+    "SESSION_SECRET": "ci-only-session-secret-not-production",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/brightboost_test"
+   },
+   "regex": "db\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/.github/workflows/ci-cd.yml#L206",
+  "https://raw.githubusercontent.com/Bright-Bots-Initiative/brightboost/c186df0f81c28845dcb9317314137eaed7c9e9a2/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

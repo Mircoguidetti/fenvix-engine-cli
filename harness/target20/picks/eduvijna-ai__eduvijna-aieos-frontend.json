@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "aieos360\\-cx01\\-i01r9\\-showcase"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "aieos360-cx01-i01r9-showcase",
+   "name": "aieos360-cx01-i01r9-showcase",
+   "postgres": "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-aieos-frontend/e3a6b4a307edf359a00e027fd50f872751934f5b/.github/workflows/ci.yml#L78 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-aieos-frontend/e3a6b4a307edf359a00e027fd50f872751934f5b/.github/workflows/ci.yml#L766 step: pnpm test:cx01-i01r9-showcase-proof",
+     "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-aieos-frontend/e3a6b4a307edf359a00e027fd50f872751934f5b/package.json#L35 test:cx01-i01r9-showcase-proof: AIEOS360_CX01_I01_SHOWCASE_INTEGRATION=1 vitest run src/aieos360Cx01I01R9Showcase.proof.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:cx01-i01r9-showcase-proof",
+   "library": null,
+   "app_test": "test target: `pnpm test:cx01-i01r9-showcase-proof` in .",
+   "step_env": {},
+   "env": {
+    "AIEOS_BACKEND_ROOT": "${{ github.workspace }}/backend",
+    "AIEOS_BACKEND_PIN_SHA": "637583f42b7c475ef83f6f99bca7e65e665a253d",
+    "AIEOS360_CX01_I01_SHOWCASE_CI_EXTERNAL_PG": "1",
+    "AIEOS_TEST_BOOTSTRAP_DATABASE_URL": "postgresql+psycopg://aieos_bootstrap:aieos_test@127.0.0.1:5432/aieos",
+    "AIEOS_TEST_DATABASE_URL": "postgresql+psycopg://aieos_migrator:aieos_test@127.0.0.1:5432/aieos",
+    "AIEOS_TEST_RUNTIME_DATABASE_URL": "postgresql+psycopg://aieos_runtime:aieos_test@127.0.0.1:5432/aieos"
+   },
+   "regex": "aieos360\\-cx01\\-i01r9\\-showcase",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/eduvijna-ai/eduvijna-aieos-frontend/e3a6b4a307edf359a00e027fd50f872751934f5b/package.json#L35",
+  "https://raw.githubusercontent.com/eduvijna-ai/eduvijna-aieos-frontend/e3a6b4a307edf359a00e027fd50f872751934f5b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

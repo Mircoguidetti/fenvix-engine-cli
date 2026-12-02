@@ -1,0 +1,63 @@
+{
+ "workflow_file": "continuous-delivery.yml",
+ "workflow_path": ".github/workflows/continuous-delivery.yml",
+ "test_workflow_file": ".github/workflows/continuous-integration.yml",
+ "caller_job": "continuous_integration",
+ "test_job_names": [
+  "continuous_integration / backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/daodaoedu/daodao-server/133d1187a7b95b4cda72e14b61a0f9957a77fe24/.github/workflows/continuous-integration.yml#L107 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/daodaoedu/daodao-server/133d1187a7b95b4cda72e14b61a0f9957a77fe24/.github/workflows/continuous-integration.yml#L263 step: pnpm run test:runner",
+     "https://raw.githubusercontent.com/daodaoedu/daodao-server/133d1187a7b95b4cda72e14b61a0f9957a77fe24/package.json#L42 test:runner: node --test scripts/__tests__/test-local.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/daodaoedu/daodao-server/133d1187a7b95b4cda72e14b61a0f9957a77fe24/.github/workflows/continuous-integration.yml#L268 step `Run checks in parallel`: pnpm run typecheck &",
+   "cmd": "pnpm run test:runner",
+   "library": null,
+   "app_test": "test target: `pnpm run test:runner` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@127.0.0.1:5432/daodao_test",
+    "OAUTH_INTEGRATION_TEST": "1",
+    "OAUTH_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "OAUTH_TEST_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "OAUTH_TEST_SMTP_PORT": "1025",
+    "OAUTH_TEST_MAILPIT_URL": "http://127.0.0.1:8025",
+    "OAUTH_TEST_RUN_ID": "${{ github.run_id }}-${{ github.run_attempt }}-oauth",
+    "OAUTH_TEST_POSTGRES_CONTAINER_ID": "${{ job.services.postgres.id }}",
+    "OAUTH_TEST_REDIS_CONTAINER_ID": "${{ job.services.redis.id }}",
+    "OAUTH_TEST_MAILPIT_CONTAINER_ID": "${{ job.services.mailpit.id }}"
+   },
+   "regex": "continuous_integration / backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/daodaoedu/daodao-server/133d1187a7b95b4cda72e14b61a0f9957a77fe24/package.json#L42",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/andara-alos-ai/alos/4f72a594a345b015e999c339a445dbe381b2844f/.github/workflows/quality.yml#L17 services.postgres.image pgvector/pgvector:0.8.6-pg18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/andara-alos-ai/alos/4f72a594a345b015e999c339a445dbe381b2844f/.github/workflows/quality.yml#L80 step: python -m pytest services/platform/tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest services/platform/tests",
+   "library": null,
+   "app_test": "test target: `python -m pytest services/platform/tests` in .",
+   "step_env": {},
+   "env": {
+    "ALOS_DATABASE_URL": "postgresql+psycopg://alos:ci-password@127.0.0.1:5432/alos",
+    "ALOS_RUN_POSTGRES_TESTS": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/andara-alos-ai/alos/4f72a594a345b015e999c339a445dbe381b2844f/.github/workflows/quality.yml#L80",
+  "",
+  ""
+ ]
+}

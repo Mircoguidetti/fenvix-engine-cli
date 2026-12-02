@@ -1,0 +1,78 @@
+{
+ "workflow_file": "python_tests.yml",
+ "workflow_path": ".github/workflows/python_tests.yml",
+ "test_workflow_file": ".github/workflows/python_tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-tests \\(\\{\"version\":\\ \"0\\.8\\.1\"\\}, \\{\"major\":\\ 14,\\ \"minor\":\\ 13\\}\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eni-code/pgvectorscale/c5d83179a487255ad32fa18e3ed1ba740ae35ade/.github/workflows/python_tests.yml#L95 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eni-code/pgvectorscale/c5d83179a487255ad32fa18e3ed1ba740ae35ade/.github/workflows/python_tests.yml#L114 step: pytest tests/ -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --tb=short` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres@localhost:5432/test_db"
+   },
+   "env": {
+    "PG_SRC_DIR": "pgbuild",
+    "PG_INSTALL_DIR": "postgresql",
+    "MAKE_JOBS": "6",
+    "PG_CONFIG_PATH": "postgresql/bin/pg_config",
+    "PGDATA": "/tmp/pgdata",
+    "PGPORT": "5432",
+    "pg_build_args": "--enable-debug --enable-cassert",
+    "llvm_config": "llvm-config-18",
+    "CC": "gcc",
+    "CXX": "g++",
+    "DATABASE_URL": "postgresql+asyncpg://postgres@localhost:5432/test_db"
+   },
+   "regex": "python\\-tests \\(\\{\"version\":\\ \"0\\.8\\.1\"\\}, \\{\"major\":\\ 14,\\ \"minor\":\\ 13\\}\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "pgvector": {
+      "version": "0.8.1"
+     },
+     "pg": {
+      "major": 14,
+      "minor": 13
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eni-code/pgvectorscale/c5d83179a487255ad32fa18e3ed1ba740ae35ade/.github/workflows/python_tests.yml#L114",
+  "",
+  ""
+ ]
+}

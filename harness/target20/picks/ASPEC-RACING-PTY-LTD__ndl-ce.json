@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Check",
+   "postgres": "https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ndl-ce/790ea81b6fa623994c22b2320756a16530c7342d/.github/workflows/ci.yml#L34 step: docker run -d --name pg -e POSTGRES_USER=nodal -e POSTGRES_PASSWORD=nodal -e POSTGRES_DB=nodal -p 5432:5432 postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ndl-ce/790ea81b6fa623994c22b2320756a16530c7342d/.github/workflows/ci.yml#L67 step: node --test scripts/release-version.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ndl-ce/790ea81b6fa623994c22b2320756a16530c7342d/.github/workflows/ci.yml#L88 step `UI lint and types`: pnpm lint &",
+   "cmd": "node --test scripts/release-version.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/release-version.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "NODAL_TEST_PG": "postgresql://nodal:nodal@localhost:5432/nodal"
+   },
+   "regex": "Check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ndl-ce/790ea81b6fa623994c22b2320756a16530c7342d/.github/workflows/ci.yml#L67",
+  "",
+  ""
+ ]
+}

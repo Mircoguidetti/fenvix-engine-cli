@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/conn-castle/bite-planner/ce114d31f561e7c5772f8296c6601c22861e7326/.github/workflows/ci.yml#L35 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/conn-castle/bite-planner/ce114d31f561e7c5772f8296c6601c22861e7326/.github/workflows/ci.yml#L63 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/bite_planner"
+   },
+   "regex": "ci / backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/conn-castle/bite-planner/ce114d31f561e7c5772f8296c6601c22861e7326/backend/pyproject.toml#L71",
+  "https://raw.githubusercontent.com/conn-castle/bite-planner/ce114d31f561e7c5772f8296c6601c22861e7326/backend/pyproject.toml#L71",
+  ""
+ ]
+}

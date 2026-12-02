@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "Verify / Checks"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Checks",
+   "postgres": "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/.github/workflows/ci.yml#L33 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/.github/workflows/ci.yml#L66 step: bun test scripts/use-effect-audit.test.ts",
+     "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/package.json#L14 test: turbo run test",
+     "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun test scripts/use-effect-audit.test.ts",
+   "library": null,
+   "app_test": "test target: `bun test scripts/use-effect-audit.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/easyrender_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/easyrender_test",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "Verify / Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/apps/web/package.json#L12",
+  "https://raw.githubusercontent.com/easyrenderai/easyrender.ai/474cf32ce7b2104eae83f3c61501e701358d3eba/apps/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Examples"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "examples",
+   "name": "Examples",
+   "postgres": "https://raw.githubusercontent.com/atomic-agentic/atomic/b972520070ed4a6efeb5bbb0b459723e004b523d/.github/actions/rust-setup/action.yml#L91 step: docker run -d --name atomic-test-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/atomic-agentic/atomic/b972520070ed4a6efeb5bbb0b459723e004b523d/.github/workflows/ci.yml step: docker run --rm --network none -u \"$(id -u):$(id -g)\"    -e HOME=/tmp -e ATOMIC_BIN=/work/target/debug/atomic    -v \"${GITHUB_WORKSPACE}:/work\" -w /work    node"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --network none -u \"$(id -u):$(id -g)\"    -e HOME=/tmp -e ATOMIC_BIN=/work/target/debug/atomic    -v \"${GITHUB_WORKSPACE}:/work\" -w /work    node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66    node --test      examples/13-review-evidence/cli.test.mjs      examples/13-review-evidence/fixture-check.test.mjs      examples/13-review-evidence/score.test.mjs",
+   "library": null,
+   "app_test": "test target: `docker run --rm --network none -u \"$(id -u):$(id -g)\"    -e HOME=/tmp -e ATOMIC_BIN=/work/target/debug/atomic    -v \"${GITHUB_WORKSPACE}:/work\" -w /work    node` in .",
+   "step_env": {},
+   "env": {
+    "ATOMIC_BIN": "${{ github.workspace }}/target/debug/atomic"
+   },
+   "regex": "Examples",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/atomic-agentic/atomic/b972520070ed4a6efeb5bbb0b459723e004b523d/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

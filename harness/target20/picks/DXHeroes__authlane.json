@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Quality and tests",
+   "postgres": "https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/.github/workflows/ci.yml#L48 services.postgres.image postgres:16.10-alpine@sha256:029660641a0cfc575b14f336ba448fb8a75fd595d42e1fa316b9fb4378742297",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/.github/workflows/ci.yml#L93 step: pnpm test",
+     "https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/package.json#L56 test: turbo run test && pnpm test:repo && pnpm docs:examples",
+     "https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/package.json#L61 test:repo: vitest run scripts/benchmark-hot-read.test.ts scripts/biome-config.test.ts scripts/check-doc-links.test.ts scripts/coolify-compose-config.test.ts scripts/docs-d"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://authlane:authlane-ci-only@localhost:5432/authlane_test",
+    "SYSTEM_DATABASE_URL": "postgresql://authlane:authlane-ci-only@localhost:5432/authlane_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "AUTHLANE_DATA_KEK_RING": "ci-data:1111111111111111111111111111111111111111111111111111111111111111",
+    "AUTHLANE_LOOKUP_KEY_RING": "ci-lookup:2222222222222222222222222222222222222222222222222222222222222222",
+    "AUTHLANE_REDIS_KEY_RING": "ci-redis:3333333333333333333333333333333333333333333333333333333333333333",
+    "BETTER_AUTH_SECRETS": "1:ci-better-auth-secret-at-least-32-characters",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "CORS_ORIGIN": "http://localhost:5173",
+    "METRICS_BEARER_TOKEN": "ci-metrics-token-at-least-32-characters"
+   },
+   "regex": "Quality\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DXHeroes/authlane/69e6ad4f25183db61cb08f5a27ab7a80e31c05d6/package.json#L61",
+  "",
+  ""
+ ]
+}

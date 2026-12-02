@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ contract\\ \\(kysely\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL contract (${{ matrix.adapter }})",
+   "postgres": "https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/.github/workflows/ci.yml#L48 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/.github/workflows/ci.yml#L68 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/package.json#L18 test:postgres: turbo run test:postgres --filter=@eventyr-tech/better-auth-fipa",
+     "https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/packages/better-auth-fipa/package.json#L71 test:postgres: vitest run --config vitest.config.postgres.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "PostgreSQL\\ contract\\ \\(kysely\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "adapter": "kysely"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/packages/better-auth-fipa/vitest.config.postgres.ts#L8",
+  "https://raw.githubusercontent.com/eventyr-tech/better-auth-fipa/e756f8a1bfebfbbcabd2d8c43cd6ebc99326099c/packages/better-auth-fipa/vitest.config.postgres.ts#L8",
+  ""
+ ]
+}

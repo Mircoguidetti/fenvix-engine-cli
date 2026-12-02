@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "openclaw\\-config\\-smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "openclaw-config-smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/By-Way-of-MJ/nbhd-united/573e7a31767845f11876410ec0a4f176c91d8668/.github/workflows/ci-cd.yml#L132 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/By-Way-of-MJ/nbhd-united/573e7a31767845f11876410ec0a4f176c91d8668/.github/workflows/ci-cd.yml#L261 step: node --test runtime/openclaw/redact-stdout.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test runtime/openclaw/redact-stdout.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test runtime/openclaw/redact-stdout.test.mjs` in .",
+   "step_env": {
+    "NBHD_REDACT_STDOUT_DISABLE_AUTOINSTALL": "1"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.development",
+    "SECRET_KEY": "test-secret-key-not-for-production",
+    "DEBUG": "True",
+    "DATABASE_URL": "postgres://smoke_user:smoke_password@localhost:5432/smoke_db",
+    "ALLOWED_HOSTS": "*",
+    "MOONSHOT_API_KEY": "sk-smoke-test-dummy",
+    "NBHD_INTERNAL_API_KEY": "smoke-test-internal-key",
+    "OPENCLAW_ACTIVITY_STREAM_PLUGIN_ID": "nbhd-activity-stream",
+    "OPENCLAW_STREAM_PROGRESS_PLUGIN_ID": "nbhd-stream-progress",
+    "OPENCLAW_CRON_ENFORCEMENT_PLUGIN_ID": "nbhd-cron-enforcement",
+    "OPENCLAW_CRON_ENFORCEMENT_PLUGIN_PATH": "/opt/nbhd/plugins/nbhd-cron-enforcement",
+    "NBHD_REDACT_STDOUT_DISABLE_AUTOINSTALL": "1"
+   },
+   "regex": "openclaw\\-config\\-smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/By-Way-of-MJ/nbhd-united/573e7a31767845f11876410ec0a4f176c91d8668/.github/workflows/ci-cd.yml#L261",
+  "",
+  ""
+ ]
+}

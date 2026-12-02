@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "deploy"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Vintex-Ages/back-end/d6c70dbc994b8abe8a9cf3a2f0438708c700c36c/.github/workflows/ci.yml#L104 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vintex-Ages/back-end/d6c70dbc994b8abe8a9cf3a2f0438708c700c36c/.github/workflows/ci.yml#L198 step: pytest tests/ -v -m postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v -m postgres",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v -m postgres` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/vintex_test"
+   },
+   "regex": "Tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Vintex-Ages/back-end/d6c70dbc994b8abe8a9cf3a2f0438708c700c36c/.github/workflows/ci.yml#L198",
+  "https://raw.githubusercontent.com/Vintex-Ages/back-end/d6c70dbc994b8abe8a9cf3a2f0438708c700c36c/pytest.ini",
+  "config without -n"
+ ]
+}

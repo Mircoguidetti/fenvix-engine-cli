@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pdxhackerspace/member-zone/db364a5a343f1af7bbca3aae81e796b3a2a5bba7/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pdxhackerspace/member-zone/db364a5a343f1af7bbca3aae81e796b3a2a5bba7/.github/workflows/ci.yml#L82 step: yarn test:js",
+     "https://raw.githubusercontent.com/pdxhackerspace/member-zone/db364a5a343f1af7bbca3aae81e796b3a2a5bba7/package.json#L9 test:js: node --test \"test/javascript/**/*_test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:js",
+   "library": null,
+   "app_test": "test target: `yarn test:js` in .",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "AUTHENTIK_API_TOKEN": "ci-test-placeholder",
+    "DB_HOST": "localhost",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_PORT": "5432",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/pdxhackerspace/member-zone/db364a5a343f1af7bbca3aae81e796b3a2a5bba7/package.json#L9",
+  "",
+  ""
+ ]
+}

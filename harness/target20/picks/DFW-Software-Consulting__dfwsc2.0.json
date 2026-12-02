@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DFW-Software-Consulting/dfwsc2.0/09a776d05e57602a65c90dc23024050ba37ea839/.github/workflows/ci.yml#L72 services.db.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DFW-Software-Consulting/dfwsc2.0/09a776d05e57602a65c90dc23024050ba37ea839/.github/workflows/ci.yml#L114 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/DFW-Software-Consulting/dfwsc2.0/09a776d05e57602a65c90dc23024050ba37ea839/backend/package.json#L31 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/stripe_portal_test",
+    "STRIPE_SECRET_KEY": "sk_test_ci",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci",
+    "FRONTEND_ORIGIN": "http://localhost:5173",
+    "SMTP_HOST": "localhost",
+    "SMTP_PORT": "1025",
+    "SMTP_USER": "ci",
+    "SMTP_PASS": "ci",
+    "JWT_SECRET": "ci_jwt_secret_min_32_chars_xxxxxxxxx",
+    "NODE_ENV": "test",
+    "SMTP_FROM": "noreply@example.com"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/DFW-Software-Consulting/dfwsc2.0/09a776d05e57602a65c90dc23024050ba37ea839/backend/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/DFW-Software-Consulting/dfwsc2.0/09a776d05e57602a65c90dc23024050ba37ea839/backend/vitest.config.ts#L7",
+  ""
+ ]
+}

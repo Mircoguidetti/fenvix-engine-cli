@@ -1,0 +1,67 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/.github/workflows/test.yml#L25 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/.github/workflows/test.yml#L86 step: yarn test",
+     "https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/package.json#L23 test: yarn test-back && yarn test-front && yarn test-func",
+     "https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/package.json#L21 test-back: yarn back pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/.github/workflows/test.yml#L81 step `Run all tests`: yarn start-back-p &",
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "PGDATABASE": "wisselwerking",
+    "PGHOST": "localhost",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PGUSER": "wisselwerking_user",
+    "PGPASSWORD": "wisselwerking_pwd"
+   },
+   "env": {
+    "PGDATABASE": "wisselwerking",
+    "PGHOST": "localhost",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PGUSER": "wisselwerking_user",
+    "PGPASSWORD": "wisselwerking_pwd"
+   },
+   "regex": "build \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CentreForDigitalHumanities/wisselwerking/6e0ce41fd9b062120a6f4a16dbb867458aaaca10/package.json#L21",
+  "",
+  ""
+ ]
+}

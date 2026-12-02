@@ -1,0 +1,98 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Ensayo\\ de\\ restauraci\u00f3n",
+  "Integraci\u00f3n\\ contra\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "restauracion",
+   "name": "Ensayo de restauraci\u00f3n",
+   "postgres": "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/.github/workflows/ci.yml#L198 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/.github/workflows/ci.yml#L380 step: npx vitest run --config vitest.integration.config.ts tests/integration/s3-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.integration.config.ts tests/integration/s3-",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.integration.config.ts tests/integration/s3-` in .",
+   "step_env": {
+    "TEST_ADMIN_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_restore",
+    "MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_restore",
+    "BACKUP_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_restore",
+    "TEST_ADMIN_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Ensayo\\ de\\ restauraci\u00f3n",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "Integraci\u00f3n contra Postgres",
+   "postgres": "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/.github/workflows/ci.yml#L198 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/.github/workflows/ci.yml#L471 step: npm run test:integration -- --coverage",
+     "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/package.json#L23 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration -- --coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:integration -- --coverage` in .",
+   "step_env": {
+    "TEST_ADMIN_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_test",
+    "MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_test",
+    "SUPERUSER_URL": "postgresql://postgres:postgres@localhost:5432/mnemosine_test",
+    "TEST_ADMIN_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Integraci\u00f3n\\ contra\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/vitest.integration.config.ts#L17",
+  "https://raw.githubusercontent.com/sedecim-com/Accounting/49052c528da3bfd5e4abbc302196ffbed3c205e0/vitest.integration.config.ts#L17",
+  ""
+ ]
+}

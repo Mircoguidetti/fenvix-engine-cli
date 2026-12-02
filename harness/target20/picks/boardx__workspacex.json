@@ -1,0 +1,70 @@
+{
+ "workflow_file": "deep-agent-tests.yml",
+ "workflow_path": ".github/workflows/deep-agent-tests.yml",
+ "test_workflow_file": ".github/workflows/deep-agent-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L45 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L64 step: uv run --extra dev pytest tests -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --extra dev pytest tests -v",
+   "library": null,
+   "app_test": "test target: `uv run --extra dev pytest tests -v` in apps/deep-agent-service",
+   "step_env": {},
+   "env": {
+    "DEEP_AGENT_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/deep_agent_ci",
+    "GUIDED_RESEARCH_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/deep_agent_ci"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "harness-acceptance.yml",
+   ".github/workflows/backend-gates.yml"
+  ],
+  [
+   "harness-acceptance.yml",
+   ".github/workflows/cn-content-sync-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/.github/workflows/deep-agent-tests.yml#L64",
+  "https://raw.githubusercontent.com/boardx/workspacex/f2b6bd0692d43a8187166c44a74731d9bc58ee53/apps/deep-agent-service/pyproject.toml",
+  "config without -n"
+ ]
+}

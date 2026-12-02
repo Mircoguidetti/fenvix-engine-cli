@@ -1,0 +1,42 @@
+{
+ "repo": "tai42ai/tai42",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.backend }}, shard ${{ matrix.shard }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/tai42ai/tai42/49952d55f30706e83f17e99a8157088202c1d680/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(.*?,\\ shard\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "ui-e2e",
+   "name": "ui-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/tai42ai/tai42/49952d55f30706e83f17e99a8157088202c1d680/.github/workflows/ci.yml",
+   "regex": "ui\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-memory",
+   "name": "e2e-memory",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/tai42ai/tai42/49952d55f30706e83f17e99a8157088202c1d680/.github/workflows/ci.yml",
+   "regex": "e2e\\-memory( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

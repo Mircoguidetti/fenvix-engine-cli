@@ -1,0 +1,18 @@
+{
+ "repo": "Cozy-Cat-Org/subtle_ai",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "browser-matrix",
+   "name": "${{ matrix.project }}",
+   "file": ".github/workflows/full-browser-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/Cozy-Cat-Org/subtle_ai/34217978ac7315e67c71f51286a23fcaa7783bca/.github/workflows/full-browser-gate.yml",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 5
+  }
+ ]
+}

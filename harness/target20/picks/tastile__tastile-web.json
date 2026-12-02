@@ -1,0 +1,66 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "cli\\-auth\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cli-auth-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tastile/tastile-web/5212e995f2ad1ef36d84c51c989d3aea182786db/.github/workflows/quality.yml#L113 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tastile/tastile-web/5212e995f2ad1ef36d84c51c989d3aea182786db/.github/workflows/quality.yml#L136 step: bun test src/shared/auth/cli/grant-store.integration.test.ts",
+     "https://raw.githubusercontent.com/tastile/tastile-web/5212e995f2ad1ef36d84c51c989d3aea182786db/package.json#L39 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun test src/shared/auth/cli/grant-store.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `bun test src/shared/auth/cli/grant-store.integration.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "TASTILE_AUTH_DATABASE_URL": "postgres://test:test@localhost:5432/cli_auth_test",
+    "NEXT_PUBLIC_DAEMON_BASE_URL": "http://127.0.0.1:31400",
+    "TZ": "Asia/Tokyo"
+   },
+   "regex": "cli\\-auth\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pr-smoke.yml",
+   ".github/workflows/pr-smoke.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/tastile/tastile-web/5212e995f2ad1ef36d84c51c989d3aea182786db/package.json#L39",
+  "https://raw.githubusercontent.com/tastile/tastile-web/5212e995f2ad1ef36d84c51c989d3aea182786db/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

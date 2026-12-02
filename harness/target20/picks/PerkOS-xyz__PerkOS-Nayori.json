@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Frontend\\ legacy\\ v5/v4\\ compatibility"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "app",
+   "name": "${{ matrix.checkName }}",
+   "postgres": "https://raw.githubusercontent.com/PerkOS-xyz/PerkOS-Nayori/7c0aa93a3bed797d258978638e5cca9accef236d/.github/workflows/ci.yml#L88 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PerkOS-xyz/PerkOS-Nayori/7c0aa93a3bed797d258978638e5cca9accef236d/.github/workflows/ci.yml#L29 step: npm test",
+     "https://raw.githubusercontent.com/PerkOS-xyz/PerkOS-Nayori/7c0aa93a3bed797d258978638e5cca9accef236d/App/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in App",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:5432/nayori",
+    "NEXT_PUBLIC_CONTRACT_PROFILE": "current-v6-v5",
+    "NEXT_PUBLIC_STX_COMMERCE_CONTRACT": "agentic-commerce-v6",
+    "NEXT_PUBLIC_SBTC_COMMERCE_CONTRACT": "sbtc-commerce-v5"
+   },
+   "env": {
+    "NEXT_PUBLIC_RELEASE_CHANNEL": "${{ matrix.channel }}",
+    "NEXT_PUBLIC_SITE_URL": "${{ matrix.site }}",
+    "NEXT_PUBLIC_STACKS_NETWORK": "${{ matrix.network }}",
+    "NEXT_PUBLIC_CONTRACT_ADDRESS": "${{ matrix.deployer }}",
+    "NEXT_PUBLIC_CONTRACT_PROFILE": "current-v6-v5",
+    "NEXT_PUBLIC_STX_COMMERCE_CONTRACT": "agentic-commerce-v6",
+    "NEXT_PUBLIC_SBTC_COMMERCE_CONTRACT": "sbtc-commerce-v5",
+    "NEXT_PUBLIC_REPUTATION_CONTRACT": "reputation-registry-v3",
+    "NEXT_PUBLIC_NAYORI_EVALUATOR_ADDRESS": "${{ matrix.evaluator }}",
+    "NEXT_PUBLIC_NAYORI_MANAGED_EVALUATOR_ENABLED": "${{ matrix.managedEvaluator }}",
+    "NEXT_PUBLIC_NAYORI_APPEAL_AUTHORITY_ADDRESS": "${{ matrix.authority }}",
+    "NEXT_PUBLIC_NAYORI_API_ORIGIN": "${{ matrix.apiOrigin }}",
+    "NEXT_PUBLIC_NAYORI_FACILITATOR_ORIGIN": "${{ matrix.facilitatorOrigin }}",
+    "NEXT_PUBLIC_NAYORI_OAUTH_ORIGIN": "${{ matrix.oauthOrigin }}",
+    "TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:5432/nayori"
+   },
+   "regex": "Frontend\\ legacy\\ v5/v4\\ compatibility",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "checkName": "Frontend legacy v5/v4 compatibility",
+     "channel": "qa",
+     "site": "https://qa.nayori.ai",
+     "network": "testnet",
+     "deployer": "ST16EWRC01S1SFWGBP63MW47VY8P3AYFA8VGEBGE5",
+     "profile": "legacy-v5-v4-read",
+     "stx": "agentic-commerce-v5",
+     "sbtc": "sbtc-commerce-v4",
+     "evaluator": "STBTXHXFXFGMNPXST7A6XQ1WNGC0V6TB6CDDQZB4",
+     "managedEvaluator": "true",
+     "authority": "ST256E5DAXM7RDFZ76ECCTPTBYHRXXJQ29H16DN69",
+     "apiOrigin": "https://api.qa.nayori.ai",
+     "facilitatorOrigin": "https://facilitator.qa.nayori.ai",
+     "oauthOrigin": "https://oauth.qa.nayori.ai"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PerkOS-xyz/PerkOS-Nayori/7c0aa93a3bed797d258978638e5cca9accef236d/App/package.json#L15",
+  "https://raw.githubusercontent.com/PerkOS-xyz/PerkOS-Nayori/7c0aa93a3bed797d258978638e5cca9accef236d/App/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

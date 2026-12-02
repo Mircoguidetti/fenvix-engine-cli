@@ -1,0 +1,53 @@
+{
+ "workflow_file": "nightly-build.yml",
+ "workflow_path": ".github/workflows/nightly-build.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "nightly",
+ "test_job_names": [
+  "nightly / server\\-suite \\(.+?\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "server-suite",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pureidlelabs/IncidentCompanion/f03305508c3c018430b1c76cbb8ae3f60490b202/.github/workflows/ci.yml#L339 services.postgres.image postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pureidlelabs/IncidentCompanion/f03305508c3c018430b1c76cbb8ae3f60490b202/.github/workflows/ci.yml#L412 step: npx vitest run --pool=threads --shard=\"$SHARD/2\" --reporter=default    --reporter=json --outputFile.json=\"../reports/server-$SHARD.json\" 2>&1 | tee ../suite.log"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --pool=threads --shard=\"$SHARD/2\" --reporter=default    --reporter=json --outputFile.json=\"../reports/server-$SHARD.json\" 2>&1 | tee ../suite.log",
+   "library": null,
+   "app_test": "test target: `npx vitest run --pool=threads --shard=\"$SHARD/2\" --reporter=default    --reporter=json --outputFile.json=\"../reports/server-$SHARD.json\" 2>&1 | tee ../suite.log` in .",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "nightly / server\\-suite \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/pureidlelabs/IncidentCompanion/f03305508c3c018430b1c76cbb8ae3f60490b202/.github/workflows/ci.yml#L412",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "almyty-inc/almyty",
+ "jobs": [
+  {
+   "job_id": "e2e-journey",
+   "name": "E2E core journey (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/almyty-inc/almyty/f95286440421c1cd71815007c040c949fe548f16/.github/workflows/ci.yml",
+   "regex": "E2E\\ core\\ journey\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

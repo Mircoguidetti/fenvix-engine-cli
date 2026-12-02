@@ -1,0 +1,63 @@
+{
+ "workflow_file": "synth-ci.yml",
+ "workflow_path": ".github/workflows/synth-ci.yml",
+ "test_workflow_file": ".github/workflows/synth-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "enrollment\\-journey"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "enrollment-journey",
+   "name": "enrollment-journey",
+   "postgres": "https://raw.githubusercontent.com/CosmaNeura/CosmaBot/d599ad18238a8b33e8175dd7b72b18f248635f66/.github/workflows/synth-ci.yml#L71 services.postgres.image postgres:16.9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CosmaNeura/CosmaBot/d599ad18238a8b33e8175dd7b72b18f248635f66/.github/workflows/synth-ci.yml#L447 step: uv run pytest tests/enrollment -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CosmaNeura/CosmaBot/d599ad18238a8b33e8175dd7b72b18f248635f66/.github/workflows/synth-ci.yml#L478 step `Browser journey against actual synthetic HTTP API`: uv run python -m cosmas_os.enrollment.synthetic --port 8041 > \"$RUNNER_TEMP/enrollment-api.log\" 2>&1 &",
+   "cmd": "uv run pytest tests/enrollment -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/enrollment -q` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://enrollment_test:synthetic_test_only@127.0.0.1:54329/runtime_synthetic",
+    "ENROLLMENT_TEST_DATABASE_URL": "postgresql+psycopg://enrollment_test:synthetic_test_only@127.0.0.1:54329/enrollment_synthetic",
+    "ENROLLMENT_RUNTIME_TEST_DATABASE_URL": "postgresql+psycopg://enrollment_test:synthetic_test_only@127.0.0.1:54329/enrollment_runtime_synthetic",
+    "COSMAS_ENROLLMENT_LAB_URL": "http://127.0.0.1:8041",
+    "ENROLLMENT_FOUNDATION_POSTGRES_BIN": "/usr/lib/postgresql/16/bin",
+    "ENROLLMENT_WORKSPACE_LOCAL_REHEARSAL": "1"
+   },
+   "regex": "enrollment\\-journey",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CosmaNeura/CosmaBot/d599ad18238a8b33e8175dd7b72b18f248635f66/.github/workflows/synth-ci.yml#L447",
+  "https://raw.githubusercontent.com/CosmaNeura/CosmaBot/d599ad18238a8b33e8175dd7b72b18f248635f66/pyproject.toml",
+  "config without -n"
+ ]
+}

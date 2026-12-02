@@ -1,0 +1,58 @@
+{
+ "workflow_file": "data-gate.yml",
+ "workflow_path": ".github/workflows/data-gate.yml",
+ "test_workflow_file": ".github/workflows/data-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "component"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "component",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Collite/ttr-hartland/1fba5ff8e45deabbc7e6edb631282b2406420c3e/.github/workflows/data-gate.yml#L52 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Collite/ttr-hartland/1fba5ff8e45deabbc7e6edb631282b2406420c3e/.github/workflows/data-gate.yml#L74 step: uv run pytest -m component"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m component",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m component` in .",
+   "step_env": {},
+   "env": {
+    "HARTLAND_TEST_PG": "postgresql://postgres:hartland@localhost:5432/postgres"
+   },
+   "regex": "component",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Collite/ttr-hartland/1fba5ff8e45deabbc7e6edb631282b2406420c3e/.github/workflows/data-gate.yml#L74",
+  "https://raw.githubusercontent.com/Collite/ttr-hartland/1fba5ff8e45deabbc7e6edb631282b2406420c3e/pyproject.toml",
+  "config without -n"
+ ]
+}

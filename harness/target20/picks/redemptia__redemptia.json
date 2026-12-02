@@ -1,0 +1,67 @@
+{
+ "workflow_file": "build.yaml",
+ "workflow_path": ".github/workflows/build.yaml",
+ "test_workflow_file": ".github/workflows/build.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build",
+   "postgres": "https://raw.githubusercontent.com/redemptia/redemptia/c0b0824422f1e202cbf43eae4fcbf0e0c63ca29b/.github/workflows/build.yaml#L44 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/redemptia/redemptia/c0b0824422f1e202cbf43eae4fcbf0e0c63ca29b/.github/workflows/build.yaml#L155 step: pnpm test:scripts",
+     "https://raw.githubusercontent.com/redemptia/redemptia/c0b0824422f1e202cbf43eae4fcbf0e0c63ca29b/package.json#L33 test:scripts: node --test 'scripts/*.test.mjs' 'packages/lib/scripts/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:scripts",
+   "library": null,
+   "app_test": "test target: `pnpm test:scripts` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/redemptia_test",
+    "TZ": "America/Los_Angeles",
+    "TYPESAFE_API_KEY": "stub",
+    "SCRAPE_TARGETS": "stub:stub",
+    "ONBOARDING_LLM_TARGET": "stub:stub",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/migrations_test",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before || github.sha }}"
+   },
+   "regex": "Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/redemptia/redemptia/c0b0824422f1e202cbf43eae4fcbf0e0c63ca29b/package.json#L33",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "test (postgres)",
+   "postgres": "https://raw.githubusercontent.com/AGA-Studio/Member-Web/3ccdd8376299ee3fcab9d5f96b5a3f22f1bb0adc/.github/workflows/ci.yml#L99 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AGA-Studio/Member-Web/3ccdd8376299ee3fcab9d5f96b5a3f22f1bb0adc/.github/workflows/ci.yml#L78 step: uv run pytest -q -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -ra",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -ra` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://memberplus:memberplus@localhost:5432/memberplus_test",
+    "TEST_DATABASE_URL": "postgresql+psycopg://memberplus:memberplus@localhost:5432/memberplus_test",
+    "SECRET_KEY": "test-only-secret-key",
+    "MIGRATE_URL": "postgresql+psycopg://memberplus:memberplus@localhost:5432/memberplus_migrate"
+   },
+   "regex": "test\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AGA-Studio/Member-Web/3ccdd8376299ee3fcab9d5f96b5a3f22f1bb0adc/.github/workflows/ci.yml#L78",
+  "https://raw.githubusercontent.com/AGA-Studio/Member-Web/3ccdd8376299ee3fcab9d5f96b5a3f22f1bb0adc/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "bake-hapi-image.yml",
+ "workflow_path": ".github/workflows/bake-hapi-image.yml",
+ "test_workflow_file": ".github/workflows/bake-hapi-image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ baked\\ image\\ correctness"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-bake",
+   "name": "Verify baked image correctness",
+   "postgres": "https://raw.githubusercontent.com/Bellese/Lenny/16cbe8000e6b2c425fc7ec2251433b00559e8f58/.github/workflows/bake-hapi-image.yml#L261 compose step: docker compose -f docker-compose.test.yml -f docker-compose.prebaked.yml up (postgres image in docker-compose.test.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bellese/Lenny/16cbe8000e6b2c425fc7ec2251433b00559e8f58/.github/workflows/bake-hapi-image.yml step: python3 -m pytest    tests/integration/test_connectathon_measures.py    -m integration -v --tb=short --durations=20    2>&1 | tee /tmp/verify-output.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python3 -m pytest    tests/integration/test_connectathon_measures.py    -m integration -v --tb=short --durations=20    2>&1 | tee /tmp/verify-output.txt",
+   "library": null,
+   "app_test": "test target: `python3 -m pytest    tests/integration/test_connectathon_measures.py    -m integration -v --tb=short --durations=20    2>&1 | tee /tmp/verify-output.txt` in backend",
+   "step_env": {},
+   "env": {
+    "STRICT_STU6": "1",
+    "PYTHON_VERSION": "3.10"
+   },
+   "regex": "Verify\\ baked\\ image\\ correctness",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Bellese/Lenny/16cbe8000e6b2c425fc7ec2251433b00559e8f58/.github/workflows/bake-hapi-image.yml",
+  "https://raw.githubusercontent.com/Bellese/Lenny/16cbe8000e6b2c425fc7ec2251433b00559e8f58/backend/pytest.ini",
+  "config without -n"
+ ]
+}

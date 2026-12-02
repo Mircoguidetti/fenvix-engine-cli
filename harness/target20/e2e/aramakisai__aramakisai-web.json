@@ -1,0 +1,30 @@
+{
+ "repo": "aramakisai/aramakisai-web",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "local-fixture-e2e",
+   "name": "e2e (local fixture)",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/.github/workflows/frontend-ci.yml",
+   "regex": "e2e\\ \\(local\\ fixture\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e (staging preview)",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/aramakisai/aramakisai-web/9929825c15fcc4e8dfe0e80340d3cbf1aa486382/.github/workflows/frontend-ci.yml",
+   "regex": "e2e\\ \\(staging\\ preview\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

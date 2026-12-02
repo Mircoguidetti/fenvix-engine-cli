@@ -1,0 +1,63 @@
+{
+ "workflow_file": "fable5-scale-v2.yml",
+ "workflow_path": ".github/workflows/fable5-scale-v2.yml",
+ "test_workflow_file": ".github/workflows/fable5-scale-v2.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "domain\\-gate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "domain-gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/empire1-cloud/Serio/19af9fc27ec635279e74f6713dd3e69979632e9a/.github/workflows/fable5-scale-v2.yml#L23 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/empire1-cloud/Serio/19af9fc27ec635279e74f6713dd3e69979632e9a/.github/workflows/fable5-scale-v2.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/empire1-cloud/Serio/19af9fc27ec635279e74f6713dd3e69979632e9a/scale-v2/package.json#L10 test: node --test --test-concurrency=1 test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in scale-v2",
+   "step_env": {},
+   "env": {
+    "DATABASE_ADMIN_URL": "postgresql://fable5:fable5-ci-password@127.0.0.1:5432/fable5",
+    "DATABASE_URL": "postgresql://fable5_app:fable5-app-ci-password@127.0.0.1:5432/fable5",
+    "APP_DB_PASSWORD": "fable5-app-ci-password",
+    "BOOTSTRAP_TENANT_NAME": "FABLE-5 CI",
+    "BOOTSTRAP_ADMIN_EMAIL": "admin-ci@empire1.invalid",
+    "BOOTSTRAP_ADMIN_PASSWORD": "CI-only-password-113!",
+    "SESSION_SECRET": "CI-only-session-secret-that-is-more-than-32-bytes",
+    "NODE_ENV": "test"
+   },
+   "regex": "domain\\-gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/empire1-cloud/Serio/19af9fc27ec635279e74f6713dd3e69979632e9a/scale-v2/package.json#L10",
+  "",
+  ""
+ ]
+}

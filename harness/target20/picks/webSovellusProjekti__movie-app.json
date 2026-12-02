@@ -1,0 +1,66 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/webSovellusProjekti/movie-app/8106d031b403f7e45ebff620f534a2c9bb9ebe4e/.github/workflows/tests.yml#L15 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/webSovellusProjekti/movie-app/8106d031b403f7e45ebff620f534a2c9bb9ebe4e/.github/workflows/tests.yml#L56 step: npm test",
+     "https://raw.githubusercontent.com/webSovellusProjekti/movie-app/8106d031b403f7e45ebff620f534a2c9bb9ebe4e/server/package.json#L7 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "movieapp",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "root",
+    "DB_SSL": "false",
+    "SESSION_SECRET": "ci-test-secret",
+    "PGPASSWORD": "root"
+   },
+   "regex": "api\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/webSovellusProjekti/movie-app/8106d031b403f7e45ebff620f534a2c9bb9ebe4e/server/package.json#L7",
+  "https://raw.githubusercontent.com/webSovellusProjekti/movie-app/8106d031b403f7e45ebff620f534a2c9bb9ebe4e/server/vitest.config.js",
+  "config without a serial key"
+ ]
+}

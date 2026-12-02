@@ -1,0 +1,60 @@
+{
+ "workflow_file": "run-unit-tests.yml",
+ "workflow_path": ".github/workflows/run-unit-tests.yml",
+ "test_workflow_file": ".github/workflows/run-unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run_tests",
+   "name": "Run unit tests",
+   "postgres": "https://raw.githubusercontent.com/dbca-wa/geocoder/f66341d4f8d45624ff59bb0f2dfe342b897e2e7a/.github/workflows/run-unit-tests.yml#L22 services.postgres.image postgis/postgis:16-3.5-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dbca-wa/geocoder/f66341d4f8d45624ff59bb0f2dfe342b897e2e7a/.github/workflows/run-unit-tests.yml#L57 step: uv run pytest --dburl $DATABASE_URL"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --dburl $DATABASE_URL",
+   "library": null,
+   "app_test": "test target: `uv run pytest --dburl $DATABASE_URL` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Run\\ unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/dbca-wa/geocoder/f66341d4f8d45624ff59bb0f2dfe342b897e2e7a/.github/workflows/run-unit-tests.yml#L57",
+  "",
+  ""
+ ]
+}

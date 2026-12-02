@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ /\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend / Tests",
+   "postgres": "https://raw.githubusercontent.com/Clavis-Rallye/Clavis/2be1424d11d33063e555a98d456682a5d9e3ec0d/.github/workflows/ci.yml#L172 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Clavis-Rallye/Clavis/2be1424d11d33063e555a98d456682a5d9e3ec0d/.github/workflows/ci.yml#L268 step: uv run --extra dev pytest --tb=short -n 2 --dist loadfile"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --extra dev pytest --tb=short -n 2 --dist loadfile",
+   "library": null,
+   "app_test": "test target: `uv run --extra dev pytest --tb=short -n 2 --dist loadfile` in src/backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://clavis:clavis@localhost:${{ job.services.postgres.ports['5432'] }}/clavis_test",
+    "JWT_SECRET_KEY": "test-secret-key-at-least-32-characters-long-for-ci",
+    "HMAC_AUDIT_KEY": "test-hmac-key-for-audit-chain-integrity",
+    "S3_ACCESS_KEY": "GK000000000000000000000000",
+    "S3_SECRET_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "S3_BUCKET": "clavis-test",
+    "S3_SECURE": "False",
+    "SESSION_TIMEOUT_MINUTES": "60",
+    "PASSWORD_MIN_LENGTH": "8",
+    "PASSWORD_CRITERIA_COUNT": "3",
+    "MAX_LOGIN_ATTEMPTS": "5",
+    "LOCKOUT_DURATION_MINUTES": "15",
+    "WEBAUTHN_RP_ID": "localhost",
+    "WEBAUTHN_RP_NAME": "Clavis Test",
+    "WEBAUTHN_ORIGIN": "http://localhost:3000",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "LOG_DIR": "/tmp/clavis-logs",
+    "AUDIT_LOG_RETENTION_DAYS": "365",
+    "APP_LOG_RETENTION_DAYS": "90",
+    "ERROR_LOG_RETENTION_DAYS": "90",
+    "TESTCONTAINERS_RYUK_DISABLED": "True"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://clavis:clavis@localhost:${{ job.services.postgres.ports['5432'] }}/clavis_test",
+    "JWT_SECRET_KEY": "test-secret-key-at-least-32-characters-long-for-ci",
+    "HMAC_AUDIT_KEY": "test-hmac-key-for-audit-chain-integrity",
+    "S3_ACCESS_KEY": "GK000000000000000000000000",
+    "S3_SECRET_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "S3_BUCKET": "clavis-test",
+    "S3_SECURE": "False",
+    "SESSION_TIMEOUT_MINUTES": "60",
+    "PASSWORD_MIN_LENGTH": "8",
+    "PASSWORD_CRITERIA_COUNT": "3",
+    "MAX_LOGIN_ATTEMPTS": "5",
+    "LOCKOUT_DURATION_MINUTES": "15",
+    "WEBAUTHN_RP_ID": "localhost",
+    "WEBAUTHN_RP_NAME": "Clavis Test",
+    "WEBAUTHN_ORIGIN": "http://localhost:3000",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "LOG_DIR": "/tmp/clavis-logs",
+    "AUDIT_LOG_RETENTION_DAYS": "365",
+    "APP_LOG_RETENTION_DAYS": "90",
+    "ERROR_LOG_RETENTION_DAYS": "90",
+    "TESTCONTAINERS_RYUK_DISABLED": "True"
+   },
+   "regex": "Backend\\ /\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 2 https://raw.githubusercontent.com/Clavis-Rallye/Clavis/2be1424d11d33063e555a98d456682a5d9e3ec0d/.github/workflows/ci.yml#L268",
+  "",
+  ""
+ ]
+}

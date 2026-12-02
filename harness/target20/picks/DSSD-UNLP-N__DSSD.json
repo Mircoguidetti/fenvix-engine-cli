@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Nacional\\ \\(Postgres,\\ arranque\\ y\\ verificador\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "nacional-despliegue",
+   "name": "API Nacional (Postgres, arranque y verificador)",
+   "postgres": "https://raw.githubusercontent.com/DSSD-UNLP-N/DSSD/ab1b140c95fcbc633ff392d9e11dd6c230055143/.github/workflows/ci.yml#L74 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DSSD-UNLP-N/DSSD/ab1b140c95fcbc633ff392d9e11dd6c230055143/.github/workflows/ci.yml#L102 step: python -m pytest -q tests/test_concurrencia_adjudicacion.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/DSSD-UNLP-N/DSSD/ab1b140c95fcbc633ff392d9e11dd6c230055143/.github/workflows/ci.yml#L118 step `Migraciones, seed y arranque (igual que scripts/start.sh)`: nohup python -m uvicorn app.main:app --port 8002 > ../uvicorn.log 2>&1 &",
+   "cmd": "python -m pytest -q tests/test_concurrencia_adjudicacion.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q tests/test_concurrencia_adjudicacion.py` in nacional",
+   "step_env": {
+    "POSTGRES_TEST_DATABASE_URL": "postgresql+psycopg://nacional:nacional@localhost:5432/nacional_tests"
+   },
+   "env": {
+    "JWT_SECRET": "ci-secreto-jwt-largo-solo-para-la-prueba",
+    "BONITA_SERVICE_PASSWORD": "ci-clave-bonita",
+    "APP_SERVICE_PASSWORD": "ci-clave-app",
+    "POSTGRES_TEST_DATABASE_URL": "postgresql+psycopg://nacional:nacional@localhost:5432/nacional_tests",
+    "DATABASE_URL": "postgresql://nacional:nacional@localhost:5432/nacional"
+   },
+   "regex": "API\\ Nacional\\ \\(Postgres,\\ arranque\\ y\\ verificador\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DSSD-UNLP-N/DSSD/ab1b140c95fcbc633ff392d9e11dd6c230055143/.github/workflows/ci.yml#L102",
+  "https://raw.githubusercontent.com/DSSD-UNLP-N/DSSD/ab1b140c95fcbc633ff392d9e11dd6c230055143/nacional/pytest.ini",
+  "config without -n"
+ ]
+}

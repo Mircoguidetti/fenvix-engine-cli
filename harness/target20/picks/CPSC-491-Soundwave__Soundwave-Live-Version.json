@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-test",
+   "name": "Database Tests",
+   "postgres": "https://raw.githubusercontent.com/CPSC-491-Soundwave/Soundwave-Live-Version/496154af8ea70c38189cfe4d867e88fed87369ad/.github/workflows/ci.yml#L383 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CPSC-491-Soundwave/Soundwave-Live-Version/496154af8ea70c38189cfe4d867e88fed87369ad/.github/workflows/ci.yml#L438 step: npm run test:integrity",
+     "https://raw.githubusercontent.com/CPSC-491-Soundwave/Soundwave-Live-Version/496154af8ea70c38189cfe4d867e88fed87369ad/database/package.json#L14 test:integrity: node --env-file=.env.test --test test/catalog-integrity.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integrity",
+   "library": null,
+   "app_test": "test target: `npm run test:integrity` in database",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "soundwave_app",
+    "PGPASSWORD": "soundwave_ci_only_password",
+    "PGDATABASE": "soundwave_ayu_forward_test"
+   },
+   "regex": "Database\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CPSC-491-Soundwave/Soundwave-Live-Version/496154af8ea70c38189cfe4d867e88fed87369ad/database/package.json#L14",
+  "",
+  ""
+ ]
+}

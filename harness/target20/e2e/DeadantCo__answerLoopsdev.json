@@ -1,0 +1,18 @@
+{
+ "repo": "DeadantCo/answerLoopsdev",
+ "jobs": [
+  {
+   "job_id": "test-e2e",
+   "name": "Test e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/DeadantCo/answerLoopsdev/ec0cc094b35d51b37e2ae28ff9cd6da7fcf026ef/playwright.config.ts",
+   "regex": "Test\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

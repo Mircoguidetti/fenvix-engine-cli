@@ -1,0 +1,62 @@
+{
+ "workflow_file": "main-build-artifacts.yml",
+ "workflow_path": ".github/workflows/main-build-artifacts.yml",
+ "test_workflow_file": ".github/workflows/main-validation.yml",
+ "caller_job": "main-validation",
+ "test_job_names": [
+  "Main\\ Test\\ /\\ Frontend\\ /\\ Security / Main\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "main-backend-test",
+   "name": "Main Test",
+   "postgres": "https://raw.githubusercontent.com/Coglatate/Coglatas/5231da4626402ca1d241397ae82baa1b00c3078d/.github/workflows/main-validation.yml#L17 services.postgres.image postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Coglatate/Coglatas/5231da4626402ca1d241397ae82baa1b00c3078d/.github/workflows/main-validation.yml#L139 step: node --test scripts/security/sec-arch-runtime-options.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/security/sec-arch-runtime-options.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/security/sec-arch-runtime-options.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "ASPNETCORE_ENVIRONMENT": "Test",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_MULTILEVEL_LOOKUP": "0",
+    "DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE": "1",
+    "COGLATAS_TEST_USE_MIGRATED_TEMPLATE": "true",
+    "ConnectionStrings__DefaultConnection": "Host=localhost;Port=5432;Database=coglatas_ci;Username=coglatas_ci;Password=coglatas_ci_password",
+    "POSTGRES_TEST_CONNECTION_STRING": "Host=localhost;Port=5432;Database=coglatas_ci;Username=coglatas_ci;Password=coglatas_ci_password",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "SEC_ARCH_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "Main\\ Test\\ /\\ Frontend\\ /\\ Security / Main\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Coglatate/Coglatas/5231da4626402ca1d241397ae82baa1b00c3078d/.github/workflows/main-validation.yml#L139",
+  "",
+  ""
+ ]
+}

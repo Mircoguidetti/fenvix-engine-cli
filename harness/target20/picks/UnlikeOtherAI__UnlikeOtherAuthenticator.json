@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": "API tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/UnlikeOtherAI/UnlikeOtherAuthenticator/9566327b2e41e4d7ffd561dc0e01bca7b165737e/.github/workflows/ci.yml#L44 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UnlikeOtherAI/UnlikeOtherAuthenticator/9566327b2e41e4d7ffd561dc0e01bca7b165737e/.github/workflows/ci.yml#L98 step: pnpm --filter @uoa/api exec vitest run --exclude 'tests/integration/**'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @uoa/api exec vitest run --exclude 'tests/integration/**'",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @uoa/api exec vitest run --exclude 'tests/integration/**'` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "BILLING_FUNDING_DATABASE_TESTS": "true"
+   },
+   "regex": "API\\ tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/UnlikeOtherAI/UnlikeOtherAuthenticator/9566327b2e41e4d7ffd561dc0e01bca7b165737e/.github/workflows/ci.yml#L98",
+  "",
+  ""
+ ]
+}

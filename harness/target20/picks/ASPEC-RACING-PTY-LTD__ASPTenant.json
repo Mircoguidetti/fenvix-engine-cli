@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ASPTenant/a760933fed13fd179bb7156a01c594a01312efc7/.github/workflows/ci.yml#L30 services.postgres.image postgres:17.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ASPTenant/a760933fed13fd179bb7156a01c594a01312efc7/.github/workflows/ci.yml#L56 step: pnpm --filter @aspectenant/api exec vitest run --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @aspectenant/api exec vitest run --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @aspectenant/api exec vitest run --no-file-parallelism` in .",
+   "step_env": {
+    "ASPECTENANT_TEST_DATABASE_URL": "postgres://aspectenant_app:aspectenant@127.0.0.1:5432/aspec_test",
+    "ASPECTENANT_TEST_DATABASE_URL_2": "postgres://aspectenant_app:aspectenant@127.0.0.1:5432/aspec_test2",
+    "ASPECTENANT_TEST_ALL_POSTGRES": "1"
+   },
+   "env": {
+    "ADMIN_URL": "postgres://aspec:aspec@127.0.0.1:5432/aspec",
+    "ASPECTENANT_TEST_DATABASE_URL": "postgres://aspectenant_app:aspectenant@127.0.0.1:5432/aspec_test",
+    "ASPECTENANT_TEST_DATABASE_URL_2": "postgres://aspectenant_app:aspectenant@127.0.0.1:5432/aspec_test2",
+    "ASPECTENANT_TEST_ALL_POSTGRES": "1"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/ASPEC-RACING-PTY-LTD/ASPTenant/a760933fed13fd179bb7156a01c594a01312efc7/.github/workflows/ci.yml#L56",
+  "",
+  ""
+ ]
+}

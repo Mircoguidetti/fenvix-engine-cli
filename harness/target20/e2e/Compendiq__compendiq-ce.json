@@ -1,0 +1,18 @@
+{
+ "repo": "Compendiq/compendiq-ce",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E",
+   "file": ".github/workflows/pr-check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: process.env.CI || ciSuite ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Compendiq/compendiq-ce/29f659675fed78b4e5c4a5aff03916ba8ef511d0/playwright.config.ts",
+   "regex": "Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

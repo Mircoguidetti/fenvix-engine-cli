@@ -1,0 +1,55 @@
+{
+ "workflow_file": "release-cloudflare.yml",
+ "workflow_path": ".github/workflows/release-cloudflare.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / check"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CUNY-AI-Lab/asset-and-systems-mapping/790aacd1e6392948928337da1bc4d1f7b05b63ea/.github/workflows/ci.yml#L19 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CUNY-AI-Lab/asset-and-systems-mapping/790aacd1e6392948928337da1bc4d1f7b05b63ea/.github/workflows/ci.yml#L46 step: pnpm test",
+     "https://raw.githubusercontent.com/CUNY-AI-Lab/asset-and-systems-mapping/790aacd1e6392948928337da1bc4d1f7b05b63ea/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql://cail_test:cail_test@127.0.0.1:5432/cail_systems_test",
+    "SYSTEMS_MAPPING_BROWSER_ACCEPTANCE": "1"
+   },
+   "env": {
+    "NODE_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "TEST_POSTGRES_URL": "postgresql://cail_test:cail_test@127.0.0.1:5432/cail_systems_test",
+    "SYSTEMS_MAPPING_BROWSER_ACCEPTANCE": "1"
+   },
+   "regex": "checks / check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CUNY-AI-Lab/asset-and-systems-mapping/790aacd1e6392948928337da1bc4d1f7b05b63ea/package.json#L19",
+  "https://raw.githubusercontent.com/CUNY-AI-Lab/asset-and-systems-mapping/790aacd1e6392948928337da1bc4d1f7b05b63ea/vite.config.js",
+  "config without a serial key"
+ ]
+}

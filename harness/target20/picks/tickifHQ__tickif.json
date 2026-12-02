@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck\\ /\\ lint\\ /\\ test\\ /\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "typecheck / lint / test / build",
+   "postgres": "https://raw.githubusercontent.com/tickifHQ/tickif/6898d1805755ef7a130ee0259e04388b78310843/.github/workflows/ci.yml#L133 services.postgres.image postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tickifHQ/tickif/6898d1805755ef7a130ee0259e04388b78310843/.github/workflows/ci.yml#L232 step: node --test infra/production/release-config.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test infra/production/release-config.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test infra/production/release-config.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "NODE_ENV": "test",
+    "BETTER_AUTH_SECRET": "ci-dummy-secret-0123456789",
+    "BETTER_AUTH_URL": "http://localhost:3001",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "tickif",
+    "POSTGRES_PASSWORD": "tickif",
+    "POSTGRES_DB": "tickif",
+    "DATABASE_URL_TEST": "postgresql://tickif:tickif@localhost:5432/tickif_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "TYPESENSE_HOST": "http://localhost:8108",
+    "TYPESENSE_API_KEY": "ci-typesense-api-key",
+    "TYPESENSE_SEARCH_API_KEY": "ci-typesense-api-key",
+    "TYPESENSE_COLLECTION_PREFIX": "tickif_ci",
+    "R2_ENDPOINT": "http://localhost:9000",
+    "R2_ACCESS_KEY_ID": "minioadmin",
+    "R2_SECRET_ACCESS_KEY": "minioadmin",
+    "R2_BUCKET": "test-bucket",
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "TELEMETRY_ENABLED": "false",
+    "TELEMETRY_BROWSER_INGEST_ENABLED": "false",
+    "TELEMETRY_QUEUE_METRICS_ENABLED": "false",
+    "NEXT_PUBLIC_TELEMETRY_ENABLED": "false",
+    "NEXT_PUBLIC_APP_VERSION": "${{ github.sha }}"
+   },
+   "regex": "typecheck\\ /\\ lint\\ /\\ test\\ /\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/tickifHQ/tickif/6898d1805755ef7a130ee0259e04388b78310843/.github/workflows/ci.yml#L232",
+  "",
+  ""
+ ]
+}

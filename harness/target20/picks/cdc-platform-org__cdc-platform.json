@@ -1,0 +1,72 @@
+{
+ "workflow_file": "qa-nightly.yml",
+ "workflow_path": ".github/workflows/qa-nightly.yml",
+ "test_workflow_file": ".github/workflows/qa-nightly.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/.github/workflows/qa-nightly.yml#L90 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/.github/workflows/qa-nightly.yml#L138 step: pnpm test",
+     "https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/Backend/package.json#L19 test: jest"
+    ]
+   },
+   "key_env": [
+    "AZURE_OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in Backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://qa:qa@localhost:5432/cdc_platform_qa_unit",
+    "TEST_DATABASE_URL": "postgresql://qa:qa@localhost:5432/cdc_platform_qa_unit",
+    "JWT_SECRET": "qa-nightly-ci-only-secret-not-used-anywhere-real",
+    "PORT": "4000",
+    "CRON_SECRET": "qa-nightly-ci-only-secret",
+    "AZURE_STORAGE_ACCOUNT_URL": "https://qa-ci-unused.blob.core.windows.net",
+    "AZURE_STORAGE_CONTAINER_NAME": "qa-ci-unused",
+    "AZURE_OPENAI_API_KEY": "dummy-key-for-tests",
+    "AZURE_OPENAI_ENDPOINT": "https://qa-ci-unused.openai.azure.com",
+    "AZURE_OPENAI_DEPLOYMENT_NAME": "qa-ci-unused"
+   },
+   "regex": "unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/Backend/jest.config.js#L16",
+  "https://raw.githubusercontent.com/cdc-platform-org/cdc-platform/6edd5f2c9eac8bcb879c0971d1bc04597bdda9ff/Backend/jest.config.js#L16",
+  ""
+ ]
+}

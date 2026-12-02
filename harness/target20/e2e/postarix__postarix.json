@@ -1,0 +1,18 @@
+{
+ "repo": "postarix/postarix",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Admin panel end-to-end (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/postarix/postarix/1bbed556b51f4d4e2f3e13d243c64c2d9a85de10/.github/workflows/ci.yml",
+   "regex": "Admin\\ panel\\ end\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

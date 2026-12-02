@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "fmt\\ \u00b7\\ clippy\\ \u00b7\\ test\\ \\(real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "fmt \u00b7 clippy \u00b7 test (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/timepointai/clockchain/f913bc772a21cf5d7d1a837738f2e6ebe7b947d9/.github/workflows/ci.yml#L28 services.postgres.image public.ecr.aws/docker/library/postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/timepointai/clockchain/f913bc772a21cf5d7d1a837738f2e6ebe7b947d9/.github/workflows/ci.yml#L84 step: node --test web/explorer/test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test web/explorer/test/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test web/explorer/test/*.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "fmt\\ \u00b7\\ clippy\\ \u00b7\\ test\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/timepointai/clockchain/f913bc772a21cf5d7d1a837738f2e6ebe7b947d9/.github/workflows/ci.yml#L84",
+  "",
+  ""
+ ]
+}

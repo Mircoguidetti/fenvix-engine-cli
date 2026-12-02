@@ -1,0 +1,49 @@
+{
+ "workflow_file": "benchmark.yml",
+ "workflow_path": ".github/workflows/benchmark.yml",
+ "test_workflow_file": ".github/workflows/benchmark.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ performance\\ benchmark\\ tests \\(large\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "benchmark",
+   "name": "Run performance benchmark tests",
+   "postgres": "https://raw.githubusercontent.com/amagovpt/hydra-pt/b7f7aa0819eb9827d01156d51cc836db9bc5f639/.github/workflows/benchmark.yml#L33 services.postgres.image postgres:15.13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amagovpt/hydra-pt/b7f7aa0819eb9827d01156d51cc836db9bc5f639/.github/workflows/benchmark.yml#L88 step: poetry run pytest tests/test_analysis/test_analysis_csv.py::test_analyse_csv_big_file -v -s --durations=0"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest tests/test_analysis/test_analysis_csv.py::test_analyse_csv_big_file -v -s --durations=0",
+   "library": null,
+   "app_test": "test target: `poetry run pytest tests/test_analysis/test_analysis_csv.py::test_analyse_csv_big_file -v -s --durations=0` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ performance\\ benchmark\\ tests \\(large\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "resource-class": "large"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/amagovpt/hydra-pt/b7f7aa0819eb9827d01156d51cc836db9bc5f639/.github/workflows/benchmark.yml#L88",
+  "https://raw.githubusercontent.com/amagovpt/hydra-pt/b7f7aa0819eb9827d01156d51cc836db9bc5f639/pyproject.toml",
+  "config without -n"
+ ]
+}

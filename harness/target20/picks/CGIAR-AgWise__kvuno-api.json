@@ -1,0 +1,63 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ \\(lint,\\ audit,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python (lint, audit, tests)",
+   "postgres": "https://raw.githubusercontent.com/CGIAR-AgWise/kvuno-api/c2a49cd27cd62ca278e98abfdcf120a351155fd0/.github/workflows/pr-checks.yml#L67 services.postgis.image postgis/postgis:17-3.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CGIAR-AgWise/kvuno-api/c2a49cd27cd62ca278e98abfdcf120a351155fd0/.github/workflows/pr-checks.yml#L113 step: poetry run pytest -q --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -q --tb=short",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -q --tb=short` in .",
+   "step_env": {},
+   "env": {
+    "DB_URL": "postgresql://kvuno:kvuno@localhost:5432/kvuno",
+    "DB_DRIVER": "sqlite",
+    "DB_NAME": ":memory:"
+   },
+   "regex": "Python\\ \\(lint,\\ audit,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CGIAR-AgWise/kvuno-api/c2a49cd27cd62ca278e98abfdcf120a351155fd0/.github/workflows/pr-checks.yml#L113",
+  "https://raw.githubusercontent.com/CGIAR-AgWise/kvuno-api/c2a49cd27cd62ca278e98abfdcf120a351155fd0/pyproject.toml",
+  "config without -n"
+ ]
+}

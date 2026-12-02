@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify",
+   "postgres": "https://raw.githubusercontent.com/Splidly/splidly/68374fbb05551f8fd3a6f9bfbd75dd37b790abae/.github/workflows/ci.yml#L23 services.postgres.image postgres:17.12-alpine3.24",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Splidly/splidly/68374fbb05551f8fd3a6f9bfbd75dd37b790abae/.github/workflows/ci.yml#L56 step: node --test ops/validate-publication.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test ops/validate-publication.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test ops/validate-publication.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:splidly-test@127.0.0.1:5432/splidly_test"
+   },
+   "regex": "Verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Splidly/splidly/68374fbb05551f8fd3a6f9bfbd75dd37b790abae/.github/workflows/ci.yml#L56",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres_trust",
+  "postgres_permit_concurrency"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres_trust",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/.github/workflows/ci.yml#L335 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/.github/workflows/ci.yml#L63 step: pip install pytest pytest-asyncio anyio httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio anyio httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio anyio httpx` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/trust_ci",
+    "STATE_BACKEND": "postgres",
+    "ENVIRONMENT": "test",
+    "REQUIRE_POSTGRES_TESTS": "1",
+    "TEST_RLS_POSTGRES_ADMIN_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "REQUIRE_TENANT_RLS_POSTGRES_TESTS": "1",
+    "TENANT_RLS_MODE": "enforce",
+    "TEST_POSTGRES_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/trust_ci",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1",
+    "REQUIRE_POSTGRES_CONCURRENCY_TESTS": "1"
+   },
+   "regex": "postgres_trust",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres_permit_concurrency",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/.github/workflows/ci.yml#L526 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/.github/workflows/ci.yml#L63 step: pip install pytest pytest-asyncio"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/agent_middleware_permit_test",
+    "STATE_BACKEND": "postgres",
+    "ENVIRONMENT": "test",
+    "RUN_MCP_MULTIPROCESS_TESTS": "1",
+    "MCP_STRESS_DB_ISOLATED": "1",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1",
+    "REQUIRE_POSTGRES_CONCURRENCY_TESTS": "1"
+   },
+   "regex": "postgres_permit_concurrency",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/.github/workflows/ci.yml#L63",
+  "https://raw.githubusercontent.com/agentmiddleware/agent-middleware-api/1f622a09f10cb677a3d3373e8c5186e299e63b12/pyproject.toml",
+  "config without -n"
+ ]
+}

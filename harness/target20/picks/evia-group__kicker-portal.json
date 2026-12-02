@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/evia-group/kicker-portal/344fec0247fa7378f467074184f278b77f035b56/.github/workflows/ci.yml#L32 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/evia-group/kicker-portal/344fec0247fa7378f467074184f278b77f035b56/.github/workflows/ci.yml#L20 step: npm test",
+     "https://raw.githubusercontent.com/evia-group/kicker-portal/344fec0247fa7378f467074184f278b77f035b56/api/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://kicker:kicker-ci@localhost:5432/kicker"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/evia-group/kicker-portal/344fec0247fa7378f467074184f278b77f035b56/api/package.json#L16",
+  "https://raw.githubusercontent.com/evia-group/kicker-portal/344fec0247fa7378f467074184f278b77f035b56/api/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify-quality",
+ "test_job_names": [
+  "Full\\ CI\\ on\\ release\\ commit / Backend\\ Tests\\ \\&\\ PostgreSQL\\ Integration"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "backend-lint-and-test",
+   "name": "Backend Tests & PostgreSQL Integration",
+   "postgres": "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml#L103 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml#L448 step: pytest -v tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v tests/",
+   "library": null,
+   "app_test": "test target: `pytest -v tests/` in .",
+   "step_env": {
+    "EMAIL_PROVIDER": "smtp",
+    "TEST_DATABASE_URL": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "DATABASE_URL": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "DATABASE_URL_SYNC": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "SESSION_SECRET_KEY": "default-dev-session-secret-key-at-least-64-characters-long-safe-for-dev-only",
+    "FEATURE_TOTP_ENABLED": "true",
+    "FEATURE_PASSKEY_ENABLED": "true",
+    "FEATURE_RECOVERY_CODES_ENABLED": "true",
+    "REQUIRE_ADMIN_MFA": "true",
+    "REQUIRE_VERIFIED_EMAIL": "false",
+    "TOTP_ENCRYPTION_KEY": "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=",
+    "JWT_PRIVATE_KEY_PEM": ""
+   },
+   "env": {
+    "DATABASE_URL_SYNC": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "DATABASE_URL": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "SESSION_SECRET_KEY": "default-dev-session-secret-key-at-least-64-characters-long-safe-for-dev-only",
+    "TEST_DATABASE_URL": "postgresql+psycopg://sso_user:sso_test_password@localhost:5432/alxprgs_sso_test",
+    "EMAIL_PROVIDER": "smtp",
+    "FEATURE_TOTP_ENABLED": "true",
+    "FEATURE_PASSKEY_ENABLED": "true",
+    "FEATURE_RECOVERY_CODES_ENABLED": "true",
+    "REQUIRE_ADMIN_MFA": "true",
+    "REQUIRE_VERIFIED_EMAIL": "true",
+    "TOTP_ENCRYPTION_KEY": "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=",
+    "JWT_PRIVATE_KEY_PEM": ""
+   },
+   "regex": "Full\\ CI\\ on\\ release\\ commit / Backend\\ Tests\\ \\&\\ PostgreSQL\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/.github/workflows/ci.yml#L448",
+  "https://raw.githubusercontent.com/alxprgstech/sso/2c0cf890b073b40f3fb5fc3374a4456f0fe87f64/pytest.ini",
+  "config without -n"
+ ]
+}

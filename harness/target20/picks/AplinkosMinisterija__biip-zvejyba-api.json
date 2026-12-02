@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ node\\ application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate node application",
+   "postgres": "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zvejyba-api/7050bda5193b58603fbbfd626cbb90684f6ec28f/.github/workflows/ci.yml#L16 services.postgres.image postgis/postgis:14-master",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zvejyba-api/7050bda5193b58603fbbfd626cbb90684f6ec28f/.github/workflows/ci.yml#L56 step: yarn test",
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zvejyba-api/7050bda5193b58603fbbfd626cbb90684f6ec28f/package.json#L13 test: export DB_CONNECTION=${DB_CONNECTION:-postgresql://postgres:postgres@localhost:5644/zvejyba} && yarn run db:migrate && jest --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "DB_CONNECTION": "postgresql://postgres:postgres@localhost:5644/zvejyba",
+    "REDIS_CONNECTION": "redis://localhost:5691"
+   },
+   "env": {
+    "DB_CONNECTION": "postgresql://postgres:postgres@localhost:5644/zvejyba",
+    "REDIS_CONNECTION": "redis://localhost:5691"
+   },
+   "regex": "Validate\\ node\\ application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/AplinkosMinisterija/biip-zvejyba-api/7050bda5193b58603fbbfd626cbb90684f6ec28f/package.json#L13",
+  "",
+  ""
+ ]
+}

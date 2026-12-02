@@ -1,0 +1,81 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres\\ \\(event\\-log\\ PostgreSQL\\ backend\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "test-postgres (event-log PostgreSQL backend)",
+   "postgres": "https://raw.githubusercontent.com/Ballast-Research/mnemodrome/75dc2672606b465e5ede597d40ce711c073e18ee/.github/workflows/ci.yml#L73 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ballast-Research/mnemodrome/75dc2672606b465e5ede597d40ce711c073e18ee/.github/workflows/ci.yml#L117 step: uv run pytest -m postgres tests/integration/test_event_log_postgres.py -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m postgres tests/integration/test_event_log_postgres.py -v --tb=short",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m postgres tests/integration/test_event_log_postgres.py -v --tb=short` in .",
+   "step_env": {
+    "EVENT_LOG_POSTGRES_DSN": "postgresql://event_log_user:testpass@localhost:5432/event_logs",
+    "NEO4J_URI": "bolt://localhost:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "test",
+    "MNEMODROME_FACTS_PATH": "/tmp/mnemodrome/facts",
+    "MNEMODROME_LEARNINGS_PATH": "/tmp/mnemodrome/learnings",
+    "MNEMODROME_SESSIONS_PATH": "/tmp/mnemodrome/sessions",
+    "MNEMODROME_GRAPHS_PATH": "/tmp/mnemodrome/graphs",
+    "MNEMODROME_UPDATES_PATH": "/tmp/mnemodrome/updates",
+    "MNEMODROME_PROCEDURES_PATH": "/tmp/mnemodrome/procedures"
+   },
+   "env": {
+    "PGPASSWORD": "testpass",
+    "EVENT_LOG_POSTGRES_DSN": "postgresql://event_log_user:testpass@localhost:5432/event_logs",
+    "NEO4J_URI": "bolt://localhost:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "test",
+    "MNEMODROME_FACTS_PATH": "/tmp/mnemodrome/facts",
+    "MNEMODROME_LEARNINGS_PATH": "/tmp/mnemodrome/learnings",
+    "MNEMODROME_SESSIONS_PATH": "/tmp/mnemodrome/sessions",
+    "MNEMODROME_GRAPHS_PATH": "/tmp/mnemodrome/graphs",
+    "MNEMODROME_UPDATES_PATH": "/tmp/mnemodrome/updates",
+    "MNEMODROME_PROCEDURES_PATH": "/tmp/mnemodrome/procedures"
+   },
+   "regex": "test\\-postgres\\ \\(event\\-log\\ PostgreSQL\\ backend\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ballast-Research/mnemodrome/75dc2672606b465e5ede597d40ce711c073e18ee/.github/workflows/ci.yml#L117",
+  "https://raw.githubusercontent.com/Ballast-Research/mnemodrome/75dc2672606b465e5ede597d40ce711c073e18ee/pytest.ini",
+  "config without -n"
+ ]
+}

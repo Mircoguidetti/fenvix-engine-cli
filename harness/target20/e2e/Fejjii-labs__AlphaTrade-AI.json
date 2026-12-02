@@ -1,0 +1,18 @@
+{
+ "repo": "Fejjii-labs/AlphaTrade-AI",
+ "jobs": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "e2e-smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "frontend/playwright.config.ts workers: process.env.PLAYWRIGHT_SKIP_WEBSERVER ? undefined : 1",
+   "evidence": "https://raw.githubusercontent.com/Fejjii-labs/AlphaTrade-AI/1ade807758406b6cfbdc753434f13da712d7e990/frontend/playwright.config.ts",
+   "regex": "e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

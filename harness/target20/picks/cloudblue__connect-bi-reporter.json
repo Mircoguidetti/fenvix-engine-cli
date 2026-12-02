@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests \\(3\\.10, bi_reporter, 1q2w3e\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/cloudblue/connect-bi-reporter/aa78c6516cbf40f28b1d8b879533c980eaaf279b/.github/workflows/test.yml#L24 services.db.image postgres:11.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cloudblue/connect-bi-reporter/aa78c6516cbf40f28b1d8b879533c980eaaf279b/.github/workflows/test.yml#L54 step: DATABASE_URL=postgresql+psycopg2://postgres:${{ matrix.database-password }}@localhost:5432/${{ matrix.database-name }} pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "DATABASE_URL=postgresql+psycopg2://postgres:${{ matrix.database-password }}@localhost:5432/${{ matrix.database-name }} pytest",
+   "library": null,
+   "app_test": "test target: `DATABASE_URL=postgresql+psycopg2://postgres:${{ matrix.database-password }}@localhost:5432/${{ matrix.database-name }} pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Backend\\ tests \\(3\\.10, bi_reporter, 1q2w3e\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10",
+     "database-name": "bi_reporter",
+     "database-password": "1q2w3e"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cloudblue/connect-bi-reporter/aa78c6516cbf40f28b1d8b879533c980eaaf279b/.github/workflows/test.yml#L54",
+  "https://raw.githubusercontent.com/cloudblue/connect-bi-reporter/aa78c6516cbf40f28b1d8b879533c980eaaf279b/pyproject.toml",
+  "config without -n"
+ ]
+}

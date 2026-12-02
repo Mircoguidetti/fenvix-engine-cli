@@ -1,0 +1,60 @@
+{
+ "workflow_file": "fly-deploy.yml",
+ "workflow_path": ".github/workflows/fly-deploy.yml",
+ "test_workflow_file": ".github/workflows/fly-deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pre\\-deploy\\ validation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pre-deploy-gate",
+   "name": "Pre-deploy validation",
+   "postgres": "https://raw.githubusercontent.com/Bali-Zero/Rakyat/7636f5a962be824161468c9ea8f9f720c1b4cf29/.github/workflows/fly-deploy.yml#L36 services.postgres.image ghcr.io/bali-zero/ci-mirror/postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bali-Zero/Rakyat/7636f5a962be824161468c9ea8f9f720c1b4cf29/.github/workflows/fly-deploy.yml#L81 step: pip install pytest pytest-asyncio pytest-mock ruff -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio pytest-mock ruff -q",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio pytest-mock ruff -q` in apps/backend-rag",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/nuzantara_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "PYTHONPATH": "."
+   },
+   "regex": "Pre\\-deploy\\ validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Bali-Zero/Rakyat/7636f5a962be824161468c9ea8f9f720c1b4cf29/.github/workflows/fly-deploy.yml#L81",
+  "https://raw.githubusercontent.com/Bali-Zero/Rakyat/7636f5a962be824161468c9ea8f9f720c1b4cf29/apps/backend-rag/pytest.ini",
+  "config without -n"
+ ]
+}

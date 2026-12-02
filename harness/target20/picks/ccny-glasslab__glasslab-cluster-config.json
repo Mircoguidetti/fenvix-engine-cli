@@ -1,0 +1,93 @@
+{
+ "workflow_file": "service-images.yml",
+ "workflow_path": ".github/workflows/service-images.yml",
+ "test_workflow_file": ".github/workflows/ci-python.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / research\\-orchestrator\\ PostgreSQL\\ store\\ contract",
+  "validate / research\\-orchestrator\\ dense\\ retrieval\\ \\(pgvector\\ present\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-store-contract",
+   "name": "research-orchestrator PostgreSQL store contract",
+   "postgres": "https://raw.githubusercontent.com/ccny-glasslab/glasslab-cluster-config/8998632b33f792913acef856883155d3dc38791c/.github/workflows/ci-python.yml#L148 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ccny-glasslab/glasslab-cluster-config/8998632b33f792913acef856883155d3dc38791c/.github/workflows/ci-python.yml#L179 step: pytest tests/test_store_contract.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_store_contract.py -q",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_store_contract.py -q` in services/research-orchestrator",
+   "step_env": {
+    "PYTHONPATH": ".",
+    "GLASSLAB_TEST_POSTGRES_DSN": "postgresql://glasslab:glasslab@127.0.0.1:5432/orchestrator_contract"
+   },
+   "env": {
+    "PYTHONPATH": ".",
+    "GLASSLAB_TEST_POSTGRES_DSN": "postgresql://glasslab:glasslab@127.0.0.1:5432/orchestrator_contract"
+   },
+   "regex": "validate / research\\-orchestrator\\ PostgreSQL\\ store\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "research-orchestrator-dense-pgvector",
+   "name": "research-orchestrator dense retrieval (pgvector present)",
+   "postgres": "https://raw.githubusercontent.com/ccny-glasslab/glasslab-cluster-config/8998632b33f792913acef856883155d3dc38791c/.github/workflows/ci-python.yml#L205 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ccny-glasslab/glasslab-cluster-config/8998632b33f792913acef856883155d3dc38791c/.github/workflows/ci-python.yml#L229 step: pip install -r services/research-orchestrator/requirements.txt pytest httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install -r services/research-orchestrator/requirements.txt pytest httpx",
+   "library": null,
+   "app_test": "test target: `pip install -r services/research-orchestrator/requirements.txt pytest httpx` in .",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": ".",
+    "CORPUS_RAG_PG_DSN": "postgresql://glasslab:glasslab@127.0.0.1:5432/orchestrator_dense",
+    "GLASSLAB_TEST_POSTGRES_DSN": "postgresql://glasslab:glasslab@127.0.0.1:5432/orchestrator_dense"
+   },
+   "regex": "validate / research\\-orchestrator\\ dense\\ retrieval\\ \\(pgvector\\ present\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr-gate.yml",
+   ".github/workflows/ci-python.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ccny-glasslab/glasslab-cluster-config/8998632b33f792913acef856883155d3dc38791c/.github/workflows/ci-python.yml#L179",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "rev-python-tests.yml",
+ "workflow_path": ".github/workflows/rev-python-tests.yml",
+ "test_workflow_file": ".github/workflows/rev-python-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-regressions"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-regressions",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Revluma-Organization/Revluma/c96dfb60480c79356eabf38bec1685b651a1bc12/.github/workflows/rev-python-tests.yml#L26 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Revluma-Organization/Revluma/c96dfb60480c79356eabf38bec1685b651a1bc12/.github/workflows/rev-python-tests.yml#L55 step: python -m pip install -r requirements.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install -r requirements.txt pytest",
+   "library": null,
+   "app_test": "test target: `python -m pip install -r requirements.txt pytest` in python",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://placeholder:placeholder@localhost:5432/placeholder",
+    "TASK198_DATABASE_URL": "postgresql+psycopg2://revluma:revluma_ci_local_only@localhost:5432/revluma_test"
+   },
+   "regex": "python\\-regressions",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release-candidate-verification.yml",
+   ".github/workflows/release-candidate-verification.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Revluma-Organization/Revluma/c96dfb60480c79356eabf38bec1685b651a1bc12/.github/workflows/rev-python-tests.yml#L55",
+  "",
+  ""
+ ]
+}

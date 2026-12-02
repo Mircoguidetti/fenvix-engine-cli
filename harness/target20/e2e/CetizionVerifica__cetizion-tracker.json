@@ -1,0 +1,18 @@
+{
+ "repo": "CetizionVerifica/cetizion-tracker",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser tests (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/CetizionVerifica/cetizion-tracker/5834fc676e092f150aa1aaa82179b8a0cf4243a6/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

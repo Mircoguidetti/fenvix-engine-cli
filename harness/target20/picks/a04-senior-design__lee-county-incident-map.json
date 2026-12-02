@@ -1,0 +1,66 @@
+{
+ "workflow_file": "backend-api-ci.yml",
+ "workflow_path": ".github/workflows/backend-api-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-api-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/a04-senior-design/lee-county-incident-map/4e041d2748116b148804031de3d9813109ed8f6c/.github/workflows/backend-api-ci.yml#L28 services.postgres.image postgis/postgis:18-3.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/a04-senior-design/lee-county-incident-map/4e041d2748116b148804031de3d9813109ed8f6c/.github/workflows/backend-api-ci.yml#L71 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend/api",
+   "step_env": {},
+   "env": {
+    "ALEMBIC_DATABASE_URL": "postgresql://leecad:leecad-ci-only@localhost:5432/leecad",
+    "TEST_DATABASE_URL": "postgresql://leecad:leecad-ci-only@localhost:5432/leecad",
+    "JWT_SECRET": "ci-only-secret-at-least-32-bytes-long",
+    "COOKIE_SECURE": "false"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "backend-pipeline-ci.yml",
+   ".github/workflows/backend-pipeline-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/a04-senior-design/lee-county-incident-map/4e041d2748116b148804031de3d9813109ed8f6c/.github/workflows/backend-api-ci.yml#L71",
+  "https://raw.githubusercontent.com/a04-senior-design/lee-county-incident-map/4e041d2748116b148804031de3d9813109ed8f6c/backend/api/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/agenticapps-eu/fbc-platform/7df729f8992702b092125c6ea1d41cde507f1cce/.github/workflows/ci.yml#L188 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agenticapps-eu/fbc-platform/7df729f8992702b092125c6ea1d41cde507f1cce/.github/workflows/ci.yml step: SUPABASE_ANON_KEY=\"$ANON_KEY\"  SUPABASE_SERVICE_KEY=\"$SERVICE_ROLE_KEY\"    pnpm test:integration",
+     "https://raw.githubusercontent.com/agenticapps-eu/fbc-platform/7df729f8992702b092125c6ea1d41cde507f1cce/package.json#L33 test:integration: FBC_INTEGRATION=1 vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "SUPABASE_ANON_KEY=\"$ANON_KEY\"  SUPABASE_SERVICE_KEY=\"$SERVICE_ROLE_KEY\"    pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `SUPABASE_ANON_KEY=\"$ANON_KEY\"  SUPABASE_SERVICE_KEY=\"$SERVICE_ROLE_KEY\"    pnpm test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/agenticapps-eu/fbc-platform/7df729f8992702b092125c6ea1d41cde507f1cce/package.json#L33",
+  "https://raw.githubusercontent.com/agenticapps-eu/fbc-platform/7df729f8992702b092125c6ea1d41cde507f1cce/vite.config.ts",
+  "config without a serial key"
+ ]
+}

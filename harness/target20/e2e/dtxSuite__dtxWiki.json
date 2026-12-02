@@ -1,0 +1,18 @@
+{
+ "repo": "dtxSuite/dtxWiki",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (${{ matrix.name }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/dtxSuite/dtxWiki/95fa4145be06ad0d800b2b8ec94f995e74fd26f8/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

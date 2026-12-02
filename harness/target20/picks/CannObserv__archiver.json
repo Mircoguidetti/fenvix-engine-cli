@@ -1,0 +1,94 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "browser"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/.github/workflows/ci.yml#L285 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/.github/workflows/ci.yml#L345 step: uv run pytest -v -m \"not integration\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v -m \"not integration\"",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v -m \"not integration\"` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/archiver_test",
+    "UV_INDEX_CO_PYPI_USERNAME": "oauth2accesstoken",
+    "UV_INDEX_CO_PYPI_PASSWORD": "${{ steps.auth.outputs.access_token }}",
+    "ARCHIVER_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/archiver_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "browser",
+   "name": "browser",
+   "postgres": "https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/.github/workflows/ci.yml#L285 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/.github/workflows/ci.yml#L420 step: uv run --group browser pytest tests/browser -m browser -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --group browser pytest tests/browser -m browser -v",
+   "library": null,
+   "app_test": "test target: `uv run --group browser pytest tests/browser -m browser -v` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/archiver_test",
+    "UV_INDEX_CO_PYPI_USERNAME": "oauth2accesstoken",
+    "UV_INDEX_CO_PYPI_PASSWORD": "${{ steps.auth.outputs.access_token }}"
+   },
+   "regex": "browser",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/.github/workflows/ci.yml#L345",
+  "https://raw.githubusercontent.com/CannObserv/archiver/2ed678f38c648425bb5ceec4fb05bb4e638ef755/pyproject.toml",
+  "config without -n"
+ ]
+}

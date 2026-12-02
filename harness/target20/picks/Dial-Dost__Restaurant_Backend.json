@@ -1,0 +1,59 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Dial-Dost/Restaurant_Backend/26eaa7826d35fa3fa586e0c8d87dffaac4d5a6a4/.github/workflows/ci.yml#L75 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Dial-Dost/Restaurant_Backend/26eaa7826d35fa3fa586e0c8d87dffaac4d5a6a4/.github/workflows/ci.yml#L170 step: npm run test:money",
+     "https://raw.githubusercontent.com/Dial-Dost/Restaurant_Backend/26eaa7826d35fa3fa586e0c8d87dffaac4d5a6a4/package.json#L32 test:money: jest test/money --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:money",
+   "library": null,
+   "app_test": "test target: `npm run test:money` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/restaurant",
+    "SUPABASE_DIRECT_URL": "postgres://postgres:postgres@localhost:5432/restaurant",
+    "MIGRATION_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/restaurant",
+    "REDIS_URL": "redis://localhost:6379",
+    "QR_SIGNING_SECRET": "ci-test-secret",
+    "ALLOW_DEV_QR_SECRET": "true"
+   },
+   "regex": "CI / backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Dial-Dost/Restaurant_Backend/26eaa7826d35fa3fa586e0c8d87dffaac4d5a6a4/package.json#L32",
+  "",
+  ""
+ ]
+}

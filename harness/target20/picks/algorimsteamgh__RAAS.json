@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy-aws.yml",
+ "workflow_path": ".github/workflows/deploy-aws.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Backend\\ tests\\ \\(PostgreSQL\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend tests (PostgreSQL 16)",
+   "postgres": "https://raw.githubusercontent.com/algorimsteamgh/RAAS/2f655136f6eab573d60437a3932e42164a6f67d2/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/algorimsteamgh/RAAS/2f655136f6eab573d60437a3932e42164a6f67d2/.github/workflows/ci.yml#L41 step: python -m pytest backend/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest backend/tests -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest backend/tests -q` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://raas:raas@localhost:5432/raas_test"
+   },
+   "regex": "ci / Backend\\ tests\\ \\(PostgreSQL\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/algorimsteamgh/RAAS/2f655136f6eab573d60437a3932e42164a6f67d2/.github/workflows/ci.yml#L41",
+  "",
+  ""
+ ]
+}

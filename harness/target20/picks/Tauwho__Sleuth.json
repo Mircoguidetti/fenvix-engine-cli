@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Tauwho/Sleuth/a64c78ad9208cfcc86e2c0de205d2b48a52e0823/.github/workflows/ci.yml#L137 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tauwho/Sleuth/a64c78ad9208cfcc86e2c0de205d2b48a52e0823/.github/workflows/ci.yml step: pnpm exec vitest run packages/db/src/supabase apps/web/app/api/_lib/api.supabase.test.ts apps/worker/src/pg-queue.test.ts apps/worker/src/supabase-handler.db.te"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run packages/db/src/supabase apps/web/app/api/_lib/api.supabase.test.ts apps/worker/src/pg-queue.test.ts apps/worker/src/supabase-handler.db.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run packages/db/src/supabase apps/web/app/api/_lib/api.supabase.test.ts apps/worker/src/pg-queue.test.ts apps/worker/src/supabase-handler.db.te` in .",
+   "step_env": {
+    "SLEUTH_REQUIRE_DB": "1",
+    "CHANGE_IMPACT_RUNS": "50"
+   },
+   "env": {
+    "SLEUTH_REQUIRE_DB": "1",
+    "CHANGE_IMPACT_RUNS": "50"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Tauwho/Sleuth/a64c78ad9208cfcc86e2c0de205d2b48a52e0823/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Tauwho/Sleuth/a64c78ad9208cfcc86e2c0de205d2b48a52e0823/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

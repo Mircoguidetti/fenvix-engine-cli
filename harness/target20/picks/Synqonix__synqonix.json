@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/.github/workflows/ci.yml#L14 services.postgres.image postgres:17.9",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/.github/workflows/ci.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/api/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://synqonix:synqonix@localhost:5432/synqonix",
+    "E2E_REDIS_URL": "redis://localhost:6379",
+    "E2E_DEV_REMAIL_URL": "http://localhost:6245",
+    "RESEND_API_KEY": "re_dev"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/api/package.json#L18",
+  "https://raw.githubusercontent.com/Synqonix/synqonix/fe806f71afb35f6dbfe479e9adf2a47a226da980/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

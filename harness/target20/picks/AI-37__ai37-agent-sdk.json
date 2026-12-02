@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci\\-green"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci-green",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AI-37/ai37-agent-sdk/8b4b1282f9b313e544e18cf5ae29173f231ea386/.github/workflows/ci.yml#L44 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AI-37/ai37-agent-sdk/8b4b1282f9b313e544e18cf5ae29173f231ea386/.github/workflows/ci.yml#L81 step: npm test",
+     "https://raw.githubusercontent.com/AI-37/ai37-agent-sdk/8b4b1282f9b313e544e18cf5ae29173f231ea386/packages/ts-docx/package.json#L34 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in packages/ts-docx",
+   "step_env": {},
+   "env": {
+    "AI37_NPM_TOKEN": "${{ secrets.AI37_NPM_TOKEN }}",
+    "TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/a2a",
+    "REQUIRE_TEST_DATABASE": "1",
+    "POETRY_HOME": "${{ runner.temp }}/poetry",
+    "POETRY_VERSION": "2.3.2",
+    "POETRY_HTTP_BASIC_AI37_USERNAME": "ci-read",
+    "POETRY_HTTP_BASIC_AI37_PASSWORD": "${{ secrets.AI37_PYPI_TOKEN }}"
+   },
+   "regex": "ci\\-green",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AI-37/ai37-agent-sdk/8b4b1282f9b313e544e18cf5ae29173f231ea386/packages/ts-docx/package.json#L34",
+  "",
+  ""
+ ]
+}

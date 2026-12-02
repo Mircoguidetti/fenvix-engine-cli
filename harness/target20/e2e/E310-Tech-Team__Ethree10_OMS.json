@@ -1,0 +1,18 @@
+{
+ "repo": "E310-Tech-Team/Ethree10_OMS",
+ "jobs": [
+  {
+   "job_id": "test-e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "ethree10/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/E310-Tech-Team/Ethree10_OMS/37cb508b8b293015cc2efb474adc7537ddd10229/ethree10/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

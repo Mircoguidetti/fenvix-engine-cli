@@ -1,0 +1,110 @@
+{
+ "workflow_file": "ci-tests.yml",
+ "workflow_path": ".github/workflows/ci-tests.yml",
+ "test_workflow_file": ".github/workflows/ci-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pg \\(.+?\\)",
+  "restricted"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/.github/workflows/ci-tests.yml#L121 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/.github/workflows/ci-tests.yml#L176 step: npm run test:integration:postgres -- --shard=${{ matrix.shard }}/4 2>&1 | tee jest-output.txt",
+     "https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/package.json#L58 test:integration:postgres: jest --runInBand tests/integration/atomicCollectionRecognition.test.ts tests/integration/atomicDisputeOpening.test.ts tests/integration/staleDisputeCleanupSigna"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:postgres -- --shard=${{ matrix.shard }}/4 2>&1 | tee jest-output.txt",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:postgres -- --shard=${{ matrix.shard }}/4 2>&1 | tee jest-output.txt` in .",
+   "step_env": {},
+   "env": {
+    "REDISMS_DISABLE_POSTINSTALL": "True",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/sails_protocol",
+    "SAILS_INTEGRATION_TEST_DB_CONFIRMED": "yes-i-am-sure",
+    "SAILS_LEGACY_SINGLE_CREDENTIAL": "1",
+    "TRUSTED_ARBITRATORS": "k6-test-arbiter",
+    "ADMIN_DATABASE_URL": "postgresql://postgres:password@localhost:5432/sails_protocol"
+   },
+   "regex": "pg \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "restricted",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/.github/workflows/ci-tests.yml#L121 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/.github/workflows/ci-tests.yml#L259 step: DATABASE_URL=postgresql://sails_runtime:ci-runtime-password@localhost:5432/sails_protocol DB_PRIVILEGE_CHECK=enforce    npx jest --runInBand      tests/integrat"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "DATABASE_URL=postgresql://sails_runtime:ci-runtime-password@localhost:5432/sails_protocol DB_PRIVILEGE_CHECK=enforce    npx jest --runInBand      tests/integration/tradeProjectionMonotonicity.test.ts      tests/integration/offerIntentIdempotencyUniqueness.test.ts      tests/integration/tradeAdmissionAtomicity.test.ts      tests/integration/escrowFundingConcurrency.test.ts      tests/integration/escrowTypeNoDefault.test.ts      tests/integration/wdkTransferAttemptConcurrency.test.ts      tests/integration/m9rClaimRecovery.test.ts      tests/integration/m9rDispatchRecovery.test.ts      tests/integration/atomicDisputeOpening.test.ts      tests/integration/disputeSemanticProvenance.test.ts      tests/integration/capabilityAuthorityEnforced.test.ts      tests/integration/tradeAcceptedEnvelope.test.ts      tests/integration/durableProjectionCompletion.test.ts      tests/integration/semanticTransitionRecordAtomicity.test.ts      tests/integration/settlementResultIntegrity.test.ts      tests/integration/commitmentPairPersistence.test.ts      2>&1 | tee -a jest-output.txt",
+   "library": null,
+   "app_test": "test target: `DATABASE_URL=postgresql://sails_runtime:ci-runtime-password@localhost:5432/sails_protocol DB_PRIVILEGE_CHECK=enforce    npx jest --runInBand      tests/integrat` in .",
+   "step_env": {
+    "ADMIN_DATABASE_URL": "postgresql://postgres:password@localhost:5432/sails_protocol",
+    "SAILS_MIGRATOR_PASSWORD": "ci-migrator-password",
+    "SAILS_RUNTIME_PASSWORD": "ci-runtime-password",
+    "MIGRATION_DATABASE_URL": "postgresql://sails_migrator:ci-migrator-password@localhost:5432/sails_protocol"
+   },
+   "env": {
+    "REDISMS_DISABLE_POSTINSTALL": "True",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/sails_protocol",
+    "SAILS_INTEGRATION_TEST_DB_CONFIRMED": "yes-i-am-sure",
+    "SAILS_LEGACY_SINGLE_CREDENTIAL": "1",
+    "TRUSTED_ARBITRATORS": "k6-test-arbiter",
+    "ADMIN_DATABASE_URL": "postgresql://postgres:password@localhost:5432/sails_protocol",
+    "SAILS_MIGRATOR_PASSWORD": "ci-migrator-password",
+    "SAILS_RUNTIME_PASSWORD": "ci-runtime-password",
+    "MIGRATION_DATABASE_URL": "postgresql://sails_migrator:ci-migrator-password@localhost:5432/sails_protocol"
+   },
+   "regex": "restricted",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/sails-protocol/Sails-Protocol/a125c10da22115fe76f0d7604369b0c1402e4454/package.json#L58",
+  "",
+  ""
+ ]
+}

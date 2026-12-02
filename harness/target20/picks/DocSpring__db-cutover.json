@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DocSpring/db-cutover/00381f0b088ee16a943c4003a4c099ce589ce321/.github/workflows/ci.yml#L37 compose step: docker compose -p db-cutover-tests -f tests/integration/compose.yml up (postgres image in tests/integration/compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DocSpring/db-cutover/00381f0b088ee16a943c4003a4c099ce589ce321/.github/workflows/ci.yml#L38 step: uv run pytest tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/integration",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration` in .",
+   "step_env": {
+    "CUTOVER_TEST_BLUE_DSN": "host=127.0.0.1 port=55432 dbname=cutover_test user=postgres password=synthetic-test-password",
+    "CUTOVER_TEST_GREEN_DSN": "host=127.0.0.1 port=55433 dbname=cutover_test user=postgres password=synthetic-test-password"
+   },
+   "env": {
+    "CUTOVER_TEST_BLUE_DSN": "host=127.0.0.1 port=55432 dbname=cutover_test user=postgres password=synthetic-test-password",
+    "CUTOVER_TEST_GREEN_DSN": "host=127.0.0.1 port=55433 dbname=cutover_test user=postgres password=synthetic-test-password"
+   },
+   "regex": "postgres\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DocSpring/db-cutover/00381f0b088ee16a943c4003a4c099ce589ce321/.github/workflows/ci.yml#L38",
+  "https://raw.githubusercontent.com/DocSpring/db-cutover/00381f0b088ee16a943c4003a4c099ce589ce321/pyproject.toml",
+  "config without -n"
+ ]
+}

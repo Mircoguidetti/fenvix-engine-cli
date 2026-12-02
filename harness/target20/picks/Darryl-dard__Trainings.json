@@ -1,0 +1,61 @@
+{
+ "workflow_file": "orvane-ci.yml",
+ "workflow_path": ".github/workflows/orvane-ci.yml",
+ "test_workflow_file": ".github/workflows/orvane-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/.github/workflows/orvane-ci.yml#L33 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/.github/workflows/orvane-ci.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/orvane/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/.github/workflows/orvane-ci.yml#L82 step `Smoke test the compiled app`: node dist/main &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in orvane",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://orvane:orvane_ci@localhost:5432/orvane_test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "NODE_ENV": "production"
+   },
+   "regex": "Lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/orvane/package.json#L21",
+  "https://raw.githubusercontent.com/Darryl-dard/Trainings/80c5712a599bed66c2d9f4780e2713268f20117f/orvane/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

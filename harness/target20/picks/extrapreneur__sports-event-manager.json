@@ -1,0 +1,56 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/extrapreneur/sports-event-manager/d1989e200d39caa0b1305ccadf4c2670b7506ef4/.github/workflows/quality.yml#L121 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/extrapreneur/sports-event-manager/d1989e200d39caa0b1305ccadf4c2670b7506ef4/.github/workflows/quality.yml#L159 step: npm run test:integration",
+     "https://raw.githubusercontent.com/extrapreneur/sports-event-manager/d1989e200d39caa0b1305ccadf4c2670b7506ef4/package.json#L14 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/extrapreneur/sports-event-manager/d1989e200d39caa0b1305ccadf4c2670b7506ef4/vitest.integration.config.mts#L17",
+  "https://raw.githubusercontent.com/extrapreneur/sports-event-manager/d1989e200d39caa0b1305ccadf4c2670b7506ef4/vitest.integration.config.mts#L17",
+  ""
+ ]
+}

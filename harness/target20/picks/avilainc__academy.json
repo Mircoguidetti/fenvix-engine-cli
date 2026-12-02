@@ -1,0 +1,68 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/avilainc/academy/eb882e3a8541faf285d5fb77754b0a9907da046c/.github/workflows/checks.yml#L27 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/avilainc/academy/eb882e3a8541faf285d5fb77754b0a9907da046c/.github/workflows/checks.yml#L54 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/avilainc/academy/eb882e3a8541faf285d5fb77754b0a9907da046c/package.json#L13 test:postgres: node --test test/postgres/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://academy_app:test-academy-only@127.0.0.1:5432/academy_test",
+    "POSTGRES_ADMIN_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/academy_test"
+   },
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "academy_test",
+    "DATABASE_URL": "postgresql://academy_app:test-academy-only@127.0.0.1:5432/academy_test",
+    "POSTGRES_ADMIN_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/academy_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/avilainc/academy/eb882e3a8541faf285d5fb77754b0a9907da046c/package.json#L13",
+  "",
+  ""
+ ]
+}

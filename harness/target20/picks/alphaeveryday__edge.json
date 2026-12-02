@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test-portfolio.yml",
+ "workflow_path": ".github/workflows/test-portfolio.yml",
+ "test_workflow_file": ".github/workflows/test-portfolio.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alphaeveryday/edge/4a952f0854444e2285220c6c8c7b9cc4bc413022/.github/workflows/test-portfolio.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alphaeveryday/edge/4a952f0854444e2285220c6c8c7b9cc4bc413022/.github/workflows/test-portfolio.yml#L35 step: uv run --frozen pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q` in apps/etforca/portfolio-worker",
+   "step_env": {
+    "PORTFOLIO_DATABASE_URL": "postgresql://portfolio:portfolio-test@localhost:5432/portfolio"
+   },
+   "env": {
+    "PORTFOLIO_DATABASE_URL": "postgresql://portfolio:portfolio-test@localhost:5432/portfolio"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/alphaeveryday/edge/4a952f0854444e2285220c6c8c7b9cc4bc413022/.github/workflows/test-portfolio.yml#L35",
+  "https://raw.githubusercontent.com/alphaeveryday/edge/4a952f0854444e2285220c6c8c7b9cc4bc413022/apps/etforca/portfolio-worker/pyproject.toml",
+  "config without -n"
+ ]
+}

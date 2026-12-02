@@ -1,0 +1,30 @@
+{
+ "repo": "DubLow-Digital/quail-hollow-portal",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser smoke tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/playwright.config.ts",
+   "regex": "Browser\\ smoke\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-full",
+   "name": "Full end-to-end (Supabase Auth + PostgREST + Graph stand-in)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/DubLow-Digital/quail-hollow-portal/c63657ad85d5e682b040bc2015e42e5a0f3cd53f/playwright.config.ts",
+   "regex": "Full\\ end\\-to\\-end\\ \\(Supabase\\ Auth\\ \\+\\ PostgREST\\ \\+\\ Graph\\ stand\\-in\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

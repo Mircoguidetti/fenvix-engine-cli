@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-proofs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-proofs",
+   "name": "integration-proofs",
+   "postgres": "https://raw.githubusercontent.com/ctlplne/probectl/89b9c0313c7aaa14208616205e1ec369f59b402c/.github/workflows/ci.yml#L1675 compose step: docker compose -f deploy/compose/dev.yml up (postgres image in deploy/backup/compose-backup.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ctlplne/probectl/89b9c0313c7aaa14208616205e1ec369f59b402c/.github/workflows/ci.yml#L2134 step: node --test scripts/realstack_navigation.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/realstack_navigation.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/realstack_navigation.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PROBECTL_PROM_URL": "http://localhost:9090",
+    "PROBECTL_TEST_REQUIRE_SERVICES": "1",
+    "PLAYWRIGHT_IMAGE": "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+    "PROBECTL_TEST_KAFKA": "localhost:9092",
+    "PROBECTL_FLOWSTORE_URL": "http://probectl:probectl@localhost:8123",
+    "PROBECTL_TEST_CLICKHOUSE_URL": "http://probectl:probectl@localhost:8123",
+    "PROBECTL_TEST_REQUIRE_DEPENDENCY_LAB": "1",
+    "PROBECTL_TEST_NATS": "nats://localhost:4222"
+   },
+   "regex": "integration\\-proofs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ctlplne/probectl/89b9c0313c7aaa14208616205e1ec369f59b402c/.github/workflows/ci.yml#L2134",
+  "",
+  ""
+ ]
+}

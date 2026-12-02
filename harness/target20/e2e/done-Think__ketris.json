@@ -1,0 +1,18 @@
+{
+ "repo": "done-Think/ketris",
+ "jobs": [
+  {
+   "job_id": "auth-e2e",
+   "name": "auth-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/done-Think/ketris/dcabdbf63d6344a00fee96e9df0e61ad7f0cd860/.github/workflows/ci.yml",
+   "regex": "auth\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

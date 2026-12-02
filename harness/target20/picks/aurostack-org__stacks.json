@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / nest\\-monorepo\\ \\(default\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "nest-monorepo",
+   "name": "nest-monorepo (${{ matrix.variant }})",
+   "postgres": "https://raw.githubusercontent.com/aurostack-org/stacks/db05e2f8dfd5d74a6df2a1b90aa8763fe5302a4b/.github/workflows/ci.yml#L70 services.postgres.image postgres:15.3",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aurostack-org/stacks/db05e2f8dfd5d74a6df2a1b90aa8763fe5302a4b/.github/workflows/ci.yml#L199 step: yarn turbo run test",
+     "https://raw.githubusercontent.com/aurostack-org/stacks/db05e2f8dfd5d74a6df2a1b90aa8763fe5302a4b/templates/nest-api/files/package.json#L28 test: dotenv -e .env.test -- vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn turbo run test",
+   "library": null,
+   "app_test": "test target: `yarn turbo run test` in /tmp/stack-ci/app",
+   "step_env": {},
+   "env": {},
+   "regex": "ci / nest\\-monorepo\\ \\(default\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "variant": "default",
+     "args": "",
+     "tests": true
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/aurostack-org/stacks/db05e2f8dfd5d74a6df2a1b90aa8763fe5302a4b/templates/nest-api/files/vitest.config.ts#L42",
+  "https://raw.githubusercontent.com/aurostack-org/stacks/db05e2f8dfd5d74a6df2a1b90aa8763fe5302a4b/templates/nest-api/files/vitest.config.ts#L42",
+  ""
+ ]
+}

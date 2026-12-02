@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/outstaff-ai/outstaff/85dec35b96e6167b3c04ae18c24c1b01934ccce7/.github/workflows/ci.yml#L25 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/outstaff-ai/outstaff/85dec35b96e6167b3c04ae18c24c1b01934ccce7/.github/workflows/ci.yml#L51 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/outstaff-ai/outstaff/85dec35b96e6167b3c04ae18c24c1b01934ccce7/package.json#L20 test:coverage: vitest run --coverage.enabled"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "OUTSTAFF_TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/outstaff-ai/outstaff/85dec35b96e6167b3c04ae18c24c1b01934ccce7/vitest.config.ts#L61",
+  "https://raw.githubusercontent.com/outstaff-ai/outstaff/85dec35b96e6167b3c04ae18c24c1b01934ccce7/vitest.config.ts#L61",
+  ""
+ ]
+}

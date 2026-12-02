@@ -1,0 +1,61 @@
+{
+ "workflow_file": "apiome-mock.yml",
+ "workflow_path": ".github/workflows/apiome-mock.yml",
+ "test_workflow_file": ".github/workflows/apiome-mock.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ type\\-check\\ and\\ test\\ apiome\\-mock"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint, type-check and test apiome-mock",
+   "postgres": "https://raw.githubusercontent.com/apiome/apiome/fc8249caac62d53e4a5e7c5a78c6c4bb4cf044fe/.github/workflows/apiome-mock.yml#L45 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/apiome/apiome/fc8249caac62d53e4a5e7c5a78c6c4bb4cf044fe/.github/workflows/apiome-mock.yml#L95 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in apiome-mock",
+   "step_env": {},
+   "env": {
+    "APIOME_MOCK_DATABASE_URL": "postgresql://postgres:postgres@localhost:55432/apiome_ci"
+   },
+   "regex": "Lint,\\ type\\-check\\ and\\ test\\ apiome\\-mock",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/apiome/apiome/fc8249caac62d53e4a5e7c5a78c6c4bb4cf044fe/.github/workflows/apiome-mock.yml#L95",
+  "https://raw.githubusercontent.com/apiome/apiome/fc8249caac62d53e4a5e7c5a78c6c4bb4cf044fe/apiome-mock/pyproject.toml",
+  "config without -n"
+ ]
+}

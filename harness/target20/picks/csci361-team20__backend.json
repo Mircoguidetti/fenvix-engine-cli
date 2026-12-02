@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/csci361-team20/backend/137cffa45f1f5a483c5ac2f409ed5170392350be/.github/workflows/ci.yml#L15 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/csci361-team20/backend/137cffa45f1f5a483c5ac2f409ed5170392350be/.github/workflows/ci.yml#L59 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://biletflow:biletflowpassword@localhost:5432/biletflow",
+    "ORIGINS": "[\"http://localhost:3000\"]"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/csci361-team20/backend/137cffa45f1f5a483c5ac2f409ed5170392350be/.github/workflows/ci.yml#L59",
+  "https://raw.githubusercontent.com/csci361-team20/backend/137cffa45f1f5a483c5ac2f409ed5170392350be/pyproject.toml",
+  "config without -n"
+ ]
+}

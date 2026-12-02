@@ -1,0 +1,72 @@
+{
+ "workflow_file": "contract.yml",
+ "workflow_path": ".github/workflows/contract.yml",
+ "test_workflow_file": ".github/workflows/contract.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "three\\-engine\\ contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract",
+   "name": "three-engine contract",
+   "postgres": "https://raw.githubusercontent.com/Adminiumjs/point-of-sale/73539e0fa19e8a36aa52c7932bcfaf649f15de79/.github/workflows/contract.yml#L43 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Adminiumjs/point-of-sale/73539e0fa19e8a36aa52c7932bcfaf649f15de79/.github/workflows/contract.yml#L135 step: npx vitest run src/contract --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/contract --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/contract --no-file-parallelism` in .",
+   "step_env": {
+    "ADMINIUM_REPO": "${{ runner.temp }}/adminium-product",
+    "ADD_ONS_REPO": "${{ runner.temp }}/add-ons",
+    "ADMINIUM_REQUIRE_CONTRACT": "1",
+    "CONTRACT_FROM_ADMINIUM": "${{ runner.temp }}/adminium-from",
+    "CONTRACT_FROM_TARBALL": "${{ runner.temp }}/pos-from.tgz",
+    "TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "TEST_MYSQL_URL": "mysql://root@127.0.0.1:3306"
+   },
+   "env": {
+    "ADMINIUM_REPO": "${{ runner.temp }}/adminium-product",
+    "ADD_ONS_REPO": "${{ runner.temp }}/add-ons",
+    "ADMINIUM_REQUIRE_CONTRACT": "1",
+    "CONTRACT_FROM_ADMINIUM": "${{ runner.temp }}/adminium-from",
+    "CONTRACT_FROM_TARBALL": "${{ runner.temp }}/pos-from.tgz",
+    "TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "TEST_MYSQL_URL": "mysql://root@127.0.0.1:3306"
+   },
+   "regex": "three\\-engine\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Adminiumjs/point-of-sale/73539e0fa19e8a36aa52c7932bcfaf649f15de79/.github/workflows/contract.yml#L135",
+  "",
+  ""
+ ]
+}

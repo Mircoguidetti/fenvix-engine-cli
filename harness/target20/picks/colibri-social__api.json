@@ -1,0 +1,56 @@
+{
+ "workflow_file": "pull_request.yml",
+ "workflow_path": ".github/workflows/pull_request.yml",
+ "test_workflow_file": ".github/workflows/pull_request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ on\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Test on Postgres",
+   "postgres": "https://raw.githubusercontent.com/colibri-social/api/fa882bd4052222650e3305e3ee6630c0c754ea87/.github/workflows/pull_request.yml#L57 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/colibri-social/api/fa882bd4052222650e3305e3ee6630c0c754ea87/.github/workflows/pull_request.yml#L48 step: pnpm test",
+     "https://raw.githubusercontent.com/colibri-social/api/fa882bd4052222650e3305e3ee6630c0c754ea87/package.json#L18 test: vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://colibri:colibri@localhost:5432/postgres"
+   },
+   "regex": "Test\\ on\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/colibri-social/api/fa882bd4052222650e3305e3ee6630c0c754ea87/vitest.config.ts#L52",
+  "https://raw.githubusercontent.com/colibri-social/api/fa882bd4052222650e3305e3ee6630c0c754ea87/vitest.config.ts#L52",
+  ""
+ ]
+}

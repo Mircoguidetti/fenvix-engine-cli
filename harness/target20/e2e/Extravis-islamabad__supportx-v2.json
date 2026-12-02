@@ -1,0 +1,42 @@
+{
+ "repo": "Extravis-islamabad/supportx-v2",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright on k3d (nightly)",
+   "file": ".github/workflows/cluster.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/cluster.yml",
+   "regex": "Playwright\\ on\\ k3d\\ \\(nightly\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "core",
+   "name": "core profile, integration and e2e ${{ matrix.shard }}/3",
+   "file": ".github/workflows/stack-smoke.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/stack-smoke.yml",
+   "regex": "core\\ profile,\\ integration\\ and\\ e2e\\ .*?/3( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "smoke",
+   "name": "e2e smoke (@smoke journeys)",
+   "file": ".github/workflows/stack-smoke.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Extravis-islamabad/supportx-v2/60a917e644b13cea3f98e996a58f2f7b65d868eb/.github/workflows/stack-smoke.yml",
+   "regex": "e2e\\ smoke\\ \\(@smoke\\ journeys\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

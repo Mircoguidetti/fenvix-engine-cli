@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "ci",
+   "postgres": "https://raw.githubusercontent.com/Ouros-App/ms-mcp-server-ouros-knowledge/f3f56e0b245a888bcbd7ec579940012f25ea4408/.github/workflows/ci-cd.yml#L73 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ouros-App/ms-mcp-server-ouros-knowledge/f3f56e0b245a888bcbd7ec579940012f25ea4408/.github/workflows/ci-cd.yml#L116 step: pip install ruff pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install ruff pytest pytest-cov",
+   "library": null,
+   "app_test": "test target: `pip install ruff pytest pytest-cov` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://app:app@localhost:5432/app_test",
+    "MONGODB_URL": "mongodb://localhost:27017/app_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "GITHUB_RUN_NUMBER": "${{ github.run_number }}"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Ouros-App/ms-mcp-server-ouros-knowledge/f3f56e0b245a888bcbd7ec579940012f25ea4408/.github/workflows/ci-cd.yml#L116",
+  "",
+  ""
+ ]
+}

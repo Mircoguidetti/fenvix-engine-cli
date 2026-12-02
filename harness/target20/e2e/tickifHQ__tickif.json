@@ -1,0 +1,30 @@
+{
+ "repo": "tickifHQ/tickif",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "critical-journeys",
+   "name": "critical-journeys",
+   "file": ".github/workflows/critical-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/tickifHQ/tickif/6898d1805755ef7a130ee0259e04388b78310843/.github/workflows/critical-e2e.yml",
+   "regex": "critical\\-journeys( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "logo-evidence",
+   "name": "logo-evidence",
+   "file": ".github/workflows/logo-visual-evidence.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/tickifHQ/tickif/6898d1805755ef7a130ee0259e04388b78310843/.github/workflows/logo-visual-evidence.yml",
+   "regex": "logo\\-evidence( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

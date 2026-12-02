@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/EnkiArtAI/enki-solana-hackathon/fc8ef21ff0dbadeb16f5b736e3c98fd2f08b5106/.github/workflows/ci.yml#L64 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EnkiArtAI/enki-solana-hackathon/fc8ef21ff0dbadeb16f5b736e3c98fd2f08b5106/.github/workflows/ci.yml#L9 step: npm test",
+     "https://raw.githubusercontent.com/EnkiArtAI/enki-solana-hackathon/fc8ef21ff0dbadeb16f5b736e3c98fd2f08b5106/package.json#L14 test: vitest run && vitest run --root backend"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "ENKI_ESCROW_TEST_DATABASE_URL": "postgresql://postgres:ci@127.0.0.1:5432/enki_escrow_test"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/EnkiArtAI/enki-solana-hackathon/fc8ef21ff0dbadeb16f5b736e3c98fd2f08b5106/vitest.config.ts#L16",
+  "https://raw.githubusercontent.com/EnkiArtAI/enki-solana-hackathon/fc8ef21ff0dbadeb16f5b736e3c98fd2f08b5106/vitest.config.ts#L16",
+  "config not literal"
+ ]
+}

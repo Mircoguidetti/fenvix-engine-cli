@@ -1,0 +1,18 @@
+{
+ "repo": "Comune-di-Montesilvano/ComunicaPA",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Comune-di-Montesilvano/ComunicaPA/202fa71b4ae7004fc52957c4a7da71af4cc07060/.github/workflows/release.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

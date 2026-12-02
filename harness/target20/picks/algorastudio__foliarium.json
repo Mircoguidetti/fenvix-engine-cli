@@ -1,0 +1,76 @@
+{
+ "workflow_file": "pipeline_foliarium.yml",
+ "workflow_path": ".github/workflows/pipeline_foliarium.yml",
+ "test_workflow_file": ".github/workflows/pipeline_foliarium.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-database\\-and\\-code"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-database-and-code",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/algorastudio/foliarium/c25a567dd6e5768cb6c7f33fa5a0feb8b9660424/.github/workflows/pipeline_foliarium.yml#L35 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/algorastudio/foliarium/c25a567dd6e5768cb6c7f33fa5a0feb8b9660424/.github/workflows/pipeline_foliarium.yml#L124 step: python -m pytest tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/` in .",
+   "step_env": {
+    "CI": "True",
+    "DB_HOST": "localhost",
+    "DB_USER": "postgres",
+    "DB_PASS": "testpassword",
+    "DB_NAME": "catasto_storico",
+    "DB_PORT": "5432",
+    "QT_QPA_PLATFORM": "offscreen"
+   },
+   "env": {
+    "PGPASSWORD": "testpassword",
+    "CI": "True",
+    "DB_HOST": "localhost",
+    "DB_USER": "postgres",
+    "DB_PASS": "testpassword",
+    "DB_NAME": "catasto_storico",
+    "DB_PORT": "5432",
+    "QT_QPA_PLATFORM": "offscreen"
+   },
+   "regex": "test\\-database\\-and\\-code",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/algorastudio/foliarium/c25a567dd6e5768cb6c7f33fa5a0feb8b9660424/.github/workflows/pipeline_foliarium.yml#L124",
+  "https://raw.githubusercontent.com/algorastudio/foliarium/c25a567dd6e5768cb6c7f33fa5a0feb8b9660424/pytest.ini",
+  "config without -n"
+ ]
+}

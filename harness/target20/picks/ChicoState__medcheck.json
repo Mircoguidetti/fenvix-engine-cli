@@ -1,0 +1,62 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tooling"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend tooling",
+   "postgres": "https://raw.githubusercontent.com/ChicoState/medcheck/124d519494c0b054206bf0590250747b3a6720cc/.github/workflows/pr-checks.yml#L40 services.postgres.image postgres:17.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ChicoState/medcheck/124d519494c0b054206bf0590250747b3a6720cc/.github/workflows/pr-checks.yml#L73 step: uv run pytest --cov=accounts --cov=medications --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=accounts --cov=medications --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=accounts --cov=medications --cov-report=xml` in backend",
+   "step_env": {
+    "DJANGO_SECRET_KEY": "test-secret-key-for-ci",
+    "DATABASE_URL": "postgresql://medcheck:ci-only-password@localhost:5432/medcheck_test"
+   },
+   "env": {
+    "DJANGO_SECRET_KEY": "test-secret-key-for-ci",
+    "DATABASE_URL": "postgresql://medcheck:ci-only-password@localhost:5432/medcheck_test"
+   },
+   "regex": "Backend\\ tooling",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ChicoState/medcheck/124d519494c0b054206bf0590250747b3a6720cc/.github/workflows/pr-checks.yml#L73",
+  "https://raw.githubusercontent.com/ChicoState/medcheck/124d519494c0b054206bf0590250747b3a6720cc/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

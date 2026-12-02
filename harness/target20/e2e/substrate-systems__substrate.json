@@ -1,0 +1,18 @@
+{
+ "repo": "substrate-systems/substrate",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "onboarding end-to-end",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=2",
+   "evidence": "https://raw.githubusercontent.com/substrate-systems/substrate/325c7a687565ae574377cf0c7822c8dd9ee7dbc5/.github/workflows/test.yml",
+   "regex": "onboarding\\ end\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

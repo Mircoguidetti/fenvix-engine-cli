@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/workos/scim-bridge/ee1d39a1db7638df4171c0e1aa290b420f74a45f/.github/workflows/ci.yml#L23 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/workos/scim-bridge/ee1d39a1db7638df4171c0e1aa290b420f74a45f/.github/workflows/ci.yml#L49 step: npm run check:registry",
+     "https://raw.githubusercontent.com/workos/scim-bridge/ee1d39a1db7638df4171c0e1aa290b420f74a45f/package.json#L12 check:registry: node --test scripts/check-public-registry.test.mjs && node scripts/check-public-registry.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run check:registry",
+   "library": null,
+   "app_test": "test target: `npm run check:registry` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:5432/scimtest"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/workos/scim-bridge/ee1d39a1db7638df4171c0e1aa290b420f74a45f/package.json#L12",
+  "",
+  ""
+ ]
+}

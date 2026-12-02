@@ -1,0 +1,18 @@
+{
+ "repo": "QuayCity/liftoff",
+ "jobs": [
+  {
+   "job_id": "desktop",
+   "name": "Desktop app screens",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/QuayCity/liftoff/7ec5cf0e11ec2b56f8286d7e1b04ee7cf841fbf7/.github/workflows/test.yml",
+   "regex": "Desktop\\ app\\ screens( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

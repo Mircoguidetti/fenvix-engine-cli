@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(local\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (local Supabase)",
+   "postgres": "https://raw.githubusercontent.com/Career-Forge/between-jobs/5112d5c7d6ecade348428d1179cc668cbbc95128/.github/workflows/ci.yml#L71 step: supabase start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Career-Forge/between-jobs/5112d5c7d6ecade348428d1179cc668cbbc95128/.github/workflows/ci.yml#L72 step: pytest -m local_supabase"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m local_supabase",
+   "library": null,
+   "app_test": "test target: `pytest -m local_supabase` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ \\(local\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Career-Forge/between-jobs/5112d5c7d6ecade348428d1179cc668cbbc95128/.github/workflows/ci.yml#L72",
+  "https://raw.githubusercontent.com/Career-Forge/between-jobs/5112d5c7d6ecade348428d1179cc668cbbc95128/pyproject.toml",
+  "config without -n"
+ ]
+}

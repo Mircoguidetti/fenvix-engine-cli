@@ -1,0 +1,80 @@
+{
+ "workflow_file": "build_and_deploy_review.yml",
+ "workflow_path": ".github/workflows/build_and_deploy_review.yml",
+ "test_workflow_file": ".github/workflows/test_generic.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/passportxyz/passport-scorer/0846ee58d86b3ddda1587e1531d2938b7836e616/.github/workflows/test_generic.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/passportxyz/passport-scorer/0846ee58d86b3ddda1587e1531d2938b7836e616/.github/workflows/test_generic.yml#L81 step: coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `coverage run -m pytest` in ./api",
+   "step_env": {
+    "CERAMIC_CACHE_SCORER_ID": "",
+    "SECRET_KEY": "secret-test-value",
+    "DATABASE_URL": "postgres://passport_scorer:passport_scorer_pwd@localhost:5432/passport_scorer",
+    "DATA_MODEL_DATABASE_URL": "postgres://passport_scorer:passport_scorer_pwd@localhost:5432/passport_scorer",
+    "FF_API_ANALYTICS": "True"
+   },
+   "env": {
+    "CERAMIC_CACHE_SCORER_ID": "",
+    "SECRET_KEY": "secret-test-value",
+    "DATABASE_URL": "postgres://passport_scorer:passport_scorer_pwd@localhost:5432/passport_scorer",
+    "DATA_MODEL_DATABASE_URL": "postgres://passport_scorer:passport_scorer_pwd@localhost:5432/passport_scorer",
+    "FF_API_ANALYTICS": "True"
+   },
+   "regex": "Test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "build_and_deploy_production.yml",
+   ".github/workflows/test_generic.yml"
+  ],
+  [
+   "build_and_deploy_staging.yml",
+   ".github/workflows/test_generic.yml"
+  ],
+  [
+   "release_and_deploy_production.yml",
+   ".github/workflows/test_generic.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/passportxyz/passport-scorer/0846ee58d86b3ddda1587e1531d2938b7836e616/.github/workflows/test_generic.yml#L81",
+  "https://raw.githubusercontent.com/passportxyz/passport-scorer/0846ee58d86b3ddda1587e1531d2938b7836e616/api/tox.ini",
+  "config without -n"
+ ]
+}

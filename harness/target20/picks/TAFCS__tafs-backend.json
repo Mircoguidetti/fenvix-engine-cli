@@ -1,0 +1,62 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "${{ matrix.check }}",
+   "postgres": "https://raw.githubusercontent.com/TAFCS/tafs-backend/8c21e5e3449d9ea4c6c62b19152b60d7f3f80269/.github/workflows/backend.yml#L78 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TAFCS/tafs-backend/8c21e5e3449d9ea4c6c62b19152b60d7f3f80269/.github/workflows/backend.yml#L108 step: npx jest -c test/jest-db.json --ci ${{ matrix.jest_args }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest -c test/jest-db.json --ci ${{ matrix.jest_args }}",
+   "library": null,
+   "app_test": "test target: `npx jest -c test/jest-db.json --ci ${{ matrix.jest_args }}` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/tafs_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/tafs_test"
+   },
+   "regex": "DB\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "check": "DB tests",
+     "jest_args": "--testPathIgnorePatterns=/test/db/student-directory/"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/TAFCS/tafs-backend/8c21e5e3449d9ea4c6c62b19152b60d7f3f80269/test/jest-db.json#L27",
+  "https://raw.githubusercontent.com/TAFCS/tafs-backend/8c21e5e3449d9ea4c6c62b19152b60d7f3f80269/test/jest-db.json#L27",
+  ""
+ ]
+}

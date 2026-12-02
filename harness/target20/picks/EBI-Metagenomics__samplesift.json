@@ -1,0 +1,50 @@
+{
+ "workflow_file": "publish-python.yml",
+ "workflow_path": ".github/workflows/publish-python.yml",
+ "test_workflow_file": ".github/workflows/test-python.yml",
+ "caller_job": "test-python",
+ "test_job_names": [
+  "test\\-python / django\\ 5\\.2\\ \\(Python\\ 3\\.12\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "django",
+   "name": "django ${{ matrix.django }} (Python ${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/EBI-Metagenomics/samplesift/f6adfb00acdc1d40e76064e2d21c73c7bce775df/.github/workflows/test-python.yml#L33 services.postgis.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EBI-Metagenomics/samplesift/f6adfb00acdc1d40e76064e2d21c73c7bce775df/.github/workflows/test-python.yml#L69 step: uv run --locked --extra django --with \"Django==${{ matrix.django }}.*\" pytest --ignore=tests/test_jupyter.py --ignore=tests/test_obis_fixture.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked --extra django --with \"Django==${{ matrix.django }}.*\" pytest --ignore=tests/test_jupyter.py --ignore=tests/test_obis_fixture.py",
+   "library": null,
+   "app_test": "test target: `uv run --locked --extra django --with \"Django==${{ matrix.django }}.*\" pytest --ignore=tests/test_jupyter.py --ignore=tests/test_obis_fixture.py` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-python / django\\ 5\\.2\\ \\(Python\\ 3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12",
+     "django": "5.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/EBI-Metagenomics/samplesift/f6adfb00acdc1d40e76064e2d21c73c7bce775df/.github/workflows/test-python.yml#L69",
+  "https://raw.githubusercontent.com/EBI-Metagenomics/samplesift/f6adfb00acdc1d40e76064e2d21c73c7bce775df/pyproject.toml",
+  "config without -n"
+ ]
+}

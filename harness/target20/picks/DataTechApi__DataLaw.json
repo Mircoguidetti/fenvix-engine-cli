@@ -1,0 +1,64 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testes\\ Backend\\ \\(CI\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Testes Backend (CI)",
+   "postgres": "https://raw.githubusercontent.com/DataTechApi/DataLaw/215bc95f88aa80dcaa300f2dccf3e6818d0fa796/.github/workflows/deploy.yml#L24 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataTechApi/DataLaw/215bc95f88aa80dcaa300f2dccf3e6818d0fa796/.github/workflows/deploy.yml#L67 step: uv run pytest -m \"not integration\" --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m \"not integration\" --tb=short",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m \"not integration\" --tb=short` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg://datalaw:datalaw@localhost:5432/datalaw_db",
+    "DATAJUD_API_KEY": "${{ secrets.DATAJUD_API_KEY }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://datalaw:datalaw@localhost:5432/datalaw_db",
+    "DATAJUD_API_KEY": "${{ secrets.DATAJUD_API_KEY }}"
+   },
+   "regex": "Testes\\ Backend\\ \\(CI\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DataTechApi/DataLaw/215bc95f88aa80dcaa300f2dccf3e6818d0fa796/.github/workflows/deploy.yml#L67",
+  "https://raw.githubusercontent.com/DataTechApi/DataLaw/215bc95f88aa80dcaa300f2dccf3e6818d0fa796/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

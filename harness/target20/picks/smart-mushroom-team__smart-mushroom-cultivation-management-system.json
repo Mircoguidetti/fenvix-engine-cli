@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python \\(gateway\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/smart-mushroom-team/smart-mushroom-cultivation-management-system/7a2a63951bc60bb93b6211d55ca43371c433006a/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/smart-mushroom-team/smart-mushroom-cultivation-management-system/7a2a63951bc60bb93b6211d55ca43371c433006a/.github/workflows/ci.yml#L30 step: pip install ruff pytest -r services/${{ matrix.service }}/requirements.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install ruff pytest -r services/${{ matrix.service }}/requirements.txt",
+   "library": null,
+   "app_test": "test target: `pip install ruff pytest -r services/${{ matrix.service }}/requirements.txt` in .",
+   "step_env": {},
+   "env": {
+    "DB_USER": "ci",
+    "DB_PASSWORD": "ci",
+    "DB_HOST": "localhost",
+    "DB_NAME": "ci_db",
+    "JWT_SECRET": "ci-secret-ci-secret-ci-secret-123",
+    "SERVICE_KEY": "ci-service-key"
+   },
+   "regex": "python \\(gateway\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "service": "gateway"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/smart-mushroom-team/smart-mushroom-cultivation-management-system/7a2a63951bc60bb93b6211d55ca43371c433006a/.github/workflows/ci.yml#L30",
+  "",
+  ""
+ ]
+}

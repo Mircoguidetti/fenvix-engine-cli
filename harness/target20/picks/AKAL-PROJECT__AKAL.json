@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Frontend\\ \\(Next\\.js\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "frontend",
+   "name": "Frontend (Next.js)",
+   "postgres": "https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/.github/workflows/ci.yml#L29 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/.github/workflows/ci.yml#L186 step: npm test",
+     "https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/frontend/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/.github/workflows/ci.yml#L209 step `Migrer la base et d\u00e9marrer Django en arri\u00e8re-plan`: python manage.py runserver 0.0.0.0:8000 &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-secret-key-jamais-utilisee-en-production",
+    "DJANGO_SETTINGS_MODULE": "akal.settings.dev",
+    "DATABASE_URL": "postgis://akal_user:akal_password@localhost:5432/akal_db",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "NEXT_PUBLIC_API_URL": "http://localhost:8000/api"
+   },
+   "regex": "Frontend\\ \\(Next\\.js\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/frontend/package.json#L10",
+  "https://raw.githubusercontent.com/AKAL-PROJECT/AKAL/3538d89aadc679f5b99e5b5efebbda8cef9c1586/frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

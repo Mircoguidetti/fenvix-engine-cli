@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration tests (${{ matrix.os }})",
+   "postgres": "https://raw.githubusercontent.com/BioParser/BioParser/99f57c54fc14d3c9c20f31b48353af4eb08cd9e8/.github/workflows/ci.yml#L104 step: docker run -d --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BioParser/BioParser/99f57c54fc14d3c9c20f31b48353af4eb08cd9e8/.github/workflows/ci.yml#L124 step: uv run pytest -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m integration",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m integration` in .",
+   "step_env": {
+    "BIOPARSER_TEST_DATABASE_URL": "postgresql://bioparser:ci-postgres@localhost:5432/bioparser"
+   },
+   "env": {
+    "BIOPARSER_DATABASE_URL": "postgresql://bioparser:ci-postgres@localhost:5432/bioparser",
+    "POSTGRES_APP_PASSWORD": "ci-app-password",
+    "BIOPARSER_TEST_DATABASE_URL": "postgresql://bioparser:ci-postgres@localhost:5432/bioparser"
+   },
+   "regex": "Integration\\ tests\\ \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BioParser/BioParser/99f57c54fc14d3c9c20f31b48353af4eb08cd9e8/.github/workflows/ci.yml#L124",
+  "https://raw.githubusercontent.com/BioParser/BioParser/99f57c54fc14d3c9c20f31b48353af4eb08cd9e8/pyproject.toml",
+  "config without -n"
+ ]
+}

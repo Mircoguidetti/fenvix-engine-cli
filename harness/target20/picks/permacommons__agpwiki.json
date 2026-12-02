@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/permacommons/agpwiki/a017dca78c8377cab8b613eb2d8fcd3c4f33c9ed/.github/workflows/tests.yml#L14 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/permacommons/agpwiki/a017dca78c8377cab8b613eb2d8fcd3c4f33c9ed/.github/workflows/tests.yml#L66 step: npm test",
+     "https://raw.githubusercontent.com/permacommons/agpwiki/a017dca78c8377cab8b613eb2d8fcd3c4f33c9ed/package.json#L27 test: npm run -s test:file -- 'test/**/*.test.ts'",
+     "https://raw.githubusercontent.com/permacommons/agpwiki/a017dca78c8377cab8b613eb2d8fcd3c4f33c9ed/package.json#L28 test:file: NODE_ENV=test node --import tsx --test-global-setup=./test/_global-database.ts --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/permacommons/agpwiki/a017dca78c8377cab8b613eb2d8fcd3c4f33c9ed/package.json#L28",
+  "",
+  ""
+ ]
+}

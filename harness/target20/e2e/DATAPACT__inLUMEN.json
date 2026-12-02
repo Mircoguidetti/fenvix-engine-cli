@@ -1,0 +1,18 @@
+{
+ "repo": "DATAPACT/inLUMEN",
+ "jobs": [
+  {
+   "job_id": "frontend-browser",
+   "name": "Frontend browser (e2e ${{ matrix.shard }}/2)",
+   "file": ".github/workflows/test-suite.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/DATAPACT/inLUMEN/3c4195cee0f5d1f048f69e52aeb25d40b28c8c98/.github/workflows/test-suite.yml",
+   "regex": "Frontend\\ browser\\ \\(e2e\\ .*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

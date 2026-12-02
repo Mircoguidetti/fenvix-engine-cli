@@ -1,0 +1,56 @@
+{
+ "workflow_file": "li-v2-financial-certification.yml",
+ "workflow_path": ".github/workflows/li-v2-financial-certification.yml",
+ "test_workflow_file": ".github/workflows/li-v2-financial-certification.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "financial\\-safety"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "financial-safety",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/.github/workflows/li-v2-financial-certification.yml#L21 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/.github/workflows/li-v2-financial-certification.yml#L53 step: npx vitest run lib/location-intelligence/v2/__tests__/acquisition-reservation.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run lib/location-intelligence/v2/__tests__/acquisition-reservation.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run lib/location-intelligence/v2/__tests__/acquisition-reservation.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "PG_URL": "postgresql://postgres:certification-only@localhost:5432/li_v2_cert",
+    "LI_V2_CERT_DISPOSABLE_DB": "YES"
+   },
+   "regex": "financial\\-safety",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/.github/workflows/li-v2-financial-certification.yml#L53",
+  "https://raw.githubusercontent.com/DevSoft-Development/roseout/86ca10761ec1e4f93569028f351af231dbfe4de7/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

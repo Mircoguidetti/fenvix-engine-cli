@@ -1,0 +1,90 @@
+{
+ "workflow_file": "oci-candidate.yml",
+ "workflow_path": ".github/workflows/oci-candidate.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "required-checks",
+ "test_job_names": [
+  "required\\-checks / analytics",
+  "required\\-checks / data\\-recovery"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "analytics",
+   "name": "analytics",
+   "postgres": "https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/.github/workflows/ci.yml#L228 services.postgres.image postgres:16.14-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/.github/workflows/ci.yml#L252 step: npm test --prefix services/analytics",
+     "https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/services/analytics/package.json#L10 test: node --test test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix services/analytics",
+   "library": null,
+   "app_test": "test target: `npm test --prefix services/analytics` in .",
+   "step_env": {
+    "ANALYTICS_DATABASE_ADMIN_URL": "postgresql://analytics_owner:analytics_test_password@127.0.0.1:55433/analytics",
+    "ANALYTICS_TEST_DATABASE_URL": "postgresql://analytics_owner:analytics_test_password@127.0.0.1:55433/analytics"
+   },
+   "env": {
+    "ANALYTICS_DATABASE_ADMIN_URL": "postgresql://analytics_owner:analytics_test_password@127.0.0.1:55433/analytics",
+    "ANALYTICS_TEST_DATABASE_URL": "postgresql://analytics_owner:analytics_test_password@127.0.0.1:55433/analytics",
+    "ANALYTICS_IMAGE_REF": "ghcr.io/altermundi/harmonic-beacon-analytics@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ANALYTICS_POSTGRES_PASSWORD": "owner_test_password",
+    "ANALYTICS_COLLECTOR_DATABASE_PASSWORD": "collector_test_password_0123456789",
+    "ANALYTICS_DASHBOARD_DATABASE_PASSWORD": "dashboard_test_password_0123456789",
+    "ANALYTICS_ENV_FILE": "analytics.env.example"
+   },
+   "regex": "required\\-checks / analytics",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "data-recovery",
+   "name": "data-recovery",
+   "postgres": "https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/.github/workflows/ci.yml#L365 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/.github/workflows/ci.yml#L384 step: npx vitest run --no-file-parallelism src/lib/__tests__/release-migration-state.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --no-file-parallelism src/lib/__tests__/release-migration-state.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --no-file-parallelism src/lib/__tests__/release-migration-state.test.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "required\\-checks / data\\-recovery",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AlterMundi/harmonic-beacon-webapp/505788531203b159f037f79c5cfb2e45f9a6018c/services/analytics/package.json#L10",
+  "",
+  ""
+ ]
+}

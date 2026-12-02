@@ -1,0 +1,57 @@
+{
+ "workflow_file": "db.yml",
+ "workflow_path": ".github/workflows/db.yml",
+ "test_workflow_file": ".github/workflows/db.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-schema"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema",
+   "name": "db-schema",
+   "postgres": "https://raw.githubusercontent.com/didi-build/foreman/b4ac612848f0bc0961d59a9de433b8534db3b3ed/.github/workflows/db.yml#L45 step: systemctl start postgresql",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/didi-build/foreman/b4ac612848f0bc0961d59a9de433b8534db3b3ed/.github/workflows/db.yml#L56 step: npx vitest run test/db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run test/db",
+   "library": null,
+   "app_test": "test target: `npx vitest run test/db` in .",
+   "step_env": {
+    "FOREMAN_REQUIRE_DB": "1"
+   },
+   "env": {
+    "FOREMAN_REQUIRE_DB": "1"
+   },
+   "regex": "db\\-schema",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/didi-build/foreman/b4ac612848f0bc0961d59a9de433b8534db3b3ed/.github/workflows/db.yml#L56",
+  "https://raw.githubusercontent.com/didi-build/foreman/b4ac612848f0bc0961d59a9de433b8534db3b3ed/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

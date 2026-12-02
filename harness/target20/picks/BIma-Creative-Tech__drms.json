@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ .+?\\ \\(throwaway\\ Postgres,\\ migrations\\ as\\ owner,\\ tests\\ as\\ app\\ role\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration ${{ matrix.part }} (throwaway Postgres, migrations as owner, tests as app role)",
+   "postgres": "https://raw.githubusercontent.com/BIma-Creative-Tech/drms/83cd296fcb7763aed8ed1935fc0f46c01093a512/.github/workflows/ci.yml#L72 services.postgres.image postgres:16.15-bookworm@sha256:efedf3595f1d6f415c08568ba171029bf54052e754cc9f030e3f2412b21f3d67",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BIma-Creative-Tech/drms/83cd296fcb7763aed8ed1935fc0f46c01093a512/.github/workflows/ci.yml#L136 step: TZ=Asia/Makassar npx vitest run -c vitest.integration.config.ts $files"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "TZ=Asia/Makassar npx vitest run -c vitest.integration.config.ts $files",
+   "library": null,
+   "app_test": "test target: `TZ=Asia/Makassar npx vitest run -c vitest.integration.config.ts $files` in .",
+   "step_env": {
+    "PART": "${{ matrix.part }}"
+   },
+   "env": {
+    "PG_SUPERUSER_URL": "postgres://postgres:ci-throwaway-superuser@127.0.0.1:5432/postgres",
+    "PART": "${{ matrix.part }}"
+   },
+   "regex": "integration\\ .+?\\ \\(throwaway\\ Postgres,\\ migrations\\ as\\ owner,\\ tests\\ as\\ app\\ role\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/BIma-Creative-Tech/drms/83cd296fcb7763aed8ed1935fc0f46c01093a512/.github/workflows/ci.yml#L136",
+  "",
+  ""
+ ]
+}

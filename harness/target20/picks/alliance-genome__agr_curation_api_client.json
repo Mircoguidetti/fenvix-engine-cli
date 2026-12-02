@@ -1,0 +1,59 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alliance-genome/agr_curation_api_client/54a52009f33b7a4608c52aacb3e807934765210b/.github/workflows/tests.yml#L10 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alliance-genome/agr_curation_api_client/54a52009f33b7a4608c52aacb3e807934765210b/.github/workflows/tests.yml#L47 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {
+    "TMP_PATH": "/tmp/test_data",
+    "AGR_CLIENT_TEST_POSTGRES_URL": "postgresql+psycopg2://postgres@localhost:5432/postgres",
+    "AGR_CLIENT_TEST_LITERATURE_ES_URL": "http://localhost:9200"
+   },
+   "env": {
+    "TMP_PATH": "/tmp/test_data",
+    "AGR_CLIENT_TEST_POSTGRES_URL": "postgresql+psycopg2://postgres@localhost:5432/postgres",
+    "AGR_CLIENT_TEST_LITERATURE_ES_URL": "http://localhost:9200"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/alliance-genome/agr_curation_api_client/54a52009f33b7a4608c52aacb3e807934765210b/.github/workflows/tests.yml#L47",
+  "https://raw.githubusercontent.com/alliance-genome/agr_curation_api_client/54a52009f33b7a4608c52aacb3e807934765210b/pyproject.toml",
+  "config without -n"
+ ]
+}

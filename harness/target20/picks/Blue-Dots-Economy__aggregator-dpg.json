@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feature"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration",
+   "name": "db-integration",
+   "postgres": "https://raw.githubusercontent.com/Blue-Dots-Economy/aggregator-dpg/8264b9fc8e374c57ca83bf2018975c4b69771cad/.github/workflows/ci.yml#L125 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Blue-Dots-Economy/aggregator-dpg/8264b9fc8e374c57ca83bf2018975c4b69771cad/.github/workflows/ci.yml#L164 step: pnpm --filter @aggregator-dpg/api exec vitest run integration --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @aggregator-dpg/api exec vitest run integration --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @aggregator-dpg/api exec vitest run integration --no-file-parallelism` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://aggregator@127.0.0.1:5432/aggregator_it",
+    "INTEGRATION_DATABASE_URL": "postgres://aggregator@127.0.0.1:5432/aggregator_it_expand",
+    "INTEGRATION_MIGRATIONS_FOLDER": "${{ runner.temp }}/migrations-0025"
+   },
+   "regex": "db\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Blue-Dots-Economy/aggregator-dpg/8264b9fc8e374c57ca83bf2018975c4b69771cad/.github/workflows/ci.yml#L164",
+  "",
+  ""
+ ]
+}
