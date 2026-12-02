@@ -16,7 +16,8 @@ c47364b) confirmed every round-1 fix and found one new BLOCKING (N1) and two IMP
 test-first, along with the minors N4 and N5 (section "Code review 2"). Round 3 (`dbl/code-review-3.md`, on 012ff69)
 PASSED with no BLOCKING issue. Its two IMPORTANT items, I1 and I2, are fixed (section "Code review 3"). The coordinator
 then found one more gap against the plan: S4's declared limits were not shown next to the proof. That is fixed too
-(section "Declared limits next to the proof"). Nothing is open; the merge waits for the coordinator.
+(section "Declared limits next to the proof"). Finally the founder's amendment A4 makes S6 a switch, off by default;
+it is built (item 4 of "Amendment after the build"). Nothing is open; the merge waits for the coordinator.
 
 ## Acceptance criteria
 
@@ -131,6 +132,31 @@ The two seam tests that pass on trunk are the "without database lanes" controls.
 2. **A2, container jobs: known limit.** R8's log discovery for a job that runs in a `container:` needs the job network's
    name, which the review does not specify. Such a job fails E7 and runs one lane, as today. No build change. It is to
    be measured with O2 on a fenvix machine.
+3. **A3** (`.resolves`/`.rejects` wrappers are not assertions): built with code review 1's B4.
+4. **A4, S6 is a switch, off by default.** GitHub's runner prints a service container's whole log into the job log
+   when it stops the containers, so S6's statement log would put every test statement into the customer's CI log.
+   - **Off (the default):** no `log_statement` is set on lane or chain databases. R8's statement-line rules do not
+     run: watched names, continuations, long messages and stray lines. The S6 line next to the proof says that reads
+     hidden on purpose are not watched (a superuser `SET track_counts = off`, `ctid` reads, `dblink` or `postgres_fdw`
+     from inside the server, the `log_*` settings), and that `--db-strict` watches them.
+   - **On (`fenvix-run node --db-strict`, or `FENVIX_DB_STRICT=1`):** S6 runs exactly as built before. The summary
+     shows S6's function-body limit and says that every lane statement is in the database's log, which goes into the
+     CI job log. `database_lanes.strict` records the mode.
+   - **Both modes:** E9, R8's refused-line rule and R8's SQLSTATE rules run in both modes.
+   - **Two changes that follow from it:**
+     - the self-test checks its statement line only when strict is on; it checks the failed login and the 57014 line
+       in both modes;
+     - I5's end-of-run line is now a `RAISE LOG` from a `DO` block, which is logged whether or not `log_statement` is
+       set.
+   - **Tests, failing first** (`harness/dblanes/evidence/a4-before.txt`):
+     - `test_s6_off_by_default_live` (no `log_statement` on a lane and no statement line without the switch; both with
+       it);
+     - `test_s6_off_r8_keeps_refused_and_class_rules`;
+     - `test_s6_off_by_default_e2e` (off: the read-hiding file stays proven and the S6 line is next to the proof; on
+       with `FENVIX_DB_STRICT=1`: the file is unproven);
+     - T24's end-to-end test now runs with `--db-strict` and checks the CI-job-log line.
+   - **Test changes:** T24's unit tests that need statement lines pass `strict=True`, and the log-fixture tests call
+     `r8(..., strict=True)`. Their checks are unchanged; they test the switched-on mode the rules belong to.
 
 ## Code review 1 (new-brain `dbl/code-review-1.md`, on eaea777)
 
@@ -214,10 +240,12 @@ Evidence: `harness/dblanes/evidence/code-review-3-before.txt`.
 - **Before:** the plan says the declared limits are "shown next to the proof", but neither `runner/dblanes.py` nor
   `runner/fenvix-run` wrote them anywhere.
 - **Now:** when a job ran with database lanes, `summary.json` has a `declared_limits` list right after `proof`, and the
-  step summary has a "Declared limits (database lanes)" section. Each limit is one short line (`DECLARED_LIMITS` in
-  `runner/dblanes.py`):
+  step summary has a "Declared limits (database lanes)" section. Each limit is one short line
+  (`declared_limits(strict)` in `runner/dblanes.py`):
   - **S4:** a lane database's name, oid and activity counters differ from the serial run's, and are outside the proof;
-  - **S6:** SQL inside a function body is not seen by the log check;
+  - **S6, depending on the switch (A4):**
+    - off: reads hidden on purpose are not watched, and `--db-strict` watches them;
+    - on: SQL inside a function body is not seen, and the statement log goes into the CI job log;
   - **S7:** cluster-wide views (`pg_stat_activity`, `pg_locks`, connection counts, other lanes' `pg_database` rows)
     show the other lanes;
   - **S7:** a superuser connection option that silences the log (`PGOPTIONS='-c log_statement=none'`) is not seen.
@@ -295,6 +323,7 @@ file be proven.
 | Code review 2: N1-N5, each test-first; final re-run | ~1 h |
 | Code review 3: I1, I2; two full runs in a row | ~1 h, mostly waiting for suites |
 | Declared limits next to the proof (S4, S6, S7, A2), test-first; final checks | ~0.75 h |
+| Amendment A4 (S6 switch), test-first; final checks | ~1 h |
 
 ## Rollback
 
