@@ -1,0 +1,18 @@
+{
+ "repo": "NJUPT-SAST/sast-people-next",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-End Tests",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/.github/workflows/test.yml",
+   "regex": "Test\\ Suite / End\\-to\\-End\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

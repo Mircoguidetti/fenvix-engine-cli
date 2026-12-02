@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "lint-and-test",
+   "postgres": "https://raw.githubusercontent.com/gmu-cs321-fall2026/Events_and_Resources/6b445ed14902d5d8521dd7c0c018cdb9ed1ac1a7/.github/workflows/ci.yml#L45 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gmu-cs321-fall2026/Events_and_Resources/6b445ed14902d5d8521dd7c0c018cdb9ed1ac1a7/.github/workflows/ci.yml#L127 step: npm test",
+     "https://raw.githubusercontent.com/gmu-cs321-fall2026/Events_and_Resources/6b445ed14902d5d8521dd7c0c018cdb9ed1ac1a7/frontend/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {},
+   "env": {
+    "DB_URL": "jdbc:postgresql://localhost:5432/events",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "dev"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/gmu-cs321-fall2026/Events_and_Resources/6b445ed14902d5d8521dd7c0c018cdb9ed1ac1a7/frontend/package.json#L11",
+  "",
+  ""
+ ]
+}

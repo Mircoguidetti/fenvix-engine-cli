@@ -1,0 +1,81 @@
+{
+ "workflow_file": "gmail-source-contract.yml",
+ "workflow_path": ".github/workflows/gmail-source-contract.yml",
+ "test_workflow_file": ".github/workflows/gmail-source-contract.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Installed\\ Gmail\\ source\\ on\\ Node\\ 22"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "consumer",
+   "name": "Installed Gmail source on Node ${{ matrix.node }}",
+   "postgres": "https://raw.githubusercontent.com/framerslab/agentos-extensions/8888fa75c1f65a1ed982ea68c423ae9c7cf83ef3/.github/workflows/gmail-source-contract.yml#L32 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/framerslab/agentos-extensions/8888fa75c1f65a1ed982ea68c423ae9c7cf83ef3/.github/workflows/gmail-source-contract.yml#L129 step: node --test --test-reporter=tap --test-concurrency=1 out/gmail-source.contract.js out/gmail-source.conformance.js > contract.tap 2>&1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-reporter=tap --test-concurrency=1 out/gmail-source.contract.js out/gmail-source.conformance.js > contract.tap 2>&1",
+   "library": null,
+   "app_test": "test target: `node --test --test-reporter=tap --test-concurrency=1 out/gmail-source.contract.js out/gmail-source.conformance.js > contract.tap 2>&1` in .",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "AGENTOS_TEST_POSTGRES_URL": "postgresql://postgres:ci_test_password@localhost:5432/postgres",
+    "SELECTED_CORE_VERSION": "${{ vars.GMAIL_SOURCE_CORE_VERSION }}",
+    "SELECTED_AS_VERSION": "${{ vars.SOURCE_FOUNDATION_AS_VERSION }}",
+    "SELECTED_ADAPTER_VERSION": "${{ vars.SOURCE_FOUNDATION_ADAPTER_VERSION }}",
+    "SELECTED_GMAIL_BASELINE": "${{ vars.GMAIL_SOURCE_BASELINE_VERSION }}",
+    "SELECTED_GMAIL_VERSION": "${{ vars.GMAIL_SOURCE_CONTRACT_VERSION }}"
+   },
+   "regex": "Installed\\ Gmail\\ source\\ on\\ Node\\ 22",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "source-foundation.yml",
+   ".github/workflows/source-foundation.yml"
+  ],
+  [
+   "zoom-rtms.yml",
+   ".github/workflows/zoom-rtms.yml"
+  ],
+  [
+   "release.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/framerslab/agentos-extensions/8888fa75c1f65a1ed982ea68c423ae9c7cf83ef3/.github/workflows/gmail-source-contract.yml#L129",
+  "",
+  ""
+ ]
+}

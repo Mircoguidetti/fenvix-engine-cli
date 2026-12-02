@@ -1,0 +1,57 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hernihistorie/rhinventory/8a154e0a501f424c66b40f4c3d1709a42ed7b68e/.github/workflows/pytest.yml#L12 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hernihistorie/rhinventory/8a154e0a501f424c66b40f4c3d1709a42ed7b68e/.github/workflows/pytest.yml#L52 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hernihistorie/rhinventory/8a154e0a501f424c66b40f4c3d1709a42ed7b68e/.github/workflows/pytest.yml#L52",
+  "https://raw.githubusercontent.com/hernihistorie/rhinventory/8a154e0a501f424c66b40f4c3d1709a42ed7b68e/pyproject.toml",
+  "config without -n"
+ ]
+}

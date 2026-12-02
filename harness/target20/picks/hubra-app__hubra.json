@@ -1,0 +1,62 @@
+{
+ "workflow_file": "release-checks.yml",
+ "workflow_path": ".github/workflows/release-checks.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hubra-app/hubra/25a00489a277b8c26858d85a5b3c95cff9172afc/.github/workflows/ci.yml#L303 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hubra-app/hubra/25a00489a277b8c26858d85a5b3c95cff9172afc/.github/workflows/ci.yml#L287 step: pip install pytest pytest-flask pytest-xdist"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-flask pytest-xdist",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-flask pytest-xdist` in app/backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://hubra:hubra@localhost:5432/hubra_test"
+   },
+   "regex": "ci / backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "images.yml",
+   ".github/workflows/release-checks.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hubra-app/hubra/25a00489a277b8c26858d85a5b3c95cff9172afc/.github/workflows/ci.yml#L287",
+  "https://raw.githubusercontent.com/hubra-app/hubra/25a00489a277b8c26858d85a5b3c95cff9172afc/app/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

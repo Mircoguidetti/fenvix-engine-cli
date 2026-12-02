@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint and tests",
+   "postgres": "https://raw.githubusercontent.com/Linkcharsoft/django-base-project/8619744dc1ce518e6a1ca3e123cc2cca2d9c1ca3/.github/workflows/ci.yml#L35 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Linkcharsoft/django-base-project/8619744dc1ce518e6a1ca3e123cc2cca2d9c1ca3/.github/workflows/ci.yml#L103 step: uv run pytest --cov=. --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=. --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=. --cov-report=term-missing` in .",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-secret-key-not-used-anywhere-else",
+    "DEBUG": "True",
+    "IS_PRODUCTION": "False",
+    "FRONT_URL": "http://localhost:3000",
+    "CSRF_TRUSTED_ORIGINS": "http://localhost:8000",
+    "ALLOWED_HOSTS": "localhost:8000",
+    "CORS_ALLOWED_URLS": "http://localhost:3000,http://localhost:8000",
+    "DB_ENGINE": "postgresql",
+    "DB_NAME": "test_db",
+    "DB_USER": "test_user",
+    "DB_PASSWORD": "test_password",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "EMAIL_PROVIDER": "console",
+    "USE_S3": "False"
+   },
+   "regex": "Lint\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Linkcharsoft/django-base-project/8619744dc1ce518e6a1ca3e123cc2cca2d9c1ca3/.github/workflows/ci.yml#L103",
+  "https://raw.githubusercontent.com/Linkcharsoft/django-base-project/8619744dc1ce518e6a1ca3e123cc2cca2d9c1ca3/pyproject.toml",
+  "config without -n"
+ ]
+}

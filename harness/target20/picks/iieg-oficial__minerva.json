@@ -1,0 +1,53 @@
+{
+ "workflow_file": "docker-publish.yml",
+ "workflow_path": ".github/workflows/docker-publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/iieg-oficial/minerva/ad4d5c7b798f0a0cd8ba9652c485da8469709c39/.github/workflows/ci.yml#L43 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iieg-oficial/minerva/ad4d5c7b798f0a0cd8ba9652c485da8469709c39/.github/workflows/ci.yml#L68 step: pytest tests/test_*_pg.py -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_*_pg.py -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_*_pg.py -v` in backend",
+   "step_env": {},
+   "env": {
+    "MINERVA_TEST_POSTGRES_URL": "postgresql+psycopg://minerva:minerva@localhost:5432/minerva_test"
+   },
+   "regex": "validate / backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/iieg-oficial/minerva/ad4d5c7b798f0a0cd8ba9652c485da8469709c39/.github/workflows/ci.yml#L68",
+  "https://raw.githubusercontent.com/iieg-oficial/minerva/ad4d5c7b798f0a0cd8ba9652c485da8469709c39/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

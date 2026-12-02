@@ -1,0 +1,64 @@
+{
+ "workflow_file": "visit-verification-check.yml",
+ "workflow_path": ".github/workflows/visit-verification-check.yml",
+ "test_workflow_file": ".github/workflows/visit-verification-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NostosPassport/nostos-passport/ac705336c6bd12ebc6e5aa0bad092cdac6ef12f4/.github/workflows/visit-verification-check.yml#L32 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NostosPassport/nostos-passport/ac705336c6bd12ebc6e5aa0bad092cdac6ef12f4/.github/workflows/visit-verification-check.yml#L71 step: pnpm test",
+     "https://raw.githubusercontent.com/NostosPassport/nostos-passport/ac705336c6bd12ebc6e5aa0bad092cdac6ef12f4/backend/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://nostos:nostos@localhost:5432/nostos_codex?schema=public",
+    "DIRECT_URL": "postgresql://nostos:nostos@localhost:5432/nostos_codex?schema=public",
+    "TEST_DATABASE_URL": "postgresql://nostos:nostos@localhost:5432/nostos_codex_test?schema=public",
+    "STORAGE_DRIVER": "local",
+    "APP_ENV": "development",
+    "UPLOAD_URL_SECRET": "dev-only-upload-url-secret-change-me-0000",
+    "SHARE_TOKEN_SECRET": "dev-only-collection-share-secret-change-me"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/NostosPassport/nostos-passport/ac705336c6bd12ebc6e5aa0bad092cdac6ef12f4/backend/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/NostosPassport/nostos-passport/ac705336c6bd12ebc6e5aa0bad092cdac6ef12f4/backend/vitest.config.ts#L7",
+  ""
+ ]
+}

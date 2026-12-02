@@ -1,0 +1,18 @@
+{
+ "repo": "increase-roas/paperclip-live",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "visual",
+   "name": "Storybook visual regression",
+   "file": ".github/workflows/storybook-visual.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/increase-roas/paperclip-live/6e90f3de690271b7972ed3393812baa12a4a7bd9/.github/workflows/storybook-visual.yml",
+   "regex": "Storybook\\ visual\\ regression( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

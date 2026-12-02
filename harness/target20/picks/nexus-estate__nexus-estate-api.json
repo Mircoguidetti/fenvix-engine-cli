@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Build, Lint & Test",
+   "postgres": "https://raw.githubusercontent.com/nexus-estate/nexus-estate-api/7a157926aeeaba7dddf8eef8f390cd90a0d3f191/.github/workflows/ci.yml#L28 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nexus-estate/nexus-estate-api/7a157926aeeaba7dddf8eef8f390cd90a0d3f191/.github/workflows/ci.yml#L78 step: npm test -- --no-coverage",
+     "https://raw.githubusercontent.com/nexus-estate/nexus-estate-api/7a157926aeeaba7dddf8eef8f390cd90a0d3f191/package.json#L39 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --no-coverage",
+   "library": null,
+   "app_test": "test target: `npm test -- --no-coverage` in .",
+   "step_env": {},
+   "env": {
+    "DB_POSTGRES_HOST": "localhost",
+    "DB_POSTGRES_PORT": "5432",
+    "DB_POSTGRES_USER": "test",
+    "DB_POSTGRES_PASS": "test",
+    "DB_POSTGRES_NAME": "nexus_estate_test",
+    "DB_POSTGRES_ADMIN_NAME": "postgres",
+    "CUSTOMER_JWT_ACCESS_SECRET": "ci-customer-access-secret-which-is-long-enough-32",
+    "CUSTOMER_JWT_REFRESH_SECRET": "ci-customer-refresh-secret-which-is-long-enough-32",
+    "ADMIN_JWT_ACCESS_SECRET": "ci-admin-access-secret-which-is-long-enough-32",
+    "ADMIN_JWT_REFRESH_SECRET": "ci-admin-refresh-secret-which-is-long-enough-32",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "SWAGGER_ENABLED": "false"
+   },
+   "regex": "Build,\\ Lint\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/nexus-estate/nexus-estate-api/7a157926aeeaba7dddf8eef8f390cd90a0d3f191/package.json#L39",
+  "https://raw.githubusercontent.com/nexus-estate/nexus-estate-api/7a157926aeeaba7dddf8eef8f390cd90a0d3f191/package.json",
+  "config without a serial key"
+ ]
+}

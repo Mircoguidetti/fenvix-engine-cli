@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ and\\ schema\\ drift"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "Migrations and schema drift",
+   "postgres": "https://raw.githubusercontent.com/meith-dev/meith/de14598521ee427100090ed9d5973cd93769d0e3/.github/workflows/ci.yml#L251 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/meith-dev/meith/de14598521ee427100090ed9d5973cd93769d0e3/.github/workflows/ci.yml#L195 step: pnpm test",
+     "https://raw.githubusercontent.com/meith-dev/meith/de14598521ee427100090ed9d5973cd93769d0e3/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/forum_test",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/forum_test",
+    "DATA_SOURCE": "postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/forum_test",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/forum_test",
+    "DATA_SOURCE": "postgres"
+   },
+   "regex": "Migrations\\ and\\ schema\\ drift",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/meith-dev/meith/de14598521ee427100090ed9d5973cd93769d0e3/package.json#L21",
+  "https://raw.githubusercontent.com/meith-dev/meith/de14598521ee427100090ed9d5973cd93769d0e3/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

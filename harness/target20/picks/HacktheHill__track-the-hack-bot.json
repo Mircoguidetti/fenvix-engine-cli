@@ -1,0 +1,63 @@
+{
+ "workflow_file": "container.yml",
+ "workflow_path": ".github/workflows/container.yml",
+ "test_workflow_file": ".github/workflows/container.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate\\-image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate-image",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HacktheHill/track-the-hack-bot/b3bc69370710046d89968fa37653c2cbbf7d6cb9/.github/workflows/container.yml#L24 services.postgres.image postgres:17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HacktheHill/track-the-hack-bot/b3bc69370710046d89968fa37653c2cbbf7d6cb9/.github/workflows/container.yml#L42 step: npm test",
+     "https://raw.githubusercontent.com/HacktheHill/track-the-hack-bot/b3bc69370710046d89968fa37653c2cbbf7d6cb9/package.json#L10 test: npm run build && node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "VERIFICATION_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/verification_test"
+   },
+   "env": {
+    "VERIFICATION_TEST_DATABASE_URL": "postgres://postgres@127.0.0.1:5432/verification_test"
+   },
+   "regex": "validate\\-image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/HacktheHill/track-the-hack-bot/b3bc69370710046d89968fa37653c2cbbf7d6cb9/package.json#L10",
+  "",
+  ""
+ ]
+}

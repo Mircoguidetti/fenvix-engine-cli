@@ -1,0 +1,18 @@
+{
+ "repo": "MindsOfFuture/Academy",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "file": ".github/workflows/playwright.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/playwright.config.ts",
+   "regex": "test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

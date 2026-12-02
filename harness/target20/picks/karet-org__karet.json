@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/karet-org/karet/5d3440b77d7c5490376f2b7074d6987e3cb847bd/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/karet-org/karet/5d3440b77d7c5490376f2b7074d6987e3cb847bd/.github/workflows/ci.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/karet-org/karet/5d3440b77d7c5490376f2b7074d6987e3cb847bd/package.json#L14 test: vitest --run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "KARET_LAKE_TEST_DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "KARET_LAKE_TEST_DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/postgres",
+    "REDIS_TEST_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/karet-org/karet/5d3440b77d7c5490376f2b7074d6987e3cb847bd/package.json#L14",
+  "https://raw.githubusercontent.com/karet-org/karet/5d3440b77d7c5490376f2b7074d6987e3cb847bd/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

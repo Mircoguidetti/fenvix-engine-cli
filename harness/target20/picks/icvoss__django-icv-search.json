@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Python\\ 3\\.11,\\ Django\\ 5\\.2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/icvoss/django-icv-search/d293c07936355f3e08e00922a66e33d9ead391eb/.github/workflows/ci.yml#L52 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/icvoss/django-icv-search/d293c07936355f3e08e00922a66e33d9ead391eb/.github/workflows/ci.yml#L77 step: pip install pytest pytest-django pytest-cov pytest-mock factory-boy djangorestframework django-filter celery"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-django pytest-cov pytest-mock factory-boy djangorestframework django-filter celery",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-django pytest-cov pytest-mock factory-boy djangorestframework django-filter celery` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "settings_migrations",
+    "PYTHONPATH": "src:tests",
+    "DB_NAME": "icv_test_db",
+    "DB_USER": "icv_test",
+    "DB_PASSWORD": "icv_test_password",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432"
+   },
+   "regex": "Test\\ \\(Python\\ 3\\.11,\\ Django\\ 5\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "django-version": "5.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/icvoss/django-icv-search/d293c07936355f3e08e00922a66e33d9ead391eb/.github/workflows/ci.yml#L77",
+  "https://raw.githubusercontent.com/icvoss/django-icv-search/d293c07936355f3e08e00922a66e33d9ead391eb/pyproject.toml",
+  "config without -n"
+ ]
+}

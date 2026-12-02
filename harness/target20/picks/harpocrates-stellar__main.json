@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Python tests",
+   "postgres": "https://raw.githubusercontent.com/harpocrates-stellar/main/9143bb183327197ac6c9fc1e284c9d80ca6c981e/.github/workflows/backend-tests.yml#L29 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/harpocrates-stellar/main/9143bb183327197ac6c9fc1e284c9d80ca6c981e/.github/workflows/backend-tests.yml#L76 step: .venv/bin/python -m pip install pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/python -m pip install pytest pytest-cov",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pip install pytest pytest-cov` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "CORS_ORIGINS": "http://localhost:5173,http://localhost,http://127.0.0.1:5173",
+    "DATABASE_URL": "",
+    "NOIR_WORKER_ENABLED": "false"
+   },
+   "regex": "Python\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/harpocrates-stellar/main/9143bb183327197ac6c9fc1e284c9d80ca6c981e/.github/workflows/backend-tests.yml#L76",
+  "",
+  ""
+ ]
+}

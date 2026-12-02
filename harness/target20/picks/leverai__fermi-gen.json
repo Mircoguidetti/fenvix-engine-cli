@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci-cd-orchestrator.yml",
+ "workflow_path": ".github/workflows/ci-cd-orchestrator.yml",
+ "test_workflow_file": ".github/workflows/fermi-api-ci-cd.yml",
+ "caller_job": "api",
+ "test_job_names": [
+  "API\\ Workflow / Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/leverai/fermi-gen/b313ad761b6f92cd48aecf49b5d94986f7714d27/.github/workflows/fermi-api-ci-cd.yml#L46 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/leverai/fermi-gen/b313ad761b6f92cd48aecf49b5d94986f7714d27/.github/workflows/fermi-api-ci-cd.yml#L101 step: make test-api-integration-ci",
+     "https://raw.githubusercontent.com/leverai/fermi-gen/b313ad761b6f92cd48aecf49b5d94986f7714d27/Makefile#L82 make test-api-integration-ci"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-api-integration-ci",
+   "library": null,
+   "app_test": "test target: `make test-api-integration-ci` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5433/fermi-db",
+    "FIRESTORE_EMULATOR_HOST": "localhost:8080",
+    "FIREBASE_AUTH_EMULATOR_HOST": "localhost:9099",
+    "GOOGLE_CLOUD_PROJECT": "fermi-local",
+    "USE_EMULATORS": "True"
+   },
+   "regex": "API\\ Workflow / Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/leverai/fermi-gen/b313ad761b6f92cd48aecf49b5d94986f7714d27/Makefile#L82",
+  "https://raw.githubusercontent.com/leverai/fermi-gen/b313ad761b6f92cd48aecf49b5d94986f7714d27/pyproject.toml",
+  "config without -n"
+ ]
+}

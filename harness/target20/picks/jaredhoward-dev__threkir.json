@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Schema\\ /\\ type\\ drift\\ \\+\\ web\\ unit\\ tests",
+  "Edge\\ Function\\ tests\\ \\(Deno\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "parity-types",
+   "name": "Schema / type drift + web unit tests",
+   "postgres": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml#L994 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml#L1003 step: if ! node --test apps/backend/scripts/check_migration_versions.test.mjs; then"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "if ! node --test apps/backend/scripts/check_migration_versions.test.mjs; then",
+   "library": null,
+   "app_test": "test target: `if ! node --test apps/backend/scripts/check_migration_versions.test.mjs; then` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_CLI_VERSION": "${{ inputs.version }}",
+    "SUPABASE_CONFIG": "${{ inputs.config }}",
+    "GHCR_TOKEN": "${{ github.token }}",
+    "GHCR_USER": "${{ github.actor }}"
+   },
+   "regex": "Schema\\ /\\ type\\ drift\\ \\+\\ web\\ unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "edge-functions",
+   "name": "Edge Function tests (Deno)",
+   "postgres": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml#L994 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml#L4259 step: if ! node --test apps/backend/scripts/check_edge_function_test_vacuity.test.mjs; then"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "if ! node --test apps/backend/scripts/check_edge_function_test_vacuity.test.mjs; then",
+   "library": null,
+   "app_test": "test target: `if ! node --test apps/backend/scripts/check_edge_function_test_vacuity.test.mjs; then` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_CLI_VERSION": "${{ inputs.version }}",
+    "SUPABASE_CONFIG": "${{ inputs.config }}",
+    "GHCR_TOKEN": "${{ github.token }}",
+    "GHCR_USER": "${{ github.actor }}",
+    "SUPABASE_TEST_URL": "http://127.0.0.1:24321",
+    "REVENUECAT_WEBHOOK_SECRET": "ci-revenuecat-secret",
+    "STRAVA_WEBHOOK_SECRET": "ci-strava-webhook-secret-32chars-ok",
+    "STRAVA_VERIFY_TOKEN": "ci-strava-verify-token-32-chars-ok",
+    "STRIPE_EVENTS_WEBHOOK_SECRET": "ci-stripe-events-secret",
+    "CRON_SECRET": "ci-cron-secret-at-least-32-chars-ok",
+    "SEND_EMAIL_HOOK_SECRET": "v1,Y2ktYXV0aC1lbWFpbC1ob29rLXNlY3JldC0zMmNoYXJz",
+    "MAILPIT_URL": "http://127.0.0.1:24324",
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ env.SUPABASE_SERVICE_ROLE_KEY }}"
+   },
+   "regex": "Edge\\ Function\\ tests\\ \\(Deno\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml#L1003",
+  "",
+  ""
+ ]
+}

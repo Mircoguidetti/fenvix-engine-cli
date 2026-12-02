@@ -1,0 +1,18 @@
+{
+ "repo": "italia/pa-webinar",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Smoke Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'arc-runner-pa-webinar' }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/italia/pa-webinar/954d6f389685323a6301f4dec42226a35effa5a6/.github/workflows/ci.yml",
+   "regex": "E2E\\ Smoke\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

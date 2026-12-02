@@ -1,0 +1,90 @@
+{
+ "repo": "jaredhoward-dev/threkir",
+ "jobs": [
+  {
+   "job_id": "mobile-android-e2e",
+   "name": "mobile_android integration_test (emulator)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "mobile_android\\ integration_test\\ \\(emulator\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-web",
+   "name": "Web e2e (Playwright) \u2014 shard ${{ matrix.shard }}/14",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 14 jobs",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \\(Playwright\\)\\ \u2014\\ shard\\ .*?/14( \\(.*\\))?",
+   "matrix_jobs": 14
+  },
+  {
+   "job_id": "e2e-web-livehub",
+   "name": "Web e2e \u2014 Go live-hub (WebSocket)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \u2014\\ Go\\ live\\-hub\\ \\(WebSocket\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-web-exporthub",
+   "name": "Web e2e \u2014 queued Art 20 export (Go worker)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \u2014\\ queued\\ Art\\ 20\\ export\\ \\(Go\\ worker\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-web-sso",
+   "name": "Web e2e \u2014 SSO / OAuth (mock OIDC)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \u2014\\ SSO\\ /\\ OAuth\\ \\(mock\\ OIDC\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-web-built",
+   "name": "Web e2e \u2014 built app, error reporting accepted",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \u2014\\ built\\ app,\\ error\\ reporting\\ accepted( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-web-configured",
+   "name": "Web e2e \u2014 configured integrations",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/jaredhoward-dev/threkir/4940c317a287c4d15667f62141d9867d95f184b5/.github/workflows/ci.yml",
+   "regex": "Web\\ e2e\\ \u2014\\ configured\\ integrations( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "backend-render-cd.yml",
+ "workflow_path": ".github/workflows/backend-render-cd.yml",
+ "test_workflow_file": ".github/workflows/backend-render-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate backend",
+   "postgres": "https://raw.githubusercontent.com/InsuranceManagement/insurance-management/1ec544dc5d83227f29d9c0be1511c8f4aca63ab5/.github/workflows/backend-render-cd.yml#L35 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InsuranceManagement/insurance-management/1ec544dc5d83227f29d9c0be1511c8f4aca63ab5/.github/workflows/backend-render-cd.yml#L82 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/InsuranceManagement/insurance-management/1ec544dc5d83227f29d9c0be1511c8f4aca63ab5/backend/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/insurance_management",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/insurance_management",
+    "JWT_SECRET": "ci-test-jwt-secret",
+    "CSRF_SECRET": "ci-test-csrf-secret"
+   },
+   "regex": "Validate\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/InsuranceManagement/insurance-management/1ec544dc5d83227f29d9c0be1511c8f4aca63ab5/backend/package.json#L16",
+  "",
+  ""
+ ]
+}

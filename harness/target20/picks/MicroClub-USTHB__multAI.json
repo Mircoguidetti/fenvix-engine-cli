@@ -1,0 +1,80 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/MicroClub-USTHB/multAI/0336dcdf66a5915d06ec757e9094818787731f89/.github/workflows/backend-ci.yml#L66 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MicroClub-USTHB/multAI/0336dcdf66a5915d06ec757e9094818787731f89/.github/workflows/backend-ci.yml#L114 step: uv run pytest tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_USER": "test",
+    "POSTGRES_PASSWORD": "test",
+    "POSTGRES_DB": "test_db",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_HOST": "localhost",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "NATS_PORT": "4222",
+    "NATS_HOST": "localhost",
+    "NATS_PASSWORD": "dummy",
+    "NATS_USER": "dummy",
+    "MINIO_API_PORT": "9000",
+    "MINIO_ROOT_USER": "minioadmin",
+    "MINIO_ROOT_PASSWORD": "minioadmin",
+    "MINIO_HOST": "localhost",
+    "jwt_secret": "test_secret",
+    "encryption_key": "MPCSXH0IYfkp8JTpUNH0vUVyDlUeP6OKI8kz5iK54mw=",
+    "FACE_ENCRYPTION_KEY": "test_face_encryption_key",
+    "FIREBASE_CREDENTIALS_PATH": "dummy.json",
+    "OTP_ACTIVATED": "True"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MicroClub-USTHB/multAI/0336dcdf66a5915d06ec757e9094818787731f89/.github/workflows/backend-ci.yml#L114",
+  "https://raw.githubusercontent.com/MicroClub-USTHB/multAI/0336dcdf66a5915d06ec757e9094818787731f89/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

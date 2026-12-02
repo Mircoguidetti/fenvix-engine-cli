@@ -1,0 +1,73 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Rust\\ checks\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rust",
+   "name": "Rust checks and tests",
+   "postgres": "https://raw.githubusercontent.com/Midwess/compallm/9ba993c510bcf01adcdf972c462cbd35fbcb3cf2/.github/workflows/quality.yml#L44 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Midwess/compallm/9ba993c510bcf01adcdf972c462cbd35fbcb3cf2/.github/workflows/quality.yml#L102 step: node --test test/tests/input_contract.mjs test/tests/provider_form_contract.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/tests/input_contract.mjs test/tests/provider_form_contract.mjs",
+   "library": null,
+   "app_test": "test target: `node --test test/tests/input_contract.mjs test/tests/provider_form_contract.mjs` in .",
+   "step_env": {},
+   "env": {
+    "CARGO_TERM_COLOR": "always",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "DATABASE_URL": "postgres://root:shh@127.0.0.1:5432/compallm",
+    "COMPALLM_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "CATALOG_TYPES_TEST_URL": "${{ env.DATABASE_URL }}",
+    "PERSONAL_CATALOG_TEST_URL": "${{ env.DATABASE_URL }}",
+    "CATALOG_RELATIONAL_TEST_URL": "${{ env.DATABASE_URL }}",
+    "CATALOG_IMPORT_TEST_URL": "${{ env.DATABASE_URL }}",
+    "PROVIDER_CREDENTIAL_SECRET": "ci-provider-credential-secret-for-disposable-test-data-only"
+   },
+   "regex": "Rust\\ checks\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Midwess/compallm/9ba993c510bcf01adcdf972c462cbd35fbcb3cf2/.github/workflows/quality.yml#L102",
+  "",
+  ""
+ ]
+}

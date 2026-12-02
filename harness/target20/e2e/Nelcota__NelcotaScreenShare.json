@@ -1,0 +1,18 @@
+{
+ "repo": "Nelcota/NelcotaScreenShare",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (real Playwright, Postgres and LiveKit)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Nelcota/NelcotaScreenShare/0edd945253899a57f1a886dc8c668a6881a0faba/playwright.config.ts",
+   "regex": "E2E\\ \\(real\\ Playwright,\\ Postgres\\ and\\ LiveKit\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

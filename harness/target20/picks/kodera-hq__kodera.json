@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-server.yml",
+ "caller_job": "server",
+ "test_job_names": [
+  "server / Server\\ Lint,\\ Types,\\ Contracts\\ \\&\\ EE\\ Suite",
+  "server / Server\\ PostgreSQL\\ Unit\\ \\&\\ Integration\\ Suite\\ \\(Shard\\ .+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-static-and-unit",
+   "name": "Server Lint, Types, Contracts & EE Suite",
+   "postgres": "https://raw.githubusercontent.com/kodera-hq/kodera/31935baf99034e1f8c591122c72da526878d776f/.github/workflows/ci-server.yml#L113 services.postgres.image postgres:16.16@sha256:dd2bf3ce2dc83a81674cf7f217fcfd8a5009a4b325dda5b843bfee82a06cff6f",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kodera-hq/kodera/31935baf99034e1f8c591122c72da526878d776f/.github/workflows/ci-server.yml#L195 step: node --test test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test test/*.test.mjs` in apps/server/yjs_collab",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://kodera:kodera@localhost:5432/kodera_server",
+    "DJANGO_SECRET_KEY": "ci-only-not-a-secret",
+    "PGPASSWORD": "kodera"
+   },
+   "regex": "server / Server\\ Lint,\\ Types,\\ Contracts\\ \\&\\ EE\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "server-unit-shards",
+   "name": "Server PostgreSQL Unit & Integration Suite (Shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/kodera-hq/kodera/31935baf99034e1f8c591122c72da526878d776f/.github/workflows/ci-server.yml#L113 services.postgres.image postgres:16.16@sha256:dd2bf3ce2dc83a81674cf7f217fcfd8a5009a4b325dda5b843bfee82a06cff6f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kodera-hq/kodera/31935baf99034e1f8c591122c72da526878d776f/.github/workflows/ci-server.yml#L160 step: env -i PATH=\"$PATH\" HOME=\"$HOME\" DATABASE_URL=\"$DATABASE_URL\" DJANGO_SECRET_KEY=\"$DJANGO_SECRET_KEY\" uv run pytest \"${SHARD_TARGETS[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "env -i PATH=\"$PATH\" HOME=\"$HOME\" DATABASE_URL=\"$DATABASE_URL\" DJANGO_SECRET_KEY=\"$DJANGO_SECRET_KEY\" uv run pytest \"${SHARD_TARGETS[@]}\"",
+   "library": null,
+   "app_test": "test target: `env -i PATH=\"$PATH\" HOME=\"$HOME\" DATABASE_URL=\"$DATABASE_URL\" DJANGO_SECRET_KEY=\"$DJANGO_SECRET_KEY\" uv run pytest \"${SHARD_TARGETS[@]}\"` in apps/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://kodera:kodera@localhost:5432/kodera_server",
+    "DJANGO_SECRET_KEY": "ci-only-not-a-secret",
+    "PGPASSWORD": "kodera"
+   },
+   "regex": "server / Server\\ PostgreSQL\\ Unit\\ \\&\\ Integration\\ Suite\\ \\(Shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/kodera-hq/kodera/31935baf99034e1f8c591122c72da526878d776f/.github/workflows/ci-server.yml#L195",
+  "",
+  ""
+ ]
+}

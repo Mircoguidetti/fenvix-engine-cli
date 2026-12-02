@@ -1,0 +1,66 @@
+{
+ "workflow_file": "estate-green.yml",
+ "workflow_path": ".github/workflows/estate-green.yml",
+ "test_workflow_file": ".github/workflows/estate-green.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "verify",
+   "postgres": "https://raw.githubusercontent.com/Mind-Reply/mindreply-app/4ee03cf06bafa79c7a15760c54b1d8845535e4bb/.github/workflows/estate-green.yml#L15 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mind-Reply/mindreply-app/4ee03cf06bafa79c7a15760c54b1d8845535e4bb/.github/workflows/estate-green.yml#L57 step: node --test packages/llm-gateway/engine.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test packages/llm-gateway/engine.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test packages/llm-gateway/engine.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PLAYWRIGHT_WEB_SERVER_COMMAND": "pnpm --filter web-replycontrol dev",
+    "DATABASE_URL": "postgresql://ci:ci@127.0.0.1:5432/ci?schema=public",
+    "DIRECT_URL": "postgresql://ci:ci@127.0.0.1:5432/ci?schema=public",
+    "CLERK_SECRET_KEY": "sk_test_ci_placeholder",
+    "STRIPE_SECRET_KEY": "rk_test_ci_placeholder",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_placeholder",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_Y2xlcmsubWluZHJlcGx5LnRlc3Qk",
+    "STRIPE_METER_BILLING_ENABLED": "false"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Mind-Reply/mindreply-app/4ee03cf06bafa79c7a15760c54b1d8845535e4bb/.github/workflows/estate-green.yml#L57",
+  "",
+  ""
+ ]
+}

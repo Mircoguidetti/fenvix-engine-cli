@@ -1,0 +1,18 @@
+{
+ "repo": "getminibrain/minibrain",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Core journey in a browser",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getminibrain/minibrain/7e6af2ade5ba054732b148883e43df491f492e6e/.github/workflows/ci.yml",
+   "regex": "CI / Core\\ journey\\ in\\ a\\ browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

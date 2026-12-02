@@ -1,0 +1,18 @@
+{
+ "repo": "olbos-technologies/OlbosTrade",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/olbos-technologies/OlbosTrade/b4e211c2a52e5ad196bf4fee1f23948fb1b9ccd1/frontend/playwright.config.ts",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

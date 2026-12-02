@@ -1,0 +1,70 @@
+{
+ "workflow_file": "on-pull-request.yml",
+ "workflow_path": ".github/workflows/on-pull-request.yml",
+ "test_workflow_file": ".github/workflows/postgres-tests.yml",
+ "caller_job": "postgres-tests",
+ "test_job_names": [
+  "PostgreSQL\\ Tests / Registered\\ PostgreSQL\\ Suites"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dependency-updates"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Registered PostgreSQL Suites",
+   "postgres": "https://raw.githubusercontent.com/happyvertical/sdk/f7ee93e2d461662e3187c5252b936e0b61306171/.github/workflows/postgres-tests.yml#L33 services.postgres.image pgvector/pgvector:pg17@sha256:d2ef61f42ef767baa5a1475393303cc235bcd92febd9d7014eddb48b41f3bad0",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/happyvertical/sdk/f7ee93e2d461662e3187c5252b936e0b61306171/.github/workflows/postgres-tests.yml#L53 step: pnpm turbo run test:postgres --concurrency=2",
+     "https://raw.githubusercontent.com/happyvertical/sdk/f7ee93e2d461662e3187c5252b936e0b61306171/packages/sql/package.json#L53 test:postgres: node ../../scripts/run-with-ci-postgres.mjs -- vitest --config ../../vitest.package.config.ts run src/postgres.spec.ts src/postgres-vector.spec.ts src/postgres-"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test:postgres --concurrency=2",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test:postgres --concurrency=2` in .",
+   "step_env": {
+    "CI_POSTGRES_BASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "NODE_AUTH_TOKEN": "${{ inputs.github-packages-token || inputs.auth-token || github.token }}",
+    "INPUT_ALLOW_EPHEMERAL_STORE": "${{ inputs.allow-ephemeral-store }}",
+    "NPM_TOKEN": "${{ inputs.auth-token }}",
+    "ONNXRUNTIME_NODE_INSTALL_CUDA": "skip",
+    "CI_POSTGRES_BASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "NODE_ENV": "test"
+   },
+   "regex": "PostgreSQL\\ Tests / Registered\\ PostgreSQL\\ Suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/happyvertical/sdk/f7ee93e2d461662e3187c5252b936e0b61306171/packages/sql/package.json#L53",
+  "https://raw.githubusercontent.com/happyvertical/sdk/f7ee93e2d461662e3187c5252b936e0b61306171/vitest.package.config.ts",
+  "config without a serial key"
+ ]
+}

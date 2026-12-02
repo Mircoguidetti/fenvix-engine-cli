@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HFLive/liveboard/9b2155ed100f72e29ca6ffa05cf03e6c61b4fb4a/.github/workflows/ci.yml#L100 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HFLive/liveboard/9b2155ed100f72e29ca6ffa05cf03e6c61b4fb4a/.github/workflows/ci.yml#L123 step: pnpm --filter @liveboard/api exec dotenv -e ../../.env -- jest src/modules/ai/ai-rag.integration.spec.ts --runInBand --coverage=false"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/HFLive/liveboard/9b2155ed100f72e29ca6ffa05cf03e6c61b4fb4a/.github/workflows/ci.yml#L129 step `Verify dependency-aware health endpoint`: pnpm --filter @liveboard/api exec dotenv -e ../../.env -- node dist/main.js > /tmp/liveboard-api.log 2>&1 &",
+   "cmd": "pnpm --filter @liveboard/api exec dotenv -e ../../.env -- jest src/modules/ai/ai-rag.integration.spec.ts --runInBand --coverage=false",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @liveboard/api exec dotenv -e ../../.env -- jest src/modules/ai/ai-rag.integration.spec.ts --runInBand --coverage=false` in .",
+   "step_env": {
+    "RUN_RAG_TESTS": "true"
+   },
+   "env": {
+    "RUN_RAG_TESTS": "true"
+   },
+   "regex": "integration\\-smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/HFLive/liveboard/9b2155ed100f72e29ca6ffa05cf03e6c61b4fb4a/.github/workflows/ci.yml#L123",
+  "",
+  ""
+ ]
+}

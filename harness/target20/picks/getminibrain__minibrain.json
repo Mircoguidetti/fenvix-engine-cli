@@ -1,0 +1,58 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres",
+   "postgres": "https://raw.githubusercontent.com/getminibrain/minibrain/7e6af2ade5ba054732b148883e43df491f492e6e/.github/workflows/ci.yml#L76 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getminibrain/minibrain/7e6af2ade5ba054732b148883e43df491f492e6e/.github/workflows/ci.yml#L102 step: uv run pytest -q -rs $(grep -l needs_postgres tests/*.py)"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -rs $(grep -l needs_postgres tests/*.py)",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -rs $(grep -l needs_postgres tests/*.py)` in .",
+   "step_env": {},
+   "env": {
+    "MINIBRAIN_TEST_POSTGRES_URL": "postgresql+psycopg://minibrain:minibrain@localhost:5432/minibrain_test"
+   },
+   "regex": "CI / Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/getminibrain/minibrain/7e6af2ade5ba054732b148883e43df491f492e6e/.github/workflows/ci.yml#L102",
+  "https://raw.githubusercontent.com/getminibrain/minibrain/7e6af2ade5ba054732b148883e43df491f492e6e/pyproject.toml",
+  "config without -n"
+ ]
+}

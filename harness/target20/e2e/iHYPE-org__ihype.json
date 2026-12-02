@@ -1,0 +1,18 @@
+{
+ "repo": "iHYPE-org/ihype",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "check",
+   "name": "Typecheck, lint, test, build, and browser smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/playwright.config.ts",
+   "regex": "Typecheck,\\ lint,\\ test,\\ build,\\ and\\ browser\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rust"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rust",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/memeloop-online/memeloop-token-center/2dde2edd1f3e1998cb13dc8c8928ba1dc6eac445/.github/workflows/ci.yml#L248 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/memeloop-online/memeloop-token-center/2dde2edd1f3e1998cb13dc8c8928ba1dc6eac445/.github/workflows/ci.yml#L289 step: node --test tests/load/test-benchmark-memory.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/load/test-benchmark-memory.ts",
+   "library": null,
+   "app_test": "test target: `node --test tests/load/test-benchmark-memory.ts` in .",
+   "step_env": {},
+   "env": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "DEBIAN_FRONTEND": "noninteractive",
+    "MTC_TEST_POSTGRES_URL": "postgres://token_center:token_center@127.0.0.1:5432/memeloop_token_center_test",
+    "MTC_TEST_CLICKHOUSE_URL": "http://127.0.0.1:8123",
+    "MTC_REQUEST_HISTORY_URL": "http://127.0.0.1:8123",
+    "MTC_SIGNED_IMPORT_COSIGN_IMAGE": "mtc-signed-import-cosign:${{ github.run_id }}",
+    "INSTALLER_SOURCE": "ghcr.io/memeloop-online/memeloop-token-center",
+    "INSTALLER_DIGEST": "sha256:7f04c3c5e65225bc4ea64243e52c51a37020927ff0fae00a66adabb552b141ed",
+    "INSTALLER_SOURCE_REVISION": "d72b3ad5c75efd8634390ce55a2e33d47cfa79f2",
+    "PLUGIN_SOURCE": "ghcr.io/memeloop-online/claude-code-wire",
+    "PLUGIN_DIGEST": "sha256:3e4160580005b15c9db1e3bd419df79ee65de1d86a8fe1d4ec5aac4c88fe5906",
+    "SIGNING_IDENTITY": "https://github.com/memeloop-online/claude-code-wire/.github/workflows/publish-oci.yml@refs/heads/master",
+    "SIGNING_ISSUER": "https://token.actions.githubusercontent.com",
+    "MTC_CODEX_EXPIRING_RESET_PACKAGE": "${{ runner.temp }}/codex-reset-package",
+    "MTC_PREFERRED_ACCOUNT_PACKAGE": "${{ runner.temp }}/preferred-package",
+    "MTC_SOONEST_RESET_PACKAGE": "${{ runner.temp }}/soonest-reset-package"
+   },
+   "regex": "rust",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/memeloop-online/memeloop-token-center/2dde2edd1f3e1998cb13dc8c8928ba1dc6eac445/.github/workflows/ci.yml#L289",
+  "",
+  ""
+ ]
+}

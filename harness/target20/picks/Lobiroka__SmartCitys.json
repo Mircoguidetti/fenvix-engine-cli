@@ -1,0 +1,80 @@
+{
+ "workflow_file": "testes-api.yml",
+ "workflow_path": ".github/workflows/testes-api.yml",
+ "test_workflow_file": ".github/workflows/testes-api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Regress\u00e3o\\ completa"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "regressao-completa",
+   "name": "Regress\u00e3o completa",
+   "postgres": "https://raw.githubusercontent.com/Lobiroka/SmartCitys/a68db1684f53a6f16bf323e57a50654801ab5a1f/.github/workflows/testes-api.yml#L55 services.postgres.image postgres:15-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lobiroka/SmartCitys/a68db1684f53a6f16bf323e57a50654801ab5a1f/.github/workflows/testes-api.yml#L95 step: node --test .github/scripts/tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/tests/*.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/tests/*.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "EXPO_NO_TELEMETRY": "1",
+    "KEYCLOAK_ISSUER": "https://auth.darkartsbm.com/realms/smartcitys-test",
+    "KEYCLOAK_AUDIENCE": "smartcitys-api-test",
+    "DATABASE_URL": "postgresql://smartcitys_test:teste_ci@localhost:5432/smartcitys_test?schema=demand",
+    "DATABASE_URL_DEMAND": "postgresql://smartcitys_test:teste_ci@localhost:5432/smartcitys_test?schema=demand",
+    "REDIS_URL": "redis://localhost:6379",
+    "E2E_USERNAME": "${{ secrets.E2E_USERNAME }}",
+    "E2E_PASSWORD": "${{ secrets.E2E_PASSWORD }}",
+    "GOOGLE_MAPS_ANDROID_API_KEY": "${{ secrets.GOOGLE_MAPS_ANDROID_API_KEY }}",
+    "TEST_DATABASE_URL": "postgresql://smartcitys_test:teste_ci@localhost:5432/smartcitys_test?schema=demand",
+    "EXPO_PUBLIC_KEYCLOAK_ISSUER": "https://auth.darkartsbm.com/realms/smartcitys-test",
+    "EXPO_PUBLIC_KEYCLOAK_CLIENT_ID": "smartcitys-mobile-test",
+    "EXPO_PUBLIC_API_URL": "http://localhost:8080",
+    "APK_RUN_ID": "${{ inputs.apk_run_id }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "MAESTRO_CLI_NO_ANALYTICS": "true",
+    "MOBILE_OUTCOME": "${{ steps.unitarios.outcome }}",
+    "API_OUTCOME": "${{ steps.api.outcome }}",
+    "E2E_OUTCOME": "${{ steps.e2e.outcome }}",
+    "PRE_REPORT_STATUS": "${{ job.status }}",
+    "UNITARIOS": "${{ steps.unitarios.outcome }}",
+    "API": "${{ steps.api.outcome }}",
+    "E2E": "${{ steps.e2e.outcome }}"
+   },
+   "regex": "Regress\u00e3o\\ completa",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Lobiroka/SmartCitys/a68db1684f53a6f16bf323e57a50654801ab5a1f/.github/workflows/testes-api.yml#L95",
+  "",
+  ""
+ ]
+}

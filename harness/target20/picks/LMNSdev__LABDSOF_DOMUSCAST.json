@@ -1,0 +1,63 @@
+{
+ "workflow_file": "pr-producao.yml",
+ "workflow_path": ".github/workflows/pr-producao.yml",
+ "test_workflow_file": ".github/workflows/pr-producao.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API:\\ migra\u00e7\u00f5es\\ e\\ testes\\ em\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "API: migra\u00e7\u00f5es e testes em PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/LMNSdev/LABDSOF_DOMUSCAST/f7d4a183ee0068961f477b4b2fdfbb8faf5592b9/.github/workflows/pr-producao.yml#L57 services.postgres.image postgres:16@sha256:dd2bf3ce2dc83a81674cf7f217fcfd8a5009a4b325dda5b843bfee82a06cff6f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LMNSdev/LABDSOF_DOMUSCAST/f7d4a183ee0068961f477b4b2fdfbb8faf5592b9/.github/workflows/pr-producao.yml#L107 step: pytest tests/ -v --junitxml=resultados/pytest-postgres.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --junitxml=resultados/pytest-postgres.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --junitxml=resultados/pytest-postgres.xml` in DomusCast/api",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://condoapp:condoapp@localhost:5432/ci_testes"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "condoapp",
+    "PGPASSWORD": "condoapp",
+    "DATABASE_URL": "postgresql://condoapp:condoapp@localhost:5432/condoapp",
+    "TEST_DATABASE_URL": "postgresql://condoapp:condoapp@localhost:5432/ci_testes"
+   },
+   "regex": "API:\\ migra\u00e7\u00f5es\\ e\\ testes\\ em\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LMNSdev/LABDSOF_DOMUSCAST/f7d4a183ee0068961f477b4b2fdfbb8faf5592b9/.github/workflows/pr-producao.yml#L107",
+  "",
+  ""
+ ]
+}

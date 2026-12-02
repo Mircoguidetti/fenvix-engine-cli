@@ -1,0 +1,64 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "R8\\ suites\\ \\(release\\ gate,\\ shard\\ .+?/6\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "r8-suite",
+   "name": "R8 suites (release gate, shard ${{ matrix.shard }}/6)",
+   "postgres": "https://raw.githubusercontent.com/Hathi-Labs/Metorite/147338ac304d09c89b4fa120721d22a790eea4ff/.github/workflows/deploy.yml#L601 services.platform-postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hathi-Labs/Metorite/147338ac304d09c89b4fa120721d22a790eea4ff/.github/workflows/deploy.yml#L714 step: uv run python -m pytest $(cat r8_files.txt) $GUARD_ALSO -v -rs --reruns 1    --splits 6 --group ${{ matrix.shard }}    --splitting-algorithm duration_based_chun"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest $(cat r8_files.txt) $GUARD_ALSO -v -rs --reruns 1    --splits 6 --group ${{ matrix.shard }}    --splitting-algorithm duration_based_chunks    -o junit_family=xunit1 --junitxml=junit/r8-shard-${{ matrix.shard }}.xml",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest $(cat r8_files.txt) $GUARD_ALSO -v -rs --reruns 1    --splits 6 --group ${{ matrix.shard }}    --splitting-algorithm duration_based_chun` in .",
+   "step_env": {
+    "GUARD_ALSO": "tests/unit/test_billing_proxy_route.py tests/unit/test_invite_console_mirror.py tests/unit/test_seat_admin_proxy_route.py tests/unit/test_studio_expr.py"
+   },
+   "env": {
+    "CUSTOMER_CONSOLE_DATABASE_URL": "postgresql+psycopg://cc:cc@127.0.0.1:5433/cc_platform",
+    "TENANT_LADDER_DATABASE_URL": "postgresql+psycopg://acb:acb@127.0.0.1:5434/acb_tenant",
+    "GUARD_ALSO": "tests/unit/test_billing_proxy_route.py tests/unit/test_invite_console_mirror.py tests/unit/test_seat_admin_proxy_route.py tests/unit/test_studio_expr.py"
+   },
+   "regex": "R8\\ suites\\ \\(release\\ gate,\\ shard\\ .+?/6\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr-check.yml",
+   ".github/workflows/pr-check.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Hathi-Labs/Metorite/147338ac304d09c89b4fa120721d22a790eea4ff/.github/workflows/deploy.yml#L714",
+  "",
+  ""
+ ]
+}

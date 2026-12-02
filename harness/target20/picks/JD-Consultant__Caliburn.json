@@ -1,0 +1,62 @@
+{
+ "workflow_file": "api-tests.yml",
+ "workflow_path": ".github/workflows/api-tests.yml",
+ "test_workflow_file": ".github/workflows/api-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/.github/workflows/api-tests.yml#L21 services.postgres.image postgres:18.6-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/.github/workflows/api-tests.yml#L54 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/package.json#L20 test:integration: uv run --directory apps/backend --locked python -m pytest tests/integration -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "PYTHONUTF8": "1",
+    "CALIBURN_POSTGRES_PASSWORD": "synthetic-container-password",
+    "CALIBURN_REBUILD_TEST_DATABASE_URL": "postgresql+psycopg://caliburn_test:synthetic-test-password@127.0.0.1:5432/caliburn_test",
+    "CALIBURN_SMOKE_URL": "http://127.0.0.1:8101"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/JD-Consultant/Caliburn/c964ac7fdf122d5bec3dc3c21f28152082f84900/package.json#L20",
+  "",
+  ""
+ ]
+}

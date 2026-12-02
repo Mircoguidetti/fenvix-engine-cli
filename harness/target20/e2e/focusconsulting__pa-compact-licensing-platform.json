@@ -1,0 +1,18 @@
+{
+ "repo": "focusconsulting/pa-compact-licensing-platform",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/focusconsulting/pa-compact-licensing-platform/159edc0e80ba9319e91fe9122febf9a485ccd8f4/.github/workflows/e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

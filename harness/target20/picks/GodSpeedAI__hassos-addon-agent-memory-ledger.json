@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Bridge\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-bridge-integration",
+   "name": "Bridge integration tests",
+   "postgres": "https://raw.githubusercontent.com/GodSpeedAI/hassos-addon-agent-memory-ledger/003809c8ef146fc5a4485449d3032941079cccff/.github/workflows/ci.yaml#L217 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GodSpeedAI/hassos-addon-agent-memory-ledger/003809c8ef146fc5a4485449d3032941079cccff/.github/workflows/ci.yaml#L264 step: python -m pytest tests/ -v --tb=short -m integration || echo \"No integration tests yet \u2014 stage ready for future tests\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/ -v --tb=short -m integration || echo \"No integration tests yet \u2014 stage ready for future tests\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/ -v --tb=short -m integration || echo \"No integration tests yet \u2014 stage ready for future tests\"` in .",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "agent_memory",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "homeassistant"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "homeassistant",
+    "PGDATABASE": "agent_memory",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "agent_memory",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "homeassistant"
+   },
+   "regex": "Bridge\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GodSpeedAI/hassos-addon-agent-memory-ledger/003809c8ef146fc5a4485449d3032941079cccff/.github/workflows/ci.yaml#L264",
+  "https://raw.githubusercontent.com/GodSpeedAI/hassos-addon-agent-memory-ledger/003809c8ef146fc5a4485449d3032941079cccff/pyproject.toml",
+  "config without -n"
+ ]
+}

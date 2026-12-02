@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/gridatek/spark-optimizer/17a06ad98cc4fe33ff68fe41fe8e97f854b855e6/.github/workflows/test.yml#L56 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gridatek/spark-optimizer/17a06ad98cc4fe33ff68fe41fe8e97f854b855e6/.github/workflows/test.yml#L88 step: pytest tests/ -v -m integration --cov=spark_optimizer || echo \"No integration tests found or all tests passed\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v -m integration --cov=spark_optimizer || echo \"No integration tests found or all tests passed\"",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v -m integration --cov=spark_optimizer || echo \"No integration tests found or all tests passed\"` in .",
+   "step_env": {
+    "SPARK_OPTIMIZER_DB_URL": "postgresql://test_user:test_password@localhost:5432/spark_optimizer_test"
+   },
+   "env": {
+    "SPARK_OPTIMIZER_DB_URL": "postgresql://test_user:test_password@localhost:5432/spark_optimizer_test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/gridatek/spark-optimizer/17a06ad98cc4fe33ff68fe41fe8e97f854b855e6/.github/workflows/test.yml#L88",
+  "https://raw.githubusercontent.com/gridatek/spark-optimizer/17a06ad98cc4fe33ff68fe41fe8e97f854b855e6/pyproject.toml",
+  "config without -n"
+ ]
+}

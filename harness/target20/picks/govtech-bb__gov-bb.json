@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "v2-rewrite"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/.github/workflows/ci.yml#L487 services.postgres.image postgres:17.9@sha256:2a0d0fe14825b0939f78a8cad5cd4e6aa68bf94d0e5dd96e24b6d23af4315545",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/.github/workflows/ci.yml#L523 step: pnpm exec nx affected -t test --parallel=2 --nxBail=false 2>&1 | tee test-output.txt",
+     "https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/apps/analytics/package.json#L11 nx @govtech-bb/analytics-app:test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "affected": "https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/.github/workflows/ci.yml#L502",
+   "cmd": "pnpm exec nx affected -t test --parallel=2 --nxBail=false 2>&1 | tee test-output.txt",
+   "library": null,
+   "app_test": "test target: `pnpm exec nx affected -t test --parallel=2 --nxBail=false 2>&1 | tee test-output.txt` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "E2E_OUTCOME": "${{ steps.e2e.outcome }}"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/apps/analytics/package.json#L11",
+  "https://raw.githubusercontent.com/govtech-bb/gov-bb/6e202243922fe6fa072403a0358096e3ef5593bd/apps/analytics/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

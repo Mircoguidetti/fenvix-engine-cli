@@ -1,0 +1,61 @@
+{
+ "workflow_file": "intelligence-server.yml",
+ "workflow_path": ".github/workflows/intelligence-server.yml",
+ "test_workflow_file": ".github/workflows/intelligence-server.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HypergraphIntel/peoplesoft-studio/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/.github/workflows/intelligence-server.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HypergraphIntel/peoplesoft-studio/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/.github/workflows/intelligence-server.yml#L38 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in server/intelligence",
+   "step_env": {},
+   "env": {
+    "PSFT_INTEL_TEST_DATABASE_URL": "postgresql+psycopg://psft_intel:psft_intel_ci@127.0.0.1:5432/psft_intel"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HypergraphIntel/peoplesoft-studio/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/.github/workflows/intelligence-server.yml#L38",
+  "https://raw.githubusercontent.com/HypergraphIntel/peoplesoft-studio/9ed764261498fd72aeeb3c9f9c21ebaa6e012a93/server/intelligence/pyproject.toml",
+  "config without -n"
+ ]
+}

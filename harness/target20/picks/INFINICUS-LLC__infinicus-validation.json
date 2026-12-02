@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/INFINICUS-LLC/infinicus-validation/7999e413de27c71cded28094cd2a70fc0d5412b1/.github/workflows/ci.yml#L49 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/INFINICUS-LLC/infinicus-validation/7999e413de27c71cded28094cd2a70fc0d5412b1/.github/workflows/ci.yml#L99 step: node --test scripts/typecheck-tests.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/typecheck-tests.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/typecheck-tests.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://${{ env.CI_APP_USER }}:${{ env.CI_APP_PASSWORD }}@localhost:5432/${{ env.CI_DB_NAME }}",
+    "ADMIN_DATABASE_URL": "postgresql://${{ env.CI_ADMIN_USER }}:${{ env.CI_ADMIN_PASSWORD }}@localhost:5432/${{ env.CI_DB_NAME }}",
+    "BROWSER_SECRETS": "${{ steps.browser_secrets.outcome }}",
+    "ALLOWLIST": "${{ steps.allowlist.outcome }}",
+    "DEPENDENCY_SCAN": "${{ steps.dependency_scan.outcome }}"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "build-32.yml",
+   ".github/workflows/build-32.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/INFINICUS-LLC/infinicus-validation/7999e413de27c71cded28094cd2a70fc0d5412b1/.github/workflows/ci.yml#L99",
+  "",
+  ""
+ ]
+}

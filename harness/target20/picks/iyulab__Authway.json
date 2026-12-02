@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "On\\-premises\\ bundle"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "onprem",
+   "name": "On-premises bundle",
+   "postgres": "https://raw.githubusercontent.com/iyulab/Authway/2d08b155fb1918ce7bd924ec888fa9d397a12b52/.github/workflows/ci.yml#L348 compose step: docker compose -f docker-compose.yml -f mail.yml up (postgres image in deploy/onprem/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iyulab/Authway/2d08b155fb1918ce7bd924ec888fa9d397a12b52/.github/workflows/ci.yml step: pnpm --filter @authway/conformance exec vitest run test/discovery.test.ts test/login.test.ts test/sessions.test.ts test/refresh-tokens.test.ts test/token-claims"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @authway/conformance exec vitest run test/discovery.test.ts test/login.test.ts test/sessions.test.ts test/refresh-tokens.test.ts test/token-claims.test.ts test/magic-link.test.ts test/introspection.test.ts test/resource-server.test.ts test/device-authorization.test.ts test/admin-tenants-users.test.ts test/login-ui-routes.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @authway/conformance exec vitest run test/discovery.test.ts test/login.test.ts test/sessions.test.ts test/refresh-tokens.test.ts test/token-claims` in .",
+   "step_env": {
+    "NODE_EXTRA_CA_CERTS": "${{ runner.temp }}/root.crt",
+    "NODE_OPTIONS": "--dns-result-order=ipv4first",
+    "CONFORMANCE_ISSUER": "https://auth.localtest.me:8443",
+    "CONFORMANCE_API": "https://auth.localtest.me:8443",
+    "CONFORMANCE_ADMIN_KEY": "${{ env.ADMIN_KEY }}",
+    "CONFORMANCE_MAIL_API": "http://localhost:8025"
+   },
+   "env": {
+    "NODE_EXTRA_CA_CERTS": "${{ runner.temp }}/root.crt",
+    "NODE_OPTIONS": "--dns-result-order=ipv4first",
+    "CONFORMANCE_ISSUER": "https://auth.localtest.me:8443",
+    "CONFORMANCE_API": "https://auth.localtest.me:8443",
+    "CONFORMANCE_ADMIN_KEY": "${{ env.ADMIN_KEY }}",
+    "CONFORMANCE_MAIL_API": "http://localhost:8025"
+   },
+   "regex": "On\\-premises\\ bundle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/iyulab/Authway/2d08b155fb1918ce7bd924ec888fa9d397a12b52/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

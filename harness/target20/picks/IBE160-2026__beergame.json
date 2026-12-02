@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IBE160-2026/beergame/e39c29e4e6d19775d6a7b2f9dec8c626a642bf51/.github/workflows/ci.yml#L18 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IBE160-2026/beergame/e39c29e4e6d19775d6a7b2f9dec8c626a642bf51/.github/workflows/ci.yml#L41 step: uv run pytest --cov=app/engine --cov=tests/engine --cov-report=term-missing --cov-fail-under=100"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=app/engine --cov=tests/engine --cov-report=term-missing --cov-fail-under=100",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=app/engine --cov=tests/engine --cov-report=term-missing --cov-fail-under=100` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "ci",
+    "DATABASE_URL": "postgresql+psycopg://olspillet:olspillet@localhost:5432/olspillet"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/IBE160-2026/beergame/e39c29e4e6d19775d6a7b2f9dec8c626a642bf51/backend/pyproject.toml#L56",
+  "https://raw.githubusercontent.com/IBE160-2026/beergame/e39c29e4e6d19775d6a7b2f9dec8c626a642bf51/backend/pyproject.toml#L56",
+  ""
+ ]
+}

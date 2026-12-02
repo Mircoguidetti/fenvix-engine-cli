@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ test,\\ and\\ contracts"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, typecheck, test, and contracts",
+   "postgres": "https://raw.githubusercontent.com/GitInsight2-0/GitInsight2.0/0230cc570a4e5aa4b5e0d8885feeba289242d388/.github/workflows/ci.yml#L27 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GitInsight2-0/GitInsight2.0/0230cc570a4e5aa4b5e0d8885feeba289242d388/.github/workflows/ci.yml#L63 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://gitinsight:gitinsight@localhost:5432/gitinsight_test"
+   },
+   "regex": "Lint,\\ typecheck,\\ test,\\ and\\ contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GitInsight2-0/GitInsight2.0/0230cc570a4e5aa4b5e0d8885feeba289242d388/.github/workflows/ci.yml#L63",
+  "https://raw.githubusercontent.com/GitInsight2-0/GitInsight2.0/0230cc570a4e5aa4b5e0d8885feeba289242d388/pyproject.toml",
+  "config without -n"
+ ]
+}

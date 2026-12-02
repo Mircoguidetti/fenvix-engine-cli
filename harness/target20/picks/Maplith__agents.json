@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 14"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL ${{ matrix.postgres }}",
+   "postgres": "https://raw.githubusercontent.com/Maplith/agents/62c3a6121ffbd820aa8cef0fbe052765bb20107a/.github/workflows/ci.yml#L82 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Maplith/agents/62c3a6121ffbd820aa8cef0fbe052765bb20107a/.github/workflows/ci.yml#L120 step: npx vitest run extract-postgres-server.test.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/report.json\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run extract-postgres-server.test.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/report.json\"",
+   "library": null,
+   "app_test": "test target: `npx vitest run extract-postgres-server.test.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/report.json\"` in test",
+   "step_env": {
+    "MAPLITH_PG_TEST_URL": "postgres://postgres:ci-only-superuser@localhost:5432/postgres",
+    "MAPLITH_PG_TEST_MAJOR": "${{ matrix.postgres }}"
+   },
+   "env": {
+    "MAPLITH_PG_TEST_URL": "postgres://postgres:ci-only-superuser@localhost:5432/postgres",
+    "MAPLITH_PG_TEST_MAJOR": "${{ matrix.postgres }}"
+   },
+   "regex": "PostgreSQL\\ 14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Maplith/agents/62c3a6121ffbd820aa8cef0fbe052765bb20107a/.github/workflows/ci.yml#L120",
+  "https://raw.githubusercontent.com/Maplith/agents/62c3a6121ffbd820aa8cef0fbe052765bb20107a/test/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

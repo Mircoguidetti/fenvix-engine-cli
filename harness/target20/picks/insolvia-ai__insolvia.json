@@ -1,0 +1,73 @@
+{
+ "workflow_file": "admin-pr.yml",
+ "workflow_path": ".github/workflows/admin-pr.yml",
+ "test_workflow_file": ".github/workflows/admin-pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Admin\\ service"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "admin",
+   "name": "Admin service",
+   "postgres": "https://raw.githubusercontent.com/insolvia-ai/insolvia/41283047b312476fbb6dc67c2970c933c53cc93f/.github/workflows/admin-pr.yml#L28 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/insolvia-ai/insolvia/41283047b312476fbb6dc67c2970c933c53cc93f/.github/workflows/admin-pr.yml#L86 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in services/admin",
+   "step_env": {},
+   "env": {
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "PATTERNS": "${{ inputs.paths }}"
+   },
+   "regex": "Admin\\ service",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "api-pr.yml",
+   ".github/workflows/api-pr.yml"
+  ],
+  [
+   "core-pr.yml",
+   ".github/workflows/core-pr.yml"
+  ],
+  [
+   "filing-pr.yml",
+   ".github/workflows/filing-pr.yml"
+  ],
+  [
+   "mcp-pr.yml",
+   ".github/workflows/mcp-pr.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/insolvia-ai/insolvia/41283047b312476fbb6dc67c2970c933c53cc93f/.github/workflows/admin-pr.yml#L86",
+  "https://raw.githubusercontent.com/insolvia-ai/insolvia/41283047b312476fbb6dc67c2970c933c53cc93f/services/admin/pyproject.toml",
+  "config without -n"
+ ]
+}

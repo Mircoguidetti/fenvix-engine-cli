@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NexusThrive/nexus-thrive/65c28a52505c94cad28700c86d209c730a70781e/.github/workflows/ci.yml#L19 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NexusThrive/nexus-thrive/65c28a52505c94cad28700c86d209c730a70781e/.github/workflows/ci.yml#L69 step: pnpm test",
+     "https://raw.githubusercontent.com/NexusThrive/nexus-thrive/65c28a52505c94cad28700c86d209c730a70781e/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": ""
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nexus_test",
+    "TEST_DATABASE_URL": "",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NexusThrive/nexus-thrive/65c28a52505c94cad28700c86d209c730a70781e/package.json#L12",
+  "https://raw.githubusercontent.com/NexusThrive/nexus-thrive/65c28a52505c94cad28700c86d209c730a70781e/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

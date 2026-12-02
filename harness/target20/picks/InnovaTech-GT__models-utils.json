@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pg"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InnovaTech-GT/models-utils/6bb4a88265553f409ea00fb40b250f4bb08601fb/.github/workflows/ci.yml#L56 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InnovaTech-GT/models-utils/6bb4a88265553f409ea00fb40b250f4bb08601fb/.github/workflows/ci.yml#L85 step: pytest -v -m pg tests/pg"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v -m pg tests/pg",
+   "library": null,
+   "app_test": "test target: `pytest -v -m pg tests/pg` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_USER": "test",
+    "POSTGRES_PASSWORD": "test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "test",
+    "DB_URL": "postgresql://test:test@localhost:5432/test",
+    "PG_TEST_URL": "postgresql://test:test@localhost:5432/test"
+   },
+   "regex": "pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InnovaTech-GT/models-utils/6bb4a88265553f409ea00fb40b250f4bb08601fb/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/InnovaTech-GT/models-utils/6bb4a88265553f409ea00fb40b250f4bb08601fb/pytest.ini",
+  "config without -n"
+ ]
+}

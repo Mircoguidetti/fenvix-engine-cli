@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ database\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-integration",
+   "name": "Run database integration tests",
+   "postgres": "https://raw.githubusercontent.com/oaknational/oak-resource-adapter/e0280f4c7a92c9fd01056a4527272b18000983db/.github/workflows/ci.yml#L162 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oaknational/oak-resource-adapter/e0280f4c7a92c9fd01056a4527272b18000983db/.github/workflows/ci.yml#L200 step: pnpm test:integration --filter=@oaknational/resource-adapter-db",
+     "https://raw.githubusercontent.com/oaknational/oak-resource-adapter/e0280f4c7a92c9fd01056a4527272b18000983db/packages/db/package.json#L30 test:integration: RUN_DATABASE_INTEGRATION_TESTS=1 vitest run src/schema.integration.test.ts src/fixtures.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration --filter=@oaknational/resource-adapter-db",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration --filter=@oaknational/resource-adapter-db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/resource_adapter"
+   },
+   "regex": "Run\\ database\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "sonarcloud.yml",
+   ".github/workflows/sonarcloud.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/oaknational/oak-resource-adapter/e0280f4c7a92c9fd01056a4527272b18000983db/packages/db/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/oaknational/oak-resource-adapter/e0280f4c7a92c9fd01056a4527272b18000983db/packages/db/vitest.config.ts#L7",
+  ""
+ ]
+}

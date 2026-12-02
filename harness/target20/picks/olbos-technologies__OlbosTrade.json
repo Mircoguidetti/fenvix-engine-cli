@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/olbos-technologies/OlbosTrade/b4e211c2a52e5ad196bf4fee1f23948fb1b9ccd1/.github/workflows/ci.yml#L90 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/olbos-technologies/OlbosTrade/b4e211c2a52e5ad196bf4fee1f23948fb1b9ccd1/.github/workflows/ci.yml#L127 step: pytest tests/test_trade_frequency_controller.py tests/test_symphony.py tests/test_options_intelligence.py tests/test_performance_analytics.py tests/test_portfol"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_trade_frequency_controller.py tests/test_symphony.py tests/test_options_intelligence.py tests/test_performance_analytics.py tests/test_portfolio_engine.py tests/test_portfolio_correlation.py tests/test_strategy_health.py tests/test_volatility_sizing.py tests/test_observability.py tests/test_research_lab.py tests/test_feature_store.py tests/test_strategy_registry.py tests/test_meta_strategy.py tests/test_allocation_engine.py tests/test_scenario_engine.py tests/test_portfolio_risk_sim.py tests/test_journal_intelligence.py tests/test_llm_provider.py tests/test_account_guard.py tests/test_live_tenure_guard.py tests/test_margin_monitor.py tests/test_unusual_activity.py tests/test_income_screener.py tests/test_flow_recommender.py tests/test_options_decision_engine.py tests/test_kill_switch.py tests/test_kill_switch_engage.py tests/test_execution_interlock.py tests/test_ibkr_execution.py tests/test_equity_limit_repricing.py tests/test_guardrails.py tests/test_risk_manager.py tests/test_position_reconciler.py tests/test_signed_reconciliation.py tests/test_reconciliation_entry_gate.py --cov=app.services.options_decision_engine --cov=app.services.kill_switch --cov=app.services.execution_interlock --cov=app.services.reconciliation_entry_gate --cov=app.services.guardrails --cov=app.services.risk_manager --cov=app.services.position_reconciler --cov=app.services.account_guard --cov=app.services.live_tenure_guard --cov=app.services.margin_monitor --cov=app.services.unusual_activity --cov=app.services.income_screener --cov=app.services.flow_recommender --cov=app.services.trade_frequency_controller --cov=app.services.meta_strategy --cov=app.services.allocation_engine --cov=app.services.scenario_engine --cov=app.services.portfolio_risk_sim --cov=app.services.journal_intelligence --cov=app.services.llm_provider --cov=app.services.symphony --cov=app.services.options_intelligence --cov=app.services.performance_analytics --cov=app.services.portfolio_engine --cov=app.services.strategy_health --cov=app.services.volatility_sizing --cov=app.services.observability --cov=app.services.research_lab --cov=app.services.feature_store --cov=app.services.strategy_registry --cov-report=term-missing --cov-fail-under=95",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_trade_frequency_controller.py tests/test_symphony.py tests/test_options_intelligence.py tests/test_performance_analytics.py tests/test_portfol` in backend",
+   "step_env": {},
+   "env": {
+    "OLBOS_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/olbos_test"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/olbos-technologies/OlbosTrade/b4e211c2a52e5ad196bf4fee1f23948fb1b9ccd1/.github/workflows/ci.yml#L127",
+  "https://raw.githubusercontent.com/olbos-technologies/OlbosTrade/b4e211c2a52e5ad196bf4fee1f23948fb1b9ccd1/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

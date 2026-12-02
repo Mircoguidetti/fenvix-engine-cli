@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(live\\ API\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (live API)",
+   "postgres": "https://raw.githubusercontent.com/Limes-Labs/limes-axis/b9a25f9bd4af8d610554694689d0120591bbc94d/.github/workflows/ci.yml#L83 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Limes-Labs/limes-axis/b9a25f9bd4af8d610554694689d0120591bbc94d/.github/workflows/ci.yml#L128 step: make test-model-persistence-postgres",
+     "https://raw.githubusercontent.com/Limes-Labs/limes-axis/b9a25f9bd4af8d610554694689d0120591bbc94d/Makefile#L47 make test-model-persistence-postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Limes-Labs/limes-axis/b9a25f9bd4af8d610554694689d0120591bbc94d/.github/workflows/ci.yml#L144 step `Start S3-compatible source fixture`: > \"${RUNNER_TEMP}/s3-fixture.log\" 2>&1 &",
+   "cmd": "make test-model-persistence-postgres",
+   "library": null,
+   "app_test": "test target: `make test-model-persistence-postgres` in .",
+   "step_env": {
+    "AXIS_MODEL_CONTRACT_POSTGRES_DSN": "postgresql+psycopg://axis:axis@localhost:5432/axis"
+   },
+   "env": {
+    "AXIS_ENV": "development",
+    "AXIS_POSTGRES_DSN": "postgresql+psycopg://axis:axis@localhost:5432/axis",
+    "AXIS_OIDC_AUTH_REQUIRED": "false",
+    "AXIS_API_RATE_LIMIT_ENABLED": "false",
+    "AXIS_WORKFLOW_SIGNALS_ENABLED": "false",
+    "AXIS_API_BASE_URL": "http://127.0.0.1:8000",
+    "AXIS_PUBLIC_BASE_URL": "http://127.0.0.1:3000",
+    "NEXT_PUBLIC_AXIS_API_BASE_URL": "http://127.0.0.1:8000",
+    "AXIS_E2E_LIVE_API": "1",
+    "AXIS_MODEL_CONTRACT_POSTGRES_DSN": "postgresql+psycopg://axis:axis@localhost:5432/axis",
+    "AXIS_RUN_SEARCH_POSTGRES": "1",
+    "AXIS_SEARCH_POSTGRES_DSN": "postgresql+psycopg://axis:axis@localhost:5432/axis",
+    "AXIS_RUN_S3_MINIO": "1",
+    "AXIS_RUN_S3_POSTGRES": "1",
+    "AXIS_MODEL_CONTRACT_BACKEND": "postgresql"
+   },
+   "regex": "Integration\\ \\(live\\ API\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Limes-Labs/limes-axis/b9a25f9bd4af8d610554694689d0120591bbc94d/Makefile#L47",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tenant\\ RLS\\ Isolation"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "hotfix/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tenant-rls",
+   "name": "Tenant RLS Isolation",
+   "postgres": "https://raw.githubusercontent.com/OmniNode-ai/omnidash/b29fb53c79fba2d2bacb1a07040f4f55b6bc93b1/.github/workflows/ci.yml#L83 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OmniNode-ai/omnidash/b29fb53c79fba2d2bacb1a07040f4f55b6bc93b1/.github/workflows/ci.yml#L127 step: npx vitest run --no-file-parallelism server/__tests__/tenant-rls.integration.test.ts server/__tests__/tenant-onboarding.integration.test.ts server/__tests__/ten"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --no-file-parallelism server/__tests__/tenant-rls.integration.test.ts server/__tests__/tenant-onboarding.integration.test.ts server/__tests__/tenant-scoped-reader.test.ts server/auth/ server/onboarding/",
+   "library": null,
+   "app_test": "test target: `npx vitest run --no-file-parallelism server/__tests__/tenant-rls.integration.test.ts server/__tests__/tenant-onboarding.integration.test.ts server/__tests__/ten` in .",
+   "step_env": {
+    "CI": "True",
+    "TENANT_RLS_REQUIRED": "1",
+    "TENANT_RLS_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/omnidash_rls_test"
+   },
+   "env": {
+    "CI": "True",
+    "TENANT_RLS_REQUIRED": "1",
+    "TENANT_RLS_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/omnidash_rls_test"
+   },
+   "regex": "Tenant\\ RLS\\ Isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/OmniNode-ai/omnidash/b29fb53c79fba2d2bacb1a07040f4f55b6bc93b1/.github/workflows/ci.yml#L127",
+  "",
+  ""
+ ]
+}

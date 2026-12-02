@@ -1,0 +1,18 @@
+{
+ "repo": "Focus-Bear/bearlymail",
+ "jobs": [
+  {
+   "job_id": "smoke-and-e2e",
+   "name": "Smoke Tests + E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Focus-Bear/bearlymail/c18f9e6327324241896b9f885cbb415c923f4f0d/.github/workflows/ci.yml",
+   "regex": "Smoke\\ Tests\\ \\+\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

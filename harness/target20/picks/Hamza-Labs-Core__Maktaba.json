@@ -1,0 +1,116 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/_components.yml",
+ "caller_job": "components",
+ "test_job_names": [
+  "components / components\\-live",
+  "components / components\\-chaos"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "components-live",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/.github/workflows/_components.yml#L38 services.postgres.image pgvector/pgvector:0.8.7-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/.github/workflows/_components.yml#L109 step: uv run --extra dev pytest ../tests/components/test_rig_logs.py ../tests/components/test_collect_together.py ../tests/components/test_live.py ../tests/components"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --extra dev pytest ../tests/components/test_rig_logs.py ../tests/components/test_collect_together.py ../tests/components/test_live.py ../tests/components/test_api_live.py ../tests/components/test_server_live.py ../tests/components/test_plugins_live.py -q -p no:cacheprovider -rsx",
+   "library": null,
+   "app_test": "test target: `uv run --extra dev pytest ../tests/components/test_rig_logs.py ../tests/components/test_collect_together.py ../tests/components/test_live.py ../tests/components` in pipeline",
+   "step_env": {},
+   "env": {
+    "MAKTABA_TEST_PG_URL": "postgres://maktaba:maktaba@localhost:5432/maktaba?sslmode=disable",
+    "MAKTABA_COMPONENTS_LOGS": "${{ github.workspace }}/components-logs",
+    "MAKTABA_COMPONENTS_API_BIN": "${{ github.workspace }}/components-bin/maktaba-api",
+    "MAKTABA_COMPONENTS_SERVER_BIN": "${{ github.workspace }}/components-bin",
+    "HASH": "${{ hashFiles('**/go.sum', '!**/node_modules/**') }}",
+    "MODULES": "${{ inputs.modules }}",
+    "OFFLINE": "${{ inputs.offline }}",
+    "CGO_ENABLED": "0"
+   },
+   "regex": "components / components\\-live",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "components-chaos",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/.github/workflows/_components.yml#L38 services.postgres.image pgvector/pgvector:0.8.7-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/.github/workflows/_components.yml#L158 step: uv run --extra dev pytest ../tests/components/test_chaos.py -q -p no:cacheprovider -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --extra dev pytest ../tests/components/test_chaos.py -q -p no:cacheprovider -rs",
+   "library": null,
+   "app_test": "test target: `uv run --extra dev pytest ../tests/components/test_chaos.py -q -p no:cacheprovider -rs` in pipeline",
+   "step_env": {},
+   "env": {
+    "MAKTABA_TEST_PG_URL": "postgres://maktaba:maktaba@localhost:5432/maktaba?sslmode=disable",
+    "MAKTABA_COMPONENTS_LOGS": "${{ github.workspace }}/components-logs",
+    "MAKTABA_CHAOS_SEED": "${{ github.run_id }}"
+   },
+   "regex": "components / components\\-chaos",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/_integration.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/_plugins.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/_replica.yml"
+  ],
+  [
+   "components-nightly.yml",
+   ".github/workflows/_components.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/.github/workflows/_components.yml#L109",
+  "https://raw.githubusercontent.com/Hamza-Labs-Core/Maktaba/eebcb82ff75043bf6f8c3a5ba4e6b6f157e9325c/pipeline/pyproject.toml",
+  "config without -n"
+ ]
+}

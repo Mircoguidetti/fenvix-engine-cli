@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Test and build",
+   "postgres": "https://raw.githubusercontent.com/goranovi-pijuni/ulovko/e3211738796c82ffbe5654cc4efcb6f64f8c9fd0/.github/workflows/backend-ci.yml#L23 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/goranovi-pijuni/ulovko/e3211738796c82ffbe5654cc4efcb6f64f8c9fd0/.github/workflows/backend-ci.yml#L80 step: npm test",
+     "https://raw.githubusercontent.com/goranovi-pijuni/ulovko/e3211738796c82ffbe5654cc4efcb6f64f8c9fd0/backend/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ulovko_migrator:test_password@127.0.0.1:5432/ulovko"
+   },
+   "regex": "Test\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/goranovi-pijuni/ulovko/e3211738796c82ffbe5654cc4efcb6f64f8c9fd0/backend/package.json#L18",
+  "https://raw.githubusercontent.com/goranovi-pijuni/ulovko/e3211738796c82ffbe5654cc4efcb6f64f8c9fd0/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

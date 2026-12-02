@@ -1,0 +1,55 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "verify",
+   "postgres": "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/.github/workflows/ci.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/.github/workflows/ci.yml#L68 step: pnpm test",
+     "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/package.json#L15 test: turbo run test",
+     "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/apps/api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://slic:slic@localhost:5432/slic_test"
+   },
+   "regex": "ci / verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/apps/api/package.json#L12",
+  "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

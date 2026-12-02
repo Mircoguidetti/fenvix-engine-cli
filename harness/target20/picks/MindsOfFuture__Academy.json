@@ -1,0 +1,69 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/.github/workflows/tests.yml#L32 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/.github/workflows/tests.yml#L63 step: npm test -- --run --coverage",
+     "https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/package.json#L8 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --run --coverage",
+   "library": null,
+   "app_test": "test target: `npm test -- --run --coverage` in .",
+   "step_env": {
+    "TELEMETRY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/academy_telemetry_test"
+   },
+   "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": "http://127.0.0.1:9",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "ci-placeholder-not-a-real-key",
+    "RESEND_API_KEY": "re_ci_placeholder_not_a_real_key",
+    "NPM_CONFIG_LEGACY_PEER_DEPS": "false",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "TELEMETRY_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/academy_telemetry_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/package.json#L8",
+  "https://raw.githubusercontent.com/MindsOfFuture/Academy/21349a7de2ad68841abe02c8921cc60cf9a0368e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ HTTP\\ and\\ browser\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "PostgreSQL HTTP and browser tests",
+   "postgres": "https://raw.githubusercontent.com/JesusFilm/lantern/0d976ea2306ed2c6300309632ea1c8698fdf4b92/.github/workflows/ci.yml#L62 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JesusFilm/lantern/0d976ea2306ed2c6300309632ea1c8698fdf4b92/.github/workflows/ci.yml#L77 step: npm test",
+     "https://raw.githubusercontent.com/JesusFilm/lantern/0d976ea2306ed2c6300309632ea1c8698fdf4b92/package.json#L14 test: node --env-file-if-exists=.env --import tsx --test --test-concurrency=1 server/*.test.ts tools/changelog-eval/*.test.ts tools/ticket-board/tickets.test.ts tools"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:isolated_ci@127.0.0.1:5432/lantern_test"
+   },
+   "regex": "PostgreSQL\\ HTTP\\ and\\ browser\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/JesusFilm/lantern/0d976ea2306ed2c6300309632ea1c8698fdf4b92/package.json#L14",
+  "",
+  ""
+ ]
+}

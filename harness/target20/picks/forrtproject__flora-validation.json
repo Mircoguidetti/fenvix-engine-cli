@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test-original-targets.yml",
+ "workflow_path": ".github/workflows/test-original-targets.yml",
+ "test_workflow_file": ".github/workflows/test-original-targets.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/forrtproject/flora-validation/b8f0194e92b819cf23a18f688f993e03280052ca/.github/workflows/test-original-targets.yml#L31 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/forrtproject/flora-validation/b8f0194e92b819cf23a18f688f993e03280052ca/.github/workflows/test-original-targets.yml#L49 step: pip install -r requirements.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install -r requirements.txt pytest",
+   "library": null,
+   "app_test": "test target: `pip install -r requirements.txt pytest` in .",
+   "step_env": {},
+   "env": {
+    "FLORA_TEST_DATABASE_URL": "postgresql://flora_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/forrtproject/flora-validation/b8f0194e92b819cf23a18f688f993e03280052ca/.github/workflows/test-original-targets.yml#L49",
+  "",
+  ""
+ ]
+}

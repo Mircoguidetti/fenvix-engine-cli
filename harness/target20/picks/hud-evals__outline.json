@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-server \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hud-evals/outline/8c11b6cfc8b1bf6b394da46dedc49252a0cd017c/.github/workflows/ci.yml#L109 services.postgres.image postgres:14.2",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hud-evals/outline/8c11b6cfc8b1bf6b394da46dedc49252a0cd017c/.github/workflows/ci.yml#L137 step: yarn test --maxWorkers=2 $TESTFILES",
+     "https://raw.githubusercontent.com/hud-evals/outline/8c11b6cfc8b1bf6b394da46dedc49252a0cd017c/package.json#L31 test: TZ=UTC jest --config=.jestconfig.json --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test --maxWorkers=2 $TESTFILES",
+   "library": null,
+   "app_test": "test target: `yarn test --maxWorkers=2 $TESTFILES` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-server \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/hud-evals/outline/8c11b6cfc8b1bf6b394da46dedc49252a0cd017c/package.json#L31",
+  "",
+  ""
+ ]
+}

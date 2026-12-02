@@ -1,0 +1,56 @@
+{
+ "workflow_file": "run-python-tests.yaml",
+ "workflow_path": ".github/workflows/run-python-tests.yaml",
+ "test_workflow_file": ".github/workflows/run-python-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OCHA-DAP/hapi-pipelines/cc20659c814cf48392c451deaaf5b60d744f23f8/.github/workflows/run-python-tests.yaml#L26 services.postgres.image postgres:14-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OCHA-DAP/hapi-pipelines/cc20659c814cf48392c451deaaf5b60d744f23f8/.github/workflows/run-python-tests.yaml#L58 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OCHA-DAP/hapi-pipelines/cc20659c814cf48392c451deaaf5b60d744f23f8/.github/workflows/run-python-tests.yaml#L58",
+  "https://raw.githubusercontent.com/OCHA-DAP/hapi-pipelines/cc20659c814cf48392c451deaaf5b60d744f23f8/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "Hathi-Labs/Metorite",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Browser suite (e2e) ${{ matrix.shard }}/3",
+   "file": ".github/workflows/pr-check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/Hathi-Labs/Metorite/147338ac304d09c89b4fa120721d22a790eea4ff/.github/workflows/pr-check.yml",
+   "regex": "Browser\\ suite\\ \\(e2e\\)\\ .*?/3( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}

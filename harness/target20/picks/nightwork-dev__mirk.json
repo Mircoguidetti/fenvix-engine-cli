@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci \\(22\\.23\\.4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nightwork-dev/mirk/16639cbafd36c2ca06e362f997763ba94748dabb/.github/workflows/ci.yml#L17 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nightwork-dev/mirk/16639cbafd36c2ca06e362f997763ba94748dabb/.github/workflows/ci.yml#L49 step: pnpm docs:check",
+     "https://raw.githubusercontent.com/nightwork-dev/mirk/16639cbafd36c2ca06e362f997763ba94748dabb/package.json#L13 docs:check: node --test scripts/check-public-docs.test.mjs && node scripts/check-public-docs.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm docs:check",
+   "library": null,
+   "app_test": "test target: `pnpm docs:check` in .",
+   "step_env": {},
+   "env": {
+    "UV_MANAGED_PYTHON": "true",
+    "MIRK_POSTGRES_TEST_URL": "postgresql://postgres:postgres@localhost:5432/mirk_test"
+   },
+   "regex": "ci \\(22\\.23\\.4\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "22.23.4"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/nightwork-dev/mirk/16639cbafd36c2ca06e362f997763ba94748dabb/package.json#L13",
+  "",
+  ""
+ ]
+}

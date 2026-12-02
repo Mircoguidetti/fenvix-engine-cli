@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL integration tests",
+   "postgres": "https://raw.githubusercontent.com/hymical/forms/4384419ce903528644d27fa41a8b90245ee04ecd/.github/workflows/ci.yml#L60 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hymical/forms/4384419ce903528644d27fa41a8b90245ee04ecd/.github/workflows/ci.yml#L86 step: pytest tests/integration -m postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/integration -m postgres",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration -m postgres` in .",
+   "step_env": {
+    "HYMICAL_TEST_POSTGRES_URL": "postgresql+psycopg://forms:forms@localhost:5432/forms"
+   },
+   "env": {
+    "FORMS_DATABASE_URL": "postgresql+psycopg://forms:forms@localhost:5432/forms",
+    "HYMICAL_TEST_POSTGRES_URL": "postgresql+psycopg://forms:forms@localhost:5432/forms"
+   },
+   "regex": "PostgreSQL\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hymical/forms/4384419ce903528644d27fa41a8b90245ee04ecd/.github/workflows/ci.yml#L86",
+  "https://raw.githubusercontent.com/hymical/forms/4384419ce903528644d27fa41a8b90245ee04ecd/pyproject.toml",
+  "config without -n"
+ ]
+}

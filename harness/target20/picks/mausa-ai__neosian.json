@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mausa-ai/neosian/5f08582f0627e574673cd84c5be864a9f3a14ca8/.github/workflows/ci.yml#L138 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mausa-ai/neosian/5f08582f0627e574673cd84c5be864a9f3a14ca8/.github/workflows/ci.yml#L157 step: make test-postgres",
+     "https://raw.githubusercontent.com/mausa-ai/neosian/5f08582f0627e574673cd84c5be864a9f3a14ca8/Makefile#L33 make test-postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-postgres",
+   "library": null,
+   "app_test": "test target: `make test-postgres` in .",
+   "step_env": {
+    "NEOSIAN_TEST_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "NEOSIAN_TEST_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mausa-ai/neosian/5f08582f0627e574673cd84c5be864a9f3a14ca8/Makefile#L33",
+  "https://raw.githubusercontent.com/mausa-ai/neosian/5f08582f0627e574673cd84c5be864a9f3a14ca8/pyproject.toml",
+  "config without -n"
+ ]
+}

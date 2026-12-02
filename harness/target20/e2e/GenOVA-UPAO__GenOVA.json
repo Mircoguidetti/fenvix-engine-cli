@@ -1,0 +1,18 @@
+{
+ "repo": "GenOVA-UPAO/GenOVA",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E BDD (playwright-bdd)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/GenOVA-UPAO/GenOVA/62045e74001ca395fb42fe8ba96b3f643e2b827c/.github/workflows/ci.yml",
+   "regex": "E2E\\ BDD\\ \\(playwright\\-bdd\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

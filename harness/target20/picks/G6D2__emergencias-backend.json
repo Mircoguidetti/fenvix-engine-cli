@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Build\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Lint, Build & Test",
+   "postgres": "https://raw.githubusercontent.com/G6D2/emergencias-backend/6c998f5475f95ea1f95472dcd158599f64daf83f/.github/workflows/ci.yml#L57 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/G6D2/emergencias-backend/6c998f5475f95ea1f95472dcd158599f64daf83f/.github/workflows/ci.yml#L97 step: npm test",
+     "https://raw.githubusercontent.com/G6D2/emergencias-backend/6c998f5475f95ea1f95472dcd158599f64daf83f/package.json#L17 test: jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/emergencias_test",
+    "DATABASE_SSL": "false"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/emergencias_test",
+    "DATABASE_SSL": "false",
+    "NODE_ENV": "test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/emergencias_test",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "Lint,\\ Build\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/G6D2/emergencias-backend/6c998f5475f95ea1f95472dcd158599f64daf83f/package.json#L17",
+  "https://raw.githubusercontent.com/G6D2/emergencias-backend/6c998f5475f95ea1f95472dcd158599f64daf83f/package.json",
+  "config without a serial key"
+ ]
+}

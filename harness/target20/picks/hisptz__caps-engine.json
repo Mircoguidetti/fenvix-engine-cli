@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\&\\ Coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests & Coverage",
+   "postgres": "https://raw.githubusercontent.com/hisptz/caps-engine/202a33d42f6e456ba56e99d344d812c1d3748b97/.github/workflows/ci.yml#L43 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hisptz/caps-engine/202a33d42f6e456ba56e99d344d812c1d3748b97/.github/workflows/ci.yml#L81 step: bun run test:coverage",
+     "https://raw.githubusercontent.com/hisptz/caps-engine/202a33d42f6e456ba56e99d344d812c1d3748b97/package.json#L54 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:coverage",
+   "library": null,
+   "app_test": "test target: `bun run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://caps:caps@localhost:5432/caps_test",
+    "DATABASE_URL_TEST": "postgresql://caps:caps@localhost:5432/caps_test",
+    "RABBITMQ_URL_TEST": "amqp://caps:caps@localhost:5672"
+   },
+   "regex": "Tests\\ \\&\\ Coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/hisptz/caps-engine/202a33d42f6e456ba56e99d344d812c1d3748b97/vitest.config.ts#L46",
+  "https://raw.githubusercontent.com/hisptz/caps-engine/202a33d42f6e456ba56e99d344d812c1d3748b97/vitest.config.ts#L46",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InnerScopeHearing/otchealth-mcp-server/3eb8b80410bbf59e97a6b6ca0c3fd9183c3fd569/.github/workflows/ci.yml#L69 step: systemctl start postgresql",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InnerScopeHearing/otchealth-mcp-server/3eb8b80410bbf59e97a6b6ca0c3fd9183c3fd569/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/InnerScopeHearing/otchealth-mcp-server/3eb8b80410bbf59e97a6b6ca0c3fd9183c3fd569/package.json#L17 test: node --test --import tsx 'src/**/*.test.ts' 'src/**/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/InnerScopeHearing/otchealth-mcp-server/3eb8b80410bbf59e97a6b6ca0c3fd9183c3fd569/package.json#L17",
+  "",
+  ""
+ ]
+}

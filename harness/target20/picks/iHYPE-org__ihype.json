@@ -1,0 +1,88 @@
+{
+ "workflow_file": "deploy-production.yml",
+ "workflow_path": ".github/workflows/deploy-production.yml",
+ "test_workflow_file": ".github/workflows/deploy-production.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ deploy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "deploy",
+   "name": "Build and deploy",
+   "postgres": "https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/.github/workflows/deploy-production.yml#L40 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/.github/workflows/deploy-production.yml#L89 step: npm test",
+     "https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/package.json#L55 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "CLOUDFLARE_API_TOKEN": "${{ secrets.CLOUDFLARE_API_TOKEN }}",
+    "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}",
+    "NEXT_PUBLIC_APP_VERSION": "${{ github.sha }}",
+    "DATABASE_URL": "${{ secrets.DATABASE_URL }}",
+    "NEXT_PUBLIC_BASE_URL": "https://ihype.org",
+    "NEXT_PUBLIC_APP_URL": "https://ihype.org",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAADSF8WNxaeBIRmR7",
+    "NEXT_PUBLIC_SENTRY_DSN": "https://6fcca4160df1fe7b0d5e3aa4b7a73f44@o4511334761103360.ingest.us.sentry.io/4511334762741760",
+    "FEATURE_ENABLE_TICKET_PAYMENTS": "true",
+    "WORKERD_SMOKE_DATABASE_URL": "postgresql://ihype:ihype@localhost:55432/ihype",
+    "WORKERD_SMOKE_CRON_SECRET": "predeploy-workerd-health-secret-0123456789",
+    "AUTH_SECRET": "predeploy-only-auth-secret-change-me-0123456789",
+    "NEXTAUTH_SECRET": "predeploy-only-auth-secret-change-me-0123456789",
+    "BACKUP_DATABASE_URL": "${{ secrets.DIRECT_URL }}",
+    "BACKUP_PASSPHRASE": "${{ secrets.BACKUP_PASSPHRASE }}",
+    "BACKUP_R2_BUCKET": "${{ vars.BACKUP_R2_BUCKET || 'ihype-backups' }}",
+    "BACKUP_LABEL": "before ${{ github.sha }}",
+    "BACKUP_R2_API_TOKEN": "${{ secrets.BACKUP_R2_API_TOKEN }}",
+    "SMOKE_BASE_URL": "https://ihype.org",
+    "SMOKE_BYPASS_TOKEN": "${{ secrets.SMOKE_BYPASS_TOKEN }}",
+    "SMOKE_HEALTH_BEARER": "${{ secrets.CRON_SECRET }}",
+    "SMOKE_RELAY_URL": "https://ihype-cron.colinatwood.workers.dev/smoke",
+    "SMOKE_REQUIRE_LAUNCH_READY": "1",
+    "PLAYWRIGHT_BROWSERS_PATH": "/opt/pw-browsers",
+    "CLOUDFLARE_ZONE_ID": "${{ secrets.CLOUDFLARE_ZONE_ID }}",
+    "CLOUDFLARE_CACHE_PURGE_TOKEN": "${{ secrets.CLOUDFLARE_CACHE_PURGE_TOKEN }}"
+   },
+   "regex": "Build\\ and\\ deploy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "nightly.yml",
+   ".github/workflows/nightly.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/package.json#L55",
+  "https://raw.githubusercontent.com/iHYPE-org/ihype/f80ace8d4badfae5d9f01c108a81cd8e23cc2270/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

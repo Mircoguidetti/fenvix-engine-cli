@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": "backend",
+ "test_job_names": [
+  "backend / apply\\ migrations\\ \u00b7\\ rls\\ \u00b7\\ types\\ \u00b7\\ sql\\ probes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-validate",
+   "name": "apply migrations \u00b7 rls \u00b7 types \u00b7 sql probes",
+   "postgres": "https://raw.githubusercontent.com/KarmaCummunity/KC/4a23e05b3b54a2a92a124a1c99802841409ad7c2/.github/workflows/ci-backend.yml#L66 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KarmaCummunity/KC/4a23e05b3b54a2a92a124a1c99802841409ad7c2/.github/workflows/ci-backend.yml#L190 step: pnpm --filter @kc/infrastructure-supabase exec vitest run src/fsm/__tests__/catalogMatchesSql.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @kc/infrastructure-supabase exec vitest run src/fsm/__tests__/catalogMatchesSql.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @kc/infrastructure-supabase exec vitest run src/fsm/__tests__/catalogMatchesSql.test.ts` in app",
+   "step_env": {},
+   "env": {
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "ACTOR": "${{ github.actor }}",
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "CI_LOCAL_SUPABASE": "true",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "KC_API_TEST_DISPOSABLE_DATABASE": "1",
+    "KC_API_TEST_GCS_ENDPOINT": "http://127.0.0.1:4443"
+   },
+   "regex": "backend / apply\\ migrations\\ \u00b7\\ rls\\ \u00b7\\ types\\ \u00b7\\ sql\\ probes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/KarmaCummunity/KC/4a23e05b3b54a2a92a124a1c99802841409ad7c2/.github/workflows/ci-backend.yml#L190",
+  "",
+  ""
+ ]
+}

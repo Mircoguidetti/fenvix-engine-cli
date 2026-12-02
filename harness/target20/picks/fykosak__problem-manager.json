@@ -1,0 +1,58 @@
+{
+ "workflow_file": "vitest.yml",
+ "workflow_path": ".github/workflows/vitest.yml",
+ "test_workflow_file": ".github/workflows/vitest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fykosak/problem-manager/64354fea1143253b9ceeafeb7046c63976ca0cc6/.github/workflows/vitest.yml#L10 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fykosak/problem-manager/64354fea1143253b9ceeafeb7046c63976ca0cc6/.github/workflows/vitest.yml#L39 step: npm run test",
+     "https://raw.githubusercontent.com/fykosak/problem-manager/64354fea1143253b9ceeafeb7046c63976ca0cc6/server/package.json#L14 test: vitest ."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in server",
+   "step_env": {
+    "DATABASE_URL": "postgresql://pm:password@localhost:5432/problem_manager_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://pm:password@localhost:5432/problem_manager_test"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/fykosak/problem-manager/64354fea1143253b9ceeafeb7046c63976ca0cc6/server/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/fykosak/problem-manager/64354fea1143253b9ceeafeb7046c63976ca0cc6/server/vitest.config.ts#L6",
+  ""
+ ]
+}

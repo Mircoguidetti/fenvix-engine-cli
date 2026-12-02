@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test,\\ typecheck,\\ lint\\ \\&\\ build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Test, typecheck, lint & build",
+   "postgres": "https://raw.githubusercontent.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-website/af3f6e1bdbdf13d9416c7caedfb32c965660be44/.github/workflows/ci.yml#L49 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-website/af3f6e1bdbdf13d9416c7caedfb32c965660be44/.github/workflows/ci.yml#L140 step: pnpm exec vitest run --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --maxWorkers=2",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --maxWorkers=2` in .",
+   "step_env": {},
+   "env": {
+    "POOL_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/pool_test",
+    "CONFIRM_ISOLATED_POOL_TEST": "yes",
+    "PRISMA_CONNECTION_LIMIT": "1",
+    "PRISMA_POOL_TIMEOUT_SECONDS": "1",
+    "GOOGLE_WALLET_ALLOW_SINGLE_CONNECTION_DELETE": "true",
+    "E2E_BASE_URL": "http://127.0.0.1"
+   },
+   "regex": "Test,\\ typecheck,\\ lint\\ \\&\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/Nucleo-Estudantes-Informatica-ISEP/fallstack-website/af3f6e1bdbdf13d9416c7caedfb32c965660be44/.github/workflows/ci.yml#L140",
+  "",
+  ""
+ ]
+}

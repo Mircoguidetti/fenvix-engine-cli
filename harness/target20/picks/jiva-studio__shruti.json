@@ -1,0 +1,63 @@
+{
+ "workflow_file": "quality-metrics.yml",
+ "workflow_path": ".github/workflows/quality-metrics.yml",
+ "test_workflow_file": ".github/workflows/quality-metrics.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Collect\\ Metrics\\ \\&\\ Badges"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "metrics",
+   "name": "Collect Metrics & Badges",
+   "postgres": "https://raw.githubusercontent.com/jiva-studio/shruti/b92478207375923409f13e82f47384863fe74674/.github/workflows/quality-metrics.yml#L41 compose step: docker compose -f infra/app/compose/docker-compose.yml -f - up (postgres image in infra/app/compose/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jiva-studio/shruti/b92478207375923409f13e82f47384863fe74674/.github/workflows/quality-metrics.yml#L56 step: uv run --no-sync python -m pytest --cov=shruti_chat --cov-report=\"json:$GITHUB_WORKSPACE/coverage-chat.json\" -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync python -m pytest --cov=shruti_chat --cov-report=\"json:$GITHUB_WORKSPACE/coverage-chat.json\" -q",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync python -m pytest --cov=shruti_chat --cov-report=\"json:$GITHUB_WORKSPACE/coverage-chat.json\" -q` in modules/services/chat/app",
+   "step_env": {},
+   "env": {
+    "SHRUTI_DOMAIN": "localhost",
+    "SHRUTI_POSTGRES_PASSWORD": "unused",
+    "SHRUTI_DISCOVERY_POSTGRES_PASSWORD": "discovery",
+    "SHRUTI_DISCOVERY_TEST_DATABASE_URL": "postgresql://discovery:discovery@localhost:5432/discovery?sslmode=disable",
+    "GIST_TOKEN": "${{ secrets.GIST_TOKEN }}",
+    "GIST_ID": "742b061e8fd39288b88485ae7f58c95a"
+   },
+   "regex": "Collect\\ Metrics\\ \\&\\ Badges",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "services-ghcr.yml",
+   ".github/workflows/services-ghcr.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jiva-studio/shruti/b92478207375923409f13e82f47384863fe74674/.github/workflows/quality-metrics.yml#L56",
+  "https://raw.githubusercontent.com/jiva-studio/shruti/b92478207375923409f13e82f47384863fe74674/modules/services/chat/app/pyproject.toml",
+  "config without -n"
+ ]
+}

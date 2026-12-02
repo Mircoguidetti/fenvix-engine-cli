@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "fmt,\\ clippy,\\ test,\\ dependency\\ rules"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "fmt, clippy, test, dependency rules",
+   "postgres": "https://raw.githubusercontent.com/GlobalArtInc/bosun-ci/9e686bbea74b05169536f13df448ad8bc6cf94e1/.github/workflows/ci.yml#L32 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GlobalArtInc/bosun-ci/9e686bbea74b05169536f13df448ad8bc6cf94e1/.github/workflows/ci.yml#L87 step: corepack pnpm test",
+     "https://raw.githubusercontent.com/GlobalArtInc/bosun-ci/9e686bbea74b05169536f13df448ad8bc6cf94e1/web/package.json#L14 test: node scripts/dictionaries.mjs && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "corepack pnpm test",
+   "library": null,
+   "app_test": "test target: `corepack pnpm test` in web",
+   "step_env": {},
+   "env": {
+    "BOSUN_TEST_PODMAN": "1"
+   },
+   "regex": "fmt,\\ clippy,\\ test,\\ dependency\\ rules",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/GlobalArtInc/bosun-ci/9e686bbea74b05169536f13df448ad8bc6cf94e1/web/package.json#L14",
+  "https://raw.githubusercontent.com/GlobalArtInc/bosun-ci/9e686bbea74b05169536f13df448ad8bc6cf94e1/web/vite.config.ts",
+  "config without a serial key"
+ ]
+}

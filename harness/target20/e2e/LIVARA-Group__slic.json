@@ -1,0 +1,18 @@
+{
+ "repo": "LIVARA-Group/slic",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/web-quality.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LIVARA-Group/slic/100871b1c4285a7588df93299dcf80182311d734/.github/workflows/web-quality.yml",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

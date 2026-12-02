@@ -1,0 +1,59 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test\\ Suite / PostgreSQL\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "PostgreSQL Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/.github/workflows/test.yml#L57 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/.github/workflows/test.yml#L86 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/package.json#L23 test:integration: jest --config jest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sast:sast@localhost:5432/sastpeople_test"
+   },
+   "regex": "Test\\ Suite / PostgreSQL\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/jest.integration.config.ts#L10",
+  "https://raw.githubusercontent.com/NJUPT-SAST/sast-people-next/2824a6298a39b0127fe88984cfa90496ca933f71/jest.integration.config.ts#L10",
+  ""
+ ]
+}

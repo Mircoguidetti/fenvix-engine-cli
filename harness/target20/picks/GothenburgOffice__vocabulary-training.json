@@ -1,0 +1,109 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "containers",
+  "Test\\ release\\ image\\ and\\ publish\\ to\\ GHCR"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "containers",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/.github/workflows/ci.yml#L54 compose step: docker compose up (postgres image in compose.images.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/.github/workflows/ci.yml#L55 step: npm run test:integration",
+     "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/package.json#L20 test:integration: tsx --test --test-concurrency=1 tests/integration/*.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PASSWORD": "ci-only-disposable-password",
+    "APP_PORT": "3013",
+    "APP_ORIGIN": "http://127.0.0.1:3013",
+    "COMPOSE_FILE": "compose.yaml:compose.test.yaml",
+    "ADMIN_EMAIL": "ci-admin@example.test",
+    "ADMIN_PASSWORD": "ci-only-disposable-admin-password",
+    "TEST_ADMIN_EMAIL": "ci-admin@example.test",
+    "TEST_ADMIN_PASSWORD": "ci-only-disposable-admin-password",
+    "TEST_WRITE_SITE_SETTINGS": "1",
+    "SETTINGS_ENCRYPTION_KEY": "Y2ktb25seS1kaXNwb3NhYmxlLWVuY3J5cHRpb24ta2U="
+   },
+   "regex": "containers",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "publish",
+   "name": "Test release image and publish to GHCR",
+   "postgres": "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/.github/workflows/ci.yml#L54 compose step: docker compose up (postgres image in compose.images.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/.github/workflows/ci.yml#L55 step: npm run test:integration",
+     "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/package.json#L20 test:integration: tsx --test --test-concurrency=1 tests/integration/*.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PASSWORD": "ci-only-disposable-image-test-password",
+    "APP_PORT": "3013",
+    "APP_ORIGIN": "http://127.0.0.1:3013",
+    "COMPOSE_FILE": "compose.images.yaml:compose.test.yaml",
+    "ADMIN_EMAIL": "ci-admin@example.test",
+    "ADMIN_PASSWORD": "ci-only-disposable-admin-password",
+    "TEST_ADMIN_EMAIL": "ci-admin@example.test",
+    "TEST_ADMIN_PASSWORD": "ci-only-disposable-admin-password",
+    "TEST_WRITE_SITE_SETTINGS": "1",
+    "SETTINGS_ENCRYPTION_KEY": "Y2ktb25seS1kaXNwb3NhYmxlLWVuY3J5cHRpb24ta2U=",
+    "VOCABULARY_IMAGE": "vocabulary-training:publish",
+    "REPOSITORY": "${{ github.repository }}"
+   },
+   "regex": "Test\\ release\\ image\\ and\\ publish\\ to\\ GHCR",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/package.json#L20",
+  "",
+  ""
+ ]
+}
