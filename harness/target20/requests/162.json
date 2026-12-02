@@ -1,0 +1,93 @@
+{
+"mode": "E",
+"entries": [
+{
+"repo": "itambox-community/itambox-webapp",
+"default_branch": "main",
+"workflows": [
+{
+"file": "e2e.yml",
+"job_names": [
+"E2E\\ /\\ Detect\\ scope( \\(.*\\))?",
+"E2E\\ /\\ Selected\\ or\\ Full( \\(.*\\))?",
+"E2E\\ /\\ Gate( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+},
+{
+"repo": "syntropic137/syntropic137",
+"default_branch": "main",
+"workflows": [
+{
+"file": "e2e-container.yml",
+"job_names": [
+"E2E\\ Success( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "syn-ui.yml",
+"job_names": [
+"Skyline\\ E2E\\ \\(fixtures\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+},
+{
+"repo": "SaplingLearn/Sapling",
+"default_branch": "main",
+"workflows": [
+{
+"file": "e2e.yml",
+"job_names": [
+"e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+}
+]
+}
