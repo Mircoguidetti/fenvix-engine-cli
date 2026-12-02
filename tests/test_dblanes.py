@@ -140,14 +140,21 @@ def test_t5_busy_job_db_gets_no_lanes(pg, tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}
     env["PGPASSWORD"] = "app_pw"
     busy = subprocess.Popen(["psql", "-X", "-h", "127.0.0.1", "-p", str(pg.published), "-U", "app", "-d", "t5db",
-                             "-c", "SELECT pg_sleep(12)"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                             "-c", "SELECT pg_sleep(120)"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    # the session outlives R2 whatever R2's start dumps take (they grow with the cluster's databases), and ends here
     try:
         assert wait_for(lambda: pg.psql("template1", "SELECT count(*) FROM pg_stat_activity WHERE datname='t5db' "
                                                      "AND query LIKE '%pg_sleep%'") == "1")
-        with pytest.raises(D.NotPrepared) as ex:
-            D.prepare(e, 2, "t5")
-        assert "being accessed by other users" in str(ex.value)
+        try:
+            p = D.prepare(e, 2, "t5")
+        except D.NotPrepared as ex:
+            assert "being accessed by other users" in str(ex), ex
+        else:
+            p.cleanup()
+            pytest.fail("the busy job database got lanes")
     finally:
+        pg.psql("template1", "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='t5db' "
+                             "AND query LIKE '%pg_sleep%' AND pid <> pg_backend_pid()")
         busy.wait()
     assert no_lanes_left(pg, "t5")
     assert D.dbrow(e.admin, "t5db") == before
