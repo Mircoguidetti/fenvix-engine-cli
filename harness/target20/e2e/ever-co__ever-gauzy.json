@@ -1,0 +1,54 @@
+{
+ "repo": "ever-co/ever-gauzy",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/test_currents.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.RUNNER_LINUX_X64_8 || 'ubuntu-24.04' }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/test_currents.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-tests-setup",
+   "name": "e2e-tests-setup",
+   "file": ".github/workflows/test_cypress.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "${{ vars.RUNNER_LINUX_X64_4 || 'ubuntu-24.04' }}",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/test_cypress.yml",
+   "regex": "e2e\\-tests\\-setup( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/test_cypress.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.RUNNER_LINUX_X64_8 || 'ubuntu-24.04' }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/test_cypress.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-playwright",
+   "name": "e2e (shard ${{ matrix.shard }})",
+   "file": ".github/workflows/test_playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.RUNNER_LINUX_X64_8 || 'ubuntu-24.04' }}",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/test_playwright.yml",
+   "regex": "e2e\\ \\(shard\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ]
+}

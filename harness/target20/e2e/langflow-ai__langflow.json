@@ -1,0 +1,30 @@
+{
+ "repo": "langflow-ai/langflow",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "a11y-scan",
+   "name": "Playwright scan runner (shard ${{ matrix.shardIndex }})",
+   "file": ".github/workflows/a11y-scan.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/a11y-scan.yml",
+   "regex": "Playwright\\ scan\\ runner\\ \\(shard\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "merge-frontend-coverage",
+   "name": "Merge Frontend Jest + Playwright Coverage Reports",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/ci.yml",
+   "regex": "Merge\\ Frontend\\ Jest\\ \\+\\ Playwright\\ Coverage\\ Reports( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

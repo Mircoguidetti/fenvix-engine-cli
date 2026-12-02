@@ -1,0 +1,71 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "py3\\.12,\\ latest\\ deps"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "py${{ matrix.python-version }}, ${{ matrix.requirements }} deps",
+   "postgres": "https://raw.githubusercontent.com/WeblateOrg/weblate/d43d15f863a8dd4918b36b3df07fd29611ab90b7/.github/workflows/test.yml#L53 services.database.image postgres:19.0-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WeblateOrg/weblate/d43d15f863a8dd4918b36b3df07fd29611ab90b7/.github/workflows/test.yml#L142 step: /usr/bin/time -v -o test-resources.txt uv run --all-extras pytest --junitxml=junit.xml --cov=weblate --numprocesses=auto --maxprocesses=2 weblate"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "/usr/bin/time -v -o test-resources.txt uv run --all-extras pytest --junitxml=junit.xml --cov=weblate --numprocesses=auto --maxprocesses=2 weblate",
+   "library": null,
+   "app_test": "test target: `/usr/bin/time -v -o test-resources.txt uv run --all-extras pytest --junitxml=junit.xml --cov=weblate --numprocesses=auto --maxprocesses=2 weblate` in .",
+   "step_env": {},
+   "env": {
+    "CI_REDIS_HOST": "127.0.0.1",
+    "CI_REDIS_PORT": "6379",
+    "CI_DB_PASSWORD": "weblate",
+    "CI_DB_HOST": "127.0.0.1",
+    "CI_DB_PORT": "5432",
+    "CI_SELENIUM": "1",
+    "DJANGO_SETTINGS_MODULE": "weblate.settings_test",
+    "PYTHONWARNINGS": "default,ignore:unclosed:ResourceWarning",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONPATH": "."
+   },
+   "regex": "py3\\.12,\\ latest\\ deps",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12",
+     "requirements": "latest",
+     "experimental": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest --numprocesses auto https://raw.githubusercontent.com/WeblateOrg/weblate/d43d15f863a8dd4918b36b3df07fd29611ab90b7/.github/workflows/test.yml#L142",
+  "",
+  ""
+ ]
+}

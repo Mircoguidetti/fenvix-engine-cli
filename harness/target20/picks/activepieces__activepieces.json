@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tool\\-search\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tool-search-postgres",
+   "name": "tool-search (postgres)",
+   "postgres": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/.github/workflows/ci.yml#L197 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/.github/workflows/ci.yml#L237 step: npx vitest run test/integration/ce/tool-search --bail 1 --passWithNoTests=false --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run test/integration/ce/tool-search --bail 1 --passWithNoTests=false --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `npx vitest run test/integration/ce/tool-search --bail 1 --passWithNoTests=false --no-file-parallelism` in packages/server/api",
+   "step_env": {},
+   "env": {
+    "AP_DB_TYPE": "POSTGRES",
+    "AP_POSTGRES_HOST": "localhost",
+    "AP_POSTGRES_PORT": "5432",
+    "AP_POSTGRES_DATABASE": "activepieces",
+    "AP_POSTGRES_USERNAME": "postgres",
+    "AP_POSTGRES_PASSWORD": "postgres",
+    "AP_POSTGRES_USE_SSL": "false"
+   },
+   "regex": "tool\\-search\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/.github/workflows/ci.yml#L237",
+  "",
+  ""
+ ]
+}

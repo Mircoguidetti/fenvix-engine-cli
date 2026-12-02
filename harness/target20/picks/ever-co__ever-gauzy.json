@@ -1,0 +1,83 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-api",
+   "name": "build-api",
+   "postgres": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/build.yml#L285 services.postgres.image public.ecr.aws/docker/library/postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/build.yml#L370 step: yarn nx run core:test-postgres-migrations",
+     "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/packages/core/project.json#L50 nx core:test-postgres-migrations: {\"executor\": \"nx:run-commands\", \"cache\": false, \"options\": {\"command\": \"node --test .scripts/tenant-stripe-customer.postgres.test.cjs\"}}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/.github/workflows/build.yml#L445 step `Test anonymous usage statistics against the Ever Platform mock`: node \"$TOOLS_DIR/dist/mock-platform/bin/ever-mock-platform.mjs\" --port 18080 > \"$RUNNER_TEMP/mock-platform.log\" 2>&1 &",
+   "cmd": "yarn nx run core:test-postgres-migrations",
+   "library": null,
+   "app_test": "test target: `yarn nx run core:test-postgres-migrations` in .",
+   "step_env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "${{ job.services.postgres.ports[5432] }}",
+    "PGUSER": "migration_test",
+    "PGPASSWORD": "migration_test",
+    "PGDATABASE": "migration_test"
+   },
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "${{ job.services.postgres.ports[5432] }}",
+    "PGUSER": "migration_test",
+    "PGPASSWORD": "migration_test",
+    "PGDATABASE": "migration_test",
+    "EVER_STATS_TEST_POSTGRES_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test",
+    "EVER_STATS_TEST_MYSQL_URL": "mysql://migration_test:migration_test@127.0.0.1:${{ job.services.mysql.ports[3306] }}/migration_test",
+    "EVER_STATS_MOCK_PLATFORM_URL": "http://127.0.0.1:18080",
+    "EVER_STATS_MOCK_PLATFORM_REQUIRED": "true",
+    "EVER_CONNECT_TEST_POSTGRES_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test",
+    "EVER_CONNECT_TEST_MYSQL_URL": "mysql://migration_test:migration_test@127.0.0.1:${{ job.services.mysql.ports[3306] }}/migration_test",
+    "SUBSCRIPTION_TEST_POSTGRES_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test",
+    "SUBSCRIPTION_TEST_MYSQL_URL": "mysql://migration_test:migration_test@127.0.0.1:${{ job.services.mysql.ports[3306] }}/migration_test",
+    "REALTIME_TEST_POSTGRES_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test",
+    "TASK_VIEWS_TEST_POSTGRES_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test",
+    "TASK_VIEWS_TEST_MYSQL_URL": "mysql://migration_test:migration_test@127.0.0.1:${{ job.services.mysql.ports[3306] }}/migration_test",
+    "EVER_CONNECT_MOCK_PLATFORM_URL": "http://127.0.0.1:18081",
+    "EVER_CONNECT_MOCK_PLATFORM_REQUIRED": "true",
+    "EVER_WORKS_TEST_DATABASE_URL": "postgres://migration_test:migration_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/migration_test"
+   },
+   "regex": "build\\-api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ever-co/ever-gauzy/d238d9108bc2313fe0885bd723064bf77c4763f4/packages/core/project.json#L50",
+  "",
+  ""
+ ]
+}

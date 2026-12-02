@@ -1,0 +1,56 @@
+{
+ "workflow_file": "supersync-docker.yml",
+ "workflow_path": ".github/workflows/supersync-docker.yml",
+ "test_workflow_file": ".github/workflows/supersync-server-tests.yml",
+ "caller_job": "server-tests",
+ "test_job_names": [
+  "Gate\\ \\(server\\ tests\\) / SuperSync\\ Server\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "supersync-server-tests",
+   "name": "SuperSync Server Tests",
+   "postgres": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/supersync-server-tests.yml#L45 services.postgres.image public.ecr.aws/docker/library/postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/supersync-server-tests.yml#L113 step: npm run test:integration:postgres",
+     "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/packages/super-sync-server/package.json#L12 test:integration:postgres: vitest run --config vitest.integration.config.ts --maxWorkers=1 tests/integration/registration-races.integration.spec.ts tests/integration/clean-slate-atomicity"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:postgres` in packages/super-sync-server",
+   "step_env": {
+    "DATABASE_URL": "postgresql://supersync:superpassword@localhost:5432/supersync_db"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://supersync:superpassword@localhost:5432/supersync_db"
+   },
+   "regex": "Gate\\ \\(server\\ tests\\) / SuperSync\\ Server\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/packages/super-sync-server/package.json#L12",
+  "",
+  ""
+ ]
+}

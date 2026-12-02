@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-tests.yml",
+ "workflow_path": ".github/workflows/ci-tests.yml",
+ "test_workflow_file": ".github/workflows/ci-test-dbt.yml",
+ "caller_job": "dbt-tests",
+ "test_job_names": [
+  "dbt\\ Plugin\\ Tests / py.*?\\-.*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "modular-python-test",
+   "name": "py${{ inputs.python-version }}-${{ inputs.dbt-version }}",
+   "postgres": "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/.github/workflows/ci-test-dbt.yml#L44 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/.github/workflows/ci-test-dbt.yml#L80 step: uv pip install --system tox tox-uv",
+     "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/tox.ini#L17 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv pip install --system tox tox-uv",
+   "library": null,
+   "app_test": "test target: `uv pip install --system tox tox-uv` in .",
+   "step_env": {},
+   "env": {
+    "FORCE_COLOR": "1"
+   },
+   "regex": "dbt\\ Plugin\\ Tests / py.*?\\-.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/tox.ini#L17",
+  "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ Postgres\\ 14\\ .+?/3"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-postgres",
+   "name": "Server Postgres ${{ matrix.postgres }} ${{ matrix.shard }}/3",
+   "postgres": "https://raw.githubusercontent.com/liketrek/TREK/a4446f16bed419279182f02a2684d737cdb01b2e/.github/workflows/test.yml#L703 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/liketrek/TREK/a4446f16bed419279182f02a2684d737cdb01b2e/.github/workflows/test.yml#L774 step: npm run test:pg --workspace=server -- --shard=${{ matrix.shard }}/3",
+     "https://raw.githubusercontent.com/liketrek/TREK/a4446f16bed419279182f02a2684d737cdb01b2e/server/package.json#L56 test:pg: vitest run --config vitest.pg.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:pg --workspace=server -- --shard=${{ matrix.shard }}/3",
+   "library": null,
+   "app_test": "test target: `npm run test:pg --workspace=server -- --shard=${{ matrix.shard }}/3` in .",
+   "step_env": {
+    "TREK_TEST_DB_URL": "postgres://postgres:lane@127.0.0.1:5432/postgres",
+    "TREK_TEST_PG_MAJOR": "${{ matrix.postgres }}"
+   },
+   "env": {
+    "SERVICE": "${{ job.services.postgres.id }}",
+    "SCOPE": "${{ inputs.scope }}",
+    "DEPS": "${{ hashFiles('.nvmrc', 'package-lock.json', 'package.json', 'client/package.json', 'server/package.json', 'shared/package.json') }}",
+    "SHARED": "${{ hashFiles('shared/src/**', 'shared/package.json', 'shared/tsconfig*.json', 'shared/tsdown.config.ts', 'package-lock.json') }}",
+    "TREK_PG_PROBE_URL": "postgres://postgres:lane@127.0.0.1:5432/trek_probe",
+    "TREK_TEST_DB_URL": "postgres://postgres:lane@127.0.0.1:5432/postgres",
+    "TREK_TEST_PG_MAJOR": "${{ matrix.postgres }}"
+   },
+   "regex": "Server\\ Postgres\\ 14\\ .+?/3",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "postgres": 14
+    },
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/liketrek/TREK/a4446f16bed419279182f02a2684d737cdb01b2e/server/package.json#L56",
+  "",
+  ""
+ ]
+}

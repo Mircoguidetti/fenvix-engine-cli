@@ -1,0 +1,30 @@
+{
+ "repo": "activepieces/activepieces",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.name }})",
+   "file": ".github/workflows/e2e-matrix.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/.github/workflows/e2e-matrix.yml",
+   "regex": "e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "sync",
+   "name": "Update BetterStack Playwright monitor",
+   "file": ".github/workflows/sync-betterstack-playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/.github/workflows/sync-betterstack-playwright.yml",
+   "regex": "Update\\ BetterStack\\ Playwright\\ monitor( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

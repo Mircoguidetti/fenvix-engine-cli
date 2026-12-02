@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ai-agent-tests.yml",
+ "workflow_path": ".github/workflows/ai-agent-tests.yml",
+ "test_workflow_file": ".github/workflows/ai-agent-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ai_agent_e2e"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ai_agent_e2e",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/.github/workflows/ai-agent-tests.yml#L45 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/.github/workflows/ai-agent-tests.yml step: .venv/bin/python -m pytest -v    --ignore=test_user_attachments.py    --ignore=test_user_images.py    --ignore=test_image_output.py"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/.github/workflows/ai-agent-tests.yml#L94 step `Start Windmill`: ./target/debug/windmill > ../integration_tests/logs/windmill.log 2>&1 &",
+   "cmd": ".venv/bin/python -m pytest -v    --ignore=test_user_attachments.py    --ignore=test_user_images.py    --ignore=test_image_output.py",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pytest -v    --ignore=test_user_attachments.py    --ignore=test_user_images.py    --ignore=test_image_output.py` in ./integration_tests/ai_agent_tests",
+   "step_env": {
+    "WINDMILL_URL": "http://localhost:8000",
+    "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "GOOGLE_AI_API_KEY": "${{ secrets.GOOGLE_API_KEY }}"
+   },
+   "env": {
+    "SQLX_OFFLINE": "True",
+    "CARGO_BUILD_JOBS": "12",
+    "RUSTFLAGS": "",
+    "DATABASE_URL": "postgres://postgres:changeme@localhost:5432/windmill",
+    "BUN_PATH": "bun",
+    "NODE_BIN_PATH": "node",
+    "RUST_LOG": "info",
+    "WINDMILL_URL": "http://localhost:8000",
+    "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "GOOGLE_AI_API_KEY": "${{ secrets.GOOGLE_API_KEY }}"
+   },
+   "regex": "ai_agent_e2e",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/.github/workflows/ai-agent-tests.yml",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "reflex-dev/reflex",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "app-harness-playwright",
+   "name": "app-harness-playwright",
+   "file": ".github/workflows/integration_tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 20 jobs",
+   "evidence": "https://raw.githubusercontent.com/reflex-dev/reflex/c398e82074d8c5b86920f700ece7bfb85eeba123/.github/workflows/integration_tests.yml",
+   "regex": "app\\-harness\\-playwright( \\(.*\\))?",
+   "matrix_jobs": 20
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "workflow_file": "integration-sql-store-tests.yml",
+ "workflow_path": ".github/workflows/integration-sql-store-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-sql-store-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres \\(3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release-[0-9]+.[0-9]+.x"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ogx-ai/ogx/c63cadd70ccb76ac79a02c913c25d92641215280/.github/workflows/integration-sql-store-tests.yml#L42 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ogx-ai/ogx/c63cadd70ccb76ac79a02c913c25d92641215280/.github/workflows/integration-sql-store-tests.yml#L73 step: uv run pytest -sv tests/integration/providers/utils/sqlstore/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -sv tests/integration/providers/utils/sqlstore/",
+   "library": null,
+   "app_test": "test target: `uv run pytest -sv tests/integration/providers/utils/sqlstore/` in .",
+   "step_env": {
+    "ENABLE_POSTGRES_TESTS": "true",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "ogx",
+    "POSTGRES_USER": "ogx",
+    "POSTGRES_PASSWORD": "ogx"
+   },
+   "env": {
+    "ENABLE_POSTGRES_TESTS": "true",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "ogx",
+    "POSTGRES_USER": "ogx",
+    "POSTGRES_PASSWORD": "ogx"
+   },
+   "regex": "test\\-postgres \\(3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ogx-ai/ogx/c63cadd70ccb76ac79a02c913c25d92641215280/.github/workflows/integration-sql-store-tests.yml#L73",
+  "https://raw.githubusercontent.com/ogx-ai/ogx/c63cadd70ccb76ac79a02c913c25d92641215280/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ .+?\\ tests\\ Python\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest-postgres",
+   "name": "Run ${{ matrix.postgresql-group }} tests Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/home-assistant/core/ea6578000f33ca3cf2104fab982f4d720d40405c/.github/workflows/ci.yaml#L1223 services.postgres.image ${{ matrix.postgresql-group }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/home-assistant/core/ea6578000f33ca3cf2104fab982f4d720d40405c/.github/workflows/ci.yaml step: python3 -b -X dev -m pytest    -qq    --timeout=9    --numprocesses logical    --dist=loadfile    --snapshot-details    ${cov_params[@]}    -o console_output_st"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python3 -b -X dev -m pytest    -qq    --timeout=9    --numprocesses logical    --dist=loadfile    --snapshot-details    ${cov_params[@]}    -o console_output_style=count    --durations=0    --durations-min=10    -p no:sugar    --exclude-warning-annotations    --dburl=postgresql://postgres:password@127.0.0.1/homeassistant-test    ${RECORDER_TEST_DIRS}      2>&1 | tee pytest-${PYTHON_VERSION}-${postgresql}.txt",
+   "library": null,
+   "app_test": "test target: `python3 -b -X dev -m pytest    -qq    --timeout=9    --numprocesses logical    --dist=loadfile    --snapshot-details    ${cov_params[@]}    -o console_output_st` in .",
+   "step_env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "POSTGRESQL_GROUP": "${{ matrix.postgresql-group }}",
+    "SKIP_COVERAGE": "${{ needs.info.outputs.skip_coverage }}",
+    "PYTHON_VERSION": "${{ matrix.python-version }}"
+   },
+   "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "POSTGRESQL_GROUP": "${{ matrix.postgresql-group }}",
+    "SKIP_COVERAGE": "${{ needs.info.outputs.skip_coverage }}",
+    "PYTHON_VERSION": "${{ matrix.python-version }}"
+   },
+   "regex": "Run\\ .+?\\ tests\\ Python\\ .+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null,
+     "postgresql-group": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest --numprocesses logical https://raw.githubusercontent.com/home-assistant/core/ea6578000f33ca3cf2104fab982f4d720d40405c/.github/workflows/ci.yaml",
+  "",
+  ""
+ ]
+}

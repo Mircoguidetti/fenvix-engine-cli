@@ -1,0 +1,18 @@
+{
+ "repo": "liketrek/TREK",
+ "jobs": [
+  {
+   "job_id": "client-e2e",
+   "name": "Client e2e ${{ matrix.shard }}/2",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/liketrek/TREK/a4446f16bed419279182f02a2684d737cdb01b2e/.github/workflows/test.yml",
+   "regex": "Client\\ e2e\\ .*?/2( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

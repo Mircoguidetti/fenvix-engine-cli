@@ -1,0 +1,92 @@
+{
+ "workflow_file": "migration-validation.yml",
+ "workflow_path": ".github/workflows/migration-validation.yml",
+ "test_workflow_file": ".github/workflows/migration-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Model/Migration\\ Consistency",
+  "Background\\ Execution\\ Real\\-Service\\ Tests\\ \\(real\\ Postgres\\ \\+\\ Redis\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "model-migration-consistency",
+   "name": "Model/Migration Consistency",
+   "postgres": "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/migration-validation.yml#L31 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/migration-validation.yml step: uv run pytest    src/backend/tests/unit/alembic/test_migration_revision_discovery.py    src/backend/tests/unit/alembic/test_migration_execution.py    src/backen"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest    src/backend/tests/unit/alembic/test_migration_revision_discovery.py    src/backend/tests/unit/alembic/test_migration_execution.py    src/backend/tests/unit/alembic/test_message_history_index_migration.py -x -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest    src/backend/tests/unit/alembic/test_migration_revision_discovery.py    src/backend/tests/unit/alembic/test_migration_execution.py    src/backen` in .",
+   "step_env": {
+    "MIGRATION_VALIDATION_CI": "true",
+    "LANGFLOW_TEST_DATABASE_URI": "postgresql://langflow:langflow@localhost:5432/langflow"
+   },
+   "env": {
+    "MIGRATION_VALIDATION_CI": "true",
+    "LANGFLOW_TEST_DATABASE_URI": "postgresql://langflow:langflow@localhost:5432/langflow"
+   },
+   "regex": "Model/Migration\\ Consistency",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "background-real-service",
+   "name": "Background Execution Real-Service Tests (real Postgres + Redis)",
+   "postgres": "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/migration-validation.yml#L31 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/migration-validation.yml#L162 step: uv run pytest src/backend/tests/unit/background_execution -m real_services -x -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest src/backend/tests/unit/background_execution -m real_services -x -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest src/backend/tests/unit/background_execution -m real_services -x -v` in .",
+   "step_env": {
+    "LANGFLOW_TEST_DATABASE_URI": "postgresql://langflow:langflow@localhost:5432/langflow",
+    "LANGFLOW_TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "LANGFLOW_TEST_DATABASE_URI": "postgresql://langflow:langflow@localhost:5432/langflow",
+    "LANGFLOW_TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Background\\ Execution\\ Real\\-Service\\ Tests\\ \\(real\\ Postgres\\ \\+\\ Redis\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/.github/workflows/migration-validation.yml",
+  "https://raw.githubusercontent.com/langflow-ai/langflow/2a5a4360e4192a658f0a53fdc48f6d0f0acbe4ea/pyproject.toml",
+  "config without -n"
+ ]
+}

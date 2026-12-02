@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ .*?\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run ${{ matrix.suite == 'Unit' && 'unit' || 'browser' }} tests",
+   "postgres": "https://raw.githubusercontent.com/reactive-resume/reactive-resume/22449107d00b983989ddeb3a8705ef8d95957878/.github/workflows/ci.yml#L60 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/reactive-resume/reactive-resume/22449107d00b983989ddeb3a8705ef8d95957878/.github/workflows/ci.yml step: pnpm exec turbo run test:ci --concurrency=${{ vars.USE_BLACKSMITH == 'true' && 4 || 1 }} -- --maxWorkers=${{ vars.USE_BLACKSMITH == 'true' && 8 || 2 }}",
+     "https://raw.githubusercontent.com/reactive-resume/reactive-resume/22449107d00b983989ddeb3a8705ef8d95957878/apps/mobile/package.json#L14 test:ci: jest --ci"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test:ci --concurrency=${{ vars.USE_BLACKSMITH == 'true' && 4 || 1 }} -- --maxWorkers=${{ vars.USE_BLACKSMITH == 'true' && 8 || 2 }}",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test:ci --concurrency=${{ vars.USE_BLACKSMITH == 'true' && 4 || 1 }} -- --maxWorkers=${{ vars.USE_BLACKSMITH == 'true' && 8 || 2 }}` in .",
+   "step_env": {
+    "REQUIRE_DB_TESTS": "1"
+   },
+   "env": {
+    "APP_URL": "http://localhost:3000",
+    "PORT": "3000",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "AUTH_SECRET": "isolated-ci-auth-secret-32-characters",
+    "ENCRYPTION_SECRET": "isolated-ci-encryption-secret-32-characters",
+    "FLAG_DISABLE_SIGNUPS": "false",
+    "FLAG_DISABLE_EMAIL_AUTH": "false",
+    "FLAG_ENABLE_GUEST_LOGIN": "true",
+    "FLAG_DISABLE_API_RATE_LIMIT": "true",
+    "LOCAL_STORAGE_PATH": "/tmp/reactive-resume-e2e-storage",
+    "FLAG_ALLOW_UNSAFE_AI_BASE_URL": "true",
+    "COVER_LETTER_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "INTEGRATIONS_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "OAUTH_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/oauth_test",
+    "PUSH_BASE": "${{ github.event_name == 'push' && github.event.before || '' }}",
+    "REQUIRE_DB_TESTS": "1",
+    "CUSTOM_DOMAIN_TARGET": "domains.example.test",
+    "CUSTOM_DOMAIN_PROVIDER_SECRET": "isolated-ci-custom-domain-secret"
+   },
+   "regex": "Run\\ .*?\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "Unit"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "--maxWorkers=${{ https://raw.githubusercontent.com/reactive-resume/reactive-resume/22449107d00b983989ddeb3a8705ef8d95957878/apps/mobile/package.json#L14",
+  "",
+  "command-line --maxWorkers value not literal"
+ ]
+}

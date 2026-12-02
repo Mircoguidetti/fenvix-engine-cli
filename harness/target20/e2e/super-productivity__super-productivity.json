@@ -1,0 +1,150 @@
+{
+ "repo": "super-productivity/super-productivity",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-build",
+   "name": "e2e-build",
+   "file": ".github/workflows/build.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/build.yml",
+   "regex": "e2e\\-build( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-build",
+   "name": "Build E2E Frontend",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ vars.USE_BLACKSMITH == 'true' && github.event.pull_request.user.login == 'johannesjo' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/ci.yml",
+   "regex": "Build\\ E2E\\ Frontend( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-webkit-smoke",
+   "name": "E2E WebKit Smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ vars.USE_BLACKSMITH == 'true' && github.event.pull_request.user.login == 'johannesjo' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/ci.yml",
+   "regex": "E2E\\ WebKit\\ Smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "pwa-lighthouse",
+   "name": "PWA & Lighthouse",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.USE_BLACKSMITH == 'true' && github.event.pull_request.user.login == 'johannesjo' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/ci.yml",
+   "regex": "PWA\\ \\&\\ Lighthouse( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-regular",
+   "name": "E2E Tests (Regular)",
+   "file": ".github/workflows/e2e-scheduled.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-scheduled.yml",
+   "regex": "E2E\\ Tests\\ \\(Regular\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-webdav",
+   "name": "E2E Tests (WebDAV ${{ matrix.format }} ${{ matrix.shard }}/3)",
+   "file": ".github/workflows/e2e-scheduled.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-scheduled.yml",
+   "regex": "E2E\\ Tests\\ \\(WebDAV\\ .*?\\ .*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-supersync",
+   "name": "E2E Tests (SuperSync ${{ matrix.shard }}/6)",
+   "file": ".github/workflows/e2e-scheduled.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-scheduled.yml",
+   "regex": "E2E\\ Tests\\ \\(SuperSync\\ .*?/6\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "e2e-released-clients",
+   "name": "E2E Tests (Released Clients)",
+   "file": ".github/workflows/e2e-scheduled.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-scheduled.yml",
+   "regex": "E2E\\ Tests\\ \\(Released\\ Clients\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-supersync",
+   "name": "SuperSync E2E ${{ matrix.shard }}/${{ strategy.job-total }}",
+   "file": ".github/workflows/e2e-sync-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.USE_BLACKSMITH == 'true' && github.event.pull_request.user.login == 'johannesjo' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-sync-pr.yml",
+   "regex": "SuperSync\\ E2E\\ .*?/.*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-webdav",
+   "name": "WebDAV E2E ${{ matrix.shard }}/${{ strategy.job-total }}",
+   "file": ".github/workflows/e2e-sync-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.USE_BLACKSMITH == 'true' && github.event.pull_request.user.login == 'johannesjo' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-latest' }}",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-sync-pr.yml",
+   "regex": "WebDAV\\ E2E\\ .*?/.*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "gate-supersync",
+   "name": "SuperSync E2E Gate",
+   "file": ".github/workflows/e2e-sync-pr.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-sync-pr.yml",
+   "regex": "SuperSync\\ E2E\\ Gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "gate-webdav",
+   "name": "WebDAV E2E Gate",
+   "file": ".github/workflows/e2e-sync-pr.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/super-productivity/super-productivity/c7b15ebaddbfe12f08d64ec0ce709c4c5e4844aa/.github/workflows/e2e-sync-pr.yml",
+   "regex": "WebDAV\\ E2E\\ Gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

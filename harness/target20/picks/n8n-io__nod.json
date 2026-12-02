@@ -1,0 +1,100 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Checks,\\ tests\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Checks, tests and build",
+   "postgres": "https://raw.githubusercontent.com/n8n-io/nod/81b9a1e024ddf9e132aeecb9ecd011bcaa7d20b4/.github/workflows/ci.yml#L62 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/n8n-io/nod/81b9a1e024ddf9e132aeecb9ecd011bcaa7d20b4/.github/workflows/ci.yml#L159 step: (node --test .github/scripts/ci-scope.test.mjs && node .github/scripts/ci-scope.mjs --format) &"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/n8n-io/nod/81b9a1e024ddf9e132aeecb9ecd011bcaa7d20b4/.github/workflows/ci.yml#L159 step `Run checks in parallel with shared setup`: (node --test .github/scripts/ci-scope.test.mjs && node .github/scripts/ci-scope.mjs --format) &",
+   "cmd": "(node --test .github/scripts/ci-scope.test.mjs && node .github/scripts/ci-scope.mjs --format) &",
+   "library": null,
+   "app_test": "test target: `(node --test .github/scripts/ci-scope.test.mjs && node .github/scripts/ci-scope.mjs --format) &` in .",
+   "step_env": {
+    "NOD_FORMAT_FILES": "${{ steps.scope.outputs.format_files }}",
+    "NOD_CHECK_LINT": "${{ contains(fromJSON(steps.scope.outputs.quality_checks), 'lint') }}",
+    "NOD_CHECK_TYPES": "${{ steps.scope.outputs.types }}",
+    "NOD_CHECK_BUILD": "${{ steps.scope.outputs.build }}",
+    "NOD_CHECK_INTEGRATION": "${{ steps.scope.outputs.integration }}",
+    "NOD_CHECK_DESKTOP": "${{ steps.scope.outputs.desktop }}",
+    "NOD_CHECK_EVALS": "${{ steps.scope.outputs.evals }}",
+    "NOD_CHECK_N8N": "${{ steps.scope.outputs.n8n }}",
+    "NOD_CHECK_NETWORK": "${{ steps.scope.outputs.network }}",
+    "NOD_TEST_FILES": "${{ steps.scope.outputs.test_files }}",
+    "NOD_DESKTOP_TEST_FILES": "${{ steps.scope.outputs.desktop_test_files }}",
+    "NOD_TEST_TIMINGS": "${{ runner.temp }}/integration-timings/1.json",
+    "NOD_TEST_NATIVE_DOWNLOAD": "true",
+    "NOD_TEST_BROWSER_EXECUTABLE": "/usr/bin/chromium",
+    "NOD_DESKTOP_RELEASE_ACCEPTANCE": "${{ github.event_name != 'pull_request' && github.event_name != 'merge_group' }}"
+   },
+   "env": {
+    "CI": "true",
+    "TEST_DATABASE_URL": "postgresql://nod:nod-ci@127.0.0.1:5432/nod_ci",
+    "CI_DIFF_BASE": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || '' }}",
+    "CI_TEST_TIMINGS": ".local/ci-test-timings",
+    "CI_SCOPE_RESULT": "${{ steps.scope.outcome }}",
+    "CI_SCOPE": "${{ toJSON(steps.scope.outputs) }}",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "NOD_FORMAT_FILES": "${{ steps.scope.outputs.format_files }}",
+    "NOD_CHECK_LINT": "${{ contains(fromJSON(steps.scope.outputs.quality_checks), 'lint') }}",
+    "NOD_CHECK_TYPES": "${{ steps.scope.outputs.types }}",
+    "NOD_CHECK_BUILD": "${{ steps.scope.outputs.build }}",
+    "NOD_CHECK_INTEGRATION": "${{ steps.scope.outputs.integration }}",
+    "NOD_CHECK_DESKTOP": "${{ steps.scope.outputs.desktop }}",
+    "NOD_CHECK_EVALS": "${{ steps.scope.outputs.evals }}",
+    "NOD_CHECK_N8N": "${{ steps.scope.outputs.n8n }}",
+    "NOD_CHECK_NETWORK": "${{ steps.scope.outputs.network }}",
+    "NOD_TEST_FILES": "${{ steps.scope.outputs.test_files }}",
+    "NOD_DESKTOP_TEST_FILES": "${{ steps.scope.outputs.desktop_test_files }}",
+    "NOD_TEST_TIMINGS": "${{ runner.temp }}/integration-timings/1.json",
+    "NOD_TEST_NATIVE_DOWNLOAD": "true",
+    "NOD_TEST_BROWSER_EXECUTABLE": "/usr/bin/chromium",
+    "NOD_DESKTOP_RELEASE_ACCEPTANCE": "${{ github.event_name != 'pull_request' && github.event_name != 'merge_group' }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "CI_NEW_TEST_TIMINGS": "${{ runner.temp }}/integration-timings"
+   },
+   "regex": "Checks,\\ tests\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/n8n-io/nod/81b9a1e024ddf9e132aeecb9ecd011bcaa7d20b4/.github/workflows/ci.yml#L159",
+  "",
+  ""
+ ]
+}

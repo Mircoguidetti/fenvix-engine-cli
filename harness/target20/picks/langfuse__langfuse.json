@@ -1,0 +1,186 @@
+{
+ "workflow_file": "pipeline.yml",
+ "workflow_path": ".github/workflows/pipeline.yml",
+ "test_workflow_file": ".github/workflows/pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\-web\\ \\(node24,\\ pg15,\\ mode,\\ otel\\-worker\\-shadow=.*?\\)",
+  "tests\\-worker\\ \\(node24,\\ pg15,\\ mode\\)",
+  "test\\-worker\\-llm\\-connections\\ \\(node24,\\ pg15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-web",
+   "name": "tests-web (node${{ matrix.node-version }}, pg${{ matrix.postgres-version }}, mode${{ matrix.deploy-mode }}, otel-worker-shadow=${{ matrix.deploy-mode != '-azure' }})",
+   "postgres": "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L995 compose step: docker compose --env-file .env.runtime -f docker-compose.dev${{ matrix.deploy-mode }}.yml up -d --wait --wait-timeout 180 > /tmp/compose-up.log 2>&1; echo $? > /tmp/compose-up (postgres image in docker-compose.build.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1083 step: npx dotenv -e ../.env.test -e ../.env -- vitest run --project server --project server-isolated --project server-shared-source --project server-unit --project se"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L945 step `Install golang-migrate for Clickhouse migrations in background`: ) > /tmp/migrate-install.log 2>&1 &",
+   "cmd": "npx dotenv -e ../.env.test -e ../.env -- vitest run --project server --project server-isolated --project server-shared-source --project server-unit --project server-shared-source-unit --maxWorkers=\"${VITEST_MAX_WORKERS:-8}\"",
+   "library": null,
+   "app_test": "test target: `npx dotenv -e ../.env.test -e ../.env -- vitest run --project server --project server-isolated --project server-shared-source --project server-unit --project se` in web",
+   "step_env": {
+    "NODE_COMPILE_CACHE": "/tmp/node-compile-cache"
+   },
+   "env": {
+    "VITEST_MAX_WORKERS": "12",
+    "NODE_ENV": "test",
+    "MIGRATE_CACHE_HIT": "${{ steps.migrate-cache.outputs.cache-hit }}",
+    "POSTGRES_VERSION": "${{ matrix.postgres-version }}",
+    "NEXT_DISABLE_BUILD_CACHE": "true",
+    "NODE_OPTIONS": "--max_old_space_size=8192",
+    "NEXT_IGNORE_BUILD_ERRORS": "true",
+    "LANGFUSE_INIT_ORG_ID": "seed-org-id",
+    "LANGFUSE_INIT_ORG_NAME": "Seed Org",
+    "LANGFUSE_INIT_ORG_CLOUD_PLAN": "Team",
+    "LANGFUSE_INIT_PROJECT_ID": "7a88fb47-b4e2-43b8-a06c-a5ce950dc53a",
+    "LANGFUSE_INIT_PROJECT_NAME": "Seed Project",
+    "LANGFUSE_INIT_PROJECT_PUBLIC_KEY": "pk-lf-1234567890",
+    "LANGFUSE_INIT_PROJECT_SECRET_KEY": "sk-lf-1234567890",
+    "LANGFUSE_INIT_USER_EMAIL": "demo@langfuse.com",
+    "LANGFUSE_INIT_USER_NAME": "Demo User",
+    "LANGFUSE_INIT_USER_PASSWORD": "password",
+    "NODE_COMPILE_CACHE": "/tmp/node-compile-cache"
+   },
+   "regex": "tests\\-web\\ \\(node24,\\ pg15,\\ mode,\\ otel\\-worker\\-shadow=.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 24,
+     "postgres-version": 15,
+     "deploy-mode": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tests-worker",
+   "name": "tests-worker (node${{ matrix.node-version }}, pg${{ matrix.postgres-version }}, mode${{ matrix.deploy-mode }})",
+   "postgres": "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1175 compose step: docker compose -f docker-compose.dev${{ matrix.deploy-mode }}.yml up -d --wait --wait-timeout 180 > /tmp/compose-up.log 2>&1; echo $? > /tmp/compose-up (postgres image in docker-compose.build.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1247 step: pnpm --filter=worker run test:exclude-llm-connections",
+     "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/worker/package.json#L16 test:exclude-llm-connections: vitest run --exclude '**/llmConnections.test.ts' --exclude '**/topicsLlmProviders.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1175 step `Start dev containers in background`: (set +e; docker compose -f docker-compose.dev${{ matrix.deploy-mode }}.yml up -d --wait --wait-timeout 180 > /tmp/compose-up.log 2>&1; echo $? > /tmp/compose-up",
+   "cmd": "pnpm --filter=worker run test:exclude-llm-connections",
+   "library": null,
+   "app_test": "test target: `pnpm --filter=worker run test:exclude-llm-connections` in .",
+   "step_env": {
+    "LANGFUSE_NATIVE_FAIL_IF_CLICKHOUSE_UNAVAILABLE": "${{ matrix.deploy-mode == '' && '1' || '0' }}",
+    "VITEST_CI_TIMINGS_PATH": "${{ runner.temp }}/vitest-worker.json",
+    "LANGFUSE_CODE_EVAL_AWS_LAMBDA_ENDPOINT": "${{ matrix.deploy-mode == '' && 'http://localhost:4566' || '' }}",
+    "LANGFUSE_TEST_FLOCI_ENDPOINT": "${{ matrix.deploy-mode == '' && 'http://localhost:4566' || '' }}"
+   },
+   "env": {
+    "VITEST_MAX_WORKERS": "8",
+    "NODE_ENV": "test",
+    "COMPOSE_PROFILES": "${{ matrix.deploy-mode == '' && 'worker-tests' || '' }}",
+    "MIGRATE_CACHE_HIT": "${{ steps.migrate-cache.outputs.cache-hit }}",
+    "LANGFUSE_NATIVE_FAIL_IF_CLICKHOUSE_UNAVAILABLE": "${{ matrix.deploy-mode == '' && '1' || '0' }}",
+    "VITEST_CI_TIMINGS_PATH": "${{ runner.temp }}/vitest-worker.json",
+    "LANGFUSE_CODE_EVAL_AWS_LAMBDA_ENDPOINT": "${{ matrix.deploy-mode == '' && 'http://localhost:4566' || '' }}",
+    "LANGFUSE_TEST_FLOCI_ENDPOINT": "${{ matrix.deploy-mode == '' && 'http://localhost:4566' || '' }}"
+   },
+   "regex": "tests\\-worker\\ \\(node24,\\ pg15,\\ mode\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 24,
+     "postgres-version": 15,
+     "deploy-mode": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-worker-llm-connections",
+   "name": "test-worker-llm-connections (node24, pg15)",
+   "postgres": "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1353 compose step: docker compose -f docker-compose.dev.yml up (postgres image in docker-compose.build.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1464 step: pnpm --filter=worker run test:llm-connections-only",
+     "https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/worker/package.json#L17 test:llm-connections-only: vitest run llmConnections.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter=worker run test:llm-connections-only",
+   "library": null,
+   "app_test": "test target: `pnpm --filter=worker run test:llm-connections-only` in .",
+   "step_env": {
+    "LANGFUSE_LLM_CONNECTION_OPENAI_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_OPENAI_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_ANTHROPIC_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_ANTHROPIC_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_BASE_URL": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_BASE_URL }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_MODEL": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_MODEL }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_ACCESS_KEY_ID": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_ACCESS_KEY_ID }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_SECRET_ACCESS_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_SECRET_ACCESS_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_REGION": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_REGION }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_API_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_API_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_VERTEXAI_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_VERTEXAI_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_GOOGLEAISTUDIO_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_GOOGLEAISTUDIO_KEY }}"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "POSTGRES_VERSION": "15",
+    "LANGFUSE_LLM_CONNECTION_OPENAI_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_OPENAI_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_ANTHROPIC_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_ANTHROPIC_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_BASE_URL": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_BASE_URL }}",
+    "LANGFUSE_LLM_CONNECTION_AZURE_MODEL": "${{ secrets.LANGFUSE_LLM_CONNECTION_AZURE_MODEL }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_ACCESS_KEY_ID": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_ACCESS_KEY_ID }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_SECRET_ACCESS_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_SECRET_ACCESS_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_REGION": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_REGION }}",
+    "LANGFUSE_LLM_CONNECTION_BEDROCK_API_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_BEDROCK_API_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_VERTEXAI_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_VERTEXAI_KEY }}",
+    "LANGFUSE_LLM_CONNECTION_GOOGLEAISTUDIO_KEY": "${{ secrets.LANGFUSE_LLM_CONNECTION_GOOGLEAISTUDIO_KEY }}"
+   },
+   "regex": "test\\-worker\\-llm\\-connections\\ \\(node24,\\ pg15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "--maxWorkers=${VITEST_MAX_WORKERS:-8} https://raw.githubusercontent.com/langfuse/langfuse/896d83e7f7b0887a54e6d3d7807ca5a2d1c6088e/.github/workflows/pipeline.yml#L1083",
+  "",
+  "command-line --maxWorkers value not literal"
+ ]
+}
