@@ -17,7 +17,8 @@ test-first, along with the minors N4 and N5 (section "Code review 2"). Round 3 (
 PASSED with no BLOCKING issue. Its two IMPORTANT items, I1 and I2, are fixed (section "Code review 3"). The coordinator
 then found one more gap against the plan: S4's declared limits were not shown next to the proof. That is fixed too
 (section "Declared limits next to the proof"). Finally the founder's amendment A4 makes S6 a switch, off by default;
-it is built (item 4 of "Amendment after the build"). Nothing is open; the merge waits for the coordinator.
+it is built (item 4 of "Amendment after the build"). A narrow review of d25f17d (round 5 in `dbl/code-review-3.md`)
+PASSED, with two small fixes, now made (section "Round 5"). Nothing is open; the merge waits for the coordinator.
 
 ## Acceptance criteria
 
@@ -246,7 +247,8 @@ Evidence: `harness/dblanes/evidence/code-review-3-before.txt`.
     - on: SQL inside a function body is not seen, and the statement log goes into the CI job log;
   - **S7:** cluster-wide views (`pg_stat_activity`, `pg_locks`, connection counts, other lanes' `pg_database` rows)
     show the other lanes;
-  - **S7:** a superuser connection option that silences the log (`PGOPTIONS='-c log_statement=none'`) is not seen.
+  - **S7:** a superuser connection option that silences the log is not seen: `-c log_min_messages=panic` with S6 off,
+    and also `-c log_statement=none` with it on (round 5).
 - **A2:** when the job's workflow runs it in a `container:` and lanes were not used, the A2 line alone is written ("one
   lane, as today").
   - In a container job the service is reached by its name on the job's network, so outside that network the run
@@ -256,6 +258,24 @@ Evidence: `harness/dblanes/evidence/code-review-3-before.txt`.
   - `test_declared_limits_next_to_the_proof` (E2E: `summary.json` and the step summary);
   - `test_declared_limit_a2_container_job` (E2E, fixture `pg_container.yml`);
   - `test_declared_limit_a2_from_run_node` (unit, with a no-container control).
+
+## Round 5 (new-brain `dbl/code-review-3.md`, "Round 5", on d25f17d: PASS)
+
+Both fixes are test-first; evidence in `harness/dblanes/evidence/round-5-before.txt`.
+
+1. **An unreadable log line is conservative in both modes.**
+   - **Before:** with S6 off, a line R8 cannot parse or join (a stray line) was ignored. A rare split of an error
+     message over 4 KB could then lose a timeout or cancel error, and a file would stay proven.
+   - **Now:** in both modes, such a line makes every file of every lane at its time unproven. In strict mode it also
+     still touches everything, as before. A line after a window's after-run measurement marks nothing there.
+   - Test: `test_unreadable_line_unproves_every_lane` (off and on).
+2. **S7's connection-option line now depends on the mode.**
+   - Off: "a superuser connection option that silences error lines in the log (`PGOPTIONS='-c
+     log_min_messages=panic'`) is not seen".
+   - On: the same, plus `-c log_statement=none`.
+   - Test: `test_s7_text_per_mode`.
+
+The declared limits staying in the summary after a fallback to one lane is unchanged, as the coordinator asked.
 
 ## Where the implementation reads the review or goes beyond the spec's file table
 
@@ -322,6 +342,7 @@ file be proven.
 | Code review 3: I1, I2; two full runs in a row | ~1 h, mostly waiting for suites |
 | Declared limits next to the proof (S4, S6, S7, A2), test-first; final checks | ~0.75 h |
 | Amendment A4 (S6 switch), test-first; final checks | ~1 h |
+| Round 5 (unreadable lines, S7 text), test-first; final run | ~0.5 h |
 
 ## Rollback
 
