@@ -39,7 +39,7 @@ jobs:
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
             before=$(git rev-list --max-parents=0 HEAD | tail -1)
           fi
-          git diff --name-only --diff-filter=A "$before" "${{ github.sha }}" -- harness/target20/requests/ \
+          git diff --no-renames --name-only --diff-filter=A "$before" "${{ github.sha }}" -- harness/target20/requests/ \
             | while read -r f; do cp "$f" "$RUNNER_TEMP/req/"; echo "request: $f"; done
           ls -1 "$RUNNER_TEMP/req"
       - name: Read
