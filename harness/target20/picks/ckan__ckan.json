@@ -1,0 +1,71 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": "pytest",
+ "test_job_names": [
+  "Test\\ \\(Pytest\\) / pytest \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ckan/ckan/f4071b20b6cf6aeb8bcf1c69f677b6e88341fa1a/.github/workflows/pytest.yml#L124 services.ckan-postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ckan/ckan/f4071b20b6cf6aeb8bcf1c69f677b6e88341fa1a/.github/workflows/pytest.yml#L180 step: echo \"unzip pytest test duration details\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"unzip pytest test duration details\"",
+   "library": null,
+   "app_test": "test target: `echo \"unzip pytest test duration details\"` in .",
+   "step_env": {},
+   "env": {
+    "SPLIT_COUNT": "${{ needs.define-matrix.outputs.SPLIT_COUNT }}",
+    "CKAN_DATASTORE_POSTGRES_DB": "datastore_test",
+    "CKAN_DATASTORE_POSTGRES_READ_USER": "datastore_read",
+    "CKAN_DATASTORE_POSTGRES_READ_PWD": "pass",
+    "CKAN_DATASTORE_POSTGRES_WRITE_USER": "datastore_write",
+    "CKAN_DATASTORE_POSTGRES_WRITE_PWD": "pass",
+    "CKAN_POSTGRES_DB": "ckan_test",
+    "CKAN_POSTGRES_USER": "ckan_default",
+    "CKAN_POSTGRES_PWD": "pass",
+    "PGPASSWORD": "ckan",
+    "PYTEST_COMMON_OPTIONS": "-v --ckan-ini=test-core-ci.ini --cov=ckan --cov=ckanext --cov-branch --cov-report=term-missing  --junitxml=./junit/result/junit-${{ matrix.split }}.xml  -o junit_family=legacy --log-disable=ckan",
+    "MATRIX_SPLIT": "${{ matrix.split }}"
+   },
+   "regex": "Test\\ \\(Pytest\\) / pytest \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "split"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (split) https://raw.githubusercontent.com/ckan/ckan/f4071b20b6cf6aeb8bcf1c69f677b6e88341fa1a/.github/workflows/pytest.yml#L180",
+  "",
+  ""
+ ]
+}

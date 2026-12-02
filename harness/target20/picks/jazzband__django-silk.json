@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\ \\(Python\\ 3\\.10,\\ Django\\ 5\\.2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "build (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/jazzband/django-silk/0e32f608d3066d4b1923909330e6755decb919bb/.github/workflows/test.yml#L48 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jazzband/django-silk/0e32f608d3066d4b1923909330e6755decb919bb/.github/workflows/test.yml#L102 step: python -m pip install --upgrade tox tox-gh-actions",
+     "https://raw.githubusercontent.com/jazzband/django-silk/0e32f608d3066d4b1923909330e6755decb919bb/tox.ini#L50 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install --upgrade tox tox-gh-actions",
+   "library": null,
+   "app_test": "test target: `python -m pip install --upgrade tox tox-gh-actions` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO": "${{ matrix.django-version }}"
+   },
+   "regex": "build\\ \\(Python\\ 3\\.10,\\ Django\\ 5\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10",
+     "django-version": "5.2",
+     "postgres-version": "14",
+     "mariadb-version": "10.6"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jazzband/django-silk/0e32f608d3066d4b1923909330e6755decb919bb/tox.ini#L50",
+  "https://raw.githubusercontent.com/jazzband/django-silk/0e32f608d3066d4b1923909330e6755decb919bb/pytest.ini",
+  "config without -n"
+ ]
+}
