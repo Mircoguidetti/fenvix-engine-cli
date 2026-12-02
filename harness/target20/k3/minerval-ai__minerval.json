@@ -1,0 +1,867 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 127,
+"n_paths": 127,
+"test_paths": [
+"tests/unit/llm/providers/openai-dialect.test.ts",
+"tests/unit/llm/providers/openai-adapter.test.ts",
+"tests/unit/llm/pricing.test.ts",
+"tests/unit/provider-labels.test.ts",
+"tests/unit/provider-allowed.test.ts",
+"tests/unit/llm/price-sources.test.ts",
+"tests/unit/llm/relay-messages.test.ts",
+"tests/unit/llm/logged-runs.test.ts",
+"tests/unit/llm/model-developers.test.ts",
+"tests/unit/llm/providers/routing.test.ts",
+"tests/unit/web/model-names.test.ts",
+"tests/unit/llm/providers/dispatch.test.ts",
+"tests/unit/llm/tools/web-search-tool.test.ts",
+"tests/unit/services/request-work-tier.test.ts",
+"tests/unit/scripts/models-discover-lib.test.ts",
+"tests/unit/llm/tagger.test.ts",
+"tests/db/provider-clearance-choice.test.ts",
+"tests/unit/llm/instrument-budget.test.ts",
+"tests/unit/services/research-run-service.test.ts",
+"tests/db/logged-paths.test.ts",
+"tests/unit/web/admin-words.test.ts",
+"tests/db/model-prices.test.ts",
+"tests/unit/preflight.test.ts",
+"tests/unit/services/deployment-fault.test.ts",
+"tests/unit/llm/tool-output.test.ts",
+"tests/unit/services/outside-service-clearance.test.ts",
+"tests/unit/settings-registry.test.ts",
+"tests/unit/config.test.ts",
+"tests/unit/llm/model-guard.test.ts",
+"tests/unit/llm/reviewer-intake.test.ts",
+"tests/db/eval-sessions.test.ts",
+"tests/unit/llm/lookout.test.ts",
+"tests/unit/llm/matcher.test.ts",
+"tests/unit/llm/providers/endpoint-config.test.ts",
+"tests/unit/config-file.test.ts",
+"tests/unit/llm/model-prices.test.ts",
+"tests/unit/llm/consistency-checker.test.ts",
+"tests/unit/scripts/evals-content.test.ts",
+"tests/unit/llm/matcher-decision.test.ts",
+"tests/unit/llm/long-run-loop.test.ts",
+"tests/unit/db/memory-caches.test.ts",
+"tests/unit/llm/researcher.test.ts",
+"tests/unit/llm/matcher-read-repair.test.ts",
+"tests/unit/llm/steward-skills.test.ts",
+"tests/unit/services/consistency-sweep-price.test.ts",
+"tests/unit/workers/steward-drain.test.ts",
+"tests/unit/llm/tools/research-tools.test.ts",
+"tests/unit/services/finding-service.test.ts",
+"tests/unit/llm/providers/openrouter-adapter.test.ts",
+"tests/unit/llm/consistency-checker-id-repair.test.ts",
+"tests/unit/llm/providers/endpoint-adapter.test.ts",
+"tests/unit/services/search-service.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 292,
+"n_paths": 292,
+"test_paths": [
+"tests/unit/llm/anthropic-relay.test.ts",
+"tests/unit/llm/pricing.test.ts",
+"tests/db/provider-labels.test.ts",
+"tests/unit/config-layers.test.ts",
+"tests/unit/web/model-names.test.ts",
+"tests/unit/llm/tool-loop-stream.test.ts",
+"tests/unit/llm/providers/routing.test.ts",
+"tests/unit/llm/tool-loop-sandbox.test.ts",
+"tests/unit/llm/client.test.ts",
+"tests/db/provider-clearance-choice.test.ts",
+"tests/unit/llm/tools/web-search-tool.test.ts",
+"tests/unit/services/request-work-tier.test.ts",
+"tests/unit/scripts/models-discover-lib.test.ts",
+"tests/unit/llm/providers/cloud-adapters.test.ts",
+"tests/unit/llm/features-off-note.test.ts",
+"tests/unit/llm/providers/endpoint-config.test.ts",
+"tests/unit/llm/client-provider-clearance.test.ts",
+"tests/unit/llm/errors.test.ts",
+"tests/unit/llm/client-label-note.test.ts",
+"tests/unit/preflight.test.ts",
+"tests/unit/web/admin-words.test.ts",
+"tests/unit/llm/extractor-recording.test.ts",
+"tests/unit/llm/client-features-off.test.ts",
+"tests/db/labels.test.ts",
+"tests/db/given-addresses.test.ts",
+"tests/db/event-webhooks-split.test.ts",
+"tests/db/usage-reports.test.ts",
+"tests/unit/web/health.test.ts",
+"tests/unit/llm/steward-skills.test.ts",
+"tests/unit/llm/prompts/skills.test.ts",
+"tests/unit/services/lookout-service.test.ts",
+"infra/test/eval-session-stack.test.ts",
+"tests/unit/llm/providers/anthropic-adapter.test.ts",
+"tests/unit/config.test.ts",
+"tests/unit/llm/models.test.ts",
+"tests/db/model-prices.test.ts",
+"tests/unit/llm/observed-loop.ts",
+"tests/unit/settings-docs.test.ts",
+"tests/unit/llm/model-guard.test.ts",
+"tests/unit/provider-labels.test.ts",
+"tests/unit/llm/tool-output.test.ts",
+"tests/unit/llm/logged-runs.test.ts",
+"tests/unit/llm/model-prices.test.ts",
+"tests/unit/provider-allowed.test.ts",
+"tests/db/settings.test.ts",
+"tests/unit/llm/price-sources.test.ts",
+"tests/unit/llm/long-run-loop.test.ts",
+"tests/unit/llm/steward-sandbox.test.ts",
+"tests/unit/llm/model-developers.test.ts",
+"tests/unit/llm/tool-loop-counter.test.ts",
+"tests/unit/llm/tool-loop-session.test.ts",
+"tests/unit/llm/providers/dispatch.test.ts",
+"tests/unit/services/setup-service.test.ts",
+"tests/unit/llm/tool-loop-seen-ids.test.ts",
+"tests/unit/llm/run-budget.test.ts",
+"tests/unit/llm/providers/openai-dialect.test.ts",
+"tests/unit/llm/providers/openai-adapter.test.ts",
+"tests/unit/llm/stored-provider-clearance.test.ts",
+"tests/unit/scripts/platform-mandates-lib.test.ts",
+"tests/unit/services/deployment-fault.test.ts",
+"tests/unit/llm/providers/openrouter-adapter.test.ts",
+"tests/unit/config-file.test.ts",
+"tests/unit/llm/relay-messages.test.ts",
+"tests/db/logged-paths.test.ts",
+"tests/unit/llm/tool-loop-nudge.test.ts",
+"tests/db/label-split-bare.test.ts",
+"tests/db/preflight.test.ts",
+"tests/db/setup-checklist.test.ts",
+"tests/unit/services/eval-gateway.test.ts",
+"tests/unit/llm/client-trace.test.ts",
+"tests/unit/connections.test.ts",
+"tests/unit/settings-registry.test.ts",
+"tests/unit/llm/label-note.test.ts",
+"tests/unit/llm/math-solver.test.ts",
+"tests/unit/llm/providers/endpoint-adapter.test.ts",
+"tests/db/label-runs.test.ts",
+"tests/unit/db/memory-caches.test.ts",
+"tests/db/connections.test.ts",
+"tests/db/platform-faults.test.ts",
+"tests/unit/llm/researcher.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aminerval-ai%2Fminerval+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/openai-dialect.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openai-dialect.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/openai-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openai-adapter.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/pricing.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/pricing.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/provider-labels.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/provider-labels.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/provider-allowed.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/provider-allowed.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/price-sources.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/price-sources.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/relay-messages.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/relay-messages.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/logged-runs.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/logged-runs.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/model-developers.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-developers.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/routing.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/routing.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/web/model-names.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/web/model-names.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/dispatch.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/dispatch.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/tools/web-search-tool.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tools/web-search-tool.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/request-work-tier.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/request-work-tier.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/scripts/models-discover-lib.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/scripts/models-discover-lib.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/tagger.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tagger.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/db/provider-clearance-choice.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/provider-clearance-choice.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/instrument-budget.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/instrument-budget.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/research-run-service.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/research-run-service.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/db/logged-paths.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/logged-paths.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/web/admin-words.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/web/admin-words.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/db/model-prices.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/model-prices.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/preflight.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/preflight.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/deployment-fault.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/deployment-fault.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/tool-output.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-output.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/outside-service-clearance.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/outside-service-clearance.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/settings-registry.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/settings-registry.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/config.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/config.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/model-guard.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-guard.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/reviewer-intake.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/reviewer-intake.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/db/eval-sessions.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/eval-sessions.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/lookout.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/lookout.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/matcher.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/matcher.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/endpoint-config.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/endpoint-config.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/config-file.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/config-file.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/model-prices.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-prices.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/consistency-checker.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/consistency-checker.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/scripts/evals-content.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/scripts/evals-content.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/matcher-decision.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/matcher-decision.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/long-run-loop.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/long-run-loop.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/db/memory-caches.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/db/memory-caches.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/researcher.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/researcher.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/matcher-read-repair.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/matcher-read-repair.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/steward-skills.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/steward-skills.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/consistency-sweep-price.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/consistency-sweep-price.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/workers/steward-drain.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/workers/steward-drain.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/tools/research-tools.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tools/research-tools.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/finding-service.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/finding-service.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/openrouter-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openrouter-adapter.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/consistency-checker-id-repair.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/consistency-checker-id-repair.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/llm/providers/endpoint-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/endpoint-adapter.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/services/search-service.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/search-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/anthropic-relay.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/anthropic-relay.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/pricing.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/pricing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/provider-labels.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/provider-labels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config-layers.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/config-layers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/web/model-names.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/web/model-names.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-stream.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-stream.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/routing.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/routing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-sandbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/client.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/provider-clearance-choice.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/provider-clearance-choice.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tools/web-search-tool.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tools/web-search-tool.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/services/request-work-tier.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/request-work-tier.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/scripts/models-discover-lib.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/scripts/models-discover-lib.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/cloud-adapters.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/cloud-adapters.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/features-off-note.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/features-off-note.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/endpoint-config.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/endpoint-config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/client-provider-clearance.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/client-provider-clearance.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/errors.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/errors.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/client-label-note.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/client-label-note.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/preflight.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/preflight.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/web/admin-words.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/web/admin-words.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/extractor-recording.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/extractor-recording.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/client-features-off.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/client-features-off.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/labels.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/labels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/given-addresses.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/given-addresses.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/event-webhooks-split.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/event-webhooks-split.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/usage-reports.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/usage-reports.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/web/health.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/web/health.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/steward-skills.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/steward-skills.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/prompts/skills.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/prompts/skills.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/services/lookout-service.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/lookout-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "infra/test/eval-session-stack.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/infra/test/eval-session-stack.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/anthropic-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/anthropic-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/config.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/models.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/model-prices.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/model-prices.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/observed-loop.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/observed-loop.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/settings-docs.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/settings-docs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/model-guard.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-guard.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/provider-labels.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/provider-labels.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-output.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-output.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/logged-runs.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/logged-runs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/model-prices.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-prices.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/provider-allowed.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/provider-allowed.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/settings.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/settings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/price-sources.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/price-sources.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/long-run-loop.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/long-run-loop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/steward-sandbox.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/steward-sandbox.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/model-developers.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/model-developers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-counter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-counter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-session.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-session.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/dispatch.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/dispatch.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/services/setup-service.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/setup-service.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-seen-ids.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-seen-ids.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/run-budget.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/run-budget.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/openai-dialect.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openai-dialect.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/openai-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openai-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/stored-provider-clearance.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/stored-provider-clearance.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/scripts/platform-mandates-lib.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/scripts/platform-mandates-lib.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/services/deployment-fault.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/deployment-fault.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/openrouter-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/openrouter-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/config-file.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/config-file.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/relay-messages.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/relay-messages.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/logged-paths.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/logged-paths.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/tool-loop-nudge.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/tool-loop-nudge.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/label-split-bare.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/label-split-bare.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/preflight.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/preflight.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/setup-checklist.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/setup-checklist.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/services/eval-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/services/eval-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/client-trace.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/client-trace.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/connections.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/connections.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/settings-registry.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/settings-registry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/label-note.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/label-note.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/math-solver.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/math-solver.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/providers/endpoint-adapter.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/providers/endpoint-adapter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/label-runs.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/label-runs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/db/memory-caches.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/db/memory-caches.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/connections.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/connections.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/db/platform-faults.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/db/platform-faults.test.ts"
+},
+{
+"term": "anthropic",
+"path": "tests/unit/llm/researcher.test.ts",
+"url": "https://raw.githubusercontent.com/minerval-ai/minerval/0fb06e30f266ecc01b7b675d3654d224d28fe115/tests/unit/llm/researcher.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T20:28:33Z"
+}

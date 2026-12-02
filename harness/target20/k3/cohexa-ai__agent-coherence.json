@@ -1,0 +1,139 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 19,
+"n_paths": 19,
+"test_paths": [
+"tests/adapters/test_openai_agents.py",
+"tests/adapters/test_openai_agents_live.py",
+"tests/test_conversations_probe.py",
+"tests/conftest.py",
+"tests/test_adapter_crash_recovery.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/integration/test_warn_mode_behavior_change.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 16,
+"n_paths": 16,
+"test_paths": [
+"tests/conftest.py",
+"tests/test_diagnose_checkpointer.py",
+"tests/test_diagnose_callback.py",
+"tests/test_supply_chain_artifacts.py",
+"tests/test_diagnose_no_import_side_effects.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acohexa-ai%2Fagent-coherence+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/adapters/test_openai_agents.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/adapters/test_openai_agents.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_openai_agents_live.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/adapters/test_openai_agents_live.py"
+},
+{
+"term": "openai",
+"path": "tests/test_conversations_probe.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_conversations_probe.py"
+},
+{
+"term": "openai",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/test_adapter_crash_recovery.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_adapter_crash_recovery.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integration/test_warn_mode_behavior_change.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/integration/test_warn_mode_behavior_change.py"
+},
+{
+"term": "langchain",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/conftest.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_diagnose_checkpointer.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_diagnose_checkpointer.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_diagnose_callback.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_diagnose_callback.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_supply_chain_artifacts.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_supply_chain_artifacts.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_diagnose_no_import_side_effects.py",
+"url": "https://raw.githubusercontent.com/cohexa-ai/agent-coherence/8989a195c44d6fe5cf039dbf7fb8ebec18ebd69f/tests/test_diagnose_no_import_side_effects.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T20:23:34Z"
+}

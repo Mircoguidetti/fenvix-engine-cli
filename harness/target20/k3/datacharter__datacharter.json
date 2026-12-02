@@ -1,0 +1,101 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+filename%3Atest.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 25,
+"n_paths": 25,
+"test_paths": [
+"tests/test_eval_cli.py",
+"tests/server/test_llm_admin.py",
+"tests/agent/test_llm_wire.py",
+"tests/test_agent_vidaimock_e2e.py",
+"tests/agent/test_llm_client_env.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Adatacharter%2Fdatacharter+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_eval_cli.py",
+"url": "https://raw.githubusercontent.com/datacharter/datacharter/a7cb14e538d86eb16ad639a9d0799e9206cabfcf/tests/test_eval_cli.py"
+},
+{
+"term": "openai",
+"path": "tests/server/test_llm_admin.py",
+"url": "https://raw.githubusercontent.com/datacharter/datacharter/a7cb14e538d86eb16ad639a9d0799e9206cabfcf/tests/server/test_llm_admin.py"
+},
+{
+"term": "openai",
+"path": "tests/agent/test_llm_wire.py",
+"url": "https://raw.githubusercontent.com/datacharter/datacharter/a7cb14e538d86eb16ad639a9d0799e9206cabfcf/tests/agent/test_llm_wire.py"
+},
+{
+"term": "openai",
+"path": "tests/test_agent_vidaimock_e2e.py",
+"url": "https://raw.githubusercontent.com/datacharter/datacharter/a7cb14e538d86eb16ad639a9d0799e9206cabfcf/tests/test_agent_vidaimock_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/agent/test_llm_client_env.py",
+"url": "https://raw.githubusercontent.com/datacharter/datacharter/a7cb14e538d86eb16ad639a9d0799e9206cabfcf/tests/agent/test_llm_client_env.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T20:19:47Z"
+}

@@ -1,0 +1,832 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 217,
+"n_paths": 217,
+"test_paths": [
+"tests/adapters/openai/test_mcp.py",
+"tests/adapters/openai/test_messages.py",
+"tests/adapters/openai/test_streaming.py",
+"tests/adapters/openai/test_tools.py",
+"tests/adapters/openai/test_runner.py",
+"tests/adapters/openai/test_tools_reach.py",
+"tests/adapters/openai/test_runner_reach_admission.py",
+"deploy/smoke_test.py",
+"tests/framework_compat/README.md",
+"tests/config/test_settings.py",
+"tests/mcp/test_config.py",
+"tests/security/test_reach_gate.py",
+"tests/framework_compat/conftest.py",
+"tests/security/test_agent_gate.py",
+"tests/framework_compat/test_google.py",
+"tests/register/test_guard_manifest.py",
+"platform/assistant/tests/test_model.py",
+"tests/agents/test_loader_registered.py",
+"tests/framework_compat/test_langchain.py",
+"tests/runtime/test_run_scope_coverage.py",
+"tests/agents/test_enumerate_subagents.py",
+"tests/framework_compat/test_deepagents.py",
+"tests/agents/test_create_agent_binding.py",
+"tests/framework_compat/test_pydantic_ai.py",
+"tests/test_bootstrap.py",
+"tests/adapters/google/test_tools_reach.py",
+"tests/cli/test_serve.py",
+"tests/adapters/langchain/test_messages.py",
+"tests/cli/test_chat.py",
+"tests/tools/test_tools.py",
+"platform/dashboard/src/components/quickstart/highlight.test.tsx",
+"tests/agents/test_factory.py",
+"tests/register/test_manifest.py",
+"platform/dashboard/src/lib/agent-filters.test.ts",
+"tests/evals/test_calls.py",
+"tests/evals/test_checks.py",
+"tests/tracing/test_usage_emit.py",
+"tests/adapters/google/test_mcp.py",
+"tests/streaming/test_accumulator.py",
+"tests/audit/test_message_caps.py",
+"tests/security/test_decision.py",
+"tests/agents/test_native_usage_boundary.py",
+"platform/api/tests/jobs/enricher/test_enforcement.py",
+"platform/dashboard/src/routes/Playground.test.tsx",
+"tests/adapters/langchain/test_usage.py",
+"tests/framework_compat/test_openai.py",
+"tests/adapters/openai/test_wrapper.py",
+"tests/adapters/openai/test_integration.py",
+"tests/adapters/openai/test_tools_guards.py",
+"tests/adapters/openai/test_usage.py",
+"tests/security/test_security.py",
+"tests/runtime/test_workspace.py",
+"tests/plugins/test_secrets.py",
+"tests/mcp/test_proxy_core.py",
+"tests/agents/test_subagents.py",
+"tests/tracing/test_messages_event.py",
+"tests/agents/test_platform_bundle.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 35,
+"n_paths": 35,
+"test_paths": [
+"tests/config/test_settings.py",
+"tests/plugins/test_secrets.py",
+"tests/evals/test_task.py",
+"platform/assistant/tests/test_model.py",
+"tests/mcp/test_config.py",
+"platform/assistant/tests/test_settings.py",
+"tests/runtime/test_srt.py",
+"tests/adapters/langchain/test_messages.py",
+"tests/runtime/test_workspace.py",
+"tests/adapters/openai/test_messages.py",
+"platform/assistant/tests/test_agent.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 148,
+"n_paths": 148,
+"test_paths": [
+"tests/framework_compat/test_langchain.py",
+"tests/adapters/langchain/test_mcp.py",
+"tests/adapters/langchain/test_agent.py",
+"tests/adapters/langchain/test_tools.py",
+"tests/adapters/langchain/test_wrapper.py",
+"tests/adapters/langchain/test_messages.py",
+"tests/adapters/langchain/test_integration.py",
+"tests/adapters/langchain/test_skill_gating.py",
+"tests/adapters/langchain/test_guarded_tool_guards.py",
+"tests/adapters/langchain/test_usage.py",
+"tests/adapters/langchain/test_guarded_tool.py",
+"tests/guards/helpers.py",
+"tests/plugins/test_guards.py",
+"tests/evals/test_calls.py",
+"tests/streaming/test_normalize.py",
+"tests/framework_compat/conftest.py",
+"tests/security/test_security.py",
+"platform/mcp/tests/test_agents.py",
+"tests/streaming/test_events.py",
+"tests/guards/test_runner.py",
+"tests/agents/test_factory.py",
+"tests/runtime/test_run_scope_coverage.py",
+"tests/framework_compat/test_deepagents.py",
+"tests/runtime/test_run_scope_behaviour.py",
+"tests/agents/test_native_usage_boundary.py",
+"tests/agents/test_enforce_policy_guards.py",
+"tests/framework_compat/README.md",
+"tests/guards/test_runner_run_facts.py",
+"tests/evals/helpers.py",
+"tests/cli/test_chat.py",
+"tests/tools/test_tools.py",
+"tests/agents/test_enumerate_subagents.py",
+"tests/mcp/test_proxy_core.py",
+"tests/register/test_manifest.py",
+"tests/agents/test_subagents.py",
+"platform/dashboard/src/lib/agent-filters.test.ts",
+"tests/agents/test_create_agent_binding.py",
+"tests/cli/test_serve.py",
+"tests/evals/test_cases.py",
+"tests/adapters/google/test_mcp.py",
+"tests/streaming/test_accumulator.py",
+"tests/evals/test_checks.py",
+"tests/audit/test_message_caps.py",
+"tests/cli/test_serve_approval.py",
+"tests/security/test_decision.py",
+"tests/runtime/test_run_facts.py",
+"tests/security/test_analyzer.py",
+"tests/register/test_guard_manifest.py",
+"platform/api/tests/features/policy_modules/conftest.py",
+"platform/dashboard/src/components/quickstart/QuickstartDialog.test.tsx",
+"platform/dashboard/src/routes/Agents.test.tsx",
+"platform/dashboard/src/components/quickstart/highlight.test.tsx",
+"platform/dashboard/src/routes/AgentHub.test.tsx",
+"platform/dashboard/src/routes/Playground.test.tsx",
+"platform/api/tests/features/agents/test_agents.py",
+"platform/dashboard/src/components/agents/ManifestView.test.tsx",
+"platform/api/tests/features/agents/test_default_policy.py",
+"platform/api/tests/features/policy_modules/test_policy_modules.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+langchain&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+langchain&per_page=100&page=2"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AHexamindOrganisation%2Fhexgate+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_mcp.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_mcp.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_messages.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_streaming.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_streaming.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_tools.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_runner.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_runner.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_tools_reach.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_tools_reach.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_runner_reach_admission.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_runner_reach_admission.py"
+},
+{
+"term": "openai",
+"path": "deploy/smoke_test.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/deploy/smoke_test.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/README.md",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/README.md"
+},
+{
+"term": "openai",
+"path": "tests/config/test_settings.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/config/test_settings.py"
+},
+{
+"term": "openai",
+"path": "tests/mcp/test_config.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/mcp/test_config.py"
+},
+{
+"term": "openai",
+"path": "tests/security/test_reach_gate.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_reach_gate.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/conftest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/security/test_agent_gate.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_agent_gate.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/test_google.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_google.py"
+},
+{
+"term": "openai",
+"path": "tests/register/test_guard_manifest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/register/test_guard_manifest.py"
+},
+{
+"term": "openai",
+"path": "platform/assistant/tests/test_model.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/assistant/tests/test_model.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_loader_registered.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_loader_registered.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/test_langchain.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_langchain.py"
+},
+{
+"term": "openai",
+"path": "tests/runtime/test_run_scope_coverage.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_run_scope_coverage.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_enumerate_subagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_enumerate_subagents.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/test_deepagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_deepagents.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_create_agent_binding.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_create_agent_binding.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/test_pydantic_ai.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_pydantic_ai.py"
+},
+{
+"term": "openai",
+"path": "tests/test_bootstrap.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/test_bootstrap.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/google/test_tools_reach.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/google/test_tools_reach.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/test_serve.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/cli/test_serve.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/langchain/test_messages.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/test_chat.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/cli/test_chat.py"
+},
+{
+"term": "openai",
+"path": "tests/tools/test_tools.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/tools/test_tools.py"
+},
+{
+"term": "openai",
+"path": "platform/dashboard/src/components/quickstart/highlight.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/components/quickstart/highlight.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_factory.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_factory.py"
+},
+{
+"term": "openai",
+"path": "tests/register/test_manifest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/register/test_manifest.py"
+},
+{
+"term": "openai",
+"path": "platform/dashboard/src/lib/agent-filters.test.ts",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/lib/agent-filters.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/evals/test_calls.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_calls.py"
+},
+{
+"term": "openai",
+"path": "tests/evals/test_checks.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_checks.py"
+},
+{
+"term": "openai",
+"path": "tests/tracing/test_usage_emit.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/tracing/test_usage_emit.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/google/test_mcp.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/google/test_mcp.py"
+},
+{
+"term": "openai",
+"path": "tests/streaming/test_accumulator.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/streaming/test_accumulator.py"
+},
+{
+"term": "openai",
+"path": "tests/audit/test_message_caps.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/audit/test_message_caps.py"
+},
+{
+"term": "openai",
+"path": "tests/security/test_decision.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_decision.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_native_usage_boundary.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_native_usage_boundary.py"
+},
+{
+"term": "openai",
+"path": "platform/api/tests/jobs/enricher/test_enforcement.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/tests/jobs/enricher/test_enforcement.py"
+},
+{
+"term": "openai",
+"path": "platform/dashboard/src/routes/Playground.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/routes/Playground.test.tsx"
+},
+{
+"term": "openai",
+"path": "tests/adapters/langchain/test_usage.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_usage.py"
+},
+{
+"term": "openai",
+"path": "tests/framework_compat/test_openai.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_openai.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_wrapper.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_wrapper.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_integration.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_tools_guards.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_tools_guards.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/openai/test_usage.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_usage.py"
+},
+{
+"term": "openai",
+"path": "tests/security/test_security.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_security.py"
+},
+{
+"term": "openai",
+"path": "tests/runtime/test_workspace.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_workspace.py"
+},
+{
+"term": "openai",
+"path": "tests/plugins/test_secrets.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/plugins/test_secrets.py"
+},
+{
+"term": "openai",
+"path": "tests/mcp/test_proxy_core.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/mcp/test_proxy_core.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_subagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_subagents.py"
+},
+{
+"term": "openai",
+"path": "tests/tracing/test_messages_event.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/tracing/test_messages_event.py"
+},
+{
+"term": "openai",
+"path": "tests/agents/test_platform_bundle.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_platform_bundle.py"
+},
+{
+"term": "anthropic",
+"path": "tests/config/test_settings.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/config/test_settings.py"
+},
+{
+"term": "anthropic",
+"path": "tests/plugins/test_secrets.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/plugins/test_secrets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/evals/test_task.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_task.py"
+},
+{
+"term": "anthropic",
+"path": "platform/assistant/tests/test_model.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/assistant/tests/test_model.py"
+},
+{
+"term": "anthropic",
+"path": "tests/mcp/test_config.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/mcp/test_config.py"
+},
+{
+"term": "anthropic",
+"path": "platform/assistant/tests/test_settings.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/assistant/tests/test_settings.py"
+},
+{
+"term": "anthropic",
+"path": "tests/runtime/test_srt.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_srt.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/langchain/test_messages.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_messages.py"
+},
+{
+"term": "anthropic",
+"path": "tests/runtime/test_workspace.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_workspace.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/openai/test_messages.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/openai/test_messages.py"
+},
+{
+"term": "anthropic",
+"path": "platform/assistant/tests/test_agent.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/assistant/tests/test_agent.py"
+},
+{
+"term": "langchain",
+"path": "tests/framework_compat/test_langchain.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_langchain.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_mcp.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_mcp.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_agent.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_agent.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_tools.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_tools.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_wrapper.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_wrapper.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_messages.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_messages.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_integration.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_integration.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_skill_gating.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_skill_gating.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_guarded_tool_guards.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_guarded_tool_guards.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_usage.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_usage.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/langchain/test_guarded_tool.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/langchain/test_guarded_tool.py"
+},
+{
+"term": "langchain",
+"path": "tests/guards/helpers.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/guards/helpers.py"
+},
+{
+"term": "langchain",
+"path": "tests/plugins/test_guards.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/plugins/test_guards.py"
+},
+{
+"term": "langchain",
+"path": "tests/evals/test_calls.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_calls.py"
+},
+{
+"term": "langchain",
+"path": "tests/streaming/test_normalize.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/streaming/test_normalize.py"
+},
+{
+"term": "langchain",
+"path": "tests/framework_compat/conftest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/conftest.py"
+},
+{
+"term": "langchain",
+"path": "tests/security/test_security.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_security.py"
+},
+{
+"term": "langchain",
+"path": "platform/mcp/tests/test_agents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/mcp/tests/test_agents.py"
+},
+{
+"term": "langchain",
+"path": "tests/streaming/test_events.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/streaming/test_events.py"
+},
+{
+"term": "langchain",
+"path": "tests/guards/test_runner.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/guards/test_runner.py"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_factory.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_factory.py"
+},
+{
+"term": "langchain",
+"path": "tests/runtime/test_run_scope_coverage.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_run_scope_coverage.py"
+},
+{
+"term": "langchain",
+"path": "tests/framework_compat/test_deepagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/test_deepagents.py"
+},
+{
+"term": "langchain",
+"path": "tests/runtime/test_run_scope_behaviour.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_run_scope_behaviour.py"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_native_usage_boundary.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_native_usage_boundary.py"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_enforce_policy_guards.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_enforce_policy_guards.py"
+},
+{
+"term": "langchain",
+"path": "tests/framework_compat/README.md",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/framework_compat/README.md"
+},
+{
+"term": "langchain",
+"path": "tests/guards/test_runner_run_facts.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/guards/test_runner_run_facts.py"
+},
+{
+"term": "langchain",
+"path": "tests/evals/helpers.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/helpers.py"
+},
+{
+"term": "langchain",
+"path": "tests/cli/test_chat.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/cli/test_chat.py"
+},
+{
+"term": "langchain",
+"path": "tests/tools/test_tools.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/tools/test_tools.py"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_enumerate_subagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_enumerate_subagents.py"
+},
+{
+"term": "langchain",
+"path": "tests/mcp/test_proxy_core.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/mcp/test_proxy_core.py"
+},
+{
+"term": "langchain",
+"path": "tests/register/test_manifest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/register/test_manifest.py"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_subagents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_subagents.py"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/lib/agent-filters.test.ts",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/lib/agent-filters.test.ts"
+},
+{
+"term": "langchain",
+"path": "tests/agents/test_create_agent_binding.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/agents/test_create_agent_binding.py"
+},
+{
+"term": "langchain",
+"path": "tests/cli/test_serve.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/cli/test_serve.py"
+},
+{
+"term": "langchain",
+"path": "tests/evals/test_cases.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_cases.py"
+},
+{
+"term": "langchain",
+"path": "tests/adapters/google/test_mcp.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/adapters/google/test_mcp.py"
+},
+{
+"term": "langchain",
+"path": "tests/streaming/test_accumulator.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/streaming/test_accumulator.py"
+},
+{
+"term": "langchain",
+"path": "tests/evals/test_checks.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/evals/test_checks.py"
+},
+{
+"term": "langchain",
+"path": "tests/audit/test_message_caps.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/audit/test_message_caps.py"
+},
+{
+"term": "langchain",
+"path": "tests/cli/test_serve_approval.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/cli/test_serve_approval.py"
+},
+{
+"term": "langchain",
+"path": "tests/security/test_decision.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_decision.py"
+},
+{
+"term": "langchain",
+"path": "tests/runtime/test_run_facts.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/runtime/test_run_facts.py"
+},
+{
+"term": "langchain",
+"path": "tests/security/test_analyzer.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/security/test_analyzer.py"
+},
+{
+"term": "langchain",
+"path": "tests/register/test_guard_manifest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/tests/register/test_guard_manifest.py"
+},
+{
+"term": "langchain",
+"path": "platform/api/tests/features/policy_modules/conftest.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/tests/features/policy_modules/conftest.py"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/components/quickstart/QuickstartDialog.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/components/quickstart/QuickstartDialog.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/routes/Agents.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/routes/Agents.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/components/quickstart/highlight.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/components/quickstart/highlight.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/routes/AgentHub.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/routes/AgentHub.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/routes/Playground.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/routes/Playground.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/api/tests/features/agents/test_agents.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/tests/features/agents/test_agents.py"
+},
+{
+"term": "langchain",
+"path": "platform/dashboard/src/components/agents/ManifestView.test.tsx",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/dashboard/src/components/agents/ManifestView.test.tsx"
+},
+{
+"term": "langchain",
+"path": "platform/api/tests/features/agents/test_default_policy.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/tests/features/agents/test_default_policy.py"
+},
+{
+"term": "langchain",
+"path": "platform/api/tests/features/policy_modules/test_policy_modules.py",
+"url": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/tests/features/policy_modules/test_policy_modules.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T20:12:57Z"
+}
