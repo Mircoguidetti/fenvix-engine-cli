@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eurofurence/creators.eurofurence.org/9160698fb1cf0b0e31e639e9177284eb3a6a394a/.github/workflows/ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eurofurence/creators.eurofurence.org/9160698fb1cf0b0e31e639e9177284eb3a6a394a/.github/workflows/ci.yml#L54 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://creator_test:local_test_only@127.0.0.1:5432/creator_test"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eurofurence/creators.eurofurence.org/9160698fb1cf0b0e31e639e9177284eb3a6a394a/.github/workflows/ci.yml#L54",
+  "https://raw.githubusercontent.com/eurofurence/creators.eurofurence.org/9160698fb1cf0b0e31e639e9177284eb3a6a394a/pytest.ini",
+  "config without -n"
+ ]
+}

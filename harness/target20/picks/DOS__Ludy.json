@@ -1,0 +1,141 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ tests\\ \\(.*?\\)",
+  "Core\\ invariants\\ in\\ shared\\-database\\ mode",
+  "Migrations\\ and\\ hardening\\ guard\\ on\\ the\\ Supabase\\ Postgres\\ image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "Database tests (${{ matrix.part.name }})",
+   "postgres": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L26 services.postgres.image postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L223 step: pnpm exec vitest run --project db \"${files[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --project db \"${files[@]}\"",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --project db \"${files[@]}\"` in .",
+   "step_env": {
+    "LUDY_TEST_S3_URL": "http://ludy-ci:ludy-ci-minio@127.0.0.1:9000/ludy-test",
+    "PART_SHARD": "${{ matrix.part.shard }}",
+    "LUDY_DB_TEST_EXCLUDE": "${{ matrix.part.exclude }}"
+   },
+   "env": {
+    "LUDY_TEST_ADMIN_URL": "postgres://postgres:ci-postgres@localhost:5432/postgres",
+    "LUDY_TEST_S3_URL": "http://ludy-ci:ludy-ci-minio@127.0.0.1:9000/ludy-test",
+    "PART_SHARD": "${{ matrix.part.shard }}",
+    "LUDY_DB_TEST_EXCLUDE": "${{ matrix.part.exclude }}",
+    "PART_NAME": "${{ matrix.part.name }}"
+   },
+   "regex": "Database\\ tests\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "shared-mode-invariants",
+   "name": "Core invariants in shared-database mode",
+   "postgres": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L26 services.postgres.image postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml step: pnpm exec vitest run --project db apps/kernel/test/invariant/rls-matrix.db.test.ts apps/kernel/test/invariant/kernel-invariants.db.test.ts -t '^(?!.*gives the l"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --project db apps/kernel/test/invariant/rls-matrix.db.test.ts apps/kernel/test/invariant/kernel-invariants.db.test.ts -t '^(?!.*gives the login roles no temporary schema)'",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --project db apps/kernel/test/invariant/rls-matrix.db.test.ts apps/kernel/test/invariant/kernel-invariants.db.test.ts -t '^(?!.*gives the l` in .",
+   "step_env": {},
+   "env": {
+    "LUDY_TEST_ADMIN_URL": "postgres://postgres:ci-postgres@localhost:5432/postgres",
+    "LUDY_SHARED_DATABASE": "true"
+   },
+   "regex": "Core\\ invariants\\ in\\ shared\\-database\\ mode",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "supabase-stack",
+   "name": "Migrations and hardening guard on the Supabase Postgres image",
+   "postgres": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L471 services.supabase-db.image supabase/postgres:17.11.0.002@sha256:0450166354dc9c1d25f0322ac8b580774d4fb0184d2b087f6e4fe9499c66cf53",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L499 step: pnpm exec vitest run --project db packages/db/test/supabase.db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --project db packages/db/test/supabase.db.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --project db packages/db/test/supabase.db.test.ts` in .",
+   "step_env": {
+    "LUDY_TEST_SUPABASE_URL": "${{ env.SUPABASE_DB_URL }}",
+    "LUDY_REQUIRE_SUPABASE_TEST": "1"
+   },
+   "env": {
+    "SUPABASE_DB_URL": "postgres://postgres:ci-supabase@localhost:5432/postgres",
+    "LUDY_TEST_SUPABASE_URL": "${{ env.SUPABASE_DB_URL }}",
+    "LUDY_REQUIRE_SUPABASE_TEST": "1",
+    "DATABASE_URL": "${{ env.SUPABASE_DB_URL }}",
+    "ADMIN_DATABASE_URL": "${{ env.SUPABASE_DB_URL }}",
+    "AUTH_ISSUER": "http://127.0.0.1:9999/auth/v1",
+    "AUTH_JWKS_URL": "http://127.0.0.1:9999/auth/v1/.well-known/jwks.json"
+   },
+   "regex": "Migrations\\ and\\ hardening\\ guard\\ on\\ the\\ Supabase\\ Postgres\\ image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "protected.yml",
+   ".github/workflows/protected.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml#L223",
+  "",
+  ""
+ ]
+}

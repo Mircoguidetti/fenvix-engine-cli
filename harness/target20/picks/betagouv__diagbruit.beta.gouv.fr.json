@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/diagbruit.beta.gouv.fr/75521800212725dfbae32be6aa90c1c1bb8ce868/.github/workflows/ci.yml#L17 services.postgres.image postgis/postgis:15-3.3",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/diagbruit.beta.gouv.fr/75521800212725dfbae32be6aa90c1c1bb8ce868/.github/workflows/ci.yml#L88 step: pytest --cov=app tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=app tests/",
+   "library": null,
+   "app_test": "test target: `pytest --cov=app tests/` in fastapi",
+   "step_env": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5433/diagbruit"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5433",
+    "DB_NAME": "diagbruit",
+    "DB_USER": "user",
+    "DB_PASSWORD": "password",
+    "PYTHONPATH": "src",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "AWS_DEFAULT_REGION": "eu-west-3",
+    "AWS_S3_BUCKET": "${{ vars.AWS_S3_BUCKET || 'diagbruit-dagster' }}",
+    "DATABASE_URL": "postgresql://user:password@localhost:5433/diagbruit"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/betagouv/diagbruit.beta.gouv.fr/75521800212725dfbae32be6aa90c1c1bb8ce868/.github/workflows/ci.yml#L88",
+  "https://raw.githubusercontent.com/betagouv/diagbruit.beta.gouv.fr/75521800212725dfbae32be6aa90c1c1bb8ce868/fastapi/pytest.ini",
+  "config without -n"
+ ]
+}

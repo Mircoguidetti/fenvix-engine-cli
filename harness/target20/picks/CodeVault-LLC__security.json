@@ -1,0 +1,58 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/reusable-release-build.yml",
+ "caller_job": "release",
+ "test_job_names": [
+  "release / Release\\ gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": "Release gates",
+   "postgres": "https://raw.githubusercontent.com/CodeVault-LLC/security/791be08448910b1b62aaa148e863c4c8c9f3552b/.github/workflows/reusable-release-build.yml#L26 services.postgres.image postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CodeVault-LLC/security/791be08448910b1b62aaa148e863c4c8c9f3552b/.github/workflows/reusable-release-build.yml#L64 step: bunx vitest --run --project node --project dom"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bunx vitest --run --project node --project dom",
+   "library": null,
+   "app_test": "test target: `bunx vitest --run --project node --project dom` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://codevault:codevault_ci@127.0.0.1:5432/codevault"
+   },
+   "regex": "release / Release\\ gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/CodeVault-LLC/security/791be08448910b1b62aaa148e863c4c8c9f3552b/vitest.config.ts#L40",
+  "https://raw.githubusercontent.com/CodeVault-LLC/security/791be08448910b1b62aaa148e863c4c8c9f3552b/vitest.config.ts#L40",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ node\\ application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate node application",
+   "postgres": "https://raw.githubusercontent.com/AplinkosMinisterija/biip-auth-api/e22607018777bb596c234d290fb5cfc5b3eb2feb/.github/workflows/ci.yml#L47 services.postgres.image postgis/postgis:14-master",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-auth-api/e22607018777bb596c234d290fb5cfc5b3eb2feb/.github/workflows/ci.yml#L87 step: yarn test",
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-auth-api/e22607018777bb596c234d290fb5cfc5b3eb2feb/package.json#L13 test: yarn run db:migrate && jest --coverage --forceExit --runInBand  --verbose --detectOpenHandles"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "DB_CONNECTION": "postgresql://postgres:postgres@localhost:5436/auth",
+    "REDIS_CONNECTION": "redis://localhost:6671"
+   },
+   "env": {
+    "DB_CONNECTION": "postgresql://postgres:postgres@localhost:5436/auth",
+    "REDIS_CONNECTION": "redis://localhost:6671"
+   },
+   "regex": "Validate\\ node\\ application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/AplinkosMinisterija/biip-auth-api/e22607018777bb596c234d290fb5cfc5b3eb2feb/package.json#L13",
+  "",
+  ""
+ ]
+}

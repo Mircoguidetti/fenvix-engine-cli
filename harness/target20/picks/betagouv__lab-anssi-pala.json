@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Vitest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (Vitest)",
+   "postgres": "https://raw.githubusercontent.com/betagouv/lab-anssi-pala/2bdcd27f498ae12183c0f883e3ceedb2199ace5b/.github/workflows/ci.yaml#L95 services.postgres.image postgres:13-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/lab-anssi-pala/2bdcd27f498ae12183c0f883e3ceedb2199ace5b/.github/workflows/ci.yaml#L109 step: ./node_modules/.bin/vitest --reporter junit --outputFile=./test-report.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "./node_modules/.bin/vitest --reporter junit --outputFile=./test-report.xml",
+   "library": null,
+   "app_test": "test target: `./node_modules/.bin/vitest --reporter junit --outputFile=./test-report.xml` in .",
+   "step_env": {},
+   "env": {
+    "BASE_DONNEES_URL": "postgres://postgres@localhost:5433"
+   },
+   "regex": "Tests\\ \\(Vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/betagouv/lab-anssi-pala/2bdcd27f498ae12183c0f883e3ceedb2199ace5b/.github/workflows/ci.yaml#L109",
+  "https://raw.githubusercontent.com/betagouv/lab-anssi-pala/2bdcd27f498ae12183c0f883e3ceedb2199ace5b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "ArseneLupin0111/FlexServer",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Chromium",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/playwright.config.ts",
+   "regex": "E2E\\ Chromium( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

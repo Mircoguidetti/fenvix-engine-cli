@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci-dev.yaml",
+ "workflow_path": ".github/workflows/ci-dev.yaml",
+ "test_workflow_file": ".github/workflows/ci-dev.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test",
+  "python\\-315\\-compatibility"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/.github/workflows/ci-dev.yaml#L118 services.postgres.image pgvector/pgvector:0.8.6-pg18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/.github/workflows/ci-dev.yaml#L193 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {
+    "FULL": "${{ needs.detect-changes.outputs.full }}",
+    "MEMBERS": "${{ needs.detect-changes.outputs.members }}"
+   },
+   "env": {
+    "KTB_POSTGRES_DSN": "postgresql+psycopg://ktb:ktb@localhost:5432/ktb",
+    "KTB_TEST_POSTGRES_DSN": "postgresql+psycopg://ktb:ktb@localhost:5432/ktb",
+    "KTB_TEST_QUESTDB_CONF": "ws::addr=localhost:9000;",
+    "KTB_TEST_VALKEY_URL": "redis://localhost:6379/0",
+    "FULL": "${{ needs.detect-changes.outputs.full }}",
+    "MEMBERS": "${{ needs.detect-changes.outputs.members }}"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-315-compatibility",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/.github/workflows/ci-dev.yaml#L118 services.postgres.image pgvector/pgvector:0.8.6-pg18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/.github/workflows/ci-dev.yaml#L366 step: uv run --python 3.15 pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --python 3.15 pytest",
+   "library": null,
+   "app_test": "test target: `uv run --python 3.15 pytest` in .",
+   "step_env": {},
+   "env": {
+    "KTB_POSTGRES_DSN": "postgresql+psycopg://ktb:ktb@localhost:5432/ktb",
+    "KTB_TEST_POSTGRES_DSN": "postgresql+psycopg://ktb:ktb@localhost:5432/ktb",
+    "CHECKOUT": "${{ steps.checkout.outcome }}",
+    "SETUP": "${{ steps.setup.outcome }}",
+    "INSTALL": "${{ steps.install.outcome }}",
+    "MIGRATE": "${{ steps.migrate.outcome }}",
+    "TEST": "${{ steps.test.outcome }}"
+   },
+   "regex": "python\\-315\\-compatibility",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci-main.yaml",
+   ".github/workflows/ci-main.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/.github/workflows/ci-dev.yaml#L193",
+  "https://raw.githubusercontent.com/100-hours-a-week/KTB4-11th-AI/18507f64ff56e678812cb520ace9d6d5f1986548/pyproject.toml",
+  "config without -n"
+ ]
+}

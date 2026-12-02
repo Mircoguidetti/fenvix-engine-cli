@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/enviodev/ens-indexer/b1430f418a6eb066e482ad6f1e037d931716fa52/.github/workflows/test.yaml#L35 services.postgres.image postgres:17.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/enviodev/ens-indexer/b1430f418a6eb066e482ad6f1e037d931716fa52/.github/workflows/test.yaml#L83 step: pnpm test",
+     "https://raw.githubusercontent.com/enviodev/ens-indexer/b1430f418a6eb066e482ad6f1e037d931716fa52/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "ENVIO_API_TOKEN": "${{ secrets.ENVIO_API_TOKEN }}"
+   },
+   "env": {
+    "ENVIO_API_TOKEN": "${{ secrets.ENVIO_API_TOKEN }}",
+    "TEST_FIXTURE_PG_PORT": "5499",
+    "TEST_FIXTURE_PG_PASSWORD": "fixture"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/enviodev/ens-indexer/b1430f418a6eb066e482ad6f1e037d931716fa52/vitest.config.ts#L27",
+  "https://raw.githubusercontent.com/enviodev/ens-indexer/b1430f418a6eb066e482ad6f1e037d931716fa52/vitest.config.ts#L27",
+  ""
+ ]
+}

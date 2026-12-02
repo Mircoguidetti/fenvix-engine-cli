@@ -1,0 +1,61 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "consumer"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "consumer",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fixture-inc/fixture-events-vercel/e96b478860ef6a2d24ed235cbec8a2a838aaf5ee/.github/workflows/check.yml#L10 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fixture-inc/fixture-events-vercel/e96b478860ef6a2d24ed235cbec8a2a838aaf5ee/.github/workflows/check.yml#L25 step: pnpm test",
+     "https://raw.githubusercontent.com/fixture-inc/fixture-events-vercel/e96b478860ef6a2d24ed235cbec8a2a838aaf5ee/package.json#L13 test: tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test-only@127.0.0.1:5432/fixture_events_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test-only@127.0.0.1:5432/fixture_events_test"
+   },
+   "regex": "consumer",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/fixture-inc/fixture-events-vercel/e96b478860ef6a2d24ed235cbec8a2a838aaf5ee/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DUT-Info-Montreuil/R5A5_2026_SUJETB_GUERREIROMARQUES_ZAPOI_BACK/800f563b130f88eb87abf279dbc6f73421952036/.github/workflows/ci.yml#L23 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DUT-Info-Montreuil/R5A5_2026_SUJETB_GUERREIROMARQUES_ZAPOI_BACK/800f563b130f88eb87abf279dbc6f73421952036/.github/workflows/ci.yml#L67 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+pg8000://r5a5:r5a5@127.0.0.1:5432/tournois",
+    "FLASK_SECRET_KEY": "test-secret-key-for-ci-1234567890",
+    "PYTHON_VERSION": "3.13",
+    "PGPASSWORD": "r5a5"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DUT-Info-Montreuil/R5A5_2026_SUJETB_GUERREIROMARQUES_ZAPOI_BACK/800f563b130f88eb87abf279dbc6f73421952036/.github/workflows/ci.yml#L67",
+  "https://raw.githubusercontent.com/DUT-Info-Montreuil/R5A5_2026_SUJETB_GUERREIROMARQUES_ZAPOI_BACK/800f563b130f88eb87abf279dbc6f73421952036/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DCGM/PeopleGatorApp/710fa1f8cbbac348cc41954ef7e896de18d4b097/.github/workflows/ci.yml#L83 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DCGM/PeopleGatorApp/710fa1f8cbbac348cc41954ef7e896de18d4b097/.github/workflows/ci.yml#L151 step: uv run --locked pytest tests -n 4 --dist=worksteal --shard=${{ matrix.part }} --basetemp=/dev/shm/people-gator-pytest --durations=20 --durations-min=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked pytest tests -n 4 --dist=worksteal --shard=${{ matrix.part }} --basetemp=/dev/shm/people-gator-pytest --durations=20 --durations-min=1",
+   "library": null,
+   "app_test": "test target: `uv run --locked pytest tests -n 4 --dist=worksteal --shard=${{ matrix.part }} --basetemp=/dev/shm/people-gator-pytest --durations=20 --durations-min=1` in people-gator-api",
+   "step_env": {},
+   "env": {
+    "PEOPLE_GATOR_API__PERSISTENCE__POSTGRES__HOST": "localhost",
+    "PEOPLE_GATOR_API__PERSISTENCE__POSTGRES__USER": "ci",
+    "PEOPLE_GATOR_API__PERSISTENCE__POSTGRES__PASSWORD": "ci",
+    "PEOPLE_GATOR_API__PERSISTENCE__POSTGRES__DATABASE": "ci_seed",
+    "CI_POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "STAGING_TEST_DATABASE_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "STAGING_TEST_DATABASE_USER": "ci",
+    "STAGING_TEST_DATABASE_PASSWORD": "ci",
+    "STAGING_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "PREVIEW_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "PYTHONPATH": "../deploy/people-gator-deploy/src",
+    "GITHUB_STEP_SUMMARY": "",
+    "GITHUB_OUTPUT": ""
+   },
+   "regex": "backend \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/DCGM/PeopleGatorApp/710fa1f8cbbac348cc41954ef7e896de18d4b097/.github/workflows/ci.yml#L151",
+  "",
+  ""
+ ]
+}

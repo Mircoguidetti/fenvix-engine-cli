@@ -1,0 +1,18 @@
+{
+ "repo": "bidulelabs/athlete-panel",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/.github/workflows/verify.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(Python\\ 3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (Python ${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/.github/workflows/ci.yml#L82 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/.github/workflows/ci.yml#L156 step: python -m pytest tests/integration/test_policy_replay_capture.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/integration/test_policy_replay_capture.py -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/integration/test_policy_replay_capture.py -q` in .",
+   "step_env": {},
+   "env": {
+    "BUDDY_TEST_DATABASE_URL": "postgresql://buddy:buddy-ci-test-only@127.0.0.1:5432/buddy_test?sslmode=disable",
+    "BUDDY_DATABASE_URL": "postgresql://buddy:buddy-ci-test-only@127.0.0.1:5432/buddy_test?sslmode=disable",
+    "BUDDY_ENVIRONMENT": "test",
+    "QT_QPA_PLATFORM": "offscreen"
+   },
+   "regex": "Backend\\ \\(Python\\ 3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "infrastructure.yml",
+   ".github/workflows/infrastructure.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/.github/workflows/ci.yml#L156",
+  "https://raw.githubusercontent.com/Buddy-presenter/Buddy/56a8ddc311168321b07b4a221ba2ba68438e74d9/pyproject.toml",
+  "config without -n"
+ ]
+}

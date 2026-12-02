@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ types,\\ migrations\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, types, migrations and tests",
+   "postgres": "https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/.github/workflows/ci.yml#L26 services.postgres.image postgres:18.7-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/.github/workflows/ci.yml#L78 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/package.json#L28 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/.github/workflows/ci.yml#L76 step `Wait for Tika`: timeout 120 bash -c 'until curl -sf http://localhost:9998/version; do sleep 2; done'",
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://promisetracker:promisetracker@localhost:5432/promisetracker",
+    "PAYLOAD_SECRET": "ci-only-not-a-real-secret",
+    "PT_PLUGINS": "core,site"
+   },
+   "regex": "Lint,\\ types,\\ migrations\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/vitest.config.ts#L37",
+  "https://raw.githubusercontent.com/CodeForAfrica/PromiseTracker/e0f504e3adb1a28a3825f0cf97ea092b436c3d6a/vitest.config.ts#L37",
+  ""
+ ]
+}

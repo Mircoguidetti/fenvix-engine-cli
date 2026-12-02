@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Node\\ 24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/amphionjs/amphion/8253ef3ccd58910d91571224a75c77c6f1b69c96/.github/workflows/ci.yml#L42 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amphionjs/amphion/8253ef3ccd58910d91571224a75c77c6f1b69c96/.github/workflows/ci.yml#L82 step: pnpm test",
+     "https://raw.githubusercontent.com/amphionjs/amphion/8253ef3ccd58910d91571224a75c77c6f1b69c96/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DB_PG_URL": "postgres://amphion:amphion@127.0.0.1:5432/amphion_test",
+    "DB_MYSQL_URL": "mysql://amphion:amphion@127.0.0.1:3306/amphion_test",
+    "REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "Test\\ \\(Node\\ 24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 24
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/amphionjs/amphion/8253ef3ccd58910d91571224a75c77c6f1b69c96/package.json#L14",
+  "https://raw.githubusercontent.com/amphionjs/amphion/8253ef3ccd58910d91571224a75c77c6f1b69c96/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

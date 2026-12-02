@@ -1,0 +1,91 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "devel"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ansible/metrics-service/0eb6990f72dd1809ae01f55208d9b5b5946680d6/.github/workflows/pytest.yml#L22 services.postgres.image mirror.gcr.io/postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ansible/metrics-service/0eb6990f72dd1809ae01f55208d9b5b5946680d6/.github/workflows/pytest.yml#L91 step: uv run pytest -s -v --cov --cov-branch --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ansible/metrics-service/0eb6990f72dd1809ae01f55208d9b5b5946680d6/.github/workflows/pytest.yml#L73 step `Start mock segment server`: /tmp/mock-segment-server &",
+   "cmd": "uv run pytest -s -v --cov --cov-branch --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest -s -v --cov --cov-branch --cov-report=xml` in .",
+   "step_env": {
+    "METRICS_SERVICE_DATABASES__default__HOST": "localhost",
+    "METRICS_SERVICE_DATABASES__default__PORT": "5432",
+    "METRICS_SERVICE_DATABASES__default__USER": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__PASSWORD": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__NAME": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__OPTIONS__sslmode": "disable",
+    "METRICS_SERVICE_DATABASES__awx__HOST": "localhost",
+    "METRICS_SERVICE_DATABASES__awx__USER": "awx",
+    "METRICS_SERVICE_DATABASES__awx__PASSWORD": "awx",
+    "DJANGO_SETTINGS_MODULE": "metrics_service.settings",
+    "METRICS_SERVICE_MODE": "test",
+    "MOCK_SEGMENT_URL": "http://localhost:8765"
+   },
+   "env": {
+    "HAS_SONAR_TOKEN": "${{ secrets.CICD_ORG_SONAR_TOKEN_CICD_BOT != '' }}",
+    "HAS_CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN != '' }}",
+    "METRICS_SERVICE_DATABASES__default__HOST": "localhost",
+    "METRICS_SERVICE_DATABASES__default__PORT": "5432",
+    "METRICS_SERVICE_DATABASES__default__USER": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__PASSWORD": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__NAME": "metrics_service",
+    "METRICS_SERVICE_DATABASES__default__OPTIONS__sslmode": "disable",
+    "METRICS_SERVICE_DATABASES__awx__HOST": "localhost",
+    "METRICS_SERVICE_DATABASES__awx__USER": "awx",
+    "METRICS_SERVICE_DATABASES__awx__PASSWORD": "awx",
+    "DJANGO_SETTINGS_MODULE": "metrics_service.settings",
+    "METRICS_SERVICE_MODE": "test",
+    "MOCK_SEGMENT_URL": "http://localhost:8765",
+    "PR_NUM": "${{ github.event.pull_request.number }}",
+    "SONAR_HOST_URL": "https://sonarcloud.io",
+    "SONAR_ORGANIZATION": "ansible",
+    "SONAR_PROJECT_KEY": "ansible_metrics-service",
+    "SONAR_TOKEN": "${{ secrets.CICD_ORG_SONAR_TOKEN_CICD_BOT }}"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ansible/metrics-service/0eb6990f72dd1809ae01f55208d9b5b5946680d6/.github/workflows/pytest.yml#L91",
+  "https://raw.githubusercontent.com/ansible/metrics-service/0eb6990f72dd1809ae01f55208d9b5b5946680d6/pyproject.toml",
+  "config without -n"
+ ]
+}

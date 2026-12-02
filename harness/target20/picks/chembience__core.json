@@ -1,0 +1,62 @@
+{
+ "workflow_file": "build-test.yml",
+ "workflow_path": ".github/workflows/build-test.yml",
+ "test_workflow_file": ".github/workflows/build-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ \\&\\ init\\ \\(rdkit\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "dev/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "smoke",
+   "name": "Build & init (${{ matrix.app }})",
+   "postgres": "https://raw.githubusercontent.com/chembience/core/77a7f426507f41c4da71390368e6acacee609d7f/.github/workflows/build-test.yml#L99 compose step: docker compose up (postgres image in django/app/PROD/compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chembience/core/77a7f426507f41c4da71390368e6acacee609d7f/.github/workflows/build-test.yml#L135 step: docker compose exec -T fastapi pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose exec -T fastapi pytest -q",
+   "library": null,
+   "app_test": "test target: `docker compose exec -T fastapi pytest -q` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Build\\ \\&\\ init\\ \\(rdkit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "app": "rdkit"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/chembience/core/77a7f426507f41c4da71390368e6acacee609d7f/.github/workflows/build-test.yml#L135",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "p0-v2-47-tarefas-code.yml",
+ "workflow_path": ".github/workflows/p0-v2-47-tarefas-code.yml",
+ "test_workflow_file": ".github/workflows/p0-v2-47-tarefas-code.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "V2\\ 47\\ \\|\\ PostgreSQL\\ isolado"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "codigo",
+   "name": "V2 47 | PostgreSQL isolado",
+   "postgres": "https://raw.githubusercontent.com/contaos999999/develop/2523704a25c95f150592bd719210aa3df0874ffa/.github/workflows/p0-v2-47-tarefas-code.yml#L35 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/contaos999999/develop/2523704a25c95f150592bd719210aa3df0874ffa/.github/workflows/p0-v2-47-tarefas-code.yml#L68 step: node --test supabase/tests/v2_47_worker.test.mjs supabase/tests/v2_i05_worker.test.mjs supabase/tests/v2_47_catalog.test.mjs | tee provas-v2-47/node.tap"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test supabase/tests/v2_47_worker.test.mjs supabase/tests/v2_i05_worker.test.mjs supabase/tests/v2_47_catalog.test.mjs | tee provas-v2-47/node.tap",
+   "library": null,
+   "app_test": "test target: `node --test supabase/tests/v2_47_worker.test.mjs supabase/tests/v2_i05_worker.test.mjs supabase/tests/v2_47_catalog.test.mjs | tee provas-v2-47/node.tap` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGDATABASE": "contaos_v247_fixture",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture-only-v247"
+   },
+   "regex": "V2\\ 47\\ \\|\\ PostgreSQL\\ isolado",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "p0-v2-48-contestacao-code.yml",
+   ".github/workflows/p0-v2-48-contestacao-code.yml"
+  ],
+  [
+   "p0-v2-i05-proveniencia-code.yml",
+   ".github/workflows/p0-v2-i05-proveniencia-code.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/contaos999999/develop/2523704a25c95f150592bd719210aa3df0874ffa/.github/workflows/p0-v2-47-tarefas-code.yml#L68",
+  "",
+  ""
+ ]
+}

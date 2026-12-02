@@ -1,0 +1,150 @@
+{
+ "repo": "elevate-for-humanity/Elevate-lms",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-enrollment",
+   "name": "E2E Enrollment Flow",
+   "file": ".github/workflows/compliance-gate.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "E2E\\ Enrollment\\ Flow( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "accessibility",
+   "name": "Accessibility Tests",
+   "file": ".github/workflows/compliance-gate.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "Accessibility\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "responsive-marketing",
+   "name": "responsive-marketing",
+   "file": ".github/workflows/design-repair-verification.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "responsive\\-marketing( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "desktop-chrome-shard",
+   "name": "E2E desktop-chrome shard ${{ matrix.shard }}/4",
+   "file": ".github/workflows/e2e-desktop-chrome.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/e2e-desktop-chrome.yml",
+   "regex": "E2E\\ desktop\\-chrome\\ shard\\ .*?/4( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "e2e-apprenticeship-authenticated",
+   "name": "E2E apprenticeship authenticated",
+   "file": ".github/workflows/e2e-desktop-chrome.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "E2E\\ apprenticeship\\ authenticated( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "desktop-chrome",
+   "name": "E2E desktop-chrome",
+   "file": ".github/workflows/e2e-desktop-chrome.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/e2e-desktop-chrome.yml",
+   "regex": "E2E\\ desktop\\-chrome( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "public-host-shop-category",
+   "name": "Public Host Shop navigation and application (five devices)",
+   "file": ".github/workflows/e2e-desktop-chrome.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "Public\\ Host\\ Shop\\ navigation\\ and\\ application\\ \\(five\\ devices\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "email-device-browsers",
+   "name": "Email device browsers",
+   "file": ".github/workflows/e2e-desktop-chrome.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "Email\\ device\\ browsers( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "authenticated-cross-shop",
+   "name": "Authenticated cross-shop isolation (production)",
+   "file": ".github/workflows/host-shop-cross-shop-acceptance.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/host-shop-cross-shop-acceptance.yml",
+   "regex": "Authenticated\\ cross\\-shop\\ isolation\\ \\(production\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "hvac-public-playback",
+   "name": "hvac-public-playback",
+   "file": ".github/workflows/registered-apprenticeship-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/registered-apprenticeship-e2e.yml",
+   "regex": "hvac\\-public\\-playback( \\(.*\\))?",
+   "matrix_jobs": 5
+  },
+  {
+   "job_id": "production-authenticated-e2e",
+   "name": "Full portal authenticated persistence and responsive design",
+   "file": ".github/workflows/registered-apprenticeship-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "Full\\ portal\\ authenticated\\ persistence\\ and\\ responsive\\ design( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "learner-acceptance",
+   "name": "learner-acceptance",
+   "file": ".github/workflows/student-career-production-acceptance.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/playwright.config.ts",
+   "regex": "learner\\-acceptance( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

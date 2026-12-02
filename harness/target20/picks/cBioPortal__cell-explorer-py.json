@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cBioPortal/cell-explorer-py/2f5e7f09786abe1bc6827e8e239888665f1c2423/.github/workflows/ci.yml#L51 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cBioPortal/cell-explorer-py/2f5e7f09786abe1bc6827e8e239888665f1c2423/.github/workflows/ci.yml#L83 step: uv run pytest packages/api/tests/test_postgres.py packages/api/tests/test_list_order.py -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest packages/api/tests/test_postgres.py packages/api/tests/test_list_order.py -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest packages/api/tests/test_postgres.py packages/api/tests/test_list_order.py -v` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+asyncpg://cell_explorer:test@localhost:5432/cell_explorer",
+    "DATABASE_URL": "${{ env.TEST_POSTGRES_URL }}"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cBioPortal/cell-explorer-py/2f5e7f09786abe1bc6827e8e239888665f1c2423/.github/workflows/ci.yml#L83",
+  "https://raw.githubusercontent.com/cBioPortal/cell-explorer-py/2f5e7f09786abe1bc6827e8e239888665f1c2423/pyproject.toml",
+  "config without -n"
+ ]
+}

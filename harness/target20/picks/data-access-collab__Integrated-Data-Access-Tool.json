@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test_webapp.yml",
+ "workflow_path": ".github/workflows/test_webapp.yml",
+ "test_workflow_file": ".github/workflows/test_webapp.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests\\ \\(Django\\ webapp\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-webapp",
+   "name": "Run tests (Django webapp)",
+   "postgres": "https://raw.githubusercontent.com/data-access-collab/Integrated-Data-Access-Tool/48be33b2bebd921600e58f0daabb0efa7ce902cc/.github/workflows/test_webapp.yml#L19 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/data-access-collab/Integrated-Data-Access-Tool/48be33b2bebd921600e58f0daabb0efa7ce902cc/.github/workflows/test_webapp.yml#L62 step: uv run coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest` in ./dsa40applicationhelper/webapp",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://dsa40helper:dev@localhost:5432/dsa40helper"
+   },
+   "regex": "Run\\ tests\\ \\(Django\\ webapp\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/data-access-collab/Integrated-Data-Access-Tool/48be33b2bebd921600e58f0daabb0efa7ce902cc/.github/workflows/test_webapp.yml#L62",
+  "https://raw.githubusercontent.com/data-access-collab/Integrated-Data-Access-Tool/48be33b2bebd921600e58f0daabb0efa7ce902cc/dsa40applicationhelper/webapp/pyproject.toml",
+  "config without -n"
+ ]
+}

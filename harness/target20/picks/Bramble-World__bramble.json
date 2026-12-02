@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "Migrations",
+   "postgres": "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/.github/workflows/ci.yml#L95 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/.github/workflows/ci.yml#L166 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/package.json#L34 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/bramble_ci",
+    "REDIS_URL": "redis://localhost:6379",
+    "IMPORT_MASTER_KEY": "Y2ktbm90LWEtc2VjcmV0LWltcG9ydC1tYXN0ZXItayE=",
+    "CONTACT_HASH_SECRET": "ci-not-a-secret-contact-hash-key-32-chars",
+    "GUEST_TOKEN_SECRET": "ci-not-a-secret-guest-token-key-32chars"
+   },
+   "regex": "Migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/vitest.config.mts#L35",
+  "https://raw.githubusercontent.com/Bramble-World/bramble/891ae51378b94b5924dc923c3b3b1811d41ac197/vitest.config.mts#L35",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "beta",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Flux76HQ/3dprint_pricing/08356cd380bedf05327691e7b897c7c7e5102cf6/.github/workflows/ci.yml#L14 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Flux76HQ/3dprint_pricing/08356cd380bedf05327691e7b897c7c7e5102cf6/.github/workflows/ci.yml#L37 step: PYTHONPATH=. python -m pytest -q -rs | tee /tmp/pytest.out"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "PYTHONPATH=. python -m pytest -q -rs | tee /tmp/pytest.out",
+   "library": null,
+   "app_test": "test target: `PYTHONPATH=. python -m pytest -q -rs | tee /tmp/pytest.out` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:test@localhost:5432/postgres"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Flux76HQ/3dprint_pricing/08356cd380bedf05327691e7b897c7c7e5102cf6/.github/workflows/ci.yml#L37",
+  "",
+  ""
+ ]
+}

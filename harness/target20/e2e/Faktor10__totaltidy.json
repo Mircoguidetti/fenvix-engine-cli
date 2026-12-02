@@ -1,0 +1,18 @@
+{
+ "repo": "Faktor10/totaltidy",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Faktor10/totaltidy/d9f65e9c85ee41a43aadff95bdcaf988fc55705b/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

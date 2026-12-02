@@ -1,0 +1,70 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\-openfga"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration-${{ matrix.backend }}",
+   "postgres": "https://raw.githubusercontent.com/syseleven/keystone-role-assignment-openfga/9e77ccb67c025c07eeae21c9ed35579c16cff7fd/.github/workflows/integration.yml#L19 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/syseleven/keystone-role-assignment-openfga/9e77ccb67c025c07eeae21c9ed35579c16cff7fd/.github/workflows/integration.yml#L165 step: uv run pytest keystone_role_assignment_openfga/tests/functional"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/syseleven/keystone-role-assignment-openfga/9e77ccb67c025c07eeae21c9ed35579c16cff7fd/.github/workflows/integration.yml#L59 step `Start OpenFGA server in background`: openfga run > fga.log 2>&1 &",
+   "cmd": "uv run pytest keystone_role_assignment_openfga/tests/functional",
+   "library": null,
+   "app_test": "test target: `uv run pytest keystone_role_assignment_openfga/tests/functional` in .",
+   "step_env": {
+    "OPENFGA_STORE_ID": "${{ steps.store.outputs.store_id }}",
+    "OPENFGA_MODEL_ID": "${{ steps.store.outputs.model_id }}"
+   },
+   "env": {
+    "OPENFGA_DATASTORE_ENGINE": "postgres",
+    "OPENFGA_DATASTORE_URI": "postgres://openfga:1234@127.0.0.1:5432/openfga",
+    "OPENFGA_LOG_LEVEL": "debug",
+    "OPENFGA_AUTHN_METHOD": "preshared",
+    "OPENFGA_AUTHN_PRESHARED_KEYS": "foobarkey",
+    "FGA_API_TOKEN": "foobarkey",
+    "OPENFGA_PLAYGROUND_ENABLED": "false",
+    "store_id": "${{ steps.store.outputs.store_id }}",
+    "model_id": "${{ steps.store.outputs.model_id }}",
+    "OPENFGA_STORE_ID": "${{ steps.store.outputs.store_id }}",
+    "OPENFGA_MODEL_ID": "${{ steps.store.outputs.model_id }}"
+   },
+   "regex": "Integration\\-openfga",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "backend": "openfga"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/syseleven/keystone-role-assignment-openfga/9e77ccb67c025c07eeae21c9ed35579c16cff7fd/.github/workflows/integration.yml#L165",
+  "",
+  ""
+ ]
+}

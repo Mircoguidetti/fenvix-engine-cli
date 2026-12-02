@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(lts/\\*\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/c2corg/c2c_tracking/b1a19f1c685799d209ffc8711a6b7059e819ede5/.github/workflows/ci.yml#L14 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/c2corg/c2c_tracking/b1a19f1c685799d209ffc8711a6b7059e819ede5/.github/workflows/ci.yml#L64 step: npm run test:ci",
+     "https://raw.githubusercontent.com/c2corg/c2c_tracking/b1a19f1c685799d209ffc8711a6b7059e819ede5/package.json#L27 test:ci: vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit/tests.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:ci",
+   "library": null,
+   "app_test": "test target: `npm run test:ci` in .",
+   "step_env": {
+    "CI": "${{ true }}"
+   },
+   "env": {
+    "cache-name": "cache-node-modules",
+    "CI": "${{ true }}",
+    "GH_TOKEN": "${{ github.token }}"
+   },
+   "regex": "build \\(lts/\\*\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "lts/*"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/c2corg/c2c_tracking/b1a19f1c685799d209ffc8711a6b7059e819ede5/vitest.config.ts#L32",
+  "https://raw.githubusercontent.com/c2corg/c2c_tracking/b1a19f1c685799d209ffc8711a6b7059e819ede5/vitest.config.ts#L32",
+  ""
+ ]
+}

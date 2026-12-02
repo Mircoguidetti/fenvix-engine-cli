@@ -1,0 +1,18 @@
+{
+ "repo": "triflare/marketplace",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "ui-e2e",
+   "name": "UI E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "apps/ui/playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/triflare/marketplace/54476a0c37611b52c8b9113100004661142bc49e/apps/ui/playwright.config.ts",
+   "regex": "UI\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

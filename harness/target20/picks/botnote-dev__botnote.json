@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ Test,\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck, Test, Build",
+   "postgres": "https://raw.githubusercontent.com/botnote-dev/botnote/5ad8599ff3acbd423040410182c1a66b1dfaf8ca/.github/workflows/ci.yml#L23 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/botnote-dev/botnote/5ad8599ff3acbd423040410182c1a66b1dfaf8ca/.github/workflows/ci.yml#L94 step: pnpm test",
+     "https://raw.githubusercontent.com/botnote-dev/botnote/5ad8599ff3acbd423040410182c1a66b1dfaf8ca/package.json#L55 test: vitest run --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://botnote:botnote@127.0.0.1:5432/botnote_test",
+    "BOTNOTE_TEST_DATABASE_URL": "postgres://botnote:botnote@127.0.0.1:5432/botnote_test",
+    "NODE_OPTIONS": "--no-warnings"
+   },
+   "regex": "Typecheck,\\ Test,\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-npm.yml",
+   ".github/workflows/publish-npm.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/botnote-dev/botnote/5ad8599ff3acbd423040410182c1a66b1dfaf8ca/package.json#L55",
+  "",
+  ""
+ ]
+}

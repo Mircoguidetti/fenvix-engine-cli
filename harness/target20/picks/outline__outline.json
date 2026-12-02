@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `yarn test:server --maxWorkers=4 --shard=${{ matrix.shard }}/6` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -49,5 +51,6 @@
  "ci_parallel": [
   "yes",
   "sharding (shard) https://raw.githubusercontent.com/outline/outline/3d607a1f66e4a2cf0e4ae76892b24eb308dbe973/package.json#L34"
- ]
+ ],
+ "library_skipped": []
 }

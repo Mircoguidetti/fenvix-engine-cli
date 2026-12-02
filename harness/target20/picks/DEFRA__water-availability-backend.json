@@ -1,0 +1,68 @@
+{
+ "workflow_file": "check-pull-request.yml",
+ "workflow_path": ".github/workflows/check-pull-request.yml",
+ "test_workflow_file": ".github/workflows/check-pull-request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Pull\\ Request\\ Checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "minimal"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pr-validator",
+   "name": "Run Pull Request Checks",
+   "postgres": "https://raw.githubusercontent.com/DEFRA/water-availability-backend/bfffc8ac2a46c773e9f3cdbecd59d7d6e619bed8/.github/workflows/check-pull-request.yml#L20 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DEFRA/water-availability-backend/bfffc8ac2a46c773e9f3cdbecd59d7d6e619bed8/.github/workflows/check-pull-request.yml#L69 step: npm test",
+     "https://raw.githubusercontent.com/DEFRA/water-availability-backend/bfffc8ac2a46c773e9f3cdbecd59d7d6e619bed8/package.json#L37 test: TZ=UTC vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5433",
+    "POSTGRES_DATABASE": "water_availability",
+    "POSTGRES_USERNAME": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_IAM_AUTHENTICATION": "False",
+    "POSTGRES_SSL_ENABLED": "False",
+    "CONFIRM_DB_SEED": "True",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.WATER_AVAILABILITY_SONAR_TOKEN }}"
+   },
+   "regex": "Run\\ Pull\\ Request\\ Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/DEFRA/water-availability-backend/bfffc8ac2a46c773e9f3cdbecd59d7d6e619bed8/vitest.config.js#L8",
+  "https://raw.githubusercontent.com/DEFRA/water-availability-backend/bfffc8ac2a46c773e9f3cdbecd59d7d6e619bed8/vitest.config.js#L8",
+  ""
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gates",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/darkprint/darkprint/0812ad05bd04247adcf1d2aae48da76241b90c72/.github/workflows/ci.yml#L39 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/darkprint/darkprint/0812ad05bd04247adcf1d2aae48da76241b90c72/.github/workflows/ci.yml#L102 step: npx vitest run --maxWorkers=3"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --maxWorkers=3",
+   "library": null,
+   "app_test": "test target: `npx vitest run --maxWorkers=3` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=3 https://raw.githubusercontent.com/darkprint/darkprint/0812ad05bd04247adcf1d2aae48da76241b90c72/.github/workflows/ci.yml#L102",
+  "",
+  ""
+ ]
+}

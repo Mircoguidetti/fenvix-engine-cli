@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/.github/workflows/ci.yml#L105 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/.github/workflows/ci.yml#L88 step: pnpm test",
+     "https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/apps/dashboard/package.json#L15 test: vitest run --config frontend/vitest.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/.github/workflows/ci.yml#L115 step `Boot rollout ingest in the edge runtime`: supabase functions serve --no-verify-jwt > \"$RUNNER_TEMP/serve.log\" 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in apps/dashboard",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": "packages/telemetry-collector/src",
+    "SHERLOCK_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/apps/dashboard/frontend/vitest.config.js#L13",
+  "https://raw.githubusercontent.com/e3-solutions/sherlock/9f9edd3b2d22d9cae59d8784770b8b79d90edb36/apps/dashboard/frontend/vitest.config.js#L13",
+  "config not literal"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Indexer"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "indexer",
+   "name": "Indexer",
+   "postgres": "https://raw.githubusercontent.com/CIRCLEUP-AJO/CIRCLEUP/b81d31a36ca6a1dc81d1b5650f3c4a8e49f1cacf/.github/workflows/ci.yml#L136 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CIRCLEUP-AJO/CIRCLEUP/b81d31a36ca6a1dc81d1b5650f3c4a8e49f1cacf/.github/workflows/ci.yml#L177 step: npm run test --workspace=indexer",
+     "https://raw.githubusercontent.com/CIRCLEUP-AJO/CIRCLEUP/b81d31a36ca6a1dc81d1b5650f3c4a8e49f1cacf/indexer/package.json#L24 test: node --require ts-node/register --test src/logger.test.ts src/indexer.test.ts src/api.test.ts src/api.db.test.ts src/config.test.ts src/db/migrate.test.ts src/d"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test --workspace=indexer",
+   "library": null,
+   "app_test": "test target: `npm run test --workspace=indexer` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/circleup_test",
+    "STELLAR_RPC_URL": "https://soroban-testnet.stellar.org",
+    "CIRCLE_FACTORY_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "REPUTATION_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "USDC_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "NETWORK_PASSPHRASE": "Test SDF Network ; September 2015"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/circleup_test",
+    "STELLAR_RPC_URL": "https://soroban-testnet.stellar.org",
+    "CIRCLE_FACTORY_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "REPUTATION_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "USDC_ADDRESS": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4",
+    "NETWORK_PASSPHRASE": "Test SDF Network ; September 2015"
+   },
+   "regex": "Indexer",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CIRCLEUP-AJO/CIRCLEUP/b81d31a36ca6a1dc81d1b5650f3c4a8e49f1cacf/indexer/package.json#L24",
+  "",
+  ""
+ ]
+}

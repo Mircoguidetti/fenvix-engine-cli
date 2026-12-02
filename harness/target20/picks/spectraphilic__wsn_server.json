@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/spectraphilic/wsn_server/2570e4eefe2222a5d3cdaf3c4d7840a375733d65/.github/workflows/ci.yml#L14 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spectraphilic/wsn_server/2570e4eefe2222a5d3cdaf3c4d7840a375733d65/.github/workflows/ci.yml#L77 step: venv313/bin/pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "venv313/bin/pytest",
+   "library": null,
+   "app_test": "test target: `venv313/bin/pytest` in .",
+   "step_env": {
+    "WSN_POSTGRESQL_PASSWORD": "wsn",
+    "WSN_CLICKHOUSE_PASSWORD": "clickhouse",
+    "CI": "True"
+   },
+   "env": {
+    "WSN_POSTGRESQL_PASSWORD": "wsn",
+    "WSN_CLICKHOUSE_PASSWORD": "clickhouse",
+    "CI": "True"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/spectraphilic/wsn_server/2570e4eefe2222a5d3cdaf3c4d7840a375733d65/.github/workflows/ci.yml#L77",
+  "https://raw.githubusercontent.com/spectraphilic/wsn_server/2570e4eefe2222a5d3cdaf3c4d7840a375733d65/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ test,\\ migrations,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint, typecheck, test, migrations, build",
+   "postgres": "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/.github/workflows/ci.yml#L43 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/.github/workflows/ci.yml#L90 step: pnpm test",
+     "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/apps/api/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/.github/workflows/ci.yml#L145 step `Smoke test (API starts and reaches the database)`: node apps/api/dist/main.js > api.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/bs23_ci",
+    "DIRECT_URL": "postgresql://ci:ci@localhost:5432/bs23_ci",
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Lint,\\ typecheck,\\ test,\\ migrations,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/apps/api/package.json#L19",
+  "https://raw.githubusercontent.com/bs23-training-team/bs23-training-workspace/9a68b1f8287bf6d1ff207755e6009669266c4662/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

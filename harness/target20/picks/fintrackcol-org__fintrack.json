@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (tests)",
+   "postgres": "https://raw.githubusercontent.com/fintrackcol-org/fintrack/c8f9839f1061fade53850566dd15a4923a29fc6f/.github/workflows/ci.yml#L29 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fintrackcol-org/fintrack/c8f9839f1061fade53850566dd15a4923a29fc6f/.github/workflows/ci.yml#L58 step: npm test",
+     "https://raw.githubusercontent.com/fintrackcol-org/fintrack/c8f9839f1061fade53850566dd15a4923a29fc6f/backend/package.json#L13 test: node --env-file-if-exists=.env --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://fintrack:fintrack_ci@localhost:5432/fintrack",
+    "PGPASSWORD": "fintrack_ci"
+   },
+   "regex": "Backend\\ \\(tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/fintrackcol-org/fintrack/c8f9839f1061fade53850566dd15a4923a29fc6f/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

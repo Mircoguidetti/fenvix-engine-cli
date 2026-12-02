@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "devEnv",
+    "stagingEnv",
+    "prodEnv",
+    "!backup/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/corebit-bd/pend-boilerplate/e656c058a0bd04b4590ddc91e4f2d52cbcfe42dd/.github/workflows/ci.yaml#L59 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/corebit-bd/pend-boilerplate/e656c058a0bd04b4590ddc91e4f2d52cbcfe42dd/.github/workflows/ci.yaml#L127 step: pytest --cov --cov-report=xml --cov-report=term --cov-report=html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov --cov-report=xml --cov-report=term --cov-report=html",
+   "library": null,
+   "app_test": "test target: `pytest --cov --cov-report=xml --cov-report=term --cov-report=html` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/pend_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DJANGO_SETTINGS_MODULE": "core.settings.development",
+    "SECRET_KEY": "test-secret-key-for-ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/pend_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DJANGO_SETTINGS_MODULE": "core.settings.development",
+    "SECRET_KEY": "test-secret-key-for-ci"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "cd.yaml",
+   ".github/workflows/cd.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/corebit-bd/pend-boilerplate/e656c058a0bd04b4590ddc91e4f2d52cbcfe42dd/.github/workflows/ci.yaml#L127",
+  "",
+  ""
+ ]
+}

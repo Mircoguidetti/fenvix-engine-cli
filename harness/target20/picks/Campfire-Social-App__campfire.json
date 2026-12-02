@@ -1,0 +1,51 @@
+{
+ "workflow_file": "deploy-server.yml",
+ "workflow_path": ".github/workflows/deploy-server.yml",
+ "test_workflow_file": ".github/workflows/deploy-server.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Testes",
+   "postgres": "https://raw.githubusercontent.com/Campfire-Social-App/campfire/4fd1a6816a0c19ffe458ebfcf5042ce88faef388/.github/workflows/deploy-server.yml#L32 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Campfire-Social-App/campfire/4fd1a6816a0c19ffe458ebfcf5042ce88faef388/.github/workflows/deploy-server.yml#L67 step: poetry run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -q",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -q` in server",
+   "step_env": {},
+   "env": {},
+   "regex": "Testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Campfire-Social-App/campfire/4fd1a6816a0c19ffe458ebfcf5042ce88faef388/.github/workflows/deploy-server.yml#L67",
+  "https://raw.githubusercontent.com/Campfire-Social-App/campfire/4fd1a6816a0c19ffe458ebfcf5042ce88faef388/server/pyproject.toml",
+  "config without -n"
+ ]
+}

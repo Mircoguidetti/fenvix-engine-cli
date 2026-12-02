@@ -1,0 +1,18 @@
+{
+ "repo": "Daybreak-AI-Labs/LightworkOS",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "customer-browser-journeys",
+   "name": "customer-browser-journeys",
+   "file": ".github/workflows/ui-regressions.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Daybreak-AI-Labs/LightworkOS/203eb462d5f432c6a5073b5c878058b889a05cdf/.github/workflows/ui-regressions.yml",
+   "regex": "customer\\-browser\\-journeys( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

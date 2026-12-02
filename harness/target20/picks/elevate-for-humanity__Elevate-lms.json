@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Canonical\\ Enrollment\\ Database",
+  "Website\\ edit\\ transactions"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "enrollment-database",
+   "name": "Canonical Enrollment Database",
+   "postgres": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/ci.yml#L402 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/ci.yml#L423 step: node --test tests/database/canonical-enrollment.node.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/database/canonical-enrollment.node.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/database/canonical-enrollment.node.test.mjs` in .",
+   "step_env": {
+    "ENROLLMENT_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/elevate_enrollment_regression"
+   },
+   "env": {
+    "ENROLLMENT_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/elevate_enrollment_regression",
+    "ATTACHMENT_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Canonical\\ Enrollment\\ Database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "website-database",
+   "name": "Website edit transactions",
+   "postgres": "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/ci.yml#L402 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/ci.yml#L458 step: node --test scripts/test-website-builder-draft-routes.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/test-website-builder-draft-routes.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/test-website-builder-draft-routes.mjs` in .",
+   "step_env": {
+    "WEBSITE_ATOMIC_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/elevate_website_regression"
+   },
+   "env": {
+    "WEBSITE_ATOMIC_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/elevate_website_regression"
+   },
+   "regex": "Website\\ edit\\ transactions",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "inbound-delivery-recovery.yml",
+   ".github/workflows/inbound-delivery-recovery.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/elevate-for-humanity/Elevate-lms/a3c34732e4776b3f9b6cac30af733ea334bcf2e6/.github/workflows/ci.yml#L423",
+  "",
+  ""
+ ]
+}

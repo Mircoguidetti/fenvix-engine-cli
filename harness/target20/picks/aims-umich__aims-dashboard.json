@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/aims-umich/aims-dashboard/a696ff1fd3f8a7ea9a58f9fdc99bd1af957832fa/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aims-umich/aims-dashboard/a696ff1fd3f8a7ea9a58f9fdc99bd1af957832fa/.github/workflows/ci.yml#L35 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/dashboard_test"
+   },
+   "regex": "ci / backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/aims-umich/aims-dashboard/a696ff1fd3f8a7ea9a58f9fdc99bd1af957832fa/.github/workflows/ci.yml#L35",
+  "https://raw.githubusercontent.com/aims-umich/aims-dashboard/a696ff1fd3f8a7ea9a58f9fdc99bd1af957832fa/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

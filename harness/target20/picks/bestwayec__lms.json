@@ -1,0 +1,113 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Pytest\\ \\&\\ Django\\)",
+  "Test\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Pytest & Django)",
+   "postgres": "https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/.github/workflows/ci.yml#L67 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/.github/workflows/ci.yml#L136 step: pytest tests --cov=apps --cov-report=term --cov-report=xml --cov-fail-under=50 -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests --cov=apps --cov-report=term --cov-report=xml --cov-fail-under=50 -q",
+   "library": null,
+   "app_test": "test target: `pytest tests --cov=apps --cov-report=term --cov-report=xml --cov-fail-under=50 -q` in .",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "SECRET_KEY": "test-secret-key",
+    "DATABASE_URL": "postgres://test_user:test_password@localhost:5432/test_db",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CELERY_TASK_ALWAYS_EAGER": "True"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "SECRET_KEY": "test-secret-key",
+    "DATABASE_URL": "postgres://test_user:test_password@localhost:5432/test_db",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CELERY_TASK_ALWAYS_EAGER": "True"
+   },
+   "regex": "Test\\ \\(Pytest\\ \\&\\ Django\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-postgres",
+   "name": "Test (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/.github/workflows/ci.yml#L67 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/.github/workflows/ci.yml#L193 step: pytest -q -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `pytest -q -p no:cacheprovider` in .",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.postgres_test",
+    "SECRET_KEY": "test-secret-key",
+    "POSTGRES_TEST_ENABLE": "1",
+    "POSTGRES_TEST_NAME": "lms_pg_ci",
+    "POSTGRES_TEST_USER": "lms_pg_user",
+    "POSTGRES_TEST_PASSWORD": "lms_pg_password",
+    "POSTGRES_TEST_HOST": "localhost",
+    "POSTGRES_TEST_PORT": "5432"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.postgres_test",
+    "SECRET_KEY": "test-secret-key",
+    "POSTGRES_TEST_ENABLE": "1",
+    "POSTGRES_TEST_NAME": "lms_pg_ci",
+    "POSTGRES_TEST_USER": "lms_pg_user",
+    "POSTGRES_TEST_PASSWORD": "lms_pg_password",
+    "POSTGRES_TEST_HOST": "localhost",
+    "POSTGRES_TEST_PORT": "5432"
+   },
+   "regex": "Test\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/.github/workflows/ci.yml#L136",
+  "https://raw.githubusercontent.com/bestwayec/lms/331835234f2cd86664f8de47a2f84b97060d0e35/pytest.ini",
+  "config without -n"
+ ]
+}

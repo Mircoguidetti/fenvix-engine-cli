@@ -1,0 +1,77 @@
+{
+ "workflow_file": "deploy-prod.yml",
+ "workflow_path": ".github/workflows/deploy-prod.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "run-tests",
+ "test_job_names": [
+  "Run\\ Tests / Test\\ Backend\\ \\(shard\\ .+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "Test Backend (shard ${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/dbca-wa/cannabis/c0b9f92a321f9b84f01677f19daaf1369d4da5d4/.github/workflows/test.yml#L214 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dbca-wa/cannabis/c0b9f92a321f9b84f01677f19daaf1369d4da5d4/.github/workflows/test.yml step: poetry run pytest    --splits 2    --group ${{ matrix.shard }}    --store-durations    -n auto    --tb=short    --cov=.    --cov-report=    -v    -ra    --maxfa"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest    --splits 2    --group ${{ matrix.shard }}    --store-durations    -n auto    --tb=short    --cov=.    --cov-report=    -v    -ra    --maxfail=5",
+   "library": null,
+   "app_test": "test target: `poetry run pytest    --splits 2    --group ${{ matrix.shard }}    --store-durations    -n auto    --tb=short    --cov=.    --cov-report=    -v    -ra    --maxfa` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test_user:test_pass@localhost:5432/test_db",
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "SECRET_KEY": "test-secret-key-for-ci-${{ github.run_id }}",
+    "DEBUG": "False",
+    "ENVIRONMENT": "development",
+    "EXTERNAL_PASS": "test-external-pass",
+    "MAIN_DOMAIN": "localhost:3000",
+    "DEFAULT_FROM_EMAIL": "Cannabis <cannabis-noreply@dbca.wa.gov.au>",
+    "MAINTAINER_EMAIL": "test@example.com",
+    "EMAIL_HOST": "localhost",
+    "EMAIL_PORT": "25"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test_user:test_pass@localhost:5432/test_db",
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "SECRET_KEY": "test-secret-key-for-ci-${{ github.run_id }}",
+    "DEBUG": "False",
+    "ENVIRONMENT": "development",
+    "EXTERNAL_PASS": "test-external-pass",
+    "MAIN_DOMAIN": "localhost:3000",
+    "DEFAULT_FROM_EMAIL": "Cannabis <cannabis-noreply@dbca.wa.gov.au>",
+    "MAINTAINER_EMAIL": "test@example.com",
+    "EMAIL_HOST": "localhost",
+    "EMAIL_PORT": "25"
+   },
+   "regex": "Run\\ Tests / Test\\ Backend\\ \\(shard\\ .+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/dbca-wa/cannabis/c0b9f92a321f9b84f01677f19daaf1369d4da5d4/.github/workflows/test.yml",
+  "",
+  ""
+ ]
+}

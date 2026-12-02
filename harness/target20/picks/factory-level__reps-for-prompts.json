@@ -1,0 +1,61 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "activity\\-site"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "activity-site",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/factory-level/reps-for-prompts/7b4a6fa7932030023cd1359c8638347c35fff840/.github/workflows/quality.yml#L63 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/factory-level/reps-for-prompts/7b4a6fa7932030023cd1359c8638347c35fff840/.github/workflows/quality.yml#L26 step: pnpm test",
+     "https://raw.githubusercontent.com/factory-level/reps-for-prompts/7b4a6fa7932030023cd1359c8638347c35fff840/web/package.json#L1 test: tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in web",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:rfp-ci-only@127.0.0.1:5432/rfp_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:rfp-ci-only@127.0.0.1:5432/rfp_test"
+   },
+   "regex": "activity\\-site",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/factory-level/reps-for-prompts/7b4a6fa7932030023cd1359c8638347c35fff840/web/package.json#L1",
+  "",
+  ""
+ ]
+}

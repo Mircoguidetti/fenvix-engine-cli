@@ -1,0 +1,101 @@
+{
+ "workflow_file": "debezium-integration-test.yaml",
+ "workflow_path": ".github/workflows/debezium-integration-test.yaml",
+ "test_workflow_file": ".github/workflows/debezium-integration-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\-debezium\\-integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-debezium-integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alliance-genome/agr_literature_service/e9fc04f5d885527686b112526ae24fdc946c4e8f/.github/workflows/debezium-integration-test.yaml#L64 compose step: docker compose --env-file .env.test up (postgres image in docker-compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alliance-genome/agr_literature_service/e9fc04f5d885527686b112526ae24fdc946c4e8f/.github/workflows/debezium-integration-test.yaml#L121 step: pytest tests/test_debezium_integration.py -v --no-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/alliance-genome/agr_literature_service/e9fc04f5d885527686b112526ae24fdc946c4e8f/.github/workflows/debezium-integration-test.yaml#L91 step `Start Debezium Infrastructure`: timeout 300 bash -c 'until curl -f http://localhost:8083/connectors; do sleep 5; done'",
+   "cmd": "pytest tests/test_debezium_integration.py -v --no-cov",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_debezium_integration.py -v --no-cov` in .",
+   "step_env": {
+    "ENV_STATE": "test",
+    "HOST": "0.0.0.0",
+    "PSQL_USERNAME": "postgres",
+    "PSQL_PASSWORD": "${{ secrets.test_db_password }}",
+    "PSQL_HOST": "localhost",
+    "PSQL_PORT": "5433",
+    "PSQL_DATABASE": "literature-test",
+    "PYTHONPATH": "agr_literature_service/lit_processing/",
+    "COGNITO_REGION": "us-east-1",
+    "COGNITO_USER_POOL_ID": "us-east-1_d3eK6SYpI",
+    "COGNITO_CLIENT_ID": "${{ secrets.cognito_client_id }}",
+    "COGNITO_ADMIN_CLIENT_ID": "${{ secrets.cognito_admin_client_id }}",
+    "COGNITO_ADMIN_CLIENT_SECRET": "${{ secrets.cognito_admin_client_secret }}",
+    "COGNITO_TOKEN_URL": "https://auth.alliancegenome.org/oauth2/token",
+    "ELASTICSEARCH_HOST": "localhost",
+    "ELASTICSEARCH_PORT": "9200",
+    "ELASTICSEARCH_INDEX": "references_index",
+    "XML_PATH": "${GITHUB_WORKSPACE}/tests/tmp/",
+    "TEST_CLEANUP": "False"
+   },
+   "env": {
+    "ENV_STATE": "test",
+    "HOST": "0.0.0.0",
+    "PSQL_USERNAME": "postgres",
+    "PSQL_PASSWORD": "${{ secrets.test_db_password }}",
+    "PSQL_HOST": "localhost",
+    "PSQL_PORT": "5433",
+    "PSQL_DATABASE": "literature-test",
+    "PYTHONPATH": "agr_literature_service/lit_processing/",
+    "COGNITO_REGION": "us-east-1",
+    "COGNITO_USER_POOL_ID": "us-east-1_d3eK6SYpI",
+    "COGNITO_CLIENT_ID": "${{ secrets.cognito_client_id }}",
+    "COGNITO_ADMIN_CLIENT_ID": "${{ secrets.cognito_admin_client_id }}",
+    "COGNITO_ADMIN_CLIENT_SECRET": "${{ secrets.cognito_admin_client_secret }}",
+    "COGNITO_TOKEN_URL": "https://auth.alliancegenome.org/oauth2/token",
+    "ELASTICSEARCH_HOST": "localhost",
+    "ELASTICSEARCH_PORT": "9200",
+    "ELASTICSEARCH_INDEX": "references_index",
+    "XML_PATH": "${GITHUB_WORKSPACE}/tests/tmp/",
+    "TEST_CLEANUP": "False"
+   },
+   "regex": "run\\-debezium\\-integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "unittest.yaml",
+   ".github/workflows/unittest.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/alliance-genome/agr_literature_service/e9fc04f5d885527686b112526ae24fdc946c4e8f/.github/workflows/debezium-integration-test.yaml#L121",
+  "https://raw.githubusercontent.com/alliance-genome/agr_literature_service/e9fc04f5d885527686b112526ae24fdc946c4e8f/pyproject.toml",
+  "config without -n"
+ ]
+}

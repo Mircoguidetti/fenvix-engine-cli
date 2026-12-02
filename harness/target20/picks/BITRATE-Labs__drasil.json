@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Browser\\ smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "browser-smoke",
+   "name": "Browser smoke",
+   "postgres": "https://raw.githubusercontent.com/BITRATE-Labs/drasil/68796123ad671e7ae4f1e85705939fdade2729dc/.github/workflows/ci.yml#L66 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BITRATE-Labs/drasil/68796123ad671e7ae4f1e85705939fdade2729dc/.github/workflows/ci.yml#L187 step: npm --ignore-scripts run test:db:prepare && npm --ignore-scripts run web:test:coverage",
+     "https://raw.githubusercontent.com/BITRATE-Labs/drasil/68796123ad671e7ae4f1e85705939fdade2729dc/package.json#L78 test:db:prepare: node --test scripts/owned-test-database.test.js && node scripts/prepare-test-database.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm --ignore-scripts run test:db:prepare && npm --ignore-scripts run web:test:coverage",
+   "library": null,
+   "app_test": "test target: `npm --ignore-scripts run test:db:prepare && npm --ignore-scripts run web:test:coverage` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public",
+    "POSTGRES_DB_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public",
+    "POSTGRES_DB_URL": "postgresql://postgres:postgres@localhost:5432/drasil_test?schema=public"
+   },
+   "regex": "Browser\\ smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/BITRATE-Labs/drasil/68796123ad671e7ae4f1e85705939fdade2729dc/package.json#L78",
+  "",
+  ""
+ ]
+}

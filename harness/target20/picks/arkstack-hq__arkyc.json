@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/arkstack-hq/arkyc/aa6d1909d686a6b1a86527c26f0fcd0b4a5c1b0e/.github/workflows/ci.yml#L53 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arkstack-hq/arkyc/aa6d1909d686a6b1a86527c26f0fcd0b4a5c1b0e/.github/workflows/ci.yml#L105 step: pnpm exec vitest run --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --no-file-parallelism` in apps/api",
+   "step_env": {},
+   "env": {},
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/arkstack-hq/arkyc/aa6d1909d686a6b1a86527c26f0fcd0b4a5c1b0e/.github/workflows/ci.yml#L105",
+  "",
+  ""
+ ]
+}

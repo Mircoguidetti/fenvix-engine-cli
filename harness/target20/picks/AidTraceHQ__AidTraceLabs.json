@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AidTraceHQ/AidTraceLabs/49982b226a95a7aa4c2c6733415801796921f3b6/.github/workflows/ci.yml#L23 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AidTraceHQ/AidTraceLabs/49982b226a95a7aa4c2c6733415801796921f3b6/.github/workflows/ci.yml#L70 step: npm test",
+     "https://raw.githubusercontent.com/AidTraceHQ/AidTraceLabs/49982b226a95a7aa4c2c6733415801796921f3b6/package.json#L23 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "development",
+    "DATABASE_URL": "postgresql://aidtrace_runtime:aidtrace_runtime@127.0.0.1:5432/aidtrace_test",
+    "DATABASE_URL_UNPOOLED": "postgresql://aidtrace_migration:aidtrace_migration@localhost:5432/aidtrace_test",
+    "TEST_DATABASE_URL": "postgresql://aidtrace_runtime:aidtrace_runtime@localhost:5432/aidtrace_test",
+    "TEST_DATABASE_URL_UNPOOLED": "postgresql://aidtrace_migration:aidtrace_migration@localhost:5432/aidtrace_test",
+    "TEST_DATABASE_BRANCH": "test",
+    "PRODUCTION_DATABASE_HOST": "production.invalid",
+    "SESSION_SECRET": "aidtrace-ci-session-secret-placeholder-with-32-bytes",
+    "PSEUDONYM_SECRET": "aidtrace-ci-pseudonym-secret-placeholder-with-32-bytes",
+    "PUBLIC_APP_ORIGIN": "http://localhost:5173",
+    "CORS_ALLOWED_ORIGINS": "http://localhost:5173",
+    "DEFAULT_STELLAR_NETWORK": "testnet",
+    "HORIZON_TESTNET_URL": "https://horizon-testnet.stellar.org",
+    "HORIZON_MAINNET_URL": "https://horizon.stellar.org"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AidTraceHQ/AidTraceLabs/49982b226a95a7aa4c2c6733415801796921f3b6/package.json#L23",
+  "https://raw.githubusercontent.com/AidTraceHQ/AidTraceLabs/49982b226a95a7aa4c2c6733415801796921f3b6/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

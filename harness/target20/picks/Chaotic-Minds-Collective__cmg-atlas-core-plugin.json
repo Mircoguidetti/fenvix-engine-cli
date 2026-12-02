@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Chaotic-Minds-Collective/cmg-atlas-core-plugin/f011f5e1fd0b1d29619b007fd459bd0f95348b2c/.github/workflows/ci.yml#L20 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Chaotic-Minds-Collective/cmg-atlas-core-plugin/f011f5e1fd0b1d29619b007fd459bd0f95348b2c/.github/workflows/ci.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/Chaotic-Minds-Collective/cmg-atlas-core-plugin/f011f5e1fd0b1d29619b007fd459bd0f95348b2c/package.json#L14 test: npm run build && node --test test/*.test.js plugins/registry/test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/atlas_core_test",
+    "STEAM_OPENID_RETURN_URL": "https://www.chaoticmindsgaming.com/api/account/link/steam/callback",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_wallet_test_secret_2026_11_18"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "database-migrations.yml",
+   ".github/workflows/database-migrations.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Chaotic-Minds-Collective/cmg-atlas-core-plugin/f011f5e1fd0b1d29619b007fd459bd0f95348b2c/package.json#L14",
+  "",
+  ""
+ ]
+}

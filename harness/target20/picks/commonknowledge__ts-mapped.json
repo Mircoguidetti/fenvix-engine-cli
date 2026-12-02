@@ -1,0 +1,57 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/commonknowledge/ts-mapped/6c60197735abc02128e8b8ed829ebe8149e72397/.github/workflows/test.yml#L14 services.postgres.image postgis/postgis:16-3.5",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/commonknowledge/ts-mapped/6c60197735abc02128e8b8ed829ebe8149e72397/.github/workflows/test.yml#L48 step: npm test",
+     "https://raw.githubusercontent.com/commonknowledge/ts-mapped/6c60197735abc02128e8b8ed829ebe8149e72397/package.json#L20 test: ./bin/prepare-test-env.sh && NODE_TLS_REJECT_UNAUTHORIZED=0 node --env-file=.env.testing ./node_modules/.bin/vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "BWS_ACCESS_TOKEN": "${{ secrets.BWS_ACCESS_TOKEN }}",
+    "BWS_TEST_CREDENTIALS_SECRET": "${{ secrets.BWS_TEST_CREDENTIALS_SECRET }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/commonknowledge/ts-mapped/6c60197735abc02128e8b8ed829ebe8149e72397/package.json#L20",
+  "https://raw.githubusercontent.com/commonknowledge/ts-mapped/6c60197735abc02128e8b8ed829ebe8149e72397/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

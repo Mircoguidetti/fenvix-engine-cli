@@ -1,0 +1,18 @@
+{
+ "repo": "Critical-Computing-Cadre/truman3",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.apps }}, ${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/Critical-Computing-Cadre/truman3/db898fc0c8089b7b9c82b5e42116905954ca27f1/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(.*?,\\ .*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "store\\-contracts\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "store-contracts-postgres",
+   "name": "store-contracts (postgres)",
+   "postgres": "https://raw.githubusercontent.com/ferrum-edge/ferrum-nexus/061381a60b050dfd77786fa19587745f739ce28c/.github/workflows/ci.yml#L178 services.postgres.image postgres:16@sha256:1a6ab3f5345eb6dbe04a1349529caabdb0ab09293a09590fad07b2246bfa4b54",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ferrum-edge/ferrum-nexus/061381a60b050dfd77786fa19587745f739ce28c/.github/workflows/ci.yml#L203 step: npm run test:store-contracts",
+     "https://raw.githubusercontent.com/ferrum-edge/ferrum-nexus/061381a60b050dfd77786fa19587745f739ce28c/server/package.json#L18 test:store-contracts: node --import tsx --test src/test/smoke.test.ts src/test/mysql-schema-recovery.test.ts src/test/mysql-user-transition.test.ts src/test/schema-upgrade.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:store-contracts",
+   "library": null,
+   "app_test": "test target: `npm run test:store-contracts` in server",
+   "step_env": {
+    "NEXUS_TEST_POSTGRES_URL": "postgres://postgres:nexus_test@127.0.0.1:5432/postgres",
+    "NEXUS_TEST_SKIP_SQLITE": "true"
+   },
+   "env": {
+    "NEXUS_TEST_POSTGRES_URL": "postgres://postgres:nexus_test@127.0.0.1:5432/postgres",
+    "NEXUS_TEST_SKIP_SQLITE": "true"
+   },
+   "regex": "store\\-contracts\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ferrum-edge/ferrum-nexus/061381a60b050dfd77786fa19587745f739ce28c/server/package.json#L18",
+  "",
+  ""
+ ]
+}

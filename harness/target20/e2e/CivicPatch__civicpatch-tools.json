@@ -1,0 +1,18 @@
+{
+ "repo": "CivicPatch/civicpatch-tools",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e_civicpatch_org.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/CivicPatch/civicpatch-tools/bd4e56e18815ebfbdd48543a1a0dc25ed51ffef6/.github/workflows/e2e_civicpatch_org.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

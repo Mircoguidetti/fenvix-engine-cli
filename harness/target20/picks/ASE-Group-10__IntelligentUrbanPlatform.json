@@ -1,0 +1,62 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend checks",
+   "postgres": "https://raw.githubusercontent.com/ASE-Group-10/IntelligentUrbanPlatform/47b7c44274116fb5c58fbb4c367032bb18561068/.github/workflows/backend.yml#L37 services.postgres.image pgvector/pgvector:0.8.1-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ASE-Group-10/IntelligentUrbanPlatform/47b7c44274116fb5c58fbb4c367032bb18561068/.github/workflows/backend.yml#L79 step: uv run --directory backend pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --directory backend pytest",
+   "library": null,
+   "app_test": "test target: `uv run --directory backend pytest` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://ulop:ulop@localhost:5432/ulop_test",
+    "TEST_RABBITMQ_URL": "amqp://ulop:ulop@localhost:5672/%2F"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://ulop:ulop@localhost:5432/ulop_test",
+    "TEST_RABBITMQ_URL": "amqp://ulop:ulop@localhost:5672/%2F"
+   },
+   "regex": "Backend\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ASE-Group-10/IntelligentUrbanPlatform/47b7c44274116fb5c58fbb4c367032bb18561068/.github/workflows/backend.yml#L79",
+  "",
+  ""
+ ]
+}

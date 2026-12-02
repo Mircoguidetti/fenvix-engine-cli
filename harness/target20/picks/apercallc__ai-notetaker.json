@@ -1,0 +1,60 @@
+{
+ "workflow_file": "webapp.yml",
+ "workflow_path": ".github/workflows/webapp.yml",
+ "test_workflow_file": ".github/workflows/webapp.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Webapp\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Webapp checks",
+   "postgres": "https://raw.githubusercontent.com/apercallc/ai-notetaker/0bf2783b03b81025d217ece6e1846add1362f677/.github/workflows/webapp.yml#L36 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/apercallc/ai-notetaker/0bf2783b03b81025d217ece6e1846add1362f677/.github/workflows/webapp.yml#L7 step: npm test",
+     "https://raw.githubusercontent.com/apercallc/ai-notetaker/0bf2783b03b81025d217ece6e1846add1362f677/webapp/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in webapp",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://notetaker:notetaker@localhost:5432/ainotetaker_test",
+    "AUTH_TOKEN": "ci-only-test-token-not-a-secret"
+   },
+   "regex": "Webapp\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/apercallc/ai-notetaker/0bf2783b03b81025d217ece6e1846add1362f677/webapp/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/apercallc/ai-notetaker/0bf2783b03b81025d217ece6e1846add1362f677/webapp/vitest.config.ts#L12",
+  ""
+ ]
+}

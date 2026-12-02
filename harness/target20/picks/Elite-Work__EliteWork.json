@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Required\\ Gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend Required Gate",
+   "postgres": "https://raw.githubusercontent.com/Elite-Work/EliteWork/5f8bbeb073886a53c3c09d76a5aa1315c7e70893/.github/workflows/ci.yml#L389 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Elite-Work/EliteWork/5f8bbeb073886a53c3c09d76a5aa1315c7e70893/.github/workflows/ci.yml#L467 step: pnpm exec jest --config jest.config.js --forceExit --detectOpenHandles --json --outputFile=jest-results.json || true"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec jest --config jest.config.js --forceExit --detectOpenHandles --json --outputFile=jest-results.json || true",
+   "library": null,
+   "app_test": "test target: `pnpm exec jest --config jest.config.js --forceExit --detectOpenHandles --json --outputFile=jest-results.json || true` in backend",
+   "step_env": {
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-jwt-secret-value-with-minimum-length-32",
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "test-jwt-secret-value-with-minimum-length-32",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Backend\\ Required\\ Gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Elite-Work/EliteWork/5f8bbeb073886a53c3c09d76a5aa1315c7e70893/.github/workflows/ci.yml#L467",
+  "https://raw.githubusercontent.com/Elite-Work/EliteWork/5f8bbeb073886a53c3c09d76a5aa1315c7e70893/backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

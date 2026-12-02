@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/mnemo/e2a95a7241ccb5bcac569deabbc0a013ffa03385/.github/workflows/ci.yml#L20 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/mnemo/e2a95a7241ccb5bcac569deabbc0a013ffa03385/.github/workflows/ci.yml#L47 step: pnpm test",
+     "https://raw.githubusercontent.com/betagouv/mnemo/e2a95a7241ccb5bcac569deabbc0a013ffa03385/package.json#L21 test: turbo run test && node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://mnemo:mnemo@localhost:5432/mnemo",
+    "BETTER_AUTH_URL": "http://127.0.0.1:3100",
+    "BETTER_AUTH_SECRET": "ci-only-better-auth-secret-at-least-32-characters"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/betagouv/mnemo/e2a95a7241ccb5bcac569deabbc0a013ffa03385/package.json#L21",
+  "",
+  ""
+ ]
+}

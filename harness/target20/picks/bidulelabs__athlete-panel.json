@@ -1,0 +1,67 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/.github/workflows/verify.yml#L42 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/.github/workflows/verify.yml#L67 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/package.json#L21 test:integration: vitest run tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://athlete_panel_test:synthetic-test-only@127.0.0.1:55439/athlete_panel_test",
+    "TEST_DATABASE_URL": "postgres://athlete_panel_test:synthetic-test-only@127.0.0.1:55439/athlete_panel_test",
+    "ENCRYPTION_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "APP_ORIGIN": "http://127.0.0.1:3000",
+    "COOKIE_SECURE": "false",
+    "E2E_DATABASE_URL": "postgres://athlete_panel_test:synthetic-test-only@127.0.0.1:55439/athlete_panel_ui_test",
+    "E2E_PASSWORD": "AthletePanel-demo-only-2026",
+    "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:3000",
+    "ATHLETE_PANEL_E2E": "true"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/vitest.config.ts#L14",
+  "https://raw.githubusercontent.com/bidulelabs/athlete-panel/fe403749ade17ee20516fb82f46dbb4ec8f3c69e/vitest.config.ts#L14",
+  ""
+ ]
+}

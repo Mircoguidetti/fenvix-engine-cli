@@ -1,0 +1,61 @@
+{
+ "workflow_file": "runtime-regression.yml",
+ "workflow_path": ".github/workflows/runtime-regression.yml",
+ "test_workflow_file": ".github/workflows/runtime-regression.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "CI",
+   "postgres": "https://raw.githubusercontent.com/Whagons-International/gonvex/c9a7a6104b431c20c53c7e1781d36ee16500af5f/.github/workflows/runtime-regression.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Whagons-International/gonvex/c9a7a6104b431c20c53c7e1781d36ee16500af5f/.github/workflows/runtime-regression.yml#L50 step: node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "GOMAXPROCS": "2",
+    "GONVEX_ERROR_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable",
+    "GONVEX_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable"
+   },
+   "regex": "CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Whagons-International/gonvex/c9a7a6104b431c20c53c7e1781d36ee16500af5f/.github/workflows/runtime-regression.yml#L50",
+  "",
+  ""
+ ]
+}

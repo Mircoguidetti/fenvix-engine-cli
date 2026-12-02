@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bantojs/banto/99b1b206751fbc98474fc31f3731b951a20b70d6/.github/workflows/ci.yml#L42 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bantojs/banto/99b1b206751fbc98474fc31f3731b951a20b70d6/.github/workflows/ci.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/bantojs/banto/99b1b206751fbc98474fc31f3731b951a20b70d6/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "BANTO_TEST_DB_URL": "postgres://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/bantojs/banto/99b1b206751fbc98474fc31f3731b951a20b70d6/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/bantojs/banto/99b1b206751fbc98474fc31f3731b951a20b70d6/vitest.config.ts#L7",
+  ""
+ ]
+}

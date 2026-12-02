@@ -1,0 +1,43 @@
+{
+ "repo": "BTreeMap/Flow",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-compose",
+   "name": "e2e-compose",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/.github/workflows/ci.yml",
+   "regex": "e2e\\-compose( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "non-blocking-e2e",
+   "name": "non-blocking-e2e",
+   "file": ".github/workflows/release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/BTreeMap/Flow/a0449c62992f7c21704f0b71fbef10be5aa29798/.github/workflows/release.yml",
+   "regex": "non\\-blocking\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ]
+}

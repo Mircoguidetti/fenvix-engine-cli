@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BuildCanada/york_factory/8941c35472cb978d9d54f5194f7a6d72de546eda/.github/workflows/ci.yml#L64 services.postgres.image postgis/postgis:18-3.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BuildCanada/york_factory/8941c35472cb978d9d54f5194f7a6d72de546eda/.github/workflows/ci.yml#L113 step: npm test --prefix test/javascript",
+     "https://raw.githubusercontent.com/BuildCanada/york_factory/8941c35472cb978d9d54f5194f7a6d72de546eda/test/javascript/package.json#L6 test: node --import ./register_loader.js --test ./*_test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix test/javascript",
+   "library": null,
+   "app_test": "test target: `npm test --prefix test/javascript` in .",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/BuildCanada/york_factory/8941c35472cb978d9d54f5194f7a6d72de546eda/test/javascript/package.json#L6",
+  "",
+  ""
+ ]
+}

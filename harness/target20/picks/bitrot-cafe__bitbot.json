@@ -1,0 +1,59 @@
+{
+ "workflow_file": "image.yml",
+ "workflow_path": ".github/workflows/image.yml",
+ "test_workflow_file": ".github/workflows/image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bitrot-cafe/bitbot/e4c9499c00018ad9405c89e761f2770657f53710/.github/workflows/image.yml#L23 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bitrot-cafe/bitbot/e4c9499c00018ad9405c89e761f2770657f53710/.github/workflows/image.yml#L41 step: pnpm test",
+     "https://raw.githubusercontent.com/bitrot-cafe/bitbot/e4c9499c00018ad9405c89e761f2770657f53710/package.json#L14 test: node --import tsx --test --test-concurrency=1 'src/**/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://bitbot:bitbot@localhost:5432/bitbot"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/bitrot-cafe/bitbot/e4c9499c00018ad9405c89e761f2770657f53710/package.json#L14",
+  "",
+  ""
+ ]
+}

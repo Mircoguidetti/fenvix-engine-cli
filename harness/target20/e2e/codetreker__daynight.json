@@ -1,0 +1,31 @@
+{
+ "repo": "codetreker/daynight",
+ "jobs": [
+  {
+   "job_id": "verify-e2e",
+   "name": "verify (product E2E)",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml",
+   "regex": "verify\\ \\(product\\ E2E\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "verify-web-browser",
+   "name": "verify (web browser)",
+   "file": ".github/workflows/shell-browser.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/shell-browser.yml",
+   "regex": "verify\\ \\(web\\ browser\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

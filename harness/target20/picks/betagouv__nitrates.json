@@ -1,0 +1,57 @@
+{
+ "workflow_file": "deploy-prod.yml",
+ "workflow_path": ".github/workflows/deploy-prod.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "gate-ci-complet",
+ "test_job_names": [
+  "gate\\-ci\\-complet / pytest"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/nitrates/8fb0152466a4f18ae0ced607f41e3e843e4ce709/.github/workflows/ci.yml#L75 services.database.image postgis/postgis:14-master",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/nitrates/8fb0152466a4f18ae0ced607f41e3e843e4ce709/.github/workflows/ci.yml#L145 step: npm run test-nitrates-js",
+     "https://raw.githubusercontent.com/betagouv/nitrates/8fb0152466a4f18ae0ced607f41e3e843e4ce709/package.json#L53 test-nitrates-js: node --test envergo/static/nitrates/*.test.js envergo/static/nitrates_admin/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test-nitrates-js",
+   "library": null,
+   "app_test": "test target: `npm run test-nitrates-js` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "envergo",
+    "REMPART_DEPLOY_KEY": "${{ secrets.REMPART_DEPLOY_KEY }}",
+    "PYTHON": "python"
+   },
+   "regex": "gate\\-ci\\-complet / pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "deploy-staging.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/betagouv/nitrates/8fb0152466a4f18ae0ced607f41e3e843e4ce709/package.json#L53",
+  "",
+  ""
+ ]
+}

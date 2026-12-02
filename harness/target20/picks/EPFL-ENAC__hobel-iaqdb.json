@@ -1,0 +1,88 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/EPFL-ENAC/hobel-iaqdb/acabe7791678b974aaba4c50d38574a12dcb80e9/.github/workflows/backend.yml#L26 services.timescaledb.image timescale/timescaledb:latest-pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EPFL-ENAC/hobel-iaqdb/acabe7791678b974aaba4c50d38574a12dcb80e9/.github/workflows/backend.yml#L68 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in backend",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5433",
+    "DB_PREFIX": "postgresql+asyncpg",
+    "DB_NAME": "iaqdb",
+    "DB_USER": "iaqdb",
+    "DB_PASSWORD": "iaqdb",
+    "KEYCLOAK_API_ID": "ci",
+    "KEYCLOAK_API_SECRET": "ci",
+    "S3_ENDPOINT_PROTOCOL": "https",
+    "S3_ENDPOINT_HOSTNAME": "localhost",
+    "S3_ACCESS_KEY_ID": "ci",
+    "S3_SECRET_ACCESS_KEY": "ci",
+    "S3_REGION": "ci",
+    "S3_BUCKET": "ci",
+    "S3_PATH_PREFIX": "ci"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5433",
+    "DB_PREFIX": "postgresql+asyncpg",
+    "DB_NAME": "iaqdb",
+    "DB_USER": "iaqdb",
+    "DB_PASSWORD": "iaqdb",
+    "KEYCLOAK_API_ID": "ci",
+    "KEYCLOAK_API_SECRET": "ci",
+    "S3_ENDPOINT_PROTOCOL": "https",
+    "S3_ENDPOINT_HOSTNAME": "localhost",
+    "S3_ACCESS_KEY_ID": "ci",
+    "S3_SECRET_ACCESS_KEY": "ci",
+    "S3_REGION": "ci",
+    "S3_BUCKET": "ci",
+    "S3_PATH_PREFIX": "ci"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/EPFL-ENAC/hobel-iaqdb/acabe7791678b974aaba4c50d38574a12dcb80e9/.github/workflows/backend.yml#L68",
+  "https://raw.githubusercontent.com/EPFL-ENAC/hobel-iaqdb/acabe7791678b974aaba4c50d38574a12dcb80e9/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

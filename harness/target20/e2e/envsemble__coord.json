@@ -1,0 +1,18 @@
+{
+ "repo": "envsemble/coord",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/envsemble/coord/471927c009c9943fdd51a728f34bb18f4c38469c/.github/workflows/e2e.yml",
+   "regex": "End\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

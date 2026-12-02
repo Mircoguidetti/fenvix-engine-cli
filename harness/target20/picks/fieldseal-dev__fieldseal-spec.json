@@ -1,0 +1,102 @@
+{
+ "workflow_file": "conformance.yml",
+ "workflow_path": ".github/workflows/conformance.yml",
+ "test_workflow_file": ".github/workflows/conformance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Django\\ adapter\\ \\(L1\\+L2\\)\\ on\\ SQLite\\ and\\ Postgres \\(sqlite\\)",
+  "Prisma\\ adapter\\ \\(L1\\ \\+\\ L2\\ \\+\\ L4\\)\\ on\\ sqlite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "django-adapter",
+   "name": "Django adapter (L1+L2) on SQLite and Postgres",
+   "postgres": "https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/.github/workflows/conformance.yml#L323 services.postgres.image postgres:17@sha256:0b657ff48d7f76a1e907f381b1693eb4f2bf54c1d2df4feb6743d7dc601768dd",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/.github/workflows/conformance.yml#L354 step: python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests -q` in adapters/django",
+   "step_env": {
+    "FIELDSEAL_TEST_DB": "${{ matrix.db }}",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "fieldseal_test"
+   },
+   "env": {
+    "FIELDSEAL_TEST_DB": "${{ matrix.db }}",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "fieldseal_test"
+   },
+   "regex": "Django\\ adapter\\ \\(L1\\+L2\\)\\ on\\ SQLite\\ and\\ Postgres \\(sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "prisma-adapter",
+   "name": "Prisma adapter (L1 + L2 + L4) on ${{ matrix.db }}",
+   "postgres": "https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/.github/workflows/conformance.yml#L323 services.postgres.image postgres:17@sha256:0b657ff48d7f76a1e907f381b1693eb4f2bf54c1d2df4feb6743d7dc601768dd",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/.github/workflows/conformance.yml#L480 step: npx vitest run --reporter=default --reporter=json --outputFile.json=.vitest-results.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --reporter=default --reporter=json --outputFile.json=.vitest-results.json",
+   "library": null,
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=json --outputFile.json=.vitest-results.json` in adapters/prisma",
+   "step_env": {},
+   "env": {
+    "FIELDSEAL_TEST_DB": "${{ matrix.db }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/fieldseal_test"
+   },
+   "regex": "Prisma\\ adapter\\ \\(L1\\ \\+\\ L2\\ \\+\\ L4\\)\\ on\\ sqlite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/.github/workflows/conformance.yml#L354",
+  "https://raw.githubusercontent.com/fieldseal-dev/fieldseal-spec/1e29ee411ed685d479ce31ab14a396e04b428a68/adapters/django/pyproject.toml",
+  "config without -n"
+ ]
+}

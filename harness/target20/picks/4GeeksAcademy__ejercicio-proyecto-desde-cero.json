@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint,\\ types,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint, types, tests)",
+   "postgres": "https://raw.githubusercontent.com/4GeeksAcademy/ejercicio-proyecto-desde-cero/96bc793a9a15ce110b82c6ec27a25744fb84e454/.github/workflows/ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/4GeeksAcademy/ejercicio-proyecto-desde-cero/96bc793a9a15ce110b82c6ec27a25744fb84e454/.github/workflows/ci.yml#L47 step: uv run pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80` in backend",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "tallerya",
+    "POSTGRES_PASSWORD": "ci-only-password"
+   },
+   "regex": "Backend\\ \\(lint,\\ types,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/4GeeksAcademy/ejercicio-proyecto-desde-cero/96bc793a9a15ce110b82c6ec27a25744fb84e454/.github/workflows/ci.yml#L47",
+  "https://raw.githubusercontent.com/4GeeksAcademy/ejercicio-proyecto-desde-cero/96bc793a9a15ce110b82c6ec27a25744fb84e454/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

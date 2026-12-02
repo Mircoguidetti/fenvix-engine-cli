@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rust"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rust",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/anvai-labs/sandhi/ae311812bf3f767e231e691f2bcc525b41d18185/.github/workflows/ci.yml#L172 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/anvai-labs/sandhi/ae311812bf3f767e231e691f2bcc525b41d18185/.github/workflows/ci.yml#L227 step: python -m pytest templates/python-evaluator/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest templates/python-evaluator/tests -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest templates/python-evaluator/tests -q` in .",
+   "step_env": {},
+   "env": {
+    "SANDHI_TEST_PG_DSN": "postgres://sandhi:sandhi@localhost:5432/sandhi_test"
+   },
+   "regex": "rust",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/anvai-labs/sandhi/ae311812bf3f767e231e691f2bcc525b41d18185/.github/workflows/ci.yml#L227",
+  "",
+  ""
+ ]
+}

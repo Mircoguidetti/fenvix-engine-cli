@@ -1,0 +1,73 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/test-suite.yml",
+ "caller_job": "call-tests",
+ "test_job_names": [
+  "call\\-tests / Test\\ Python\\ 3\\.13,\\ Django\\ 6\\.0"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }}",
+   "postgres": "https://raw.githubusercontent.com/FAIR-DM/fairdm/58f3ebd3ea9f1f5a6747b7d0c5a118ccbfaa6943/.github/workflows/test-suite.yml#L54 services.postgres.image postgis/postgis:${{ needs.platform.outputs.postgis }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FAIR-DM/fairdm/58f3ebd3ea9f1f5a6747b7d0c5a118ccbfaa6943/.github/workflows/test-suite.yml#L139 step: pytest -n logical --cov=fairdm --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -n logical --cov=fairdm --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest -n logical --cov=fairdm --cov-report=xml` in .",
+   "step_env": {
+    "DJANGO_VERSION": "${{ matrix.django-version }}",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "fairdm"
+   },
+   "env": {
+    "DJANGO_VERSION": "${{ matrix.django-version }}",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "fairdm"
+   },
+   "regex": "call\\-tests / Test\\ Python\\ 3\\.13,\\ Django\\ 6\\.0",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13",
+     "django-version": "6.0"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n logical https://raw.githubusercontent.com/FAIR-DM/fairdm/58f3ebd3ea9f1f5a6747b7d0c5a118ccbfaa6943/.github/workflows/test-suite.yml#L139",
+  "",
+  ""
+ ]
+}

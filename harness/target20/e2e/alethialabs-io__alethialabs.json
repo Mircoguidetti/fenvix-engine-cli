@@ -1,0 +1,90 @@
+{
+ "repo": "alethialabs-io/alethialabs",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-browser",
+   "name": "E2E (browser \u00b7 Playwright hero path)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(browser\\ \u00b7\\ Playwright\\ hero\\ path\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "ui-audit",
+   "name": "UI conformance audit (console \u00b7 non-required)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/ci.yml",
+   "regex": "UI\\ conformance\\ audit\\ \\(console\\ \u00b7\\ non\\-required\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-elench-ai",
+   "name": "E2E (browser \u00b7 Elench AI journeys \u00b7 scripted model)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(browser\\ \u00b7\\ Elench\\ AI\\ journeys\\ \u00b7\\ scripted\\ model\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "provision-e2e",
+   "name": "Provisioning E2E (T1 \u00b7 real runner \u2192 kind)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/ci.yml",
+   "regex": "Provisioning\\ E2E\\ \\(T1\\ \u00b7\\ real\\ runner\\ \u2192\\ kind\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-live",
+   "name": "E2E (browser \u00b7 real model)",
+   "file": ".github/workflows/e2e-ai-nightly.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/e2e-ai-nightly.yml",
+   "regex": "E2E\\ \\(browser\\ \u00b7\\ real\\ model\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "live",
+   "name": "Real-model journeys (the ones this PR touches)",
+   "file": ".github/workflows/e2e-ai-nightly.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/e2e-ai-nightly.yml",
+   "regex": "Real\\-model\\ journeys\\ \\(the\\ ones\\ this\\ PR\\ touches\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "gate",
+   "name": "Release gate (${{ matrix.project }})",
+   "file": ".github/workflows/release-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=${{",
+   "evidence": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/release-gate.yml",
+   "regex": "Release\\ gate\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

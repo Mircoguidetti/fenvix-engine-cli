@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(.+?/5\\)",
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.shard }}/5)",
+   "postgres": "https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/.github/workflows/ci.yml#L65 services.postgres.image mirror.gcr.io/pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/.github/workflows/ci.yml#L101 step: npm test -- --shard=${{ matrix.shard }}/5",
+     "https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/package.json#L13 test: NODE_ENV=test vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --shard=${{ matrix.shard }}/5",
+   "library": null,
+   "app_test": "test target: `npm test -- --shard=${{ matrix.shard }}/5` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://postgres:password@127.0.0.1:5433/daski_gateway_test"
+   },
+   "regex": "test\\ \\(.+?/5\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/.github/workflows/ci.yml#L65 services.postgres.image mirror.gcr.io/pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/.github/workflows/ci.yml#L169 step: UPDATE_WIRE_FIXTURES=1 NODE_ENV=test npx vitest run test/wireFixtures.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "UPDATE_WIRE_FIXTURES=1 NODE_ENV=test npx vitest run test/wireFixtures.test.ts",
+   "library": null,
+   "app_test": "test target: `UPDATE_WIRE_FIXTURES=1 NODE_ENV=test npx vitest run test/wireFixtures.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://postgres:password@127.0.0.1:5433/daski_gateway_test",
+    "PR_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}",
+    "BEFORE": "${{ github.event.before }}"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/daski-io/gateway/22d6b950f84f2f63ca5111d06b8a42f3c15b85f6/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "on-pullrequest.yml",
+ "workflow_path": ".github/workflows/on-pullrequest.yml",
+ "test_workflow_file": ".github/workflows/on-pullrequest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-tests",
+   "name": "PostgreSQL Tests",
+   "postgres": "https://raw.githubusercontent.com/Ed-Fi-Alliance-OSS/MetaEd-js/24f1aeb10ee349442624ac43f888f16d4d133e0d/.github/workflows/on-pullrequest.yml#L213 step: systemctl start postgresql",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ed-Fi-Alliance-OSS/MetaEd-js/24f1aeb10ee349442624ac43f888f16d4d133e0d/.github/workflows/on-pullrequest.yml#L218 step: npm run test:unit:db:postgresql -- --ci --config ./jest.ci-config.js",
+     "https://raw.githubusercontent.com/Ed-Fi-Alliance-OSS/MetaEd-js/24f1aeb10ee349442624ac43f888f16d4d133e0d/package.json#L72 test:unit:db:postgresql: cross-env NODE_OPTIONS=--max-old-space-size=4096 jest packages/metaed-plugin-edfi-ods-postgresql/test/database -i"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit:db:postgresql -- --ci --config ./jest.ci-config.js",
+   "library": null,
+   "app_test": "test target: `npm run test:unit:db:postgresql -- --ci --config ./jest.ci-config.js` in .",
+   "step_env": {
+    "JEST_JUNIT_OUTPUT_DIR": "postgresql-tests"
+   },
+   "env": {
+    "SA_PASSWORD": "abcdefgh1!",
+    "JEST_JUNIT_OUTPUT_DIR": "postgresql-tests"
+   },
+   "regex": "PostgreSQL\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Ed-Fi-Alliance-OSS/MetaEd-js/24f1aeb10ee349442624ac43f888f16d4d133e0d/package.json#L72",
+  "",
+  ""
+ ]
+}

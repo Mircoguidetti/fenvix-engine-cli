@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build and tests",
+   "postgres": "https://raw.githubusercontent.com/TrazumAPP/Trazum/1ac851feb5ee7f3d816518062c6a1e74b44bed13/.github/workflows/ci.yml#L120 step: systemctl start postgresql",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TrazumAPP/Trazum/1ac851feb5ee7f3d816518062c6a1e74b44bed13/.github/workflows/ci.yml#L123 step: node --test apps/web/test/store-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test apps/web/test/store-contract.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/web/test/store-contract.test.mjs` in .",
+   "step_env": {
+    "TRAZUM_TEST_DATABASE_URL": "postgres://trazum_ci:trazum_ci@127.0.0.1:5432/trazum_test",
+    "TRAZUM_REQUIRE_POSTGRES": "1"
+   },
+   "env": {
+    "EVENT": "${{ github.event_name }}",
+    "TRAZUM_TEST_DATABASE_URL": "postgres://trazum_ci:trazum_ci@127.0.0.1:5432/trazum_test",
+    "TRAZUM_REQUIRE_POSTGRES": "1"
+   },
+   "regex": "Build\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TrazumAPP/Trazum/1ac851feb5ee7f3d816518062c6a1e74b44bed13/.github/workflows/ci.yml#L123",
+  "",
+  ""
+ ]
+}

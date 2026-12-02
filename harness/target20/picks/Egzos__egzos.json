@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests",
+   "postgres": "https://raw.githubusercontent.com/Egzos/egzos/0ee2f1eafcfd9a5202d27662c146c6b3fac00dce/.github/workflows/tests.yml#L28 services.postgres.image postgres:17@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Egzos/egzos/0ee2f1eafcfd9a5202d27662c146c6b3fac00dce/.github/workflows/tests.yml#L73 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "EGZOS_TEST_POSTGRES": "postgresql://postgres:egzos-ci@localhost:5432/egzos",
+    "BASE_REF": "${{ github.base_ref }}",
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Egzos/egzos/0ee2f1eafcfd9a5202d27662c146c6b3fac00dce/.github/workflows/tests.yml#L73",
+  "https://raw.githubusercontent.com/Egzos/egzos/0ee2f1eafcfd9a5202d27662c146c6b3fac00dce/pyproject.toml",
+  "config without -n"
+ ]
+}

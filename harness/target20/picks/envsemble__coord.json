@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "CI",
+   "postgres": "https://raw.githubusercontent.com/envsemble/coord/471927c009c9943fdd51a728f34bb18f4c38469c/.github/workflows/ci.yml#L67 step: docker run --detach --name coord-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/envsemble/coord/471927c009c9943fdd51a728f34bb18f4c38469c/.github/workflows/ci.yml#L88 step: npm run test:skills",
+     "https://raw.githubusercontent.com/envsemble/coord/471927c009c9943fdd51a728f34bb18f4c38469c/package.json#L34 test:skills: node --test --test-timeout=120000 --test-force-exit \"plugin/tests/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:skills",
+   "library": null,
+   "app_test": "test target: `npm run test:skills` in .",
+   "step_env": {},
+   "env": {
+    "WRANGLER_SEND_METRICS": "false",
+    "GH_TOKEN": "${{ github.token }}",
+    "NUMBER": "${{ github.event.pull_request.number }}",
+    "PRODUCT": "^(plugin|app/e2e/fixtures)/",
+    "BETTERLEAKS_VERSION": "1.8.1",
+    "BETTERLEAKS_SHA256": "efa407244e1ea8e35f582b8a42becdeac08bdead04f68eb752adda722d583c2a"
+   },
+   "regex": "CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/envsemble/coord/471927c009c9943fdd51a728f34bb18f4c38469c/package.json#L34",
+  "",
+  ""
+ ]
+}

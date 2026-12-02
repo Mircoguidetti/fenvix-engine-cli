@@ -1,0 +1,62 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/court-vision/backend/ea79054b83f79ad90f125e4383a2f675b73a24e4/.github/workflows/backend-tests.yml#L28 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/court-vision/backend/ea79054b83f79ad90f125e4383a2f675b73a24e4/.github/workflows/backend-tests.yml#L65 step: python -m pytest -m \"unit or api\" --cov=. --cov-report=term-missing --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m \"unit or api\" --cov=. --cov-report=term-missing --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m \"unit or api\" --cov=. --cov-report=term-missing --cov-report=xml` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://cv:cv@127.0.0.1:5432/cv_test",
+    "PIPELINE_API_TOKEN": "ci-test-token",
+    "CLERK_JWKS_URL": "https://fake.clerk.dev/.well-known/jwks.json",
+    "CLERK_SECRET_KEY": "sk_test_fake",
+    "PYTHONPATH": "${{ github.workspace }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/court-vision/backend/ea79054b83f79ad90f125e4383a2f675b73a24e4/.github/workflows/backend-tests.yml#L65",
+  "https://raw.githubusercontent.com/court-vision/backend/ea79054b83f79ad90f125e4383a2f675b73a24e4/pytest.ini",
+  "config without -n"
+ ]
+}

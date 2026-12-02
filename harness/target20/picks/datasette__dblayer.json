@@ -1,0 +1,91 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linux\\ core,\\ Python\\ 3\\.12",
+  "Linux\\ PGlite\\ worker,\\ Python\\ 3\\.14"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core",
+   "name": "Linux core, Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/.github/workflows/test.yml#L50 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/.github/workflows/test.yml#L75 step: uv run --all-extras --group demo pytest -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --all-extras --group demo pytest -ra",
+   "library": null,
+   "app_test": "test target: `uv run --all-extras --group demo pytest -ra` in .",
+   "step_env": {},
+   "env": {
+    "DBLAYER_TEST_POSTGRES": "postgresql://postgres:postgres@localhost:5432/dblayer_test",
+    "DBLAYER_CI_SHARD": "core"
+   },
+   "regex": "Linux\\ core,\\ Python\\ 3\\.12",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pglite",
+   "name": "Linux PGlite worker, Python 3.14",
+   "postgres": "https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/.github/workflows/test.yml#L50 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/.github/workflows/test.yml#L75 step: uv run --all-extras --group demo pytest -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --all-extras --group demo pytest -ra",
+   "library": null,
+   "app_test": "test target: `uv run --all-extras --group demo pytest -ra` in .",
+   "step_env": {},
+   "env": {
+    "DBLAYER_TEST_POSTGRES": "postgresql://postgres:postgres@localhost:5432/dblayer_test",
+    "DBLAYER_CI_SHARD": "pglite"
+   },
+   "regex": "Linux\\ PGlite\\ worker,\\ Python\\ 3\\.14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/.github/workflows/test.yml#L75",
+  "https://raw.githubusercontent.com/datasette/dblayer/c02096d1b87226b546fff9a72517f89f9153dbd9/pyproject.toml",
+  "config without -n"
+ ]
+}

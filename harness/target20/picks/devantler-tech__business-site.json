@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-portal\\-identity"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-portal-identity",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/devantler-tech/business-site/a62a6e701173890d92d2a5f0fd2e1d9aa19d6413/.github/workflows/ci.yaml#L371 services.postgres.image postgres:17.11-bookworm@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/devantler-tech/business-site/a62a6e701173890d92d2a5f0fd2e1d9aa19d6413/.github/workflows/ci.yaml#L399 step: node --test scripts/portal-request-limits.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/portal-request-limits.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/portal-request-limits.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "LC_ALL": "C",
+    "GOTOOLCHAIN": "local",
+    "PORTAL_TEST_DATABASE_URL": "postgres://portal_runtime:fixture-only@localhost:5432/portal_identity_test?sslmode=disable",
+    "PORTAL_TEST_MIGRATION_DATABASE_URL": "postgres://portal_migrator:fixture-only@localhost:5432/portal_identity_test?sslmode=disable",
+    "PGPASSWORD": "fixture-only"
+   },
+   "regex": "test\\-portal\\-identity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/devantler-tech/business-site/a62a6e701173890d92d2a5f0fd2e1d9aa19d6413/.github/workflows/ci.yaml#L399",
+  "",
+  ""
+ ]
+}

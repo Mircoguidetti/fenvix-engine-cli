@@ -1,0 +1,18 @@
+{
+ "repo": "aroboticsteam/tmtools",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/aroboticsteam/tmtools/5ec43f6f49c41ac877a8244c46f80d1a5dd48c2e/.github/workflows/tests.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

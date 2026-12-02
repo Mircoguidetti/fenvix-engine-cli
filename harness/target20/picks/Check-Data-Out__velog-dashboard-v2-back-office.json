@@ -1,0 +1,58 @@
+{
+ "workflow_file": "test-ci.yaml",
+ "workflow_path": ".github/workflows/test-ci.yaml",
+ "test_workflow_file": ".github/workflows/test-ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Check-Data-Out/velog-dashboard-v2-back-office/9d7c86dd8134fd263d80a3eaba1a00012390e785/.github/workflows/test-ci.yaml#L18 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Check-Data-Out/velog-dashboard-v2-back-office/9d7c86dd8134fd263d80a3eaba1a00012390e785/.github/workflows/test-ci.yaml#L109 step: poetry run pytest -v --full-trace --showlocals --tb=long --capture=no"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -v --full-trace --showlocals --tb=long --capture=no",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -v --full-trace --showlocals --tb=long --capture=no` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Check-Data-Out/velog-dashboard-v2-back-office/9d7c86dd8134fd263d80a3eaba1a00012390e785/.github/workflows/test-ci.yaml#L109",
+  "https://raw.githubusercontent.com/Check-Data-Out/velog-dashboard-v2-back-office/9d7c86dd8134fd263d80a3eaba1a00012390e785/pyproject.toml",
+  "config without -n"
+ ]
+}

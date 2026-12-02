@@ -1,0 +1,65 @@
+{
+ "workflow_file": "recovery-rehearsal-quality.yml",
+ "workflow_path": ".github/workflows/recovery-rehearsal-quality.yml",
+ "test_workflow_file": ".github/workflows/recovery-rehearsal-quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ restore\\ rehearsal"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "restore-rehearsal",
+   "name": "PostgreSQL restore rehearsal",
+   "postgres": "https://raw.githubusercontent.com/ContextualWisdomLab/Orgmetra/eb9757f8649aaad026a9865508d9aad50c1a7a4f/.github/workflows/recovery-rehearsal-quality.yml#L40 services.source_postgres.image postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ContextualWisdomLab/Orgmetra/eb9757f8649aaad026a9865508d9aad50c1a7a4f/.github/workflows/recovery-rehearsal-quality.yml#L99 step: node --test tests/recovery-rehearsal.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/recovery-rehearsal.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/recovery-rehearsal.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "EXPECTED_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "RECOVERY_REHEARSAL_ALLOW_ROLE_DROP": "1",
+    "POSTGRES_SOURCE_ADMIN_URL": "postgresql://orgmetra:orgmetra@localhost:5432/postgres",
+    "POSTGRES_RESTORE_ADMIN_URL": "postgresql://orgmetra:orgmetra@localhost:5433/postgres",
+    "POSTGRES_SOURCE_CONTAINER": "${{ job.services.source_postgres.id }}",
+    "POSTGRES_RESTORE_CONTAINER": "${{ job.services.restore_postgres.id }}"
+   },
+   "regex": "PostgreSQL\\ restore\\ rehearsal",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ContextualWisdomLab/Orgmetra/eb9757f8649aaad026a9865508d9aad50c1a7a4f/.github/workflows/recovery-rehearsal-quality.yml#L99",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ledger"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ledger",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AIforEcology/stardust/24e010d45f01f2756f7ff67077fd3b230cf41062/.github/workflows/ci.yml#L155 services.postgres.image postgis/postgis:17-3.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AIforEcology/stardust/24e010d45f01f2756f7ff67077fd3b230cf41062/.github/workflows/ci.yml#L170 step: pytest ledger -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest ledger -ra",
+   "library": null,
+   "app_test": "test target: `pytest ledger -ra` in .",
+   "step_env": {},
+   "env": {
+    "LEDGER_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "ledger",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AIforEcology/stardust/24e010d45f01f2756f7ff67077fd3b230cf41062/.github/workflows/ci.yml#L170",
+  "",
+  ""
+ ]
+}

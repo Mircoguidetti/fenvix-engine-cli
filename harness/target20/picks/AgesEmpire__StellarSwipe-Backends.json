@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-Backends/a317d2d492a0943d5470efe4b8feaab3b5b100a0/.github/workflows/ci.yml#L13 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-Backends/a317d2d492a0943d5470efe4b8feaab3b5b100a0/.github/workflows/ci.yml#L101 step: npm test -- --coverage --maxWorkers=2",
+     "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-Backends/a317d2d492a0943d5470efe4b8feaab3b5b100a0/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --coverage --maxWorkers=2",
+   "library": null,
+   "app_test": "test target: `npm test -- --coverage --maxWorkers=2` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "test",
+    "DATABASE_PASSWORD": "test",
+    "DATABASE_NAME": "stellarswipe_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379"
+   },
+   "env": {
+    "BASE_REF": "origin/${{ github.base_ref }}",
+    "NODE_ENV": "test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "test",
+    "DATABASE_PASSWORD": "test",
+    "DATABASE_NAME": "stellarswipe_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-Backends/a317d2d492a0943d5470efe4b8feaab3b5b100a0/package.json#L17",
+  "",
+  ""
+ ]
+}

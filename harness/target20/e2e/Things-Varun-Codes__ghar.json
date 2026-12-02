@@ -1,0 +1,18 @@
+{
+ "repo": "Things-Varun-Codes/ghar",
+ "jobs": [
+  {
+   "job_id": "smoke",
+   "name": "smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/.github/workflows/ci.yml",
+   "regex": "checks / smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

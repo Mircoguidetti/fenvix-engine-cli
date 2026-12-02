@@ -1,0 +1,179 @@
+{
+ "workflow_file": "risk-service.yml",
+ "workflow_path": ".github/workflows/risk-service.yml",
+ "test_workflow_file": ".github/workflows/risk-service.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ tests\\ shard\\ .+?/6",
+  "Postgres\\ concurrency\\ locks",
+  "Quarantined\\ tests\\ \\(non\\-blocking\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-pool",
+   "name": "Postgres tests shard ${{ matrix.shard }}/6",
+   "postgres": "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/actions/setup-postgres/action.yml#L7 action ikalnytskyi/action-setup-postgres@c4dda34aae1c821e3a771b68b73b13af3198a7ee",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/workflows/risk-service.yml#L514 step: uv run python scripts/local_services.py run --postgres --storage --role-admin -- uv run pytest -m integration tests/db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/actions/setup-minio/action.yml#L64 step `Start MinIO with built-in KMS`: nohup \"$directory/minio\" server \"$directory/data\" \\",
+   "cmd": "uv run python scripts/local_services.py run --postgres --storage --role-admin -- uv run pytest -m integration tests/db",
+   "library": null,
+   "app_test": "test target: `uv run python scripts/local_services.py run --postgres --storage --role-admin -- uv run pytest -m integration tests/db` in backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ env.POSTGRES_TEST_URL }}",
+    "POSTGRES_PRIVILEGE_TESTS_REQUIRED": "1",
+    "CI_POSTGRES_SHARD": "${{ matrix.shard }}",
+    "CI_POSTGRES_FILES": "${{ needs.preflight.outputs.postgres_files }}",
+    "CI_POSTGRES_PHASE": "schema",
+    "CI_POSTGRES_REPORT_DIR": "${{ runner.temp }}/pg-pool",
+    "CI_DATABASE_OBSERVATIONS": "${{ runner.temp }}/pg-pool/database-observations",
+    "PYTEST_ADDOPTS": "-p scripts.ci_postgres_plugin --junitxml=${{ runner.temp }}/pg-pool/report-schema.xml"
+   },
+   "env": {
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "S3_ACCESS_KEY": "ciminio",
+    "S3_SECRET_KEY": "ciminio123",
+    "S3_BUCKET": "risk-local",
+    "S3_REGION": "us-east-1",
+    "OPENBAO_TEST_ADDR": "http://127.0.0.1:8200",
+    "OPENBAO_TEST_TOKEN": "aequoros-ci-root",
+    "STORAGE_BACKEND": "minio",
+    "STORAGE_ENV": "mvp",
+    "STORAGE_RETIRE_AFTER": "2099-01-01",
+    "STORAGE_KMS_KEY_ID": "aequoros-key",
+    "TEST_KMS_ENDPOINT_URL": "http://127.0.0.1:18080",
+    "PGSERVICE": "postgres",
+    "PGPASSWORD": "postgres",
+    "MINIO_ROOT_USER": "ciminio",
+    "MINIO_ROOT_PASSWORD": "ciminio123",
+    "BAO_DEV_ROOT_TOKEN_ID": "aequoros-ci-root",
+    "BAO_ADDR": "http://127.0.0.1:8200",
+    "TEST_DATABASE_URL": "${{ env.POSTGRES_TEST_URL }}",
+    "POSTGRES_PRIVILEGE_TESTS_REQUIRED": "1",
+    "CI_POSTGRES_SHARD": "${{ matrix.shard }}",
+    "CI_POSTGRES_FILES": "${{ needs.preflight.outputs.postgres_files }}",
+    "CI_POSTGRES_PHASE": "suite",
+    "CI_POSTGRES_REPORT_DIR": "${{ runner.temp }}/pg-pool",
+    "CI_DATABASE_OBSERVATIONS": "${{ runner.temp }}/pg-pool/database-observations",
+    "PYTEST_ADDOPTS": "-p scripts.ci_postgres_plugin --junitxml=${{ runner.temp }}/pg-pool/report-suite.xml",
+    "SERVICE_PID": "${{ steps.minio.outputs.pid }}"
+   },
+   "regex": "Postgres\\ tests\\ shard\\ .+?/6",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-locks",
+   "name": "Postgres concurrency locks",
+   "postgres": "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/actions/setup-postgres/action.yml#L7 action ikalnytskyi/action-setup-postgres@c4dda34aae1c821e3a771b68b73b13af3198a7ee",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/workflows/risk-service.yml#L591 step: uv run python scripts/local_services.py run --postgres -- uv run pytest -m integration tests/case/api/test_liquidity_integration.py tests/case/api/test_scenario"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python scripts/local_services.py run --postgres -- uv run pytest -m integration tests/case/api/test_liquidity_integration.py tests/case/api/test_scenarios_integration.py tests/case/api/test_calculations_integration.py tests/storage/test_key_rotation_concurrency_integration.py",
+   "library": null,
+   "app_test": "test target: `uv run python scripts/local_services.py run --postgres -- uv run pytest -m integration tests/case/api/test_liquidity_integration.py tests/case/api/test_scenario` in backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ env.POSTGRES_TEST_URL }}",
+    "CI_DATABASE_OBSERVATIONS": "${{ runner.temp }}/pg-locks/database-observations",
+    "PYTEST_ADDOPTS": "--junitxml=${{ runner.temp }}/pg-locks/report.xml"
+   },
+   "env": {
+    "PGSERVICE": "postgres",
+    "PGPASSWORD": "postgres",
+    "TEST_DATABASE_URL": "${{ env.POSTGRES_TEST_URL }}",
+    "CI_DATABASE_OBSERVATIONS": "${{ runner.temp }}/pg-locks/database-observations",
+    "PYTEST_ADDOPTS": "--junitxml=${{ runner.temp }}/pg-locks/report.xml"
+   },
+   "regex": "Postgres\\ concurrency\\ locks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "quarantine",
+   "name": "Quarantined tests (non-blocking)",
+   "postgres": "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/actions/setup-postgres/action.yml#L7 action ikalnytskyi/action-setup-postgres@c4dda34aae1c821e3a771b68b73b13af3198a7ee",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/workflows/risk-service.yml#L664 step: uv run pytest --quarantine-only --collect-only -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/actions/setup-minio/action.yml#L64 step `Start MinIO with built-in KMS`: nohup \"$directory/minio\" server \"$directory/data\" \\",
+   "cmd": "uv run pytest --quarantine-only --collect-only -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest --quarantine-only --collect-only -q` in backend",
+   "step_env": {},
+   "env": {
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "S3_ACCESS_KEY": "ciminio",
+    "S3_SECRET_KEY": "ciminio123",
+    "S3_BUCKET": "risk-local",
+    "S3_REGION": "us-east-1",
+    "STORAGE_BACKEND": "minio",
+    "STORAGE_ENV": "mvp",
+    "STORAGE_RETIRE_AFTER": "2099-01-01",
+    "STORAGE_KMS_KEY_ID": "aequoros-key",
+    "TEST_KMS_ENDPOINT_URL": "http://127.0.0.1:18080",
+    "PGSERVICE": "postgres",
+    "PGPASSWORD": "postgres",
+    "MINIO_ROOT_USER": "ciminio",
+    "MINIO_ROOT_PASSWORD": "ciminio123",
+    "TEST_DATABASE_URL": "${{ env.POSTGRES_TEST_URL }}",
+    "CI_DATABASE_OBSERVATIONS": "${{ runner.temp }}/quarantine/database-observations",
+    "PYTEST_ADDOPTS": "--junitxml=${{ runner.temp }}/quarantine/report.xml",
+    "SERVICE_PID": "${{ steps.minio.outputs.pid }}"
+   },
+   "regex": "Quarantined\\ tests\\ \\(non\\-blocking\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/.github/workflows/risk-service.yml#L514",
+  "https://raw.githubusercontent.com/CedynGroup/aequorOS/7aa42adf3187304167317c19821f260617d9d596/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

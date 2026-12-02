@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/django-health/django-healthdatamodel/79849ac144b212b2c156a4be073afce65aa313ea/.github/workflows/ci.yml#L48 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-health/django-healthdatamodel/79849ac144b212b2c156a4be073afce65aa313ea/.github/workflows/ci.yml#L70 step: uv run pytest tests/ -v --ds=tests.settings_postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v --ds=tests.settings_postgres",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v --ds=tests.settings_postgres` in .",
+   "step_env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "healthdatamodel",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432"
+   },
+   "env": {
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "healthdatamodel",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/django-health/django-healthdatamodel/79849ac144b212b2c156a4be073afce65aa313ea/.github/workflows/ci.yml#L70",
+  "https://raw.githubusercontent.com/django-health/django-healthdatamodel/79849ac144b212b2c156a4be073afce65aa313ea/pyproject.toml",
+  "config without -n"
+ ]
+}

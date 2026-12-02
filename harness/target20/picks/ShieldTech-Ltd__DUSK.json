@@ -1,0 +1,65 @@
+{
+ "workflow_file": "dusk.yml",
+ "workflow_path": ".github/workflows/dusk.yml",
+ "test_workflow_file": ".github/workflows/dusk.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "correctness"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "correctness",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ShieldTech-Ltd/DUSK/a25c11b481c26f734b0a604e0c5bc61b7b103f77/.github/workflows/dusk.yml#L19 services.postgresql.image postgres:17.11-bookworm@sha256:051f7b7b3abdd564d5d1bd1e8c4b9c1b6e77087d1dd22020ede611c096a272e0",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ShieldTech-Ltd/DUSK/a25c11b481c26f734b0a604e0c5bc61b7b103f77/.github/workflows/dusk.yml#L53 step: pytest -q -n 0 services/control-plane/tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -n 0 services/control-plane/tests/integration",
+   "library": null,
+   "app_test": "test target: `pytest -q -n 0 services/control-plane/tests/integration` in .",
+   "step_env": {
+    "DUSK_TEST_DATABASE_URL": "postgresql+asyncpg://dusk_control_plane:ci-integration-only@127.0.0.1:5432/dusk_control_plane"
+   },
+   "env": {
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "DUSK_TEST_DATABASE_URL": "postgresql+asyncpg://dusk_control_plane:ci-integration-only@127.0.0.1:5432/dusk_control_plane"
+   },
+   "regex": "correctness",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest -n 0 https://raw.githubusercontent.com/ShieldTech-Ltd/DUSK/a25c11b481c26f734b0a604e0c5bc61b7b103f77/.github/workflows/dusk.yml#L53",
+  "",
+  ""
+ ]
+}

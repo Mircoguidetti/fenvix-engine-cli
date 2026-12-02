@@ -1,0 +1,62 @@
+{
+ "workflow_file": "build-release.yml",
+ "workflow_path": ".github/workflows/build-release.yml",
+ "test_workflow_file": ".github/workflows/build-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "server-tests",
+   "postgres": "https://raw.githubusercontent.com/sudoprivacy/moss/99ed45754a5c9eaf36bc22dd146d85b30fc06894/.github/actions/start-postgres/action.yml#L12 step: systemctl start postgresql",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sudoprivacy/moss/99ed45754a5c9eaf36bc22dd146d85b30fc06894/.github/workflows/build-release.yml#L101 step: node --import tsx --test src/server/externalProviders/externalProviders.pg-test.ts src/server/identity/*.pg-test.ts src/server/agentFederation/*.pg-test.ts src/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --import tsx --test src/server/externalProviders/externalProviders.pg-test.ts src/server/identity/*.pg-test.ts src/server/agentFederation/*.pg-test.ts src/server/agentFederation/provider/*.pg-test.ts",
+   "library": null,
+   "app_test": "test target: `node --import tsx --test src/server/externalProviders/externalProviders.pg-test.ts src/server/identity/*.pg-test.ts src/server/agentFederation/*.pg-test.ts src/` in .",
+   "step_env": {},
+   "env": {
+    "MOSS_PG_TEST_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "npm_config_cache": "${{ runner.temp }}/npm-cache",
+    "FROZEN_LOCKFILE": "${{ inputs.frozen-lockfile }}"
+   },
+   "regex": "server\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/sudoprivacy/moss/99ed45754a5c9eaf36bc22dd146d85b30fc06894/.github/workflows/build-release.yml#L101",
+  "",
+  ""
+ ]
+}

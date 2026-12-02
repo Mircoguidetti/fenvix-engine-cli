@@ -1,0 +1,59 @@
+{
+ "workflow_file": "cluster-recovery.yml",
+ "workflow_path": ".github/workflows/cluster-recovery.yml",
+ "test_workflow_file": ".github/workflows/cluster-recovery.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "broker\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "broker-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/comms-gatekeeper/e22dfdaa8a53e27960e6453ccb3deef38d05f643/.github/workflows/cluster-recovery.yml#L14 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/comms-gatekeeper/e22dfdaa8a53e27960e6453ccb3deef38d05f643/.github/workflows/cluster-recovery.yml#L38 step: yarn test --runInBand --no-coverage --json --outputFile=cluster-recovery-results.json test/integration/cluster-subscriber.spec.ts",
+     "https://raw.githubusercontent.com/decentraland/comms-gatekeeper/e22dfdaa8a53e27960e6453ccb3deef38d05f643/package.json#L11 test: jest --forceExit --detectOpenHandles --coverage --verbose --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test --runInBand --no-coverage --json --outputFile=cluster-recovery-results.json test/integration/cluster-subscriber.spec.ts",
+   "library": null,
+   "app_test": "test target: `yarn test --runInBand --no-coverage --json --outputFile=cluster-recovery-results.json test/integration/cluster-subscriber.spec.ts` in .",
+   "step_env": {},
+   "env": {
+    "NATS_INTEGRATION_REQUIRED": "true"
+   },
+   "regex": "broker\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/decentraland/comms-gatekeeper/e22dfdaa8a53e27960e6453ccb3deef38d05f643/package.json#L11",
+  "",
+  ""
+ ]
+}

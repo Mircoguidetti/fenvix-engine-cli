@@ -1,0 +1,91 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ Test",
+  "Python\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "production",
+    "qa"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build and Test",
+   "postgres": "https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/.github/workflows/pr-check.yml#L36 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/.github/workflows/pr-check.yml#L76 step: npm run test:ci",
+     "https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/package.json#L16 test:ci: jest --ci --coverage --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:ci",
+   "library": null,
+   "app_test": "test target: `npm run test:ci` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://askwri:password@localhost:5432/postgres",
+    "DATABASE_SSL": "false"
+   },
+   "regex": "Build\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-tests",
+   "name": "Python Tests",
+   "postgres": "https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/.github/workflows/pr-check.yml#L36 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/.github/workflows/pr-check.yml#L186 step: pytest tests/test_indexing.py tests/test_worker_queue.py tests/test_worker_stages.py tests/test_sparse_keyword.py tests/test_cite_doc_ids_filter.py tests/test_m"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_indexing.py tests/test_worker_queue.py tests/test_worker_stages.py tests/test_sparse_keyword.py tests/test_cite_doc_ids_filter.py tests/test_migration_script.py tests/test_build_sparse_script.py tests/test_sparse_retriever.py tests/test_worker_pipeline.py tests/test_startsh_sync.py tests/test_config.py tests/test_config_env_local.py tests/test_env_loading.py tests/test_parse_backend.py tests/test_dockerfile_worker.py tests/test_parse_policy.py tests/test_parse_pages.py tests/test_parse_openrouter.py tests/test_settings_secrets.py tests/test_model_pins.py -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_indexing.py tests/test_worker_queue.py tests/test_worker_stages.py tests/test_sparse_keyword.py tests/test_cite_doc_ids_filter.py tests/test_m` in search-service",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://askwri:password@localhost:5432/postgres",
+    "REQUIRE_DB_TESTS": "1"
+   },
+   "regex": "Python\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/wri/askwri/9cbc8157044b68f7f21be1531c2bdb070e441079/package.json#L16",
+  "",
+  ""
+ ]
+}

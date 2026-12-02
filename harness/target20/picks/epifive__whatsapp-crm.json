@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/epifive/whatsapp-crm/865504e6a08e0f54fd1261a6c9efae2087f387f0/.github/workflows/ci.yml#L13 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/epifive/whatsapp-crm/865504e6a08e0f54fd1261a6c9efae2087f387f0/.github/workflows/ci.yml#L36 step: npm test",
+     "https://raw.githubusercontent.com/epifive/whatsapp-crm/865504e6a08e0f54fd1261a6c9efae2087f387f0/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://wacrm:wacrm@localhost:5432/wa_crm_test",
+    "TEST_DATABASE_URL": "postgresql://wacrm:wacrm@localhost:5432/wa_crm_test",
+    "APP_KEY": "Q0ktb25seS1hcHAta2V5LW5vdC1hLXNlY3JldC0wMDAwMDA=",
+    "APP_URL": "http://localhost:3000"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/epifive/whatsapp-crm/865504e6a08e0f54fd1261a6c9efae2087f387f0/vitest.config.ts#L20",
+  "https://raw.githubusercontent.com/epifive/whatsapp-crm/865504e6a08e0f54fd1261a6c9efae2087f387f0/vitest.config.ts#L20",
+  ""
+ ]
+}

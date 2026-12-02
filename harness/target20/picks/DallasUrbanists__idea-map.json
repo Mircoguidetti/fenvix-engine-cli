@@ -1,0 +1,71 @@
+{
+ "workflow_file": "local-job-fixture.yml",
+ "workflow_path": ".github/workflows/local-job-fixture.yml",
+ "test_workflow_file": ".github/workflows/local-job-fixture.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "synthetic\\-fixture"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "synthetic-fixture",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DallasUrbanists/idea-map/f9f490e33d29a2acd7ab1ff0d02dc748002a8eb3/.github/workflows/local-job-fixture.yml#L17 services.postgres.image postgis/postgis:17-3.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DallasUrbanists/idea-map/f9f490e33d29a2acd7ab1ff0d02dc748002a8eb3/.github/workflows/local-job-fixture.yml#L42 step: pnpm test:job-fixture",
+     "https://raw.githubusercontent.com/DallasUrbanists/idea-map/f9f490e33d29a2acd7ab1ff0d02dc748002a8eb3/package.json#L31 test:job-fixture: node --test scripts/local-job-fixture.integration.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:job-fixture",
+   "library": null,
+   "app_test": "test target: `pnpm test:job-fixture` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://idea_map:local-only@127.0.0.1:54329/idea_map_test_local_fixture"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://idea_map:local-only@127.0.0.1:54329/idea_map_test_local_fixture",
+    "TEST_DATABASE_URL": "postgres://idea_map:local-only@127.0.0.1:54329/idea_map_test_local_fixture"
+   },
+   "regex": "synthetic\\-fixture",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "moderation-foundation.yml",
+   ".github/workflows/moderation-foundation.yml"
+  ],
+  [
+   "synthetic-fixtures.yml",
+   ".github/workflows/synthetic-fixtures.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/DallasUrbanists/idea-map/f9f490e33d29a2acd7ab1ff0d02dc748002a8eb3/package.json#L31",
+  "",
+  ""
+ ]
+}

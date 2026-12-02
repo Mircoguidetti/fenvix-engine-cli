@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "TimescaleDB\\ PostgreSQL\\ migration\\ integration",
+  "Docker\\ monitoring\\ PostgreSQL\\ 16"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "TimescaleDB PostgreSQL migration integration",
+   "postgres": "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/.github/workflows/ci.yml#L710 services.postgres.image timescale/timescaledb:2.17.2-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/.github/workflows/ci.yml#L733 step: npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migration-014.postgres.test.ts packages/api/tests/docker-monitoring-repository.postgres.test.ts packages/api/tests/docker-monitoring-maintenance.postgres.test.ts packages/api/tests/ai-key-admin.postgres.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migra` in .",
+   "step_env": {
+    "VPS_MANAGER_TEST_POSTGRES_URL": "postgres://vps_manager:vps_manager@localhost:5432/vps_manager"
+   },
+   "env": {
+    "VPS_MANAGER_TEST_POSTGRES_URL": "postgres://vps_manager:vps_manager@localhost:5432/vps_manager"
+   },
+   "regex": "TimescaleDB\\ PostgreSQL\\ migration\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "docker-monitoring-postgres16",
+   "name": "Docker monitoring PostgreSQL 16",
+   "postgres": "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/.github/workflows/ci.yml#L742 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/.github/workflows/ci.yml#L733 step: npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migration-014.postgres.test.ts packages/api/tests/docker-monitoring-repository.postgres.test.ts packages/api/tests/docker-monitoring-maintenance.postgres.test.ts packages/api/tests/ai-key-admin.postgres.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run packages/api/tests/docker-migration-009.postgres.test.ts packages/api/tests/docker-migration-013.postgres.test.ts packages/api/tests/docker-migra` in .",
+   "step_env": {
+    "VPS_MANAGER_TEST_POSTGRES_URL": "postgres://vps_manager:vps_manager@localhost:5432/vps_manager"
+   },
+   "env": {
+    "VPS_MANAGER_TEST_POSTGRES_URL": "postgres://vps_manager:vps_manager@localhost:5432/vps_manager"
+   },
+   "regex": "Docker\\ monitoring\\ PostgreSQL\\ 16",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/.github/workflows/ci.yml#L733",
+  "https://raw.githubusercontent.com/ArseneLupin0111/FlexServer/e0c43ab20e38f27f6f21c2d4ca5635a429031f8f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

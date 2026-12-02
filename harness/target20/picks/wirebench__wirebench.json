@@ -1,0 +1,135 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-integration",
+  "server\\-upgrade",
+  "tenancy\\-postgres \\(15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L209 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L249 step: pnpm vitest run --project server-perf"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --project server-perf",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --project server-perf` in .",
+   "step_env": {
+    "WIREBENCH_PERF_TENANCY": "1"
+   },
+   "env": {
+    "WIREBENCH_REQUIRE_GIT": "1",
+    "WIREBENCH_SERVER_TEST_DATABASE_URL": "postgres://wirebench:wirebench@127.0.0.1:5432/wirebench_test",
+    "WIREBENCH_SERVER_REQUIRE_DB": "1",
+    "WIREBENCH_PERF_TENANCY": "1"
+   },
+   "regex": "server\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "server-upgrade",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L209 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L568 step: pnpm vitest run --project server-integration packages/server/test/integration/tenancy/upgrade-compose.test.ts packages/server/test/integration/tenancy/revert-00"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --project server-integration packages/server/test/integration/tenancy/upgrade-compose.test.ts packages/server/test/integration/tenancy/revert-0019-image.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --project server-integration packages/server/test/integration/tenancy/upgrade-compose.test.ts packages/server/test/integration/tenancy/revert-00` in .",
+   "step_env": {
+    "WIREBENCH_SERVER_UPGRADE_IMAGE": "wirebench-server:upgrade",
+    "WIREBENCH_SERVER_0019_IMAGE": "wirebench-server:0019",
+    "WIREBENCH_SERVER_0019_IMAGE_DB_HOST": "172.17.0.1"
+   },
+   "env": {
+    "WIREBENCH_REQUIRE_GIT": "1",
+    "WIREBENCH_SERVER_TEST_DATABASE_URL": "postgres://wirebench:wirebench@127.0.0.1:5432/wirebench_test",
+    "WIREBENCH_SERVER_REQUIRE_DB": "1",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "WIREBENCH_SERVER_UPGRADE_IMAGE": "wirebench-server:upgrade",
+    "WIREBENCH_SERVER_0019_IMAGE": "wirebench-server:0019",
+    "WIREBENCH_SERVER_0019_IMAGE_DB_HOST": "172.17.0.1"
+   },
+   "regex": "server\\-upgrade",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tenancy-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L590 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/.github/workflows/ci.yml#L568 step: pnpm vitest run --project server-integration packages/server/test/integration/tenancy/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --project server-integration packages/server/test/integration/tenancy/",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --project server-integration packages/server/test/integration/tenancy/` in .",
+   "step_env": {},
+   "env": {
+    "WIREBENCH_REQUIRE_GIT": "1",
+    "WIREBENCH_SERVER_TEST_DATABASE_URL": "postgres://wirebench:wirebench@127.0.0.1:5432/wirebench_test",
+    "WIREBENCH_SERVER_REQUIRE_DB": "1"
+   },
+   "regex": "tenancy\\-postgres \\(15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "15"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/vitest.config.ts#L76",
+  "https://raw.githubusercontent.com/wirebench/wirebench/8ff4016ee26f4f5fe00ede1bc6b4155eb36c1628/vitest.config.ts#L76",
+  ""
+ ]
+}

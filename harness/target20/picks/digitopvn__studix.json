@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ tests\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration tests (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/digitopvn/studix/85232eeec7ddcb40169782dd813576c61ae7157d/.github/workflows/ci.yml#L116 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/digitopvn/studix/85232eeec7ddcb40169782dd813576c61ae7157d/.github/workflows/ci.yml#L130 step: pnpm test:integration --shard=${{ matrix.shard }}/3",
+     "https://raw.githubusercontent.com/digitopvn/studix/85232eeec7ddcb40169782dd813576c61ae7157d/package.json#L19 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration --shard=${{ matrix.shard }}/3",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration --shard=${{ matrix.shard }}/3` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration\\ tests\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/digitopvn/studix/85232eeec7ddcb40169782dd813576c61ae7157d/package.json#L19",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "repo": "DOS/Ludy",
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Marketing site (${{ matrix.part.name }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml",
+   "regex": "Marketing\\ site\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "split-stack",
+   "name": "Split api and worker on S3 (end to end)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/ci.yml",
+   "regex": "Split\\ api\\ and\\ worker\\ on\\ S3\\ \\(end\\ to\\ end\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "shard",
+   "name": "Playwright shard ${{ matrix.shard }} of 4",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ shard\\ .*?\\ of\\ 4( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "ai",
+   "name": "Playwright AI stack (fake model)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ AI\\ stack\\ \\(fake\\ model\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "inbox",
+   "name": "Playwright on docker compose",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/DOS/Ludy/4456aaaa020ec84e67808cd61b6aa8c4460f75b8/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ on\\ docker\\ compose( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

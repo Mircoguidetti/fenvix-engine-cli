@@ -1,0 +1,82 @@
+{
+ "workflow_file": "auth-service-ci.yml",
+ "workflow_path": ".github/workflows/auth-service-ci.yml",
+ "test_workflow_file": ".github/workflows/auth-service-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/The-Marketplace1/auth-service/ccee71f50676b6fc1e4e732e17afe1a49685a5be/.github/workflows/auth-service-ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-Marketplace1/auth-service/ccee71f50676b6fc1e4e732e17afe1a49685a5be/.github/workflows/auth-service-ci.yml#L96 step: pnpm test",
+     "https://raw.githubusercontent.com/The-Marketplace1/auth-service/ccee71f50676b6fc1e4e732e17afe1a49685a5be/package.json#L16 test: tsx --test --import ./tests/setup.ts tests/unit/*.test.ts tests/oauth/*.test.ts tests/mfa/*.test.ts tests/security/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/The-Marketplace1/auth-service/ccee71f50676b6fc1e4e732e17afe1a49685a5be/.github/workflows/auth-service-ci.yml#L106 step `Start event sink and auth service`: node scripts/test-event-sink.mjs > /tmp/auth-event-sink.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/marketplace_auth",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "JWT_ACCESS_SECRET": "ci-only-access-secret",
+    "JWT_REFRESH_SECRET": "ci-only-refresh-secret",
+    "SEED_PASSWORD": "ci-seed-password",
+    "E2E_PASSWORD": "E2ePassword123",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "AUTH_EVENT_SINK_URL": "http://127.0.0.1:8099/events",
+    "AUTH_EVENT_SINK_INSPECT_URL": "http://127.0.0.1:8099/events",
+    "NODE_ENV": "test",
+    "PORT": "8080",
+    "API_BASE_URL": "http://127.0.0.1:8080",
+    "OAUTH_E2E": "1",
+    "GOOGLE_CLIENT_ID": "google-e2e-client",
+    "GOOGLE_CLIENT_SECRET": "google-e2e-secret",
+    "GOOGLE_REDIRECT_URI": "http://127.0.0.1:8080/api/auth/oauth/google/callback",
+    "GOOGLE_TOKEN_URL": "http://127.0.0.1:8100/google/token",
+    "GOOGLE_USERINFO_URL": "http://127.0.0.1:8100/google/userinfo",
+    "APPLE_CLIENT_ID": "com.marketplace.e2e",
+    "APPLE_TEAM_ID": "e2e-team",
+    "APPLE_KEY_ID": "e2e-key",
+    "APPLE_REDIRECT_URI": "http://127.0.0.1:8080/api/auth/oauth/apple/callback",
+    "APPLE_TOKEN_URL": "http://127.0.0.1:8100/apple/token",
+    "APPLE_JWKS_URL": "http://127.0.0.1:8100/apple/keys"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/The-Marketplace1/auth-service/ccee71f50676b6fc1e4e732e17afe1a49685a5be/package.json#L16",
+  "",
+  ""
+ ]
+}

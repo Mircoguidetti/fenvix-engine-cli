@@ -1,0 +1,63 @@
+{
+ "workflow_file": "api.yml",
+ "workflow_path": ".github/workflows/api.yml",
+ "test_workflow_file": ".github/workflows/api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CyberdyneCorp/trading-game/6caea81ba622b05d43b4e479be2cc31a18df4ab6/.github/workflows/api.yml#L21 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CyberdyneCorp/trading-game/6caea81ba622b05d43b4e479be2cc31a18df4ab6/.github/workflows/api.yml#L53 step: uv run --python 3.12 pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --python 3.12 pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --python 3.12 pytest -q` in services/api",
+   "step_env": {
+    "TRADELAB_REQUIRE_POLICY_CACHE": "1"
+   },
+   "env": {
+    "CXX": "clang++-18",
+    "TRADELAB_DATABASE_URL": "postgresql+psycopg://postgres:pw@localhost:5432/tradelab",
+    "TRADELAB_REQUIRE_POLICY_CACHE": "1",
+    "TRADELAB_TEST_DATABASE_URL": "postgresql+psycopg://postgres:pw@localhost:5432/tradelab"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CyberdyneCorp/trading-game/6caea81ba622b05d43b4e479be2cc31a18df4ab6/.github/workflows/api.yml#L53",
+  "https://raw.githubusercontent.com/CyberdyneCorp/trading-game/6caea81ba622b05d43b4e479be2cc31a18df4ab6/services/api/pyproject.toml",
+  "config without -n"
+ ]
+}

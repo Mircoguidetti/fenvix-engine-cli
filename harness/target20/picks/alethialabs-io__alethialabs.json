@@ -1,0 +1,59 @@
+{
+ "workflow_file": "agent-evals.yml",
+ "workflow_path": ".github/workflows/agent-evals.yml",
+ "test_workflow_file": ".github/workflows/agent-evals.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Agent\\ evals\\ \u2014\\ tier\\ 1\\ \\(stub\\ runner,\\ real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tier1",
+   "name": "Agent evals \u2014 tier 1 (stub runner, real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/agent-evals.yml#L46 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/agent-evals.yml#L81 step: pnpm -C apps/console exec vitest run --config tests/agent-evals/vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm -C apps/console exec vitest run --config tests/agent-evals/vitest.config.ts",
+   "library": null,
+   "app_test": "test target: `pnpm -C apps/console exec vitest run --config tests/agent-evals/vitest.config.ts` in .",
+   "step_env": {},
+   "env": {
+    "ALETHIA_DATABASE_URL": "postgres://alethia:alethia-dev-secret@localhost:5432/alethia",
+    "ALETHIA_APP_DATABASE_URL": "postgres://alethia_app:alethia-app-dev-secret@localhost:5432/alethia",
+    "ALETHIA_APP_DB_PASSWORD": "alethia-app-dev-secret",
+    "ALETHIA_INTEGRATION_REQUIRE_DB": "1",
+    "ALETHIA_EDITION": "community"
+   },
+   "regex": "Agent\\ evals\\ \u2014\\ tier\\ 1\\ \\(stub\\ runner,\\ real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/alethialabs-io/alethialabs/4ff7eee2985548bc4c7b954abb62cd50e00d37fe/.github/workflows/agent-evals.yml#L81",
+  "",
+  ""
+ ]
+}

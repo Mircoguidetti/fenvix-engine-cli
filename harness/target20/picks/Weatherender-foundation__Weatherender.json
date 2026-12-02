@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Weatherender-foundation/Weatherender/f251d4be1c6262fd431fe7a7c6556da3c06431bd/.github/workflows/ci.yml#L38 compose step: docker compose --env-file .env up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Weatherender-foundation/Weatherender/f251d4be1c6262fd431fe7a7c6556da3c06431bd/.github/workflows/ci.yml#L85 step: docker compose run --rm --user \"$(id -u):$(id -g)\" -v ${{ github.workspace }}:/app cli pytest tests/ --cov=. --cov-report=xml --asyncio-mode=auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run --rm --user \"$(id -u):$(id -g)\" -v ${{ github.workspace }}:/app cli pytest tests/ --cov=. --cov-report=xml --asyncio-mode=auto",
+   "library": null,
+   "app_test": "test target: `docker compose run --rm --user \"$(id -u):$(id -g)\" -v ${{ github.workspace }}:/app cli pytest tests/ --cov=. --cov-report=xml --asyncio-mode=auto` in .",
+   "step_env": {
+    "WEATHER_API_KEY": "${{ secrets.API_KEY }}",
+    "DATABASE_URL": "postgresql://test_user:test_password@weather_test_db:5432/test_weather_db",
+    "TEST_DATABASE_URL": "postgresql://test_user:test_password@weather_test_db:5432/test_weather_db"
+   },
+   "env": {
+    "WEATHER_API_KEY": "${{ secrets.API_KEY }}",
+    "DATABASE_URL": "postgresql://test_user:test_password@weather_test_db:5432/test_weather_db",
+    "TEST_DATABASE_URL": "postgresql://test_user:test_password@weather_test_db:5432/test_weather_db"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish-pypi.yml",
+   ".github/workflows/publish-pypi.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Weatherender-foundation/Weatherender/f251d4be1c6262fd431fe7a7c6556da3c06431bd/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/Weatherender-foundation/Weatherender/f251d4be1c6262fd431fe7a7c6556da3c06431bd/pytest.ini",
+  "config without -n"
+ ]
+}

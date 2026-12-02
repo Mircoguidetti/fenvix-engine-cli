@@ -1,0 +1,119 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify\\ \\(Go\\ server\\)",
+  "verify\\ \\(Go\\ API\\ integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-server",
+   "name": "verify (Go server)",
+   "postgres": "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml#L311 services.postgres.image postgres:18.6-bookworm@sha256:3725f4e2499eef5134592b3b4ab79a543ed7f8e533b05b5b637af926630f6650",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml#L390 step: node --test scripts/azure-evidence.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/azure-evidence.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test scripts/azure-evidence.test.mts` in packages/daynight-server",
+   "step_env": {},
+   "env": {
+    "GOCACHE": "${{ github.workspace }}/packages/daynight-server/.tmp/go-cache",
+    "GOMODCACHE": "${{ github.workspace }}/packages/daynight-server/.tmp/go-mod",
+    "GOPATH": "${{ github.workspace }}/packages/daynight-server/.tmp/go",
+    "GOBIN": "${{ github.workspace }}/packages/daynight-server/.tmp/bin",
+    "TMPDIR": "${{ github.workspace }}/packages/daynight-server/.tmp/tmp",
+    "XDG_CONFIG_HOME": "${{ github.workspace }}/packages/daynight-server/.tmp/config",
+    "XDG_CACHE_HOME": "${{ github.workspace }}/packages/daynight-server/.tmp/cache",
+    "GOENV": "off",
+    "GOTOOLCHAIN": "go1.27.2",
+    "DAYNIGHT_TEST_DATABASE_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight?sslmode=disable",
+    "DAYNIGHT_TEST_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "DAYNIGHT_TEST_AZURITE_CONNECTION_STRING": "DefaultEndpointsProtocol=http;AccountName=daynight;AccountKey=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=;BlobEndpoint=http://127.0.0.1:10000/daynight;",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "DAYNIGHT_TEST_STORE_ROOT_DATABASE_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_store_root?sslmode=disable",
+    "DAYNIGHT_TEST_POSTGRES_TASK_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_pg_task?sslmode=disable",
+    "DAYNIGHT_TEST_POSTGRES_GITHUB_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_pg_github?sslmode=disable",
+    "DAYNIGHT_TEST_POSTGRES_IDENTITY_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_pg_identity?sslmode=disable",
+    "DAYNIGHT_TEST_POSTGRES_SESSION_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_pg_session?sslmode=disable",
+    "DAYNIGHT_TEST_POSTGRES_WORKER_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_pg_worker?sslmode=disable",
+    "DAYNIGHT_TEST_SERVICE_PROJECT_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_service_project?sslmode=disable",
+    "DAYNIGHT_TEST_SERVICE_SESSION_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_service_session?sslmode=disable",
+    "DAYNIGHT_TEST_SERVICE_MCPDOWNLOAD_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight_service_mcpdownload?sslmode=disable"
+   },
+   "regex": "verify\\ \\(Go\\ server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "verify-api-integration",
+   "name": "verify (Go API integration)",
+   "postgres": "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml#L311 services.postgres.image postgres:18.6-bookworm@sha256:3725f4e2499eef5134592b3b4ab79a543ed7f8e533b05b5b637af926630f6650",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml#L558 step: node --test scripts/integration-runtime.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/integration-runtime.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test scripts/integration-runtime.test.mts` in packages/daynight-server",
+   "step_env": {},
+   "env": {
+    "GOCACHE": "${{ github.workspace }}/packages/daynight-server/.tmp/go-cache",
+    "GOMODCACHE": "${{ github.workspace }}/packages/daynight-server/.tmp/go-mod",
+    "GOPATH": "${{ github.workspace }}/packages/daynight-server/.tmp/go",
+    "GOBIN": "${{ github.workspace }}/packages/daynight-server/.tmp/bin",
+    "TMPDIR": "${{ github.workspace }}/packages/daynight-server/.tmp/tmp",
+    "XDG_CONFIG_HOME": "${{ github.workspace }}/packages/daynight-server/.tmp/config",
+    "XDG_CACHE_HOME": "${{ github.workspace }}/packages/daynight-server/.tmp/cache",
+    "GOENV": "off",
+    "GOTOOLCHAIN": "go1.27.2",
+    "DAYNIGHT_TEST_DATABASE_URL": "postgres://daynight:daynight-test@127.0.0.1:5432/daynight?sslmode=disable",
+    "COREPACK_HOME": "${{ github.workspace }}/.tmp/corepack",
+    "npm_config_devdir": "${{ github.workspace }}/.tmp/node-gyp"
+   },
+   "regex": "verify\\ \\(Go\\ API\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/codetreker/daynight/36c4eb31429be9515193bc8888c99a6786f150ad/.github/workflows/checks.yml#L390",
+  "",
+  ""
+ ]
+}

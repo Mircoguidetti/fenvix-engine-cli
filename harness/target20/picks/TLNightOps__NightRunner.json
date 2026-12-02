@@ -1,0 +1,62 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Frontend\\ Linters,\\ Unit/Integration\\ Tests\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "frontend-checks",
+   "name": "Frontend Linters, Unit/Integration Tests & Build",
+   "postgres": "https://raw.githubusercontent.com/TLNightOps/NightRunner/4b47eb93c69de5f2f8e0c4d43713e10638517a84/.github/workflows/pr-checks.yml#L63 compose step: docker compose up (postgres image in docker-compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TLNightOps/NightRunner/4b47eb93c69de5f2f8e0c4d43713e10638517a84/.github/workflows/pr-checks.yml#L80 step: yarn test",
+     "https://raw.githubusercontent.com/TLNightOps/NightRunner/4b47eb93c69de5f2f8e0c4d43713e10638517a84/nightrunner_frontend/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in nightrunner_frontend",
+   "step_env": {
+    "VITE_BACKEND_URL": "http://127.0.0.1:8000",
+    "VITE_OIDC_AUTHORITY": "http://localhost:4000"
+   },
+   "env": {
+    "VITE_BACKEND_URL": "http://127.0.0.1:8000",
+    "VITE_OIDC_AUTHORITY": "http://localhost:4000"
+   },
+   "regex": "Frontend\\ Linters,\\ Unit/Integration\\ Tests\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TLNightOps/NightRunner/4b47eb93c69de5f2f8e0c4d43713e10638517a84/nightrunner_frontend/package.json#L12",
+  "https://raw.githubusercontent.com/TLNightOps/NightRunner/4b47eb93c69de5f2f8e0c4d43713e10638517a84/nightrunner_frontend/vite.config.js",
+  "config without a serial key"
+ ]
+}

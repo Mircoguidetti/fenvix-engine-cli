@@ -1,0 +1,30 @@
+{
+ "repo": "SoroScan/soroscan",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "soroscan-frontend/playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/soroscan-frontend/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "soroban-e2e",
+   "name": "soroban-e2e",
+   "file": ".github/workflows/soroban-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/SoroScan/soroscan/a32aacc7f3b49c18a2701c099499f27e084ecba5/.github/workflows/soroban-e2e.yml",
+   "regex": "soroban\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

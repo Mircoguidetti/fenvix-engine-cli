@@ -1,0 +1,18 @@
+{
+ "repo": "corebit-bd/headstart",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/corebit-bd/headstart/7e2093ac17d5852222930ad7491f194646d397b9/.github/workflows/ci.yaml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

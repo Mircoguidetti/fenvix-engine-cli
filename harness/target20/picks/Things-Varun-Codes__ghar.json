@@ -1,0 +1,52 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/.github/workflows/ci.yml#L29 services.postgres.image postgres:17.12-alpine3.24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/.github/workflows/ci.yml#L69 step: npm test",
+     "https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/package.json#L32 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "checks / checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/package.json#L32",
+  "https://raw.githubusercontent.com/Things-Varun-Codes/ghar/d2b97aaeaef1ecfda9ba4a4eab9a6cb6b11b9f5d/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

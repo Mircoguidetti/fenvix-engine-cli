@@ -1,0 +1,111 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ concurrency\\ /\\ gateway",
+  "Postgres\\ proofs\\ /\\ gateway"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-concurrency",
+   "name": "Postgres concurrency / gateway",
+   "postgres": "https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/.github/workflows/ci.yml#L371 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/.github/workflows/ci.yml#L423 step: uv run --no-sync pytest -q tests/test_action_postgres.py tests/test_permit_postgres_concurrency.py tests/test_duplicate_guard_postgres_concurrency.py tests/test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q tests/test_action_postgres.py tests/test_permit_postgres_concurrency.py tests/test_duplicate_guard_postgres_concurrency.py tests/test_action_database_guard.py --timeout 300",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q tests/test_action_postgres.py tests/test_permit_postgres_concurrency.py tests/test_duplicate_guard_postgres_concurrency.py tests/test` in gateway",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_action_ci",
+    "ENVIRONMENT": "test",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1"
+   },
+   "env": {
+    "AMW_TEST_DB_DISPOSABLE": "1",
+    "DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_action_ci",
+    "ENVIRONMENT": "test",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1"
+   },
+   "regex": "Postgres\\ concurrency\\ /\\ gateway",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-proofs",
+   "name": "Postgres proofs / gateway",
+   "postgres": "https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/.github/workflows/ci.yml#L371 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/.github/workflows/ci.yml step: uv run --no-sync pytest -q -rs --timeout 300    tests/test_permit_postgres_concurrency.py    tests/test_receipt_resolutions.py::test_postgres_parallel_wallet_ap"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q -rs --timeout 300    tests/test_permit_postgres_concurrency.py    tests/test_receipt_resolutions.py::test_postgres_parallel_wallet_appends_preserve_one_chain    tests/test_duplicate_guard_postgres_concurrency.py 2>&1 | tee \"$GITHUB_WORKSPACE/proof-logs-concurrency.txt\"",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q -rs --timeout 300    tests/test_permit_postgres_concurrency.py    tests/test_receipt_resolutions.py::test_postgres_parallel_wallet_ap` in gateway",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_pg_concurrency",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1"
+   },
+   "env": {
+    "AMW_TEST_DB_DISPOSABLE": "1",
+    "CI_STRICT": "1",
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_pg_accounting",
+    "RUN_POSTGRES_CONCURRENCY_TESTS": "1",
+    "ACTION_MIGRATION_DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_action_migration",
+    "DISPATCH_MIGRATION_DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_action_dispatch",
+    "TENANT_RLS_OFF_MIGRATION_DATABASE_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_rls_off_migration",
+    "TEST_POSTGRES_URL": "postgresql+asyncpg://sellers@127.0.0.1:55439/amw_pg_pgloop",
+    "STATE_BACKEND": "postgres",
+    "MCP_STRESS_DB_ISOLATED": "1",
+    "RUN_MCP_MULTIPROCESS_TESTS": "1"
+   },
+   "regex": "Postgres\\ proofs\\ /\\ gateway",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/.github/workflows/ci.yml#L423",
+  "https://raw.githubusercontent.com/agentmiddleware/agent-middleware/37618e049f589318d30112f4e9cc5c656c57cdbd/gateway/pyproject.toml",
+  "config without -n"
+ ]
+}

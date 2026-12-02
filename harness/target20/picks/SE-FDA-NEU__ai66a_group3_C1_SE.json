@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 18\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql",
+   "name": "PostgreSQL 18 integration",
+   "postgres": "https://raw.githubusercontent.com/SE-FDA-NEU/ai66a_group3_C1_SE/80b15f705ca64752a346a636490b80be347487bd/.github/workflows/ci.yml#L161 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SE-FDA-NEU/ai66a_group3_C1_SE/80b15f705ca64752a346a636490b80be347487bd/.github/workflows/ci.yml#L191 step: python -m pytest -c pytest.ini backend/tests/test_postgresql_t01.py -v --junitxml=postgresql.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -c pytest.ini backend/tests/test_postgresql_t01.py -v --junitxml=postgresql.xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest -c pytest.ini backend/tests/test_postgresql_t01.py -v --junitxml=postgresql.xml` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://ci:disposable-ci-only@127.0.0.1:5432/movie_test?sslmode=disable&connect_timeout=5",
+    "TEST_POSTGRES_MAJOR": "18",
+    "REQUIRE_POSTGRES_TESTS": "1",
+    "TMDB_READ_ACCESS_TOKEN": "",
+    "TMDB_NETWORK_DISABLED": "1",
+    "RECOVERY_TEST_SOURCE_URL": "postgresql+psycopg://ci:disposable-ci-only@127.0.0.1:5432/s5_t06_ci_source?sslmode=disable&connect_timeout=5",
+    "RECOVERY_TEST_TARGET_URL": "postgresql+psycopg://ci:disposable-ci-only@127.0.0.1:5432/s5_t06_ci_target?sslmode=disable&connect_timeout=5"
+   },
+   "regex": "PostgreSQL\\ 18\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SE-FDA-NEU/ai66a_group3_C1_SE/80b15f705ca64752a346a636490b80be347487bd/.github/workflows/ci.yml#L191",
+  "https://raw.githubusercontent.com/SE-FDA-NEU/ai66a_group3_C1_SE/80b15f705ca64752a346a636490b80be347487bd/pytest.ini",
+  "config without -n"
+ ]
+}

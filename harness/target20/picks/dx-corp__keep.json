@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/dx-corp/keep/7fe676876f49e6e9cab2bd92cb9aaf948c6f045a/.github/workflows/ci.yml#L48 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dx-corp/keep/7fe676876f49e6e9cab2bd92cb9aaf948c6f045a/.github/workflows/ci.yml#L103 step: make test",
+     "https://raw.githubusercontent.com/dx-corp/keep/7fe676876f49e6e9cab2bd92cb9aaf948c6f045a/Makefile#L31 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test",
+   "library": null,
+   "app_test": "test target: `make test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/app_test",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "app_test"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/dx-corp/keep/7fe676876f49e6e9cab2bd92cb9aaf948c6f045a/Makefile#L31",
+  "https://raw.githubusercontent.com/dx-corp/keep/7fe676876f49e6e9cab2bd92cb9aaf948c6f045a/pyproject.toml",
+  "config without -n"
+ ]
+}
