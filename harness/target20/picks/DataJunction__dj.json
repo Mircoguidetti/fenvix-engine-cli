@@ -42,7 +42,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest ${{ (matrix.library == 'server' || matrix.library == 'client') && '-n auto --dist=loadscope' || '' }} $COV_ARGS -vv tests/ --doctest-modules $MODU` in .",
+   "backend_start": null
   },
   {
    "job_id": "coverage-shard",
@@ -73,7 +75,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -n auto --dist=loadscope    --cov=datajunction_server --cov-report=    -q ${{ matrix.paths }}    --without-integration --without-slow-integration` in ./datajunction-server",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

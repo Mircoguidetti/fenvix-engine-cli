@@ -39,7 +39,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm -e DJANGO_CONFIGURATION='CI' ${{ env.NAMESPACE }}.app:${{ env.CI_TAG }} pytest --cov=. --cov-report=term-missing --hypothesis-show-statistics` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

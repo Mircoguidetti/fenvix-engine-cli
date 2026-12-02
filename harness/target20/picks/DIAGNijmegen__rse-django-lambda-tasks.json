@@ -32,7 +32,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/` in .",
+   "backend_start": null
   },
   {
    "job_id": "sentry-prerelease",
@@ -55,7 +57,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --prerelease=allow --with \"sentry-sdk>=3.0.0b1\"    pytest --cov-branch --cov-report term-missing --cov=tests/ --cov=lambda_tasks/` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
