@@ -52,7 +52,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter ${{ matrix.package }} exec vitest run $TEST_FILES --fileParallelism=false --testTimeout=30000` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",

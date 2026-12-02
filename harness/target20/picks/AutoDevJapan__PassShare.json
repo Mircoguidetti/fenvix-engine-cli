@@ -41,7 +41,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --experimental-transform-types --test apps/desktop/tests/native-export-store.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "postgres",
@@ -76,7 +78,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test --test-concurrency=1 backend/test/support-receipts.test.js backend/test/support-operator.test.js backend/test/commercial-*.test.js` in .",
+   "backend_start": null
   }
  ],
  "runner": "node:test",

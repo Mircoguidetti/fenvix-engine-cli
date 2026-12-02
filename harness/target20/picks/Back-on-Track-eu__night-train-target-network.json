@@ -53,7 +53,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --extra dev pytest tests/ -v --timeout=60` in .",
+   "backend_start": "https://raw.githubusercontent.com/Back-on-Track-eu/night-train-target-network/f6a7d905139bcfda1af18f105d446b09c9f5be79/.github/workflows/backend-tests.yml#L316 step `Wait for API to be healthy`: until curl -sf \"http://localhost:${API_HOST_PORT:-5050}/api/health\" > /dev/null; do"
   }
  ],
  "runner": "pytest",

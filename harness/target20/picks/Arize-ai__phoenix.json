@@ -46,7 +46,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest -ra --durations=20 --timeout 360 -n 16 --dist loadscope unit/` in tests",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -76,7 +78,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest -ra --durations=20 --reruns 5 --timeout 360 -n 16 .` in tests/integration",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

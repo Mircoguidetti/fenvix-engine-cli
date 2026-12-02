@@ -47,7 +47,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen python -m pytest -p tests.pytest_pg_shard -m postgres -vv -o faulthandler_timeout=120 --pg-shard-index=${{ matrix.shard }} --pg-shard-count=4` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
