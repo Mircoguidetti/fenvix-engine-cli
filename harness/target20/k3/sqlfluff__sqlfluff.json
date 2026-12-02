@@ -1,0 +1,95 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+filename%3Aci-test-dbt.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"test/fixtures/dialects/tsql/alter_external_model.sql",
+"test/fixtures/dialects/tsql/alter_external_model.yml",
+"test/fixtures/dialects/tsql/create_external_model.sql",
+"test/fixtures/dialects/tsql/create_external_model.yml"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asqlfluff%2Fsqlfluff+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "test/fixtures/dialects/tsql/alter_external_model.sql",
+"url": "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/test/fixtures/dialects/tsql/alter_external_model.sql"
+},
+{
+"term": "openai",
+"path": "test/fixtures/dialects/tsql/alter_external_model.yml",
+"url": "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/test/fixtures/dialects/tsql/alter_external_model.yml"
+},
+{
+"term": "openai",
+"path": "test/fixtures/dialects/tsql/create_external_model.sql",
+"url": "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/test/fixtures/dialects/tsql/create_external_model.sql"
+},
+{
+"term": "openai",
+"path": "test/fixtures/dialects/tsql/create_external_model.yml",
+"url": "https://raw.githubusercontent.com/sqlfluff/sqlfluff/9d3a1145e651e5682e86185a411959afe2401de0/test/fixtures/dialects/tsql/create_external_model.yml"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T15:17:31Z"
+}

@@ -1,0 +1,95 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 46,
+"n_paths": 46,
+"test_paths": [
+"tests/test_llm_log_repository.py",
+"tests/test_llm_log_cascade.py",
+"frontend/src/hooks/__tests__/useEndgameInsights.test.tsx",
+"frontend/src/components/insights/__tests__/EndgameInsightsBlock.test.tsx"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aflawchess%2Fflawchess+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "tests/test_llm_log_repository.py",
+"url": "https://raw.githubusercontent.com/flawchess/flawchess/92c623794910f9f285709d982451d644a8eadd97/tests/test_llm_log_repository.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_llm_log_cascade.py",
+"url": "https://raw.githubusercontent.com/flawchess/flawchess/92c623794910f9f285709d982451d644a8eadd97/tests/test_llm_log_cascade.py"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/hooks/__tests__/useEndgameInsights.test.tsx",
+"url": "https://raw.githubusercontent.com/flawchess/flawchess/92c623794910f9f285709d982451d644a8eadd97/frontend/src/hooks/__tests__/useEndgameInsights.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/components/insights/__tests__/EndgameInsightsBlock.test.tsx",
+"url": "https://raw.githubusercontent.com/flawchess/flawchess/92c623794910f9f285709d982451d644a8eadd97/frontend/src/components/insights/__tests__/EndgameInsightsBlock.test.tsx"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:53:17Z"
+}

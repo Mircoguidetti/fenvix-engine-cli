@@ -1,0 +1,609 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 104,
+"n_paths": 104,
+"test_paths": [
+"tests/test_openai_project_keys.py",
+"tests/test_provider_routing_openai_compat.py",
+"tests/test_router.py",
+"tests/test_providers.py",
+"tests/test_cli_verify.py",
+"tests/test_cli_doctor.py",
+"tests/test_qwed_local.py",
+"tests/test_key_validator.py",
+"tests/test_stats_verifier.py",
+"tests/adversarial/conftest.py",
+"tests/test_core_translator.py",
+"tests/test_cli_cache.py",
+"tests/test_secret_redaction.py",
+"tests/test_credential_store.py",
+"tests/test_logic_exceptions.py",
+"tests/test_provider_coverage.py",
+"tests/test_phase19_sovereignty.py",
+"tests/test_qwed_local_coverage.py",
+"tests/test_fact_verifier.py",
+"tests/test_framework_integration.py",
+"tests/test_key_validator_extended.py",
+"tests/test_provider_error_hygiene.py",
+"tests/test_pr112_regressions.py",
+"tests/test_logic_provider_reporting.py",
+"tests/test_deploy_names_no_model.py",
+"tests/test_dsl_logic_verifier_routing.py",
+"tests/test_pr187_cache_context_binding.py",
+"tests/test_issue_585_translation_model.py",
+"tests/test_system_integrity.py",
+"tests/test_pr5_determinism_alignment.py",
+"tests/test_issue_617_retire_claude_opus.py",
+"tests/test_phase17_guards.py",
+"tests/test_issue_582_translation_prompts.py",
+"tests/test_exfiltration_guard_outbound_host.py",
+"tests/test_coverage_edge_cases.py",
+"tests/test_issue_428_dsl_iff_quantifiers.py",
+"tests/test_guards_read_through_invisible_characters.py",
+"tests/test_unused_import_cleanup_regressions.py",
+"tests/test_pr114_regressions.py",
+"tests/test_cli_init.py",
+"tests/test_integration_working.py",
+"tests/test_issue_578_raw_translation.py",
+"tests/test_pii_masking.py",
+"tests/test_pr353_engine_call_path_bounds.py",
+"tests/test_issue_574_no_default_model.py",
+"tests/test_diagnostics.py",
+"tests/test_issue_524_init_owner.py",
+"tests/test_diagnostic_coverage.py",
+"tests/adversarial/test_hidden_reasoning.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 79,
+"n_paths": 79,
+"test_paths": [
+"tests/test_router.py",
+"tests/test_cli_verify.py",
+"tests/test_key_validator.py",
+"tests/test_secret_redaction.py",
+"tests/test_pr112_regressions.py",
+"tests/test_openai_project_keys.py",
+"tests/test_qwed_local_coverage.py",
+"tests/test_framework_integration.py",
+"tests/test_key_validator_extended.py",
+"tests/test_provider_error_hygiene.py",
+"tests/test_phase19_sovereignty.py",
+"tests/test_issue_585_translation_model.py",
+"tests/test_issue_617_retire_claude_opus.py",
+"tests/test_issue_582_translation_prompts.py",
+"tests/test_issue_632_one_translation_gate.py",
+"tests/test_providers.py",
+"tests/test_issue_428_dsl_iff_quantifiers.py",
+"tests/test_issue_572_claude_provider_sampling_params.py",
+"tests/test_dsl_bool_literal_comparison.py",
+"tests/test_dsl_logic_verifier_routing.py",
+"tests/test_unused_import_cleanup_regressions.py",
+"tests/test_dsl_bridge_operator_names.py",
+"tests/test_issue_574_no_default_model.py",
+"tests/test_phase17_guards.py",
+"tests/test_issue_578_raw_translation.py",
+"tests/test_deploy_names_no_model.py",
+"tests/test_exfiltration_guard_outbound_host.py",
+"tests/test_pr353_engine_call_path_bounds.py",
+"tests/adversarial/test_hidden_reasoning.py",
+"tests/adversarial/test_hard_mode.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [
+"tests/test_issue_600_langchain_logic_tool.py",
+"tests/test_sdk_init.py",
+"tests/test_framework_integration.py",
+"tests/test_integrations_fail_closed.py",
+"tests/test_issue_606_sdk_tool_messages.py",
+"tests/test_unused_import_cleanup_regressions.py",
+"tests/test_issue_608_sql_schema.py",
+"tests/test_pr114_regressions.py",
+"tests/test_issue_574_no_default_model.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [
+"tests/test_unused_import_cleanup_regressions.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQWED-AI%2Fqwed-verification+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_openai_project_keys.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_openai_project_keys.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_routing_openai_compat.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_provider_routing_openai_compat.py"
+},
+{
+"term": "openai",
+"path": "tests/test_router.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_router.py"
+},
+{
+"term": "openai",
+"path": "tests/test_providers.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_providers.py"
+},
+{
+"term": "openai",
+"path": "tests/test_cli_verify.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_cli_verify.py"
+},
+{
+"term": "openai",
+"path": "tests/test_cli_doctor.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_cli_doctor.py"
+},
+{
+"term": "openai",
+"path": "tests/test_qwed_local.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_qwed_local.py"
+},
+{
+"term": "openai",
+"path": "tests/test_key_validator.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_key_validator.py"
+},
+{
+"term": "openai",
+"path": "tests/test_stats_verifier.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_stats_verifier.py"
+},
+{
+"term": "openai",
+"path": "tests/adversarial/conftest.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/adversarial/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/test_core_translator.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_core_translator.py"
+},
+{
+"term": "openai",
+"path": "tests/test_cli_cache.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_cli_cache.py"
+},
+{
+"term": "openai",
+"path": "tests/test_secret_redaction.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_secret_redaction.py"
+},
+{
+"term": "openai",
+"path": "tests/test_credential_store.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_credential_store.py"
+},
+{
+"term": "openai",
+"path": "tests/test_logic_exceptions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_logic_exceptions.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_coverage.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_provider_coverage.py"
+},
+{
+"term": "openai",
+"path": "tests/test_phase19_sovereignty.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_phase19_sovereignty.py"
+},
+{
+"term": "openai",
+"path": "tests/test_qwed_local_coverage.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_qwed_local_coverage.py"
+},
+{
+"term": "openai",
+"path": "tests/test_fact_verifier.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_fact_verifier.py"
+},
+{
+"term": "openai",
+"path": "tests/test_framework_integration.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_framework_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/test_key_validator_extended.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_key_validator_extended.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_error_hygiene.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_provider_error_hygiene.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pr112_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr112_regressions.py"
+},
+{
+"term": "openai",
+"path": "tests/test_logic_provider_reporting.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_logic_provider_reporting.py"
+},
+{
+"term": "openai",
+"path": "tests/test_deploy_names_no_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_deploy_names_no_model.py"
+},
+{
+"term": "openai",
+"path": "tests/test_dsl_logic_verifier_routing.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_dsl_logic_verifier_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pr187_cache_context_binding.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr187_cache_context_binding.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_585_translation_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_585_translation_model.py"
+},
+{
+"term": "openai",
+"path": "tests/test_system_integrity.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_system_integrity.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pr5_determinism_alignment.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr5_determinism_alignment.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_617_retire_claude_opus.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_617_retire_claude_opus.py"
+},
+{
+"term": "openai",
+"path": "tests/test_phase17_guards.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_phase17_guards.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_582_translation_prompts.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_582_translation_prompts.py"
+},
+{
+"term": "openai",
+"path": "tests/test_exfiltration_guard_outbound_host.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_exfiltration_guard_outbound_host.py"
+},
+{
+"term": "openai",
+"path": "tests/test_coverage_edge_cases.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_coverage_edge_cases.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_428_dsl_iff_quantifiers.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_428_dsl_iff_quantifiers.py"
+},
+{
+"term": "openai",
+"path": "tests/test_guards_read_through_invisible_characters.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_guards_read_through_invisible_characters.py"
+},
+{
+"term": "openai",
+"path": "tests/test_unused_import_cleanup_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_unused_import_cleanup_regressions.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pr114_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr114_regressions.py"
+},
+{
+"term": "openai",
+"path": "tests/test_cli_init.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_cli_init.py"
+},
+{
+"term": "openai",
+"path": "tests/test_integration_working.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_integration_working.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_578_raw_translation.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_578_raw_translation.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pii_masking.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pii_masking.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pr353_engine_call_path_bounds.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr353_engine_call_path_bounds.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_574_no_default_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_574_no_default_model.py"
+},
+{
+"term": "openai",
+"path": "tests/test_diagnostics.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_diagnostics.py"
+},
+{
+"term": "openai",
+"path": "tests/test_issue_524_init_owner.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_524_init_owner.py"
+},
+{
+"term": "openai",
+"path": "tests/test_diagnostic_coverage.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_diagnostic_coverage.py"
+},
+{
+"term": "openai",
+"path": "tests/adversarial/test_hidden_reasoning.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/adversarial/test_hidden_reasoning.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_router.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_router.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cli_verify.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_cli_verify.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_key_validator.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_key_validator.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_secret_redaction.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_secret_redaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_pr112_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr112_regressions.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_project_keys.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_openai_project_keys.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_qwed_local_coverage.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_qwed_local_coverage.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_framework_integration.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_framework_integration.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_key_validator_extended.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_key_validator_extended.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_provider_error_hygiene.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_provider_error_hygiene.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_phase19_sovereignty.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_phase19_sovereignty.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_585_translation_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_585_translation_model.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_617_retire_claude_opus.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_617_retire_claude_opus.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_582_translation_prompts.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_582_translation_prompts.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_632_one_translation_gate.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_632_one_translation_gate.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_providers.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_providers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_428_dsl_iff_quantifiers.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_428_dsl_iff_quantifiers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_572_claude_provider_sampling_params.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_572_claude_provider_sampling_params.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_dsl_bool_literal_comparison.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_dsl_bool_literal_comparison.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_dsl_logic_verifier_routing.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_dsl_logic_verifier_routing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_unused_import_cleanup_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_unused_import_cleanup_regressions.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_dsl_bridge_operator_names.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_dsl_bridge_operator_names.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_574_no_default_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_574_no_default_model.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_phase17_guards.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_phase17_guards.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_issue_578_raw_translation.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_578_raw_translation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_deploy_names_no_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_deploy_names_no_model.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_exfiltration_guard_outbound_host.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_exfiltration_guard_outbound_host.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_pr353_engine_call_path_bounds.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr353_engine_call_path_bounds.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adversarial/test_hidden_reasoning.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/adversarial/test_hidden_reasoning.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adversarial/test_hard_mode.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/adversarial/test_hard_mode.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_issue_600_langchain_logic_tool.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_600_langchain_logic_tool.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_sdk_init.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_sdk_init.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_framework_integration.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_framework_integration.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_integrations_fail_closed.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_integrations_fail_closed.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_issue_606_sdk_tool_messages.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_606_sdk_tool_messages.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_unused_import_cleanup_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_unused_import_cleanup_regressions.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_issue_608_sql_schema.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_608_sql_schema.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_pr114_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_pr114_regressions.py"
+},
+{
+"term": "langchain",
+"path": "tests/test_issue_574_no_default_model.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_issue_574_no_default_model.py"
+},
+{
+"term": "llama_index",
+"path": "tests/test_unused_import_cleanup_regressions.py",
+"url": "https://raw.githubusercontent.com/QWED-AI/qwed-verification/02af24a50c789164628a2f770ed73870d09fbe6d/tests/test_unused_import_cleanup_regressions.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:08:32Z"
+}

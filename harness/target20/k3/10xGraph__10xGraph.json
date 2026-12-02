@@ -1,0 +1,706 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 213,
+"n_paths": 213,
+"test_paths": [
+"examples/evaluation/conftest.py",
+"tests/test_openai_multimodal.py",
+"tests/storage/media/test_openai_media.py",
+"tests/adapters/test_openai_converter.py",
+"tests/graph/test_openai_responses_default.py",
+"tests/adapters/test_openai_responses_converter.py",
+"tests/utils/test_call_llm.py",
+"tests/store/test_embeddings.py",
+"tests/graph/test_sdk_kwargs.py",
+"tests/conftest.py",
+"tests/test_multimodal_sprint6.py",
+"tests/store/test_group3_store.py",
+"tests/test_base_converter.py",
+"tests/adapters/test_block_order.py",
+"tests/graph/test_llm_resilience.py",
+"tests/prebuilt/test_react_agent.py",
+"tests/graph/test_model_registry.py",
+"tests/graph/test_circuit_breaker.py",
+"tests/graph/test_llm_http_client.py",
+"tests/integration/test_streaming.py",
+"tests/publisher/test_otel_semconv.py",
+"tests/graph/test_agent_api_routing.py",
+"tests/publisher/test_openinference.py",
+"examples/evaluation/test_llm_judge.py",
+"tests/test_converter.py",
+"examples/evaluation/test_trajectory.py",
+"tests/evaluation/test_criteria_llm.py",
+"tests/adapters/test_message_identity.py",
+"tests/graph/test_stream_idle_timeout.py",
+"tests/storage/media/test_capabilities.py",
+"tests/graph/test_llm_end_from_message.py",
+"tests/exceptions/test_media_exceptions.py",
+"tests/adapters/test_stream_message_ids.py",
+"tests/checkpointer/test_pg_reply_order.py",
+"tests/integration/test_streaming_final.py",
+"tests/test_multimodal_sprint3.py",
+"tests/storage/media/test_provider_media.py",
+"examples/evaluation/test_user_simulator.py",
+"tests/realtime/test_live_agent_tool_scope.py",
+"tests/adapters/test_google_genai_converter.py",
+"tests/adapters/test_invalid_tool_arguments.py",
+"tests/test_multimodal_sprint1.py",
+"tests/prebuilt/test_model_registry_prebuilt.py",
+"tests/storage/media/test_sprint6_regression.py",
+"tests/utils/test_extra_message_interpolation.py",
+"tests/helpers/provider_request_rules.py",
+"tests/prebuilt/test_plan_act_reflect_requests.py",
+"tests/prebuilt/test_structured_output_agent.py",
+"tests/adapters/test_stream_errors_and_stop_reasons.py",
+"tests/adapters/test_reasoning_utils.py",
+"tests/prebuilt/test_plan_act_reflect_agent.py",
+"tests/graph/test_tool_result_fence.py",
+"tests/test_multimodal_e2e.py",
+"tests/graph/test_agent_retry_fallback.py",
+"tests/publisher/test_otel_publisher.py",
+"tests/graph/test_anthropic_provider.py",
+"tests/publisher/test_backend_dialects.py",
+"tests/state/test_summary_context_manager.py",
+"tests/graph/test_agent_tool_logging.py",
+"tests/test_model_response_converter.py",
+"tests/graph/test_run_remote_tools.py",
+"tests/graph/test_agent_internal.py",
+"tests/graph/test_anthropic_request.py",
+"tests/publisher/test_otel_trace_context.py",
+"tests/prebuilt/test_supervisor_team_agent.py",
+"tests/prebuilt/test_handoff_google_requests.py",
+"tests/utils/test_decorators.py",
+"tests/adapters/test_anthropic_thinking_replay.py",
+"tests/graph/test_stop_check_cheap.py",
+"tests/publisher/test_event_routing.py",
+"tests/store/test_memory_provenance.py",
+"tests/realtime/test_gemini_live.py",
+"tests/store/test_memory_preload_tools.py",
+"tests/prebuilt/test_structured_output_google_tools.py",
+"tests/storage/media/test_url_policy.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 105,
+"n_paths": 105,
+"test_paths": [
+"examples/evaluation/conftest.py",
+"tests/graph/test_anthropic_features.py",
+"tests/graph/test_anthropic_provider.py",
+"tests/adapters/test_anthropic_converter.py",
+"tests/graph/test_anthropic_stream_open_retry.py",
+"tests/adapters/test_anthropic_thinking_replay.py",
+"tests/graph/test_anthropic_request.py",
+"tests/utils/test_call_llm.py",
+"tests/graph/test_sdk_kwargs.py",
+"tests/adapters/test_block_order.py",
+"tests/graph/test_model_registry.py",
+"tests/graph/test_tool_result_fence.py",
+"examples/evaluation/test_llm_judge.py",
+"tests/adapters/test_message_identity.py",
+"tests/adapters/test_stream_message_ids.py",
+"tests/graph/test_llm_end_from_message.py",
+"tests/adapters/test_invalid_tool_arguments.py",
+"tests/graph/test_stream_idle_timeout.py",
+"tests/graph/test_llm_http_client.py",
+"tests/helpers/provider_request_rules.py",
+"tests/adapters/test_stream_errors_and_stop_reasons.py",
+"tests/storage/media/test_capabilities.py",
+"tests/test_base_converter.py",
+"tests/utils/test_extra_message_interpolation.py",
+"tests/graph/test_llm_resilience.py",
+"tests/graph/test_agent_internal.py",
+"tests/publisher/test_otel_span_tree.py",
+"tests/graph/test_openai_responses_default.py",
+"tests/publisher/test_otel_trace_context.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"tests/publisher/test_langsmith_publisher.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3A10xGraph%2F10xGraph+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "examples/evaluation/conftest.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_multimodal.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_openai_multimodal.py"
+},
+{
+"term": "openai",
+"path": "tests/storage/media/test_openai_media.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_openai_media.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_openai_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_openai_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_openai_responses_default.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_openai_responses_default.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_openai_responses_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_openai_responses_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/utils/test_call_llm.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/utils/test_call_llm.py"
+},
+{
+"term": "openai",
+"path": "tests/store/test_embeddings.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/store/test_embeddings.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_sdk_kwargs.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_sdk_kwargs.py"
+},
+{
+"term": "openai",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/test_multimodal_sprint6.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_multimodal_sprint6.py"
+},
+{
+"term": "openai",
+"path": "tests/store/test_group3_store.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/store/test_group3_store.py"
+},
+{
+"term": "openai",
+"path": "tests/test_base_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_base_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_block_order.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_block_order.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_llm_resilience.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_resilience.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_react_agent.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_react_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_model_registry.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_model_registry.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_circuit_breaker.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_circuit_breaker.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_llm_http_client.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_http_client.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_streaming.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/integration/test_streaming.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_otel_semconv.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_otel_semconv.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_agent_api_routing.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_agent_api_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_openinference.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_openinference.py"
+},
+{
+"term": "openai",
+"path": "examples/evaluation/test_llm_judge.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/test_llm_judge.py"
+},
+{
+"term": "openai",
+"path": "tests/test_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_converter.py"
+},
+{
+"term": "openai",
+"path": "examples/evaluation/test_trajectory.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/test_trajectory.py"
+},
+{
+"term": "openai",
+"path": "tests/evaluation/test_criteria_llm.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/evaluation/test_criteria_llm.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_message_identity.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_message_identity.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_stream_idle_timeout.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_stream_idle_timeout.py"
+},
+{
+"term": "openai",
+"path": "tests/storage/media/test_capabilities.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_capabilities.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_llm_end_from_message.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_end_from_message.py"
+},
+{
+"term": "openai",
+"path": "tests/exceptions/test_media_exceptions.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/exceptions/test_media_exceptions.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_stream_message_ids.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_stream_message_ids.py"
+},
+{
+"term": "openai",
+"path": "tests/checkpointer/test_pg_reply_order.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/checkpointer/test_pg_reply_order.py"
+},
+{
+"term": "openai",
+"path": "tests/integration/test_streaming_final.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/integration/test_streaming_final.py"
+},
+{
+"term": "openai",
+"path": "tests/test_multimodal_sprint3.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_multimodal_sprint3.py"
+},
+{
+"term": "openai",
+"path": "tests/storage/media/test_provider_media.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_provider_media.py"
+},
+{
+"term": "openai",
+"path": "examples/evaluation/test_user_simulator.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/test_user_simulator.py"
+},
+{
+"term": "openai",
+"path": "tests/realtime/test_live_agent_tool_scope.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/realtime/test_live_agent_tool_scope.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_google_genai_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_google_genai_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_invalid_tool_arguments.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_invalid_tool_arguments.py"
+},
+{
+"term": "openai",
+"path": "tests/test_multimodal_sprint1.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_multimodal_sprint1.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_model_registry_prebuilt.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_model_registry_prebuilt.py"
+},
+{
+"term": "openai",
+"path": "tests/storage/media/test_sprint6_regression.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_sprint6_regression.py"
+},
+{
+"term": "openai",
+"path": "tests/utils/test_extra_message_interpolation.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/utils/test_extra_message_interpolation.py"
+},
+{
+"term": "openai",
+"path": "tests/helpers/provider_request_rules.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/helpers/provider_request_rules.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_plan_act_reflect_requests.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_plan_act_reflect_requests.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_structured_output_agent.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_structured_output_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_stream_errors_and_stop_reasons.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_stream_errors_and_stop_reasons.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_reasoning_utils.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_reasoning_utils.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_plan_act_reflect_agent.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_plan_act_reflect_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_tool_result_fence.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_tool_result_fence.py"
+},
+{
+"term": "openai",
+"path": "tests/test_multimodal_e2e.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_multimodal_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_agent_retry_fallback.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_agent_retry_fallback.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_otel_publisher.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_otel_publisher.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_anthropic_provider.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_backend_dialects.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_backend_dialects.py"
+},
+{
+"term": "openai",
+"path": "tests/state/test_summary_context_manager.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/state/test_summary_context_manager.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_agent_tool_logging.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_agent_tool_logging.py"
+},
+{
+"term": "openai",
+"path": "tests/test_model_response_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_model_response_converter.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_run_remote_tools.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_run_remote_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_agent_internal.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_agent_internal.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_anthropic_request.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_request.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_otel_trace_context.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_otel_trace_context.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_supervisor_team_agent.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_supervisor_team_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_handoff_google_requests.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_handoff_google_requests.py"
+},
+{
+"term": "openai",
+"path": "tests/utils/test_decorators.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/utils/test_decorators.py"
+},
+{
+"term": "openai",
+"path": "tests/adapters/test_anthropic_thinking_replay.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_anthropic_thinking_replay.py"
+},
+{
+"term": "openai",
+"path": "tests/graph/test_stop_check_cheap.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_stop_check_cheap.py"
+},
+{
+"term": "openai",
+"path": "tests/publisher/test_event_routing.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_event_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/store/test_memory_provenance.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/store/test_memory_provenance.py"
+},
+{
+"term": "openai",
+"path": "tests/realtime/test_gemini_live.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/realtime/test_gemini_live.py"
+},
+{
+"term": "openai",
+"path": "tests/store/test_memory_preload_tools.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/store/test_memory_preload_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/prebuilt/test_structured_output_google_tools.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/prebuilt/test_structured_output_google_tools.py"
+},
+{
+"term": "openai",
+"path": "tests/storage/media/test_url_policy.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_url_policy.py"
+},
+{
+"term": "anthropic",
+"path": "examples/evaluation/conftest.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_anthropic_features.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_features.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_anthropic_provider.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_anthropic_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_anthropic_converter.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_anthropic_stream_open_retry.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_stream_open_retry.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_anthropic_thinking_replay.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_anthropic_thinking_replay.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_anthropic_request.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_anthropic_request.py"
+},
+{
+"term": "anthropic",
+"path": "tests/utils/test_call_llm.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/utils/test_call_llm.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_sdk_kwargs.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_sdk_kwargs.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_block_order.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_block_order.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_model_registry.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_model_registry.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_tool_result_fence.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_tool_result_fence.py"
+},
+{
+"term": "anthropic",
+"path": "examples/evaluation/test_llm_judge.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/examples/evaluation/test_llm_judge.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_message_identity.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_message_identity.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_stream_message_ids.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_stream_message_ids.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_llm_end_from_message.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_end_from_message.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_invalid_tool_arguments.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_invalid_tool_arguments.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_stream_idle_timeout.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_stream_idle_timeout.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_llm_http_client.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_http_client.py"
+},
+{
+"term": "anthropic",
+"path": "tests/helpers/provider_request_rules.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/helpers/provider_request_rules.py"
+},
+{
+"term": "anthropic",
+"path": "tests/adapters/test_stream_errors_and_stop_reasons.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/adapters/test_stream_errors_and_stop_reasons.py"
+},
+{
+"term": "anthropic",
+"path": "tests/storage/media/test_capabilities.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/storage/media/test_capabilities.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_base_converter.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/test_base_converter.py"
+},
+{
+"term": "anthropic",
+"path": "tests/utils/test_extra_message_interpolation.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/utils/test_extra_message_interpolation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_llm_resilience.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_llm_resilience.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_agent_internal.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_agent_internal.py"
+},
+{
+"term": "anthropic",
+"path": "tests/publisher/test_otel_span_tree.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_otel_span_tree.py"
+},
+{
+"term": "anthropic",
+"path": "tests/graph/test_openai_responses_default.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/graph/test_openai_responses_default.py"
+},
+{
+"term": "anthropic",
+"path": "tests/publisher/test_otel_trace_context.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_otel_trace_context.py"
+},
+{
+"term": "langchain",
+"path": "tests/publisher/test_langsmith_publisher.py",
+"url": "https://raw.githubusercontent.com/10xGraph/10xGraph/88e2e5f582ece970eca92d07cb5d2ee3ddbabf93/tests/publisher/test_langsmith_publisher.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:38:46Z"
+}

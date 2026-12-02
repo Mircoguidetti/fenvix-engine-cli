@@ -1,0 +1,1419 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 260,
+"n_paths": 260,
+"test_paths": [
+"tests/test_openai_provider.py",
+"tests/llm/test_openai_error_facts.py",
+"tests/llm/test_crtl_openai_streaming.py",
+"tests/llm/test_gemini_openai_system_messages.py",
+"tests/llm/providers/test_openai_dialect_tool_name_sanitization.py",
+"tests/llm/test_openai_request_compat_characterization.py",
+"tests/brain/fixtures/model_matrix/openai/basic_act_decision.json",
+"tests/brain/fixtures/model_matrix/openai/json_body_decision.json",
+"tests/brain/fixtures/model_matrix/openai/empty_search_query_args.json",
+"tests/brain/fixtures/model_matrix/openai/ambiguous_weather_canary.json",
+"tests/brain/fixtures/model_matrix/openai/invalid_submit_output_args.json",
+"tests/brain/fixtures/model_matrix/openai/simple_tool_closure_payload.json",
+"tests/base/test_env.py",
+"tests/test_api_turns.py",
+"tests/test_redaction.py",
+"tests/test_config_diff.py",
+"tests/secret/test_secret.py",
+"tests/skill/test_export.py",
+"tests/llm/test_image_input.py",
+"tests/context/test_renderers.py",
+"tests/test_api_degraded_mode.py",
+"tests/test_onboarding_service.py",
+"tests/brain/test_model_matrix.py",
+"tests/llm/test_config_cost_hint.py",
+"tests/skill/test_bundle_metadata.py",
+"tests/test_openrouter_provider.py",
+"tests/llm/test_http_payload_tracing.py",
+"tests/test_ecc202_provider_env_owner.py",
+"tests/llm/test_provider_tool_calling.py",
+"tests/brain/reasoning/test_resolution.py",
+"tests/llm/test_provider_setup_catalog.py",
+"tests/api/test_explicit_agent_session.py",
+"tests/llm/test_providers_ir_regression.py",
+"tests/test_config_diff_cli.py",
+"tests/tools/search_serper/test_provider.py",
+"tests/llm/test_minimax_transcript_retry.py",
+"tests/llm/test_provider_lane_diagnostics.py",
+"tests/llm/test_provider_identity_phase_a.py",
+"tests/base/config/test_reasoning_boundary.py",
+"tests/config/test_agent_profile_selection.py",
+"tests/skill/test_agent_skills_conformance.py",
+"tests/tools/search_tinyfish/test_provider.py",
+"tests/brain/test_budget_continuation.py",
+"tests/test_llm_bridge_normalization.py",
+"tests/llm/test_providers_no_direct_urlopen.py",
+"tests/skill/test_skill_content_fingerprint.py",
+"tests/brain/test_structured_phase_payloads.py",
+"tests/tools/search_firecrawl/test_provider.py",
+"tests/llm/test_provider_adapter_conformance.py",
+"tests/api/test_image_turns.py",
+"tests/test_provider_registry.py",
+"tests/e2e/cli/focus/test_live_model_selection.py",
+"tests/memory/runtime/test_consolidation_merge.py",
+"tests/test_tool_calling.py",
+"tests/e2e/cli/focus/harness/test_probe_command.py",
+"tests/cli/interactive/terminal/test_fvi_footer.py",
+"tests/cli/status/test_status_readiness_command.py",
+"tests/brain/test_model_matrix_characterization.py",
+"tests/cli/interactive/terminal/test_fia_status.py",
+"tests/test_crdh_regression.py",
+"tests/e2e/test_run_chat_permutations_e2e.py",
+"tests/brain/test_model_capability_profile_retry.py",
+"tests/cli/interactive/terminal/test_status_line.py",
+"tests/e2e/test_live_cortensor_portal_acceptance.py",
+"tests/brain/reasoning/test_effort_route_support.py",
+"tests/cli/interactive/terminal/test_fvi_greeter.py",
+"tests/api/test_runtime_error_run_state.py",
+"tests/test_tool_selection_provider_compat.py",
+"tests/llm/providers/behavior/test_pbpgh_baseline.py",
+"tests/brain/modes/test_mode_thinking_integration.py",
+"tests/base/config/test_persistence_serialization.py",
+"tests/test_debug.py",
+"tests/telemetry/test_telemetry.py",
+"tests/e2e/cli/focus/test_memory_campaign_preflight.py",
+"tests/cli/presentation/test_tokens.py",
+"tests/cli/interactive/terminal/test_streaming_visuals.py",
+"tests/test_doctor_command.py",
+"tests/skill/test_cli.py",
+"tests/llm/providers/behavior/test_resolver.py",
+"tests/test_api_health.py",
+"tests/cli/test_status_tokens_command.py",
+"tests/brain/test_skill_full_lifecycle_e2e.py",
+"tests/cli/interactive/terminal/test_single_indicator_rule.py",
+"tests/cli/interactive/terminal/test_fvp_status_line_color.py",
+"tests/brain/reasoning/test_interfaces_contract.py",
+"tests/test_tool_call_normalizer.py",
+"tests/llm/test_tool_transcript_continuity_characterization.py",
+"tests/brain/test_model_capability_profile_unit.py",
+"tests/cli/test_run_session_delivery_process.py",
+"tests/services/agent/test_runtime_client_structured_tool_choice.py",
+"tests/llm/providers/behavior/test_pbpgh_02_profile_full_selector.py",
+"tests/cli/interactive/terminal/test_fpc_model_switch.py",
+"tests/brain/test_retry.py",
+"tests/api/test_text_answer_freshness.py",
+"tests/llm/providers/behavior/test_pbpgh_05_bounded_extension_proof.py",
+"tests/api/test_closure_steering.py",
+"tests/llm/test_openrouter_full_chain.py",
+"tests/services/bootstrap/test_provider_setup.py",
+"tests/cli/presentation/test_session_timeline_actual.py",
+"tests/e2e/test_live_skill_cli_smoke.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 97,
+"n_paths": 97,
+"test_paths": [
+"tests/test_anthropic_provider.py",
+"tests/skill/fixtures/external_catalog/anthropic/claude-api/SKILL.md",
+"tests/context/test_renderers.py",
+"tests/test_onboarding_service.py",
+"tests/cli/test_profile_selection.py",
+"tests/test_provider_factory.py",
+"tests/config/test_model_connections.py",
+"tests/llm/test_provider_setup_catalog.py",
+"tests/skill/fixtures/external_catalog/PROVENANCE.md",
+"tests/config/test_agent_profile_selection.py",
+"tests/llm/test_provider_response_thinking.py",
+"tests/llm/test_provider_adapters_contract.py",
+"tests/llm/test_providers_no_direct_urlopen.py",
+"tests/llm/test_provider_adapter_conformance.py",
+"tests/skill/test_external_catalog_selection.py",
+"tests/test_provider_registry.py",
+"tests/llm/test_crtl_prompt_cache_observability.py",
+"tests/tool/authoring/test_static_inspector.py",
+"tests/telemetry/test_gen_ai_semantic_conventions.py",
+"tests/base/test_env.py",
+"tests/api/test_turn_api_runtime_facade.py",
+"tests/cli/interactive/terminal/test_fpc_model_switch.py",
+"tests/llm/providers/behavior/test_resolver.py",
+"tests/brain/test_model_matrix.py",
+"tests/context/test_c21_precision_pipeline.py",
+"tests/test_config_command.py",
+"tests/llm/test_providers_ir_regression.py",
+"tests/cli/status/test_tool_calls.py",
+"tests/api/test_agent.py",
+"tests/brain/test_skill_full_lifecycle_e2e.py",
+"tests/llm/test_openrouter_full_chain.py",
+"tests/telemetry/test_model_call_observability.py",
+"tests/config/test_capability_layering_runtime.py",
+"tests/api/test_handoff.py",
+"tests/services/bootstrap/test_provider_setup.py",
+"tests/api/test_provider_failure.py",
+"tests/test_tool_calling.py",
+"tests/llm/test_providers_http.py",
+"tests/config/test_skill_e2e_configs.py",
+"tests/llm/test_orchestration.py",
+"tests/e2e/test_live_skill_dense_catalog_matrix.py",
+"tests/telemetry/test_otel_export.py",
+"tests/cli/presentation/test_fpc_custom_commands.py",
+"tests/llm/test_tool_transcript_continuity_characterization.py",
+"tests/services/stats/test_service.py",
+"tests/cli/interactive/terminal/test_fpc_compact.py",
+"tests/e2e/runners/run_chat_permutations_e2e.py",
+"tests/llm/providers/behavior/test_pbpgh_baseline.py",
+"tests/context/test_service_behavior.py",
+"tests/e2e/test_live_tool_profile_matrix.py",
+"tests/llm/providers/behavior/test_pbpgh_03_parser_registry_genericization.py",
+"tests/e2e/cli/focus/test_live_skill_catalog.py",
+"tests/llm/test_gemini_openai_system_messages.py",
+"tests/modules/brain/loop/tools/test_tool_message_truncation.py",
+"tests/cli/interactive/test_openminion_runtime.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aopenminion%2Fopenminion+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_openai_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_openai_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_openai_error_facts.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_openai_error_facts.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_crtl_openai_streaming.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_crtl_openai_streaming.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_gemini_openai_system_messages.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_gemini_openai_system_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/test_openai_dialect_tool_name_sanitization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/test_openai_dialect_tool_name_sanitization.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_openai_request_compat_characterization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_openai_request_compat_characterization.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/basic_act_decision.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/basic_act_decision.json"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/json_body_decision.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/json_body_decision.json"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/empty_search_query_args.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/empty_search_query_args.json"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/ambiguous_weather_canary.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/ambiguous_weather_canary.json"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/invalid_submit_output_args.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/invalid_submit_output_args.json"
+},
+{
+"term": "openai",
+"path": "tests/brain/fixtures/model_matrix/openai/simple_tool_closure_payload.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/fixtures/model_matrix/openai/simple_tool_closure_payload.json"
+},
+{
+"term": "openai",
+"path": "tests/base/test_env.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/base/test_env.py"
+},
+{
+"term": "openai",
+"path": "tests/test_api_turns.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_api_turns.py"
+},
+{
+"term": "openai",
+"path": "tests/test_redaction.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_redaction.py"
+},
+{
+"term": "openai",
+"path": "tests/test_config_diff.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_config_diff.py"
+},
+{
+"term": "openai",
+"path": "tests/secret/test_secret.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/secret/test_secret.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_export.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_export.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_image_input.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_image_input.py"
+},
+{
+"term": "openai",
+"path": "tests/context/test_renderers.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_renderers.py"
+},
+{
+"term": "openai",
+"path": "tests/test_api_degraded_mode.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_api_degraded_mode.py"
+},
+{
+"term": "openai",
+"path": "tests/test_onboarding_service.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_onboarding_service.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_model_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_model_matrix.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_config_cost_hint.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_config_cost_hint.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_bundle_metadata.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_bundle_metadata.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openrouter_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_openrouter_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_http_payload_tracing.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_http_payload_tracing.py"
+},
+{
+"term": "openai",
+"path": "tests/test_ecc202_provider_env_owner.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_ecc202_provider_env_owner.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_tool_calling.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_tool_calling.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/reasoning/test_resolution.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/reasoning/test_resolution.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_setup_catalog.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_setup_catalog.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_explicit_agent_session.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_explicit_agent_session.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_providers_ir_regression.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_ir_regression.py"
+},
+{
+"term": "openai",
+"path": "tests/test_config_diff_cli.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_config_diff_cli.py"
+},
+{
+"term": "openai",
+"path": "tests/tools/search_serper/test_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/tools/search_serper/test_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_minimax_transcript_retry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_minimax_transcript_retry.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_lane_diagnostics.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_lane_diagnostics.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_identity_phase_a.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_identity_phase_a.py"
+},
+{
+"term": "openai",
+"path": "tests/base/config/test_reasoning_boundary.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/base/config/test_reasoning_boundary.py"
+},
+{
+"term": "openai",
+"path": "tests/config/test_agent_profile_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_agent_profile_selection.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_agent_skills_conformance.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_agent_skills_conformance.py"
+},
+{
+"term": "openai",
+"path": "tests/tools/search_tinyfish/test_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/tools/search_tinyfish/test_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_budget_continuation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_budget_continuation.py"
+},
+{
+"term": "openai",
+"path": "tests/test_llm_bridge_normalization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_llm_bridge_normalization.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_providers_no_direct_urlopen.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_no_direct_urlopen.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_skill_content_fingerprint.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_skill_content_fingerprint.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_structured_phase_payloads.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_structured_phase_payloads.py"
+},
+{
+"term": "openai",
+"path": "tests/tools/search_firecrawl/test_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/tools/search_firecrawl/test_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_adapter_conformance.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_adapter_conformance.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_image_turns.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_image_turns.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_registry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_registry.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_live_model_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_live_model_selection.py"
+},
+{
+"term": "openai",
+"path": "tests/memory/runtime/test_consolidation_merge.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/memory/runtime/test_consolidation_merge.py"
+},
+{
+"term": "openai",
+"path": "tests/test_tool_calling.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_tool_calling.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/harness/test_probe_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/harness/test_probe_command.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fvi_footer.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fvi_footer.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/status/test_status_readiness_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/status/test_status_readiness_command.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_model_matrix_characterization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_model_matrix_characterization.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fia_status.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fia_status.py"
+},
+{
+"term": "openai",
+"path": "tests/test_crdh_regression.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_crdh_regression.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_run_chat_permutations_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_run_chat_permutations_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_model_capability_profile_retry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_model_capability_profile_retry.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_status_line.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_status_line.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_live_cortensor_portal_acceptance.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_cortensor_portal_acceptance.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/reasoning/test_effort_route_support.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/reasoning/test_effort_route_support.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fvi_greeter.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fvi_greeter.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_runtime_error_run_state.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_runtime_error_run_state.py"
+},
+{
+"term": "openai",
+"path": "tests/test_tool_selection_provider_compat.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_tool_selection_provider_compat.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_pbpgh_baseline.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_baseline.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/modes/test_mode_thinking_integration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/modes/test_mode_thinking_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/base/config/test_persistence_serialization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/base/config/test_persistence_serialization.py"
+},
+{
+"term": "openai",
+"path": "tests/test_debug.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_debug.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/test_telemetry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_telemetry.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_memory_campaign_preflight.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_memory_campaign_preflight.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/presentation/test_tokens.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/presentation/test_tokens.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_streaming_visuals.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_streaming_visuals.py"
+},
+{
+"term": "openai",
+"path": "tests/test_doctor_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_doctor_command.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_cli.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_cli.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_resolver.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_resolver.py"
+},
+{
+"term": "openai",
+"path": "tests/test_api_health.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_api_health.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/test_status_tokens_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/test_status_tokens_command.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_skill_full_lifecycle_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_skill_full_lifecycle_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_single_indicator_rule.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_single_indicator_rule.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fvp_status_line_color.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fvp_status_line_color.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/reasoning/test_interfaces_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/reasoning/test_interfaces_contract.py"
+},
+{
+"term": "openai",
+"path": "tests/test_tool_call_normalizer.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_tool_call_normalizer.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_tool_transcript_continuity_characterization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_tool_transcript_continuity_characterization.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_model_capability_profile_unit.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_model_capability_profile_unit.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/test_run_session_delivery_process.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/test_run_session_delivery_process.py"
+},
+{
+"term": "openai",
+"path": "tests/services/agent/test_runtime_client_structured_tool_choice.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/agent/test_runtime_client_structured_tool_choice.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_pbpgh_02_profile_full_selector.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_02_profile_full_selector.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fpc_model_switch.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fpc_model_switch.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_retry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_retry.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_text_answer_freshness.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_text_answer_freshness.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_pbpgh_05_bounded_extension_proof.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_05_bounded_extension_proof.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_closure_steering.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_closure_steering.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_openrouter_full_chain.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_openrouter_full_chain.py"
+},
+{
+"term": "openai",
+"path": "tests/services/bootstrap/test_provider_setup.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/bootstrap/test_provider_setup.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/presentation/test_session_timeline_actual.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/presentation/test_session_timeline_actual.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_live_skill_cli_smoke.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_skill_cli_smoke.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_live_skill_model_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_skill_model_matrix.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_context.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_context.py"
+},
+{
+"term": "openai",
+"path": "tests/test_gateway_compatibility.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_gateway_compatibility.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/project_worker/harness/test_certification.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/project_worker/harness/test_certification.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/test_trace_owner_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_trace_owner_contract.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/test_skill_cli_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/test_skill_cli_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/scripts/test_focus_regression_workflows.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/scripts/test_focus_regression_workflows.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_response_thinking.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_response_thinking.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_external_format.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_external_format.py"
+},
+{
+"term": "openai",
+"path": "tests/session/test_session_integration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/session/test_session_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_normalize_payload_plan_resilience.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_normalize_payload_plan_resilience.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_neutral_chat_behavior.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_neutral_chat_behavior.py"
+},
+{
+"term": "openai",
+"path": "tests/memory/runtime/tmc_closeout_smoke.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/memory/runtime/tmc_closeout_smoke.py"
+},
+{
+"term": "openai",
+"path": "tests/config/test_capability_layering_runtime.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_capability_layering_runtime.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/test_openminion_runtime.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/test_openminion_runtime.py"
+},
+{
+"term": "openai",
+"path": "tests/services/agent/test_memory_consolidation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/agent/test_memory_consolidation.py"
+},
+{
+"term": "openai",
+"path": "tests/runtime/test_agent_explicit_thread.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/runtime/test_agent_explicit_thread.py"
+},
+{
+"term": "openai",
+"path": "tests/context/test_service_behavior.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_service_behavior.py"
+},
+{
+"term": "openai",
+"path": "tests/memory/runtime/test_consolidation_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/memory/runtime/test_consolidation_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_focus_input_queue.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_focus_input_queue.py"
+},
+{
+"term": "openai",
+"path": "tests/reliability/test_reliability_properties.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/reliability/test_reliability_properties.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/runners/run_commerce_focus_minimax.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/runners/run_commerce_focus_minimax.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fle_dispatch_routing.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fle_dispatch_routing.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/fixtures/token_usage/openminion_token_usage_v1.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/fixtures/token_usage/openminion_token_usage_v1.json"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_factory.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_factory.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_provider_overrides.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_provider_overrides.py"
+},
+{
+"term": "openai",
+"path": "tests/config/test_model_connections.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_model_connections.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/fixtures/external_catalog/PROVENANCE.md",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/fixtures/external_catalog/PROVENANCE.md"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_runner_summary.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_runner_summary.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_provider_adapters_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_adapters_contract.py"
+},
+{
+"term": "openai",
+"path": "tests/skill/test_external_catalog_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_external_catalog_selection.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_live_tool_profile_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_tool_profile_matrix.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_crtl_prompt_cache_observability.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_crtl_prompt_cache_observability.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_turn_deadline.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_turn_deadline.py"
+},
+{
+"term": "openai",
+"path": "tests/test_config_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_config_command.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/test_token_usage.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_token_usage.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_provider_failure.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_provider_failure.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fpc_init.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fpc_init.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_onboarding.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_onboarding.py"
+},
+{
+"term": "openai",
+"path": "tests/services/agent/test_thinking_route_support_integration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/agent/test_thinking_route_support_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_model_connection_setup.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_model_connection_setup.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_freshness_continuation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_freshness_continuation.py"
+},
+{
+"term": "openai",
+"path": "tests/context/test_c21_precision_pipeline.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_c21_precision_pipeline.py"
+},
+{
+"term": "openai",
+"path": "tests/test_status_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_status_command.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_tool_controls.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_tool_controls.py"
+},
+{
+"term": "openai",
+"path": "tests/context/test_segment_bucket_order.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_segment_bucket_order.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_neutral_chat_integration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_neutral_chat_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_response_normalization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_response_normalization.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/test_content_policy.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_content_policy.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_turn_api_runtime_facade.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_turn_api_runtime_facade.py"
+},
+{
+"term": "openai",
+"path": "tests/test_tool_calling_minimax.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_tool_calling_minimax.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/harness/test_provider_session_resilience.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/harness/test_provider_session_resilience.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_adapters.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_adapters.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_pbpgh_04_request_compat_profile_driven.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_04_request_compat_profile_driven.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/test_providers_http.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_http.py"
+},
+{
+"term": "openai",
+"path": "tests/llm/providers/behavior/test_pbpgh_03_parser_registry_genericization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_03_parser_registry_genericization.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_sequential_orchestration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_sequential_orchestration.py"
+},
+{
+"term": "openai",
+"path": "tests/memory/test_memctl_consolidate.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/memory/test_memctl_consolidate.py"
+},
+{
+"term": "openai",
+"path": "tests/api/test_durable_approvals.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_durable_approvals.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_cli_chat_probe_runner.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_cli_chat_probe_runner.py"
+},
+{
+"term": "openai",
+"path": "tests/runtime/test_turn_capture_authorization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/runtime/test_turn_capture_authorization.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_live_skill_dense_catalog_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_skill_dense_catalog_matrix.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/runners/run_chat_permutations_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/runners/run_chat_permutations_e2e.py"
+},
+{
+"term": "openai",
+"path": "tests/test_brain_bridge_parity.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_brain_bridge_parity.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/test_otel_export.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_otel_export.py"
+},
+{
+"term": "openai",
+"path": "tests/runtime/test_whole_turn_usage.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/runtime/test_whole_turn_usage.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fpc_compact.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fpc_compact.py"
+},
+{
+"term": "openai",
+"path": "tests/tools/test_agent_delegation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/tools/test_agent_delegation.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_memory_observation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_memory_observation.py"
+},
+{
+"term": "openai",
+"path": "tests/modules/brain/loop/tools/test_tool_message_truncation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/modules/brain/loop/tools/test_tool_message_truncation.py"
+},
+{
+"term": "openai",
+"path": "tests/brain/test_runner_decision.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_runner_decision.py"
+},
+{
+"term": "openai",
+"path": "tests/services/security/test_security_validate.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/security/test_security_validate.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_tool_transcript_continuity.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_tool_transcript_continuity.py"
+},
+{
+"term": "openai",
+"path": "tests/services/brain/test_post_execution.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/brain/test_post_execution.py"
+},
+{
+"term": "openai",
+"path": "tests/cli/presentation/test_slash_commands_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/presentation/test_slash_commands_contract.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_security_harnesses.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_security_harnesses.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/cli/focus/test_harness_assertions.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_harness_assertions.py"
+},
+{
+"term": "openai",
+"path": "tests/services/test_runtime_ingress_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/test_runtime_ingress_contract.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/test_blockchain_autonomous_evidence.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_blockchain_autonomous_evidence.py"
+},
+{
+"term": "openai",
+"path": "tests/e2e/fixtures/focus/minimax-baseline.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/fixtures/focus/minimax-baseline.json"
+},
+{
+"term": "openai",
+"path": "tests/cli/interactive/terminal/test_fia_slash_catalog.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fia_slash_catalog.py"
+},
+{
+"term": "openai",
+"path": "tests/services/agent/execution/required/test_completion.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/agent/execution/required/test_completion.py"
+},
+{
+"term": "openai",
+"path": "tests/telemetry/fixtures/token_usage/openminion_token_usage_rollup_v1.json",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/fixtures/token_usage/openminion_token_usage_rollup_v1.json"
+},
+{
+"term": "anthropic",
+"path": "tests/test_anthropic_provider.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_anthropic_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/skill/fixtures/external_catalog/anthropic/claude-api/SKILL.md",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/fixtures/external_catalog/anthropic/claude-api/SKILL.md"
+},
+{
+"term": "anthropic",
+"path": "tests/context/test_renderers.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_renderers.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_onboarding_service.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_onboarding_service.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/test_profile_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/test_profile_selection.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_provider_factory.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_factory.py"
+},
+{
+"term": "anthropic",
+"path": "tests/config/test_model_connections.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_model_connections.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_provider_setup_catalog.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_setup_catalog.py"
+},
+{
+"term": "anthropic",
+"path": "tests/skill/fixtures/external_catalog/PROVENANCE.md",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/fixtures/external_catalog/PROVENANCE.md"
+},
+{
+"term": "anthropic",
+"path": "tests/config/test_agent_profile_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_agent_profile_selection.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_provider_response_thinking.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_response_thinking.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_provider_adapters_contract.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_adapters_contract.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_providers_no_direct_urlopen.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_no_direct_urlopen.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_provider_adapter_conformance.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_provider_adapter_conformance.py"
+},
+{
+"term": "anthropic",
+"path": "tests/skill/test_external_catalog_selection.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/skill/test_external_catalog_selection.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_provider_registry.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_provider_registry.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_crtl_prompt_cache_observability.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_crtl_prompt_cache_observability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/tool/authoring/test_static_inspector.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/tool/authoring/test_static_inspector.py"
+},
+{
+"term": "anthropic",
+"path": "tests/telemetry/test_gen_ai_semantic_conventions.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_gen_ai_semantic_conventions.py"
+},
+{
+"term": "anthropic",
+"path": "tests/base/test_env.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/base/test_env.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_turn_api_runtime_facade.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_turn_api_runtime_facade.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/interactive/terminal/test_fpc_model_switch.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fpc_model_switch.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/providers/behavior/test_resolver.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_resolver.py"
+},
+{
+"term": "anthropic",
+"path": "tests/brain/test_model_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_model_matrix.py"
+},
+{
+"term": "anthropic",
+"path": "tests/context/test_c21_precision_pipeline.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_c21_precision_pipeline.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_config_command.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_config_command.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_providers_ir_regression.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_ir_regression.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/status/test_tool_calls.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/status/test_tool_calls.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_agent.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/brain/test_skill_full_lifecycle_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/brain/test_skill_full_lifecycle_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_openrouter_full_chain.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_openrouter_full_chain.py"
+},
+{
+"term": "anthropic",
+"path": "tests/telemetry/test_model_call_observability.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_model_call_observability.py"
+},
+{
+"term": "anthropic",
+"path": "tests/config/test_capability_layering_runtime.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_capability_layering_runtime.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_handoff.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_handoff.py"
+},
+{
+"term": "anthropic",
+"path": "tests/services/bootstrap/test_provider_setup.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/bootstrap/test_provider_setup.py"
+},
+{
+"term": "anthropic",
+"path": "tests/api/test_provider_failure.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/api/test_provider_failure.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_tool_calling.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/test_tool_calling.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_providers_http.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_providers_http.py"
+},
+{
+"term": "anthropic",
+"path": "tests/config/test_skill_e2e_configs.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/config/test_skill_e2e_configs.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_orchestration.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_orchestration.py"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/test_live_skill_dense_catalog_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_skill_dense_catalog_matrix.py"
+},
+{
+"term": "anthropic",
+"path": "tests/telemetry/test_otel_export.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/telemetry/test_otel_export.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/presentation/test_fpc_custom_commands.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/presentation/test_fpc_custom_commands.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_tool_transcript_continuity_characterization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_tool_transcript_continuity_characterization.py"
+},
+{
+"term": "anthropic",
+"path": "tests/services/stats/test_service.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/services/stats/test_service.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/interactive/terminal/test_fpc_compact.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/terminal/test_fpc_compact.py"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/runners/run_chat_permutations_e2e.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/runners/run_chat_permutations_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/providers/behavior/test_pbpgh_baseline.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_baseline.py"
+},
+{
+"term": "anthropic",
+"path": "tests/context/test_service_behavior.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/context/test_service_behavior.py"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/test_live_tool_profile_matrix.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/test_live_tool_profile_matrix.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/providers/behavior/test_pbpgh_03_parser_registry_genericization.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/providers/behavior/test_pbpgh_03_parser_registry_genericization.py"
+},
+{
+"term": "anthropic",
+"path": "tests/e2e/cli/focus/test_live_skill_catalog.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/e2e/cli/focus/test_live_skill_catalog.py"
+},
+{
+"term": "anthropic",
+"path": "tests/llm/test_gemini_openai_system_messages.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/llm/test_gemini_openai_system_messages.py"
+},
+{
+"term": "anthropic",
+"path": "tests/modules/brain/loop/tools/test_tool_message_truncation.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/modules/brain/loop/tools/test_tool_message_truncation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/cli/interactive/test_openminion_runtime.py",
+"url": "https://raw.githubusercontent.com/openminion/openminion/9204d66af6f897fa2d4c8d1a5d5b2ee353517775/tests/cli/interactive/test_openminion_runtime.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:11:47Z"
+}

@@ -1,0 +1,728 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+filename%3Aci.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 183,
+"n_paths": 183,
+"test_paths": [
+"apps/backend/src/routes/v1/openai.test.ts",
+"apps/backend/src/routes/v1/openai-upstream.test.ts",
+"apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts",
+"apps/backend/src/routes/v1/workspace-chat-openai.bedrock.integration.test.ts",
+"apps/backend/src/routes/v1/workspace-chat-openai.attribution.integration.test.ts",
+"apps/backend/src/routes/v1/workspace-chat-openai.ingest.integration.test.ts",
+"apps/backend/src/retrieval/services/providers/openAILikeModelProvider.test.ts",
+"packages/aws-cdk/src/env-contract.test.ts",
+"packages/aws-cdk/src/model-provider.test.ts",
+"packages/aws-cdk/src/ui-backend-route.test.ts",
+"packages/aws-cdk/src/deployment-needs.test.ts",
+"apps/backend/src/retrieval/jev/client.test.ts",
+"apps/backend/src/mcp/correlation.test.ts",
+"apps/backend/src/observability/llm-spans.test.ts",
+"apps/backend/src/routes/v1/bedrockOpenAiProxy.embedding.test.ts",
+"ops/observability/cost-telemetry/src/rows.test.ts",
+"apps/backend/src/config/deploy-env.contract.test.ts",
+"packages/visual-review/src/adapters/openrouter.test.ts",
+"packages/aws-cdk/src/load-balancer-idle-timeout.test.ts",
+"apps/backend/src/retrieval/services/planeModels.test.ts",
+"apps/backend/src/knowledge-plane/model-settings.test.ts",
+"apps/backend/src/test/native-chat-fixture.ts",
+"apps/backend/src/observability/evlog-span-exporter.test.ts",
+"apps/backend/src/retrieval/services/parseModelSpec.test.ts",
+"apps/codesearch/src/domain/indexing/indexerChildEnv.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-latency.test.ts",
+"packages/aws-cdk/src/otel-env.test.ts",
+"apps/backend/src/retrieval/services/modelProvider.host.test.ts",
+"apps/backend/src/retrieval/services/openRouterProvider.test.ts",
+"packages/aws-cdk/src/size-profiles.test.ts",
+"apps/backend/src/domain/workspaces/folder-list.contract.test.ts",
+"ops/observability/cost-telemetry/src/providers/openrouter.test.ts",
+"packages/aws-cdk/src/upgrade-safety.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-probe.test.ts",
+"packages/aws-cdk/src/efs-mount.test.ts",
+"apps/backend/src/routes/v1/model-proxy-file-parts.integration.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-model-proxy.test.ts",
+"apps/backend/src/domain/workspaces/ingest-sandbox-egress.test.ts",
+"apps/backend/src/retrieval/services/planeModels.bedrock-converse.test.ts",
+"apps/backend/src/domain/ingestion/ingest-shard-sandbox.integration.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-run-capabilities.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"apps/backend/src/services/slack/mention-agent.test.ts",
+"packages/aws-cdk/src/secrets-construct.test.ts",
+"apps/backend/src/observability/otel.test.ts",
+"packages/cli/test/aws/doctor/fake-aws.ts",
+"packages/aws-cdk/src/aurora-engine-version.test.ts",
+"apps/backend/src/domain/ingestion/ingest-telemetry.test.ts",
+"packages/visual-review/src/command.test.ts",
+"packages/aws-cdk/src/database-url-writer-handler.test.ts",
+"apps/backend/src/domain/workspaces/agent-vault.test.ts",
+"packages/aws-cdk/src/codesearch-token-keys.test.ts",
+"apps/backend/src/domain/workspaces/commit-subject.contract.test.ts",
+"packages/aws-cdk/src/sandbox-host.test.ts",
+"packages/cli/test/aws/doctor/doctor.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-eval.test.ts",
+"packages/aws-cdk/src/knowledge-store.test.ts",
+"apps/backend/src/domain/conversations/transport.attribution.test.ts",
+"apps/backend/src/test/ingestion-v2-publish.ts",
+"apps/backend/src/domain/workspaces/mask-credentials.test.ts",
+"apps/backend/src/knowledge-plane/image-text.contract.test.ts",
+"apps/backend/src/domain/workspaces/semantic-merge.contract.test.ts",
+"apps/backend/src/test/native-hydration-fixture.ts",
+"apps/backend/src/retrieval/embeddings/textEmbeddings.test.ts",
+"apps/backend/src/retrieval/services/scrubForModel.test.ts",
+"apps/backend/src/domain/workspaces/semantic-merge.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-taskset.test.ts",
+"apps/backend/src/domain/ingestion/ingest-refs.test.ts",
+"apps/backend/src/domain/ingestion/patch-validator.test.ts",
+"apps/backend/src/domain/workspaces/chat-sandbox-policy.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-generation.test.ts",
+"apps/backend/src/domain/workspaces/ingest-sandbox-egress.integration.test.ts",
+"apps/backend/src/domain/ingestion/classify-kind-skill.contract.test.ts",
+"apps/backend/src/domain/workspaces/ingest-sandbox-egress-native.contract.test.ts",
+"apps/backend/src/domain/ingestion/ingest-skill-steps.contract.test.ts",
+"apps/backend/src/domain/ingestion/ingest-sandbox-skills.contract.test.ts",
+"apps/backend/src/openworkflow/workflows/workspace-hydrate-knowledge.contract.test.ts",
+"apps/backend/src/domain/workspaces/conversation-branch-push-native.contract.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-prepare-native.contract.test.ts",
+"apps/backend/src/routes/v1/bedrockOpenAiProxy.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 73,
+"n_paths": 73,
+"test_paths": [
+"apps/backend/test/msw.ts",
+"apps/ui/src/lib/workspace-file-path.test.ts",
+"packages/aws-cdk/src/model-provider.test.ts",
+"apps/ui/src/components/ai-elements/message.test.tsx",
+"packages/visual-review/src/adapters/openrouter.test.ts",
+"apps/backend/src/domain/workspaces/commit-subject.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-generation.test.ts",
+"packages/visual-review/src/verdict.test.ts",
+"ops/observability/cost-telemetry/src/providers/openrouter.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-eval-draft.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-taskset.test.ts",
+"apps/backend/src/retrieval/jev/client.test.ts",
+"apps/backend/src/retrieval/services/openRouterProvider.test.ts",
+"scripts/tests/ci-checks-repo.test.mjs",
+"packages/visual-review/src/review.test.ts",
+"apps/backend/src/domain/workspaces/commit-subject.contract.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-gateway.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-eval.test.ts",
+"packages/visual-review/src/command.test.ts",
+"apps/backend/src/mcp/framework.integration.test.ts",
+"apps/backend/src/knowledge-reader/knowledge-probe.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"apps/backend/src/retrieval/services/scrubForModel.test.ts",
+"apps/backend/src/knowledge-reader/orgbench-tools-arm.test.ts",
+"apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts",
+"apps/backend/src/domain/workspaces/host-model-calls.integration.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Actxpipe-ai%2Fctxpipe+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/openai.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/openai.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/openai-upstream.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/openai-upstream.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/workspace-chat-openai.bedrock.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/workspace-chat-openai.bedrock.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/workspace-chat-openai.attribution.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/workspace-chat-openai.attribution.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/workspace-chat-openai.ingest.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/workspace-chat-openai.ingest.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/providers/openAILikeModelProvider.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/providers/openAILikeModelProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/env-contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/env-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/model-provider.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/model-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/ui-backend-route.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/ui-backend-route.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/deployment-needs.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/deployment-needs.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/jev/client.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/jev/client.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/mcp/correlation.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/mcp/correlation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/observability/llm-spans.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/observability/llm-spans.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/bedrockOpenAiProxy.embedding.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/bedrockOpenAiProxy.embedding.test.ts"
+},
+{
+"term": "openai",
+"path": "ops/observability/cost-telemetry/src/rows.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/ops/observability/cost-telemetry/src/rows.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/config/deploy-env.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/config/deploy-env.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/visual-review/src/adapters/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/adapters/openrouter.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/load-balancer-idle-timeout.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/load-balancer-idle-timeout.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/planeModels.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/planeModels.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-plane/model-settings.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-plane/model-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/test/native-chat-fixture.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/test/native-chat-fixture.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/observability/evlog-span-exporter.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/observability/evlog-span-exporter.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/parseModelSpec.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/parseModelSpec.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/codesearch/src/domain/indexing/indexerChildEnv.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/codesearch/src/domain/indexing/indexerChildEnv.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-reader/knowledge-latency.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-latency.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/otel-env.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/otel-env.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/modelProvider.host.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/modelProvider.host.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/openRouterProvider.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/openRouterProvider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/size-profiles.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/size-profiles.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/folder-list.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/folder-list.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "ops/observability/cost-telemetry/src/providers/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/ops/observability/cost-telemetry/src/providers/openrouter.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/upgrade-safety.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/upgrade-safety.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-reader/knowledge-probe.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-probe.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/efs-mount.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/efs-mount.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/model-proxy-file-parts.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/model-proxy-file-parts.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-model-proxy.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-model-proxy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/ingest-sandbox-egress.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/ingest-sandbox-egress.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/planeModels.bedrock-converse.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/planeModels.bedrock-converse.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/ingest-shard-sandbox.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/ingest-shard-sandbox.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-run-capabilities.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-run-capabilities.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/services/slack/mention-agent.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/services/slack/mention-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/secrets-construct.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/secrets-construct.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/observability/otel.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/observability/otel.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/aws/doctor/fake-aws.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/cli/test/aws/doctor/fake-aws.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/aurora-engine-version.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/aurora-engine-version.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/ingest-telemetry.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/ingest-telemetry.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/visual-review/src/command.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/command.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/database-url-writer-handler.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/database-url-writer-handler.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/agent-vault.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/agent-vault.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/codesearch-token-keys.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/codesearch-token-keys.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/commit-subject.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/commit-subject.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/sandbox-host.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/sandbox-host.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/cli/test/aws/doctor/doctor.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/cli/test/aws/doctor/doctor.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-reader/knowledge-eval.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-eval.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/aws-cdk/src/knowledge-store.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/knowledge-store.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/conversations/transport.attribution.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/conversations/transport.attribution.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/test/ingestion-v2-publish.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/test/ingestion-v2-publish.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/mask-credentials.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/mask-credentials.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-plane/image-text.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-plane/image-text.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/semantic-merge.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/semantic-merge.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/test/native-hydration-fixture.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/test/native-hydration-fixture.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/embeddings/textEmbeddings.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/embeddings/textEmbeddings.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/retrieval/services/scrubForModel.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/scrubForModel.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/semantic-merge.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/semantic-merge.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-reader/orgbench-taskset.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-taskset.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/ingest-refs.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/ingest-refs.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/patch-validator.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/patch-validator.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/chat-sandbox-policy.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/chat-sandbox-policy.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/knowledge-reader/orgbench-generation.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-generation.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/ingest-sandbox-egress.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/ingest-sandbox-egress.integration.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/classify-kind-skill.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/classify-kind-skill.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/ingest-sandbox-egress-native.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/ingest-sandbox-egress-native.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/ingest-skill-steps.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/ingest-skill-steps.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/ingestion/ingest-sandbox-skills.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/ingestion/ingest-sandbox-skills.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/openworkflow/workflows/workspace-hydrate-knowledge.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/openworkflow/workflows/workspace-hydrate-knowledge.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/conversation-branch-push-native.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/conversation-branch-push-native.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-prepare-native.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-prepare-native.contract.test.ts"
+},
+{
+"term": "openai",
+"path": "apps/backend/src/routes/v1/bedrockOpenAiProxy.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/bedrockOpenAiProxy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/test/msw.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/test/msw.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/ui/src/lib/workspace-file-path.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/ui/src/lib/workspace-file-path.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/aws-cdk/src/model-provider.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/aws-cdk/src/model-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/ui/src/components/ai-elements/message.test.tsx",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/ui/src/components/ai-elements/message.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/visual-review/src/adapters/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/adapters/openrouter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/domain/workspaces/commit-subject.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/commit-subject.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/orgbench-generation.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-generation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/visual-review/src/verdict.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/verdict.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ops/observability/cost-telemetry/src/providers/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/ops/observability/cost-telemetry/src/providers/openrouter.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/knowledge-eval-draft.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-eval-draft.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/orgbench-taskset.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-taskset.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/retrieval/jev/client.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/jev/client.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/retrieval/services/openRouterProvider.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/openRouterProvider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "scripts/tests/ci-checks-repo.test.mjs",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/scripts/tests/ci-checks-repo.test.mjs"
+},
+{
+"term": "anthropic",
+"path": "packages/visual-review/src/review.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/review.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/domain/workspaces/commit-subject.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/commit-subject.contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/orgbench-gateway.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-gateway.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/knowledge-eval.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-eval.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/visual-review/src/command.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/packages/visual-review/src/command.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/mcp/framework.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/mcp/framework.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/knowledge-probe.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/knowledge-probe.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/retrieval/services/scrubForModel.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/retrieval/services/scrubForModel.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/knowledge-reader/orgbench-tools-arm.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/knowledge-reader/orgbench-tools-arm.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/routes/v1/workspace-chat-openai.integration.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/backend/src/domain/workspaces/host-model-calls.integration.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/host-model-calls.integration.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-opencode-contract.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts",
+"url": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/src/domain/workspaces/workspace-chat-opencode-native.contract.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:45:44Z"
+}

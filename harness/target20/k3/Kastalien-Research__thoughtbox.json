@@ -1,0 +1,89 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 3,
+"url": "https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 52,
+"n_paths": 52,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"src/evaluation/__tests__/regression-check.test.ts",
+"src/evaluation/__tests__/dataset-manager.test.ts",
+"src/evaluation/__tests__/experiment-runner.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AKastalien-Research%2Fthoughtbox+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "langchain",
+"path": "src/evaluation/__tests__/regression-check.test.ts",
+"url": "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/src/evaluation/__tests__/regression-check.test.ts"
+},
+{
+"term": "langchain",
+"path": "src/evaluation/__tests__/dataset-manager.test.ts",
+"url": "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/src/evaluation/__tests__/dataset-manager.test.ts"
+},
+{
+"term": "langchain",
+"path": "src/evaluation/__tests__/experiment-runner.test.ts",
+"url": "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/src/evaluation/__tests__/experiment-runner.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:13:18Z"
+}

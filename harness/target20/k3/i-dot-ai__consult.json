@@ -1,0 +1,95 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+filename%3Abackend-ci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 35,
+"n_paths": 35,
+"test_paths": [
+"themefinder/tests/test_llm_metrics.py",
+"themefinder/tests/test_themeset_rules.py",
+"themefinder/tests/test_llm_batch_processor.py",
+"backend/tests/unit/data_pipeline/test_find_themes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ai-dot-ai%2Fconsult+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "themefinder/tests/test_llm_metrics.py",
+"url": "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/themefinder/tests/test_llm_metrics.py"
+},
+{
+"term": "openai",
+"path": "themefinder/tests/test_themeset_rules.py",
+"url": "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/themefinder/tests/test_themeset_rules.py"
+},
+{
+"term": "openai",
+"path": "themefinder/tests/test_llm_batch_processor.py",
+"url": "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/themefinder/tests/test_llm_batch_processor.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/unit/data_pipeline/test_find_themes.py",
+"url": "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/backend/tests/unit/data_pipeline/test_find_themes.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T16:14:49Z"
+}

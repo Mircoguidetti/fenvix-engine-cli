@@ -1,0 +1,90 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+filename%3Adatabase-tests.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 7,
+"n_paths": 7,
+"test_paths": [
+"test/test_tool_annotations.py",
+"test/plugin/test_plugin_manifests.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"test/plugin/test_skill_routes.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AExtelligence-ai%2Fbagel+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "test/test_tool_annotations.py",
+"url": "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/test/test_tool_annotations.py"
+},
+{
+"term": "openai",
+"path": "test/plugin/test_plugin_manifests.py",
+"url": "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/test/plugin/test_plugin_manifests.py"
+},
+{
+"term": "anthropic",
+"path": "test/plugin/test_skill_routes.py",
+"url": "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/test/plugin/test_skill_routes.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T15:41:40Z"
+}
