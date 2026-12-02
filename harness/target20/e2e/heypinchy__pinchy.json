@@ -1,0 +1,102 @@
+{
+ "repo": "heypinchy/pinchy",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "odoo-e2e",
+   "name": "Odoo E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "Odoo\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-e2e",
+   "name": "Web Search E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "Web\\ Search\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "email-e2e",
+   "name": "Email E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "Email\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "imap-e2e",
+   "name": "IMAP E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "IMAP\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mcp-e2e",
+   "name": "MCP E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "MCP\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "setup-wizard-e2e",
+   "name": "Setup Wizard E2E Tests (${{ matrix.shard }}/2)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "Setup\\ Wizard\\ E2E\\ Tests\\ \\(.*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "telegram-e2e",
+   "name": "Telegram E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml",
+   "regex": "Telegram\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/perplexityai/pgcat/2e13a757a7ea1c7807121453fe6b3aefe597c604/.github/workflows/tests.yml#L39 step: docker run -d --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/perplexityai/pgcat/2e13a757a7ea1c7807121453fe6b3aefe597c604/.github/workflows/tests.yml step: pytest -q tests/python    --ignore=tests/python/test_auth.py    --ignore=tests/python/test_pgcat.py    --ignore=tests/python/test_asyncpg.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q tests/python    --ignore=tests/python/test_auth.py    --ignore=tests/python/test_pgcat.py    --ignore=tests/python/test_asyncpg.py",
+   "library": null,
+   "app_test": "test target: `pytest -q tests/python    --ignore=tests/python/test_auth.py    --ignore=tests/python/test_pgcat.py    --ignore=tests/python/test_asyncpg.py` in .",
+   "step_env": {
+    "PGCAT_TEST_PLUGINS": "1",
+    "PGCAT_TEST_PSQL": "/usr/lib/postgresql/18/bin/psql"
+   },
+   "env": {
+    "GOTOOLCHAIN": "local",
+    "PGCAT_TEST_PLUGINS": "1",
+    "PGCAT_TEST_PSQL": "/usr/lib/postgresql/18/bin/psql"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/perplexityai/pgcat/2e13a757a7ea1c7807121453fe6b3aefe597c604/.github/workflows/tests.yml",
+  "",
+  ""
+ ]
+}

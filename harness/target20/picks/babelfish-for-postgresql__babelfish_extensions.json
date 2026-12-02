@@ -1,0 +1,63 @@
+{
+ "workflow_file": "pr-code-coverage.yml",
+ "workflow_path": ".github/workflows/pr-code-coverage.yml",
+ "test_workflow_file": ".github/workflows/isolation-tests.yml",
+ "caller_job": "run-isolation-tests",
+ "test_job_names": [
+  "Isolation\\ Tests / Isolation\\-Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "isolation-tests",
+   "name": "Isolation-Tests",
+   "postgres": "https://raw.githubusercontent.com/babelfish-for-postgresql/babelfish_extensions/ae3d72b29d4a6fade46a5268e62795f81eb334ec/.github/composite-actions/install-extensions/action.yml#L69 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/babelfish-for-postgresql/babelfish_extensions/ae3d72b29d4a6fade46a5268e62795f81eb334ec/.github/workflows/isolation-tests.yml#L55 step: pip3 install pyodbc pymssql pytest pytest-xdist antlr4-python3-runtime==4.13.2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip3 install pyodbc pymssql pytest pytest-xdist antlr4-python3-runtime==4.13.2",
+   "library": null,
+   "app_test": "test target: `pip3 install pyodbc pymssql pytest pytest-xdist antlr4-python3-runtime==4.13.2` in .",
+   "step_env": {},
+   "env": {
+    "HEAD_OWNER": "${{ github.event.pull_request.head.repo.owner.login }}"
+   },
+   "regex": "Isolation\\ Tests / Isolation\\-Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr-code-coverage.yml",
+   ".github/workflows/python-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/babelfish-for-postgresql/babelfish_extensions/ae3d72b29d4a6fade46a5268e62795f81eb334ec/.github/workflows/isolation-tests.yml#L55",
+  "",
+  ""
+ ]
+}

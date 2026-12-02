@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Canonical\\ v4\\ foundation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "canonical-v4",
+   "name": "Canonical v4 foundation",
+   "postgres": "https://raw.githubusercontent.com/adanos-software/free-ticker-database/80d85dcc4495b1513bccc170c87b4b1bad40cab6/.github/workflows/ci.yml#L122 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adanos-software/free-ticker-database/80d85dcc4495b1513bccc170c87b4b1bad40cab6/.github/workflows/ci.yml step: python -m pytest -q    tests/test_identity_integrity.py    tests/test_review_adjudications.py    tests/test_safe_merge.py    tests/test_apply_delistings.py    t"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q    tests/test_identity_integrity.py    tests/test_review_adjudications.py    tests/test_safe_merge.py    tests/test_apply_delistings.py    tests/test_build_delisting_report.py    tests/test_build_listing_history.py    tests/test_listing_lifecycles.py    tests/test_reference_reconciliation.py    tests/test_coverage_contracts.py    tests/test_normalize_source_registry.py    tests/test_canonical_v4_exports.py    tests/test_build_canonical_v4_archive.py    tests/test_quality_contract.py    tests/test_quality_profiles.py    tests/test_workflow_source_policy.py    tests/test_rebuild_canonical_foundation.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q    tests/test_identity_integrity.py    tests/test_review_adjudications.py    tests/test_safe_merge.py    tests/test_apply_delistings.py    t` in .",
+   "step_env": {},
+   "env": {
+    "EVENT_NAME": "${{ github.event_name }}",
+    "PR_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "CANONICAL_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/ticker"
+   },
+   "regex": "Canonical\\ v4\\ foundation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/adanos-software/free-ticker-database/80d85dcc4495b1513bccc170c87b4b1bad40cab6/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

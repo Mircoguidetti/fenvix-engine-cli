@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "SDK\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sdk-integration-tests",
+   "name": "SDK Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/ci.yml#L76 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/ci.yml#L285 step: npm run test:all",
+     "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/packages/idenplane-mcp/package.json#L17 test:all: node --test tests/smoke.mjs tests/path-traversal.mjs tests/integration.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/ci.yml#L257 step `Start backend`: node dist/main.js > backend.log 2>&1 &",
+   "cmd": "npm run test:all",
+   "library": "job `sdk-integration-tests` names a library/SDK/client package",
+   "app_test": "test target: `npm run test:all` in packages/idenplane-mcp; library target (job `sdk-integration-tests` names a library/SDK/client package) counts: the job starts the app backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://idenplane_test:test_password@localhost:5432/idenplane_test",
+    "ADMIN_API_KEY": "dev-admin-key",
+    "NODE_ENV": "test",
+    "PORT": "3000",
+    "IDENPLANE_URL": "http://localhost:3000",
+    "IDENPLANE_ADMIN_TOKEN": "dev-admin-key",
+    "IDENPLANE_ADMIN_USER": "admin",
+    "IDENPLANE_ADMIN_PASSWORD": "e2e-test-admin-password",
+    "ADMIN_USER": "admin",
+    "ADMIN_PASSWORD": "e2e-test-admin-password",
+    "ADMIN_MFA_REQUIRED": "false"
+   },
+   "regex": "SDK\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/packages/idenplane-mcp/package.json#L17",
+  "",
+  ""
+ ]
+}

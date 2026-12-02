@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ tests\\ \\(.+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-shard",
+   "name": "API tests (${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/ci.yml#L2838 compose step: docker compose -f infra/docker-compose.yml up (postgres image in infra/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/ci.yml#L2874 step: pnpm nx affected -t test --exclude '*,!tag:scope:api' --parallel=1 -- --shard=${{ matrix.shard }}/2 --passWithNoTests",
+     "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/apps/ui-e2e/project.json#L10 nx ui-e2e:test: {\"executor\": \"nx:run-commands\", \"metadata\": {\"description\": \"Node-only suites that read no UI build: none of them serves apps/ui/build or apps/ui/serve/build (u"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "affected": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/actions/setup-nx/action.yml#L14",
+   "cmd": "pnpm nx affected -t test --exclude '*,!tag:scope:api' --parallel=1 -- --shard=${{ matrix.shard }}/2 --passWithNoTests",
+   "library": null,
+   "app_test": "test target: `pnpm nx affected -t test --exclude '*,!tag:scope:api' --parallel=1 -- --shard=${{ matrix.shard }}/2 --passWithNoTests` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://dev_user:dev_password@localhost:5432/tau_dev"
+   },
+   "env": {
+    "INFRA_RETRY_BACKOFF": "5 10",
+    "INFRA_RETRY_ATTEMPT_SECONDS": "900",
+    "GUARD": "${{ github.action_path }}/nx-guard.ts",
+    "BASE": "${{ inputs.affected-base }}",
+    "DATABASE_URL": "postgresql://dev_user:dev_password@localhost:5432/tau_dev"
+   },
+   "regex": "API\\ tests\\ \\(.+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/apps/ui-e2e/project.json#L10",
+  "",
+  ""
+ ]
+}

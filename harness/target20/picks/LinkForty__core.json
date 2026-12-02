@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(with\\ database\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-with-database",
+   "name": "Test (with database)",
+   "postgres": "https://raw.githubusercontent.com/LinkForty/core/24d93f636d4817f1bbd2766388d3d8a9c8c81caa/.github/workflows/ci.yml#L85 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LinkForty/core/24d93f636d4817f1bbd2766388d3d8a9c8c81caa/.github/workflows/ci.yml#L118 step: npm test -- --coverage",
+     "https://raw.githubusercontent.com/LinkForty/core/24d93f636d4817f1bbd2766388d3d8a9c8c81caa/package.json#L44 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --coverage",
+   "library": null,
+   "app_test": "test target: `npm test -- --coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://linkforty:linkforty@localhost:5432/linkforty"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://linkforty:linkforty@localhost:5432/linkforty"
+   },
+   "regex": "Test\\ \\(with\\ database\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LinkForty/core/24d93f636d4817f1bbd2766388d3d8a9c8c81caa/package.json#L44",
+  "https://raw.githubusercontent.com/LinkForty/core/24d93f636d4817f1bbd2766388d3d8a9c8c81caa/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

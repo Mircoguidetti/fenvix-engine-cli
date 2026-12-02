@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-pg",
+   "name": "Backend tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/RateMyHusky/RateMyHusky/6e269a26c4977af5cda97d7dd5dfcd97ed0957b6/.github/workflows/ci.yml#L141 step: docker run -d --name pg -p 5432:5432 -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RateMyHusky/RateMyHusky/6e269a26c4977af5cda97d7dd5dfcd97ed0957b6/.github/workflows/ci.yml#L153 step: python -m pytest tests/pg -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/pg -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/pg -q` in backend",
+   "step_env": {
+    "PG_TEST_URL": "postgresql://postgres:test@localhost:5432/postgres?sslmode=require"
+   },
+   "env": {
+    "PG_TEST_URL": "postgresql://postgres:test@localhost:5432/postgres?sslmode=require"
+   },
+   "regex": "Backend\\ tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RateMyHusky/RateMyHusky/6e269a26c4977af5cda97d7dd5dfcd97ed0957b6/.github/workflows/ci.yml#L153",
+  "",
+  ""
+ ]
+}

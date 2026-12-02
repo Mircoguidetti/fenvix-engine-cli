@@ -1,0 +1,18 @@
+{
+ "repo": "OpenQuester/OpenQuester",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (${{ matrix.project }})",
+   "file": ".github/workflows/web.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/OpenQuester/OpenQuester/8feac1ce50c46f9b4cc0c099358b4bbad82cf079/.github/workflows/web.yml",
+   "regex": "End\\-to\\-end\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

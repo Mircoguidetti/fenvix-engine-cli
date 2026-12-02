@@ -1,0 +1,18 @@
+{
+ "repo": "nationalarchives/ds-caselaw-public-ui",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nationalarchives/ds-caselaw-public-ui/2d5c370b2355f0bb141e1c4929625ce70d507efe/.github/workflows/ci.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,21 @@
+{
+ "repo": "nu31hackerspace/prismo",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/teststand-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "self-hosted",
+    "test-stand"
+   ],
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nu31hackerspace/prismo/0a700803a9c99d645a42095c925672e29e66af1a/.github/workflows/teststand-e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

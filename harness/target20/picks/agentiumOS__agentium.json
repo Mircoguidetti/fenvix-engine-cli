@@ -1,0 +1,63 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / lint\\-and\\-test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/agentiumOS/agentium/cc5195fd4f961fbb462cab7b2449fbc0683c989c/.github/workflows/ci.yml#L57 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentiumOS/agentium/cc5195fd4f961fbb462cab7b2449fbc0683c989c/.github/workflows/ci.yml#L131 step: npm run test:package",
+     "https://raw.githubusercontent.com/agentiumOS/agentium/cc5195fd4f961fbb462cab7b2449fbc0683c989c/package.json#L42 test:package: AGENTIUM_TEST_PACKAGES=1 vitest run packages/harness/src/__tests__/package-consumption.test.ts packages/cli/src/__tests__/package-consumption.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:package",
+   "library": null,
+   "app_test": "test target: `npm run test:package` in .",
+   "step_env": {
+    "AGENTIUM_RELEASE_ARTIFACT_DIR": "${{ runner.temp }}/agentium-release"
+   },
+   "env": {
+    "REQUESTED_REF": "${{ inputs.ref }}",
+    "AGENTIUM_REDIS_TEST": "1",
+    "AGENTIUM_DURABLE_MONGO_TEST": "1",
+    "AGENTIUM_COST_POSTGRES_TEST_URL": "postgresql://agentium_test:agentium_test@127.0.0.1:55473/agentium_test",
+    "RELEASE_REF": "${{ inputs.ref }}",
+    "AGENTIUM_RELEASE_ARTIFACT_DIR": "${{ runner.temp }}/agentium-release"
+   },
+   "regex": "verify / lint\\-and\\-test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/agentiumOS/agentium/cc5195fd4f961fbb462cab7b2449fbc0683c989c/package.json#L42",
+  "https://raw.githubusercontent.com/agentiumOS/agentium/cc5195fd4f961fbb462cab7b2449fbc0683c989c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

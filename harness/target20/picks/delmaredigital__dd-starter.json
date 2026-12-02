@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/delmaredigital/dd-starter/90c4b338ca99f15232854ccc5042f2a6f56a5ab2/.github/workflows/ci.yml#L21 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/delmaredigital/dd-starter/90c4b338ca99f15232854ccc5042f2a6f56a5ab2/.github/workflows/ci.yml#L62 step: pnpm test:int",
+     "https://raw.githubusercontent.com/delmaredigital/dd-starter/90c4b338ca99f15232854ccc5042f2a6f56a5ab2/package.json#L29 test:int: cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int",
+   "library": null,
+   "app_test": "test target: `pnpm test:int` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/dd_starter",
+    "PAYLOAD_SECRET": "ci-only-payload-secret-with-at-least-32-chars",
+    "BETTER_AUTH_SECRET": "ci-only-better-auth-secret-with-at-least-32-chars",
+    "NEXT_PUBLIC_SERVER_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "PREVIEW_SECRET": "ci-only-preview-secret",
+    "CRON_SECRET": "ci-only-cron-secret"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/delmaredigital/dd-starter/90c4b338ca99f15232854ccc5042f2a6f56a5ab2/package.json#L29",
+  "https://raw.githubusercontent.com/delmaredigital/dd-starter/90c4b338ca99f15232854ccc5042f2a6f56a5ab2/./vitest.config.mts",
+  "config without a serial key"
+ ]
+}

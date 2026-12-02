@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/c2siorg/tensormap/921c705bf54e9e5098f3abc6c93a425f59190924/.github/workflows/test.yml#L18 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/c2siorg/tensormap/921c705bf54e9e5098f3abc6c93a425f59190924/.github/workflows/test.yml#L53 step: pytest tests/ --cov=app --cov-report=xml --cov-report=term -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ --cov=app --cov-report=xml --cov-report=term -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/ --cov=app --cov-report=xml --cov-report=term -v` in tensormap-backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/tensormap_test",
+    "SECRET_KEY": "ci-test-secret-key"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/tensormap_test",
+    "SECRET_KEY": "ci-test-secret-key"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/c2siorg/tensormap/921c705bf54e9e5098f3abc6c93a425f59190924/.github/workflows/test.yml#L53",
+  "https://raw.githubusercontent.com/c2siorg/tensormap/921c705bf54e9e5098f3abc6c93a425f59190924/tensormap-backend/pyproject.toml",
+  "config without -n"
+ ]
+}

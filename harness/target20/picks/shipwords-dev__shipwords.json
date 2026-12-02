@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/shipwords-dev/shipwords/7f042d64dee29f30e42347293ca56fd3d111e213/.github/workflows/ci.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/shipwords-dev/shipwords/7f042d64dee29f30e42347293ca56fd3d111e213/.github/workflows/ci.yml#L50 step: pnpm test:tools",
+     "https://raw.githubusercontent.com/shipwords-dev/shipwords/7f042d64dee29f30e42347293ca56fd3d111e213/package.json#L15 test:tools: node --test tools/tools.test.mjs tools/import-d1.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:tools",
+   "library": null,
+   "app_test": "test target: `pnpm test:tools` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/shipwords-dev/shipwords/7f042d64dee29f30e42347293ca56fd3d111e213/package.json#L15",
+  "",
+  ""
+ ]
+}

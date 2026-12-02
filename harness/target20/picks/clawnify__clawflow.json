@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/clawnify/clawflow/4bb714a573a2ce256b3dd48acb048fdb535594fe/.github/workflows/ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/clawnify/clawflow/4bb714a573a2ce256b3dd48acb048fdb535594fe/.github/workflows/ci.yml#L40 step: npm test",
+     "https://raw.githubusercontent.com/clawnify/clawflow/4bb714a573a2ce256b3dd48acb048fdb535594fe/package.json#L20 test: node --import tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "CLAWFLOW_TEST_POSTGRES_URL": "postgresql://clawflow:clawflow-test@localhost:5432/clawflow_test"
+   },
+   "regex": "check \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/clawnify/clawflow/4bb714a573a2ce256b3dd48acb048fdb535594fe/package.json#L20",
+  "",
+  ""
+ ]
+}

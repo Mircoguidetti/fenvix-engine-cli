@@ -1,0 +1,60 @@
+{
+ "workflow_file": "adsbee_swarm.yml",
+ "workflow_path": ".github/workflows/adsbee_swarm.yml",
+ "test_workflow_file": ".github/workflows/adsbee_swarm.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PantsForBirds/adsbee/823c7449516745cefbc8d55ef88c6ece599cd3b6/.github/workflows/adsbee_swarm.yml#L19 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PantsForBirds/adsbee/823c7449516745cefbc8d55ef88c6ece599cd3b6/.github/workflows/adsbee_swarm.yml#L32 step: poetry run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -q",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -q` in software/adsbee_swarm",
+   "step_env": {},
+   "env": {
+    "SWARM_TEST_POSTGRES": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PantsForBirds/adsbee/823c7449516745cefbc8d55ef88c6ece599cd3b6/.github/workflows/adsbee_swarm.yml#L32",
+  "https://raw.githubusercontent.com/PantsForBirds/adsbee/823c7449516745cefbc8d55ef88c6ece599cd3b6/software/adsbee_swarm/pyproject.toml",
+  "config without -n"
+ ]
+}

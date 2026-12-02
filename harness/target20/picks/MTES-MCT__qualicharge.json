@@ -1,0 +1,99 @@
+{
+ "workflow_file": "api.yml",
+ "workflow_path": ".github/workflows/api.yml",
+ "test_workflow_file": ".github/workflows/api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MTES-MCT/qualicharge/380c8903440e08d259816a643d1f0646c74753d8/.github/workflows/api.yml#L100 services.postgresql.image timescale/timescaledb-ha:pg15-ts2.19-oss",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MTES-MCT/qualicharge/380c8903440e08d259816a643d1f0646c74753d8/.github/workflows/api.yml#L388 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in ./src/api",
+   "step_env": {
+    "QUALICHARGE_ALLOWED_HOSTS": "[\"http://localhost:8000\"]",
+    "QUALICHARGE_DB_ENGINE": "postgresql+psycopg",
+    "QUALICHARGE_DB_HOST": "localhost",
+    "QUALICHARGE_DB_NAME": "test-qualicharge-api",
+    "QUALICHARGE_DB_PASSWORD": "pass",
+    "QUALICHARGE_DB_USER": "qualicharge",
+    "QUALICHARGE_TEST_DB_NAME": "test-qualicharge-api",
+    "QUALICHARGE_API_GET_USER_CACHE_INFO": "True",
+    "QUALICHARGE_API_GET_PDC_ID_CACHE_INFO": "True",
+    "QUALICHARGE_API_STATIQUE_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_API_STATUS_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_API_SESSION_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_OIDC_PROVIDER_BASE_URL": "http://localhost:8080/fake",
+    "QUALICHARGE_OAUTH2_TOKEN_ENCODING_KEY": "thisissupersecret",
+    "QUALICHARGE_OAUTH2_TOKEN_ISSUER": "http://test:8010",
+    "QUALICHARGE_EXECUTION_ENVIRONMENT": "ci"
+   },
+   "env": {
+    "QUALICHARGE_ALLOWED_HOSTS": "[\"http://localhost:8000\"]",
+    "QUALICHARGE_DB_ENGINE": "postgresql+psycopg",
+    "QUALICHARGE_DB_HOST": "localhost",
+    "QUALICHARGE_DB_NAME": "test-qualicharge-api",
+    "QUALICHARGE_DB_PASSWORD": "pass",
+    "QUALICHARGE_DB_USER": "qualicharge",
+    "QUALICHARGE_TEST_DB_NAME": "test-qualicharge-api",
+    "QUALICHARGE_API_GET_USER_CACHE_INFO": "True",
+    "QUALICHARGE_API_GET_PDC_ID_CACHE_INFO": "True",
+    "QUALICHARGE_API_STATIQUE_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_API_STATUS_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_API_SESSION_BULK_CREATE_MAX_SIZE": "10",
+    "QUALICHARGE_OIDC_PROVIDER_BASE_URL": "http://localhost:8080/fake",
+    "QUALICHARGE_OAUTH2_TOKEN_ENCODING_KEY": "thisissupersecret",
+    "QUALICHARGE_OAUTH2_TOKEN_ISSUER": "http://test:8010",
+    "QUALICHARGE_EXECUTION_ENVIRONMENT": "ci"
+   },
+   "regex": "test\\-api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "dashboard.yml",
+   ".github/workflows/dashboard.yml"
+  ],
+  [
+   "prefect.yml",
+   ".github/workflows/prefect.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MTES-MCT/qualicharge/380c8903440e08d259816a643d1f0646c74753d8/.github/workflows/api.yml#L388",
+  "https://raw.githubusercontent.com/MTES-MCT/qualicharge/380c8903440e08d259816a643d1f0646c74753d8/src/api/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/cabotage/cabotage-app/f2da3bb50ee6ea82c93f2ebc674002e225b9da2c/.github/workflows/ci.yml#L56 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cabotage/cabotage-app/f2da3bb50ee6ea82c93f2ebc674002e225b9da2c/.github/workflows/ci.yml#L89 step: uv run pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v` in .",
+   "step_env": {
+    "CABOTAGE_SQLALCHEMY_DATABASE_URI": "postgresql+psycopg://postgres@localhost/cabotage_test",
+    "CABOTAGE_CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CABOTAGE_CELERY_RESULTS_URL": "redis://localhost:6379/0",
+    "CABOTAGE_TESTING": "True",
+    "FLASK_APP": "cabotage.server.wsgi"
+   },
+   "env": {
+    "CABOTAGE_DEBUG": "False",
+    "CABOTAGE_SECRET_KEY": "cabotage-test-session-key",
+    "CABOTAGE_SECURITY_PASSWORD_SALT": "cabotage-test-password-salt",
+    "CABOTAGE_REGISTRY_AUTH_SECRET": "cabotage-test-registry-secret",
+    "CABOTAGE_SECURITY_TOTP_SECRETS": "{\"1\": \"cabotage-test-totp-secret\"}",
+    "CABOTAGE_SQLALCHEMY_DATABASE_URI": "postgresql+psycopg://postgres@localhost/cabotage_test",
+    "FLASK_APP": "cabotage.server.wsgi",
+    "CABOTAGE_CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CABOTAGE_CELERY_RESULTS_URL": "redis://localhost:6379/0",
+    "CABOTAGE_TESTING": "True"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cabotage/cabotage-app/f2da3bb50ee6ea82c93f2ebc674002e225b9da2c/.github/workflows/ci.yml#L89",
+  "https://raw.githubusercontent.com/cabotage/cabotage-app/f2da3bb50ee6ea82c93f2ebc674002e225b9da2c/pyproject.toml",
+  "config without -n"
+ ]
+}

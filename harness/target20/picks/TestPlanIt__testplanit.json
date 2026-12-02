@@ -1,0 +1,65 @@
+{
+ "workflow_file": "db-integration.yml",
+ "workflow_path": ".github/workflows/db-integration.yml",
+ "test_workflow_file": ".github/workflows/db-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TestPlanIt/testplanit/ed5be668b65662520c5d90271bed8f6ebcb55143/.github/workflows/db-integration.yml#L48 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TestPlanIt/testplanit/ed5be668b65662520c5d90271bed8f6ebcb55143/.github/workflows/db-integration.yml#L122 step: RUN_DB_INTEGRATION=1 pnpm exec vitest run __tests__/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "RUN_DB_INTEGRATION=1 pnpm exec vitest run __tests__/integration",
+   "library": null,
+   "app_test": "test target: `RUN_DB_INTEGRATION=1 pnpm exec vitest run __tests__/integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5433/tpi_test?schema=public",
+    "NEXTAUTH_URL": "http://localhost:3002",
+    "NEXTAUTH_SECRET": "ci-integration-secret-not-for-production",
+    "ENCRYPTION_KEY": "ci-integration-encryption-32chars",
+    "ADMIN_EMAIL": "admin@example.com",
+    "ADMIN_NAME": "Administrator Account",
+    "ADMIN_PASSWORD": "admin",
+    "NODE_OPTIONS": "--max-old-space-size=8192"
+   },
+   "regex": "db\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/TestPlanIt/testplanit/ed5be668b65662520c5d90271bed8f6ebcb55143/testplanit/vitest.config.mts#L31",
+  "https://raw.githubusercontent.com/TestPlanIt/testplanit/ed5be668b65662520c5d90271bed8f6ebcb55143/testplanit/vitest.config.mts#L31",
+  ""
+ ]
+}

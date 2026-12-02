@@ -1,0 +1,71 @@
+{
+ "workflow_file": "memory-server-ci.yml",
+ "workflow_path": ".github/workflows/memory-server-ci.yml",
+ "test_workflow_file": ".github/workflows/memory-server-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenShift-Fleet/rehor/9744f72cc24a10d8d5124d463b7bd6cf7ee9afd2/.github/workflows/memory-server-ci.yml#L23 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenShift-Fleet/rehor/9744f72cc24a10d8d5124d463b7bd6cf7ee9afd2/.github/workflows/memory-server-ci.yml#L69 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {
+    "PGSQL_HOSTNAME": "localhost",
+    "PGSQL_PORT": "5432",
+    "PGSQL_USER": "devbot_test",
+    "PGSQL_PASSWORD": "devbot_test",
+    "PGSQL_DATABASE": "devbot_migration_test",
+    "REHOR_REAL_DATABASE_TESTS": "1"
+   },
+   "env": {
+    "PGPASSWORD": "devbot_test",
+    "PGSQL_HOSTNAME": "localhost",
+    "PGSQL_PORT": "5432",
+    "PGSQL_USER": "devbot_test",
+    "PGSQL_PASSWORD": "devbot_test",
+    "PGSQL_DATABASE": "devbot_migration_test",
+    "REHOR_REAL_DATABASE_TESTS": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenShift-Fleet/rehor/9744f72cc24a10d8d5124d463b7bd6cf7ee9afd2/.github/workflows/memory-server-ci.yml#L69",
+  "https://raw.githubusercontent.com/OpenShift-Fleet/rehor/9744f72cc24a10d8d5124d463b7bd6cf7ee9afd2/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (pytest)",
+   "postgres": "https://raw.githubusercontent.com/brightbeanxyz/brightbean-chat/7bf959b30cc7f345f84d2be59e68a0a05c327e4f/.github/workflows/ci.yml#L110 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/brightbeanxyz/brightbean-chat/7bf959b30cc7f345f84d2be59e68a0a05c327e4f/.github/workflows/ci.yml#L191 step: npm run test:js",
+     "https://raw.githubusercontent.com/brightbeanxyz/brightbean-chat/7bf959b30cc7f345f84d2be59e68a0a05c327e4f/package.json#L15 test:js: vitest run --config apps/flows/frontend/vite.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:js",
+   "library": null,
+   "app_test": "test target: `npm run test:js` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/brightbean_chat",
+    "COVERAGE_CORE": "sysmon"
+   },
+   "regex": "Test\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/brightbeanxyz/brightbean-chat/7bf959b30cc7f345f84d2be59e68a0a05c327e4f/package.json#L15",
+  "https://raw.githubusercontent.com/brightbeanxyz/brightbean-chat/7bf959b30cc7f345f84d2be59e68a0a05c327e4f/apps/flows/frontend/vite.config.mts",
+  "config without a serial key"
+ ]
+}

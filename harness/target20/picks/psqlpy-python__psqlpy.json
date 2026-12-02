@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  ".*?\\-3\\.10\\-14"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "${{matrix.job.os}}-${{matrix.py_version}}-${{ matrix.postgres_version }}",
+   "postgres": "https://raw.githubusercontent.com/psqlpy-python/psqlpy/ea78be1bf3b1fd61b8dc7d0907ffd5cadbd35f32/.github/workflows/test.yaml#L48 action ikalnytskyi/action-setup-postgres@v7",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/psqlpy-python/psqlpy/ea78be1bf3b1fd61b8dc7d0907ffd5cadbd35f32/.github/workflows/test.yaml#L67 step: pip install \"tox-gh>=1.2,<2\"",
+     "https://raw.githubusercontent.com/psqlpy-python/psqlpy/ea78be1bf3b1fd61b8dc7d0907ffd5cadbd35f32/tox.ini#L23 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install \"tox-gh>=1.2,<2\"",
+   "library": null,
+   "app_test": "test target: `pip install \"tox-gh>=1.2,<2\"` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_CERT_FILE": "${{ steps.postgres.outputs.certificate-path }}"
+   },
+   "regex": ".*?\\-3\\.10\\-14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "py_version": "3.10",
+     "postgres_version": "14",
+     "job": {
+      "os": "ubuntu-latest",
+      "ssl_cmd": "sudo apt-get update && sudo apt-get install libssl-dev openssl"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/psqlpy-python/psqlpy/ea78be1bf3b1fd61b8dc7d0907ffd5cadbd35f32/tox.ini#L23",
+  "https://raw.githubusercontent.com/psqlpy-python/psqlpy/ea78be1bf3b1fd61b8dc7d0907ffd5cadbd35f32/pyproject.toml",
+  "config without -n"
+ ]
+}

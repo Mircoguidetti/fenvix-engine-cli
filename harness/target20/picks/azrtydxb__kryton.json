@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/.github/workflows/ci.yml#L148 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/.github/workflows/ci.yml#L124 step: npm run test",
+     "https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/package.json#L23 test: npm run test --workspace=packages/server --workspace=packages/client",
+     "https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/packages/server/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "POSTGRES_URL": "postgres://kryton:kryton@postgres:5432/kryton_test",
+    "TEST_DATABASE_URL": "postgres://kryton:kryton@postgres:5432/kryton_test",
+    "BETTER_AUTH_SECRET": "ci-test-secret-must-be-at-least-32-characters-long",
+    "BETTER_AUTH_URL": "http://localhost:3001",
+    "APP_URL": "http://localhost:5173"
+   },
+   "env": {
+    "PGPASSWORD": "kryton",
+    "POSTGRES_URL": "postgres://kryton:kryton@postgres:5432/kryton_test",
+    "NODE_ENV": "test",
+    "TEST_DATABASE_URL": "postgres://kryton:kryton@postgres:5432/kryton_test",
+    "BETTER_AUTH_SECRET": "ci-test-secret-must-be-at-least-32-characters-long",
+    "BETTER_AUTH_URL": "http://localhost:3001",
+    "APP_URL": "http://localhost:5173"
+   },
+   "regex": "test\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/packages/server/package.json#L13",
+  "https://raw.githubusercontent.com/azrtydxb/kryton/43498fd01592e87c9482499306e00462e8eb0a08/packages/server/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ parladata"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test parladata",
+   "postgres": "https://raw.githubusercontent.com/danesjenovdan/parlameter/04ae2d92dc1cb712f15576a98857f9bbb4612b84/.github/workflows/test.yaml#L19 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/danesjenovdan/parlameter/04ae2d92dc1cb712f15576a98857f9bbb4612b84/.github/workflows/test.yaml#L58 step: uv run pytest -n 4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 4",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 4` in ./parladata",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "parladata_project.settings.k8s",
+    "DATABASE_HOST": "postgres"
+   },
+   "env": {
+    "UV_PYTHON_DOWNLOADS": "0",
+    "DJANGO_SETTINGS_MODULE": "parladata_project.settings.k8s",
+    "DATABASE_HOST": "postgres"
+   },
+   "regex": "Test\\ parladata",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/danesjenovdan/parlameter/04ae2d92dc1cb712f15576a98857f9bbb4612b84/.github/workflows/test.yaml#L58",
+  "",
+  ""
+ ]
+}

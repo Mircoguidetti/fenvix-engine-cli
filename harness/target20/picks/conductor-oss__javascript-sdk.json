@@ -1,0 +1,71 @@
+{
+ "workflow_file": "pull_request.yml",
+ "workflow_path": ".github/workflows/pull_request.yml",
+ "test_workflow_file": ".github/workflows/pull_request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Node\\.js\\ v20\\ \\-\\ integration\\ oss"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests-oss",
+   "name": "Node.js v${{ matrix.node-version }} - integration oss",
+   "postgres": "https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/.github/workflows/pull_request.yml#L285 compose step: docker compose -f scripts/docker-compose-oss.yaml up (postgres image in scripts/docker-compose-oss.yaml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/.github/workflows/pull_request.yml#L289 step: npm run test:integration:oss -- --ci --runInBand --testTimeout=300000 --reporters=default --reporters=github-actions --reporters=jest-junit",
+     "https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/package.json#L81 test:integration:oss: cross-env ORKES_BACKEND_VERSION=5 CONDUCTOR_SERVER_TYPE=oss npm run test:integration:base --",
+     "https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/package.json#L78 test:integration:base: jest --force-exit --detectOpenHandles --testMatch='**/src/integration-tests/*.test.[jt]s?(x)'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/.github/workflows/pull_request.yml#L287 step `Wait for Conductor to be healthy`: timeout 120 bash -c 'until curl -sf http://localhost:8080/health; do sleep 5; done'",
+   "cmd": "npm run test:integration:oss -- --ci --runInBand --testTimeout=300000 --reporters=default --reporters=github-actions --reporters=jest-junit",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:oss -- --ci --runInBand --testTimeout=300000 --reporters=default --reporters=github-actions --reporters=jest-junit` in .",
+   "step_env": {
+    "JEST_JUNIT_OUTPUT_NAME": "integration-oss-node-${{ matrix.node-version }}-test-results.xml"
+   },
+   "env": {
+    "CONDUCTOR_SERVER_URL": "http://localhost:8080/api",
+    "CONDUCTOR_SERVER_TYPE": "oss",
+    "CONDUCTOR_REQUEST_TIMEOUT_MS": "300000",
+    "CONDUCTOR_RETRY_SERVER_ERRORS": "true",
+    "HTTPBIN_SERVICE_HOSTNAME": "httpbin",
+    "REQUESTED_VERSION": "${{ inputs.oss_conductor_version || vars.E2E_TEST_OSS_CONDUCTOR_VERSION }}",
+    "IS_FORK_PR": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}",
+    "JEST_JUNIT_OUTPUT_NAME": "integration-oss-node-${{ matrix.node-version }}-test-results.xml"
+   },
+   "regex": "Node\\.js\\ v20\\ \\-\\ integration\\ oss",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/conductor-oss/javascript-sdk/abedadc9cb9ec10d8149055d3fd819ada0f05a80/package.json#L78",
+  "",
+  ""
+ ]
+}

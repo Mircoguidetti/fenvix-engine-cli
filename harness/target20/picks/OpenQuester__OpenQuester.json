@@ -1,0 +1,66 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / test_server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test_server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenQuester/OpenQuester/8feac1ce50c46f9b4cc0c099358b4bbad82cf079/.github/workflows/test.yml#L49 services.postgres.image postgres:16.3-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenQuester/OpenQuester/8feac1ce50c46f9b4cc0c099358b4bbad82cf079/.github/workflows/test.yml#L98 step: node --test ../scripts/release.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test ../scripts/release.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test ../scripts/release.test.mjs` in ./server",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "SESSION_SECRET": "test_secret",
+    "TEST_REDIS_HOST": "127.0.0.1",
+    "TEST_REDIS_PORT": "6379",
+    "TEST_DB_HOST": "127.0.0.1",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASS": "postgres",
+    "RUNS": "${{ inputs.backend_reliability && '2' || '1' }}"
+   },
+   "regex": "tests / test_server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "build_server.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/OpenQuester/OpenQuester/8feac1ce50c46f9b4cc0c099358b4bbad82cf079/.github/workflows/test.yml#L98",
+  "",
+  ""
+ ]
+}

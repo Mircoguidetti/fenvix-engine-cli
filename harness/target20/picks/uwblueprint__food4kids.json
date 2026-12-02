@@ -1,0 +1,78 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uwblueprint/food4kids/0ea41cf601ae32876ad675bda32d2dda288cd2e6/.github/workflows/pytest.yml#L23 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uwblueprint/food4kids/0ea41cf601ae32876ad675bda32d2dda288cd2e6/.github/workflows/pytest.yml#L87 step: pytest -q --disable-warnings -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q --disable-warnings -ra",
+   "library": null,
+   "app_test": "test target: `pytest -q --disable-warnings -ra` in ./backend/python",
+   "step_env": {
+    "PYTHONPATH": "${{ github.workspace }}/backend/python",
+    "APP_ENV": "testing",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "password",
+    "POSTGRES_DB_DEV": "f4k",
+    "POSTGRES_DB_TEST": "f4k_test",
+    "DB_HOST": "localhost",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:password@127.0.0.1:5432/f4k_test",
+    "GOOGLE_MAPS_API_KEY": "AIzaSyDUMMY-not-a-real-key-for-tests"
+   },
+   "env": {
+    "PYTHONPATH": "${{ github.workspace }}/backend/python",
+    "APP_ENV": "testing",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "password",
+    "POSTGRES_DB_DEV": "f4k",
+    "POSTGRES_DB_TEST": "f4k_test",
+    "DB_HOST": "localhost",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:password@127.0.0.1:5432/f4k_test",
+    "GOOGLE_MAPS_API_KEY": "AIzaSyDUMMY-not-a-real-key-for-tests"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uwblueprint/food4kids/0ea41cf601ae32876ad675bda32d2dda288cd2e6/.github/workflows/pytest.yml#L87",
+  "https://raw.githubusercontent.com/uwblueprint/food4kids/0ea41cf601ae32876ad675bda32d2dda288cd2e6/backend/python/pytest.ini",
+  "config without -n"
+ ]
+}

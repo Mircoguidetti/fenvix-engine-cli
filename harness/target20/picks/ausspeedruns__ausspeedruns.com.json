@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-int",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/ausspeedruns/ausspeedruns.com/dd984e863ed5757c3d9561e9bcb4aa26bc8cdfb3/.github/workflows/ci.yml#L58 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ausspeedruns/ausspeedruns.com/dd984e863ed5757c3d9561e9bcb4aa26bc8cdfb3/.github/workflows/ci.yml#L85 step: pnpm test:int --no-file-parallelism",
+     "https://raw.githubusercontent.com/ausspeedruns/ausspeedruns.com/dd984e863ed5757c3d9561e9bcb4aa26bc8cdfb3/package.json#L28 test:int: vitest run --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `pnpm test:int --no-file-parallelism` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URI": "postgresql://postgres:postgres@localhost:5432/ausspeedruns_test",
+    "PAYLOAD_SECRET": "ci-test-secret",
+    "NEXT_PUBLIC_SERVER_URL": "http://localhost:3000"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/ausspeedruns/ausspeedruns.com/dd984e863ed5757c3d9561e9bcb4aa26bc8cdfb3/package.json#L28",
+  "",
+  ""
+ ]
+}

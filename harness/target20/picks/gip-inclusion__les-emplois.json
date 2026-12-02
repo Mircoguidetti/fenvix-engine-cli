@@ -1,0 +1,104 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(.+?/.*?\\)",
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-shard",
+   "name": "tests (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/.github/workflows/ci.yml#L45 services.postgres.image postgis/postgis:17-master",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/.github/workflows/ci.yml#L65 step: make test TARGET=\"--shard=$SHARD --allow-hosts=127.0.0.1,::1,$CELLAR_HOST\"",
+     "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/Makefile#L96 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test TARGET=\"--shard=$SHARD --allow-hosts=127.0.0.1,::1,$CELLAR_HOST\"",
+   "library": null,
+   "app_test": "test target: `make test TARGET=\"--shard=$SHARD --allow-hosts=127.0.0.1,::1,$CELLAR_HOST\"` in .",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "CELLAR_HOST": "${{ secrets.CLEVER_CELLAR_ADDON_HOST_FOR_TESTS }}"
+   },
+   "env": {
+    "CELLAR_ADDON_HOST_TEST": "${{ secrets.CLEVER_CELLAR_ADDON_HOST_FOR_TESTS }}",
+    "CELLAR_ADDON_KEY_ID_TEST": "${{ secrets.CLEVER_CELLAR_ADDON_KEY_ID_FOR_TESTS }}",
+    "CELLAR_ADDON_SECRET_KEY_TEST": "${{ secrets.CLEVER_CELLAR_ADDON_SECRET_KEY_FOR_TESTS }}",
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "PYTEST_ADDOPTS": "--tb=line",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379",
+    "REQUIREMENTS_PATH": "requirements/test.txt",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "CELLAR_HOST": "${{ secrets.CLEVER_CELLAR_ADDON_HOST_FOR_TESTS }}"
+   },
+   "regex": "tests\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/.github/workflows/ci.yml#L45 services.postgres.image postgis/postgis:17-master",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/.github/workflows/ci.yml#L108 step: make quality",
+     "https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/Makefile#L51 make quality"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make quality",
+   "library": null,
+   "app_test": "test target: `make quality` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "REQUIREMENTS_PATH": "requirements/test.txt"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/gip-inclusion/les-emplois/7dbbe0f345b22341de368b487192f91ea1ae1194/Makefile#L96",
+  "",
+  ""
+ ]
+}

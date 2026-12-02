@@ -1,0 +1,67 @@
+{
+ "repo": "taucad/tau",
+ "jobs": [
+  {
+   "job_id": "e2e-shadow",
+   "name": "Shadow end-to-end (${{ matrix.suite.label }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/ci.yml",
+   "regex": "Shadow\\ end\\-to\\-end\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "billing-e2e",
+   "name": "Billing contracts (no Stripe credentials)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/ci.yml",
+   "regex": "Billing\\ contracts\\ \\(no\\ Stripe\\ credentials\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e",
+   "name": "CLI end-to-end (${{ matrix.shard }}/2)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/ci.yml",
+   "regex": "CLI\\ end\\-to\\-end\\ \\(.*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "packaged",
+   "name": "Packaged desktop end-to-end (win32-x64)",
+   "file": ".github/workflows/desktop-packaged-windows.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "windows-2025",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/desktop-packaged-windows.yml",
+   "regex": "Packaged\\ desktop\\ end\\-to\\-end\\ \\(win32\\-x64\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "host-e2e",
+   "name": "host-e2e",
+   "file": ".github/workflows/picogk-browser-archive.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/taucad/tau/e8a0c78faa874333728c73e6b8954eb173832453/.github/workflows/picogk-browser-archive.yml",
+   "regex": "host\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

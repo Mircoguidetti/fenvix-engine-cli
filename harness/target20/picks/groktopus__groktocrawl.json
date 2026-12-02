@@ -1,0 +1,95 @@
+{
+ "workflow_file": "docker.yml",
+ "workflow_path": ".github/workflows/docker.yml",
+ "test_workflow_file": ".github/workflows/docker.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/groktopus/groktocrawl/41590db4b0cc6f42c4fd2c8313c571830f3bdba2/.github/workflows/docker.yml#L588 compose step: docker compose --profile indexing --profile durable-research up (postgres image in compose.experimental-candidate.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/groktopus/groktocrawl/41590db4b0cc6f42c4fd2c8313c571830f3bdba2/.github/workflows/docker.yml step: docker compose exec -T agent-svc env    PYTHONPATH=/app/agent-svc:/app/scraper-svc:/app/llm-svc:/app/parse-svc:/app/portal-svc:/app/browser-svc:/app    QA_OUTCO"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose exec -T agent-svc env    PYTHONPATH=/app/agent-svc:/app/scraper-svc:/app/llm-svc:/app/parse-svc:/app/portal-svc:/app/browser-svc:/app    QA_OUTCOME_PATH=/app/qa-outcomes-targeted.json    python3 -m pytest /app/tests/integration/test_stack.py      -k 'test_cross_endpoint_compact_citations_resolvable or test_cross_plan_agent_structured_output_val_cross_005'      --no-cov -o 'addopts=' -p no:cacheprovider -q",
+   "library": null,
+   "app_test": "test target: `docker compose exec -T agent-svc env    PYTHONPATH=/app/agent-svc:/app/scraper-svc:/app/llm-svc:/app/parse-svc:/app/portal-svc:/app/browser-svc:/app    QA_OUTCO` in .",
+   "step_env": {},
+   "env": {
+    "COMPOSE_PROJECT_NAME": "groktocrawl-ci-${{ github.run_id }}-${{ github.run_attempt }}",
+    "COMPOSE_FILE": "docker-compose.yml:compose.ci-research-inputs.yml",
+    "AGENT_PORT": "18080",
+    "SCRAPER_HOST_PORT": "18001",
+    "SLOPSEARX_HOST_PORT": "18081",
+    "PORTAL_HOST_PORT": "18082",
+    "SEMANTIC_HOST_PORT": "18003",
+    "LLM_HOST_PORT": "18011",
+    "TEST_SITE_HOST_PORT": "18005",
+    "TIER3_HOST_PORT": "18006",
+    "SLOPSEARX_FIXTURE_HOST_PORT": "18083",
+    "AGENT_FIXTURE_HOST_PORT": "18084",
+    "AFFECTED_SERVICES": "${{ needs.changes.outputs.affected_services }}",
+    "PYTHONPATH": "agent-svc:scraper-svc:llm-svc:slopsearx-fixture:parse-svc:portal-svc:browser-svc:semantic-svc:.",
+    "COVERAGE_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "COVERAGE_HEAD_SHA": "${{ github.sha }}",
+    "TWIN_SELECTION": "${{ needs.changes.outputs.twin_test_selection }}",
+    "RUNTIME_SELECTION": "${{ needs.changes.outputs.requires_full_runtime }}",
+    "TWIN_RESULT": "${{ job.status }}",
+    "TWIN_FAILURE_SOURCE": "${{ job.status == 'success' && 'none' || 'implementation' }}",
+    "TWIN_TEST_OUTCOME": "${{ job.status }}",
+    "TWIN_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "TWIN_EVENT_KIND": "${{ github.event_name }}",
+    "TWIN_EVENT_HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "TWIN_EXECUTION_MODE": "compose",
+    "TWIN_REQUIRE_IMAGES": "1",
+    "TWIN_RECORD_IMAGES": "1",
+    "TWIN_BUILT_FROM_CHECKOUT": "${{ (\n  (github.event_name == 'push' && github.ref != 'refs/heads/main') ||\n  (github.event_name == 'pull_request' &&\n   (needs.changes.outputs.affected_services == 'all' ||\n    contains(format(' {0} ', needs.changes.outputs.affected_services), ' agent-svc ')))\n) && 'llm-svc,slopsearx-fixture,agent-svc-fixture,test-site,tier3-fixture,agent-svc' ||\n  'llm-svc,slopsearx-fixture,agent-svc-fixture,test-site,tier3-fixture' }}",
+    "TWIN_TESTS": "[\"tests/integration/test_stack.py::test_cross_endpoint_compact_citations_resolvable\",\"tests/integration/test_stack.py::test_cross_plan_agent_structured_output_val_cross_005\",\"tests/integration/test_critical_journey.py\",\"tests/integration/\",\"tests/service/\",\"tests/integration/test_twin_failure_injection.py\",\"mcp-svc/tests/test_integration.py::TestHostHeaderTransportSecurity\"]",
+    "TWIN_EXCLUDED_TESTS": "[\"tests/service/test_twin_contract.py\",\"tests/service/test_twin_network_isolation.py\",\"tests/service/test_workflow_contract.py\",\"tests/service/test_answer_evals.py\"]",
+    "TWIN_CHECKS": "scenario-version-precheck,manifest-validation"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "docker.yml",
+   ".github/workflows/runtime.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/groktopus/groktocrawl/41590db4b0cc6f42c4fd2c8313c571830f3bdba2/pyproject.toml#L118",
+  "https://raw.githubusercontent.com/groktopus/groktocrawl/41590db4b0cc6f42c4fd2c8313c571830f3bdba2/pyproject.toml#L118",
+  ""
+ ]
+}

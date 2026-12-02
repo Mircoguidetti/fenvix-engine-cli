@@ -1,0 +1,59 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / Server\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server tests",
+   "postgres": "https://raw.githubusercontent.com/hackclub/lookout/fc330c30c28916cbb5a327ba7c0a6934be378177/.github/workflows/tests.yml#L31 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hackclub/lookout/fc330c30c28916cbb5a327ba7c0a6934be378177/.github/workflows/tests.yml#L78 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in packages/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://lookout:lookout@localhost:5434/lookout_test",
+    "R2_ACCOUNT_ID": "test-account",
+    "R2_ACCESS_KEY_ID": "test-key",
+    "R2_SECRET_ACCESS_KEY": "test-secret",
+    "R2_BUCKET_NAME": "test-bucket",
+    "ADMIN_USERNAME": "admin",
+    "ADMIN_PASSWORD": "admin-secret"
+   },
+   "regex": "tests / Server\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/hackclub/lookout/fc330c30c28916cbb5a327ba7c0a6934be378177/packages/server/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/hackclub/lookout/fc330c30c28916cbb5a327ba7c0a6934be378177/packages/server/vitest.config.ts#L9",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "razorpay/slashdocs",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E compose and browser",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/razorpay/slashdocs/f4a7a1a102ddff204b04fa32c869ef1f838c801e/.github/workflows/ci.yml",
+   "regex": "E2E\\ compose\\ and\\ browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

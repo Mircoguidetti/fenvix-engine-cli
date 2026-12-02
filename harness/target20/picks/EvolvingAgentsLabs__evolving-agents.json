@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ai-os.yml",
+ "workflow_path": ".github/workflows/ai-os.yml",
+ "test_workflow_file": ".github/workflows/ai-os.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ai\\-flows"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "flows",
+   "name": "ai-flows",
+   "postgres": "https://raw.githubusercontent.com/EvolvingAgentsLabs/evolving-agents/d7b822aec9551d72f8efe6909f91316925e73dca/.github/workflows/ai-os.yml#L77 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EvolvingAgentsLabs/evolving-agents/d7b822aec9551d72f8efe6909f91316925e73dca/.github/workflows/ai-os.yml#L135 step: npm test",
+     "https://raw.githubusercontent.com/EvolvingAgentsLabs/evolving-agents/d7b822aec9551d72f8efe6909f91316925e73dca/ai-os/ai-flows/package.json#L13 test: node --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in ai-os/ai-flows",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/flows"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/flows"
+   },
+   "regex": "ai\\-flows",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/EvolvingAgentsLabs/evolving-agents/d7b822aec9551d72f8efe6909f91316925e73dca/ai-os/ai-flows/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": "integration",
+ "test_job_names": [
+  "integration / integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TU-Wien-dataLAB/grader-service/bd7fd8712af5e8a697f5e347e29d19fc0b68e7b3/.github/workflows/integration.yml#L55 compose step: docker-compose up (postgres image in packages/service/examples/docker_compose/docker-compose-postgres.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TU-Wien-dataLAB/grader-service/bd7fd8712af5e8a697f5e347e29d19fc0b68e7b3/.github/workflows/integration.yml#L50 step: uv pip install pytest requests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv pip install pytest requests",
+   "library": null,
+   "app_test": "test target: `uv pip install pytest requests` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration / integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TU-Wien-dataLAB/grader-service/bd7fd8712af5e8a697f5e347e29d19fc0b68e7b3/.github/workflows/integration.yml#L50",
+  "",
+  ""
+ ]
+}

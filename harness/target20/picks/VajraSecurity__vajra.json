@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/console-ci.yml",
+ "caller_job": "console-ci",
+ "test_job_names": [
+  "console\\-ci / FIM\\ suites\\ \\(osquery\\ \\+\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fim-tests",
+   "name": "FIM suites (osquery + Postgres)",
+   "postgres": "https://raw.githubusercontent.com/VajraSecurity/vajra/664234bd7e69802567d8619c097b9aa128ee49cf/.github/workflows/console-ci.yml#L145 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VajraSecurity/vajra/664234bd7e69802567d8619c097b9aa128ee49cf/.github/workflows/console-ci.yml#L259 step: npx vitest run src/test/unit/fim"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/test/unit/fim",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/test/unit/fim` in vajranet_server/frontend",
+   "step_env": {},
+   "env": {
+    "FIM_TEST_PG": "127.0.0.1:55432",
+    "FIM_HISTORY_HMAC_KEY": "ci-only-fim-history-key-not-a-secret-0123456789",
+    "OSQUERY_VERSION": "5.12.1",
+    "FIM_LOAD_NODES": "5000"
+   },
+   "regex": "console\\-ci / FIM\\ suites\\ \\(osquery\\ \\+\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/VajraSecurity/vajra/664234bd7e69802567d8619c097b9aa128ee49cf/.github/workflows/console-ci.yml#L259",
+  "https://raw.githubusercontent.com/VajraSecurity/vajra/664234bd7e69802567d8619c097b9aa128ee49cf/vajranet_server/frontend/vite.config.ts",
+  "config without a serial key"
+ ]
+}

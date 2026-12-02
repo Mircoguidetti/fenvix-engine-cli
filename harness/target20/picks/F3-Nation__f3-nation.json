@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-suites",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/.github/workflows/ci.yml#L82 services.postgres.image ghcr.io/f3-nation/f3-nation-ci-postgres@sha256:55d810d8c285ca9aa56d4b8594f31e2b09b300ed64c9b072980216d33fb6f449",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/.github/workflows/ci.yml#L523 step: pnpm turbo run test:characterization --filter=f3-api",
+     "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/apps/api/package.json#L14 test:characterization: pnpm with-env vitest --run --config vitest.characterization.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/.github/workflows/ci.yml#L566 step `Boot the bundle and run the characterization suite against it`: node --import ./instrument.js ./server.js > /tmp/bundle.log 2>&1 &",
+   "cmd": "pnpm turbo run test:characterization --filter=f3-api",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test:characterization --filter=f3-api` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_SCM_BASE": "${{ github.event.pull_request.base.sha }}",
+    "TURBO_SCM_HEAD": "${{ github.event.pull_request.head.sha }}",
+    "TURBO_SCOPE_TASK": "${{ inputs.turbo-task }}",
+    "NODE_ENV": "test",
+    "PORT": "3399"
+   },
+   "regex": "test\\-suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/apps/api/vitest.characterization.config.ts#L11",
+  "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/apps/api/vitest.characterization.config.ts#L11",
+  ""
+ ]
+}

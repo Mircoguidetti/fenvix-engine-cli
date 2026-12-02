@@ -1,0 +1,64 @@
+{
+ "workflow_file": "fastapi-tests.yml",
+ "workflow_path": ".github/workflows/fastapi-tests.yml",
+ "test_workflow_file": ".github/workflows/fastapi-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "fastapi",
+    "svelte"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TheTreasureMap/gwtm/3cd748dd22d924f428a8314f30d8a66dbd249c9d/.github/workflows/fastapi-tests.yml#L45 compose step: docker compose -f server/docker-compose.yml -p gwtm up (postgres image in server/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheTreasureMap/gwtm/3cd748dd22d924f428a8314f30d8a66dbd249c9d/.github/workflows/fastapi-tests.yml#L107 step: python -m pytest tests/fastapi/ tests/unit/ -v --disable-warnings"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/TheTreasureMap/gwtm/3cd748dd22d924f428a8314f30d8a66dbd249c9d/.github/workflows/fastapi-tests.yml#L85 step `Wait for FastAPI server to be ready`: timeout 120 bash -c 'until curl -f http://localhost:8000/health; do echo \"Waiting for FastAPI...\"; sleep 5; done'",
+   "cmd": "python -m pytest tests/fastapi/ tests/unit/ -v --disable-warnings",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/fastapi/ tests/unit/ -v --disable-warnings` in .",
+   "step_env": {
+    "API_BASE_URL": "http://localhost:8000"
+   },
+   "env": {
+    "API_BASE_URL": "http://localhost:8000"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TheTreasureMap/gwtm/3cd748dd22d924f428a8314f30d8a66dbd249c9d/.github/workflows/fastapi-tests.yml#L107",
+  "https://raw.githubusercontent.com/TheTreasureMap/gwtm/3cd748dd22d924f428a8314f30d8a66dbd249c9d/pyproject.toml",
+  "config without -n"
+ ]
+}

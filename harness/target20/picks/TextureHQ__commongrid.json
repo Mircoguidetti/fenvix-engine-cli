@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "state\\-boundaries\\-postgis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "state-boundaries-postgis",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TextureHQ/commongrid/2a5dda4bf08e56adf5a789885ae83fffd59944d2/.github/workflows/ci.yml#L79 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TextureHQ/commongrid/2a5dda4bf08e56adf5a789885ae83fffd59944d2/.github/workflows/ci.yml#L103 step: npx vitest run scripts/__tests__/snapshot-postgis.test.ts scripts/__tests__/retail-territories-postgis.test.ts scripts/__tests__/transmission-length-repair.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run scripts/__tests__/snapshot-postgis.test.ts scripts/__tests__/retail-territories-postgis.test.ts scripts/__tests__/transmission-length-repair.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run scripts/__tests__/snapshot-postgis.test.ts scripts/__tests__/retail-territories-postgis.test.ts scripts/__tests__/transmission-length-repair.test` in .",
+   "step_env": {
+    "SNAPSHOT_TEST_DATABASE_URL": "postgresql://postgres:boundary_test@localhost:5432/boundary_test"
+   },
+   "env": {
+    "SNAPSHOT_TEST_DATABASE_URL": "postgresql://postgres:boundary_test@localhost:5432/boundary_test",
+    "STATE_BOUNDARIES_TEST_DATABASE_URL": "postgresql://postgres:boundary_test@localhost:5432/boundary_test"
+   },
+   "regex": "state\\-boundaries\\-postgis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TextureHQ/commongrid/2a5dda4bf08e56adf5a789885ae83fffd59944d2/.github/workflows/ci.yml#L103",
+  "https://raw.githubusercontent.com/TextureHQ/commongrid/2a5dda4bf08e56adf5a789885ae83fffd59944d2/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

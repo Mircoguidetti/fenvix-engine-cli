@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ Lint,\\ Type\\-check,\\ Test\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 Lint, Type-check, Test & Build",
+   "postgres": "https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/d7ef44942f21a6a77f498ccbc529703c86f36f48/.github/workflows/ci.yml#L81 services.postgres.image postgres:15-alpine@sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/d7ef44942f21a6a77f498ccbc529703c86f36f48/.github/workflows/ci.yml#L66 step: npm test",
+     "https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/d7ef44942f21a6a77f498ccbc529703c86f36f48/backend/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {
+    "PG_E2E_URL": "postgres://postgres:e2e@localhost:5432/mtm_e2e"
+   },
+   "env": {
+    "PG_E2E_URL": "postgres://postgres:e2e@localhost:5432/mtm_e2e"
+   },
+   "regex": "Backend\\ \u2014\\ Lint,\\ Type\\-check,\\ Test\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/d7ef44942f21a6a77f498ccbc529703c86f36f48/backend/package.json#L12",
+  "https://raw.githubusercontent.com/2GT-Media-Group-LLC/mikrotik-manager/d7ef44942f21a6a77f498ccbc529703c86f36f48/backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

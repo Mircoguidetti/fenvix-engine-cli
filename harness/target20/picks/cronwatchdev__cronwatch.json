@@ -1,0 +1,340 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ruby\\ \\(Ruby\\ 3\\.2,\\ Rails\\ 7\\.2\\)",
+  "python\\ \\(Python\\ 3\\.11,\\ Django\\ 5\\.2\\)",
+  "php\\ \\(PHP\\ 8\\.2\\)",
+  "go\\ \\(Go\\ 1\\.25\\)",
+  "rust\\ \\(Rust\\ 1\\.85\\)",
+  "elixir\\ \\(Elixir\\ 1\\.18\\.5,\\ OTP\\ 27\\.3\\)",
+  "java\\ \\(JDK\\ 21\\)",
+  "dotnet\\ \\(\\.NET\\ 10\\.0\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ruby",
+   "name": "ruby (Ruby ${{ matrix.ruby }}, Rails ${{ matrix.rails }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_RUBY": "1",
+    "CRONWATCH_RUBY": "bundle exec ruby"
+   },
+   "env": {
+    "BUNDLE_GEMFILE": "${{ github.workspace }}/packages/ruby/test/rails/gemfiles/${{ matrix.gemfile }}.gemfile",
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_RUBY": "1",
+    "CRONWATCH_RUBY": "bundle exec ruby"
+   },
+   "regex": "ruby\\ \\(Ruby\\ 3\\.2,\\ Rails\\ 7\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ruby": "3.2",
+     "rails": "7.2",
+     "gemfile": "rails_7_2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python",
+   "name": "python (Python ${{ matrix.python }}, Django ${{ matrix.django }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L397 step: uv run --python ${{ matrix.python }} --with \"django~=${{ matrix.django }}.0\" pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --python ${{ matrix.python }} --with \"django~=${{ matrix.django }}.0\" pytest",
+   "library": null,
+   "app_test": "test target: `uv run --python ${{ matrix.python }} --with \"django~=${{ matrix.django }}.0\" pytest` in packages/python",
+   "step_env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_REDIS": "redis://127.0.0.1:6379/0"
+   },
+   "env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_REDIS": "redis://127.0.0.1:6379/0",
+    "CRONWATCH_TEST_PYTHON": "1",
+    "UV_PYTHON": "${{ matrix.python }}"
+   },
+   "regex": "python\\ \\(Python\\ 3\\.11,\\ Django\\ 5\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.11",
+     "django": "5.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "php",
+   "name": "php (PHP ${{ matrix.php }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_PHP": "1"
+   },
+   "env": {
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_WORDPRESS": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_WPCLI": "${{ runner.temp }}/wp-cli.phar",
+    "CRONWATCH_TEST_WP_VERSION": "${{ matrix.php == '8.2' && '6.5.13' || '' }}",
+    "CRONWATCH_TEST_PHP": "1"
+   },
+   "regex": "php\\ \\(PHP\\ 8\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "php": "8.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "go",
+   "name": "go (Go ${{ matrix.go }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_GO": "1"
+   },
+   "env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_TEST_REDIS": "redis://127.0.0.1:6379/0",
+    "CRONWATCH_TEST_GO": "1"
+   },
+   "regex": "go\\ \\(Go\\ 1\\.25\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "go": "1.25"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "rust",
+   "name": "rust (Rust ${{ matrix.rust }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_RUST": "1"
+   },
+   "env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_TEST_RUST": "1"
+   },
+   "regex": "rust\\ \\(Rust\\ 1\\.85\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "rust": "1.85"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "elixir",
+   "name": "elixir (Elixir ${{ matrix.elixir }}, OTP ${{ matrix.otp }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_ELIXIR": "1"
+   },
+   "env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_TEST_ELIXIR": "1"
+   },
+   "regex": "elixir\\ \\(Elixir\\ 1\\.18\\.5,\\ OTP\\ 27\\.3\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "elixir": "1.18.5",
+     "otp": "27.3",
+     "newest": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "java",
+   "name": "java (JDK ${{ matrix.java }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_JAVA": "1"
+   },
+   "env": {
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_TEST_JAVA": "1"
+   },
+   "regex": "java\\ \\(JDK\\ 21\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "java": "21",
+     "newest": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "dotnet",
+   "name": "dotnet (.NET ${{ matrix.dotnet }})",
+   "postgres": "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L172 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/.github/workflows/ci.yml#L326 step: npm test --workspace packages/mcp",
+     "https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace packages/mcp",
+   "library": null,
+   "app_test": "test target: `npm test --workspace packages/mcp` in .",
+   "step_env": {
+    "CRONWATCH_TEST_DOTNET": "1"
+   },
+   "env": {
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "CRONWATCH_TEST_PG": "postgres://postgres:pw@127.0.0.1:5432/cw",
+    "CRONWATCH_TEST_MYSQL": "mysql://root:pw@127.0.0.1:3306/cw",
+    "CRONWATCH_TEST_MARIADB": "mysql://root:pw@127.0.0.1:3307/cw",
+    "CRONWATCH_CULTURE": "tr-TR",
+    "CRONWATCH_TEST_DOTNET": "1"
+   },
+   "regex": "dotnet\\ \\(\\.NET\\ 10\\.0\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "dotnet": "10.0.x",
+     "newest": true
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cronwatchdev/cronwatch/3e53c64510a0343cc65a80f53ec58ab3d3f3c1db/packages/mcp/package.json#L33",
+  "",
+  ""
+ ]
+}

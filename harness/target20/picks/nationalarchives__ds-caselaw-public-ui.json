@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nationalarchives/ds-caselaw-public-ui/2d5c370b2355f0bb141e1c4929625ce70d507efe/.github/workflows/ci.yml#L260 compose step: docker compose run (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nationalarchives/ds-caselaw-public-ui/2d5c370b2355f0bb141e1c4929625ce70d507efe/.github/workflows/ci.yml#L305 step: docker compose run django pytest --cov --cov-branch --cov-report=xml -vvvv -rsa -m \"not local\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run django pytest --cov --cov-branch --cov-report=xml -vvvv -rsa -m \"not local\"",
+   "library": null,
+   "app_test": "test target: `docker compose run django pytest --cov --cov-branch --cov-report=xml -vvvv -rsa -m \"not local\"` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nationalarchives/ds-caselaw-public-ui/2d5c370b2355f0bb141e1c4929625ce70d507efe/.github/workflows/ci.yml#L305",
+  "https://raw.githubusercontent.com/nationalarchives/ds-caselaw-public-ui/2d5c370b2355f0bb141e1c4929625ce70d507efe/pytest.ini",
+  "config without -n"
+ ]
+}

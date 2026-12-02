@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check\\ \\(16.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "/^\\d+\\.\\d+\\.\\d+$/"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "check (${{ matrix.postgres-version }}${{ matrix.typescript != 6 && format(', ts{0}', matrix.typescript) || '' }})",
+   "postgres": "https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/.github/workflows/ci.yml#L31 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/.github/workflows/ci.yml#L64 step: pnpm test",
+     "https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/packages/connection-manager/package.json#L21 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ vars.TURBO_TEAM }}",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGHOST": "localhost",
+    "PGDATABASE": "postgres"
+   },
+   "regex": "check\\ \\(16.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-version": 16,
+     "typescript": 6
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/packages/connection-manager/package.json#L21",
+  "https://raw.githubusercontent.com/ts-safeql/safeql/7777a1f972eff3315b1dc76139e5b0a1e6dad741/packages/connection-manager/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

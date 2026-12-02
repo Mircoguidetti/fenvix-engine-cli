@@ -1,0 +1,65 @@
+{
+ "workflow_file": "hypha-ci.yml",
+ "workflow_path": ".github/workflows/hypha-ci.yml",
+ "test_workflow_file": ".github/workflows/hypha-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-be \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-be",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HyphaApp/hypha/06866730067b58ffa74a769f2dee065b08a4f2db/.github/workflows/hypha-ci.yml#L54 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HyphaApp/hypha/06866730067b58ffa74a769f2dee065b08a4f2db/.github/workflows/hypha-ci.yml#L136 step: uv run pytest --splits 3 --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path=.test_durations"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --splits 3 --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path=.test_durations",
+   "library": null,
+   "app_test": "test target: `uv run pytest --splits 3 --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path=.test_durations` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://hypha:hypha@localhost/hypha?sslmode=disable",
+    "DJANGO_SETTINGS_MODULE": "hypha.settings.test",
+    "SEND_MESSAGES": "False",
+    "APPLICATION_TRANSLATIONS_ENABLED": "1"
+   },
+   "regex": "test\\-be \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/HyphaApp/hypha/06866730067b58ffa74a769f2dee065b08a4f2db/.github/workflows/hypha-ci.yml#L136",
+  "",
+  ""
+ ]
+}

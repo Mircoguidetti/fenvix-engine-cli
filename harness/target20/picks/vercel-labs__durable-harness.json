@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "cli\\-check\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cli-check-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vercel-labs/durable-harness/24a8871c99dc98ab318c770cf0ef6ea83af1e7f1/.github/workflows/ci.yml#L160 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vercel-labs/durable-harness/24a8871c99dc98ab318c770cf0ef6ea83af1e7f1/.github/workflows/ci.yml#L189 step: pnpm --filter harness-world exec vitest run src/in-band-fence.test.ts src/docs-kernel.test.ts src/queue-postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter harness-world exec vitest run src/in-band-fence.test.ts src/docs-kernel.test.ts src/queue-postgres.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter harness-world exec vitest run src/in-band-fence.test.ts src/docs-kernel.test.ts src/queue-postgres.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "CLI_CHECK_WORLDS": "postgres",
+    "CLI_CHECK_OUT": "${{ github.workspace }}/.cli-check",
+    "WORKFLOW_POSTGRES_URL": "postgres://world:world@localhost:5432/world"
+   },
+   "regex": "cli\\-check\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vercel-labs/durable-harness/24a8871c99dc98ab318c770cf0ef6ea83af1e7f1/.github/workflows/ci.yml#L189",
+  "",
+  ""
+ ]
+}

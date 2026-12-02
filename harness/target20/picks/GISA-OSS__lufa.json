@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pull-ci.yml",
+ "workflow_path": ".github/workflows/pull-ci.yml",
+ "test_workflow_file": ".github/workflows/pull-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ lint\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run lint and tests",
+   "postgres": "https://raw.githubusercontent.com/GISA-OSS/lufa/5da37d8b816ed2f5cb4bd7a84ae85d960c0dddf9/.github/workflows/pull-ci.yml#L18 services.postgres.image docker.io/postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GISA-OSS/lufa/5da37d8b816ed2f5cb4bd7a84ae85d960c0dddf9/.github/workflows/pull-ci.yml#L55 step: cd tests/unit; PYTHONPATH=../..: pytest --cov=lufa -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd tests/unit; PYTHONPATH=../..: pytest --cov=lufa -v",
+   "library": null,
+   "app_test": "test target: `cd tests/unit; PYTHONPATH=../..: pytest --cov=lufa -v` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_DB": "test",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "secret"
+   },
+   "regex": "Run\\ lint\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GISA-OSS/lufa/5da37d8b816ed2f5cb4bd7a84ae85d960c0dddf9/.github/workflows/pull-ci.yml#L55",
+  "",
+  ""
+ ]
+}

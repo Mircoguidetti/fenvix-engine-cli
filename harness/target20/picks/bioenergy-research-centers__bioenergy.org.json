@@ -1,0 +1,65 @@
+{
+ "workflow_file": "qc.yaml",
+ "workflow_path": ".github/workflows/qc.yaml",
+ "test_workflow_file": ".github/workflows/qc.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bioenergy-research-centers/bioenergy.org/19ce5e7cd5a7de5d0704513d3c8a3455bffa87d3/.github/workflows/qc.yaml#L65 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bioenergy-research-centers/bioenergy.org/19ce5e7cd5a7de5d0704513d3c8a3455bffa87d3/.github/workflows/qc.yaml#L96 step: npm run test:integration",
+     "https://raw.githubusercontent.com/bioenergy-research-centers/bioenergy.org/19ce5e7cd5a7de5d0704513d3c8a3455bffa87d3/api/package.json#L10 test:integration: vitest run --config vitest.integration.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in api",
+   "step_env": {},
+   "env": {
+    "BIOENERGY_ORG_DB_HOST": "localhost",
+    "BIOENERGY_ORG_DB_LOCAL_PORT": "5432",
+    "BIOENERGY_ORG_DB_USER": "postgres",
+    "BIOENERGY_ORG_DB_PASSWORD": "postgres",
+    "BIOENERGY_ORG_DB_NAME": "bioenergy_test"
+   },
+   "regex": "api\\-integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/bioenergy-research-centers/bioenergy.org/19ce5e7cd5a7de5d0704513d3c8a3455bffa87d3/api/vitest.integration.config.js#L19",
+  "https://raw.githubusercontent.com/bioenergy-research-centers/bioenergy.org/19ce5e7cd5a7de5d0704513d3c8a3455bffa87d3/api/vitest.integration.config.js#L19",
+  ""
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(Python\\ 3\\.11\\)",
+  "pytest\\ performance\\ \\(non\\-blocking\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "pytest (Python ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/.github/workflows/backend-tests.yml#L70 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/.github/workflows/backend-tests.yml#L128 step: uv run coverage run -m pytest tests/ -v --tb=short -m \"not performance\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest tests/ -v --tb=short -m \"not performance\"",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest tests/ -v --tb=short -m \"not performance\"` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest\\ \\(Python\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "performance",
+   "name": "pytest performance (non-blocking)",
+   "postgres": "https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/.github/workflows/backend-tests.yml#L70 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/.github/workflows/backend-tests.yml#L210 step: uv run pytest tests/ -v --tb=short -m performance"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v --tb=short -m performance",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v --tb=short -m performance` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest\\ performance\\ \\(non\\-blocking\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/.github/workflows/backend-tests.yml#L128",
+  "https://raw.githubusercontent.com/SkyLab-tw/SkyLab/71212324bac99a2b3e2bc0fc80759b53fb37d2b3/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

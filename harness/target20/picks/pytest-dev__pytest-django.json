@@ -1,0 +1,63 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(linting,docs, 3\\.14, false\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pytest-dev/pytest-django/ad5867df0bbb8ba4743694fbf5489a6b58c00a07/.github/workflows/main.yml#L50 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pytest-dev/pytest-django/ad5867df0bbb8ba4743694fbf5489a6b58c00a07/.github/workflows/main.yml#L56 step: uv tool install tox==4.28.4 --with tox-uv",
+     "https://raw.githubusercontent.com/pytest-dev/pytest-django/ad5867df0bbb8ba4743694fbf5489a6b58c00a07/tox.ini#L21 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv tool install tox==4.28.4 --with tox-uv",
+   "library": null,
+   "app_test": "test target: `uv tool install tox==4.28.4 --with tox-uv` in .",
+   "step_env": {},
+   "env": {
+    "TOXENV": "${{ matrix.name }}"
+   },
+   "regex": "test \\(linting,docs, 3\\.14, false\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "linting,docs",
+     "python": "3.14",
+     "allow_failure": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/pytest-dev/pytest-django/ad5867df0bbb8ba4743694fbf5489a6b58c00a07/tox.ini#L21",
+  "",
+  ""
+ ]
+}

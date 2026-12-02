@@ -1,0 +1,65 @@
+{
+ "workflow_file": "build-and-package.yml",
+ "workflow_path": ".github/workflows/build-and-package.yml",
+ "test_workflow_file": ".github/workflows/build-and-package.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "development-*",
+    "playtesting"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Database migrations",
+   "postgres": "https://raw.githubusercontent.com/throneteki/throneteki/c2c33e87761f312270f5f0c381472dee4c2d1ce4/.github/workflows/build-and-package.yml#L48 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/throneteki/throneteki/c2c33e87761f312270f5f0c381472dee4c2d1ce4/.github/workflows/build-and-package.yml#L103 step: npm run test:db",
+     "https://raw.githubusercontent.com/throneteki/throneteki/c2c33e87761f312270f5f0c381472dee4c2d1ce4/package.json#L10 test:db: cross-env NODE_ENV=test node ./server/db/migrate.js up && cross-env NODE_ENV=test vitest run --config vitest.db.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {
+    "NODE_CONFIG": "{\"db\":{\"host\":\"localhost\",\"port\":5432,\"user\":\"throneteki\",\"password\":\"throneteki\"}}"
+   },
+   "env": {
+    "NODE_CONFIG": "{\"db\":{\"host\":\"localhost\",\"port\":5432,\"user\":\"throneteki\",\"password\":\"throneteki\"}}"
+   },
+   "regex": "Database\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/throneteki/throneteki/c2c33e87761f312270f5f0c381472dee4c2d1ce4/vitest.db.config.js#L10",
+  "https://raw.githubusercontent.com/throneteki/throneteki/c2c33e87761f312270f5f0c381472dee4c2d1ce4/vitest.db.config.js#L10",
+  ""
+ ]
+}

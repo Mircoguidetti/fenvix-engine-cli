@@ -1,0 +1,30 @@
+{
+ "repo": "i-dot-ai/minute",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-integrated",
+   "name": "Upload \u2192 transcribe \u2192 summary (real backend)",
+   "file": ".github/workflows/e2e-integrated.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/i-dot-ai/minute/329fb108b80877197be7989be8c3a15fa81a6f6c/.github/workflows/e2e-integrated.yml",
+   "regex": "Upload\\ \u2192\\ transcribe\\ \u2192\\ summary\\ \\(real\\ backend\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-mocked",
+   "name": "Mocked E2E (chromium/firefox/webkit)",
+   "file": ".github/workflows/e2e-mocked.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/i-dot-ai/minute/329fb108b80877197be7989be8c3a15fa81a6f6c/.github/workflows/e2e-mocked.yml",
+   "regex": "Mocked\\ E2E\\ \\(chromium/firefox/webkit\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

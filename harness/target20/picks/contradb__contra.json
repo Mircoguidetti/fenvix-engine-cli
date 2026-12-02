@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "continuous\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "continuous integration",
+   "postgres": "https://raw.githubusercontent.com/contradb/contra/13f38a5c32c0265f6e68ad059cbba55467a4415e/.github/workflows/test.yml#L13 services.postgres.image postgres:11.6",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/contradb/contra/13f38a5c32c0265f6e68ad059cbba55467a4415e/.github/workflows/test.yml#L38 step: yarn test",
+     "https://raw.githubusercontent.com/contradb/contra/13f38a5c32c0265f6e68ad059cbba55467a4415e/package.json#L40 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "CONTRADB_DATABASE_HOST": "localhost"
+   },
+   "regex": "continuous\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/contradb/contra/13f38a5c32c0265f6e68ad059cbba55467a4415e/package.json#L40",
+  "https://raw.githubusercontent.com/contradb/contra/13f38a5c32c0265f6e68ad059cbba55467a4415e/package.json",
+  "config without a serial key"
+ ]
+}

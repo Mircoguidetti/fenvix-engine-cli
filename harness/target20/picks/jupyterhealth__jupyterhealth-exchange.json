@@ -1,0 +1,68 @@
+{
+ "workflow_file": "be_test.yml",
+ "workflow_path": ".github/workflows/be_test.yml",
+ "test_workflow_file": ".github/workflows/be_test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ full\\ test\\ suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-full-test-suite",
+   "name": "Run full test suite",
+   "postgres": "https://raw.githubusercontent.com/jupyterhealth/jupyterhealth-exchange/f31d3655f9a604a3d3a93e2f3a7090a2ef8ac784/.github/workflows/be_test.yml#L20 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jupyterhealth/jupyterhealth-exchange/f31d3655f9a604a3d3a93e2f3a7090a2ef8ac784/.github/workflows/be_test.yml#L67 step: uv run pytest -vx tests/backend/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -vx tests/backend/",
+   "library": null,
+   "app_test": "test target: `uv run pytest -vx tests/backend/` in .",
+   "step_env": {},
+   "env": {
+    "REGISTRATION_INVITE_CODE": "jhe",
+    "SITE_URL": "http://localhost:8000",
+    "DB_NAME": "test_jhe_dev",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "OIDC_RSA_PRIVATE_KEY": "-----BEGIN RSA PRIVATE KEY-----\\Abc123\\n-----END RSA PRIVATE KEY-----",
+    "SECRET_KEY": "super-secret-key"
+   },
+   "regex": "Run\\ full\\ test\\ suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jupyterhealth/jupyterhealth-exchange/f31d3655f9a604a3d3a93e2f3a7090a2ef8ac784/.github/workflows/be_test.yml#L67",
+  "https://raw.githubusercontent.com/jupyterhealth/jupyterhealth-exchange/f31d3655f9a604a3d3a93e2f3a7090a2ef8ac784/pyproject.toml",
+  "config without -n"
+ ]
+}

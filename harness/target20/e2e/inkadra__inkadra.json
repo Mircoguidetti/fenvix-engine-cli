@@ -1,0 +1,42 @@
+{
+ "repo": "inkadra/inkadra",
+ "jobs": [
+  {
+   "job_id": "e2e-shard",
+   "name": "End-to-end (shard ${{ matrix.shard }}/6)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(shard\\ .*?/6\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-browsers",
+   "name": "End-to-end (${{ matrix.project }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 5
+  }
+ ],
+ "other_workflows": []
+}

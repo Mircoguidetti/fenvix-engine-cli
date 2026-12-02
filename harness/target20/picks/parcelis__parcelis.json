@@ -1,0 +1,64 @@
+{
+ "workflow_file": "postgres-integration.yml",
+ "workflow_path": ".github/workflows/postgres-integration.yml",
+ "test_workflow_file": ".github/workflows/postgres-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  ".+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/parcelis/parcelis/2beb16e18302f614b1a6cf9437d729a2e4c3a920/.github/workflows/postgres-integration.yml#L41 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/parcelis/parcelis/2beb16e18302f614b1a6cf9437d729a2e4c3a920/.github/workflows/postgres-integration.yml#L89 step: pnpm --filter @parcelis/api exec tsx --test 'src/tests/api-tokens/*.integration.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @parcelis/api exec tsx --test 'src/tests/api-tokens/*.integration.ts'",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @parcelis/api exec tsx --test 'src/tests/api-tokens/*.integration.ts'` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://parcelis:parcelis@localhost:5432/parcelis_integration_test?schema=public",
+    "OUTBOX_TEST_DATABASE_URL": "postgresql://parcelis:parcelis@localhost:5432/parcelis_integration_test?schema=public",
+    "INSTALLATION_TEST_DATABASE_URL": "postgresql://parcelis:parcelis@localhost:5432/parcelis_integration_test?schema=public",
+    "API_TOKEN_TEST_DATABASE_URL": "postgresql://parcelis:parcelis@localhost:5432/parcelis_integration_test?schema=public",
+    "OUTBOX_TEST_REDIS_URL": "redis://:parcelis-test@localhost:6379",
+    "LEASE_BILLING_INTEGRATION_TEST": "1",
+    "TENANT_DELETE_INTEGRATION_TEST": "1"
+   },
+   "regex": ".+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/parcelis/parcelis/2beb16e18302f614b1a6cf9437d729a2e4c3a920/.github/workflows/postgres-integration.yml#L89",
+  "",
+  ""
+ ]
+}

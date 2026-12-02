@@ -1,0 +1,30 @@
+{
+ "repo": "aomi-labs/aomi",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright Preview (non-blocking observation)",
+   "file": ".github/workflows/preview-e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/playwright.config.ts",
+   "regex": "Playwright\\ Preview\\ \\(non\\-blocking\\ observation\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "smoke",
+   "name": "smoke",
+   "file": ".github/workflows/production-smoke.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/playwright.config.ts",
+   "regex": "smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

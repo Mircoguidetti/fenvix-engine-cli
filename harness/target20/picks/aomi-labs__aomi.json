@@ -1,0 +1,106 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Packages\\ \u00b7\\ lint,\\ types,\\ tests,\\ builds",
+  "Apps\\ \u00b7\\ affected\\ surfaces"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "packages",
+   "name": "Packages \u00b7 lint, types, tests, builds",
+   "postgres": "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/.github/workflows/ci.yml#L77 services.auth-postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/.github/workflows/ci.yml#L126 step: pnpm exec vitest run --exclude packages/cli/src/release.test.ts --reporter=default --reporter=json --outputFile=output/ci/workspace-tests.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --exclude packages/cli/src/release.test.ts --reporter=default --reporter=json --outputFile=output/ci/workspace-tests.json",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --exclude packages/cli/src/release.test.ts --reporter=default --reporter=json --outputFile=output/ci/workspace-tests.json` in .",
+   "step_env": {},
+   "env": {
+    "AOMI_AUTH_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/aomi_auth_loopback_test_ci",
+    "AOMI_TEST_DATABASE_DISPOSABLE": "1",
+    "AOMI_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/aomi_auth_loopback_test_ci"
+   },
+   "regex": "Packages\\ \u00b7\\ lint,\\ types,\\ tests,\\ builds",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "apps",
+   "name": "Apps \u00b7 affected surfaces",
+   "postgres": "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/.github/workflows/ci.yml#L77 services.auth-postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/.github/workflows/ci.yml#L228 step: pnpm --filter portal exec vitest run --reporter=default --reporter=json --outputFile=../../output/ci/portal-tests.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter portal exec vitest run --reporter=default --reporter=json --outputFile=../../output/ci/portal-tests.json",
+   "library": null,
+   "app_test": "test target: `pnpm --filter portal exec vitest run --reporter=default --reporter=json --outputFile=../../output/ci/portal-tests.json` in .",
+   "step_env": {
+    "CHECK_PORTAL": "${{ needs.changes.outputs.portal }}",
+    "CHECK_BUILD": "${{ needs.changes.outputs.build }}",
+    "CHECK_LANDING": "${{ needs.changes.outputs.landing }}"
+   },
+   "env": {
+    "AOMI_AUTH_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/aomi_auth_loopback_test_ci",
+    "AOMI_TEST_DATABASE_DISPOSABLE": "1",
+    "AOMI_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/aomi_auth_loopback_test_ci",
+    "CHECK_PORTAL": "${{ needs.changes.outputs.portal }}",
+    "CHECK_BUILD": "${{ needs.changes.outputs.build }}",
+    "CHECK_LANDING": "${{ needs.changes.outputs.landing }}",
+    "BETTER_AUTH_SECRET": "ci-build-only-secret-at-least-32-bytes-long",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/aomi_auth_loopback_test_ci",
+    "NEXT_PUBLIC_PROJECT_ID": "0",
+    "NEXT_PUBLIC_PARA_API_KEY": "ci-fixture-not-a-secret",
+    "NEXT_PUBLIC_PARA_ENVIRONMENT": "BETA",
+    "BACKEND_URL": "${{ github.ref == 'refs/heads/prod' && 'https://api.aomi.dev' || 'https://api-staging.aomi.dev' }}",
+    "AOMI_AGENT_API_URL": "${{ github.ref == 'refs/heads/prod' && 'https://agent-tunnel.aomi.dev' || 'https://agent-staging-tunnel.aomi.dev' }}"
+   },
+   "regex": "Apps\\ \u00b7\\ affected\\ surfaces",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/.github/workflows/ci.yml#L126",
+  "https://raw.githubusercontent.com/aomi-labs/aomi/d25fc1b034abf187c861726ff4169033f2965a94/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

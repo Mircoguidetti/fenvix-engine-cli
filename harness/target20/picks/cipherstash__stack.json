@@ -1,0 +1,99 @@
+{
+ "workflow_file": "integration-drizzle.yml",
+ "workflow_path": ".github/workflows/integration-drizzle.yml",
+ "test_workflow_file": ".github/workflows/integration-drizzle.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Drizzle\\ v3\\ integration\\ \\(db=postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Drizzle v3 integration (db=${{ matrix.db }})",
+   "postgres": "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/actions/integration-db/action.yml#L67 compose step: docker compose -p \"$project\" -f \"$file\" up (postgres image in languages/typescript/examples/prisma/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/workflows/integration-drizzle.yml#L352 step: pnpm exec turbo run test:integration --filter @cipherstash/stack-drizzle --env-mode=loose",
+     "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/languages/typescript/packages/stack-drizzle/package.json#L55 test:integration: vitest run --config integration/vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test:integration --filter @cipherstash/stack-drizzle --env-mode=loose",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test:integration --filter @cipherstash/stack-drizzle --env-mode=loose` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ steps.db.outputs.database-url }}",
+    "PGRST_URL": "${{ steps.db.outputs.pgrest-url }}"
+   },
+   "env": {
+    "CS_WORKSPACE_CRN": "${{ inputs.workspace-crn }}",
+    "CS_CLIENT_ID": "${{ inputs.client-id }}",
+    "CS_CLIENT_KEY": "${{ inputs.client-key }}",
+    "CS_CLIENT_ACCESS_KEY": "${{ inputs.client-access-key }}",
+    "CLERK_MACHINE_TOKEN": "${{ secrets.CLERK_MACHINE_TOKEN }}",
+    "CLERK_MACHINE_TOKEN_B": "${{ secrets.CLERK_MACHINE_TOKEN_B }}",
+    "CS_IT_DB_VARIANT": "${{ matrix.db }}",
+    "CS_IT_SUITE": "integration/shared/**/*.integration.test.ts, integration/identity/**/*.integration.test.ts, integration/wasm/**/*.integration.test.ts",
+    "WANT_WASM": "${{ inputs.wasm }}",
+    "DOCKER_HUB_USERNAME": "${{ secrets.DOCKER_HUB_USERNAME }}",
+    "DOCKER_HUB_PASSWORD": "${{ secrets.DOCKER_HUB_PASSWORD }}",
+    "CS_PG_PORTS": "5432",
+    "CS_PGRST_PORTS": "3000",
+    "DB_VARIANT": "${{ inputs.db }}",
+    "JOB_ID": "${{ github.job }}",
+    "DATABASE_URL": "${{ steps.db.outputs.database-url }}",
+    "PGRST_URL": "${{ steps.db.outputs.pgrest-url }}"
+   },
+   "regex": "Drizzle\\ v3\\ integration\\ \\(db=postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "integration-prisma-next.yml",
+   ".github/workflows/integration-prisma-next.yml"
+  ],
+  [
+   "integration-supabase.yml",
+   ".github/workflows/integration-supabase.yml"
+  ],
+  [
+   "tests-bench.yml",
+   ".github/workflows/tests-bench.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/languages/typescript/packages/stack-drizzle/package.json#L55",
+  "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/languages/typescript/packages/stack-drizzle/integration/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

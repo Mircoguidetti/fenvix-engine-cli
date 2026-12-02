@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(prod\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.services }})",
+   "postgres": "https://raw.githubusercontent.com/c2corg/v6_api/c780193692cf71285355f75c8f1e361113b44e2c/.github/workflows/ci.yml#L63 services.postgres.image ${{ matrix.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/c2corg/v6_api/c780193692cf71285355f75c8f1e361113b44e2c/.github/workflows/ci.yml#L127 step: pytest -n 4 --cov-report term --cov-report xml --cov=c2corg_api --cov-fail-under=89"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -n 4 --cov-report term --cov-report xml --cov=c2corg_api --cov-fail-under=89",
+   "library": null,
+   "app_test": "test target: `pytest -n 4 --cov-report term --cov-report xml --cov=c2corg_api --cov-fail-under=89` in .",
+   "step_env": {
+    "NAVITIA_API_KEY": "${{ secrets.NAVITIA_API_KEY }}"
+   },
+   "env": {
+    "PGPASSWORD": "test",
+    "PGUSER": "postgres",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "NAVITIA_API_KEY": "${{ secrets.NAVITIA_API_KEY }}"
+   },
+   "regex": "test\\ \\(prod\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "services": "prod",
+     "postgres": "postgis/postgis:18-3.6",
+     "redis": "redis:8.6"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/c2corg/v6_api/c780193692cf71285355f75c8f1e361113b44e2c/.github/workflows/ci.yml#L127",
+  "",
+  ""
+ ]
+}

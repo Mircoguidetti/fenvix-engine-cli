@@ -1,0 +1,76 @@
+{
+ "workflow_file": "backend-test.yml",
+ "workflow_path": ".github/workflows/backend-test.yml",
+ "test_workflow_file": ".github/workflows/backend-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pythonitalia/pycon/0da495ac642d6f1bc02974495c42b09c544e9200/.github/workflows/backend-test.yml#L22 services.postgres.image postgres:18.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pythonitalia/pycon/0da495ac642d6f1bc02974495c42b09c544e9200/.github/workflows/backend-test.yml#L60 step: OUTPUT=$(uv run pytest --cov-report xml --cov=. --cov-fail-under 80 --durations 10 -n $CPUS)"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "OUTPUT=$(uv run pytest --cov-report xml --cov=. --cov-fail-under 80 --durations 10 -n $CPUS)",
+   "library": null,
+   "app_test": "test target: `OUTPUT=$(uv run pytest --cov-report xml --cov=. --cov-fail-under 80 --durations 10 -n $CPUS)` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "CACHE_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://redis:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://redis:6379/2",
+    "STRIPE_SECRET_API_KEY": "fake-key",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}",
+    "MEDIA_FILES_STORAGE_BACKEND": "django.core.files.storage.FileSystemStorage",
+    "STRIPE_SUBSCRIPTION_PRICE_ID": "",
+    "STRIPE_WEBHOOK_SIGNATURE_SECRET": ""
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "CACHE_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://redis:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://redis:6379/2",
+    "STRIPE_SECRET_API_KEY": "fake-key",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}",
+    "MEDIA_FILES_STORAGE_BACKEND": "django.core.files.storage.FileSystemStorage",
+    "STRIPE_SUBSCRIPTION_PRICE_ID": "",
+    "STRIPE_WEBHOOK_SIGNATURE_SECRET": ""
+   },
+   "regex": "unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "pytest -n $CPUS) https://raw.githubusercontent.com/pythonitalia/pycon/0da495ac642d6f1bc02974495c42b09c544e9200/.github/workflows/backend-test.yml#L60",
+  "",
+  "command-line -n value not literal"
+ ]
+}

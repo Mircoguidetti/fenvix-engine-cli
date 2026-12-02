@@ -1,0 +1,94 @@
+{
+ "workflow_file": "test-graphql.yml",
+ "workflow_path": ".github/workflows/test-graphql.yml",
+ "test_workflow_file": ".github/workflows/test-graphql.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-graphql"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-graphql",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uzh-bf/klicker-uzh/89ff98d3065f0f19ada01318d14f0c9e2419872b/.github/workflows/test-graphql.yml#L130 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uzh-bf/klicker-uzh/89ff98d3065f0f19ada01318d14f0c9e2419872b/.github/workflows/test-graphql.yml#L347 step: pnpm vitest run --coverage --coverage.provider=v8 --coverage.reporter=lcov --coverage.reportsDirectory=coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/uzh-bf/klicker-uzh/89ff98d3065f0f19ada01318d14f0c9e2419872b/.github/workflows/test-graphql.yml#L337 step `Run tests`: node --env-file \"${WORKER_ENV_FILE}\" apps/hatchet-worker-general/dist/index.js &",
+   "cmd": "pnpm vitest run --coverage --coverage.provider=v8 --coverage.reporter=lcov --coverage.reportsDirectory=coverage",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --coverage --coverage.provider=v8 --coverage.reporter=lcov --coverage.reportsDirectory=coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://klicker_test:klicker@localhost:5432/klicker_test",
+    "SHADOW_DATABASE_URL": "postgresql://klicker_test:klicker@localhost:5432/klicker_test_shadow",
+    "HATCHET_CLIENT_TLS_STRATEGY": "none",
+    "HATCHET_CLIENT_HOST_PORT": "localhost:7077",
+    "NODE_ENV": "test",
+    "HATCHET_API_URL": "http://localhost:8888",
+    "HATCHET_TENANT_ID": "707d0855-80ab-4e1f-a156-f1c4546cbf52",
+    "HATCHET_HOST_PORT": "7077",
+    "APP_ORIGIN_API": "http://api.klicker.com",
+    "APP_ORIGIN_AUTH": "http://auth.klicker.com",
+    "APP_ORIGIN_LTI": "http://lti.klicker.com",
+    "APP_ORIGIN_PWA": "http://pwa.klicker.com",
+    "APP_ORIGIN_MANAGE": "http://manage.klicker.com",
+    "APP_ORIGIN_CONTROL": "http://control.klicker.com",
+    "APP_ORIGIN_ASSESSMENT_API": "http://assessment-api.klicker.com",
+    "APP_ORIGIN_ASSESSMENT_PWA": "http://assessment.klicker.com"
+   },
+   "env": {
+    "SOURCE_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "SOURCE_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "CONTROL_SHA": "${{ github.workflow_sha }}",
+    "LOCKFILE_HASH": "${{ hashFiles('pnpm-lock.yaml') }}",
+    "DATABASE_URL": "postgresql://klicker_test:klicker@localhost:5432/klicker_test",
+    "SHADOW_DATABASE_URL": "postgresql://klicker_test:klicker@localhost:5432/klicker_test_shadow",
+    "HATCHET_CLIENT_TLS_STRATEGY": "none",
+    "HATCHET_CLIENT_HOST_PORT": "localhost:7077",
+    "NODE_ENV": "test",
+    "HATCHET_API_URL": "http://localhost:8888",
+    "HATCHET_TENANT_ID": "707d0855-80ab-4e1f-a156-f1c4546cbf52",
+    "HATCHET_HOST_PORT": "7077",
+    "APP_ORIGIN_API": "http://api.klicker.com",
+    "APP_ORIGIN_AUTH": "http://auth.klicker.com",
+    "APP_ORIGIN_LTI": "http://lti.klicker.com",
+    "APP_ORIGIN_PWA": "http://pwa.klicker.com",
+    "APP_ORIGIN_MANAGE": "http://manage.klicker.com",
+    "APP_ORIGIN_CONTROL": "http://control.klicker.com",
+    "APP_ORIGIN_ASSESSMENT_API": "http://assessment-api.klicker.com",
+    "APP_ORIGIN_ASSESSMENT_PWA": "http://assessment.klicker.com"
+   },
+   "regex": "test\\-graphql",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/uzh-bf/klicker-uzh/89ff98d3065f0f19ada01318d14f0c9e2419872b/.github/workflows/test-graphql.yml#L347",
+  "",
+  ""
+ ]
+}

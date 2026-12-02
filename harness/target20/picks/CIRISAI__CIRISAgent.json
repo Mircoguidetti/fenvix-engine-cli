@@ -1,0 +1,64 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(persist\\ backend\\ =\\ postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Test (persist backend = postgres)",
+   "postgres": "https://raw.githubusercontent.com/CIRISAI/CIRISAgent/b173f09ba81b762e752d60353ad1ca7d9a2198c5/.github/workflows/build.yml#L352 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CIRISAI/CIRISAgent/b173f09ba81b762e752d60353ad1ca7d9a2198c5/.github/workflows/build.yml step: timeout --signal=SIGTERM --kill-after=30 900    pytest      tests/ciris_engine/logic/persistence/      tests/test_persistence/      -n 4      --reruns=2 --rerun"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout --signal=SIGTERM --kill-after=30 900    pytest      tests/ciris_engine/logic/persistence/      tests/test_persistence/      -n 4      --reruns=2 --reruns-delay=1      --timeout=120      -k \"not sqlite_only\"      -m \"not skip_postgres\"",
+   "library": null,
+   "app_test": "test target: `timeout --signal=SIGTERM --kill-after=30 900    pytest      tests/ciris_engine/logic/persistence/      tests/test_persistence/      -n 4      --reruns=2 --rerun` in .",
+   "step_env": {
+    "CI": "True",
+    "CIRIS_DB_URL": "postgresql://ciris_test:ciris_test_password@localhost:5432/ciris_test_db",
+    "CIRIS_TEST_BACKEND": "postgres"
+   },
+   "env": {
+    "CI": "True",
+    "CIRIS_DB_URL": "postgresql://ciris_test:ciris_test_password@localhost:5432/ciris_test_db",
+    "CIRIS_TEST_BACKEND": "postgres"
+   },
+   "regex": "Test\\ \\(persist\\ backend\\ =\\ postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/CIRISAI/CIRISAgent/b173f09ba81b762e752d60353ad1ca7d9a2198c5/.github/workflows/build.yml",
+  "",
+  ""
+ ]
+}

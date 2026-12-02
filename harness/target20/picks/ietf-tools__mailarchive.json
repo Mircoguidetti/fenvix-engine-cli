@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-run-tests.yml",
+ "workflow_path": ".github/workflows/ci-run-tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / Python\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-python",
+   "name": "Python Tests",
+   "postgres": "https://raw.githubusercontent.com/ietf-tools/mailarchive/b21fac0f00137edf3b450cacb647a3203bb5f432/.github/workflows/tests.yml#L48 services.db.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ietf-tools/mailarchive/b21fac0f00137edf3b450cacb647a3203bb5f432/.github/workflows/tests.yml#L89 step: pytest tests -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests -v",
+   "library": null,
+   "app_test": "test target: `pytest tests -v` in .",
+   "step_env": {},
+   "env": {
+    "DATABASES_PASSWORD": "RkTkDPFnKpko",
+    "ELASTICSEARCH_HOST": "elasticsearch",
+    "TYPESENSE_HOST": "typesense",
+    "TYPESENSE_API_KEY": "xyz"
+   },
+   "regex": "tests / Python\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "manual-run-tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ietf-tools/mailarchive/b21fac0f00137edf3b450cacb647a3203bb5f432/.github/workflows/tests.yml#L89",
+  "",
+  ""
+ ]
+}

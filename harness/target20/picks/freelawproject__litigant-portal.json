@@ -1,0 +1,66 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/smoke.yml",
+ "caller_job": "smoke",
+ "test_job_names": [
+  "smoke / smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/.github/workflows/smoke.yml#L26 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/.github/workflows/smoke.yml#L104 step: make smoke BASE_URL=http://localhost:8000",
+     "https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/Makefile#L66 make smoke"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/.github/workflows/smoke.yml#L90 step `Wait for /api/health/`: until curl --silent --fail --max-time 5 --output /dev/null http://localhost:8000/api/health/; do",
+   "cmd": "make smoke BASE_URL=http://localhost:8000",
+   "library": null,
+   "app_test": "test target: `make smoke BASE_URL=http://localhost:8000` in .",
+   "step_env": {},
+   "env": {
+    "IMAGE": "${{ inputs.image }}",
+    "AWS_BEARER_TOKEN_BEDROCK": "${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}",
+    "NAME": "${{ steps.artifact.outputs.name }}",
+    "URL": "${{ steps.traces.outputs.artifact-url }}"
+   },
+   "regex": "smoke / smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy.yml",
+   ".github/workflows/tests.yml"
+  ],
+  [
+   "qa-deploy.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/Makefile#L66",
+  "https://raw.githubusercontent.com/freelawproject/litigant-portal/bd6700c0f680358d1789f0d06129c4f40d442a89/pyproject.toml",
+  "config without -n"
+ ]
+}

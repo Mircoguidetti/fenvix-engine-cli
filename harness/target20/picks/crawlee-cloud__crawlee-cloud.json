@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/crawlee-cloud/crawlee-cloud/544ab94889ebdc5942c28b24da7bb6395f6d2a55/.github/workflows/ci.yml#L42 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/crawlee-cloud/crawlee-cloud/544ab94889ebdc5942c28b24da7bb6395f6d2a55/.github/workflows/ci.yml#L105 step: npx vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.integration.config.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.integration.config.ts` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/crawlee_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_ACCESS_KEY": "minioadmin",
+    "S3_SECRET_KEY": "minioadmin",
+    "S3_BUCKET": "crawlee-test",
+    "S3_REGION": "us-east-1",
+    "S3_FORCE_PATH_STYLE": "true",
+    "API_SECRET": "integration-test-secret-at-least-32-characters",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/crawlee_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_ACCESS_KEY": "minioadmin",
+    "S3_SECRET_KEY": "minioadmin",
+    "S3_BUCKET": "crawlee-test",
+    "S3_REGION": "us-east-1",
+    "S3_FORCE_PATH_STYLE": "true",
+    "API_SECRET": "integration-test-secret-at-least-32-characters",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "NODE_ENV": "test"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/crawlee-cloud/crawlee-cloud/544ab94889ebdc5942c28b24da7bb6395f6d2a55/.github/workflows/ci.yml#L105",
+  "https://raw.githubusercontent.com/crawlee-cloud/crawlee-cloud/544ab94889ebdc5942c28b24da7bb6395f6d2a55/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

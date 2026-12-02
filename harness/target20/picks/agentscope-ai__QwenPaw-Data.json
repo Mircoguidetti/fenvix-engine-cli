@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": "Database integration",
+   "postgres": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw-Data/7b0138ad60a0bf7a2312d738e38f9d3ce9593e6c/.github/workflows/ci.yml#L301 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agentscope-ai/QwenPaw-Data/7b0138ad60a0bf7a2312d738e38f9d3ce9593e6c/.github/workflows/ci.yml#L348 step: uv run pytest -q tests/integration/test_database_services.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/agentscope-ai/QwenPaw-Data/7b0138ad60a0bf7a2312d738e38f9d3ce9593e6c/.github/workflows/ci.yml#L381 step `Context API smoke with real dependencies`: --port 8799 --log-level warning &",
+   "cmd": "uv run pytest -q tests/integration/test_database_services.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/integration/test_database_services.py` in .",
+   "step_env": {
+    "QWENPAW_DATA_INTEGRATION_DATABASES": "1",
+    "QWENPAW_DATA_TEST_POSTGRES_DSN": "postgresql://qwenpaw_data:qwenpaw-data-test@127.0.0.1:5432/qwenpaw_data",
+    "QWENPAW_DATA_TEST_MYSQL_HOST": "127.0.0.1",
+    "QWENPAW_DATA_TEST_MYSQL_PASSWORD": "qwenpaw-data-test",
+    "QWENPAW_DATA_TEST_NEO4J_URI": "bolt://127.0.0.1:7687",
+    "QWENPAW_DATA_TEST_NEO4J_PASSWORD": "qwenpaw-data-test"
+   },
+   "env": {
+    "QWENPAW_DATA_INTEGRATION_DATABASES": "1",
+    "QWENPAW_DATA_TEST_POSTGRES_DSN": "postgresql://qwenpaw_data:qwenpaw-data-test@127.0.0.1:5432/qwenpaw_data",
+    "QWENPAW_DATA_TEST_MYSQL_HOST": "127.0.0.1",
+    "QWENPAW_DATA_TEST_MYSQL_PASSWORD": "qwenpaw-data-test",
+    "QWENPAW_DATA_TEST_NEO4J_URI": "bolt://127.0.0.1:7687",
+    "QWENPAW_DATA_TEST_NEO4J_PASSWORD": "qwenpaw-data-test",
+    "CM_BATCH_NEO4J_URI": "bolt://127.0.0.1:7687",
+    "CM_BATCH_NEO4J_PASSWORD": "qwenpaw-data-test",
+    "CM_EXPLORER_TEST_NEO4J_URI": "bolt://127.0.0.1:7687",
+    "CM_EXPLORER_TEST_NEO4J_PASSWORD": "qwenpaw-data-test",
+    "QWENPAW_DATA_HOME": "${{ runner.temp }}/context-smoke-home",
+    "QWENPAW_DATA_DB_URL": "sqlite+aiosqlite:///${{ runner.temp }}/context-smoke.db",
+    "QWENPAW_DATA_ENV_FILE": "/dev/null",
+    "NEO4J_URI": "bolt://127.0.0.1:7687",
+    "NEO4J_USER": "neo4j",
+    "NEO4J_PASSWORD": "qwenpaw-data-test"
+   },
+   "regex": "Database\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agentscope-ai/QwenPaw-Data/7b0138ad60a0bf7a2312d738e38f9d3ce9593e6c/.github/workflows/ci.yml#L348",
+  "https://raw.githubusercontent.com/agentscope-ai/QwenPaw-Data/7b0138ad60a0bf7a2312d738e38f9d3ce9593e6c/pyproject.toml",
+  "config without -n"
+ ]
+}

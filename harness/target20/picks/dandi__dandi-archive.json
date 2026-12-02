@@ -1,0 +1,68 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dandi/dandi-archive/1e9edaa7cb2f927e3dffb67be6438d4480c6959f/.github/workflows/backend-ci.yml#L20 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dandi/dandi-archive/1e9edaa7cb2f927e3dffb67be6438d4480c6959f/.github/workflows/backend-ci.yml#L72 step: uv run tox",
+     "https://raw.githubusercontent.com/dandi/dandi-archive/1e9edaa7cb2f927e3dffb67be6438d4480c6959f/tox.ini#L45 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run tox",
+   "library": null,
+   "app_test": "test target: `uv run tox` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/django",
+    "DJANGO_CELERY_BROKER_URL": "amqp://localhost:5672/",
+    "DJANGO_MINIO_STORAGE_URL": "http://minioAccessKey:minioSecretKey@localhost:9000/django-storage-testing",
+    "DJANGO_DANDI_WEB_APP_URL": "http://localhost:8085",
+    "DJANGO_DANDI_API_URL": "http://localhost:8000",
+    "DJANGO_DANDI_JUPYTERHUB_URL": "https://hub.dandiarchive.org/",
+    "DJANGO_DANDI_INSTANCE_NAME": "DEV-DANDI",
+    "DJANGO_DANDI_INSTANCE_IDENTIFIER": "RRID:ABC_123456",
+    "DJANGO_DANDI_DOI_API_PREFIX": "10.80507",
+    "DJANGO_SETTINGS_MODULE": "dandiapi.settings.development"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/dandi/dandi-archive/1e9edaa7cb2f927e3dffb67be6438d4480c6959f/tox.ini#L45",
+  "https://raw.githubusercontent.com/dandi/dandi-archive/1e9edaa7cb2f927e3dffb67be6438d4480c6959f/pyproject.toml",
+  "config without -n"
+ ]
+}

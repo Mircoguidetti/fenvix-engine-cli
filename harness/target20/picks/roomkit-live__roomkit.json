@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(real\\ Postgres\\ \\+\\ WebRTC\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (real Postgres + WebRTC)",
+   "postgres": "https://raw.githubusercontent.com/roomkit-live/roomkit/ac869191eced14a7bedeab4b7296834023d66fae/.github/workflows/ci.yml#L272 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/roomkit-live/roomkit/ac869191eced14a7bedeab4b7296834023d66fae/.github/workflows/ci.yml step: uv run --with fastapi --with httpx2 pytest -v --junitxml=test-results/integration.xml tests/test_store_postgres.py tests/test_postgres_multiprocess.py tests/orc"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --with fastapi --with httpx2 pytest -v --junitxml=test-results/integration.xml tests/test_store_postgres.py tests/test_postgres_multiprocess.py tests/orchestration/test_discussion_process_death.py tests/test_verification_release_cancel.py tests/test_store_room_contract.py tests/test_store_identity_scoping.py tests/test_identity_verification.py tests/test_lanes_multiworker.py tests/test_kit_close.py tests/test_kit_close_doors.py tests/test_inbound_connection_budget.py tests/test_webrtc_offer_auth.py tests/test_webrtc_rtc_configuration.py tests/test_store_binding_contract.py tests/test_voice_delivery_store.py tests/test_knowledge_postgres.py tests/delivery/test_redis_integration.py tests/test_turns_redis.py tests/test_pyav_decode_native.py tests/test_fastrtc_audio_session.py tests/test_fastrtc_playback.py tests/test_fastrtc_realtime_transport.py",
+   "library": null,
+   "app_test": "test target: `uv run --with fastapi --with httpx2 pytest -v --junitxml=test-results/integration.xml tests/test_store_postgres.py tests/test_postgres_multiprocess.py tests/orc` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/roomkit_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ROOMKIT_TEST_TURN_BACKEND": "redis"
+   },
+   "regex": "Integration\\ \\(real\\ Postgres\\ \\+\\ WebRTC\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/roomkit-live/roomkit/ac869191eced14a7bedeab4b7296834023d66fae/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/roomkit-live/roomkit/ac869191eced14a7bedeab4b7296834023d66fae/pyproject.toml",
+  "config without -n"
+ ]
+}

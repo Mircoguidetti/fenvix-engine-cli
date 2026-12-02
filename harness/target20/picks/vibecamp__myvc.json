@@ -1,0 +1,63 @@
+{
+ "workflow_file": "app.yml",
+ "workflow_path": ".github/workflows/app.yml",
+ "test_workflow_file": ".github/workflows/app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vibecamp/myvc/d0f05cf8bc263f1548acf0adbb73fd7959683347/.github/workflows/app.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vibecamp/myvc/d0f05cf8bc263f1548acf0adbb73fd7959683347/.github/workflows/app.yml#L58 step: pnpm vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vibecamp",
+    "JWT_SECRET": "ci-only",
+    "STRIPE_SECRET_KEY": "sk_test_ci",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci",
+    "APP_BASE_URL": "http://localhost:3000",
+    "AV_NEEDS_EMAIL": "av-needs@example.com"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/vibecamp/myvc/d0f05cf8bc263f1548acf0adbb73fd7959683347/.github/workflows/app.yml#L58",
+  "https://raw.githubusercontent.com/vibecamp/myvc/d0f05cf8bc263f1548acf0adbb73fd7959683347/app/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

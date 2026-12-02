@@ -1,0 +1,60 @@
+{
+ "workflow_file": "pythontest.yml",
+ "workflow_path": ".github/workflows/pythontest.yml",
+ "test_workflow_file": ".github/workflows/pythontest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "django\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "django-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kanedata/find-that-charity/083b738d7f70777f29fb321fea385dccaa4b8f29/.github/workflows/pythontest.yml#L9 services.postgres_data.image postgres:16.1",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kanedata/find-that-charity/083b738d7f70777f29fb321fea385dccaa4b8f29/.github/workflows/pythontest.yml#L58 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/github_actions_data",
+    "DATABASE_ADMIN_URL": "postgres://postgres:postgres@localhost:5433/github_actions_admin",
+    "SECRET_KEY": "1234567890"
+   },
+   "regex": "django\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kanedata/find-that-charity/083b738d7f70777f29fb321fea385dccaa4b8f29/.github/workflows/pythontest.yml#L58",
+  "https://raw.githubusercontent.com/kanedata/find-that-charity/083b738d7f70777f29fb321fea385dccaa4b8f29/pyproject.toml",
+  "config without -n"
+ ]
+}

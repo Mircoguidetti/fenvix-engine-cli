@@ -1,0 +1,18 @@
+{
+ "repo": "PicPeak/picpeak",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "${{ github.event_name == 'pull_request' && 'e2e-smoke' || 'e2e-full' }}",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/PicPeak/picpeak/ff8ade24fcf55a9764ea9658153f5f5832a9a492/playwright.config.ts",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

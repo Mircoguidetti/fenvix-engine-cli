@@ -1,0 +1,76 @@
+{
+ "workflow_file": "dbos-nestjs-starter.yml",
+ "workflow_path": ".github/workflows/dbos-nestjs-starter.yml",
+ "test_workflow_file": ".github/workflows/dbos-nestjs-starter.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dbos-inc/dbos-demo-apps/dca74bf25d5cf6b022ceee1a2a4d68b321aa230e/.github/workflows/dbos-nestjs-starter.yml#L28 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dbos-inc/dbos-demo-apps/dca74bf25d5cf6b022ceee1a2a4d68b321aa230e/.github/workflows/dbos-nestjs-starter.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/dbos-inc/dbos-demo-apps/dca74bf25d5cf6b022ceee1a2a4d68b321aa230e/typescript/dbos-nestjs-starter/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in typescript/dbos-nestjs-starter",
+   "step_env": {
+    "PGPASSWORD": "dbos"
+   },
+   "env": {
+    "PGPASSWORD": "dbos"
+   },
+   "regex": "build \\(24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "interops.yml",
+   ".github/workflows/interops.yml"
+  ],
+  [
+   "python-widget-store.yml",
+   ".github/workflows/python-widget-store.yml"
+  ],
+  [
+   "widget-store.yml",
+   ".github/workflows/widget-store.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dbos-inc/dbos-demo-apps/dca74bf25d5cf6b022ceee1a2a4d68b321aa230e/typescript/dbos-nestjs-starter/package.json#L15",
+  "https://raw.githubusercontent.com/dbos-inc/dbos-demo-apps/dca74bf25d5cf6b022ceee1a2a4d68b321aa230e/typescript/dbos-nestjs-starter/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "repo": "idenplane/idenplane",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "admin-ui-e2e",
+   "name": "Admin UI E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/ci.yml",
+   "regex": "Admin\\ UI\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "pg-tools-e2e",
+   "name": "pg_dump / pg_restore e2e suites",
+   "file": ".github/workflows/restore-drill.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/idenplane/idenplane/d370f7d8f8c277a5c3d664f01a380fee24c699e8/.github/workflows/restore-drill.yml",
+   "regex": "pg_dump\\ /\\ pg_restore\\ e2e\\ suites( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "repo": "powerhouse-inc/powerhouse",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "vetra-e2e-tests",
+   "name": "Run Vetra E2E Tests${{ matrix.name-suffix }}",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/e2e-tests.yml",
+   "regex": "Run\\ Vetra\\ E2E\\ Tests.*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "package-e2e-tests",
+   "name": "Run Package E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/e2e-tests.yml",
+   "regex": "Run\\ Package\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "workflow-piece-e2e-tests",
+   "name": "Run Workflow Piece E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/e2e-tests.yml",
+   "regex": "Run\\ Workflow\\ Piece\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "switchboard-e2e-tests",
+   "name": "Run Switchboard E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/e2e-tests.yml",
+   "regex": "Run\\ Switchboard\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "recipes-e2e-tests",
+   "name": "Run Recipes E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/e2e-tests.yml",
+   "regex": "Run\\ Recipes\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

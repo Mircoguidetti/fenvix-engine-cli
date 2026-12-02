@@ -1,0 +1,71 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uselotus/lotus/9c4fe5daa746b0136a1ea0aed54930e37289ab78/.github/workflows/pytest.yml#L21 services.postgres.image timescale/timescaledb:latest-pg14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uselotus/lotus/9c4fe5daa746b0136a1ea0aed54930e37289ab78/.github/workflows/pytest.yml#L90 step: if poetry run pytest -x --cov=. --cov-report term-missing --cov-fail-under=30; then"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "if poetry run pytest -x --cov=. --cov-report term-missing --cov-fail-under=30; then",
+   "library": null,
+   "app_test": "test target: `if poetry run pytest -x --cov=. --cov-report term-missing --cov-fail-under=30; then` in ./backend",
+   "step_env": {
+    "RETRY_DESCRIPTION": "Running tests with coverage"
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "lotus.settings",
+    "PYTHONPATH": ".",
+    "SECRET_KEY": "${{ secrets.SECRET_KEY }}",
+    "STRIPE_LIVE_SECRET_KEY": "${{ secrets.STRIPE_LIVE_SECRET_KEY }}",
+    "STRIPE_TEST_SECRET_KEY": "${{ secrets.STRIPE_TEST_SECRET_KEY }}",
+    "DEBUG": "False",
+    "KAFKA_URL": "localhost:9092",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SELF_HOSTED": "${{ secrets.SELF_HOSTED }}",
+    "RETRY_DESCRIPTION": "Running tests with coverage"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uselotus/lotus/9c4fe5daa746b0136a1ea0aed54930e37289ab78/.github/workflows/pytest.yml#L90",
+  "https://raw.githubusercontent.com/uselotus/lotus/9c4fe5daa746b0136a1ea0aed54930e37289ab78/backend/pytest.ini",
+  "config without -n"
+ ]
+}

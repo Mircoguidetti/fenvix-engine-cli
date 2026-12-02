@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "fmt\\ \u00b7\\ clippy\\ \u00b7\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "fmt \u00b7 clippy \u00b7 test",
+   "postgres": "https://raw.githubusercontent.com/pleaseai/shunt/3b2badce8521d519cad1c43804794f4d42e0e183/.github/workflows/ci.yml#L34 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pleaseai/shunt/3b2badce8521d519cad1c43804794f4d42e0e183/.github/workflows/ci.yml#L87 step: npm test",
+     "https://raw.githubusercontent.com/pleaseai/shunt/3b2badce8521d519cad1c43804794f4d42e0e183/ui/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in ui",
+   "step_env": {},
+   "env": {
+    "CARGO_INCREMENTAL": "0",
+    "SHUNT_TEST_POSTGRES_URL": "postgres://shunt:shunt-ci@localhost:5432/shunt_test",
+    "SHUNT_TEST_POSTGRES_REQUIRED": "1"
+   },
+   "regex": "fmt\\ \u00b7\\ clippy\\ \u00b7\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/pleaseai/shunt/3b2badce8521d519cad1c43804794f4d42e0e183/ui/package.json#L14",
+  "https://raw.githubusercontent.com/pleaseai/shunt/3b2badce8521d519cad1c43804794f4d42e0e183/ui/vite.config.ts",
+  "config without a serial key"
+ ]
+}

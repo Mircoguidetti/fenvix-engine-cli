@@ -1,0 +1,65 @@
+{
+ "workflow_file": "datamodel-test.yml",
+ "workflow_path": ".github/workflows/datamodel-test.yml",
+ "test_workflow_file": ".github/workflows/datamodel-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests\\ and\\ deploy\\ demo\\ data"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "docker-tests",
+   "name": "Run tests and deploy demo data",
+   "postgres": "https://raw.githubusercontent.com/opengisch/signalo/30e14774d56e93d127c0f4d978fa11d1acdb196d/.github/workflows/datamodel-test.yml#L80 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opengisch/signalo/30e14774d56e93d127c0f4d978fa11d1acdb196d/.github/workflows/datamodel-test.yml#L108 step: docker compose run --entrypoint pytest pum"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run --entrypoint pytest pum",
+   "library": null,
+   "app_test": "test target: `docker compose run --entrypoint pytest pum` in .",
+   "step_env": {},
+   "env": {
+    "DEMO_DATA": "Lausanne",
+    "PGSERVICE": "pg_signalo",
+    "DB_NAME": "signalo",
+    "RUN_TESTS": "True",
+    "COMPOSE_PROFILES": "qgis",
+    "BODY": "${{ inputs.body }}"
+   },
+   "regex": "Run\\ tests\\ and\\ deploy\\ demo\\ data",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opengisch/signalo/30e14774d56e93d127c0f4d978fa11d1acdb196d/.github/workflows/datamodel-test.yml#L108",
+  "",
+  ""
+ ]
+}

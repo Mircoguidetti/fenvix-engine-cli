@@ -1,0 +1,69 @@
+{
+ "workflow_file": "check-pr-reactor.yml",
+ "workflow_path": ".github/workflows/check-pr-reactor.yml",
+ "test_workflow_file": ".github/workflows/check-pr-reactor.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Reactor\\ \\(shard\\ .+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-reactor",
+   "name": "Test Reactor (shard ${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/check-pr-reactor.yml#L52 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/.github/workflows/check-pr-reactor.yml step: pnpm test:reactor --coverage.enabled=false --shard=${{ matrix.shard }}/3 --reporter=default --reporter=json --outputFile.json=vitest-timings.json",
+     "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/package.json#L20 test:reactor: pnpm --filter=@powerhousedao/reactor run test",
+     "https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/packages/reactor/package.json#L29 test: vitest run --coverage --printConsoleTrace=true --silent=false"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:reactor --coverage.enabled=false --shard=${{ matrix.shard }}/3 --reporter=default --reporter=json --outputFile.json=vitest-timings.json",
+   "library": null,
+   "app_test": "test target: `pnpm test:reactor --coverage.enabled=false --shard=${{ matrix.shard }}/3 --reporter=default --reporter=json --outputFile.json=vitest-timings.json` in .",
+   "step_env": {},
+   "env": {
+    "REACTOR_TEST_PG_URL": "postgres://postgres:postgres@postgres:5432/reactor"
+   },
+   "regex": "Test\\ Reactor\\ \\(shard\\ .+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "e2e-tests.yml",
+   ".github/workflows/e2e-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/powerhouse-inc/powerhouse/128ce3648be968f8638bec359db08dd7528d6872/packages/reactor/package.json#L29",
+  "",
+  ""
+ ]
+}

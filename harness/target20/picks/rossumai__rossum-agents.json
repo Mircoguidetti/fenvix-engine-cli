@@ -1,0 +1,61 @@
+{
+ "workflow_file": "rossum-agent-tests.yaml",
+ "workflow_path": ".github/workflows/rossum-agent-tests.yaml",
+ "test_workflow_file": ".github/workflows/rossum-agent-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "ds-rossum-agent-release-branch-v2"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rossumai/rossum-agents/64a43026208e246947924c8807610bdd8bcb400e/.github/workflows/rossum-agent-tests.yaml#L24 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rossumai/rossum-agents/64a43026208e246947924c8807610bdd8bcb400e/.github/workflows/rossum-agent-tests.yaml#L54 step: uv run coverage run --source=rossum_agent -m pytest tests -v --junitxml=report.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run --source=rossum_agent -m pytest tests -v --junitxml=report.xml",
+   "library": null,
+   "app_test": "test target: `uv run coverage run --source=rossum_agent -m pytest tests -v --junitxml=report.xml` in rossum-agent",
+   "step_env": {},
+   "env": {},
+   "regex": "tests \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/rossumai/rossum-agents/64a43026208e246947924c8807610bdd8bcb400e/.github/workflows/rossum-agent-tests.yaml#L54",
+  "https://raw.githubusercontent.com/rossumai/rossum-agents/64a43026208e246947924c8807610bdd8bcb400e/rossum-agent/pyproject.toml",
+  "config without -n"
+ ]
+}

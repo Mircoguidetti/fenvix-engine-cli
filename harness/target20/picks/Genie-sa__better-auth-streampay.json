@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "quality",
+ "test_job_names": [
+  "Quality\\ gate / PostgreSQL\\ migrations\\ and\\ webhook\\ claims"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL migrations and webhook claims",
+   "postgres": "https://raw.githubusercontent.com/Genie-sa/better-auth-streampay/d7607aa395ac3afc055dc952d0a883e14cd6ffe2/.github/workflows/ci.yml#L80 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Genie-sa/better-auth-streampay/d7607aa395ac3afc055dc952d0a883e14cd6ffe2/.github/workflows/ci.yml#L104 step: pnpm test:postgres",
+     "https://raw.githubusercontent.com/Genie-sa/better-auth-streampay/d7607aa395ac3afc055dc952d0a883e14cd6ffe2/package.json#L85 test:postgres: vitest run tests/integration/postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:postgres",
+   "library": null,
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "step_env": {},
+   "env": {
+    "STREAMPAY_TEST_DATABASE_URL": "postgres://streampay_test:test-only-password@127.0.0.1:5432/streampay_plugin_test"
+   },
+   "regex": "Quality\\ gate / PostgreSQL\\ migrations\\ and\\ webhook\\ claims",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Genie-sa/better-auth-streampay/d7607aa395ac3afc055dc952d0a883e14cd6ffe2/package.json#L85",
+  "https://raw.githubusercontent.com/Genie-sa/better-auth-streampay/d7607aa395ac3afc055dc952d0a883e14cd6ffe2/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

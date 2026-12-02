@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Required\\ Tests:\\ py310\\-openssl"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "required-tests",
+   "name": "Required Tests: ${{ matrix.toxenv }}",
+   "postgres": "https://raw.githubusercontent.com/eventlet/eventlet/f909239be5813ddf8f77bcf1dbfc90a530c0bd05/.github/workflows/test.yaml#L23 services.postgres.image postgres:13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eventlet/eventlet/f909239be5813ddf8f77bcf1dbfc90a530c0bd05/.github/workflows/test.yaml#L77 step: pip install codecov tox",
+     "https://raw.githubusercontent.com/eventlet/eventlet/f909239be5813ddf8f77bcf1dbfc90a530c0bd05/tox.ini#L27 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install codecov tox",
+   "library": null,
+   "app_test": "test target: `pip install codecov tox` in .",
+   "step_env": {},
+   "env": {
+    "EVENTLET_DB_TEST_AUTH": "{\"psycopg2\": {\"host\": \"127.0.0.1\", \"port\": 5432, \"user\": \"postgres\", \"password\": \"secret\"}, \"MySQLdb\": {\"host\": \"127.0.0.1\", \"port\": 3306, \"passwd\": \"\", \"user\": \"root\"}}"
+   },
+   "regex": "Required\\ Tests:\\ py310\\-openssl",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "py": "3.10",
+     "toxenv": "py310-openssl",
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eventlet/eventlet/f909239be5813ddf8f77bcf1dbfc90a530c0bd05/tox.ini#L27",
+  "",
+  ""
+ ]
+}

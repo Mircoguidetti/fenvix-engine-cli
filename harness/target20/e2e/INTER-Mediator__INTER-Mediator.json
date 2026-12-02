@@ -1,0 +1,54 @@
+{
+ "repo": "INTER-Mediator/INTER-Mediator",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "run",
+   "name": "End-to-End Test for Chrome on ${{ matrix.operating-system }} with PHP ${{ matrix.php-versions }}",
+   "file": ".github/workflows/e2e-test-chrome-auth.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.operating-system }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/INTER-Mediator/INTER-Mediator/d1f784901b6ea8727556f1841349c34dbadaa4c5/.github/workflows/e2e-test-chrome-auth.yml",
+   "regex": "End\\-to\\-End\\ Test\\ for\\ Chrome\\ on\\ .*?\\ with\\ PHP\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "run",
+   "name": "End-to-End Test for Chrome on ${{ matrix.operating-system }} with PHP ${{ matrix.php-versions }}",
+   "file": ".github/workflows/e2e-test-chrome-editing.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.operating-system }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/INTER-Mediator/INTER-Mediator/d1f784901b6ea8727556f1841349c34dbadaa4c5/.github/workflows/e2e-test-chrome-editing.yml",
+   "regex": "End\\-to\\-End\\ Test\\ for\\ Chrome\\ on\\ .*?\\ with\\ PHP\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "run",
+   "name": "End-to-End Test for Chrome on ${{ matrix.operating-system }} with PHP ${{ matrix.php-versions }}",
+   "file": ".github/workflows/e2e-test-chrome-form.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.operating-system }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/INTER-Mediator/INTER-Mediator/d1f784901b6ea8727556f1841349c34dbadaa4c5/.github/workflows/e2e-test-chrome-form.yml",
+   "regex": "End\\-to\\-End\\ Test\\ for\\ Chrome\\ on\\ .*?\\ with\\ PHP\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "run",
+   "name": "End-to-End Test for Firefox on ${{ matrix.operating-system }} with PHP ${{ matrix.php-versions }}",
+   "file": ".github/workflows/e2e-test-firefox-auth.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.operating-system }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/INTER-Mediator/INTER-Mediator/d1f784901b6ea8727556f1841349c34dbadaa4c5/.github/workflows/e2e-test-firefox-auth.yml",
+   "regex": "End\\-to\\-End\\ Test\\ for\\ Firefox\\ on\\ .*?\\ with\\ PHP\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

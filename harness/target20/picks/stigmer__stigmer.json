@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.gate.yaml",
+ "workflow_path": ".github/workflows/ci.gate.yaml",
+ "test_workflow_file": ".github/workflows/ci.ee.yaml",
+ "caller_job": "ee",
+ "test_job_names": [
+  "ee / Enterprise\\ Gate"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ee",
+   "name": "Enterprise Gate",
+   "postgres": "https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/.github/workflows/ci.ee.yaml#L65 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/.github/workflows/ci.ee.yaml#L139 step: npm test -- --coverage.enabled --coverage.reportsDirectory=coverage/v8 --reporter=default --reporter=github-actions --reporter=json --outputFile.json=coverage/r",
+     "https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/ee/server/package.json#L42 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/.github/workflows/ci.ee.yaml#L164 step `Consumer-install smoke check (the published package shape)`: temporal server start-dev --headless --log-level error &",
+   "cmd": "npm test -- --coverage.enabled --coverage.reportsDirectory=coverage/v8 --reporter=default --reporter=github-actions --reporter=json --outputFile.json=coverage/report.json",
+   "library": null,
+   "app_test": "test target: `npm test -- --coverage.enabled --coverage.reportsDirectory=coverage/v8 --reporter=default --reporter=github-actions --reporter=json --outputFile.json=coverage/r` in ee/server",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "BASE_REF": "${{ github.base_ref || 'main' }}",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "ee / Enterprise\\ Gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.gate.yaml",
+   ".github/workflows/ci.stigmer-server.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/ee/server/package.json#L42",
+  "https://raw.githubusercontent.com/stigmer/stigmer/58406e97a0429bd55bb804f2d4a5102a90a1c3d6/ee/server/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

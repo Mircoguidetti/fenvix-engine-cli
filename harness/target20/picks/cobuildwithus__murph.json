@@ -1,0 +1,60 @@
+{
+ "workflow_file": "host-support.yml",
+ "workflow_path": ".github/workflows/host-support.yml",
+ "test_workflow_file": ".github/workflows/host-support.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Release\\ Web\\ PostgreSQL\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "release-web-postgres-linux",
+   "name": "Release Web PostgreSQL (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/cobuildwithus/murph/39ca394fca3955627784210787daae73e1d3b18b/.github/workflows/host-support.yml#L384 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cobuildwithus/murph/39ca394fca3955627784210787daae73e1d3b18b/.github/workflows/host-support.yml#L491 step: node --test scripts/run-postgres-tests.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/run-postgres-tests.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/run-postgres-tests.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/murph_test_gate"
+   },
+   "regex": "Release\\ Web\\ PostgreSQL\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/cobuildwithus/murph/39ca394fca3955627784210787daae73e1d3b18b/.github/workflows/host-support.yml#L491",
+  "",
+  ""
+ ]
+}

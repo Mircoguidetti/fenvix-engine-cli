@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Docker\\ smoke\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "docker-smoke",
+   "name": "Docker smoke test",
+   "postgres": "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml#L859 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml#L854 step: pnpm -C packages/web exec vitest run src/__tests__/lib/knowledge/office-convert.sidecar.canary.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm -C packages/web exec vitest run src/__tests__/lib/knowledge/office-convert.sidecar.canary.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm -C packages/web exec vitest run src/__tests__/lib/knowledge/office-convert.sidecar.canary.test.ts` in .",
+   "step_env": {
+    "KB_SIDECAR_CANARY_VERSION": "latest"
+   },
+   "env": {
+    "PINCHY_VERSION": "latest",
+    "PINCHY_IMAGE": "${{ inputs.pinchy-image }}",
+    "OPENCLAW_IMAGE": "${{ inputs.openclaw-image }}",
+    "KB_SIDECAR_CANARY_VERSION": "latest",
+    "BETTER_AUTH_SECRET": "ci-test-secret-not-for-production",
+    "ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "MIN_FREE_GB": "${{ inputs.min-free-gb }}"
+   },
+   "regex": "Docker\\ smoke\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/heypinchy/pinchy/44b039c9ea56bb70940118dbaf5df5c0f606f0ec/.github/workflows/ci.yml#L854",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UllrAI/SaaS-Starter/8cb3c6622582b5816a8648282c0ffc7691ca1b1a/.github/workflows/quality.yml#L36 services.postgres.image postgres:18.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UllrAI/SaaS-Starter/8cb3c6622582b5816a8648282c0ffc7691ca1b1a/.github/workflows/quality.yml#L86 step: pnpm test:security-dependencies",
+     "https://raw.githubusercontent.com/UllrAI/SaaS-Starter/8cb3c6622582b5816a8648282c0ffc7691ca1b1a/package.json#L41 test:security-dependencies: node --test scripts/security-dependencies-smoke.mjs"
+    ]
+   },
+   "key_env": [
+    "LLM_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test:security-dependencies",
+   "library": null,
+   "app_test": "test target: `pnpm test:security-dependencies` in .",
+   "step_env": {},
+   "env": {
+    "BETTER_AUTH_SECRET": "ci-only-secret-at-least-32-characters",
+    "RESEND_API_KEY": "re_ci_placeholder",
+    "RESEND_EMAIL_FROM": "noreply@example.com",
+    "R2_ENDPOINT": "https://example.r2.cloudflarestorage.com",
+    "R2_ACCESS_KEY_ID": "ci-placeholder",
+    "R2_SECRET_ACCESS_KEY": "ci-placeholder",
+    "R2_BUCKET_NAME": "ci-placeholder",
+    "UPLOAD_CLEANUP_SECRET": "ci-only-upload-cleanup-secret-32-chars",
+    "STRIPE_SECRET_KEY": "sk_test_ci_placeholder",
+    "STRIPE_ENVIRONMENT": "test_mode",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_placeholder",
+    "LLM_API_KEY": "ci-placeholder-llm-key",
+    "NEXT_PUBLIC_APP_URL": "https://example.com",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/UllrAI/SaaS-Starter/8cb3c6622582b5816a8648282c0ffc7691ca1b1a/package.json#L41",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.9\\ \\-\\ Django\\ 4\\.2"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": "Python ${{ matrix.python-version }} - Django ${{ matrix.django-version }}",
+   "postgres": "https://raw.githubusercontent.com/django-control-room/dj-control-room/22a3d9efaa5d4ff58fdea7c7144471cf8c6cac37/.github/workflows/test.yml#L53 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-control-room/dj-control-room/22a3d9efaa5d4ff58fdea7c7144471cf8c6cac37/.github/workflows/test.yml#L76 step: make test_coverage",
+     "https://raw.githubusercontent.com/django-control-room/dj-control-room/22a3d9efaa5d4ff58fdea7c7144471cf8c6cac37/Makefile#L69 make test_coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test_coverage",
+   "library": null,
+   "app_test": "test target: `make test_coverage` in .",
+   "step_env": {
+    "TEST_DB_BACKEND": "postgresql",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres"
+   },
+   "env": {
+    "TEST_DB_BACKEND": "postgresql",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres"
+   },
+   "regex": "Python\\ 3\\.9\\ \\-\\ Django\\ 4\\.2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.9",
+     "django-version": "4.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/django-control-room/dj-control-room/22a3d9efaa5d4ff58fdea7c7144471cf8c6cac37/Makefile#L69",
+  "https://raw.githubusercontent.com/django-control-room/dj-control-room/22a3d9efaa5d4ff58fdea7c7144471cf8c6cac37/pytest.ini",
+  "config without -n"
+ ]
+}

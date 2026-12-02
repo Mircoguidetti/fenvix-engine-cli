@@ -1,0 +1,66 @@
+{
+ "workflow_file": "pull_request.yml",
+ "workflow_path": ".github/workflows/pull_request.yml",
+ "test_workflow_file": ".github/workflows/pull_request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "document\\-tests \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "document-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jupyter-naas/abi/a45317d0837b6ecdc83d1705774e2c15d4355752/.github/workflows/pull_request.yml#L32 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jupyter-naas/abi/a45317d0837b6ecdc83d1705774e2c15d4355752/.github/workflows/pull_request.yml#L56 step: make test-document-core",
+     "https://raw.githubusercontent.com/jupyter-naas/abi/a45317d0837b6ecdc83d1705774e2c15d4355752/Makefile#L405 make test-document-core"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-document-core",
+   "library": null,
+   "app_test": "test target: `make test-document-core` in .",
+   "step_env": {
+    "UV_PYTHON": "${{ matrix.python-version }}",
+    "DOCUMENT_TEST_POSTGRES_DSN": "postgresql://document_test:document_test@localhost:5432/document_test"
+   },
+   "env": {
+    "UV_PYTHON": "${{ matrix.python-version }}",
+    "DOCUMENT_TEST_POSTGRES_DSN": "postgresql://document_test:document_test@localhost:5432/document_test",
+    "EVENT_TEST_POSTGRES_DSN": "postgresql://document_test:document_test@localhost:5432/document_test"
+   },
+   "regex": "document\\-tests \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jupyter-naas/abi/a45317d0837b6ecdc83d1705774e2c15d4355752/Makefile#L405",
+  "https://raw.githubusercontent.com/jupyter-naas/abi/a45317d0837b6ecdc83d1705774e2c15d4355752/pytest.ini",
+  "config without -n"
+ ]
+}

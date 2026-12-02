@@ -1,0 +1,18 @@
+{
+ "repo": "hackclub/lookout",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "${{ matrix.scenario }} on ${{ matrix.image }}${{ matrix.runner == 'ubuntu-24.04-arm' && ' (arm64)' || '' }}",
+   "file": ".github/workflows/installer.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner || 'ubuntu-latest' }}",
+   "why": "matrix of 15 jobs",
+   "evidence": "https://raw.githubusercontent.com/hackclub/lookout/fc330c30c28916cbb5a327ba7c0a6934be378177/.github/workflows/installer.yml",
+   "regex": ".*?\\ on\\ .*?.*?( \\(.*\\))?",
+   "matrix_jobs": 15
+  }
+ ]
+}

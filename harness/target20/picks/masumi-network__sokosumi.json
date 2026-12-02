@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Core\\ PostgreSQL",
+  "Test\\ Packages"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core-postgres",
+   "name": "Test Core PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml step: docker run --name postgres --publish 5432:5432 --env POSTGRES_USER=user --env POSTGRES_PASSWORD=password --env POSTGRES_DB=sokosumi pgvector/pgvector:pg17 > /tmp/postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml#L171 step: pnpm --filter @sokosumi/database exec vitest run scripts/network-rehearsal/runner.postgres.test.ts --passWithNoTests=false"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml step `Start PostgreSQL`: nohup docker run --name postgres --publish 5432:5432 --env POSTGRES_USER=user --env POSTGRES_PASSWORD=password --env POSTGRES_DB=sokosumi pgvector/pgvector:pg17",
+   "cmd": "pnpm --filter @sokosumi/database exec vitest run scripts/network-rehearsal/runner.postgres.test.ts --passWithNoTests=false",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @sokosumi/database exec vitest run scripts/network-rehearsal/runner.postgres.test.ts --passWithNoTests=false` in .",
+   "step_env": {
+    "NETWORK_REHEARSAL_TEST_DATABASE_URL": "postgresql://user:password@localhost:5432/sokosumi"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/sokosumi",
+    "DATABASE_URL_UNPOOLED": "postgresql://user:password@localhost:5432/sokosumi",
+    "NETWORK_REHEARSAL_TEST_DATABASE_URL": "postgresql://user:password@localhost:5432/sokosumi"
+   },
+   "regex": "Test\\ Core\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "packages",
+   "name": "Test Packages",
+   "postgres": "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml step: docker run --name postgres --publish 5432:5432 --env POSTGRES_USER=user --env POSTGRES_PASSWORD=password --env POSTGRES_DB=sokosumi pgvector/pgvector:pg17 > /tmp/postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml#L357 step: pnpm exec turbo run test:ci --filter=\"./packages/*\"",
+     "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/apps/cli/package.json#L29 test:ci: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml step `Start PostgreSQL`: nohup docker run --name postgres --publish 5432:5432 --env POSTGRES_USER=user --env POSTGRES_PASSWORD=password --env POSTGRES_DB=sokosumi pgvector/pgvector:pg17",
+   "cmd": "pnpm exec turbo run test:ci --filter=\"./packages/*\"",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test:ci --filter=\"./packages/*\"` in .",
+   "step_env": {},
+   "env": {
+    "JOB_SYNC_TEST_DATABASE_URL": "postgresql://user:password@localhost:5432/sokosumi",
+    "PRISMA_SUBSETS_TEST_DATABASE_URL": "postgresql://user:password@localhost:5432/sokosumi",
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}",
+    "MERGE_GROUP_BASE_SHA": "${{ github.event.merge_group.base_sha }}"
+   },
+   "regex": "Test\\ Packages",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/.github/workflows/ci.yml#L171",
+  "https://raw.githubusercontent.com/masumi-network/sokosumi/f79f2a1f745f6ce5a1be7b0707972a40502bb047/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

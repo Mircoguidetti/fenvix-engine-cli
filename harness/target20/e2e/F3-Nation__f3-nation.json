@@ -1,0 +1,30 @@
+{
+ "repo": "F3-Nation/f3-nation",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-blocking",
+   "name": "e2e-blocking",
+   "file": ".github/workflows/preview-env.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/.github/workflows/preview-env.yml",
+   "regex": "e2e\\-blocking( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-advisory",
+   "name": "e2e-advisory",
+   "file": ".github/workflows/preview-env.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/F3-Nation/f3-nation/77ccac97050e9bc600277efa61981da52df94e64/.github/workflows/preview-env.yml",
+   "regex": "e2e\\-advisory( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

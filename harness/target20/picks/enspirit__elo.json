@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/enspirit/elo/fe0dc8ad70f0839b2528de519910517b38ca1f9c/.github/workflows/ci.yml#L26 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/enspirit/elo/fe0dc8ad70f0839b2528de519910517b38ca1f9c/.github/workflows/ci.yml#L72 step: npm test",
+     "https://raw.githubusercontent.com/enspirit/elo/fe0dc8ad70f0839b2528de519910517b38ca1f9c/package.json#L28 test: npm run test:unit && npm run test:integration && npm run test:acceptance && npm run test:acceptance:optimize && npm run test:acceptance:dynamic",
+     "https://raw.githubusercontent.com/enspirit/elo/fe0dc8ad70f0839b2528de519910517b38ca1f9c/package.json#L29 test:unit: npm run build && node --test 'dist/test/unit/*.unit.test.js' 'dist/test/unit/**/*.unit.test.js'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "elo",
+    "PGPASSWORD": "elo",
+    "PGDATABASE": "elo"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "elo",
+    "PGPASSWORD": "elo",
+    "PGDATABASE": "elo"
+   },
+   "regex": "test \\(3\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ruby-version": "3.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/enspirit/elo/fe0dc8ad70f0839b2528de519910517b38ca1f9c/package.json#L29",
+  "",
+  ""
+ ]
+}

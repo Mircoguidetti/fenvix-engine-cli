@@ -1,0 +1,84 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ tests\\ \\(PostgreSQL\\ 19,\\ shard\\ .+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server tests (PostgreSQL ${{ matrix.postgres }}, shard ${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/.github/workflows/ci.yml#L118 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/.github/workflows/ci.yml#L194 step: pnpm turbo run test --filter=@inkadra/server -- \"--shard=$SHARD/2\" $COVERAGE",
+     "https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/apps/clipper/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --filter=@inkadra/server -- \"--shard=$SHARD/2\" $COVERAGE",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --filter=@inkadra/server -- \"--shard=$SHARD/2\" $COVERAGE` in .",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}",
+    "COVERAGE": "${{ matrix.postgres == 19 && '--reporter=default --reporter=blob --coverage.enabled --coverage.include=src/**' || '' }}",
+    "INKADRA_TEST_MEDIA_TOOLS": "${{ matrix.postgres == 19 && 'required' || '' }}",
+    "INKADRA_TEST_S3": "${{ matrix.postgres == 19 && 'required' || '' }}",
+    "INKADRA_COVERAGE": "${{ matrix.postgres == 19 && '1' || '' }}",
+    "COLLAB_SIM_DURATION_MS": "${{ github.event_name == 'schedule' && '300000' || '' }}",
+    "S3_TEST_ENDPOINT": "${{ matrix.postgres == 19 && 'http://127.0.0.1:9000' || '' }}",
+    "S3_TEST_ACCESS_KEY_ID": "inkadra-ci",
+    "S3_TEST_SECRET_ACCESS_KEY": "inkadra-ci-secret"
+   },
+   "env": {
+    "S3_TEST_ENDPOINT": "${{ matrix.postgres == 19 && 'http://127.0.0.1:9000' || '' }}",
+    "S3_TEST_ACCESS_KEY_ID": "inkadra-ci",
+    "S3_TEST_SECRET_ACCESS_KEY": "inkadra-ci-secret",
+    "SHARD": "${{ matrix.shard }}",
+    "COVERAGE": "${{ matrix.postgres == 19 && '--reporter=default --reporter=blob --coverage.enabled --coverage.include=src/**' || '' }}",
+    "INKADRA_TEST_MEDIA_TOOLS": "${{ matrix.postgres == 19 && 'required' || '' }}",
+    "INKADRA_TEST_S3": "${{ matrix.postgres == 19 && 'required' || '' }}",
+    "INKADRA_COVERAGE": "${{ matrix.postgres == 19 && '1' || '' }}",
+    "COLLAB_SIM_DURATION_MS": "${{ github.event_name == 'schedule' && '300000' || '' }}"
+   },
+   "regex": "Server\\ tests\\ \\(PostgreSQL\\ 19,\\ shard\\ .+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "postgres": 19
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/inkadra/inkadra/50291715f5bb0d005037c8d71b0e5a32718d33a1/apps/clipper/package.json#L11",
+  "",
+  ""
+ ]
+}

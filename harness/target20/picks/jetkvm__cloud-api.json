@@ -1,0 +1,57 @@
+{
+ "workflow_file": "pull-request.yml",
+ "workflow_path": ".github/workflows/pull-request.yml",
+ "test_workflow_file": ".github/workflows/pull-request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/.github/workflows/pull-request.yml#L16 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/.github/workflows/pull-request.yml#L62 step: npm test",
+     "https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/.github/workflows/pull-request.yml#L33 step `Start S3-compatible store`: nohup docker compose -f compose.development.yaml up -d s3 > \"$RUNNER_TEMP/s3-start.log\" 2>&1 &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://jetkvm:jetkvm@localhost:5432/jetkvm?schema=public",
+    "CI": "True"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/jetkvm/cloud-api/c2c2107e318a2872a9194ba483a938f3c18480a9/vitest.config.ts#L12",
+  ""
+ ]
+}

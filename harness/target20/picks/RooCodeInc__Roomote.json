@@ -1,0 +1,62 @@
+{
+ "workflow_file": "CI.yml",
+ "workflow_path": ".github/workflows/CI.yml",
+ "test_workflow_file": ".github/workflows/CI.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/RooCodeInc/Roomote/f704fbda3358789cafe1ae02fc5b6dc1e490af60/.github/workflows/CI.yml#L148 services.postgres.image postgres:17.5@sha256:aadf2c0696f5ef357aa7a68da995137f0cf17bad0bf6e1f17de06ae5c769b302",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RooCodeInc/Roomote/f704fbda3358789cafe1ae02fc5b6dc1e490af60/.github/workflows/CI.yml#L193 step: node --test scripts/judgement/__tests__/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/judgement/__tests__/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/judgement/__tests__/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:password@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/RooCodeInc/Roomote/f704fbda3358789cafe1ae02fc5b6dc1e490af60/.github/workflows/CI.yml#L193",
+  "",
+  ""
+ ]
+}

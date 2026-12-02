@@ -1,0 +1,60 @@
+{
+ "workflow_file": "postgres-tests.yml",
+ "workflow_path": ".github/workflows/postgres-tests.yml",
+ "test_workflow_file": ".github/workflows/postgres-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TextGeneratorio/text-generator.io/75997ee31e290efd9a511033b965db6e361ed8cf/.github/workflows/postgres-tests.yml#L11 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TextGeneratorio/text-generator.io/75997ee31e290efd9a511033b965db6e361ed8cf/.github/workflows/postgres-tests.yml#L39 step: PYTHONPATH=. pytest tests/test_postgres_setup.py tests/test_frontend.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "PYTHONPATH=. pytest tests/test_postgres_setup.py tests/test_frontend.py -q",
+   "library": null,
+   "app_test": "test target: `PYTHONPATH=. pytest tests/test_postgres_setup.py tests/test_frontend.py -q` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/textgen"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/textgen"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TextGeneratorio/text-generator.io/75997ee31e290efd9a511033b965db6e361ed8cf/.github/workflows/postgres-tests.yml#L39",
+  "https://raw.githubusercontent.com/TextGeneratorio/text-generator.io/75997ee31e290efd9a511033b965db6e361ed8cf/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "uzh-bf/klicker-uzh",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test-playwright-status",
+   "name": "${{ (github.event.action != 'labeled' || needs.test-playwright-execution.outputs.priority_label_event == 'true') && 'test-playwright-status' || 'test-playwright-status (priority not admitted)' }}",
+   "file": ".github/workflows/test-playwright.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/uzh-bf/klicker-uzh/89ff98d3065f0f19ada01318d14f0c9e2419872b/.github/workflows/test-playwright.yml",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

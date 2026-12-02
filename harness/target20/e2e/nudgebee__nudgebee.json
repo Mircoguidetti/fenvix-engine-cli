@@ -1,0 +1,18 @@
+{
+ "repo": "nudgebee/nudgebee",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E PW Automation Tests (OSS)",
+   "file": ".github/workflows/e2e-oss.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nudgebee/nudgebee/e47e45efed5e6bf817c56e98aa9a141342798546/.github/workflows/e2e-oss.yaml",
+   "regex": "E2E\\ PW\\ Automation\\ Tests\\ \\(OSS\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

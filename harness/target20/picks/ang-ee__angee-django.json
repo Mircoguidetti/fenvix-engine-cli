@@ -1,0 +1,158 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/reusable-checks.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / uv\\ .+?/.*?",
+  "checks / uv\\ postgres\\ .+?/.*?",
+  "checks / stack\\ .+?\\ .+?/.+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "uv-shard",
+   "name": "uv ${{ matrix.group }}/${{ strategy.job-total }}",
+   "postgres": "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L401 services.postgres.image ${{ !inputs.uv-enabled && inputs.consumer-path != '' && 'pgvector/pgvector:pg17' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L481 step: env -u DATABASE_URL uv run --locked pytest -q -n auto --dist loadfile --durations=25    ${{ inputs.pytest-extra-args }} \"${args[@]}\" \"${tests[@]}\"    || { [ $? "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "env -u DATABASE_URL uv run --locked pytest -q -n auto --dist loadfile --durations=25    ${{ inputs.pytest-extra-args }} \"${args[@]}\" \"${tests[@]}\"    || { [ $? -eq 5 ] && [ \"$MODE\" = selected ] && [ \"$SPLITS\" -gt 1 ]; }",
+   "library": null,
+   "app_test": "test target: `env -u DATABASE_URL uv run --locked pytest -q -n auto --dist loadfile --durations=25    ${{ inputs.pytest-extra-args }} \"${args[@]}\" \"${tests[@]}\"    || { [ $? ` in .",
+   "step_env": {
+    "TESTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).shared.paths) }}",
+    "MODE": "${{ fromJSON(needs.select.outputs.plan).shared.mode }}",
+    "GROUP": "${{ matrix.group }}",
+    "SPLITS": "${{ fromJSON(needs.select.outputs.plan).sqlite.splits }}"
+   },
+   "env": {
+    "TESTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).shared.paths) }}",
+    "MODE": "${{ fromJSON(needs.select.outputs.plan).shared.mode }}",
+    "GROUP": "${{ matrix.group }}",
+    "SPLITS": "${{ fromJSON(needs.select.outputs.plan).sqlite.splits }}",
+    "UV_ENABLED": "${{ inputs.uv-enabled }}",
+    "USE_POSTGRES": "${{ job.services.postgres.id != '' }}",
+    "ADDONS": "${{ toJSON(matrix.addons) }}"
+   },
+   "regex": "checks / uv\\ .+?/.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "uv-postgres",
+   "name": "uv postgres ${{ matrix.group }}/${{ strategy.job-total }}",
+   "postgres": "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L401 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L578 step: uv run --locked python -m pytest -q -n 4 --dist loadfile --nomigrations --durations=25      --junitxml=postgresql-contracts.xml --splits \"$SPLITS\" --group \"$GRO"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked python -m pytest -q -n 4 --dist loadfile --nomigrations --durations=25      --junitxml=postgresql-contracts.xml --splits \"$SPLITS\" --group \"$GROUP\"      --splitting-algorithm least_duration --durations-path \"$durations\" \"${record[@]}\" \"${tests[@]}\" || status=1",
+   "library": null,
+   "app_test": "test target: `uv run --locked python -m pytest -q -n 4 --dist loadfile --nomigrations --durations=25      --junitxml=postgresql-contracts.xml --splits \"$SPLITS\" --group \"$GRO` in .",
+   "step_env": {
+    "TESTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).postgres.tests) }}",
+    "SPLITS": "${{ fromJSON(needs.select.outputs.plan).postgres.splits }}",
+    "GROUP": "${{ matrix.group }}",
+    "ADDONS": "${{ toJSON(matrix.addons) }}"
+   },
+   "env": {
+    "RECORD_DURATIONS": "${{ github.ref == 'refs/heads/main' && fromJSON(needs.select.outputs.plan).shared.mode == 'full' }}",
+    "TESTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).postgres.tests) }}",
+    "SPLITS": "${{ fromJSON(needs.select.outputs.plan).postgres.splits }}",
+    "GROUP": "${{ matrix.group }}",
+    "ADDONS": "${{ toJSON(matrix.addons) }}"
+   },
+   "regex": "checks / uv\\ postgres\\ .+?/.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "stack-shard",
+   "name": "stack ${{ matrix.kind }} ${{ matrix.group }}/${{ matrix.splits }}",
+   "postgres": "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L680 services.postgres.image ${{ (matrix.kind == 'consumer' || fromJSON(needs.select.outputs.plan).stack.mode == 'full' || (fromJSON(needs.select.outputs.plan).stack.mode == 'selected' && fromJSON(needs.select.outputs.plan).packages.mode == 'empty')) && 'pgvector/pgvector:pg17' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L951 step: env -u DATABASE_URL \"$GITHUB_WORKSPACE/stack/.venv/bin/python\" ../angee/scripts/changed_path_selection.py pytest    --base \"${TEST_BASE:-}\" --head \"${TEST_HEAD:"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "env -u DATABASE_URL \"$GITHUB_WORKSPACE/stack/.venv/bin/python\" ../angee/scripts/changed_path_selection.py pytest    --base \"${TEST_BASE:-}\" --head \"${TEST_HEAD:-}\" \"${args[@]}\" -- -q \"${ignore[@]}\" ${{ inputs.pytest-extra-args }}",
+   "library": null,
+   "app_test": "test target: `env -u DATABASE_URL \"$GITHUB_WORKSPACE/stack/.venv/bin/python\" ../angee/scripts/changed_path_selection.py pytest    --base \"${TEST_BASE:-}\" --head \"${TEST_HEAD:` in stack/workspaces/src/angee-messaging-bridges",
+   "step_env": {
+    "DONOR": "${{ steps.prepare.outputs.donor }}",
+    "QUALITY_TESTS": "${{ inputs.consumer-quality-tests }}",
+    "STACK_MODE": "${{ fromJSON(needs.select.outputs.plan).stack.mode }}",
+    "REACHED_ROOTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).stack.paths) }}"
+   },
+   "env": {
+    "HEAD_SHA": "${{ github.sha }}",
+    "ANGEE_PROJECT_DIR": "${{ github.workspace }}/stack",
+    "DJANGO_SETTINGS_MODULE": "settings",
+    "QUALITY_TESTS": "${{ inputs.consumer-quality-tests }}",
+    "CONSUMER_ROOTS": "${{ inputs.consumer-roots }}",
+    "CONSUMER_EXTRA": "${{ inputs.consumer-extra }}",
+    "CONSUMER_SPLITS": "${{ matrix.splits }}",
+    "CONSUMER_GROUP": "${{ matrix.group }}",
+    "DONOR": "${{ steps.prepare.outputs.donor }}",
+    "PLAN": "${{ needs.select.outputs.plan }}",
+    "TEST_FRAGMENTS": "${{ fromJSON(needs.select.outputs.plan).fragment_tests }}",
+    "STACK_MODE": "${{ fromJSON(needs.select.outputs.plan).stack.mode }}",
+    "REACHED_ROOTS": "${{ toJSON(fromJSON(needs.select.outputs.plan).stack.paths) }}"
+   },
+   "regex": "checks / stack\\ .+?\\ .+?/.+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish-pypi.yml",
+   ".github/workflows/reusable-checks.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/ang-ee/angee-django/8252b2883750025901dcce58e78d264874359ac3/.github/workflows/reusable-checks.yml#L481",
+  "",
+  ""
+ ]
+}

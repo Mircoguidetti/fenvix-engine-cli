@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/deadlock-mod-manager/deadlock-mod-manager/a8efb55b9ccbe63e280c10bce0cff47241ae53aa/.github/workflows/ci.yml#L137 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/deadlock-mod-manager/deadlock-mod-manager/a8efb55b9ccbe63e280c10bce0cff47241ae53aa/.github/workflows/ci.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/deadlock-mod-manager/deadlock-mod-manager/a8efb55b9ccbe63e280c10bce0cff47241ae53aa/package.json#L40 test: pnpm test:tooling && turbo run test",
+     "https://raw.githubusercontent.com/deadlock-mod-manager/deadlock-mod-manager/a8efb55b9ccbe63e280c10bce0cff47241ae53aa/apps/www/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/dmm_test",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/deadlock-mod-manager/deadlock-mod-manager/a8efb55b9ccbe63e280c10bce0cff47241ae53aa/apps/www/package.json#L11",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pgvector/pgvector-python/d2ace87ca497517b73ffa2c88a50896f65a2b17a/.github/workflows/build.yml#L16 action ankane/setup-postgres@v1",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pgvector/pgvector-python/d2ace87ca497517b73ffa2c88a50896f65a2b17a/.github/workflows/build.yml#L26 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build \\(3\\.15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": 3.15
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/pgvector/pgvector-python/d2ace87ca497517b73ffa2c88a50896f65a2b17a/.github/workflows/build.yml#L26",
+  "https://raw.githubusercontent.com/pgvector/pgvector-python/d2ace87ca497517b73ffa2c88a50896f65a2b17a/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Platform\\ API\\ \\(migration\\ execution\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "platform-api-postgres",
+   "name": "Platform API (migration execution)",
+   "postgres": "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/.github/workflows/tests.yml#L272 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/.github/workflows/tests.yml step: cd platform/api && uv run pytest    tests/core/test_postgres_smoke.py    tests/core/test_migrations.py -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd platform/api && uv run pytest    tests/core/test_postgres_smoke.py    tests/core/test_migrations.py -v",
+   "library": null,
+   "app_test": "test target: `cd platform/api && uv run pytest    tests/core/test_postgres_smoke.py    tests/core/test_migrations.py -v` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://hexgate:ci@localhost:5432/hexgate",
+    "HEXGATE_CLICKHOUSE_HOST": "localhost",
+    "HEXGATE_CLICKHOUSE_PORT": "8123",
+    "HEXGATE_CLICKHOUSE_USER": "hexgate",
+    "HEXGATE_CLICKHOUSE_PASSWORD": "ci"
+   },
+   "regex": "Platform\\ API\\ \\(migration\\ execution\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/.github/workflows/tests.yml",
+  "https://raw.githubusercontent.com/HexamindOrganisation/hexgate/a2ccd2472b3280d8e94c29db10e88ffa3ca59240/platform/api/pyproject.toml",
+  "config without -n"
+ ]
+}

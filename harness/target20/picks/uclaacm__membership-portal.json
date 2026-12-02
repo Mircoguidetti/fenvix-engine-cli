@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": "integration-tests",
+ "test_job_names": [
+  "integration\\-tests / jest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "jest",
+   "postgres": "https://raw.githubusercontent.com/uclaacm/membership-portal/0862f7931dcb326102a9ff7024d1d5e17efb72d5/.github/workflows/integration-tests.yml#L26 services.postgres.image postgres:9.6-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uclaacm/membership-portal/0862f7931dcb326102a9ff7024d1d5e17efb72d5/.github/workflows/integration-tests.yml#L81 step: npm run test:integration",
+     "https://raw.githubusercontent.com/uclaacm/membership-portal/0862f7931dcb326102a9ff7024d1d5e17efb72d5/package.json#L13 test:integration: jest --config jest.config.json --runInBand tests/integration --setupFilesAfterEnv ./tests/integration/setup.js"
+    ]
+   },
+   "key_env": [
+    "GOOGLE_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "HOST": "127.0.0.1",
+    "PORT": "8080",
+    "PG_HOST": "localhost",
+    "PG_PORT": "5433",
+    "PG_USER": "postgres",
+    "PG_PASSWORD": "ci_throwaway_password",
+    "PG_DATABASE": "membership_portal_test",
+    "MONGODB_URI": "mongodb://localhost:27017/membership_portal_test",
+    "SESSION_SECRET": "ci_throwaway_session_secret",
+    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_API_KEY": "",
+    "GOOGLE_AUTH_DOMAIN": ""
+   },
+   "regex": "integration\\-tests / jest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/uclaacm/membership-portal/0862f7931dcb326102a9ff7024d1d5e17efb72d5/package.json#L13",
+  "",
+  ""
+ ]
+}

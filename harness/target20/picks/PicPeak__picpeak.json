@@ -1,0 +1,79 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "stable"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PicPeak/picpeak/ff8ade24fcf55a9764ea9658153f5f5832a9a492/.github/workflows/tests.yml#L66 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PicPeak/picpeak/ff8ade24fcf55a9764ea9658153f5f5832a9a492/.github/workflows/tests.yml#L207 step: npx jest --ci"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --ci",
+   "library": null,
+   "app_test": "test target: `npx jest --ci` in ./backend",
+   "step_env": {
+    "SKIP_S3_TESTS": "false",
+    "TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "TEST_S3_ACCESS_KEY": "owned-generation-access",
+    "TEST_S3_SECRET_KEY": "owned-generation-secret",
+    "PICPEAK_GENERATION_S3_TEST_URL": "http://127.0.0.1:9000",
+    "PICPEAK_PG_TEST_URL": "postgres://picpeak:testpass@127.0.0.1:5432/picpeak_test"
+   },
+   "env": {
+    "MEDIA_APT_PACKAGES": "build-essential ffmpeg libimage-exiftool-perl sqlite3",
+    "MINIO_IMAGE": "cgr.dev/chainguard/minio@sha256:fb893e36fc369d41e92f678b17ec27378fa5bf0576aeef7ac15460c13629ab5a",
+    "MINIO_FALLBACK_IMAGE": "cgr.dev/chainguard/minio:latest",
+    "MINIO_ROOT_USER": "owned-generation-access",
+    "MINIO_ROOT_PASSWORD": "owned-generation-secret",
+    "PGPASSWORD": "testpass",
+    "SKIP_S3_TESTS": "false",
+    "TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "TEST_S3_ACCESS_KEY": "owned-generation-access",
+    "TEST_S3_SECRET_KEY": "owned-generation-secret",
+    "PICPEAK_GENERATION_S3_TEST_URL": "http://127.0.0.1:9000",
+    "PICPEAK_PG_TEST_URL": "postgres://picpeak:testpass@127.0.0.1:5432/picpeak_test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/PicPeak/picpeak/ff8ade24fcf55a9764ea9658153f5f5832a9a492/.github/workflows/tests.yml#L207",
+  "https://raw.githubusercontent.com/PicPeak/picpeak/ff8ade24fcf55a9764ea9658153f5f5832a9a492/backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

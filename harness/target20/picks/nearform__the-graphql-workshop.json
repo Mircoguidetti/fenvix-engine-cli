@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build_linux",
+  "build_windows"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build_linux",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/.github/workflows/ci.yml#L17 services.postgres.image postgres:alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/.github/workflows/ci.yml#L35 step: npm test",
+     "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/package.json#L22 test: node --test --test-concurrency 1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build_linux",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "build_windows",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/.github/workflows/ci.yml#L41 action ikalnytskyi/action-setup-postgres@v9",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/.github/workflows/ci.yml#L35 step: npm test",
+     "https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/package.json#L22 test: node --test --test-concurrency 1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build_windows",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency 1 https://raw.githubusercontent.com/nearform/the-graphql-workshop/37032145e3a730a09533a3aaf0528e16865e1f68/package.json#L22",
+  "",
+  ""
+ ]
+}

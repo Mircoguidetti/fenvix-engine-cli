@@ -1,0 +1,54 @@
+{
+ "repo": "cipherstash/stack",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Run Prisma Next E2E",
+   "file": ".github/workflows/prisma-next-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "runs-on=${{ github.run_id }}/family=c8a+m8a/cpu=4/image=ubuntu24-full-x64/volume=80gb/extras=s3-cache",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/workflows/prisma-next-e2e.yml",
+   "regex": "Run\\ Prisma\\ Next\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e property suite (fresh encryption)",
+   "file": ".github/workflows/test-eql.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "runs-on=${{ github.run_id }}/family=c8a+m8a/cpu=16/image=ubuntu22-full-x64/volume=80gb/extras=s3-cache",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/workflows/test-eql.yml",
+   "regex": "e2e\\ property\\ suite\\ \\(fresh\\ encryption\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "Run E2E Tests",
+   "file": ".github/workflows/tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "runs-on=${{ github.run_id }}/family=c8a+m8a/cpu=4/image=ubuntu24-full-x64/volume=80gb/extras=s3-cache",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/workflows/tests.yml",
+   "regex": "Run\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "wasm-e2e-tests",
+   "name": "Run WASM E2E Tests (Deno)",
+   "file": ".github/workflows/tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "runs-on=${{ github.run_id }}/family=c8a+m8a/cpu=4/image=ubuntu24-full-x64/volume=80gb/extras=s3-cache",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/cipherstash/stack/532c295f56dc09ad695ad285fb16bd7840e959bd/.github/workflows/tests.yml",
+   "regex": "Run\\ WASM\\ E2E\\ Tests\\ \\(Deno\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

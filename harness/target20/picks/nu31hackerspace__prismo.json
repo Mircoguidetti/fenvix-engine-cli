@@ -1,0 +1,61 @@
+{
+ "workflow_file": "web-check.yml",
+ "workflow_path": ".github/workflows/web-check.yml",
+ "test_workflow_file": ".github/workflows/web-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nu31hackerspace/prismo/0a700803a9c99d645a42095c925672e29e66af1a/.github/workflows/web-check.yml#L81 compose step: docker compose -f docker-compose.ci.yml up (postgres image in blackbox-e2e/docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nu31hackerspace/prismo/0a700803a9c99d645a42095c925672e29e66af1a/.github/workflows/web-check.yml#L90 step: npm test --workspace=backend",
+     "https://raw.githubusercontent.com/nu31hackerspace/prismo/0a700803a9c99d645a42095c925672e29e66af1a/backend/package.json#L9 test: tsx --test src/**/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace=backend",
+   "library": null,
+   "app_test": "test target: `npm test --workspace=backend` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_URL": "postgresql://admin:admin@localhost:5432/prismo",
+    "MQTT_URL": "mqtt://localhost:1883",
+    "USERNAME": "admin",
+    "PASSWORD": "admin",
+    "MQTT_ADMIN_USER": "admin",
+    "MQTT_ADMIN_PASSWORD": "admin"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/nu31hackerspace/prismo/0a700803a9c99d645a42095c925672e29e66af1a/backend/package.json#L9",
+  "",
+  ""
+ ]
+}

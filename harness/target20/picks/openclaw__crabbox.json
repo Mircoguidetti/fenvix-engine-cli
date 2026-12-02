@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "AWS\\ recovery\\ PostgreSQL\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "worker-postgres-recovery",
+   "name": "${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/openclaw/crabbox/705dc639df8925118184b8f918d3162e38f40d3b/.github/workflows/ci.yml#L820 services.postgres.image postgres:17-bookworm@sha256:051f7b7b3abdd564d5d1bd1e8c4b9c1b6e77087d1dd22020ede611c096a272e0",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openclaw/crabbox/705dc639df8925118184b8f918d3162e38f40d3b/.github/workflows/ci.yml#L857 step: npm exec -- vitest run --config ${{ matrix.config }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm exec -- vitest run --config ${{ matrix.config }}",
+   "library": null,
+   "app_test": "test target: `npm exec -- vitest run --config ${{ matrix.config }}` in worker",
+   "step_env": {},
+   "env": {},
+   "regex": "AWS\\ recovery\\ PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "AWS recovery PostgreSQL integration",
+     "config": "vitest.postgres.config.ts",
+     "cli": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/openclaw/crabbox/705dc639df8925118184b8f918d3162e38f40d3b/.github/workflows/ci.yml#L857",
+  "https://raw.githubusercontent.com/openclaw/crabbox/705dc639df8925118184b8f918d3162e38f40d3b/worker/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

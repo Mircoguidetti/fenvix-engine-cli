@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres:16\\ \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "${{ matrix.postgres-image }} (${{ matrix.node-version }})",
+   "postgres": "https://raw.githubusercontent.com/cordiverse/database/05ea8992879330f4cc66e618492fe0e2a91bd6d3/.github/workflows/test.yml#L55 services.postgres.image ${{ matrix.postgres-image }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cordiverse/database/05ea8992879330f4cc66e618492fe0e2a91bd6d3/.github/workflows/test.yml#L91 step: yarn test:json postgres",
+     "https://raw.githubusercontent.com/cordiverse/database/05ea8992879330f4cc66e618492fe0e2a91bd6d3/package.json#L20 test:json: shx rm -rf coverage && yarn test --coverage --coverage.reporter json",
+     "https://raw.githubusercontent.com/cordiverse/database/05ea8992879330f4cc66e618492fe0e2a91bd6d3/package.json#L18 test: yarn yakumo vitest --import tsx -t 10000"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:json postgres",
+   "library": null,
+   "app_test": "test target: `yarn test:json postgres` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "postgres:16\\ \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-image": "postgres:16",
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cordiverse/database/05ea8992879330f4cc66e618492fe0e2a91bd6d3/package.json#L18",
+  "",
+  ""
+ ]
+}

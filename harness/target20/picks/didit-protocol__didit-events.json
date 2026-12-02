@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Typecheck, lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/didit-protocol/didit-events/32d0c34a787b31cce5095bb2fbe93332f25c982a/.github/workflows/ci.yml#L23 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/didit-protocol/didit-events/32d0c34a787b31cce5095bb2fbe93332f25c982a/.github/workflows/ci.yml#L49 step: pnpm test",
+     "https://raw.githubusercontent.com/didit-protocol/didit-events/32d0c34a787b31cce5095bb2fbe93332f25c982a/package.json#L25 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:pg@127.0.0.1:5432/postgres",
+    "STAFF_EMAIL_DOMAIN": "example.com",
+    "CONTACT_EMAIL": "events@example.com"
+   },
+   "regex": "Typecheck,\\ lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/didit-protocol/didit-events/32d0c34a787b31cce5095bb2fbe93332f25c982a/package.json#L25",
+  "https://raw.githubusercontent.com/didit-protocol/didit-events/32d0c34a787b31cce5095bb2fbe93332f25c982a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

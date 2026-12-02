@@ -1,0 +1,131 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-vitest\\ \\(.+?/4\\)",
+  "integration\\-bun",
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-integration-vitest",
+   "name": "integration-vitest (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L748 services.postgres.image pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L914 step: bun run test -- run --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/vitest-report.json\"    --shard=${{ matrix.shard }}/4    --coverage.enable",
+     "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/package.json#L16 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test -- run --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/vitest-report.json\"    --shard=${{ matrix.shard }}/4    --coverage.enabled --coverage.provider=v8 --coverage.reporter=lcov --coverage.reportsDirectory=coverage",
+   "library": null,
+   "app_test": "test target: `bun run test -- run --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/vitest-report.json\"    --shard=${{ matrix.shard }}/4    --coverage.enable` in packages/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5433/lobu_test",
+    "DB_POOL_MAX": "5"
+   },
+   "regex": "integration\\-vitest\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "server-integration-bun",
+   "name": "integration-bun",
+   "postgres": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L748 services.postgres.image pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L1097 step: echo \"::group::bun test $d\"",
+     "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/package.json#L16 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"::group::bun test $d\"",
+   "library": null,
+   "app_test": "test target: `echo \"::group::bun test $d\"` in packages/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5433/lobu_test",
+    "DB_POOL_MAX": "5",
+    "GATEWAY_TEST_DATABASE_URL_1": "postgres://postgres:postgres@127.0.0.1:5433/lobu_test_lane_1",
+    "GATEWAY_TEST_DATABASE_URL_2": "postgres://postgres:postgres@127.0.0.1:5433/lobu_test_lane_2"
+   },
+   "regex": "integration\\-bun",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L748 services.postgres.image pgvector/pgvector:pg18@sha256:c29f30688a9ad961691bdf0ec1650717cc132a5814619d80f80463d6e4c42e47",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/.github/workflows/ci.yml#L1775 step: node --test scripts/__tests__/migration-entrypoint.node-test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/__tests__/migration-entrypoint.node-test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/__tests__/migration-entrypoint.node-test.mjs` in .",
+   "step_env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/lobu_ci?sslmode=disable"
+   },
+   "env": {
+    "FORMAT_LINT_RESULT": "${{ needs.format-lint.result }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/lobu_ci?sslmode=disable",
+    "MIGRATION_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/lobu_ci?sslmode=disable"
+   },
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/lobu-ai/lobu/0f9cce82f6355652b642d1702a55f0a3b6d474a3/packages/server/package.json#L16",
+  "",
+  ""
+ ]
+}

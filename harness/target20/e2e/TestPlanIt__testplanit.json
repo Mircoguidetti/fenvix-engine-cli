@@ -1,0 +1,18 @@
+{
+ "repo": "TestPlanIt/testplanit",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "e2e-smoke",
+   "file": ".github/workflows/e2e-smoke.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/TestPlanIt/testplanit/ed5be668b65662520c5d90271bed8f6ebcb55143/.github/workflows/e2e-smoke.yml",
+   "regex": "e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

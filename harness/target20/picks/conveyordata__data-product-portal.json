@@ -1,0 +1,61 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "Run backend tests",
+   "postgres": "https://raw.githubusercontent.com/conveyordata/data-product-portal/9f9d823b51f1e5be3ee70c5b8d9b208f78a4380b/.github/workflows/tests.yml#L31 services.postgres.image pgvector/pgvector:0.8.0-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/conveyordata/data-product-portal/9f9d823b51f1e5be3ee70c5b8d9b208f78a4380b/.github/workflows/tests.yml#L65 step: poetry run pytest -v -n logical --dist worksteal --cov=app --cov-report=term --cov-report=xml tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest -v -n logical --dist worksteal --cov=app --cov-report=term --cov-report=xml tests/",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -v -n logical --dist worksteal --cov=app --cov-report=term --cov-report=xml tests/` in ./backend",
+   "step_env": {
+    "TEST_EMBEDDING_LATENCY_BOUND": "5.000",
+    "TEST_LATENCY_BOUND": "0.800"
+   },
+   "env": {
+    "TEST_EMBEDDING_LATENCY_BOUND": "5.000",
+    "TEST_LATENCY_BOUND": "0.800"
+   },
+   "regex": "Run\\ backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n logical https://raw.githubusercontent.com/conveyordata/data-product-portal/9f9d823b51f1e5be3ee70c5b8d9b208f78a4380b/.github/workflows/tests.yml#L65",
+  "",
+  ""
+ ]
+}

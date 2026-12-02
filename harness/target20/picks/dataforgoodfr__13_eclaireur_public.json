@@ -1,0 +1,57 @@
+{
+ "workflow_file": "test-run.yaml",
+ "workflow_path": ".github/workflows/test-run.yaml",
+ "test_workflow_file": ".github/workflows/test-run.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-run"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-run",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dataforgoodfr/13_eclaireur_public/a1d69724729b7dd6c766850301940bf3d15831ba/.github/workflows/test-run.yaml#L32 compose step: docker compose -f docker-compose.yaml up (postgres image in docker-compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dataforgoodfr/13_eclaireur_public/a1d69724729b7dd6c766850301940bf3d15831ba/.github/workflows/test-run.yaml#L30 step: poetry run tox -vv",
+     "https://raw.githubusercontent.com/dataforgoodfr/13_eclaireur_public/a1d69724729b7dd6c766850301940bf3d15831ba/tox.ini#L7 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run tox -vv",
+   "library": null,
+   "app_test": "test target: `poetry run tox -vv` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-run",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/dataforgoodfr/13_eclaireur_public/a1d69724729b7dd6c766850301940bf3d15831ba/tox.ini#L7",
+  "",
+  ""
+ ]
+}
