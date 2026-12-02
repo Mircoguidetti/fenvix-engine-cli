@@ -1,0 +1,21 @@
+Criterion 5 after code review 1: 'cd node && timeout 7000 npm test' on branch 8c683bb (run alone), against trunk 028dfbf6's list (node-suite-trunk-vs-branch.txt)
+# tests 1275
+# pass 1267
+# fail 4
+# cancelled 3
+# skipped 1
+# todo 0
+EXIT 1
+== failing only on branch
+== failing on both
+--det-order: exactly the listed tests, in the listed order (files by first listed test), across describe blocks
+a file another test file wrote: not cacheable
+a flaky (order-dependent) test becomes a defect with a replay command
+bun: Level 0 controls
+cache: recorded in parallel, reused serially; recorded serially, reused in parallel
+jest: parallel lanes
+node-test: adversarial (environment, processes, R-009 / R-017)
+parallel fingerprints equal the serial ones (workers)
+repro options (vitest)
+the plan is identical across runs, recorded in the trace and replayed from it; lanes overlap in time
+two --det runs give identical fingerprints; the controls are active inside bun test

@@ -52,7 +52,9 @@ At commit 8c683bb (code review 1 fixed; the report commit changes no code). The 
 - `python3 harness/dblanes/probe_parity.py .../dbl/probes` → `PARITY OK`, exit 0.
 - Python runner tests (the criterion 5 command) → `1 failed, 161 passed, 1 skipped`. The failing test is the same one
   that fails on trunk.
-- Node suite (`cd node && timeout 7000 npm test`; re-run because `parallel-rerun.js` and `repro.js` changed): NODE_RESULT
+- Node suite (`cd node && timeout 7000 npm test`; re-run because `parallel-rerun.js` and `repro.js` changed): tests 1275, pass 1267, fail 4, cancelled 3, skipped 1 (trunk 028dfbf6: tests 1270, pass 1257,
+  fail 8, cancelled 4). No test fails on the branch that does not fail on trunk; every test that failed here is on
+  trunk's failing list (`harness/dblanes/evidence/node-suite-after-code-review-1.txt`).
 
 The first full run after the fixes (`harness/dblanes/evidence/code-review-1-final-run-1.txt`) had 19 unit failures,
 all from one cause:
