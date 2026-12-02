@@ -1,0 +1,71 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "1.0.x",
+    "1.1.x"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/graphite-project/graphite-web/8e4b37db0dd1d3792f0967ba496944b329be7e52/.github/workflows/tests.yml#L31 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/graphite-project/graphite-web/8e4b37db0dd1d3792f0967ba496944b329be7e52/.github/workflows/tests.yml#L70 step: pip install 'tox<4' tox-gh-actions flake8 pytest pytz"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install 'tox<4' tox-gh-actions flake8 pytest pytz",
+   "step_env": {},
+   "env": {
+    "REDIS_PORT": "${{ job.services.redis.ports[6379] }}",
+    "MYSQL_PORT": "${{ job.services.mariadb.ports[3306] }}",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}",
+    "TEST_REDIS_HOST": "localhost",
+    "TEST_REDIS_PORT": "${{ job.services.redis.ports[6379] }}",
+    "TEST_MYSQL_HOST": "localhost",
+    "TEST_MYSQL_PORT": "${{ job.services.mariadb.ports[3306] }}",
+    "TEST_MYSQL_PASSWORD": "graphite",
+    "TEST_POSTGRES_HOST": "localhost",
+    "TEST_POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}",
+    "TEST_POSTGRESQL_PASSWORD": "graphite",
+    "TOXENV": "lint"
+   },
+   "regex": "build \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/graphite-project/graphite-web/8e4b37db0dd1d3792f0967ba496944b329be7e52/.github/workflows/tests.yml#L70",
+  "",
+  ""
+ ]
+}
