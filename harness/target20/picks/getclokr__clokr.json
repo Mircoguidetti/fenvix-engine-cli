@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api\\-tests \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml#L494 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml step: pnpm exec vitest run --coverage --shard=${{ matrix.shard }}/3 --reporter=default --reporter=blob --reporter=json --outputFile.blob=.vitest-reports/blob-${{ matr"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --coverage --shard=${{ matrix.shard }}/3 --reporter=default --reporter=blob --reporter=json --outputFile.blob=.vitest-reports/blob-${{ matrix.shard }}-3.json --coverage.thresholds.lines=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --coverage --shard=${{ matrix.shard }}/3 --reporter=default --reporter=blob --reporter=json --outputFile.blob=.vitest-reports/blob-${{ matr` in apps/api",
+   "step_env": {},
+   "env": {
+    "TZ": "UTC",
+    "DATABASE_URL": "postgresql://clokr:password@localhost:5432/clokr",
+    "TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "CLOKR_TEST_NAMESPACE": "",
+    "JWT_SECRET": "test-jwt-secret-min-32-characters-long",
+    "JWT_REFRESH_SECRET": "test-refresh-secret-min-32-characters",
+    "JWT_EXPIRES_IN": "15m",
+    "JWT_REFRESH_EXPIRES_IN": "7d",
+    "ENCRYPTION_KEY": "test-encryption-key-min-32-characters-long!!",
+    "OPERATOR_JWT_SECRET": "test-operator-jwt-secret-min-32-characters",
+    "NODE_ENV": "test",
+    "MINIO_ENDPOINT": "localhost",
+    "MINIO_PORT": "9000",
+    "MINIO_ACCESS_KEY": "minioadmin",
+    "MINIO_SECRET_KEY": "minioadmin",
+    "MINIO_BUCKET": "clokr",
+    "MINIO_USE_SSL": "false",
+    "SHADOW_DATABASE_URL": "postgresql://clokr:password@localhost:5432/prisma_migrate_shadow"
+   },
+   "regex": "api\\-tests \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

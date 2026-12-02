@@ -1,0 +1,58 @@
+{
+ "workflow_file": "docker.yml",
+ "workflow_path": ".github/workflows/docker.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api",
+   "postgres": "https://raw.githubusercontent.com/Co-Engineering/moonphase/ea74c55a62d2f30fd6bf3e06024a11366a35aff8/.github/workflows/ci.yml#L48 services.db.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Co-Engineering/moonphase/ea74c55a62d2f30fd6bf3e06024a11366a35aff8/.github/workflows/ci.yml#L163 step: .venv/bin/python -m pytest tests/ -q --durations=10"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/python -m pytest tests/ -q --durations=10",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pytest tests/ -q --durations=10` in apps/api",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "test / api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Co-Engineering/moonphase/ea74c55a62d2f30fd6bf3e06024a11366a35aff8/.github/workflows/ci.yml#L163",
+  "https://raw.githubusercontent.com/Co-Engineering/moonphase/ea74c55a62d2f30fd6bf3e06024a11366a35aff8/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

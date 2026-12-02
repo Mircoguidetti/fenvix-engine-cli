@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fenerum/crudkit/215e1901c54681c373d50a22d62d49cba2355856/.github/workflows/ci-backend.yml#L47 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fenerum/crudkit/215e1901c54681c373d50a22d62d49cba2355856/.github/workflows/ci-backend.yml#L41 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://crudkit:crudkit@localhost:5432/crudkit"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fenerum/crudkit/215e1901c54681c373d50a22d62d49cba2355856/.github/workflows/ci-backend.yml#L41",
+  "https://raw.githubusercontent.com/fenerum/crudkit/215e1901c54681c373d50a22d62d49cba2355856/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

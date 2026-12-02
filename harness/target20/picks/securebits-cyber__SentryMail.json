@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/securebits-cyber/SentryMail/ddada54461149f8700f6b839799cfc2703a436ad/.github/workflows/ci.yml#L50 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/securebits-cyber/SentryMail/ddada54461149f8700f6b839799cfc2703a436ad/.github/workflows/ci.yml#L90 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://phishaware:phishaware@localhost:5432/phishaware",
+    "REDIS_URL": "redis://localhost:6379",
+    "SECRET_KEY": "ci-test-secret-key-at-least-32-characters-long",
+    "SMTP_HOST": "localhost",
+    "SMTP_USERNAME": "ci",
+    "SMTP_PASSWORD": "ci",
+    "SMTP_FROM_EMAIL": "ci@example.com"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/securebits-cyber/SentryMail/ddada54461149f8700f6b839799cfc2703a436ad/.github/workflows/ci.yml#L90",
+  "https://raw.githubusercontent.com/securebits-cyber/SentryMail/ddada54461149f8700f6b839799cfc2703a436ad/backend/pytest.ini",
+  "config without -n"
+ ]
+}

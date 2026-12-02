@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Suite\\ \\(pytest,\\ Django\\ 5\\.2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "maint/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Suite (pytest, Django ${{ matrix.django }})",
+   "postgres": "https://raw.githubusercontent.com/catalpainternational/formkit-ninja/5e84ed5c4d666501190bea60332e4b6e58bacc9c/.github/workflows/ci.yml#L143 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/catalpainternational/formkit-ninja/5e84ed5c4d666501190bea60332e4b6e58bacc9c/.github/workflows/ci.yml#L212 step: uv run --no-sync pytest --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest --cov-fail-under=80",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest --cov-fail-under=80` in .",
+   "step_env": {
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432"
+   },
+   "env": {
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432"
+   },
+   "regex": "Test\\ Suite\\ \\(pytest,\\ Django\\ 5\\.2\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "django": "5.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/catalpainternational/formkit-ninja/5e84ed5c4d666501190bea60332e4b6e58bacc9c/.github/workflows/ci.yml#L212",
+  "https://raw.githubusercontent.com/catalpainternational/formkit-ninja/5e84ed5c4d666501190bea60332e4b6e58bacc9c/pyproject.toml",
+  "config without -n"
+ ]
+}

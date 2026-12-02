@@ -1,0 +1,64 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": "Quality gate",
+   "postgres": "https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/.github/workflows/release.yml#L47 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/.github/workflows/release.yml#L105 step: pnpm test",
+     "https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/package.json#L10 test: turbo run test",
+     "https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/apps/admin/package.json#L11 test: pnpm --filter @kast-cms/api exec jest --config ../admin/jest.config.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://kast:kast@localhost:5432/kast_test?schema=public",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "ci-test-jwt-secret-at-least-32-characters-long",
+    "SMOKE_DATABASE_URL": "postgresql://kast:kast@127.0.0.1:5432/kast_smoke?schema=public"
+   },
+   "regex": "Quality\\ gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/apps/admin/package.json#L11",
+  "https://raw.githubusercontent.com/kast-cms/kast/ee859433a329f6d8021a29035eac765f6b6b91c3/apps/admin/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

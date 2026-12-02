@@ -1,0 +1,42 @@
+{
+ "repo": "kw-coms/coms-website",
+ "jobs": [
+  {
+   "job_id": "frontend",
+   "name": "Frontend tests, build & smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.js",
+   "evidence": "https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml",
+   "regex": "Frontend\\ tests,\\ build\\ \\&\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "stack",
+   "name": "Production images build & boot",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.js",
+   "evidence": "https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml",
+   "regex": "Production\\ images\\ build\\ \\&\\ boot( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "backend-e2e",
+   "name": "Real-backend auth e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.js",
+   "evidence": "https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml",
+   "regex": "Real\\-backend\\ auth\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,54 @@
+{
+ "repo": "getclokr/clokr",
+ "jobs": [
+  {
+   "job_id": "axe-scan",
+   "name": "axe-scan",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml",
+   "regex": "axe\\-scan( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "visual-regression",
+   "name": "visual-regression",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml",
+   "regex": "visual\\-regression( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-ci",
+   "name": "e2e-ci",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml",
+   "regex": "e2e\\-ci( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "screenshots-854",
+   "name": "screenshots-854",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/getclokr/clokr/6360ac8b51a63d717e6cf6c5f225af02fa08460f/.github/workflows/ci.yml",
+   "regex": "screenshots\\-854( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

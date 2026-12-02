@@ -1,0 +1,61 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck\\ and\\ token\\-free\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, typecheck and token-free tests",
+   "postgres": "https://raw.githubusercontent.com/buape/Tags/40b91e4c8ff8e2015820993e0ad64b2357285d4c/.github/workflows/build.yml#L26 services.postgres.image postgres:16.15-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/buape/Tags/40b91e4c8ff8e2015820993e0ad64b2357285d4c/.github/workflows/build.yml#L52 step: pnpm test",
+     "https://raw.githubusercontent.com/buape/Tags/40b91e4c8ff8e2015820993e0ad64b2357285d4c/package.json#L17 test: pnpm run build && node --test tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PRISMA_CLI_BINARY_TARGETS": "debian-openssl-3.0.x",
+    "DATABASE_URL": "postgresql://tags:local-test-only@localhost:5432/tags_test",
+    "TAGS_TEST_DATABASE_URL": "postgresql://tags:local-test-only@localhost:5432/tags_test"
+   },
+   "regex": "Lint,\\ typecheck\\ and\\ token\\-free\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/buape/Tags/40b91e4c8ff8e2015820993e0ad64b2357285d4c/package.json#L17",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Geoapi_Unit_Tests",
+  "Workers_Unit_Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "Geoapi_Unit_Tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/.github/workflows/main.yml#L47 services.postgres.image mdillon/postgis:11-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/.github/workflows/main.yml#L86 step: poetry run pytest ../geoapi"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest ../geoapi",
+   "library": null,
+   "app_test": "test target: `poetry run pytest ../geoapi` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "DB_HOST": "localhost"
+   },
+   "regex": "Geoapi_Unit_Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "Workers_Unit_Tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/.github/workflows/main.yml#L92 services.postgres.image postgis/postgis:11-3.3-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/.github/workflows/main.yml#L116 step: docker run --network=\"host\" -e APP_ENV='testing' -e DB_HOST='localhost'  taccwma/geoapi-workers:latest pytest -m \"worker\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --network=\"host\" -e APP_ENV='testing' -e DB_HOST='localhost'  taccwma/geoapi-workers:latest pytest -m \"worker\"",
+   "library": null,
+   "app_test": "test target: `docker run --network=\"host\" -e APP_ENV='testing' -e DB_HOST='localhost'  taccwma/geoapi-workers:latest pytest -m \"worker\"` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Workers_Unit_Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/.github/workflows/main.yml#L86",
+  "https://raw.githubusercontent.com/TACC-Cloud/geoapi/59f7464baf5b0d80392ec74fa8142408ed0f74d0/pytest.ini",
+  "config without -n"
+ ]
+}

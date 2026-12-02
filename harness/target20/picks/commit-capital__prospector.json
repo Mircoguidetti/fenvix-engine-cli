@@ -1,0 +1,60 @@
+{
+ "workflow_file": "pipeline-tests.yml",
+ "workflow_path": ".github/workflows/pipeline-tests.yml",
+ "test_workflow_file": ".github/workflows/pipeline-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/commit-capital/prospector/bce0405dd2d5b847fa94a9912801587300722d6b/.github/workflows/pipeline-tests.yml#L22 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/commit-capital/prospector/bce0405dd2d5b847fa94a9912801587300722d6b/.github/workflows/pipeline-tests.yml#L37 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://postgres:pg@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://postgres:pg@localhost:5432/postgres"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/commit-capital/prospector/bce0405dd2d5b847fa94a9912801587300722d6b/pyproject.toml#L35",
+  "https://raw.githubusercontent.com/commit-capital/prospector/bce0405dd2d5b847fa94a9912801587300722d6b/pyproject.toml#L35",
+  ""
+ ]
+}

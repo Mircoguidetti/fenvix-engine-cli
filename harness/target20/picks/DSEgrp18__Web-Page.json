@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Reader\\ API"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "reader-api",
+   "name": "Reader API",
+   "postgres": "https://raw.githubusercontent.com/DSEgrp18/Web-Page/0213786a0e0473c097e721bdbfc2f0812563a590/.github/workflows/ci.yml#L145 services.postgres.image postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DSEgrp18/Web-Page/0213786a0e0473c097e721bdbfc2f0812563a590/.github/workflows/ci.yml#L98 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in services/api",
+   "step_env": {
+    "SINHALA_READER_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/reader_test",
+    "SINHALA_READER_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "SINHALA_READER_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/reader_test",
+    "SINHALA_READER_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Reader\\ API",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DSEgrp18/Web-Page/0213786a0e0473c097e721bdbfc2f0812563a590/.github/workflows/ci.yml#L98",
+  "https://raw.githubusercontent.com/DSEgrp18/Web-Page/0213786a0e0473c097e721bdbfc2f0812563a590/services/api/pyproject.toml",
+  "config without -n"
+ ]
+}

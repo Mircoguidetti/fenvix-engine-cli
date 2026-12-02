@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ Gateway\\ CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gateway-ci",
+   "name": "Python Gateway CI",
+   "postgres": "https://raw.githubusercontent.com/Estaciona-AI/estaciona-ai/b96e3cc8cf5ad020861f2fef6d195a5bd6b8028b/.github/workflows/ci.yml#L22 services.postgres.image postgres:15-bookworm@sha256:bbbf67eadd2381a2738a4a2e36d4c3936c36edd82d80e7ef00411194385d3829",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Estaciona-AI/estaciona-ai/b96e3cc8cf5ad020861f2fef6d195a5bd6b8028b/.github/workflows/ci.yml#L122 step: uv run --locked pytest --junitxml=test-results/gateway.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked pytest --junitxml=test-results/gateway.xml",
+   "library": null,
+   "app_test": "test target: `uv run --locked pytest --junitxml=test-results/gateway.xml` in ./gateway",
+   "step_env": {
+    "ESTACIONA_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://estaciona_test:estaciona_test@127.0.0.1:5432/estaciona_test",
+    "ESTACIONA_REQUIRE_INTEGRATION": "1",
+    "ESTACIONA_TEST_SERVER": "${{ github.workspace }}/test-server/estaciona-ai-rust-server",
+    "ESTACIONA_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "Python\\ Gateway\\ CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Estaciona-AI/estaciona-ai/b96e3cc8cf5ad020861f2fef6d195a5bd6b8028b/.github/workflows/ci.yml#L122",
+  "https://raw.githubusercontent.com/Estaciona-AI/estaciona-ai/b96e3cc8cf5ad020861f2fef6d195a5bd6b8028b/gateway/pyproject.toml",
+  "config without -n"
+ ]
+}

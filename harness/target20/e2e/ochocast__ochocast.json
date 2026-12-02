@@ -1,0 +1,18 @@
+{
+ "repo": "ochocast/ochocast",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "run-e2e-tests",
+   "name": "run-e2e-tests",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "self-hosted",
+   "why": "playwright.config.ts workers: isCI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/ochocast/ochocast/1c9aeeca9eb708d202b1f1e14269904f1066b8d1/playwright.config.ts",
+   "regex": "run\\-e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

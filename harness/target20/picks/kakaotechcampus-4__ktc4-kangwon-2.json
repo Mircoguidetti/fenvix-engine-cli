@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ \\(pytest\\)",
+  "backend\\ \\(rollback\\ compat\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "backend (pytest)",
+   "postgres": "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-kangwon-2/a410b4dab15afc6c692f201ca2c1798e9c22d960/.github/workflows/ci.yml#L128 services.db.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-kangwon-2/a410b4dab15afc6c692f201ca2c1798e9c22d960/.github/workflows/ci.yml#L258 step: pytest -m real_db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m real_db",
+   "library": null,
+   "app_test": "test target: `pytest -m real_db` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://x:x@127.0.0.1:1/x",
+    "SECRET_KEY": "ci-only-not-a-secret"
+   },
+   "regex": "backend\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "rollback-compat",
+   "name": "backend (rollback compat)",
+   "postgres": "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-kangwon-2/a410b4dab15afc6c692f201ca2c1798e9c22d960/.github/workflows/ci.yml#L128 services.db.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-kangwon-2/a410b4dab15afc6c692f201ca2c1798e9c22d960/.github/workflows/ci.yml#L26 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://ssuksak:ci-only-not-a-secret@localhost:5432/ssuksak",
+    "SECRET_KEY": "ci-only-not-a-secret"
+   },
+   "regex": "backend\\ \\(rollback\\ compat\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-kangwon-2/a410b4dab15afc6c692f201ca2c1798e9c22d960/.github/workflows/ci.yml#L258",
+  "",
+  ""
+ ]
+}

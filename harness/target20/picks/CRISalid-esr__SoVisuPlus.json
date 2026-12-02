@@ -1,0 +1,60 @@
+{
+ "workflow_file": "cd_pull_request.yaml",
+ "workflow_path": ".github/workflows/cd_pull_request.yaml",
+ "test_workflow_file": ".github/workflows/cd_pull_request.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CRISalid-esr/SoVisuPlus/2dbff06b6c9069c80c6a76ebcc9b189b9198c310/.github/workflows/cd_pull_request.yaml#L54 step: docker run -dit --rm --name postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CRISalid-esr/SoVisuPlus/2dbff06b6c9069c80c6a76ebcc9b189b9198c310/.github/workflows/cd_pull_request.yaml#L74 step: npm run test:integration",
+     "https://raw.githubusercontent.com/CRISalid-esr/SoVisuPlus/2dbff06b6c9069c80c6a76ebcc9b189b9198c310/package.json#L22 test:integration: jest --runInBand --config jest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CRISalid-esr/SoVisuPlus/2dbff06b6c9069c80c6a76ebcc9b189b9198c310/.github/workflows/cd_pull_request.yaml#L59 step `Start PostgreSQL in Docker`: postgres:latest &",
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://sovisuplus_test:sovisuplus_test@localhost:5433/sovisuplus_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://sovisuplus_test:sovisuplus_test@localhost:5433/sovisuplus_test"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/CRISalid-esr/SoVisuPlus/2dbff06b6c9069c80c6a76ebcc9b189b9198c310/package.json#L22",
+  "",
+  ""
+ ]
+}

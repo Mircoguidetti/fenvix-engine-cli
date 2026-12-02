@@ -1,0 +1,18 @@
+{
+ "repo": "Fabric-Pro/fabric-oss",
+ "jobs": [
+  {
+   "job_id": "feature-flag-retention-browser",
+   "name": "Feature flag retention (signed-in browser and real Postgres)",
+   "file": ".github/workflows/db-integration.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event_name == 'pull_request' && 'namespace-profile-vitest-amd8' || 'ubuntu-8core' }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml",
+   "regex": "Feature\\ flag\\ retention\\ \\(signed\\-in\\ browser\\ and\\ real\\ Postgres\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PIIIX-org/chapters/057e514cc598c3acb0779abe08c99cf43be2125a/.github/workflows/ci.yml#L25 services.db.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PIIIX-org/chapters/057e514cc598c3acb0779abe08c99cf43be2125a/.github/workflows/ci.yml#L51 step: node --test '.github/scripts/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test '.github/scripts/*.test.mjs'",
+   "library": null,
+   "app_test": "test target: `node --test '.github/scripts/*.test.mjs'` in .",
+   "step_env": {},
+   "env": {
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}",
+    "DATABASE_URL": "postgres://elara:elara@localhost:5432/elara_test",
+    "TEST_DATABASE_URL": "postgres://elara:elara@localhost:5432/elara_test",
+    "ADMIN_DATABASE_URL": "postgres://elara:elara@localhost:5432/elara",
+    "DATA_DIR": "${{ runner.temp }}/elara-test-data"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "elara-lab.yml",
+   ".github/workflows/elara-lab.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PIIIX-org/chapters/057e514cc598c3acb0779abe08c99cf43be2125a/.github/workflows/ci.yml#L51",
+  "",
+  ""
+ ]
+}

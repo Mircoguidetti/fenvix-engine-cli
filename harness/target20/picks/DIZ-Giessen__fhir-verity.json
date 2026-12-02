@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DIZ-Giessen/fhir-verity/fd1bd6d4134133431dae176b65019e0308f90e4f/.github/workflows/ci.yml#L19 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DIZ-Giessen/fhir-verity/fd1bd6d4134133431dae176b65019e0308f90e4f/.github/workflows/ci.yml#L46 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://verity:verity@localhost:5432/verity_test",
+    "AUTH_ENABLED": "false",
+    "ENVIRONMENT": "development"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DIZ-Giessen/fhir-verity/fd1bd6d4134133431dae176b65019e0308f90e4f/.github/workflows/ci.yml#L46",
+  "https://raw.githubusercontent.com/DIZ-Giessen/fhir-verity/fd1bd6d4134133431dae176b65019e0308f90e4f/backend/pytest.ini",
+  "config without -n"
+ ]
+}

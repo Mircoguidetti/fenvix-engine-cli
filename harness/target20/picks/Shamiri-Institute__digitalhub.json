@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/.github/workflows/ci.yml#L102 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/.github/workflows/ci.yml#L135 step: pnpm exec vitest run ${{ needs.affected.outputs.unit == 'changed' && format('--changed {0} --passWithNoTests', github.event.pull_request.base.sha) || '' }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/.github/actions/seaweedfs/action.yml#L11 step ``: nohup scripts/local-s3.sh >seaweedfs.log 2>&1 &",
+   "cmd": "pnpm exec vitest run ${{ needs.affected.outputs.unit == 'changed' && format('--changed {0} --passWithNoTests', github.event.pull_request.base.sha) || '' }}",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run ${{ needs.affected.outputs.unit == 'changed' && format('--changed {0} --passWithNoTests', github.event.pull_request.base.sha) || '' }}` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/.github/workflows/ci.yml#L135",
+  "https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

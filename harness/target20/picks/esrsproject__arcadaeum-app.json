@@ -1,0 +1,68 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/esrsproject/arcadaeum-app/e759ea21d2e18172b1fba36a1c8dd515343a39e6/.github/workflows/backend-tests.yml#L20 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/esrsproject/arcadaeum-app/e759ea21d2e18172b1fba36a1c8dd515343a39e6/.github/workflows/backend-tests.yml#L63 step: pytest tests/ -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --tb=short` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://app_user:app_password@localhost:5432/app_db"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://app_user:app_password@localhost:5432/app_db"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/esrsproject/arcadaeum-app/e759ea21d2e18172b1fba36a1c8dd515343a39e6/.github/workflows/backend-tests.yml#L63",
+  "",
+  ""
+ ]
+}

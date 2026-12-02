@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Study\\ code\\ runner"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runner",
+   "name": "Study code runner",
+   "postgres": "https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml#L228 compose step: docker compose -p studyrt -f docker-compose.yml run (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml#L211 step: node --test \"runner/test/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test \"runner/test/*.test.mjs\"",
+   "library": null,
+   "app_test": "test target: `node --test \"runner/test/*.test.mjs\"` in .",
+   "step_env": {},
+   "env": {
+    "NGINX_GID": "101",
+    "RUNNER_SOCKET_VOLUME": "ci-socket",
+    "RUNNER_STATE_VOLUME": "ci-state",
+    "RATE_LIMIT_PER_MIN": "1000"
+   },
+   "regex": "Study\\ code\\ runner",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/kw-coms/coms-website/7d028322bf39d2366e0962ff3900eaed850b406b/.github/workflows/ci.yml#L211",
+  "",
+  ""
+ ]
+}

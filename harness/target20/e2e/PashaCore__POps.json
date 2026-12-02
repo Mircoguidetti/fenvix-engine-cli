@@ -1,0 +1,31 @@
+{
+ "repo": "PashaCore/POps",
+ "jobs": [
+  {
+   "job_id": "panel-e2e",
+   "name": "Panel end-to-end",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "tests/e2e/playwright.config.js workers: CI ? 2 : 3",
+   "evidence": "https://raw.githubusercontent.com/PashaCore/POps/be3812512746926f5a5157172eb9812e6ec6f886/tests/e2e/playwright.config.js",
+   "regex": "CI\\ tests / Panel\\ end\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "agent-e2e",
+   "name": "Agent end-to-end (throwaway runner)",
+   "file": ".github/workflows/e2e-windows.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "windows-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/PashaCore/POps/be3812512746926f5a5157172eb9812e6ec6f886/.github/workflows/e2e-windows.yml",
+   "regex": "Agent\\ end\\-to\\-end\\ \\(throwaway\\ runner\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

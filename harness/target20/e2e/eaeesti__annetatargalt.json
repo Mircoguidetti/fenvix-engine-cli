@@ -1,0 +1,18 @@
+{
+ "repo": "eaeesti/annetatargalt",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "end-to-end tests",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/eaeesti/annetatargalt/f78e853cbac10acfd98514eedf7f3e609eb935d8/.github/workflows/checks.yml",
+   "regex": "end\\-to\\-end\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

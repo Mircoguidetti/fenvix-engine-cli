@@ -1,0 +1,104 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Restore\\ drills\\ \\(SQLite,\\ D1,\\ PostgreSQL\\ 13\\)",
+  "Persona\\ QA\\ gate\\ \\(PostgreSQL\\ 13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "restore-drills",
+   "name": "Restore drills (SQLite, D1, PostgreSQL 13)",
+   "postgres": "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/.github/workflows/ci.yml#L145 services.postgres.image postgres:13",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/.github/workflows/ci.yml#L228 step: npm run test:drills",
+     "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/package.json#L16 test:drills: vitest run tests/drills --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:drills",
+   "library": null,
+   "app_test": "test target: `npm run test:drills` in .",
+   "step_env": {},
+   "env": {
+    "DRILL_POSTGRES_URL": "postgresql://terrastories:terrastories-test@localhost:5432/terrastories_test",
+    "ALLOW_POSTGRES_TEST_RESET": "true",
+    "DRILL_REPORT_DIR": "${{ github.workspace }}/drill-reports",
+    "DRILL_REQUIRE_POSTGRES": "true"
+   },
+   "regex": "Restore\\ drills\\ \\(SQLite,\\ D1,\\ PostgreSQL\\ 13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "persona-qa-postgres",
+   "name": "Persona QA gate (PostgreSQL 13)",
+   "postgres": "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/.github/workflows/ci.yml#L145 services.postgres.image postgres:13",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/.github/workflows/ci.yml#L336 step: npm run qa:personas:postgres",
+     "https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/package.json#L46 qa:personas:postgres: QA_PERSONAS_POSTGRES=1 vitest run tests/scripts/qa-postgres/postgres-fastify.test.ts tests/scripts/qa-postgres/postgres-hono.test.ts tests/scripts/qa-postgres/p"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run qa:personas:postgres",
+   "library": null,
+   "app_test": "test target: `npm run qa:personas:postgres` in .",
+   "step_env": {
+    "QA_REPORT_PATH": "${{ github.workspace }}/qa-report.json"
+   },
+   "env": {
+    "QA_POSTGRES_URL": "postgresql://terrastories:terrastories-test@localhost:5432/terrastories_test",
+    "ALLOW_POSTGRES_TEST_RESET": "true",
+    "TZ": "America/Sao_Paulo",
+    "QA_REPORT_PATH": "${{ github.workspace }}/qa-report.json"
+   },
+   "regex": "Persona\\ QA\\ gate\\ \\(PostgreSQL\\ 13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "rails-migration-contract.yml",
+   ".github/workflows/rails-migration-contract.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/Terrastories/terrastories-api/fae5a2d362372c49fb74ff3077fd429771f11084/package.json#L16",
+  "",
+  ""
+ ]
+}

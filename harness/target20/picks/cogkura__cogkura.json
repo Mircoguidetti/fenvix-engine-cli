@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ /\\ Python\\ 3\\.11"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL / Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/cogkura/cogkura/8e86c881dded1ec9b15e0b26654340c655b23b34/.github/workflows/ci.yml#L55 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cogkura/cogkura/8e86c881dded1ec9b15e0b26654340c655b23b34/.github/workflows/ci.yml#L99 step: uv run pytest -r s --junitxml=postgres-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -r s --junitxml=postgres-results.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest -r s --junitxml=postgres-results.xml` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres",
+    "COGKURA_POSTGRES_MEMORY_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/cogkura_memory",
+    "COGKURA_POSTGRES_MEMORY_ADMIN_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/cogkura_memory",
+    "COGKURA_POSTGRES_SOURCE_URL": "postgresql+asyncpg://cogkura_reader:cogkura_reader@localhost:5432/cogkura_source",
+    "COGKURA_POSTGRES_SOURCE_ADMIN_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/cogkura_source",
+    "COGKURA_POSTGRES_SAME_DB_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/cogkura_source",
+    "COGKURA_POSTGRES_UPGRADE_ADMIN_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "COGKURA_RELEASE_WHEEL_DIRECTORY": "/tmp/cogkura-release-wheels"
+   },
+   "regex": "PostgreSQL\\ /\\ Python\\ 3\\.11",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cogkura/cogkura/8e86c881dded1ec9b15e0b26654340c655b23b34/.github/workflows/ci.yml#L99",
+  "https://raw.githubusercontent.com/cogkura/cogkura/8e86c881dded1ec9b15e0b26654340c655b23b34/pyproject.toml",
+  "config without -n"
+ ]
+}

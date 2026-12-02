@@ -1,0 +1,62 @@
+{
+ "workflow_file": "postgres.yml",
+ "workflow_path": ".github/workflows/postgres.yml",
+ "test_workflow_file": ".github/workflows/postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ \\+\\ pgvector\\ on\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Migrations + pgvector on PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/fab-agent/agentic-organization/722f2a08b85aace5b1ce504f36d30f265668b7e4/.github/workflows/postgres.yml#L48 services.db.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fab-agent/agentic-organization/722f2a08b85aace5b1ce504f36d30f265668b7e4/.github/workflows/postgres.yml#L75 step: pytest tests/test_pg_smoke.py -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_pg_smoke.py -v --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_pg_smoke.py -v --tb=short` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://agentic:ci@localhost:5432/agentic",
+    "JWT_SECRET": "ci-test-secret-not-for-production",
+    "ENCRYPTION_KEY": ""
+   },
+   "regex": "Migrations\\ \\+\\ pgvector\\ on\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fab-agent/agentic-organization/722f2a08b85aace5b1ce504f36d30f265668b7e4/.github/workflows/postgres.yml#L75",
+  "",
+  ""
+ ]
+}

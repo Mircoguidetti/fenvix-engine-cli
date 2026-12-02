@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scraper\\-framework\\-tests",
+  "api\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scraper-framework-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/judgemind/judgemind/9faeb58aa2a44f041bc6c3193ad5f716fb4457a8/.github/workflows/ci.yml#L284 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/judgemind/judgemind/9faeb58aa2a44f041bc6c3193ad5f716fb4457a8/.github/workflows/ci.yml#L353 step: .venv/bin/pytest tests/ -n auto --dist worksteal -v --tb=short --durations=30 --ignore=tests/courts/ --ignore=tests/test_reingest_from_s3.py --ignore=tests/test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/pytest tests/ -n auto --dist worksteal -v --tb=short --durations=30 --ignore=tests/courts/ --ignore=tests/test_reingest_from_s3.py --ignore=tests/test_ingestion.py --ignore=tests/test_extract.py",
+   "library": null,
+   "app_test": "test target: `.venv/bin/pytest tests/ -n auto --dist worksteal -v --tb=short --durations=30 --ignore=tests/courts/ --ignore=tests/test_reingest_from_s3.py --ignore=tests/test` in packages/scraper-framework",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://judgemind:localdev@localhost:5432/judgemind",
+    "REQUIRE_PG_TESTS": "1",
+    "JUDGEMIND_TEST_REDIS_URL": "redis://localhost:6379/0",
+    "REQUIRE_REDIS_TESTS": "1",
+    "REDIS_CONTAINER": "${{ job.services.redis.id }}"
+   },
+   "regex": "scraper\\-framework\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/judgemind/judgemind/9faeb58aa2a44f041bc6c3193ad5f716fb4457a8/.github/workflows/ci.yml#L284 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/judgemind/judgemind/9faeb58aa2a44f041bc6c3193ad5f716fb4457a8/.github/workflows/ci.yml#L646 step: npx vitest run --coverage --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --coverage --passWithNoTests",
+   "library": null,
+   "app_test": "test target: `npx vitest run --coverage --passWithNoTests` in packages/api",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://judgemind:localdev@localhost:5432/judgemind",
+    "TEST_OPENSEARCH_URL": "http://localhost:9200",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "api\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/judgemind/judgemind/9faeb58aa2a44f041bc6c3193ad5f716fb4457a8/.github/workflows/ci.yml#L353",
+  "",
+  ""
+ ]
+}

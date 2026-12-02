@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Replay\\ database\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "version-2"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "Replay database migrations",
+   "postgres": "https://raw.githubusercontent.com/BU-Spark/se-chem-apll/c7fad96bd8bd40780b981dbef388f869ff9f0a1a/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BU-Spark/se-chem-apll/c7fad96bd8bd40780b981dbef388f869ff9f0a1a/.github/workflows/ci.yml#L58 step: auth) AUTH_TEST_DATABASE_URL=\"$DATABASE_URL\" npx jest lib/auth/auth.integration.test.ts --runInBand ;;"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "auth) AUTH_TEST_DATABASE_URL=\"$DATABASE_URL\" npx jest lib/auth/auth.integration.test.ts --runInBand ;;",
+   "library": null,
+   "app_test": "test target: `auth) AUTH_TEST_DATABASE_URL=\"$DATABASE_URL\" npx jest lib/auth/auth.integration.test.ts --runInBand ;;` in .",
+   "step_env": {
+    "PGPASSWORD": "postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/spark_migration_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/spark_migration_test",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/spark_migration_test",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "Replay\\ database\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/BU-Spark/se-chem-apll/c7fad96bd8bd40780b981dbef388f869ff9f0a1a/.github/workflows/ci.yml#L58",
+  "",
+  ""
+ ]
+}

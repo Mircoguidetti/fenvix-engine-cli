@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "web",
+   "postgres": "https://raw.githubusercontent.com/cbu-capstone-design-27/ember/58893971b98163dfc07603ae465e6a3c81ca03e2/.github/workflows/ci.yml#L111 services.postgres.image pgvector/pgvector:0.8.7-pg18-trixie",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cbu-capstone-design-27/ember/58893971b98163dfc07603ae465e6a3c81ca03e2/.github/workflows/ci.yml#L325 step: npm test",
+     "https://raw.githubusercontent.com/cbu-capstone-design-27/ember/58893971b98163dfc07603ae465e6a3c81ca03e2/apps/web/package.json#L16 test: node --test \"test/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in apps/web",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgres://postgres:ci@localhost:5432/ember"
+   },
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "DBMATE_VERSION": "v2.36.0",
+    "DBMATE_SHA256": "47e284b3d8cbad1ba5f090495aa05afd1bbd5f35e2ed5577aad06da74ce780ce",
+    "DATABASE_URL": "postgres://postgres:ci@localhost:5432/ember?sslmode=disable",
+    "TEST_POSTGRES_URL": "postgres://postgres:ci@localhost:5432/ember"
+   },
+   "regex": "web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cbu-capstone-design-27/ember/58893971b98163dfc07603ae465e6a3c81ca03e2/apps/web/package.json#L16",
+  "",
+  ""
+ ]
+}

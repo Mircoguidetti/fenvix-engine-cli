@@ -1,0 +1,18 @@
+{
+ "repo": "4IRL/urls4irl",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "warm-playwright-cache",
+   "name": "Warm Playwright Cache",
+   "file": ".github/workflows/playwright-cache-warm.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/4IRL/urls4irl/def2ba8df75a9949f954c78d58391312ab8c82e9/.github/workflows/playwright-cache-warm.yml",
+   "regex": "Warm\\ Playwright\\ Cache( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

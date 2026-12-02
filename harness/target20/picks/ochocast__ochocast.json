@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ffmpeg-serverless.yml",
+ "workflow_path": ".github/workflows/ffmpeg-serverless.yml",
+ "test_workflow_file": ".github/workflows/ffmpeg-serverless.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ochocast/ochocast/1c9aeeca9eb708d202b1f1e14269904f1066b8d1/.github/workflows/ffmpeg-serverless.yml#L48 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ochocast/ochocast/1c9aeeca9eb708d202b1f1e14269904f1066b8d1/.github/workflows/ffmpeg-serverless.yml#L73 step: npm run test:local-queue-config",
+     "https://raw.githubusercontent.com/ochocast/ochocast/1c9aeeca9eb708d202b1f1e14269904f1066b8d1/backend/package.json#L37 test:local-queue-config: node --test scripts/configure-local-scaleway-queue.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:local-queue-config",
+   "library": null,
+   "app_test": "test target: `npm run test:local-queue-config` in backend",
+   "step_env": {},
+   "env": {
+    "TRANSCODING_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/transcoding_test",
+    "NODE_OPTIONS": "--experimental-vm-modules",
+    "UPLOAD_TEST_DATABASE_URL": "postgresql://postgres:uploadtest@127.0.0.1:25432/upload_test",
+    "UPLOAD_TEST_QUEUE_URL": "http://127.0.0.1:29324/000000000000/ochocast-local-ffmpeg"
+   },
+   "regex": "backend\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "search.yml",
+   ".github/workflows/search.yml"
+  ],
+  [
+   "verify-before-merge.yml",
+   ".github/workflows/verify-before-merge.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ochocast/ochocast/1c9aeeca9eb708d202b1f1e14269904f1066b8d1/backend/package.json#L37",
+  "",
+  ""
+ ]
+}

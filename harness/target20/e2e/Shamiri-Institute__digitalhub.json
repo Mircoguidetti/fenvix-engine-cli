@@ -1,0 +1,18 @@
+{
+ "repo": "Shamiri-Institute/digitalhub",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: isCI ? Math.max(1",
+   "evidence": "https://raw.githubusercontent.com/Shamiri-Institute/digitalhub/2a0fa9b4df3a43bd4c6338e84625609f51f9c6d2/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ],
+ "other_workflows": []
+}

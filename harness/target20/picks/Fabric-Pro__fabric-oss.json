@@ -1,0 +1,98 @@
+{
+ "workflow_file": "db-integration.yml",
+ "workflow_path": ".github/workflows/db-integration.yml",
+ "test_workflow_file": ".github/workflows/db-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB/RLS/XOR\\ tests\\ \\(real\\ Postgres\\)",
+  "Temporal\\ publishing\\ tests\\ \\(real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-tests",
+   "name": "DB/RLS/XOR tests (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml#L205 services.postgres.image public.ecr.aws/docker/library/postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml#L349 step: node --test packages/database/scripts/__tests__/prisma-generation-queue.test.mjs packages/database/scripts/__tests__/prisma-zod-dmmf.test.mjs packages/database/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test packages/database/scripts/__tests__/prisma-generation-queue.test.mjs packages/database/scripts/__tests__/prisma-zod-dmmf.test.mjs packages/database/scripts/__tests__/prisma-config.test.mjs packages/database/scripts/__tests__/prisma-disposable.test.mjs apps/web/lib/__tests__/prisma-trace.node-test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test packages/database/scripts/__tests__/prisma-generation-queue.test.mjs packages/database/scripts/__tests__/prisma-zod-dmmf.test.mjs packages/database/` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/example_db_integration",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/example_db_integration",
+    "npm_config_audit": "false",
+    "VERIFICATION_LOG": "${{ steps.keys.outputs.verification-log }}",
+    "RUN_DB_INTEGRATION": "1",
+    "VITEST_INCLUDE_INTEGRATION": "1"
+   },
+   "regex": "DB/RLS/XOR\\ tests\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "temporal-tests",
+   "name": "Temporal publishing tests (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml#L205 services.postgres.image public.ecr.aws/docker/library/postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml step: pnpm --filter @repo/temporal exec vitest run    __tests__/publishing-notify-activity.test.ts    --passWithNoTests=false    --reporter=dot    --reporter=json --o"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml#L2593 step `Guard: assert the test-case PM create link suite executed (exact count, zero skips)`: // orphan stamped under this claim, a link refused after Unlink &",
+   "cmd": "pnpm --filter @repo/temporal exec vitest run    __tests__/publishing-notify-activity.test.ts    --passWithNoTests=false    --reporter=dot    --reporter=json --outputFile=publishing-notify-activity-results.json",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @repo/temporal exec vitest run    __tests__/publishing-notify-activity.test.ts    --passWithNoTests=false    --reporter=dot    --reporter=json --o` in .",
+   "step_env": {
+    "RUN_DB_INTEGRATION": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/fabric_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/fabric_test",
+    "npm_config_audit": "false",
+    "VERIFICATION_LOG": "${{ steps.keys.outputs.verification-log }}",
+    "RUN_DB_INTEGRATION": "1"
+   },
+   "regex": "Temporal\\ publishing\\ tests\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Fabric-Pro/fabric-oss/bcc1a2ac6a9631f833cf120f9a6df2f0ccd39f2b/.github/workflows/db-integration.yml#L349",
+  "",
+  ""
+ ]
+}

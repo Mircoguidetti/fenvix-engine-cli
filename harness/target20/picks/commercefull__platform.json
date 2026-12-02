@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/commercefull/platform/79921a86b9b28e689bf227f69a29c237e93e874e/.github/workflows/ci.yml#L46 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/commercefull/platform/79921a86b9b28e689bf227f69a29c237e93e874e/.github/workflows/ci.yml#L96 step: yarn test:int",
+     "https://raw.githubusercontent.com/commercefull/platform/79921a86b9b28e689bf227f69a29c237e93e874e/package.json#L33 test:int: jest --selectProjects integration --runInBand --detectOpenHandles --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/commercefull/platform/79921a86b9b28e689bf227f69a29c237e93e874e/.github/workflows/ci.yml#L85 step `Start server`: npx tsx app.ts &",
+   "cmd": "yarn test:int",
+   "library": null,
+   "app_test": "test target: `yarn test:int` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "commercefull",
+    "PORT": "3000",
+    "NODE_ENV": "development",
+    "PAYMENT_WEBHOOK_SECRET": "test-secret-key",
+    "INTEGRATION_ENCRYPTION_KEY": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/commercefull/platform/79921a86b9b28e689bf227f69a29c237e93e874e/package.json#L33",
+  "",
+  ""
+ ]
+}

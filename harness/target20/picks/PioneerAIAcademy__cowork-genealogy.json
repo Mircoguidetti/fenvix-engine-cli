@@ -1,0 +1,74 @@
+{
+ "workflow_file": "engine-tests.yml",
+ "workflow_path": ".github/workflows/engine-tests.yml",
+ "test_workflow_file": ".github/workflows/engine-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "vitest\\-pg"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "vitest-pg",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/.github/workflows/engine-tests.yml#L129 step: docker run -d --name pg -e POSTGRES_DB=proto -e POSTGRES_PASSWORD=proto -p 5432:5432 postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/.github/workflows/engine-tests.yml#L28 step: npm test",
+     "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/packages/engine/mcp-server/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in packages/engine/mcp-server",
+   "step_env": {
+    "PROTO_STORE": "pg"
+   },
+   "env": {
+    "PROTO_PG_DSN": "postgresql://postgres:proto@localhost:5432/proto",
+    "PROTO_S3_ENDPOINT": "http://localhost:9000",
+    "PROTO_S3_BUCKET": "projects",
+    "PROTO_S3_ACCESS_KEY": "proto",
+    "PROTO_S3_SECRET_KEY": "protoproto",
+    "PROTO_STORE": "pg",
+    "PROTO_S3_KEYLESS": "1",
+    "AWS_ACCESS_KEY_ID": "proto",
+    "AWS_SECRET_ACCESS_KEY": "protoproto",
+    "AWS_SHARED_CREDENTIALS_FILE": "/nonexistent",
+    "AWS_CONFIG_FILE": "/nonexistent",
+    "AWS_EC2_METADATA_DISABLED": "true"
+   },
+   "regex": "vitest\\-pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "server-tests.yml",
+   ".github/workflows/server-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/packages/engine/mcp-server/package.json#L17",
+  "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/packages/engine/mcp-server/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

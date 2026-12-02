@@ -1,0 +1,62 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ Migrations\\ \\&\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Database Migrations & Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/OBLIQ-in/obliq-in-app/b44add37f94258b61aece0dfab4da442d989ea77/.github/workflows/check.yml#L91 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OBLIQ-in/obliq-in-app/b44add37f94258b61aece0dfab4da442d989ea77/.github/workflows/check.yml#L114 step: npm run test:db",
+     "https://raw.githubusercontent.com/OBLIQ-in/obliq-in-app/b44add37f94258b61aece0dfab4da442d989ea77/package.json#L17 test:db: node --conditions=react-server --test \"tests/integration/**/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db",
+   "library": null,
+   "app_test": "test target: `npm run test:db` in .",
+   "step_env": {},
+   "env": {
+    "HUSKY": "0",
+    "DATABASE_URL": "postgres://obliq:obliq@127.0.0.1:5432/obliq_invitations_test",
+    "TEST_DATABASE_URL": "postgres://obliq:obliq@127.0.0.1:5432/obliq_invitations_test",
+    "DEV_AUTH_ID": "dev-seed-user"
+   },
+   "regex": "Database\\ Migrations\\ \\&\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/OBLIQ-in/obliq-in-app/b44add37f94258b61aece0dfab4da442d989ea77/package.json#L17",
+  "",
+  ""
+ ]
+}

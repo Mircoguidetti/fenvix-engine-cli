@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-contracting/kingfisher-colab/f4123851979f4a2f95e27cc54fcbee417423e8af/.github/workflows/ci.yml#L32 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-contracting/kingfisher-colab/f4123851979f4a2f95e27cc54fcbee417423e8af/.github/workflows/ci.yml#L24 step: ipython -m pytest -- -W error --cov ocdskingfishercolab > pytest.out"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "ipython -m pytest -- -W error --cov ocdskingfishercolab > pytest.out",
+   "library": null,
+   "app_test": "test target: `ipython -m pytest -- -W error --cov ocdskingfishercolab > pytest.out` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "JUPYTER_PLATFORM_DIRS": "1"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "JUPYTER_PLATFORM_DIRS": "1"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/open-contracting/kingfisher-colab/f4123851979f4a2f95e27cc54fcbee417423e8af/.github/workflows/ci.yml#L24",
+  "",
+  ""
+ ]
+}

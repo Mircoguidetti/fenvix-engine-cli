@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ npm\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feature/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-npm-tests",
+   "name": "Run npm tests",
+   "postgres": "https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/.github/workflows/ci.yml#L60 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/.github/workflows/ci.yml#L113 step: API_KEY=$API_KEY npm run test",
+     "https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/package.json#L23 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/.github/workflows/ci.yml#L107 step `Start API server`: npm run dev &",
+   "cmd": "API_KEY=$API_KEY npm run test",
+   "library": null,
+   "app_test": "test target: `API_KEY=$API_KEY npm run test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/testdb",
+    "HOSPITAL_IDENTIFIER": "ci-hospital"
+   },
+   "regex": "Run\\ npm\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/package.json#L23",
+  "https://raw.githubusercontent.com/PATCH-UPGRADE/viper/8f8473e8a1db840ae2390ec15ecfbe33cc82b70e/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sathishkannan-labs/myfinreview/46d86afe06a1a1b91763c8a1083da9179534d8cc/.github/workflows/tests.yml#L13 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sathishkannan-labs/myfinreview/46d86afe06a1a1b91763c8a1083da9179534d8cc/.github/workflows/tests.yml#L30 step: python -m pytest tests/test_portfolio.py tests/test_transaction_safety.py tests/test_database_startup.py tests/test_news_loading.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/test_portfolio.py tests/test_transaction_safety.py tests/test_database_startup.py tests/test_news_loading.py -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/test_portfolio.py tests/test_transaction_safety.py tests/test_database_startup.py tests/test_news_loading.py -q` in .",
+   "step_env": {
+    "FINREVIEW_TEST_POSTGRES_URL": "postgresql://postgres:finreview-ci-only@localhost:5432/finreview_ci",
+    "FINREVIEW_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "env": {
+    "FINREVIEW_TEST_POSTGRES_URL": "postgresql://postgres:finreview-ci-only@localhost:5432/finreview_ci",
+    "FINREVIEW_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "test \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sathishkannan-labs/myfinreview/46d86afe06a1a1b91763c8a1083da9179534d8cc/.github/workflows/tests.yml#L30",
+  "",
+  ""
+ ]
+}

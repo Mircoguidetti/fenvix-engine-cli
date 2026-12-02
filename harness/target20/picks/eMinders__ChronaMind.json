@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "app\\-engine\\-boundary"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "app-engine-boundary",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/eMinders/ChronaMind/d8b53d099b1e77c73efba63e8b58769461c16ccb/.github/workflows/ci.yaml#L51 services.postgres.image pgvector/pgvector:0.8.7-pg16-bookworm@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eMinders/ChronaMind/d8b53d099b1e77c73efba63e8b58769461c16ccb/.github/workflows/ci.yaml step: cd apps/api && uv run --no-sync pytest -q -rs -m integration    tests/integration/test_app_engine_boundary.py    tests/integration/test_memory_router_live.py | "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd apps/api && uv run --no-sync pytest -q -rs -m integration    tests/integration/test_app_engine_boundary.py    tests/integration/test_memory_router_live.py | tee /tmp/boundary.txt",
+   "library": null,
+   "app_test": "test target: `cd apps/api && uv run --no-sync pytest -q -rs -m integration    tests/integration/test_app_engine_boundary.py    tests/integration/test_memory_router_live.py | ` in .",
+   "step_env": {},
+   "env": {
+    "CME_TEST_DATABASE_URL": "postgresql://cme_test:isolated_ci_only@localhost:5433/cme_compatibility",
+    "PGPASSWORD": "isolated_ci_only"
+   },
+   "regex": "app\\-engine\\-boundary",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "custom-memory-engine.yaml",
+   ".github/workflows/custom-memory-engine.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/eMinders/ChronaMind/d8b53d099b1e77c73efba63e8b58769461c16ccb/.github/workflows/ci.yaml",
+  "https://raw.githubusercontent.com/eMinders/ChronaMind/d8b53d099b1e77c73efba63e8b58769461c16ccb/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

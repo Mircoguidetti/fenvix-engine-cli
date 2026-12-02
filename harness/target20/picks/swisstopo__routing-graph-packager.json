@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test-ubuntu.yml",
+ "workflow_path": ".github/workflows/test-ubuntu.yml",
+ "test_workflow_file": ".github/workflows/test-ubuntu.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/swisstopo/routing-graph-packager/3f9bf119c0bf0dae065ffba7569c702b6166b566/.github/workflows/test-ubuntu.yml#L17 services.postgres.image kartoza/postgis:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/swisstopo/routing-graph-packager/3f9bf119c0bf0dae065ffba7569c702b6166b566/.github/workflows/test-ubuntu.yml#L75 step: pytest --cov=routing_packager_app --ignore=tests/test_tasks.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/swisstopo/routing-graph-packager/3f9bf119c0bf0dae065ffba7569c702b6166b566/.github/workflows/test-ubuntu.yml#L70 step `pytest and coverage`: sudo python -m smtpd -n -c DebuggingServer localhost:1025 &",
+   "cmd": "pytest --cov=routing_packager_app --ignore=tests/test_tasks.py",
+   "library": null,
+   "app_test": "test target: `pytest --cov=routing_packager_app --ignore=tests/test_tasks.py` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/swisstopo/routing-graph-packager/3f9bf119c0bf0dae065ffba7569c702b6166b566/.github/workflows/test-ubuntu.yml#L75",
+  "",
+  ""
+ ]
+}

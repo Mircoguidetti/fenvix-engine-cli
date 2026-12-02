@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verificar"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BiVelio/bivelio-savings-layer/4a9b251e31f8bc614c9a8fc8a915d73dd675f5a7/.github/workflows/ci.yml#L30 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BiVelio/bivelio-savings-layer/4a9b251e31f8bc614c9a8fc8a915d73dd675f5a7/.github/workflows/ci.yml#L94 step: pnpm test",
+     "https://raw.githubusercontent.com/BiVelio/bivelio-savings-layer/4a9b251e31f8bc614c9a8fc8a915d73dd675f5a7/package.json#L85 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "BIVELIO_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/bivelio_test",
+    "BIVELIO_PG_CLIENT_DOCKER": "pgvector/pgvector:pg17"
+   },
+   "env": {
+    "BIVELIO_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/bivelio_test",
+    "BIVELIO_PG_CLIENT_DOCKER": "pgvector/pgvector:pg17"
+   },
+   "regex": "verificar",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/BiVelio/bivelio-savings-layer/4a9b251e31f8bc614c9a8fc8a915d73dd675f5a7/package.json#L85",
+  "https://raw.githubusercontent.com/BiVelio/bivelio-savings-layer/4a9b251e31f8bc614c9a8fc8a915d73dd675f5a7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

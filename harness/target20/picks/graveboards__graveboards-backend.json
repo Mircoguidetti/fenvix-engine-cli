@@ -1,0 +1,56 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/graveboards/graveboards-backend/a2d68cc68f870065f1992a0ee5b46a29686f5478/.github/workflows/test.yml#L61 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/graveboards/graveboards-backend/a2d68cc68f870065f1992a0ee5b46a29686f5478/.github/workflows/test.yml#L85 step: ENV=test GRAVEBOARDS_CLEAR_SPEC_CACHE=1 uv run pytest -m integration -n 4 --no-cov -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "ENV=test GRAVEBOARDS_CLEAR_SPEC_CACHE=1 uv run pytest -m integration -n 4 --no-cov -q",
+   "library": null,
+   "app_test": "test target: `ENV=test GRAVEBOARDS_CLEAR_SPEC_CACHE=1 uv run pytest -m integration -n 4 --no-cov -q` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/graveboards/graveboards-backend/a2d68cc68f870065f1992a0ee5b46a29686f5478/.github/workflows/test.yml#L85",
+  "",
+  ""
+ ]
+}

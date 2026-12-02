@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Scaffold\\ a\\ project\\ and\\ run\\ its\\ own\\ gates"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-scaffold",
+   "name": "Scaffold a project and run its own gates",
+   "postgres": "https://raw.githubusercontent.com/SevenLabnl/battlestack/969605d2635abe8cef84dfb1b2782eedb0c7f25a/.github/workflows/ci.yml#L142 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SevenLabnl/battlestack/969605d2635abe8cef84dfb1b2782eedb0c7f25a/.github/workflows/ci.yml#L254 step: pnpm vitest run --reporter=verbose 2>&1 | tee test-output.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/SevenLabnl/battlestack/969605d2635abe8cef84dfb1b2782eedb0c7f25a/.github/workflows/ci.yml#L241 step `Start the app`: node --env-file=.env .output/server/index.mjs > server.log 2>&1 &",
+   "cmd": "pnpm vitest run --reporter=verbose 2>&1 | tee test-output.txt",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --reporter=verbose 2>&1 | tee test-output.txt` in ${{ runner.temp }}/scaffold/ci-app",
+   "step_env": {},
+   "env": {
+    "NUXT_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/app",
+    "NUXT_S3_ENDPOINT": "http://localhost:9000",
+    "TEST_BASE_URL": "http://localhost:3000"
+   },
+   "regex": "Scaffold\\ a\\ project\\ and\\ run\\ its\\ own\\ gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SevenLabnl/battlestack/969605d2635abe8cef84dfb1b2782eedb0c7f25a/.github/workflows/ci.yml#L254",
+  "",
+  ""
+ ]
+}

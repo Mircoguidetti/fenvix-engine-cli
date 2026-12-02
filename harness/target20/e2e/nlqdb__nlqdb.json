@@ -1,0 +1,31 @@
+{
+ "repo": "nlqdb/nlqdb",
+ "jobs": [
+  {
+   "job_id": "typecheck-e2e",
+   "name": "tests/e2e/* (typecheck \u2014 out-of-workspace suites)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nlqdb/nlqdb/5f272543fe984a4a79b62c1ac549e59479f0c756/.github/workflows/ci.yml",
+   "regex": "tests/e2e/\\*\\ \\(typecheck\\ \u2014\\ out\\-of\\-workspace\\ suites\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "examples \u00b7 framework smoke",
+   "file": ".github/workflows/e2e-examples.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nlqdb/nlqdb/5f272543fe984a4a79b62c1ac549e59479f0c756/.github/workflows/e2e-examples.yml",
+   "regex": "examples\\ \u00b7\\ framework\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

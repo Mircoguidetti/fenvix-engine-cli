@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-tests.yml",
+ "workflow_path": ".github/workflows/ci-tests.yml",
+ "test_workflow_file": ".github/workflows/ci-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ Pylint\\ and\\ Pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend - Pylint and Pytest",
+   "postgres": "https://raw.githubusercontent.com/WAYWO-capstone/WAYWO/de71889a5ab3d3af18bfe169f6fee68158e8205a/.github/workflows/ci-tests.yml#L28 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WAYWO-capstone/WAYWO/de71889a5ab3d3af18bfe169f6fee68158e8205a/.github/workflows/ci-tests.yml#L60 step: pip install pylint pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pylint pytest",
+   "library": null,
+   "app_test": "test target: `pip install pylint pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres_ci:postgres_ci@localhost:5432/waywo_ci",
+    "JWT_SECRET_KEY": "ci-only-jwt-secret",
+    "R2_ACCOUNT_ID": "ci-test-account",
+    "R2_ACCESS_KEY_ID": "ci-test-access-key",
+    "R2_SECRET_ACCESS_KEY": "ci-test-secret-key",
+    "R2_BUCKET_NAME": "ci-test-bucket",
+    "R2_PRIVATE_BUCKET_NAME": "ci-test-private-bucket",
+    "R2_PUBLIC_BASE_URL": "https://example.invalid/ci-test"
+   },
+   "regex": "Backend\\ \\-\\ Pylint\\ and\\ Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/WAYWO-capstone/WAYWO/de71889a5ab3d3af18bfe169f6fee68158e8205a/.github/workflows/ci-tests.yml#L60",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ \\(minimum,\\ 3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Python (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/nanoinfraorg/nanoinfra/cc928d96ea6a3c7e47ad71b3b310d7c66377e2d3/.github/workflows/ci.yml#L107 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nanoinfraorg/nanoinfra/cc928d96ea6a3c7e47ad71b3b310d7c66377e2d3/.github/workflows/ci.yml step: uv run --no-sync python -m pytest -n auto --cov=nanoinfra --cov-report=term-missing:skip-covered --durations=25 --durations-min=1.0"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync python -m pytest -n auto --cov=nanoinfra --cov-report=term-missing:skip-covered --durations=25 --durations-min=1.0",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync python -m pytest -n auto --cov=nanoinfra --cov-report=term-missing:skip-covered --durations=25 --durations-min=1.0` in .",
+   "step_env": {
+    "NANOINFRA_TEST_POSTGRES_DSN": "postgresql://nanoinfra:nanoinfra@localhost:5432/nanoinfra_test"
+   },
+   "env": {
+    "NANOINFRA_TEST_POSTGRES_DSN": "postgresql://nanoinfra:nanoinfra@localhost:5432/nanoinfra_test"
+   },
+   "regex": "Python\\ \\(minimum,\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "minimum, 3.11",
+     "os": "ubuntu-latest",
+     "python-version": "3.11",
+     "primary": false,
+     "pytest_args": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/nanoinfraorg/nanoinfra/cc928d96ea6a3c7e47ad71b3b310d7c66377e2d3/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "workflow_file": "server-ci.yml",
+ "workflow_path": ".github/workflows/server-ci.yml",
+ "test_workflow_file": ".github/workflows/server-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ Database\\ Validation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-validation",
+   "name": "Server Database Validation",
+   "postgres": "https://raw.githubusercontent.com/dahlia-org/dahlia/8cf187641bd9eaa0c26ba588d344af3ab759b0d4/.github/workflows/server-ci.yml#L90 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dahlia-org/dahlia/8cf187641bd9eaa0c26ba588d344af3ab759b0d4/.github/workflows/server-ci.yml#L185 step: pnpm exec vitest run tests/postgres-baseline.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run tests/postgres-baseline.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run tests/postgres-baseline.test.ts` in apps/server",
+   "step_env": {
+    "TEST_MIGRATION_DATABASE_URL": "postgresql://dahlia@127.0.0.1:5432/dahlia_baseline"
+   },
+   "env": {
+    "DAHLIA_AUTH_TYPE": "accounts",
+    "DAHLIA_AUTH_SECRET": "test-only-better-auth-secret-value",
+    "DAHLIA_DATABASE_TYPE": "sqlite",
+    "DAHLIA_DATABASE_URL": "file:/tmp/dahlia-auth.sqlite",
+    "DAHLIA_APP_URL": "http://localhost:5173",
+    "GOOGLE_CLIENT_ID": "test-google-client-id",
+    "GOOGLE_CLIENT_SECRET": "test-google-client-secret",
+    "DAHLIA_OAUTH_REDIRECT_URIS": "http://127.0.0.1:1455/oauth/callback,http://localhost:8020",
+    "DAHLIA_AI_BACKEND": "databricks",
+    "DAHLIA_FOUNDATION_MODELS": "system.ai.gpt-5-6-luna",
+    "DATABRICKS_HOST": "https://workspace.example.databricks.com",
+    "DATABRICKS_CLIENT_ID": "test-app-client-id",
+    "DATABRICKS_CLIENT_SECRET": "test-app-client-secret",
+    "DAHLIA_SEARCH_EMBEDDING_MODEL": "test-embedding-model",
+    "DAHLIA_SEARCH_EMBEDDING_DIMENSIONS": "32",
+    "TEST_MIGRATION_DATABASE_URL": "postgresql://dahlia@127.0.0.1:5432/dahlia_baseline",
+    "TEST_DATABASE_URL": "postgresql://dahlia@127.0.0.1:5432/dahlia",
+    "TEST_SYNC_LOCKS_DATABASE_URL": "postgresql://dahlia@127.0.0.1:5432/dahlia",
+    "TEST_ORGANIZATION_DATABASE_URL": "postgresql://dahlia@127.0.0.1:5432/dahlia_organization_authorization"
+   },
+   "regex": "Server\\ Database\\ Validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/dahlia-org/dahlia/8cf187641bd9eaa0c26ba588d344af3ab759b0d4/apps/server/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/dahlia-org/dahlia/8cf187641bd9eaa0c26ba588d344af3ab759b0d4/apps/server/vitest.config.ts#L6",
+  "config not literal"
+ ]
+}

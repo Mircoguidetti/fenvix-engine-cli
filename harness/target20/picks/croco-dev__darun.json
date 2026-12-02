@@ -1,0 +1,140 @@
+{
+ "workflow_file": "PullRequest.yaml",
+ "workflow_path": ".github/workflows/PullRequest.yaml",
+ "test_workflow_file": ".github/workflows/PullRequest.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration",
+  "smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "trunk"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/.github/workflows/PullRequest.yaml#L90 services.content-sync-postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/.github/workflows/PullRequest.yaml#L122 step: pnpm --filter graphql-api exec vitest run __tests__/contentSync.mongodb.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter graphql-api exec vitest run __tests__/contentSync.mongodb.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter graphql-api exec vitest run __tests__/contentSync.mongodb.test.ts` in .",
+   "step_env": {
+    "CONTENT_SYNC_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_content_sync",
+    "CONTENT_SYNC_TEST_MONGODB_URI": "mongodb://127.0.0.1:27037"
+   },
+   "env": {
+    "CONTENT_SYNC_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_content_sync",
+    "CONTENT_SYNC_TEST_MONGODB_URI": "mongodb://127.0.0.1:27037",
+    "LLM_SETTING_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_llm_settings",
+    "JOB_CONFIG_ATTEMPTS_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_job_config_attempts",
+    "TRANSLATION_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_translation_integrity",
+    "MIGRATION_BASELINE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_migration_baseline",
+    "ALTERNATIVE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_alternative_integrity",
+    "PRODUCT_DETAIL_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_detail_freshness",
+    "VISUAL_SAVE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_visual_save",
+    "FLOW_DETAIL_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_flow_detail",
+    "ADMIN_JOB_HISTORY_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_job_history",
+    "COMPANY_CORRECTION_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_company_corrections",
+    "PRODUCT_CONTENT_REVIEW_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_product_reviews",
+    "PRODUCT_USAGE_CONDITIONS_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_product_usage_conditions",
+    "PRODUCT_CANDIDATES_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_product_candidates",
+    "PRODUCT_SCREENSHOT_ORDER_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_screenshot_order",
+    "ADMIN_FLOW_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_admin_flows",
+    "RELATED_FLOW_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_related_flows",
+    "DESCRIPTION_EVIDENCE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_description_integrity",
+    "W4_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_lease_integrity",
+    "W4_PG": "1",
+    "ATOMIC_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_atomic_integrity",
+    "RECOVERY_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_recovery",
+    "MAGAZINE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_magazine_pagination",
+    "REQUIRED_POSTGRES_GROUP": "tier",
+    "FEATURE_SCREENSHOT_REFS_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_feature_screenshot_refs",
+    "DEDUPE_TEST_DATABASE_URL": "postgresql://sync:sync@127.0.0.1:55437/darun_tier_dedupe"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/.github/workflows/PullRequest.yaml#L316 compose step: docker compose -p darun-smoke -f docker-compose.smoke.yml up (postgres image in docker-compose.smoke.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/.github/workflows/PullRequest.yaml#L328 step: pnpm --filter graphql-api exec vitest run __tests__/categorySearch.mongodb.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter graphql-api exec vitest run __tests__/categorySearch.mongodb.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter graphql-api exec vitest run __tests__/categorySearch.mongodb.test.ts` in .",
+   "step_env": {
+    "CATEGORY_SEARCH_TEST_DATABASE_URL": "postgresql://darun:darun@127.0.0.1:55438/darun_category_search",
+    "CATEGORY_SEARCH_TEST_MONGODB_URI": "mongodb://127.0.0.1:27038/darun_category_search?directConnection=true"
+   },
+   "env": {
+    "CI": "true",
+    "ISOLATED_SMOKE": "1",
+    "INFRA_ENV": "local",
+    "RUNNING_ENV": "local",
+    "DATABASE_URL": "postgresql://darun:darun@127.0.0.1:55438/darun_e2e",
+    "MONGODB_URI": "mongodb://127.0.0.1:27038/darun?directConnection=true",
+    "FIREBASE_PROJECT_ID": "darun-local",
+    "FIREBASE_AUTH_EMULATOR_HOST": "127.0.0.1:9099",
+    "VOTE_IP_SALT": "smoke-only-vote-salt",
+    "CURSOR_SIGNATURE_SECRET": "smoke-only-cursor-signature-secret-32-bytes",
+    "NEXT_PUBLIC_INFRA_ENV": "local",
+    "NEXT_PUBLIC_FIREBASE_PROJECT_ID": "darun-local",
+    "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN": "localhost",
+    "NEXT_PUBLIC_FIREBASE_API_KEY": "local-api-key",
+    "NEXT_PUBLIC_GRAPHQL_URL": "http://localhost:4000/graphql",
+    "GRAPHQL_INTERNAL_URL": "http://127.0.0.1:4000/graphql",
+    "NEXT_PUBLIC_BASE_URL": "http://localhost:3000",
+    "CATEGORY_SEARCH_TEST_DATABASE_URL": "postgresql://darun:darun@127.0.0.1:55438/darun_category_search",
+    "CATEGORY_SEARCH_TEST_MONGODB_URI": "mongodb://127.0.0.1:27038/darun_category_search?directConnection=true",
+    "LOGO_EVIDENCE_DIR": "${{ runner.temp }}/darun-external-logos"
+   },
+   "regex": "smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/.github/workflows/PullRequest.yaml#L122",
+  "https://raw.githubusercontent.com/croco-dev/darun/7f356c93994aa317685bc6ec72af7d864d9e14ac/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

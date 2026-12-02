@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Type\\-check,\\ Lint\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Type-check, Lint & Test",
+   "postgres": "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-FrontEnd/3fb4e7adb73ad29f43fcf7dfd8489db133dc190b/.github/workflows/ci.yml#L19 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-FrontEnd/3fb4e7adb73ad29f43fcf7dfd8489db133dc190b/.github/workflows/ci.yml#L76 step: npm test",
+     "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-FrontEnd/3fb4e7adb73ad29f43fcf7dfd8489db133dc190b/package.json#L11 test: jest --no-coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Type\\-check,\\ Lint\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-FrontEnd/3fb4e7adb73ad29f43fcf7dfd8489db133dc190b/package.json#L11",
+  "https://raw.githubusercontent.com/AgesEmpire/StellarSwipe-FrontEnd/3fb4e7adb73ad29f43fcf7dfd8489db133dc190b/jest.config.js",
+  "config without a serial key"
+ ]
+}

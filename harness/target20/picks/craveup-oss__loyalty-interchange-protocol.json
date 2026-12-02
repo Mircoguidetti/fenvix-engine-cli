@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/craveup-oss/loyalty-interchange-protocol/ddf36d17e49c5d349e84721cbbe04c6c48b89c9e/.github/workflows/ci.yml#L21 services.postgres.image postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/craveup-oss/loyalty-interchange-protocol/ddf36d17e49c5d349e84721cbbe04c6c48b89c9e/.github/workflows/ci.yml#L67 step: npm run test -- --reporter=json --outputFile=\"$RUNNER_TEMP/vitest-report.json\"",
+     "https://raw.githubusercontent.com/craveup-oss/loyalty-interchange-protocol/ddf36d17e49c5d349e84721cbbe04c6c48b89c9e/package.json#L46 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test -- --reporter=json --outputFile=\"$RUNNER_TEMP/vitest-report.json\"",
+   "library": null,
+   "app_test": "test target: `npm run test -- --reporter=json --outputFile=\"$RUNNER_TEMP/vitest-report.json\"` in .",
+   "step_env": {},
+   "env": {
+    "LIP_TEST_POSTGRES_URL": "postgres://lip:lip@127.0.0.1:5432/lip_test",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/craveup-oss/loyalty-interchange-protocol/ddf36d17e49c5d349e84721cbbe04c6c48b89c9e/package.json#L46",
+  "https://raw.githubusercontent.com/craveup-oss/loyalty-interchange-protocol/ddf36d17e49c5d349e84721cbbe04c6c48b89c9e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

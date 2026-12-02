@@ -1,0 +1,30 @@
+{
+ "repo": "PioneerAIAcademy/cowork-genealogy",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-fixtures",
+   "name": "e2e-fixtures",
+   "file": ".github/workflows/check-e2e-fixtures.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/.github/workflows/check-e2e-fixtures.yml",
+   "regex": "e2e\\-fixtures( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "eval-app-e2e",
+   "name": "eval CRUD UI",
+   "file": ".github/workflows/js-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/PioneerAIAcademy/cowork-genealogy/333a0aba871ce2ebfc04a3374cfb94d39166ad77/.github/workflows/js-tests.yml",
+   "regex": "eval\\ CRUD\\ UI( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
