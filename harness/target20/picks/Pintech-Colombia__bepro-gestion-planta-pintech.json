@@ -1,0 +1,62 @@
+{
+ "workflow_file": "cd.yml",
+ "workflow_path": ".github/workflows/cd.yml",
+ "test_workflow_file": ".github/workflows/lint.yml",
+ "caller_job": "quality",
+ "test_job_names": [
+  "quality / quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pintech-Colombia/bepro-gestion-planta-pintech/1ae7c7a09e239de60ee0345813ea912a05b019b1/.github/workflows/lint.yml#L31 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pintech-Colombia/bepro-gestion-planta-pintech/1ae7c7a09e239de60ee0345813ea912a05b019b1/.github/workflows/lint.yml#L123 step: npm run test:js",
+     "https://raw.githubusercontent.com/Pintech-Colombia/bepro-gestion-planta-pintech/1ae7c7a09e239de60ee0345813ea912a05b019b1/package.json#L19 test:js: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:js",
+   "library": null,
+   "app_test": "test target: `npm run test:js` in .",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "pintech_erp",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "EVENT_NAME": "${{ github.event_name }}",
+    "BASE_REF": "${{ github.base_ref }}",
+    "REF": "${{ github.ref }}"
+   },
+   "regex": "quality / quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Pintech-Colombia/bepro-gestion-planta-pintech/1ae7c7a09e239de60ee0345813ea912a05b019b1/package.json#L19",
+  "https://raw.githubusercontent.com/Pintech-Colombia/bepro-gestion-planta-pintech/1ae7c7a09e239de60ee0345813ea912a05b019b1/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

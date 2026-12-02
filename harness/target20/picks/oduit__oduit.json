@@ -1,0 +1,72 @@
+{
+ "workflow_file": "odoo-17-integration-tests.yml",
+ "workflow_path": ".github/workflows/odoo-17-integration-tests.yml",
+ "test_workflow_file": ".github/workflows/odoo-17-integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "odoo\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "odoo-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oduit/oduit/d0fc58461dcd88f25a935c02317f9cffd7bbfb1f/.github/workflows/odoo-17-integration-tests.yml#L16 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oduit/oduit/d0fc58461dcd88f25a935c02317f9cffd7bbfb1f/.github/workflows/odoo-17-integration-tests.yml#L126 step: venv/bin/pip install pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "venv/bin/pip install pytest",
+   "library": null,
+   "app_test": "test target: `venv/bin/pip install pytest` in .",
+   "step_env": {},
+   "env": {
+    "DB": "oduit",
+    "PGUSER": "odoo",
+    "PGPASSWORD": "odoo",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "ODOO": "./odoo/odoo-bin"
+   },
+   "regex": "odoo\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "odoo-18-integration-tests.yml",
+   ".github/workflows/odoo-18-integration-tests.yml"
+  ],
+  [
+   "odoo-19-integration-tests.yml",
+   ".github/workflows/odoo-19-integration-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/oduit/oduit/d0fc58461dcd88f25a935c02317f9cffd7bbfb1f/.github/workflows/odoo-17-integration-tests.yml#L126",
+  "https://raw.githubusercontent.com/oduit/oduit/d0fc58461dcd88f25a935c02317f9cffd7bbfb1f/pytest.ini",
+  "config without -n"
+ ]
+}

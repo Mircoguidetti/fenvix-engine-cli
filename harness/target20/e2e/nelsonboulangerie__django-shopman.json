@@ -1,0 +1,18 @@
+{
+ "repo": "nelsonboulangerie/django-shopman",
+ "jobs": [
+  {
+   "job_id": "storefront-e2e",
+   "name": "Storefront E2E (Playwright)",
+   "file": ".github/workflows/omotenashi-gate.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ (contains(fromJSON(vars.CI_BROWSER_SURFACES || '[]'), 'storefront-e2e') && needs.scope.outputs.browser_runner) || vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml",
+   "regex": "Storefront\\ E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

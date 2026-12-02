@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/PPO-GG/unfit-for-print/2dee116b8b493a62859f43f9486275b48b7eae62/.github/workflows/ci.yml#L38 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PPO-GG/unfit-for-print/2dee116b8b493a62859f43f9486275b48b7eae62/.github/workflows/ci.yml#L86 step: pnpm vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://unfit:unfit@localhost:5432/unfit",
+    "VITEST_SKIP_KNOWN_FAILING": "1",
+    "DATABASE_URL": "postgres://unfit:unfit@localhost:5432/unfit"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PPO-GG/unfit-for-print/2dee116b8b493a62859f43f9486275b48b7eae62/vitest.config.ts#L73",
+  "https://raw.githubusercontent.com/PPO-GG/unfit-for-print/2dee116b8b493a62859f43f9486275b48b7eae62/vitest.config.ts#L73",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ourdao/ourdao-backend/94d952e6e1085e515be3196753727e4143c7c093/.github/workflows/ci.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ourdao/ourdao-backend/94d952e6e1085e515be3196753727e4143c7c093/.github/workflows/ci.yml#L81 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/ourdao/ourdao-backend/94d952e6e1085e515be3196753727e4143c7c093/package.json#L26 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://ourdao:ourdao@localhost:5432/ourdao_test"
+   },
+   "regex": "build\\-and\\-test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ourdao/ourdao-backend/94d952e6e1085e515be3196753727e4143c7c093/package.json#L26",
+  "https://raw.githubusercontent.com/ourdao/ourdao-backend/94d952e6e1085e515be3196753727e4143c7c093/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

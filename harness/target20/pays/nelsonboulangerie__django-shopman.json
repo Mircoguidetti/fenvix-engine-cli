@@ -1,0 +1,27 @@
+{
+ "value": "unknown",
+ "kind": "expression",
+ "label": "${{ (contains(fromJSON(vars.CI_BROWSER_SURFACES || '[]'), 'omotenashi-browser-qa') && needs.scope.outputs.browser_runner) || vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+ "runs_on": "${{ (contains(fromJSON(vars.CI_BROWSER_SURFACES || '[]'), 'omotenashi-browser-qa') && needs.scope.outputs.browser_runner) || vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+ "job_id": "omotenashi-browser-qa",
+ "evidence": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L84",
+ "jobs": [
+  {
+   "value": "unknown",
+   "kind": "expression",
+   "label": "${{ (contains(fromJSON(vars.CI_BROWSER_SURFACES || '[]'), 'omotenashi-browser-qa') && needs.scope.outputs.browser_runner) || vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+   "runs_on": "${{ (contains(fromJSON(vars.CI_BROWSER_SURFACES || '[]'), 'omotenashi-browser-qa') && needs.scope.outputs.browser_runner) || vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+   "job_id": "omotenashi-browser-qa",
+   "evidence": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L84"
+  },
+  {
+   "value": "unknown",
+   "kind": "expression",
+   "label": "${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+   "runs_on": "${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}",
+   "job_id": "admin-csp",
+   "evidence": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L225"
+  }
+ ],
+ "repo": "nelsonboulangerie/django-shopman"
+}

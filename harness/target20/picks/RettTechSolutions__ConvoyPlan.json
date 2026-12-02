@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2013\\ Lint\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-lint-test",
+   "name": "Backend \u2013 Lint & Tests",
+   "postgres": "https://raw.githubusercontent.com/RettTechSolutions/ConvoyPlan/86f40081d9dc56d2f464267fffe0f631b8656e1f/.github/workflows/ci.yml#L143 step: docker run -d --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RettTechSolutions/ConvoyPlan/86f40081d9dc56d2f464267fffe0f631b8656e1f/.github/workflows/ci.yml#L186 step: cd backend && pytest tests/ -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd backend && pytest tests/ -v --tb=short",
+   "library": null,
+   "app_test": "test target: `cd backend && pytest tests/ -v --tb=short` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://convoyplan:convoyplan@localhost:5432/convoyplan",
+    "JWT_SECRET": "ci-test-secret-do-not-use",
+    "GRAPHHOPPER_URL": "http://localhost:8989",
+    "LICENSE_KEY": "${{ secrets.CI_LICENSE_KEY }}"
+   },
+   "env": {
+    "DH_USER": "${{ inputs.dockerhub-username }}",
+    "DH_TOKEN": "${{ inputs.dockerhub-token }}",
+    "IMAGES": "${{ inputs.images }}",
+    "DATABASE_URL": "postgresql+asyncpg://convoyplan:convoyplan@localhost:5432/convoyplan",
+    "JWT_SECRET": "ci-test-secret-do-not-use",
+    "GRAPHHOPPER_URL": "http://localhost:8989",
+    "LICENSE_KEY": "${{ secrets.CI_LICENSE_KEY }}"
+   },
+   "regex": "Backend\\ \u2013\\ Lint\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RettTechSolutions/ConvoyPlan/86f40081d9dc56d2f464267fffe0f631b8656e1f/.github/workflows/ci.yml#L186",
+  "https://raw.githubusercontent.com/RettTechSolutions/ConvoyPlan/86f40081d9dc56d2f464267fffe0f631b8656e1f/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

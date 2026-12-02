@@ -1,0 +1,70 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-django"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-django",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/RijksICTGilde/wies/510393216cc39f71a7ac80964d462a1fad3642ef/.github/workflows/test.yml#L27 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RijksICTGilde/wies/510393216cc39f71a7ac80964d462a1fad3642ef/.github/workflows/test.yml#L68 step: uv run pytest --cov-report=html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov-report=html",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov-report=html` in .",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "wies",
+    "POSTGRES_PASSWORD": "wies",
+    "POSTGRES_DB": "wies"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "wies",
+    "POSTGRES_PASSWORD": "wies",
+    "POSTGRES_DB": "wies"
+   },
+   "regex": "test\\-django",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RijksICTGilde/wies/510393216cc39f71a7ac80964d462a1fad3642ef/.github/workflows/test.yml#L68",
+  "https://raw.githubusercontent.com/RijksICTGilde/wies/510393216cc39f71a7ac80964d462a1fad3642ef/pyproject.toml",
+  "config without -n"
+ ]
+}

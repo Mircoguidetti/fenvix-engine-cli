@@ -1,0 +1,98 @@
+{
+ "workflow_file": "omotenashi-gate.yml",
+ "workflow_path": ".github/workflows/omotenashi-gate.yml",
+ "test_workflow_file": ".github/workflows/omotenashi-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Browser\\ QA\\ \\(Nuxt\\ store\\ \\+\\ Django\\ operator\\)",
+  "Admin\\ CSP\\ \\(production\\ settings\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "omotenashi-browser-qa",
+   "name": "Browser QA (Nuxt store + Django operator)",
+   "postgres": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L89 services.postgres.image ghcr.io/nelsonboulangerie/ci-mirror/postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L142 step: make install",
+     "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/Makefile#L46 make install"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make install",
+   "library": null,
+   "app_test": "test target: `make install` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://shopman:shopman@localhost:5432/shopman",
+    "CI": "true",
+    "SHOPMAN_CHROME_PATH": "${{ steps.setup-chrome.outputs.chrome-path }}"
+   },
+   "regex": "Browser\\ QA\\ \\(Nuxt\\ store\\ \\+\\ Django\\ operator\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "admin-csp",
+   "name": "Admin CSP (production settings)",
+   "postgres": "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L89 services.postgres.image ghcr.io/nelsonboulangerie/ci-mirror/postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/.github/workflows/omotenashi-gate.yml#L142 step: make install",
+     "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/Makefile#L46 make install"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make install",
+   "library": null,
+   "app_test": "test target: `make install` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://shopman:shopman@localhost:5432/shopman",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CI": "true"
+   },
+   "regex": "Admin\\ CSP\\ \\(production\\ settings\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "runtime-gate.yml",
+   ".github/workflows/runtime-gate.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/Makefile#L46",
+  "https://raw.githubusercontent.com/nelsonboulangerie/django-shopman/05d8f18b8934f701878e8b4411c79c188117c761/pyproject.toml",
+  "config without -n"
+ ]
+}

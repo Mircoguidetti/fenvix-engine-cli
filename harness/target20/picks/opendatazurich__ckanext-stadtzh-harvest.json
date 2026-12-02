@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CKAN\\ 2\\.11"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "CKAN ${{ matrix.ckan-version }}",
+   "postgres": "https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-harvest/5d37d3097b28720b3ea0349b09cc2b11f12fac05/.github/workflows/test.yml#L29 services.postgres.image ckan/ckan-postgres-dev:${{ matrix.ckan-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-harvest/5d37d3097b28720b3ea0349b09cc2b11f12fac05/.github/workflows/test.yml step: docker exec test_ckan pytest --ckan-ini=$WORKDIR/test.ini    --cov=ckanext.stadtzhharvest --disable-warnings $WORKDIR/ckanext/stadtzhharvest/tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker exec test_ckan pytest --ckan-ini=$WORKDIR/test.ini    --cov=ckanext.stadtzhharvest --disable-warnings $WORKDIR/ckanext/stadtzhharvest/tests",
+   "library": null,
+   "app_test": "test target: `docker exec test_ckan pytest --ckan-ini=$WORKDIR/test.ini    --cov=ckanext.stadtzhharvest --disable-warnings $WORKDIR/ckanext/stadtzhharvest/tests` in .",
+   "step_env": {},
+   "env": {
+    "WORKDIR": "/__w/ckanext-stadtzh-harvest/ckanext-stadtzh-harvest",
+    "SOLR_CONFIG_CKAN_DIR": "/opt/solr/server/solr/configsets/ckan/conf"
+   },
+   "regex": "CKAN\\ 2\\.11",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ckan-version": "2.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-harvest/5d37d3097b28720b3ea0349b09cc2b11f12fac05/.github/workflows/test.yml",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "workflow_file": "tdd.yml",
+ "workflow_path": ".github/workflows/tdd.yml",
+ "test_workflow_file": ".github/workflows/tdd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nobejs/access/ebd7eb2283d62e55e29f55046f3d123a1abad278/.github/workflows/tdd.yml#L19 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nobejs/access/ebd7eb2283d62e55e29f55046f3d123a1abad278/.github/workflows/tdd.yml#L56 step: yarn test:github",
+     "https://raw.githubusercontent.com/nobejs/access/ebd7eb2283d62e55e29f55046f3d123a1abad278/package.json#L14 test:github: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:github",
+   "library": null,
+   "app_test": "test target: `yarn test:github` in .",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "postgres",
+    "DB_PORT": "5432",
+    "DB_DIALECT": "pg",
+    "DEBUG": "True",
+    "PORT": "3000",
+    "PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\\nMC4CAQAwBQYDK2VwBCIEILiLApra/MeO5vaAs1mqpawrPXAxzBPzupuKwES71PB1\\n-----END PRIVATE KEY-----\\n",
+    "PUBLIC_KEY": "-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEA6tW2DLeQIZOLWT3hQz5AM49yBC3BTUEW48GobKa93Wc=\\n-----END PUBLIC KEY-----\\n"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "postgres",
+    "DB_PORT": "5432",
+    "DB_DIALECT": "pg",
+    "DEBUG": "True",
+    "PORT": "3000",
+    "PRIVATE_KEY": "-----BEGIN PRIVATE KEY-----\\nMC4CAQAwBQYDK2VwBCIEILiLApra/MeO5vaAs1mqpawrPXAxzBPzupuKwES71PB1\\n-----END PRIVATE KEY-----\\n",
+    "PUBLIC_KEY": "-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEA6tW2DLeQIZOLWT3hQz5AM49yBC3BTUEW48GobKa93Wc=\\n-----END PUBLIC KEY-----\\n"
+   },
+   "regex": "test \\(22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/nobejs/access/ebd7eb2283d62e55e29f55046f3d123a1abad278/package.json#L14",
+  "",
+  ""
+ ]
+}

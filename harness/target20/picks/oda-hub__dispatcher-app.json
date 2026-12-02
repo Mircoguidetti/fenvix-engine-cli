@@ -1,0 +1,67 @@
+{
+ "workflow_file": "python-tap-app.yml",
+ "workflow_path": ".github/workflows/python-tap-app.yml",
+ "test_workflow_file": ".github/workflows/python-tap-app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oda-hub/dispatcher-app/955494bf49f286aa1e734b4ab5fd1a47dbfa4c71/.github/workflows/python-tap-app.yml#L33 services.vo-interface-backend.image gabrieleb870/dispatcher-postgresql:v1.2",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oda-hub/dispatcher-app/955494bf49f286aa1e734b4ab5fd1a47dbfa4c71/.github/workflows/python-tap-app.yml#L62 step: uv run python -m pytest tests --cov=cdci_data_analysis -sv --full-trace --log-cli-level=DEBUG -m \"test_tap\" --durations=0"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest tests --cov=cdci_data_analysis -sv --full-trace --log-cli-level=DEBUG -m \"test_tap\" --durations=0",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest tests --cov=cdci_data_analysis -sv --full-trace --log-cli-level=DEBUG -m \"test_tap\" --durations=0` in .",
+   "step_env": {},
+   "env": {
+    "TEST_PSQL_HOST": "localhost",
+    "TEST_PSQL_PORT": "5435",
+    "TEST_PSQL_USER": "postgres",
+    "TEST_PSQL_PASS": "postgres",
+    "TEST_PSQL_DBNAME": "mmoda_pg_db",
+    "TEST_PSQL_WITH_IMAGE": "yes"
+   },
+   "regex": "build \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/oda-hub/dispatcher-app/955494bf49f286aa1e734b4ab5fd1a47dbfa4c71/.github/workflows/python-tap-app.yml#L62",
+  "https://raw.githubusercontent.com/oda-hub/dispatcher-app/955494bf49f286aa1e734b4ab5fd1a47dbfa4c71/pytest.ini",
+  "config without -n"
+ ]
+}

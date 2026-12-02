@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(unit\\ \\+\\ integration,\\ real\\ postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "tests (unit + integration, real postgres)",
+   "postgres": "https://raw.githubusercontent.com/OSSC-DBIT/orbit/a70e4a4eb1936beb1b27fd518933d8a316f08c7f/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OSSC-DBIT/orbit/a70e4a4eb1936beb1b27fd518933d8a316f08c7f/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/OSSC-DBIT/orbit/a70e4a4eb1936beb1b27fd518933d8a316f08c7f/package.json#L22 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "ORBIT_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/orbittest"
+   },
+   "regex": "tests\\ \\(unit\\ \\+\\ integration,\\ real\\ postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OSSC-DBIT/orbit/a70e4a4eb1936beb1b27fd518933d8a316f08c7f/package.json#L22",
+  "https://raw.githubusercontent.com/OSSC-DBIT/orbit/a70e4a4eb1936beb1b27fd518933d8a316f08c7f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}
