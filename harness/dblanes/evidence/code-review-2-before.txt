@@ -1,0 +1,24 @@
+Code review 2 (new-brain dbl/code-review-2.md), failing first on c47364b's code:
+python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k 'long_statement or engine_measurement or n1_failure'; python3 -m pytest -q -p no:cacheprovider tests/test_dblanes_e2e.py -k positional_filter
+=================================== FAILURES ===================================
+E       AssertionError: R8Marks(unproven=set(), touch_all={'g1'}, refused=[], lines=[(LogLine(t=1796119203.1, pid='100', h='172.18.0.1', d='fe...', e='00000', msg="LOG:  statement: SELECT 1
+E       AttributeError: module 'dblanes' has no attribute 'ENGINE_STMTS'
+E       AssertionError: R2's locks were left
+=========================== short test summary info ============================
+FAILED tests/test_dblanes.py::test_t24_long_statement_split_by_another_line
+FAILED tests/test_dblanes.py::test_t24_engine_measurement_is_not_a_long_statement
+FAILED tests/test_dblanes.py::test_n1_failure_right_after_prepare_runs_r7 - A...
+3 failed, 47 deselected in 8.91s
+=================================== FAILURES ===================================
+E       AssertionError: exit 1
+E         database_lanes={"used": true, "run": "9819716e41", "lanes": 7, "job_database": "t14fdb", "service_key": "44905", "prepare_seconds": 4.569, "proven": ["tests/0_z.test.js", "tests/1_a.test.js"], "unproven": ["tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.test.js", "tests/5_h.test.js", "tests/6_g.test.js"], "r8": [], "chains": [["tests/1_a.test.js", "tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.te
+E         detjs: status: failed=3 not_proven=0 passed=4 skipped=0
+E         detjs: status: failed=2 not_proven=0 passed=5 skipped=0
+=========================== short test summary info ============================
+FAILED tests/test_dblanes_e2e.py::test_t14_vitest_positional_filter_keeps_chains
+1 failed, 22 deselected in 20.32s
+2 passed, 50 deselected in 6.06s
+== N4/N5 on c47364b's runner/dblanes.py
+FAILED tests/test_dblanes.py::test_n4_r7_drops_a_copy_it_did_not_record - Ass...
+FAILED tests/test_dblanes.py::test_n5_redaction_of_a_cut_statement - Assertio...
+2 failed, 50 deselected in 5.95s

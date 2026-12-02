@@ -417,6 +417,20 @@ def test_t14_chain_args_keep_option_values(pg, installed, tmp_path, runner):
     assert s["outcomes"] == ss["outcomes"] and code == cs == 1, show(code, s, log)
 
 
+def test_t14_vitest_positional_filter_keeps_chains(pg, installed, tmp_path):
+    """protects: R11 speed (code review 2, N2). fails_when: a Vitest job with a positional file filter (`tests/`) sends
+    its chain run every matching file, so the chain check fails and the job pays R6 instead of chains."""
+    reset = lambda: fresh(pg, "t14fdb", "CREATE TABLE app_schema.tags (name text PRIMARY KEY, n int)",  # noqa: E731
+                          "CREATE TABLE app_schema.src (x int)", "CREATE TABLE app_schema.dst (x int)")
+    proj = project(installed, tmp_path, "vitest", P19_FILES)
+    cs, ss, ls = serial(pg, proj, "vitest", "t14fdb", tmp_path, reset=reset)
+    reset()
+    code, s, log = job(pg, proj, "vitest", "t14fdb", tmp_path, "v1", args=["--det-workers=7", "tests/"])
+    d = dbl(s)
+    assert d.get("chains") and d.get("result") == "lanes + chains", show(code, s, log)
+    assert s["outcomes"] == ss["outcomes"] and code == cs == 1, show(code, s, log)
+
+
 def test_t23_child_process_connection_counts(pg, installed, tmp_path):
     """protects: R10 proven (code review 1, I6). fails_when: a file whose database traffic goes through a connection
     its own process did not open (a child process) and that fails without an assertion stays proven."""

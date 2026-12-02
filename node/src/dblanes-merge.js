@@ -49,14 +49,49 @@ function merge(spec) {
 }
 
 // Database lanes R11 (code review 1, I4): the chain run's arguments, built by trunk's one-lane re-run builder.
-//   detjs db-lanes-args SPEC.json   SPEC: {cmd, argv, files, extra, root}; prints the arguments as a JSON array
-function argsMain(argv) {
+//   detjs db-lanes-args SPEC.json   SPEC: {cmd, argv, files, extra, root, chain}; prints the arguments as a JSON array
+// With `chain` and Vitest (code review 2, N2): the job's own subcommand and positional file filters are dropped first,
+// as rerunArgv drops node:test's patterns, so the chain run runs exactly its chain files (a filter such as `tests/`
+// would add every matching file, and the chain check would then send the job to R6). The filters are found by the
+// project's own Vitest CLI parser; if dropping them leaves any other parsed option different, nothing is dropped
+// (speed only: the chain check still holds).
+async function vitestChainArgv(argv, root) {
+  const session = require('./session');
+  const { pathToFileURL } = require('node:url');
+  const { findVitest } = require('./vitest/cli');
+  const { exportFile } = require('./vitest/shell');
+  const { rest } = session.parseArgs(argv, {});
+  const sub = ['run', 'watch', 'dev'].includes(rest[0]) ? rest[0] : null;
+  const args = sub ? rest.slice(1) : rest;
+  const api = await import(pathToFileURL(exportFile(findVitest(root), './node')).href);
+  const parse = (a) => api.parseCLI(['vitest', 'run', ...a]);
+  const parsed = parse(args);
+  const filters = new Set(parsed.filter || []);
+  if (!filters.size && !sub) return argv;
+  let subDropped = false;
+  const out = argv.filter((x) => {
+    if (sub && !subDropped && x === sub) { subDropped = true; return false; }
+    return !filters.has(x);
+  });
+  const again = parse(session.parseArgs(out, {}).rest);
+  const same = (again.filter || []).length === 0 && JSON.stringify(again.options || {}) === JSON.stringify(parsed.options || {});
+  return same ? out : argv;
+}
+
+async function argsMain(argv) {
   let spec;
   try { spec = JSON.parse(fs.readFileSync(argv[0], 'utf8')); } catch (e) {
     process.stderr.write(`detjs db-lanes-args: cannot read ${argv[0]}: ${e && e.message}\n`);
     return 2;
   }
-  process.stdout.write(`${JSON.stringify(rerun.rerunArgv(spec.cmd, spec.argv, spec.files, spec.root || process.cwd(), spec.extra || []))}\n`);
+  const root = spec.root || process.cwd();
+  let a = spec.argv;
+  if (spec.chain && spec.cmd === 'vitest') {
+    try { a = await vitestChainArgv(a, root); } catch (e) {
+      process.stderr.write(`detjs db-lanes-args: the job's Vitest filters were kept (${e && e.message})\n`);
+    }
+  }
+  process.stdout.write(`${JSON.stringify(rerun.rerunArgv(spec.cmd, a, spec.files, root, spec.extra || []))}\n`);
   return 0;
 }
 

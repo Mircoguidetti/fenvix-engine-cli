@@ -135,7 +135,7 @@ def psql(a: Addr, sql: str | None = None, db: str | None = None, *, stdin: str |
     return subprocess.run(cmd, input=stdin, capture_output=True, text=True, env=client_env(a))
 
 
-SECRET_RE = re.compile(r"(\bPASSWORD\s+)'(?:[^']|'')*'", re.I)
+SECRET_RE = re.compile(r"(\bPASSWORD\s+)'(?:[^']|'')*('|$)", re.I | re.M)
 
 
 def redact(text: str) -> str:
@@ -148,7 +148,7 @@ def q(a: Addr, sql: str, db: str | None = None) -> str:
     secret = bool(SECRET_RE.search(sql))
     r = psql(a, None, db, stdin=sql) if secret else psql(a, sql, db)
     if r.returncode != 0:
-        raise PgError(redact(f"{sql[:120]}: {r.stderr.strip() or r.stdout.strip()}"))
+        raise PgError(f"{redact(sql)[:120]}: {redact(r.stderr.strip() or r.stdout.strip())}")
     return r.stdout.rstrip("\n")
 
 
@@ -156,7 +156,7 @@ def script(a: Addr, sql: str, db: str | None = None) -> str:
     """Several statements through stdin (one psql parse: a quoted value may hold a newline; code review 1, M2)."""
     r = psql(a, None, db, stdin=sql)
     if r.returncode != 0:
-        raise PgError(redact(f"{sql[:120]}: {r.stderr.strip() or r.stdout.strip()}"))
+        raise PgError(f"{redact(sql)[:120]}: {redact(r.stderr.strip() or r.stdout.strip())}")
     return r.stdout.rstrip("\n")
 
 
@@ -543,6 +543,12 @@ class LogLine:
     a: str
     e: str
     msg: str
+    size: int = 0  # bytes of the whole logged message (prefix line + continuation lines)
+
+
+LONG = 4000  # a logged message this long may be split by the server's stderr pipe (PIPE_BUF 4096; code review 2, N3)
+# the engine's own measurement statements, as psql sends measure.sql (one statement each): exempt from LONG by exact text
+ENGINE_STMTS = tuple(x for x in re.split(r"(?<=;)\n", MEASURE_SQL.strip()) if x.strip())
 
 
 LINE_RE = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d+)?) (\S+) \[(\d+)\] fenvix h=(\S*) d=(\S*) u=(\S*) a=(.*?) "
@@ -565,8 +571,9 @@ def parse_log(text: str) -> list[LogLine]:
                 continue
             if ln.startswith("\t"):
                 out[-1].msg += "\n" + ln[1:]
+                out[-1].size += len(ln.encode()) + 1
             else:
-                out.append(LogLine(out[-1].t, "", "", STRAY, "", "", "", ln))
+                out.append(LogLine(out[-1].t, "", "", STRAY, "", "", "", ln, len(ln.encode()) + 1))
             continue
         t = None
         if m.group(2) in ("UTC", "GMT"):
@@ -575,7 +582,8 @@ def parse_log(text: str) -> list[LogLine]:
                     .replace(tzinfo=_dt.timezone.utc).timestamp()
             except ValueError:
                 t = None
-        out.append(LogLine(t, m.group(3), m.group(4), m.group(5), m.group(6), m.group(7), m.group(8), m.group(9)))
+        out.append(LogLine(t, m.group(3), m.group(4), m.group(5), m.group(6), m.group(7), m.group(8), m.group(9),
+                           len(ln.encode()) + 1))
     return out
 
 
@@ -587,6 +595,14 @@ def _remote(h: str) -> bool:
 def watched(msg: str) -> bool:
     low = msg.lower()
     return any(w in low for w in WATCHED)
+
+
+def long_statement(ln: LogLine) -> bool:
+    """N3: a logged statement of LONG bytes or more, other than the engine's own measurement statements."""
+    if ln.size < LONG or not is_statement(ln.msg):
+        return False
+    body = ln.msg.split(": ", 2)[-1] if ln.msg.startswith("LOG:  statement:") else None
+    return body not in ENGINE_STMTS
 
 
 def is_statement(msg: str) -> bool:
@@ -645,6 +661,14 @@ def r8(lines: list[LogLine], run: str, windows: dict, job_db: str) -> R8Marks:
             continue
         w = windows.get(ln.d)
         if w is None:
+            continue
+        if long_statement(ln):
+            # it may have been split and interleaved: its file, and every file of every lane at that time, touches all
+            for w2 in windows.values():
+                fs = _attribute(ln.t, w2)
+                m.touch_all.update(fs)
+                if fs:
+                    m.lines.append((ln, "long", fs))
             continue
         if shared_server_error(ln.e):
             fs = _attribute(ln.t, w)
@@ -1108,7 +1132,10 @@ class Prepared:
         except (PgError, OSError) as e:
             faults.append(f"R7: cannot list databases: {e}")
             present = set(self.created)
-        for name in [x for x in self.created if x in present]:
+        # also any database of this run's names R2 did not get to record (a signal during CREATE DATABASE: the server
+        # may finish the copy; code review 2, N4)
+        ours = [x for x in present if re.fullmatch(rf"fenvix_(lane|chain)_{re.escape(self.run)}_[0-9a-z]+", x)]
+        for name in list(dict.fromkeys([x for x in self.created if x in present] + ours)):
             do(f"ALTER DATABASE {ident(name)} IS_TEMPLATE false")
             do(f"DROP DATABASE IF EXISTS {ident(name)} WITH (FORCE)")
         if self.templated:
@@ -1195,9 +1222,9 @@ def prepare(e: Elig, n: int, run: str) -> Prepared:
         for name in p.lane_dbs:
             p.baselines[name] = (measure(a, name), time.time())
         return p
-    except (PgError, OSError, ValueError, subprocess.SubprocessError) as ex:
+    except Exception as ex:  # noqa: BLE001  no error type leaves R2 without R7 (code review 2, N1)
         faults = p.cleanup()
-        raise NotPrepared(str(ex) + ("; clean-up faults: " + "; ".join(faults) if faults else ""))
+        raise NotPrepared(redact(str(ex)) + ("; clean-up faults: " + "; ".join(faults) if faults else ""))
 
 
 def _self_test(p: Prepared):
@@ -1288,7 +1315,7 @@ def undo_restore(p: Prepared) -> R9Result:
             q(a, sql, db)
             done.append(redact(sql))
         except (PgError, OSError) as e:
-            fails.append(redact(f"{sql[:100]}: {e}"))
+            fails.append(f"{redact(sql)[:100]}: {redact(str(e))}")
 
     restarted = False
     try:
@@ -1747,16 +1774,19 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
     info.update({"used": True, "run": run_id, "lanes": n, "job_database": e.job.db, "service_key": e.service_key,
                  "prepare_seconds": round(time.monotonic() - t0, 3)})
     outcomes_p, trace_p = outputs
-    work = out / "dblanes"
-    work.mkdir(parents=True, exist_ok=True)
-    # the lane configuration holds the admin password and the lane URLs: a 0700 directory outside `out` (which a job
-    # may upload), removed when the run ends (code review 1, I2)
-    cfgdir = Path(tempfile.mkdtemp(prefix=f"fenvix-dblanes-cfg-{run_id}-"))
-    os.chmod(cfgdir, 0o700)
     s3 = None
     judged: Judged | None = None
+    cfgdir: Path | None = None
     try:
         try:
+            # inside the block whose `finally` is R7: a failure here (a full disk) is R6, never a locked job database
+            # left to the trunk run (code review 2, N1)
+            work = out / "dblanes"
+            work.mkdir(parents=True, exist_ok=True)
+            # the lane configuration holds the admin password and the lane URLs: a 0700 directory outside `out`
+            # (which a job may upload), removed when the run ends (code review 1, I2)
+            cfgdir = Path(tempfile.mkdtemp(prefix=f"fenvix-dblanes-cfg-{run_id}-"))
+            os.chmod(cfgdir, 0o700)
             cfg = cfgdir / "lanes.json"
             write_config(cfg, p, p.lane_dbs, env)
             a2 = list(args) + ([] if any(x.startswith("--det-workers") for x in args) else [f"--det-workers={n}"])
@@ -1830,7 +1860,8 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
         for f in faults:
             log(f"database lanes: ENGINE FAULT {f}")
         info["cleanup_faults"] = faults
-        shutil.rmtree(cfgdir, ignore_errors=True)
+        if cfgdir is not None:
+            shutil.rmtree(cfgdir, ignore_errors=True)
     if judged is not None and judged.kind == "r6":
         info["result"] = f"one lane ({judged.cause})"
         log(f"database lanes: {judged.cause}; ran one lane")

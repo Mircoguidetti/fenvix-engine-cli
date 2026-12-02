@@ -543,4 +543,4 @@ function configParts(projects, ctx, args, pc, ownRunners = new Map()) {
   return out;
 }
 
-module.exports = { main };
+module.exports = { main, findVitest };

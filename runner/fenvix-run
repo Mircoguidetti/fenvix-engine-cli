@@ -1027,7 +1027,8 @@ def run_with_db_lanes(detjs, runner, args, runner_args, project, out, env, outco
     def rerun_argv(a, files, extra):
         # the chain run's arguments: trunk's one-lane re-run builder (node/src/parallel-rerun.js rerunArgv)
         spec = out / "dblanes" / "args.json"
-        spec.write_text(json.dumps({"cmd": runner, "argv": a, "files": files, "extra": extra, "root": str(project)}))
+        spec.write_text(json.dumps({"cmd": runner, "argv": a, "files": files, "extra": extra, "root": str(project),
+                                    "chain": True}))
         r = subprocess.run([*detjs, "db-lanes-args", str(spec)], cwd=project, env=env, capture_output=True, text=True)
         sys.stderr.write(r.stderr)
         if r.returncode != 0:

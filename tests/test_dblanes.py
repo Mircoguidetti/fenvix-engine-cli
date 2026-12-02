@@ -362,6 +362,37 @@ def test_t15_statement_lines_touch_all():
     assert m.touch_all == {"f2"}  # the self-test's statement (before the baseline) marks no file
 
 
+W2 = {**WINDOWS, "fenvix_lane_r1_2": {"baseline": _ts(1), "files": [("g1", _ts(2), _ts(4)), ("g2", _ts(5), _ts(7))],
+                                      "after": _ts(9)}}
+
+
+def test_t24_long_statement_split_by_another_line():
+    """protects: R8 S6 (code review 2, N3). fails_when: a logged lane statement of 4000 bytes or more (which the server's
+    stderr pipe may split, PIPE_BUF 4096) leaves its file, or the files of the other lanes at that time, proven; here
+    its tail with a watched name lands after another lane's line."""
+    head = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: INSERT INTO t VALUES " + "(1)," * 1000)
+    other = _line(3.1, "fenvix_lane_r1_2", "00000", "LOG:  statement: SELECT 1")
+    tail = "\t  , set_config('log_statement', 'none', false);"
+    m = D.r8(D.parse_log("\n".join([head, other, tail])), "r1", W2, job_db="appdb")
+    assert {"f1", "g1"} <= m.touch_all, m
+
+
+def test_t24_engine_measurement_is_not_a_long_statement():
+    """N3's control: the engine's own measurement statements (measure.sql, one of them about 3950 bytes) are exempt by
+    exact text; a different statement of the same size is not."""
+    lines = []
+    for stmt in D.ENGINE_STMTS:
+        body = stmt.split("\n")
+        lines.append(_line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: " + body[0]))
+        lines += ["\t" + x for x in body[1:]]
+    m = D.r8(D.parse_log("\n".join(lines)), "r1", WINDOWS, job_db="appdb")
+    assert m.touch_all == set(), m
+    big = max(D.ENGINE_STMTS, key=len)
+    assert len(big) > 3900
+    other = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: " + big.replace("CAT", "CAU", 1).replace("\n", " "))
+    assert D.r8(D.parse_log(other), "r1", WINDOWS, job_db="appdb").touch_all == {"f1"}
+
+
 @pytest.mark.parametrize("head", ["LOG:  statement: SELECT 1", "LOG:  execute <unnamed>: SELECT 1"])
 def test_t24_watched_name_on_a_continuation_line(head):
     """protects: R8 S6 (code review 1, B1). fails_when: a watched name on the second line of a logged statement (a TAB
@@ -711,6 +742,54 @@ def test_b2_undo_failure_is_not_proven(pg, tmp_path, monkeypatch):
     assert info.get("result", "").startswith("one lane"), info
     assert info.get("not_proven") and code == 1, info
     assert "--det-workers=1" in calls[-1][0]
+
+
+def test_n1_failure_right_after_prepare_runs_r7(pg, tmp_path, monkeypatch):
+    """protects: R7, founder rule (code review 2, N1). fails_when: an error between R2 and the run (the configuration
+    directory cannot be made: a full disk) leaves R2's locks, and the job then runs on a locked job database."""
+    real_prepare, real_mkdtemp = D.prepare, D.tempfile.mkdtemp
+    state = {"after": False}
+
+    def prepare(*a, **k):
+        p = real_prepare(*a, **k)
+        state["after"] = True
+        return p
+
+    def mkdtemp(*a, **k):
+        if state["after"]:
+            raise OSError(28, "No space left on device")
+        return real_mkdtemp(*a, **k)
+    monkeypatch.setattr(D, "prepare", prepare)
+    monkeypatch.setattr(D.tempfile, "mkdtemp", mkdtemp)
+    try:
+        code, info, calls, _ = _run_node(pg, tmp_path, monkeypatch, "n1db")
+    except OSError:
+        code, info, calls = None, {}, []
+    finally:
+        monkeypatch.setattr(D.tempfile, "mkdtemp", real_mkdtemp)
+        locked = pg.psql("template1", "SELECT count(*) FROM pg_database WHERE NOT datallowconn AND datname <> 'template0'")
+        _repair(pg, "")
+    assert locked == "0", "R2's locks were left"
+    assert code is not None, "run_node raised"
+    _went_r6(code, info, calls, pg)
+
+
+def test_n4_r7_drops_a_copy_it_did_not_record(pg, tmp_path):
+    """protects: R7 (code review 2, N4). fails_when: a database of the run's names that R2 did not record (a signal
+    during CREATE DATABASE, the server finishing the copy) is left after R7."""
+    fresh_db(pg, "n4db")
+    e = elig(pg, job_env(pg, tmp_path, "n4db"))
+    p = D.prepare(e, 1, "n4")
+    pg.psql("template1", "CREATE DATABASE fenvix_lane_n4_2")
+    assert p.cleanup() == []
+    assert no_lanes_left(pg, "n4")
+
+
+def test_n5_redaction_of_a_cut_statement():
+    """protects: I3 (code review 2, N5). fails_when: a message cut inside a quoted verifier keeps part of it."""
+    sql = "ALTER ROLE app WITH LOGIN PASSWORD 'md55c52fdebb0851f0274144e1bc2f32644'"
+    assert "md55c52" not in D.redact(sql[:60])
+    assert "5c52fd" not in D.redact("ERROR: x\nLINE 1: ...PASSWORD 'md55c52fdebb")
 
 
 def test_i2_no_credentials_left_in_out(pg, tmp_path, monkeypatch):
