@@ -1,49 +1,12 @@
 {
- "workflow_file": "release.yml",
- "workflow_path": ".github/workflows/release.yml",
- "test_workflow_file": ".github/workflows/ci.yml",
- "caller_job": "ci",
- "test_job_names": [
-  "ci / test"
- ],
- "events": [
-  {
-   "event": "push"
-  }
- ],
- "jobs": [
-  {
-   "job_id": "test",
-   "name": null,
-   "postgres": "https://raw.githubusercontent.com/CarterCole/pvlt/15ea560edf9a700232790324080793a93095b5bf/.github/workflows/ci.yml#L12 services.postgres.image postgres:17",
-   "runner": "node:test",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/CarterCole/pvlt/15ea560edf9a700232790324080793a93095b5bf/.github/workflows/ci.yml#L44 step: (cd clients/typescript && node --test test/*.test.ts)"
-    ]
-   },
-   "key_env": [],
-   "cmd": "(cd clients/typescript && node --test test/*.test.ts)",
-   "step_env": {},
-   "env": {
-    "PVLT_TEST_DATABASE_URL": "postgres://postgres:pvlt@localhost:5432/pvlt"
-   },
-   "regex": "ci / test",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  }
- ],
- "runner": "node:test",
- "alternatives": [],
- "ci_parallel": [
-  "yes",
-  "node:test default concurrency https://raw.githubusercontent.com/CarterCole/pvlt/15ea560edf9a700232790324080793a93095b5bf/.github/workflows/ci.yml#L44",
-  "",
-  ""
- ]
+ "none": true,
+ "library_only": "only a library job: .github/workflows/ci.yml job test: test command targets clients/typescript",
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/release.yml",
+   [
+    "ci / test"
+   ]
+  ]
+ }
 }
