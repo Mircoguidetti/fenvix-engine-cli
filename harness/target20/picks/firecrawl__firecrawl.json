@@ -1,0 +1,92 @@
+{
+ "workflow_file": "test-server.yml",
+ "workflow_path": ".github/workflows/test-server.yml",
+ "test_workflow_file": ".github/workflows/test-server.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Self\\-hosted\\ environment\\ tests \\(playwright, proxy, searxng, openai, postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "self-host",
+   "name": "Self-hosted environment tests",
+   "postgres": "https://raw.githubusercontent.com/firecrawl/firecrawl/6e271214211ef7a9f248f64326ee169475955d79/.github/workflows/test-server.yml#L287 step: docker run -d -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres --name postgres firecrawl/nuq-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/firecrawl/firecrawl/6e271214211ef7a9f248f64326ee169475955d79/.github/workflows/test-server.yml#L228 step: pnpm exec vitest run src/scraper/scrapeURL/engines/utils/safeFetch.proxy.test.ts --reporter=default"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": "https://raw.githubusercontent.com/firecrawl/firecrawl/6e271214211ef7a9f248f64326ee169475955d79/.github/workflows/test-server.yml#L217 step `Set up SearXNG`: pnpx wait-on tcp:3434 -t 30s",
+   "cmd": "pnpm exec vitest run src/scraper/scrapeURL/engines/utils/safeFetch.proxy.test.ts --reporter=default",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run src/scraper/scrapeURL/engines/utils/safeFetch.proxy.test.ts --reporter=default` in apps/api",
+   "step_env": {},
+   "env": {
+    "HOST": "0.0.0.0",
+    "TEST_SUITE_SELF_HOSTED": "True",
+    "TEST_SUITE_WEBSITE": "http://127.0.0.1:4321",
+    "TEST_API_KEY": "test",
+    "TEST_TEAM_ID": "bypass",
+    "OPENAI_API_KEY": "${{ matrix.ai == 'openai' && secrets.OPENAI_API_KEY || '' }}",
+    "GOOGLE_GENERATIVE_AI_API_KEY": "${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}",
+    "SEARXNG_ENDPOINT": "${{ matrix.search == 'searxng' && 'http://localhost:3434' || '' }}",
+    "PLAYWRIGHT_MICROSERVICE_URL": "${{ matrix.engine == 'playwright' && 'http://localhost:3003/scrape' || '' }}",
+    "PROXY_SERVER": "${{ matrix.proxy == 'proxy' && secrets.PROXY_SERVER || '' }}",
+    "PROXY_USERNAME": "${{ matrix.proxy == 'proxy' && secrets.PROXY_USERNAME || '' }}",
+    "PROXY_PASSWORD": "${{ matrix.proxy == 'proxy' && secrets.PROXY_PASSWORD || '' }}",
+    "NUQ_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "NUQ_RABBITMQ_URL": "amqp://localhost:5672",
+    "NUQ_BACKEND": "${{ matrix.nuq == 'fdb' && 'fdb' || '' }}",
+    "FDB_CLUSTER_FILE": "${{ matrix.nuq == 'fdb' && '/tmp/fdb.cluster' || '' }}",
+    "FDB_VERSION": "7.3.63",
+    "USE_GO_MARKDOWN_PARSER": "True",
+    "ALLOW_LOCAL_WEBHOOKS": "True",
+    "FIRECRAWL_LOG_TO_FILE": "True",
+    "ENV": "test",
+    "PARSE_UPLOAD_STORAGE_DRIVER": "local",
+    "PARSE_UPLOAD_REF_TEST_REQUIRED": "True",
+    "IDMUX_URL": "${{ secrets.IDMUX_URL }}",
+    "npm_config_ignore_scripts": "true",
+    "PORT": "3003",
+    "JUNIT": "apps/api/test-results/junit.xml",
+    "MATRIX_LABEL": "${{ matrix.engine }}, ${{ matrix.proxy }}, ${{ matrix.search }}, ${{ matrix.ai }}, ${{ matrix.nuq }}"
+   },
+   "regex": "Self\\-hosted\\ environment\\ tests \\(playwright, proxy, searxng, openai, postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "engine": "playwright",
+     "proxy": "proxy",
+     "search": "searxng",
+     "ai": "openai",
+     "nuq": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/firecrawl/firecrawl/6e271214211ef7a9f248f64326ee169475955d79/.github/workflows/test-server.yml#L228",
+  "https://raw.githubusercontent.com/firecrawl/firecrawl/6e271214211ef7a9f248f64326ee169475955d79/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}
