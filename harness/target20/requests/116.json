@@ -1,0 +1,1542 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "mandariOSS/mandari",
+"sha": "c8dcd25cabebfa6c127b5ea1157788789db4bdf8",
+"default_branch": "main",
+"workflow_file": "pr-check.yml",
+"test_workflow_file": ".github/workflows/pr-check.yml",
+"caller_job": null,
+"test_job_names": [
+"Test \\(1\\)",
+"Migrationstests",
+"Ereignistechnik\\ hinter\\ PgBouncer",
+"Ingestor\\ Tests"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "merge_group",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+filename%3Apr-check.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 51,
+"n_paths": 51,
+"test_paths": [
+"mandari/insight_ai/tests/test_openai_kompatibel.py",
+"ingestor/tests/test_texterkennung_shared.py",
+"mandari/apps/common/tests/test_ki_admin.py",
+"mandari/tests_e2e/test_work_frage.py",
+"mandari/insight_ai/tests/test_anbieter_werkzeuge.py",
+"mandari/apps/common/tests/test_ki_anbieter.py",
+"mandari/insight_ai/tests/test_chat_service.py",
+"mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py",
+"mandari/apps/work/motions/tests/test_ki_europa.py",
+"mandari/tests_e2e/test_ki_ausgabe.py",
+"mandari/apps/work/ris/tests/test_fragen.py",
+"mandari/insight_core/tests/test_ki_buergerportal.py",
+"mandari/insight_core/tests/test_chat_grenzen.py",
+"mandari/hub/ris/tests/test_erkennung.py",
+"mandari/insight_core/tests/test_texterkennung_extern.py",
+"mandari/insight_ai/tests/test_zusammenfassung_claude.py",
+"mandari/apps/work/ris/tests/test_anfragen.py",
+"mandari/apps/common/tests/test_ki_anbieter_migration.py",
+"mandari/apps/work/motions/tests/test_ki_grenzen.py",
+"mandari/insight_ai/tests/test_chat_werkzeuge.py",
+"mandari/apps/work/motions/tests/test_ki_credits.py",
+"mandari/apps/common/tests/test_ki_anbieter_befehl.py",
+"mandari/insight_core/tests/test_dokumentcache_grenze.py",
+"mandari/insight_ai/tests/anbieter.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 25,
+"n_paths": 25,
+"test_paths": [
+"mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py",
+"mandari/insight_ai/tests/test_zusammenfassung_claude.py",
+"mandari/apps/common/tests/test_ki_anbieter.py",
+"mandari/insight_core/tests/test_ki_bewertung.py",
+"mandari/apps/common/tests/test_ki_admin.py",
+"mandari/apps/common/tests/test_ki_anbieter_migration.py",
+"mandari/insight_ai/tests/test_finanzcheck.py",
+"mandari/insight_core/tests/test_dokumentcache_grenze.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AmandariOSS%2Fmandari+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/test_openai_kompatibel.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_openai_kompatibel.py"
+},
+{
+"term": "openai",
+"path": "ingestor/tests/test_texterkennung_shared.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/ingestor/tests/test_texterkennung_shared.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/common/tests/test_ki_admin.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_admin.py"
+},
+{
+"term": "openai",
+"path": "mandari/tests_e2e/test_work_frage.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/tests_e2e/test_work_frage.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/test_anbieter_werkzeuge.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_anbieter_werkzeuge.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/common/tests/test_ki_anbieter.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_anbieter.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/test_chat_service.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_chat_service.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/work/motions/tests/test_ki_europa.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/work/motions/tests/test_ki_europa.py"
+},
+{
+"term": "openai",
+"path": "mandari/tests_e2e/test_ki_ausgabe.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/tests_e2e/test_ki_ausgabe.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/work/ris/tests/test_fragen.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/work/ris/tests/test_fragen.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_core/tests/test_ki_buergerportal.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_ki_buergerportal.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_core/tests/test_chat_grenzen.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_chat_grenzen.py"
+},
+{
+"term": "openai",
+"path": "mandari/hub/ris/tests/test_erkennung.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/hub/ris/tests/test_erkennung.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_core/tests/test_texterkennung_extern.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_texterkennung_extern.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/test_zusammenfassung_claude.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_zusammenfassung_claude.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/work/ris/tests/test_anfragen.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/work/ris/tests/test_anfragen.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/common/tests/test_ki_anbieter_migration.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_anbieter_migration.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/work/motions/tests/test_ki_grenzen.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/work/motions/tests/test_ki_grenzen.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/test_chat_werkzeuge.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_chat_werkzeuge.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/work/motions/tests/test_ki_credits.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/work/motions/tests/test_ki_credits.py"
+},
+{
+"term": "openai",
+"path": "mandari/apps/common/tests/test_ki_anbieter_befehl.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_anbieter_befehl.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_core/tests/test_dokumentcache_grenze.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_dokumentcache_grenze.py"
+},
+{
+"term": "openai",
+"path": "mandari/insight_ai/tests/anbieter.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/anbieter.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_keine_nicht_eu_endpunkte.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/insight_ai/tests/test_zusammenfassung_claude.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_zusammenfassung_claude.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/apps/common/tests/test_ki_anbieter.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_anbieter.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/insight_core/tests/test_ki_bewertung.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_ki_bewertung.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/apps/common/tests/test_ki_admin.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_admin.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/apps/common/tests/test_ki_anbieter_migration.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/apps/common/tests/test_ki_anbieter_migration.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/insight_ai/tests/test_finanzcheck.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_ai/tests/test_finanzcheck.py"
+},
+{
+"term": "anthropic",
+"path": "mandari/insight_core/tests/test_dokumentcache_grenze.py",
+"url": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/mandari/insight_core/tests/test_dokumentcache_grenze.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T10:31:28Z"
+}
+},
+{
+"repo": "maykinmedia/mozilla-django-oidc-db",
+"sha": "47f2d823fa2fe714508904849fa5cb621a234aa9",
+"default_branch": "master",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Run\\ the\\ test\\ suite\\ \\(Python\\ 3\\.12,\\ Django\\ 5\\.2,\\ mozilla\\-django\\-oidc\\ 5\\.0,\\ Setup\\ Config:\\ no\\)\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Amaykinmedia%2Fmozilla-django-oidc-db+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:14:02Z"
+}
+},
+{
+"repo": "Morphotech/plato",
+"sha": "5222e14a0a1a4a6cc1062208756883eefa8948bd",
+"default_branch": "develop",
+"workflow_file": "tests.yml",
+"test_workflow_file": ".github/workflows/tests.yml",
+"caller_job": null,
+"test_job_names": [
+"test"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+filename%3Atests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AMorphotech%2Fplato+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:14:47Z"
+}
+},
+{
+"repo": "mpm-tu-berlin/eflips-depot",
+"sha": "7e7dde354135bf6f55006b20dbd285ddb0c47596",
+"default_branch": "main",
+"workflow_file": "unittests.yml",
+"test_workflow_file": ".github/workflows/unittests.yml",
+"caller_job": null,
+"test_job_names": [
+"unittests \\(3\\.11, postgres\\)"
+],
+"events": [
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+filename%3Aunittests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ampm-tu-berlin%2Feflips-depot+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:15:33Z"
+}
+},
+{
+"repo": "nanotech-empa/aiida-nanotech-empa",
+"sha": "9e7399f3c43defb81b710bf754d71b25327e10d1",
+"default_branch": "master",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"unit \\(3\\.12, aiida\\-core==2\\.9\\.4\\)",
+"examples"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Ananotech-empa%2Faiida-nanotech-empa+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:16:18Z"
+}
+},
+{
+"repo": "nyu-devops/lab-openshift",
+"sha": "7e6643f35c0aba7fa4a3ed3bb17eba5da62b990c",
+"default_branch": "master",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"build"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Anyu-devops%2Flab-openshift+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:17:04Z"
+}
+},
+{
+"repo": "OCLR-dev/OCLR-website",
+"sha": "c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"verify"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [
+"e2e( \\(.*\\))?",
+"header\\-e2e( \\(.*\\))?",
+"remote\\-e2e( \\(.*\\))?"
+],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"tests/integration/liru-chat.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"tests/unit/liru-chat-history.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/integration/liru-chat.test.ts",
+"url": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/tests/integration/liru-chat.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "tests/unit/liru-chat-history.test.ts",
+"url": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/tests/unit/liru-chat-history.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:17:49Z"
+}
+},
+{
+"repo": "ORI-USB-CALI/ori-manager",
+"sha": "163336e742e4b50467b49594139c8c12addf2af9",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Backend\\ CI"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AORI-USB-CALI%2Fori-manager+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:18:35Z"
+}
+},
+{
+"repo": "praekeltfoundation/contentrepo",
+"sha": "53bd5cde88884ca5a0474f114cf636617396c2da",
+"default_branch": "main",
+"workflow_file": "build.yml",
+"test_workflow_file": ".github/workflows/build.yml",
+"caller_job": null,
+"test_job_names": [
+"build \\(14, 3\\.10\\.6, 7\\.2\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+filename%3Abuild.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apraekeltfoundation%2Fcontentrepo+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:19:20Z"
+}
+},
+{
+"repo": "QrCommunication/gigapdf",
+"sha": "f0330064c32ed4a5133c2062225163a4d74abde2",
+"default_branch": "main",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"Test\\ \\(Python\\ backend,\\ integration\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": false
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQrCommunication%2Fgigapdf+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:20:06Z"
+}
+},
+{
+"repo": "QualityUnit/pyworkflow",
+"sha": "ded66e827258335bff3359d2a607df2981183778",
+"default_branch": "main",
+"workflow_file": "release.yml",
+"test_workflow_file": ".github/workflows/release.yml",
+"caller_job": null,
+"test_job_names": [
+"Run\\ Full\\ Test\\ Suite"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+filename%3Arelease.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AQualityUnit%2Fpyworkflow+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:20:51Z"
+}
+},
+{
+"repo": "Radd-HQ/Radd",
+"sha": "83066daa771facb8b1cb334a738c99a457d605ab",
+"default_branch": "main",
+"workflow_file": "publish.yaml",
+"test_workflow_file": ".github/workflows/checks.yaml",
+"caller_job": "test",
+"test_job_names": [
+"test / backend\\ \\(ruff,\\ pytest\\)"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+filename%3Achecks.yaml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 37,
+"n_paths": 37,
+"test_paths": [
+"server/tests/test_ai.py",
+"server/tests/test_ai_images.py",
+"server/tests/test_ai_stream.py",
+"server/tests/test_ai_registry.py",
+"server/tests/test_audit_silent_surfaces.py",
+"server/tests/test_mail_routing.py",
+"server/tests/test_secrets_at_rest_remaining.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 25,
+"n_paths": 25,
+"test_paths": [
+"server/tests/test_ai.py",
+"server/tests/test_ai_images.py",
+"server/tests/test_ai_stream.py",
+"server/tests/test_ai_registry.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARadd-HQ%2FRadd+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "server/tests/test_ai.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_ai_images.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_images.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_ai_stream.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_stream.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_ai_registry.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_registry.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_audit_silent_surfaces.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_audit_silent_surfaces.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_mail_routing.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_mail_routing.py"
+},
+{
+"term": "openai",
+"path": "server/tests/test_secrets_at_rest_remaining.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_secrets_at_rest_remaining.py"
+},
+{
+"term": "anthropic",
+"path": "server/tests/test_ai.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai.py"
+},
+{
+"term": "anthropic",
+"path": "server/tests/test_ai_images.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_images.py"
+},
+{
+"term": "anthropic",
+"path": "server/tests/test_ai_stream.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_stream.py"
+},
+{
+"term": "anthropic",
+"path": "server/tests/test_ai_registry.py",
+"url": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/tests/test_ai_registry.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:21:37Z"
+}
+},
+{
+"repo": "RevoraOrg/Revora-Backend",
+"sha": "fdf7d7bfef24737b8443bc008c0f2a22145d924d",
+"default_branch": "master",
+"workflow_file": "ci.yml",
+"test_workflow_file": ".github/workflows/ci.yml",
+"caller_job": null,
+"test_job_names": [
+"outbox\\-leases"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K1",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ARevoraOrg%2FRevora-Backend+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [],
+"k3": "no",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T04:39:00Z"
+}
+}
+]
+}
