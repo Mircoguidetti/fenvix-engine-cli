@@ -49,15 +49,13 @@ and `runner/bootstrap.sh`.
 
 ## Final run on this branch
 
-At commit aaf9541 (code review 3 fixed; the report commits after it change no code). MEASURED, this branch:
+At commit d25f17d (declared limits and A4 built; the report commits after it change no code). MEASURED, this branch:
 
-- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py`, twice in a row as the
-  coordinator asked: `79 passed in 883.61s`, then `79 passed in 874.03s` (56 unit, 23 E2E).
+- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py`, twice in a row:
+  `85 passed in 1038.07s`, then `85 passed in 1018.13s` (59 unit, 26 E2E).
 - `cd node && node --test test/dblanes-seams.test.js` → tests 5, pass 5, fail 0.
 - `python3 harness/dblanes/probe_parity.py .../dbl/probes` → `PARITY OK`, exit 0.
-- Python runner tests (the criterion 5 command), last run at 95e9924 → `1 failed, 161 passed, 1 skipped`, the same
-  failing test as on trunk. Round 3 changes only `runner/dblanes.py`'s R8 log rules and the tests, which those tests do
-  not load.
+- Python runner tests (the criterion 5 command) → `1 failed, 161 passed, 1 skipped`, the same failing test as on trunk.
 - Node suite: last run at 8c683bb, after code review 1. It gave tests 1275, pass 1267, fail 4, cancelled 3, skipped 1
   (trunk 028dfbf6: tests 1270, pass 1257, fail 8, cancelled 4). No test fails on the branch that does not fail on
   trunk; evidence in `harness/dblanes/evidence/node-suite-after-code-review-1.txt`. Round 2 changes on the node side
