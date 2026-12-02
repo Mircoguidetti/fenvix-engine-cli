@@ -74,7 +74,8 @@ def project(installed, tmp: Path, runner: str, files: dict[str, str], extra: dic
     return d
 
 
-def job(pg, proj: Path, runner: str, db: str, tmp: Path, name: str, args=(), env_extra=None, dblanes=True):
+def job(pg, proj: Path, runner: str, db: str, tmp: Path, name: str, args=(), env_extra=None, dblanes=True,
+        wf="pg_only.yml"):
     """One job through fenvix-run node. Returns (exit, summary, log)."""
     det, det_env = _detjs()
     out = tmp / name
@@ -83,7 +84,7 @@ def job(pg, proj: Path, runner: str, db: str, tmp: Path, name: str, args=(), env
            "TMPDIR": str(tmp), "FENVIX_DETJS": det, **det_env, "DATABASE_URL": pg.url(db), "SEEN_DIR": str(tmp / "seen"),
            "JOBDBNAME": db, **(env_extra or {})}
     if dblanes:
-        env.update(workflow(tmp / f"wf-{name}", "pg_only.yml", pg.published))
+        env.update(workflow(tmp / f"wf-{name}", wf, pg.published))
     (tmp / "seen").mkdir(exist_ok=True)
     argv = [sys.executable, str(WRAPPER), "node", "--project", str(proj), "--runner", runner, "--out", str(out),
             "--key", f"dbl/{name}", "--no-rerun", "--", *args]
@@ -447,6 +448,33 @@ def test_t23_child_process_connection_counts(pg, installed, tmp_path):
     assert d.get("used"), show(code, s, log)
     assert "tests/child.test.js" in d.get("unproven", []), show(code, s, log)
     assert code == 1 and s["outcomes"]["tests/child.test.js::child"] == "failed", show(code, s, log)
+
+
+def test_declared_limits_next_to_the_proof(pg, installed, tmp_path):
+    """protects: S4, S6, S7 ("declared limits shown next to the proof"). fails_when: a job that ran with database lanes
+    has no S4, S6 and S7 lines next to the proof in summary.json and in the step summary."""
+    fresh(pg, "dldb")
+    proj = project(installed, tmp_path, "vitest", {"a": "await q('SELECT 1');", "b": "await q('SELECT 2');"})
+    code, s, log = job(pg, proj, "vitest", "dldb", tmp_path, "v1", args=["--det-workers=2"])
+    assert dbl(s).get("used") and code == 0, show(code, s, log)
+    lim = s.get("declared_limits") or []
+    for tag in ("S4:", "S6:", "S7:"):
+        assert any(x.startswith(tag) for x in lim), (tag, lim)
+    assert "proof" in s and list(s).index("declared_limits") == list(s).index("proof") + 1, list(s)
+    md = (tmp_path / "v1.md").read_text()
+    assert "Declared limits" in md and all(x in md for x in lim), md[-2000:]
+
+
+def test_declared_limit_a2_container_job(pg, installed, tmp_path):
+    """protects: amendment A2. fails_when: a job that runs in a container runs one lane without the A2 line next to its
+    proof."""
+    fresh(pg, "dladb")
+    proj = project(installed, tmp_path, "vitest", {"a": "await q('SELECT 1');", "b": "await q('SELECT 2');"})
+    code, s, log = job(pg, proj, "vitest", "dladb", tmp_path, "v1", args=["--det-workers=2"], wf="pg_container.yml")
+    assert not dbl(s).get("used") and code == 0, show(code, s, log)
+    lim = s.get("declared_limits") or []
+    assert len(lim) == 1 and lim[0].startswith("A2:"), lim
+    assert lim[0] in (tmp_path / "v1.md").read_text()
 
 
 # ----------------------------------------------------------------------------------------------------------------- T24

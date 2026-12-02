@@ -832,6 +832,23 @@ def test_n5_redaction_of_a_cut_statement():
     assert "5c52fd" not in D.redact("ERROR: x\nLINE 1: ...PASSWORD 'md55c52fdebb")
 
 
+def test_declared_limit_a2_from_run_node(pg, tmp_path):
+    """A2: run_node's answer for a container job (one lane, as today) carries the A2 line; an ordinary job that gets no
+    lanes carries none."""
+    fresh_db(pg, "a2db")
+    out = tmp_path / "out"
+    out.mkdir()
+    for wf, want in (("pg_container.yml", 1), ("none.yml", 0)):
+        env = {**job_env(pg, tmp_path / wf, "a2db", wf=wf), "PATH": os.environ.get("PATH", "")}
+        code, info = D.run_node(env=env, runner="vitest", args=["--det", "run", "--maxWorkers=2"],
+                                runner_args=["run", "--maxWorkers=2"], project=tmp_path, out=out,
+                                outputs=(out / "o.json", out / "t.jsonl"), run_detjs=lambda a, e: 0,
+                                read_lane=lambda o, t: ({}, {}, {}), proof_of=lambda *a: None, merge=lambda *a: None,
+                                log=lambda m: None, docker=str(pg.shim / "docker"))
+        lim = info.get("declared_limits") or []
+        assert code is None and len(lim) == want and all(x.startswith("A2:") for x in lim), (wf, info)
+
+
 def test_i2_no_credentials_left_in_out(pg, tmp_path, monkeypatch):
     """protects: code quality "the password only in PGPASSWORD" (code review 1, I2). fails_when: the admin password or
     a lane URL is left in a file under the output directory, or the lane configuration outlives the run."""

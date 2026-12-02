@@ -1,0 +1,13 @@
+Declared limits next to the proof (eng review S4, S6, S7; amendment A2), failing first on 0648ded's code:
+python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k declared_limit; python3 -m pytest -q -p no:cacheprovider tests/test_dblanes_e2e.py -k declared_limit
+E           AssertionError: ('pg_container.yml', {'used': False, 'reason': 'E3: DATABASE_URL points at 127.0.0.1:38383, not at the service postgres'})
+E           assert (None is None and 0 == 1)
+FAILED tests/test_dblanes.py::test_declared_limit_a2_from_run_node - Assertio...
+1 failed, 56 deselected in 2.19s
+E           AssertionError: ('S4:', [])
+E           assert False
+E       AssertionError: []
+E       assert (0 == 1)
+FAILED tests/test_dblanes_e2e.py::test_declared_limits_next_to_the_proof - As...
+FAILED tests/test_dblanes_e2e.py::test_declared_limit_a2_container_job - Asse...
+2 failed, 23 deselected in 14.76s

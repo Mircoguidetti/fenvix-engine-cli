@@ -74,6 +74,17 @@ PREFIX = "%m [%p] fenvix h=%h d=%d u=%u a=%a e=%e "
 # R8: watched names (S6), matched case-insensitively as plain substrings of a lane statement line
 WATCHED = ("track_counts", "pg_stat_reset", "ctid", "dblink", "postgres_fdw", "log_statement", "log_min_", "set_config")
 # E9: accepted running values of log_min_messages (review round 4 Q2: not `log`)
+# the review's declared limits (S4, S6, S7), shown next to the proof of a job that ran with database lanes
+DECLARED_LIMITS = (
+    "S4: each lane database's name, oid and activity counters differ from the serial run's; they are outside the proof",
+    "S6: SQL run inside a function body (dynamic SQL) is not seen by the server-log check",
+    "S7: cluster-wide views (pg_stat_activity, pg_locks, connection counts, other lanes' pg_database rows) show the "
+    "other lanes",
+    "S7: a superuser connection option that silences the log (PGOPTIONS='-c log_statement=none') is not seen",
+)
+# amendment A2: shown when the job runs in a container and so runs one lane, as today
+A2_LIMIT = ("A2: the job runs in a container: database lanes are not used (the server log cannot be found for it yet); "
+            "it ran one lane, as today")
 END_MARK = "fenvix_end_{run}"  # the end-of-run statement per lane/chain database (code review 1, I5)
 END_WAIT = 30.0  # seconds R8 waits for those lines in the log (a limit this build chose; past it: R6)
 LOG_MIN_OK = {"error", "warning", "notice", "info", "debug1", "debug2", "debug3", "debug4", "debug5"}
@@ -1770,6 +1781,12 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
         e = Elig(False, f"R1: eligibility check failed: {type(x).__name__}: {x}")
     if not e.ok:
         info["reason"] = e.reason
+        try:
+            svc, _ = read_workflow(env)
+            if svc is not None and svc.container_job:
+                info["declared_limits"] = [A2_LIMIT]
+        except Exception:  # noqa: BLE001
+            pass
         if not e.reason.startswith("E2: GITHUB_") and not e.reason.startswith("E1"):
             log(f"database lanes: not used ({e.reason}); the job runs as today")
         return None, info
@@ -1782,6 +1799,7 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
         log(f"database lanes: not prepared ({x}); the job runs as today")
         return None, info
     log(f"database lanes: {n} copies of {e.job.db} (run {run_id}) in {time.monotonic() - t0:.2f} s")
+    info["declared_limits"] = list(DECLARED_LIMITS)
     info.update({"used": True, "run": run_id, "lanes": n, "job_database": e.job.db, "service_key": e.service_key,
                  "prepare_seconds": round(time.monotonic() - t0, 3)})
     outcomes_p, trace_p = outputs

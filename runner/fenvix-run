@@ -470,6 +470,8 @@ def write_step_summary(s: dict, title: str | None, runner_label: str = "pytest")
         L += ["", "### Flaky tests (reproducible: the run is deterministic)", ""]
         for f in s["flaky"][:20]:
             L += [f"- `{f['nodeid']}`", f"  - replay: `{f['replay']}`", f"  - minimise: `{f['minimise']}`"]
+    if s.get("declared_limits"):
+        L += ["", "### Declared limits (database lanes)", ""] + [f"- {x}" for x in s["declared_limits"]]
     if s.get("runtime_changed_since_previous_job"):
         L += ["", "Runtime changed since the previous job on this cache (every entry recorded under the old runtime is "
               "out of reach): " + ", ".join(f"`{k}`" for k in s["runtime_changed_since_previous_job"]) + "."]
@@ -1246,6 +1248,9 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
     }
     if proof is not None:
         summary["proof"] = proof
+    if dbl.get("declared_limits"):
+        # database lanes: the declared limits that apply, next to the proof (eng review S4, S6, S7; amendment A2)
+        summary["declared_limits"] = dbl["declared_limits"]
     if dbl.get("used"):
         summary["database_lanes"] = dbl
         if dbl.get("not_proven"):

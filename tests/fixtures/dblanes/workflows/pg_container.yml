@@ -1,0 +1,26 @@
+# Postgres only, in a job that runs in a container (`container:`): E7 no (A2), one lane as today; the declared limit A2 is shown
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    container: node:22
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - "@PORT@:5432"
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+    env:
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: tests
+        run: |
+          fenvix-run node --project .
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:@PORT@/appdb
