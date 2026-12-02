@@ -1,0 +1,18 @@
+{
+ "repo": "trade-marketplace/main",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "capture",
+   "name": "Take screenshots",
+   "file": ".github/workflows/screenshots.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/trade-marketplace/main/8eed2f7936dd89f207836236fbf20b7c1d2f1e9d/playwright.config.ts",
+   "regex": "Take\\ screenshots( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

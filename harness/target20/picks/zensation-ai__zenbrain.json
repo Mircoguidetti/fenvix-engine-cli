@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/zensation-ai/zenbrain/e0f4b0e84ef65431eb72e5ad060a7ff2650805d0/.github/workflows/ci.yml#L238 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zensation-ai/zenbrain/e0f4b0e84ef65431eb72e5ad060a7ff2650805d0/.github/workflows/ci.yml#L263 step: cd packages/adapters/postgres && npx vitest run __tests__/real-postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd packages/adapters/postgres && npx vitest run __tests__/real-postgres.test.ts",
+   "step_env": {},
+   "env": {
+    "ZENBRAIN_TEST_PG_URL": "postgres://postgres:zenbrain@localhost:5432/postgres",
+    "ZENBRAIN_REQUIRE_PG": "1"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/zensation-ai/zenbrain/e0f4b0e84ef65431eb72e5ad060a7ff2650805d0/.github/workflows/ci.yml#L263",
+  "https://raw.githubusercontent.com/zensation-ai/zenbrain/e0f4b0e84ef65431eb72e5ad060a7ff2650805d0/packages/adapters/postgres/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

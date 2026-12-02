@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/The-Flip/flipcommons/1c1ea747edb737372291a1be3502190cc9f6c960/.github/workflows/ci.yml#L49 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/The-Flip/flipcommons/1c1ea747edb737372291a1be3502190cc9f6c960/.github/workflows/ci.yml#L69 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/The-Flip/flipcommons/1c1ea747edb737372291a1be3502190cc9f6c960/backend/pytest.ini#L19",
+  "https://raw.githubusercontent.com/The-Flip/flipcommons/1c1ea747edb737372291a1be3502190cc9f6c960/backend/pytest.ini#L19",
+  ""
+ ]
+}

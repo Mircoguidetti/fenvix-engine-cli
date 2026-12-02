@@ -1,0 +1,21 @@
+{
+ "repo": "CandleViewer/CandleViewer",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "deploy-staging",
+   "name": "deploy-staging",
+   "file": ".github/workflows/deploy-staging.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "self-hosted",
+    "staging-host"
+   ],
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/CandleViewer/CandleViewer/a1faa8373d43b694de6c3f93ed8b765ca76038b0/.github/workflows/deploy-staging.yml",
+   "regex": "deploy\\-staging( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Freeze\\ gate\\ \u2014\\ relay\\ over\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "freeze-gate-postgres",
+   "name": "Freeze gate \u2014 relay over Postgres",
+   "postgres": "https://raw.githubusercontent.com/oftomorrowinc/byollm/81a74b695f0925aca47c078702f38d53681319c8/.github/workflows/ci.yml#L306 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oftomorrowinc/byollm/81a74b695f0925aca47c078702f38d53681319c8/.github/workflows/ci.yml#L286 step: pnpm run freeze-gate",
+     "https://raw.githubusercontent.com/oftomorrowinc/byollm/81a74b695f0925aca47c078702f38d53681319c8/package.json#L26 freeze-gate: vitest run --project relay"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run freeze-gate",
+   "step_env": {
+    "REQUIRE_SUPABASE": "1"
+   },
+   "env": {
+    "REQUIRE_SUPABASE": "1"
+   },
+   "regex": "Freeze\\ gate\\ \u2014\\ relay\\ over\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/oftomorrowinc/byollm/81a74b695f0925aca47c078702f38d53681319c8/package.json#L26",
+  "https://raw.githubusercontent.com/oftomorrowinc/byollm/81a74b695f0925aca47c078702f38d53681319c8/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

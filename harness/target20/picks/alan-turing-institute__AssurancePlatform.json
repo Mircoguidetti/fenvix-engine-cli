@@ -1,0 +1,62 @@
+{
+ "workflow_file": "build.yaml",
+ "workflow_path": ".github/workflows/build.yaml",
+ "test_workflow_file": ".github/workflows/build.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/alan-turing-institute/AssurancePlatform/43dcdd373e9b23070e962a9b6c322f7ef5c316d9/.github/workflows/build.yaml#L399 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alan-turing-institute/AssurancePlatform/43dcdd373e9b23070e962a9b6c322f7ef5c316d9/.github/workflows/build.yaml#L538 step: pnpm exec vitest run --config vitest.workspace.ts --project integration --coverage --coverage.reportsDirectory=coverage-integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --config vitest.workspace.ts --project integration --coverage --coverage.reportsDirectory=coverage-integration",
+   "step_env": {
+    "COVERAGE": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://tea_user:tea_password@localhost:5432/tea_test",
+    "DATABASE_URL_INTEGRATION_BASE": "postgresql://tea_user:tea_password@localhost:5432/tea_test",
+    "INTEGRATION_TEST_ADMIN_DATABASE_URL": "postgresql://tea_user:tea_password@localhost:5432/tea_dev",
+    "NEXTAUTH_SECRET": "test-secret-for-ci-only",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "USE_LOCAL_STORAGE": "true",
+    "COVERAGE": "true"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/alan-turing-institute/AssurancePlatform/43dcdd373e9b23070e962a9b6c322f7ef5c316d9/vitest.workspace.ts#L79",
+  "https://raw.githubusercontent.com/alan-turing-institute/AssurancePlatform/43dcdd373e9b23070e962a9b6c322f7ef5c316d9/vitest.workspace.ts#L79",
+  "config not literal"
+ ]
+}

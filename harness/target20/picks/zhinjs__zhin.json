@@ -1,0 +1,85 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/full-validation.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / database\\-live"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-live",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/zhinjs/zhin/3cbf03ad81d59292344e53ef5821016bb61c6622/.github/workflows/full-validation.yml#L139 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zhinjs/zhin/3cbf03ad81d59292344e53ef5821016bb61c6622/.github/workflows/full-validation.yml step: pnpm exec vitest run basic/database/tests/live-dialects.test.ts basic/database/tests/console-credential.live.test.ts packages/host/gateway/tests/iam/legacy-impo"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run basic/database/tests/live-dialects.test.ts basic/database/tests/console-credential.live.test.ts packages/host/gateway/tests/iam/legacy-import.live.test.ts packages/im/zhin/tests/instance/database-gateway-isolation.live.test.ts packages/im/zhin/tests/instance/database-conversation-live.test.ts packages/im/zhin/tests/instance/mysql-startup.live.test.ts packages/im/zhin/tests/instance/database-console-sql.live.test.ts packages/im/zhin/tests/instance/persistent-state.live.test.ts packages/im/ai/tests/memory/context-repository-database.test.ts",
+   "step_env": {
+    "NODE_OPTIONS": "--throw-deprecation",
+    "ZHIN_TEST_EXTERNAL_DATABASES": "1",
+    "ZHIN_TEST_MYSQL_HOST": "127.0.0.1",
+    "ZHIN_TEST_MYSQL_PORT": "3306",
+    "ZHIN_TEST_MYSQL_USER": "zhin",
+    "ZHIN_TEST_MYSQL_PASSWORD": "zhin",
+    "ZHIN_TEST_MYSQL_DATABASE": "zhin_test",
+    "ZHIN_TEST_MYSQL_ROOT_USER": "root",
+    "ZHIN_TEST_MYSQL_ROOT_PASSWORD": "root",
+    "ZHIN_TEST_PG_HOST": "127.0.0.1",
+    "ZHIN_TEST_PG_PORT": "5432",
+    "ZHIN_TEST_PG_USER": "zhin",
+    "ZHIN_TEST_PG_PASSWORD": "zhin",
+    "ZHIN_TEST_PG_DATABASE": "zhin_test",
+    "ZHIN_TEST_MONGODB_URL": "mongodb://127.0.0.1:27017",
+    "ZHIN_TEST_MONGODB_DATABASE": "zhin_test",
+    "ZHIN_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "env": {
+    "NPM_TOKEN": "",
+    "NODE_OPTIONS": "--throw-deprecation",
+    "ZHIN_TEST_EXTERNAL_DATABASES": "1",
+    "ZHIN_TEST_MYSQL_HOST": "127.0.0.1",
+    "ZHIN_TEST_MYSQL_PORT": "3306",
+    "ZHIN_TEST_MYSQL_USER": "zhin",
+    "ZHIN_TEST_MYSQL_PASSWORD": "zhin",
+    "ZHIN_TEST_MYSQL_DATABASE": "zhin_test",
+    "ZHIN_TEST_MYSQL_ROOT_USER": "root",
+    "ZHIN_TEST_MYSQL_ROOT_PASSWORD": "root",
+    "ZHIN_TEST_PG_HOST": "127.0.0.1",
+    "ZHIN_TEST_PG_PORT": "5432",
+    "ZHIN_TEST_PG_USER": "zhin",
+    "ZHIN_TEST_PG_PASSWORD": "zhin",
+    "ZHIN_TEST_PG_DATABASE": "zhin_test",
+    "ZHIN_TEST_MONGODB_URL": "mongodb://127.0.0.1:27017",
+    "ZHIN_TEST_MONGODB_DATABASE": "zhin_test",
+    "ZHIN_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "ZHIN_TEST_STRUCTURED_SQL": "1"
+   },
+   "regex": "validate / database\\-live",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/zhinjs/zhin/3cbf03ad81d59292344e53ef5821016bb61c6622/.github/workflows/full-validation.yml",
+  "https://raw.githubusercontent.com/zhinjs/zhin/3cbf03ad81d59292344e53ef5821016bb61c6622/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

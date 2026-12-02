@@ -1,0 +1,63 @@
+{
+ "workflow_file": "cd.yml",
+ "workflow_path": ".github/workflows/cd.yml",
+ "test_workflow_file": ".github/workflows/ci-checks.yml",
+ "caller_job": "ci-checks",
+ "test_job_names": [
+  "ci\\-checks / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bcgov/digital-trust-common-service/c1c9c2e44ee052da8177dd443d3e6f875ffd4284/.github/workflows/ci-checks.yml#L90 services.postgres.image postgres:18.4",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bcgov/digital-trust-common-service/c1c9c2e44ee052da8177dd443d3e6f875ffd4284/.github/workflows/ci-checks.yml#L122 step: npm run test:cov",
+     "https://raw.githubusercontent.com/bcgov/digital-trust-common-service/c1c9c2e44ee052da8177dd443d3e6f875ffd4284/package.json#L22 test:cov: jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:cov",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "dc_common_service",
+    "DB_LOGGING": "false",
+    "NODE_ENV": "test",
+    "CONNECTOR_ENCRYPTION_KEYS_PATH": "./config/encryption-keys.json",
+    "UPSTREAM_IDENTITY_FEDERATION_CONFIG_PATH": "./config/upstream-identity-federation.json"
+   },
+   "regex": "ci\\-checks / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci-checks.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/bcgov/digital-trust-common-service/c1c9c2e44ee052da8177dd443d3e6f875ffd4284/package.json#L22",
+  "https://raw.githubusercontent.com/bcgov/digital-trust-common-service/c1c9c2e44ee052da8177dd443d3e6f875ffd4284/package.json",
+  "config without a serial key"
+ ]
+}

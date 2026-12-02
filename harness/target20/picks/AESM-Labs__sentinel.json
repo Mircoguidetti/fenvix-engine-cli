@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ lint\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python lint and tests",
+   "postgres": "https://raw.githubusercontent.com/AESM-Labs/sentinel/eb96e80211775b353b1e1a90707fb1aecac33fff/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AESM-Labs/sentinel/eb96e80211775b353b1e1a90707fb1aecac33fff/.github/workflows/ci.yml#L45 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {},
+   "env": {
+    "SENTINEL_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Python\\ lint\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AESM-Labs/sentinel/eb96e80211775b353b1e1a90707fb1aecac33fff/.github/workflows/ci.yml#L45",
+  "https://raw.githubusercontent.com/AESM-Labs/sentinel/eb96e80211775b353b1e1a90707fb1aecac33fff/pyproject.toml",
+  "config without -n"
+ ],
+ "library_skipped": []
+}

@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-node \\(node:22\\-bookworm\\)",
+  "test\\-bun"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-node",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/.github/workflows/ci.yml#L24 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/.github/workflows/ci.yml#L117 step: npm test",
+     "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/package.json#L66 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-node \\(node:22\\-bookworm\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "container": "node:22-bookworm"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-bun",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/.github/workflows/ci.yml#L24 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/.github/workflows/ci.yml#L227 step: bun test --timeout=30000 ./tests/*.bun.test.js",
+     "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/package.json#L66 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun test --timeout=30000 ./tests/*.bun.test.js",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-bun",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/vitest.config.js#L5",
+  "https://raw.githubusercontent.com/alfateam/orange-orm/7d0eed3976b059d6f9f631e12d4e7b769a4d9234/vitest.config.js#L5",
+  ""
+ ]
+}

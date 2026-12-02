@@ -1,0 +1,31 @@
+{
+ "repo": "StellarDevHub/soroban-playground",
+ "jobs": [
+  {
+   "job_id": "frontend-build",
+   "name": "Frontend Build & Test",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/playwright.config.ts",
+   "regex": "Frontend\\ Build\\ \\&\\ Test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (standalone Soroban)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/playwright.config.ts",
+   "regex": "End\\-to\\-end\\ \\(standalone\\ Soroban\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/HearthSim/dj-paypal/9e5d90aa72b78cbb43fc0312680d9d528b04ff51/.github/workflows/ci.yml#L48 services.postgres.image postgres:12",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HearthSim/dj-paypal/9e5d90aa72b78cbb43fc0312680d9d528b04ff51/.github/workflows/ci.yml#L72 step: poetry run pytest --ds tests.settings"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest --ds tests.settings",
+   "step_env": {
+    "PYTHONPATH": "${{ github.workspace }}",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}"
+   },
+   "env": {
+    "PYTHONPATH": "${{ github.workspace }}",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HearthSim/dj-paypal/9e5d90aa72b78cbb43fc0312680d9d528b04ff51/.github/workflows/ci.yml#L72",
+  "",
+  ""
+ ]
+}

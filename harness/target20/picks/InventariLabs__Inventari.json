@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(Python\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (Python)",
+   "postgres": "https://raw.githubusercontent.com/InventariLabs/Inventari/cba66cceba7376654a29a61bb3d43bac22397296/.github/workflows/ci.yml#L90 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InventariLabs/Inventari/cba66cceba7376654a29a61bb3d43bac22397296/.github/workflows/ci.yml#L198 step: uv run pytest tests/integration/test_core_api_docs_drift.py -v --no-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration/test_core_api_docs_drift.py -v --no-cov",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://inventari_user:inventari_pass@localhost:5432/inventari_test",
+    "DB_USER": "inventari_user",
+    "DB_PASSWORD": "inventari_pass",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_TEST_NAME": "inventari_test",
+    "SECRET_KEY": "ci-test-secret-key-not-for-production-use-only",
+    "DEBUG": "true",
+    "REDIS_URL": "redis://localhost:6379",
+    "TESTING": "true",
+    "FILE_STORAGE_LOCAL_PATH": "/tmp/inventari-uploads",
+    "DIFF_BASE_REF": "${{ github.event_name == 'pull_request' && 'origin/dev' || github.event.before || 'origin/dev' }}"
+   },
+   "regex": "Backend\\ \\(Python\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InventariLabs/Inventari/cba66cceba7376654a29a61bb3d43bac22397296/.github/workflows/ci.yml#L198",
+  "https://raw.githubusercontent.com/InventariLabs/Inventari/cba66cceba7376654a29a61bb3d43bac22397296/backend/pytest.ini",
+  "config without -n"
+ ]
+}

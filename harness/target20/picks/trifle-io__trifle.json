@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/trifle-io/trifle/97e9b58777b282c1a89edfb2e6587ade923c7e29/.github/workflows/ci.yml#L50 compose step: docker compose up (postgres image in .devops/docker/local/docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trifle-io/trifle/97e9b58777b282c1a89edfb2e6587ade923c7e29/.github/workflows/ci.yml#L102 step: ESBUILD_BIN=\"$RUNNER_TEMP/esbuild/node_modules/.bin/esbuild\" node --test test/*.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "ESBUILD_BIN=\"$RUNNER_TEMP/esbuild/node_modules/.bin/esbuild\" node --test test/*.mjs",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/trifle-io/trifle/97e9b58777b282c1a89edfb2e6587ade923c7e29/.github/workflows/ci.yml#L102",
+  "",
+  ""
+ ]
+}

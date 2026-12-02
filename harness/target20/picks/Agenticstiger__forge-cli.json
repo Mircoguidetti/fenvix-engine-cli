@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ role\\ check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-role-check",
+   "name": "Postgres role check",
+   "postgres": "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/ci.yml#L790 services.postgres.image postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/ci.yml step: python -m pytest -v -p no:randomly -m integration tests/output_ports/test_postgres_role_check_live.py tests/output_ports/test_postgres_catalog_types_live.py tes"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -v -p no:randomly -m integration tests/output_ports/test_postgres_role_check_live.py tests/output_ports/test_postgres_catalog_types_live.py tests/providers/test_sql_literal_postgres_live.py",
+   "step_env": {
+    "FLUID_TEST_POSTGRES_DSN": "postgresql://postgres:fluid-ci-only@127.0.0.1:55433/postgres",
+    "FLUID_TEST_POSTGRES_REQUIRED": "1"
+   },
+   "env": {
+    "FLUID_TEST_POSTGRES_DSN": "postgresql://postgres:fluid-ci-only@127.0.0.1:55433/postgres",
+    "FLUID_TEST_POSTGRES_REQUIRED": "1"
+   },
+   "regex": "Postgres\\ role\\ check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "iac-tests.yml",
+   ".github/workflows/iac-tests.yml"
+  ],
+  [
+   "integration-emulated-heavy.yml",
+   ".github/workflows/integration-emulated-heavy.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/pyproject.toml",
+  "config without -n"
+ ],
+ "library_skipped": []
+}

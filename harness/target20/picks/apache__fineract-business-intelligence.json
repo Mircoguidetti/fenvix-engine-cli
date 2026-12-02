@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "End\\-to\\-End\\ Build\\ \\&\\ Smoke\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "End-to-End Build & Smoke Test",
+   "postgres": "https://raw.githubusercontent.com/apache/fineract-business-intelligence/78be9156d69597a737fb0cbeedc93cb04128451d/.github/workflows/ci.yml#L198 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/apache/fineract-business-intelligence/78be9156d69597a737fb0cbeedc93cb04128451d/.github/workflows/ci.yml#L284 step: pytest tests/integration -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/integration -v",
+   "step_env": {
+    "WAREHOUSE_DB_HOST": "localhost",
+    "WAREHOUSE_DB_PORT": "5434",
+    "WAREHOUSE_DB_NAME": "analytics",
+    "WAREHOUSE_READER_USER": "analytics_reader",
+    "WAREHOUSE_READER_PASSWORD": "analytics_reader_dev_only",
+    "WAREHOUSE_LOADER_USER": "analytics_loader",
+    "WAREHOUSE_LOADER_PASSWORD": "analytics_loader_dev_only",
+    "WAREHOUSE_ENGINE_USER": "analytics_engine",
+    "WAREHOUSE_ENGINE_PASSWORD": "analytics_engine_dev_only",
+    "WAREHOUSE_ADMIN_USER": "analytics_admin",
+    "WAREHOUSE_ADMIN_PASSWORD": "analytics_admin_dev_only"
+   },
+   "env": {
+    "WAREHOUSE_DB_HOST": "localhost",
+    "WAREHOUSE_DB_PORT": "5434",
+    "WAREHOUSE_DB_NAME": "analytics",
+    "WAREHOUSE_READER_USER": "analytics_reader",
+    "WAREHOUSE_READER_PASSWORD": "analytics_reader_dev_only",
+    "WAREHOUSE_LOADER_USER": "analytics_loader",
+    "WAREHOUSE_LOADER_PASSWORD": "analytics_loader_dev_only",
+    "WAREHOUSE_ENGINE_USER": "analytics_engine",
+    "WAREHOUSE_ENGINE_PASSWORD": "analytics_engine_dev_only",
+    "WAREHOUSE_ADMIN_USER": "analytics_admin",
+    "WAREHOUSE_ADMIN_PASSWORD": "analytics_admin_dev_only"
+   },
+   "regex": "End\\-to\\-End\\ Build\\ \\&\\ Smoke\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/apache/fineract-business-intelligence/78be9156d69597a737fb0cbeedc93cb04128451d/.github/workflows/ci.yml#L284",
+  "https://raw.githubusercontent.com/apache/fineract-business-intelligence/78be9156d69597a737fb0cbeedc93cb04128451d/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "dagents/dagents",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "playwright e2e\uff08\u6267\u884c\u6001 + \u591a Agent\uff09",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/dagents/dagents/5e216c510bc5e9e2e2fdbedf82455a87f946b9f7/.github/workflows/e2e.yml",
+   "regex": "playwright\\ e2e\uff08\u6267\u884c\u6001\\ \\+\\ \u591a\\ Agent\uff09( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

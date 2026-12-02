@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Test\\ \\(services\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Test (${{ matrix.lane }})",
+   "postgres": "https://raw.githubusercontent.com/cytechlabs/praxis/69de3834a2ea344aa2a66ef97440c0f044b60505/.github/workflows/ci.yml#L112 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cytechlabs/praxis/69de3834a2ea344aa2a66ef97440c0f044b60505/.github/workflows/ci.yml#L139 step: pip install pytest pytest-cov \"coverage==7.15.4\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest pytest-cov \"coverage==7.15.4\"",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/praxis",
+    "SECRET_KEY": "ci-test-secret-key",
+    "ENVIRONMENT": "testing",
+    "COVERAGE_FILE": ".coverage.${{ matrix.lane }}"
+   },
+   "regex": "Backend\\ Test\\ \\(services\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "lane": "services",
+     "paths": "tests/services"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cytechlabs/praxis/69de3834a2ea344aa2a66ef97440c0f044b60505/.github/workflows/ci.yml#L139",
+  "https://raw.githubusercontent.com/cytechlabs/praxis/69de3834a2ea344aa2a66ef97440c0f044b60505/backend/pytest.ini",
+  "config without -n"
+ ]
+}

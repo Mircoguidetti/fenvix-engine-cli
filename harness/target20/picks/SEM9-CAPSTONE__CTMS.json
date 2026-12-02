@@ -1,0 +1,45 @@
+{
+ "workflow_file": "deploy-prod.yml",
+ "workflow_path": ".github/workflows/deploy-prod.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / Survival\\ Answers\\ API\\ Tests"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "survival-answer-api",
+   "name": "Survival Answers API Tests",
+   "postgres": "https://raw.githubusercontent.com/SEM9-CAPSTONE/CTMS/d274dc64f1f3db68462a58c19d72ee03da43318f/.github/workflows/ci.yml#L110 services.postgres.image postgis/postgis:16-3.4-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SEM9-CAPSTONE/CTMS/d274dc64f1f3db68462a58c19d72ee03da43318f/.github/workflows/ci.yml#L132 step: pnpm --filter @ctms/api exec jest --runInBand ai-answers ai-investigations rag knowledge-chunks"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @ctms/api exec jest --runInBand ai-answers ai-investigations rag knowledge-chunks",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://ctms:ctms@127.0.0.1:55451/ctms_test"
+   },
+   "regex": "verify / Survival\\ Answers\\ API\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/SEM9-CAPSTONE/CTMS/d274dc64f1f3db68462a58c19d72ee03da43318f/.github/workflows/ci.yml#L132",
+  "",
+  ""
+ ]
+}

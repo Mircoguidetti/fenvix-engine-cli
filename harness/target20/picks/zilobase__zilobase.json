@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Core\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Core checks",
+   "postgres": "https://raw.githubusercontent.com/zilobase/zilobase/b7ae814a666876213c59f19512a0704aff13976b/.github/workflows/ci.yml#L32 step: docker run -d --name zilobase-ci-postgres -p 5432:5432 -e POSTGRES_DB=zilobase_test -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres zilobase-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zilobase/zilobase/b7ae814a666876213c59f19512a0704aff13976b/.github/workflows/ci.yml#L37 step: npm run verify:architecture",
+     "https://raw.githubusercontent.com/zilobase/zilobase/b7ae814a666876213c59f19512a0704aff13976b/package.json#L57 verify:architecture: npm run test:architecture",
+     "https://raw.githubusercontent.com/zilobase/zilobase/b7ae814a666876213c59f19512a0704aff13976b/package.json#L85 test:architecture: node --test scripts/refactor/check-architecture.test.mjs scripts/refactor/check-runtime-ports.test.mjs scripts/refactor/check-server-ownership.test.mjs && node "
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run verify:architecture",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/zilobase_test",
+    "ZILOBASE_SEARCH_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/zilobase_test"
+   },
+   "regex": "Core\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/zilobase/zilobase/b7ae814a666876213c59f19512a0704aff13976b/package.json#L85",
+  "",
+  ""
+ ]
+}

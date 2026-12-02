@@ -1,0 +1,166 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test \\(1\\)",
+  "Migrationstests",
+  "Ereignistechnik\\ hinter\\ PgBouncer",
+  "Ingestor\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main",
+    "release/v*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L792 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L840 step: uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "SECRET_KEY": "ci-only-secret-key-not-for-production-0123456789abcdefghijklmnopqrstuvwxyz",
+    "DEBUG": "false",
+    "ENCRYPTION_MASTER_KEY": "bWFuZGFyaS1jaS1udXItZnVlci10ZXN0cy0wMDAwMDA=",
+    "GH_TOKEN": "${{ github.token }}",
+    "VORLAGE": "testvorlage-${{ hashFiles('mandari/**/migrations/*.py', 'mandari/uv.lock', 'mandari/mandari/settings*.py', 'scripts/testdb_vorlage.py', 'scripts/build_smoke_db_template.py', 'scripts/_smoke_db.py') }}",
+    "MANDARI_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "MANDARI_TEST_DB_VORLAGE": "mandari_testvorlage"
+   },
+   "regex": "Test \\(1\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "teil": 1
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migrationstests",
+   "name": "Migrationstests",
+   "postgres": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L792 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L840 step: uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "SECRET_KEY": "ci-only-secret-key-not-for-production-0123456789abcdefghijklmnopqrstuvwxyz",
+    "DEBUG": "false",
+    "MANDARI_TEST_DB_VORLAGE": "mandari_testvorlage"
+   },
+   "regex": "Migrationstests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "events-pgbouncer",
+   "name": "Ereignistechnik hinter PgBouncer",
+   "postgres": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L792 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L606 step: uv pip install pytest pytest-django factory-boy"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv pip install pytest pytest-django factory-boy",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:6432/test",
+    "EVENTS_DB_DIRECT_URL": "postgresql://test:test@localhost:5432/test",
+    "EVENTS_TEST_PGBOUNCER": "1",
+    "SECRET_KEY": "ci-only-secret-key-not-for-production-0123456789abcdefghijklmnopqrstuvwxyz",
+    "DEBUG": "false",
+    "DB_PGBOUNCER": "true",
+    "MANDARI_TEST_PGBOUNCER": "1"
+   },
+   "regex": "Ereignistechnik\\ hinter\\ PgBouncer",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "ingestor-tests",
+   "name": "Ingestor Tests",
+   "postgres": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L792 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L1667 step: cd ingestor && uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd ingestor && uv run pytest -q",
+   "step_env": {
+    "INGESTOR_TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/test"
+   },
+   "env": {
+    "INGESTOR_TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/test"
+   },
+   "regex": "Ingestor\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "lasttest.yml",
+   ".github/workflows/lasttest.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L840",
+  "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/pyproject.toml",
+  "config without -n"
+ ]
+}

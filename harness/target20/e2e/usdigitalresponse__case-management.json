@@ -1,0 +1,18 @@
+{
+ "repo": "usdigitalresponse/case-management",
+ "jobs": [
+  {
+   "job_id": "end-to-end",
+   "name": "end-to-end",
+   "file": ".github/workflows/postgres-aws.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/.github/workflows/postgres-aws.yml",
+   "regex": "end\\-to\\-end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,10 +1,10 @@
 {
  "workflow_file": "ci.yml",
  "workflow_path": ".github/workflows/ci.yml",
- "test_workflow_file": ".github/workflows/_reusable-test.yml",
- "caller_job": "test-suite",
+ "test_workflow_file": ".github/workflows/_reusable-pr-startup-smoke.yml",
+ "caller_job": "startup-smoke",
  "test_job_names": [
-  "test\\-suite / Backend\\ integration\\ \\(PostgreSQL\\)"
+  "startup\\-smoke / PR\\ startup\\ smoke"
  ],
  "events": [
   {
@@ -19,37 +19,30 @@
  ],
  "jobs": [
   {
-   "job_id": "backend-integration",
-   "name": "Backend integration (PostgreSQL)",
-   "postgres": "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L311 services.postgres.image postgres:16",
-   "runner": "jest",
+   "job_id": "startup-smoke",
+   "name": "PR startup smoke",
+   "postgres": "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-pr-startup-smoke.yml#L21 services.postgres.image postgres:16",
+   "runner": "node:test",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L360 step: npx jest -c jest.config.active.cjs --env=node --runInBand --forceExit test/db"
+     "https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-pr-startup-smoke.yml#L54 step: node --test scripts/check_cpanel_startup_entry.test.js"
     ]
    },
    "key_env": [],
-   "cmd": "npx jest -c jest.config.active.cjs --env=node --runInBand --forceExit test/db",
-   "step_env": {
-    "PGUSER": "user",
-    "PGPASSWORD": "password",
-    "PGHOST": "localhost",
-    "PGPORT": "5432",
-    "PGDATABASE": "agatha_db",
-    "MIGRATION_LINT_BASE_SHA": "${{ github.event.pull_request.base.sha }}"
-   },
+   "cmd": "node --test scripts/check_cpanel_startup_entry.test.js",
+   "library": null,
+   "step_env": {},
    "env": {
     "PGUSER": "user",
     "PGPASSWORD": "password",
     "PGHOST": "localhost",
     "PGPORT": "5432",
     "PGDATABASE": "agatha_db",
-    "APP_ENV": "ci",
-    "MIGRATION_LINT_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
-    "TZ": "Europe/Paris"
+    "E2E": "1",
+    "MIGRATION_LINT_BASE_SHA": "${{ github.event.pull_request.base.sha }}"
    },
-   "regex": "test\\-suite / Backend\\ integration\\ \\(PostgreSQL\\)",
+   "regex": "startup\\-smoke / PR\\ startup\\ smoke",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
@@ -58,15 +51,34 @@
    }
   }
  ],
- "runner": "jest",
+ "runner": "node:test",
  "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/_reusable-test.yml"
+  ],
+  [
+   "ci-full-audit.yml",
+   ".github/workflows/_reusable-pr-startup-smoke.yml"
+  ],
   [
    "ci-full-audit.yml",
    ".github/workflows/_reusable-test.yml"
   ]
  ],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "--runInBand / no file parallelism https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-test.yml#L360"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AgathaTrack/AgathaTrack/523f596dc520d38e27f798907db142f18132d3c9/.github/workflows/_reusable-pr-startup-smoke.yml#L54",
+  "",
+  ""
+ ],
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ci.yml",
+   [
+    "test\\-suite / Backend\\ integration\\ \\(PostgreSQL\\)"
+   ]
+  ]
+ }
 }

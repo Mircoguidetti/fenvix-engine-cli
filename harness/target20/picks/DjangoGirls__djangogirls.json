@@ -1,0 +1,75 @@
+{
+ "workflow_file": "codecov.yml",
+ "workflow_path": ".github/workflows/codecov.yml",
+ "test_workflow_file": ".github/workflows/codecov.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DjangoGirls/djangogirls/6dd06c8785e6bc932f4ff6ffd3c6afb6a42e58df/.github/workflows/codecov.yml#L19 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DjangoGirls/djangogirls/6dd06c8785e6bc932f4ff6ffd3c6afb6a42e58df/.github/workflows/codecov.yml#L41 step: coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "coverage run -m pytest",
+   "step_env": {
+    "POSTGRES_DB": "djangogirls",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_USER": "postgres",
+    "DJANGO_DEBUG": "True",
+    "DJANGO_SECRET_KEY": "hellodjangogirls"
+   },
+   "env": {
+    "OS": "ubuntu-latest",
+    "PYTHON": "3.12",
+    "POSTGRES_DB": "djangogirls",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_USER": "postgres",
+    "DJANGO_DEBUG": "True",
+    "DJANGO_SECRET_KEY": "hellodjangogirls"
+   },
+   "regex": "run \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "django.yml",
+   ".github/workflows/django.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DjangoGirls/djangogirls/6dd06c8785e6bc932f4ff6ffd3c6afb6a42e58df/.github/workflows/codecov.yml#L41",
+  "https://raw.githubusercontent.com/DjangoGirls/djangogirls/6dd06c8785e6bc932f4ff6ffd3c6afb6a42e58df/pytest.ini",
+  "config without -n"
+ ]
+}

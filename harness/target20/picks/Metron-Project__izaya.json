@@ -1,0 +1,59 @@
+{
+ "workflow_file": "testing.yml",
+ "workflow_path": ".github/workflows/testing.yml",
+ "test_workflow_file": ".github/workflows/testing.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/Metron-Project/izaya/3a18671f83a16739f2910a3cb9360451c1bcec7e/.github/workflows/testing.yml#L87 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Metron-Project/izaya/3a18671f83a16739f2910a3cb9360451c1bcec7e/.github/workflows/testing.yml#L107 step: uv run --with \"psycopg[binary]\" pytest --ignore=tests/test_browser.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --with \"psycopg[binary]\" pytest --ignore=tests/test_browser.py",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPASSWORD": "postgres",
+    "PGUSER": "postgres",
+    "UV_PYTHON": "3.14"
+   },
+   "regex": "PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Metron-Project/izaya/3a18671f83a16739f2910a3cb9360451c1bcec7e/.github/workflows/testing.yml#L107",
+  "https://raw.githubusercontent.com/Metron-Project/izaya/3a18671f83a16739f2910a3cb9360451c1bcec7e/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/subsquid/pipes-sdk/c94ed97dda75251a59f9fc511cee69008b1f3229/.github/workflows/test.yml#L53 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/subsquid/pipes-sdk/c94ed97dda75251a59f9fc511cee69008b1f3229/.github/workflows/test.yml#L91 step: pnpm test",
+     "https://raw.githubusercontent.com/subsquid/pipes-sdk/c94ed97dda75251a59f9fc511cee69008b1f3229/packages/pipes/package.json#L49 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "TEST_CLICKHOUSE_URL": "http://localhost:8123",
+    "TEST_CLICKHOUSE_USERNAME": "default",
+    "TEST_CLICKHOUSE_PASSWORD": "default",
+    "TEST_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_CLICKHOUSE_URL": "http://localhost:8124",
+    "TEST_CLICKHOUSE_USERNAME": "default",
+    "TEST_CLICKHOUSE_PASSWORD": "default",
+    "TEST_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/subsquid/pipes-sdk/c94ed97dda75251a59f9fc511cee69008b1f3229/packages/pipes/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/subsquid/pipes-sdk/c94ed97dda75251a59f9fc511cee69008b1f3229/packages/pipes/vitest.config.ts#L12",
+  ""
+ ]
+}

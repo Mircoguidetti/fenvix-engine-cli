@@ -1,0 +1,42 @@
+{
+ "repo": "FrameOS/frameos",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frontend-visual-regression",
+   "name": "Frontend E2E + Visual Regression Tests (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/pull-request-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'epyc-16' }}",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/pull-request-tests.yml",
+   "regex": "Frontend\\ E2E\\ \\+\\ Visual\\ Regression\\ Tests\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "deploy-e2e",
+   "name": "Deploy E2E SSH",
+   "file": ".github/workflows/pull-request-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'epyc-16' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/pull-request-tests.yml",
+   "regex": "Deploy\\ E2E\\ SSH( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "runtime-e2e",
+   "name": "Runtime + Buildroot E2E",
+   "file": ".github/workflows/pull-request-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'epyc-16' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/pull-request-tests.yml",
+   "regex": "Runtime\\ \\+\\ Buildroot\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

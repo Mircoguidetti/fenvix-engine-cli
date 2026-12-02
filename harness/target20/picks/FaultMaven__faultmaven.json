@@ -1,0 +1,88 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ PostgreSQL\\ Integration",
+  "Test\\ PostgreSQL\\ Integration\\ \\(FIPS,\\ PostgreSQL\\ 18\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Test PostgreSQL Integration",
+   "postgres": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/.github/workflows/ci-cd.yml#L964 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/.github/workflows/ci-cd.yml#L1009 step: pytest tests/ -m postgres -v --no-header -p no:cacheprovider | tee /tmp/pg.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -m postgres -v --no-header -p no:cacheprovider | tee /tmp/pg.log",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://fmtest:fmtest@localhost:5432/fmtest",
+    "SKIP_SERVICE_CHECKS": "true"
+   },
+   "regex": "Test\\ PostgreSQL\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-postgres-fips",
+   "name": "Test PostgreSQL Integration (FIPS, PostgreSQL 18)",
+   "postgres": "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/.github/workflows/ci-cd.yml#L1055 services.postgres.image docker.io/bitnami/postgresql@sha256:9834b9d958f73a6c79457af08ebdbb8651fcb51e5efbad22b96636637316c26e",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/.github/workflows/ci-cd.yml#L1009 step: pytest tests/ -m postgres -v --no-header -p no:cacheprovider | tee /tmp/pg.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -m postgres -v --no-header -p no:cacheprovider | tee /tmp/pg.log",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:fmtest@localhost:5432/fmtest",
+    "SKIP_SERVICE_CHECKS": "true"
+   },
+   "regex": "Test\\ PostgreSQL\\ Integration\\ \\(FIPS,\\ PostgreSQL\\ 18\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/.github/workflows/ci-cd.yml#L1009",
+  "https://raw.githubusercontent.com/FaultMaven/faultmaven/5860d50189ae8d65dea23baf318e4271065a81de/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/samanthasgroup/django-webapps/c5c29c82da4477e724a0b6c1bac3ec1938bca513/.github/workflows/main.yml#L40 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/samanthasgroup/django-webapps/c5c29c82da4477e724a0b6c1bac3ec1938bca513/.github/workflows/main.yml#L75 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "test-secret",
+    "DEBUG": "True",
+    "DB_NAME": "test_db",
+    "DB_USER": "test_user",
+    "DB_PASSWORD": "test_password",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/samanthasgroup/django-webapps/c5c29c82da4477e724a0b6c1bac3ec1938bca513/.github/workflows/main.yml#L75",
+  "https://raw.githubusercontent.com/samanthasgroup/django-webapps/c5c29c82da4477e724a0b6c1bac3ec1938bca513/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "self-test.yml",
+ "workflow_path": ".github/workflows/self-test.yml",
+ "test_workflow_file": ".github/workflows/node-ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "CI",
+   "postgres": "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/.github/workflows/node-ci.yml#L312 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/.github/workflows/node-ci.yml step: npm run test:unit:ci -- --changed \"$BASE_REF\"      --exclude 'test/unit/architecture/**'      ${COVERAGE_ARGS:+--coverage $COVERAGE_ARGS}",
+     "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/package.json#L36 test:unit:ci: vitest run -c vitest-unit.config.ts --reporter verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:unit:ci -- --changed \"$BASE_REF\"      --exclude 'test/unit/architecture/**'      ${COVERAGE_ARGS:+--coverage $COVERAGE_ARGS}",
+   "step_env": {
+    "BASE_REF": "origin/${{ github.base_ref }}",
+    "COVERAGE": "${{ steps.has.outputs.coverage }}"
+   },
+   "env": {
+    "BASE_REF": "origin/${{ github.base_ref }}",
+    "BEFORE": "${{ github.event.before }}",
+    "OSV_VERSION": "2.7.0",
+    "OSV_SHA256": "160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b",
+    "BRANCH_NAME": "${{ github.head_ref }}",
+    "CACHE_ARGS": "${{ steps.has.outputs.eslint_cache == 'true' && '--cache --cache-location .eslintcache' || '' }}",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "MIGRATIONS_BASE_REF": "origin/${{ github.base_ref }}",
+    "COVERAGE": "${{ steps.has.outputs.coverage }}",
+    "COVERAGE_FLAG": "${{ steps.has.outputs.coverage == 'true' && '--coverage' || '' }}",
+    "RUN": "${{ steps.select.outputs.run }}",
+    "REASON": "${{ steps.select.outputs.reason }}",
+    "TARGETS": "${{ steps.select.outputs.targets }}",
+    "ENABLED": "${{ inputs.run-integration && steps.has.outputs.test_int_ci == 'true' }}",
+    "SELECTED": "${{ steps.select.outputs.run }}",
+    "INT_TEST_ENV": "${{ secrets.INT_TEST_ENV }}"
+   },
+   "regex": "ci / CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/package.json#L36",
+  "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/vitest-unit.config.ts",
+  "config without a serial key"
+ ]
+}

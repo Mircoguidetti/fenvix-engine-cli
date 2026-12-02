@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/gloam-labs/wraith/c3486faf09d0935436d8ad64ba215747de5479ed/.github/workflows/ci.yml#L46 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.test.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gloam-labs/wraith/c3486faf09d0935436d8ad64ba215747de5479ed/.github/workflows/ci.yml#L47 step: npm run test:integration",
+     "https://raw.githubusercontent.com/gloam-labs/wraith/c3486faf09d0935436d8ad64ba215747de5479ed/package.json#L12 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {
+    "DATABASE_URL": "postgresql://wraith:wraith@localhost:55432/wraith_test",
+    "DIRECT_DATABASE_URL": "postgresql://wraith:wraith@localhost:55432/wraith_test",
+    "INTEGRATION_API_URL": "http://localhost:3300"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://wraith:wraith@localhost:55432/wraith_test",
+    "DIRECT_DATABASE_URL": "postgresql://wraith:wraith@localhost:55432/wraith_test",
+    "INTEGRATION_API_URL": "http://localhost:3300"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/gloam-labs/wraith/c3486faf09d0935436d8ad64ba215747de5479ed/vitest.integration.config.ts#L13",
+  "https://raw.githubusercontent.com/gloam-labs/wraith/c3486faf09d0935436d8ad64ba215747de5479ed/vitest.integration.config.ts#L13",
+  ""
+ ]
+}

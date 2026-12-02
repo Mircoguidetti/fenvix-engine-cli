@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "gates",
+ "test_job_names": [
+  "gates / test\\ \\(node\\ 24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (node ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/blencorp/clinicaltrials-mcp-server/af35d4f5f642bb00db9f021736778be5dad3839c/.github/workflows/ci.yml#L31 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blencorp/clinicaltrials-mcp-server/af35d4f5f642bb00db9f021736778be5dad3839c/.github/workflows/ci.yml#L68 step: pnpm test",
+     "https://raw.githubusercontent.com/blencorp/clinicaltrials-mcp-server/af35d4f5f642bb00db9f021736778be5dad3839c/package.json#L63 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:ctgov-ci@localhost:5432/ctgov_test",
+    "CTGOV_REQUIRE_RUNNERS": "1"
+   },
+   "regex": "gates / test\\ \\(node\\ 24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "24"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/blencorp/clinicaltrials-mcp-server/af35d4f5f642bb00db9f021736778be5dad3839c/package.json#L63",
+  "https://raw.githubusercontent.com/blencorp/clinicaltrials-mcp-server/af35d4f5f642bb00db9f021736778be5dad3839c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

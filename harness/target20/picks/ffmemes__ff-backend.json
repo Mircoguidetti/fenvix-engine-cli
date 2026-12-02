@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "production"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ffmemes/ff-backend/269371bfc7756eae12afdff687a1f9c0e3f334d2/.github/workflows/ci.yml#L54 services.postgres.image postgres:19.0",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ffmemes/ff-backend/269371bfc7756eae12afdff687a1f9c0e3f334d2/.github/workflows/ci.yml#L80 step: pytest tests/ -x -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -x -q",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "REDIS_URL": "redis://localhost:6379",
+    "TELEGRAM_BOT_TOKEN": "fake:token",
+    "TELEGRAM_BOT_USERNAME": "test_bot",
+    "TELEGRAM_BOT_WEBHOOK_SECRET": "test_secret",
+    "MEME_STORAGE_TELEGRAM_CHAT_ID": "-1001234567890",
+    "UPLOADED_MEMES_REVIEW_CHAT_ID": "-1001234567890",
+    "ADMIN_LOGS_CHAT_ID": "-1001234567890"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "REDIS_URL": "redis://localhost:6379",
+    "TELEGRAM_BOT_TOKEN": "fake:token",
+    "TELEGRAM_BOT_USERNAME": "test_bot",
+    "TELEGRAM_BOT_WEBHOOK_SECRET": "test_secret",
+    "MEME_STORAGE_TELEGRAM_CHAT_ID": "-1001234567890",
+    "UPLOADED_MEMES_REVIEW_CHAT_ID": "-1001234567890",
+    "ADMIN_LOGS_CHAT_ID": "-1001234567890"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ffmemes/ff-backend/269371bfc7756eae12afdff687a1f9c0e3f334d2/.github/workflows/ci.yml#L80",
+  "https://raw.githubusercontent.com/ffmemes/ff-backend/269371bfc7756eae12afdff687a1f9c0e3f334d2/pytest.ini",
+  "config without -n"
+ ]
+}

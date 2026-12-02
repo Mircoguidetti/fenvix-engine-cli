@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python tests",
+   "postgres": "https://raw.githubusercontent.com/BUPT-GAMMA/iGraph/cab858b26cd20067f52ce1b1df257a12ac003bf7/.github/workflows/ci.yml#L63 services.control-postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BUPT-GAMMA/iGraph/cab858b26cd20067f52ce1b1df257a12ac003bf7/.github/workflows/ci.yml#L126 step: python -m pytest -q --durations=10 \"${pytest_args[@]}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -q --durations=10 \"${pytest_args[@]}\"",
+   "step_env": {
+    "GRAPH_DATA_UPLOAD_DIR": "${{ runner.temp }}/igraph-uploads/graph-data",
+    "IGRAPH_DATA_ROOT": "${{ runner.temp }}/igraph-data"
+   },
+   "env": {
+    "CI": "true",
+    "IGRAPH_CONTROL_SERVICE_KEY": "ci-service-configuration-only",
+    "IGRAPH_CONTROL_TEST_DATABASE_URL": "postgresql+psycopg://postgres:cancellation-ci-only@127.0.0.1:5432/cancellation_tests",
+    "IGRAPH_CANCEL_TEST_REPETITIONS": "${{ inputs.full == true && '20' || '1' }}",
+    "FULL_REGRESSION": "${{ inputs.full == true && 'true' || 'false' }}",
+    "AGNO_TELEMETRY": "false",
+    "GRAPH_COMPUTE_CONCURRENCY": "1",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GRAPH_DATA_UPLOAD_DIR": "${{ runner.temp }}/igraph-uploads/graph-data",
+    "IGRAPH_DATA_ROOT": "${{ runner.temp }}/igraph-data"
+   },
+   "regex": "Python\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BUPT-GAMMA/iGraph/cab858b26cd20067f52ce1b1df257a12ac003bf7/.github/workflows/ci.yml#L126",
+  "",
+  ""
+ ]
+}

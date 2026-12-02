@@ -1,0 +1,42 @@
+{
+ "repo": "githubnext/gh-cao",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "mobile",
+   "name": "${{ matrix.device }}",
+   "file": ".github/workflows/actions.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/githubnext/gh-cao/86a40106d9b23696acab1c041dc931f0ae2c6e84/.github/workflows/actions.yml",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright-integration",
+   "name": "Playwright integration tests (${{ matrix.shard }})",
+   "file": ".github/workflows/cid.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/githubnext/gh-cao/86a40106d9b23696acab1c041dc931f0ae2c6e84/.github/workflows/cid.yml",
+   "regex": "Playwright\\ integration\\ tests\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "svg-contrast",
+   "name": "SVG Color Contrast (WCAG)",
+   "file": ".github/workflows/svg-contrast-check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/githubnext/gh-cao/86a40106d9b23696acab1c041dc931f0ae2c6e84/.github/workflows/svg-contrast-check.yml",
+   "regex": "SVG\\ Color\\ Contrast\\ \\(WCAG\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

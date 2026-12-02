@@ -1,0 +1,65 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(pgvector\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (${{ matrix.vector_store }})",
+   "postgres": "https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/.github/workflows/integration.yml#L143 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/.github/workflows/integration.yml step: uv run pytest tests/integration/ tests/test_startup.py    -v --tb=short    --junitxml=test-results/integration-${{ matrix.vector_store }}.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration/ tests/test_startup.py    -v --tb=short    --junitxml=test-results/integration-${{ matrix.vector_store }}.xml",
+   "step_env": {
+    "VEKTRA_API_URL": "http://localhost:8000",
+    "VEKTRA_BOOTSTRAP_KEY": "ci-bootstrap-key"
+   },
+   "env": {
+    "COMPOSE_PROFILES": "${{ matrix.vector_store == 'qdrant' && 'qdrant' || '' }}",
+    "VEKTRA_API_URL": "http://localhost:8000",
+    "VEKTRA_BOOTSTRAP_KEY": "ci-bootstrap-key",
+    "STARTUP_MS": "${{ steps.startup.outputs.startup_ms }}"
+   },
+   "regex": "Integration\\ tests\\ \\(pgvector\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "vector_store": "pgvector"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/.github/workflows/integration.yml",
+  "https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-contracts"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-contracts",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nekyialabs/resonant-mind/b298118fe7e6a9592188d7ca7bcae174902bf3f2/.github/workflows/verify.yml#L34 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nekyialabs/resonant-mind/b298118fe7e6a9592188d7ca7bcae174902bf3f2/.github/workflows/verify.yml#L55 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/nekyialabs/resonant-mind/b298118fe7e6a9592188d7ca7bcae174902bf3f2/package.json#L15 test:postgres: vitest run tests/postgres-v4.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:postgres",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:rmig-ci-only-7f3a9c2e5b81@127.0.0.1:5432/resonant_mind_test"
+   },
+   "regex": "postgres\\-contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nekyialabs/resonant-mind/b298118fe7e6a9592188d7ca7bcae174902bf3f2/package.json#L15",
+  "",
+  ""
+ ]
+}

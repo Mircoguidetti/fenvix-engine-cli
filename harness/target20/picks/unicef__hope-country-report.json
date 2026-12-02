@@ -1,0 +1,67 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(d52\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/.github/workflows/test.yml#L76 services.db.image postgis/postgis:15-3.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/.github/workflows/test.yml step: docker run --rm    --network host    -e PYTHONPATH=/app/src    -e DATABASE_URL=${DATABASE_URL}    -e CELERY_BROKER_URL=redis://localhost:6379/1    -e CACHE_URL=",
+     "https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/tox.ini#L37 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm    --network host    -e PYTHONPATH=/app/src    -e DATABASE_URL=${DATABASE_URL}    -e CELERY_BROKER_URL=redis://localhost:6379/1    -e CACHE_URL=redis://localhost:6379/2    -e SECRET_KEY=super-secret-key-just-for-testing    -e DATABASE_HOPE_URL=${DATABASE_HOPE_URL}    -e GDAL_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/libgdal.so.32    -e GEOS_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu/libgeos_c.so.1    -v \"./output/:/app/output\"    -v \"./src/:/app/src\"    -v \"./tests:/app/tests\"    -v \"./pytest.ini:/app/pytest.ini\"    -t ${{env.IMAGE}}    tox -e ${{ matrix.django }}",
+   "step_env": {},
+   "env": {
+    "DOCKER_DEFAULT_PLATFORM": "linux/amd64",
+    "DOCKER_METADATA_ANNOTATIONS_LEVELS": "manifest,index",
+    "DATABASE_URL": "postgis://postgres:postgres@localhost:15432/country_report",
+    "DATABASE_HOPE_URL": "postgis://postgres:postgres@localhost:5432/hopedb",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "CACHE_URL": "redis://localhost:6379/2",
+    "STREAMING_BROKER_URL": "rabbit://guest:guest@localhost:10000?exchange=hope_live",
+    "DOCKER_BUILDKIT": "1"
+   },
+   "regex": "test \\(d52\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "django": "d52"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/tox.ini#L37",
+  "https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/pytest.ini",
+  "config without -n"
+ ]
+}

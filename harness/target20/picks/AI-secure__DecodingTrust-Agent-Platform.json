@@ -1,0 +1,56 @@
+{
+ "workflow_file": "multitenant-parity.yml",
+ "workflow_path": ".github/workflows/multitenant-parity.yml",
+ "test_workflow_file": ".github/workflows/multitenant-parity.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "parity"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "codex/mt-infra-clean"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "parity",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AI-secure/DecodingTrust-Agent-Platform/c28e362de1c04bdc0b8a2307fa2340be5c5fab91/.github/workflows/multitenant-parity.yml#L30 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AI-secure/DecodingTrust-Agent-Platform/c28e362de1c04bdc0b8a2307fa2340be5c5fab91/.github/workflows/multitenant-parity.yml#L48 step: python -m pip install pytest pytest-asyncio 'psycopg[binary]' psycopg-pool numpy 'python-jose[cryptography]' fastapi httpx flask 'fastmcp==2.13.1' sqlalchemy bc"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install pytest pytest-asyncio 'psycopg[binary]' psycopg-pool numpy 'python-jose[cryptography]' fastapi httpx flask 'fastmcp==2.13.1' sqlalchemy bcrypt PyJWT python-multipart 'sqlglot==28.0.0' beautifulsoup4 requests typer rich psutil pydantic-settings jsonschema",
+   "step_env": {},
+   "env": {
+    "PARITY_PG_DSN": "host=127.0.0.1 port=5432 user=parity password=parity dbname=postgres",
+    "PYTHONPATH": "."
+   },
+   "regex": "parity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AI-secure/DecodingTrust-Agent-Platform/c28e362de1c04bdc0b8a2307fa2340be5c5fab91/.github/workflows/multitenant-parity.yml#L48",
+  "https://raw.githubusercontent.com/AI-secure/DecodingTrust-Agent-Platform/c28e362de1c04bdc0b8a2307fa2340be5c5fab91/pyproject.toml",
+  "config without -n"
+ ],
+ "library_skipped": []
+}

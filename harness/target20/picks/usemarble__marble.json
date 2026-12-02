@@ -1,0 +1,54 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/.github/workflows/tests.yml#L14 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/.github/workflows/tests.yml#L54 step: pnpm test",
+     "https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/package.json#L31 test: turbo run test",
+     "https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/apps/api/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {},
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/apps/api/package.json#L11",
+  "https://raw.githubusercontent.com/usemarble/marble/e040227a21be8eda331fcbdc1bdf66c2efb721c3/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

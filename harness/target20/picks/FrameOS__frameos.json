@@ -1,0 +1,61 @@
+{
+ "workflow_file": "cloud-ci.yml",
+ "workflow_path": ".github/workflows/cloud-ci.yml",
+ "test_workflow_file": ".github/workflows/cloud-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ \\(auth\\-web\\ 1/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (${{ matrix.leg }})",
+   "postgres": "https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/cloud-ci.yml#L226 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/cloud-ci.yml#L265 step: pnpm --filter @frameos-cloud/auth-web exec vitest run --config vitest.integration.config.ts --shard=\"${SHARD#auth-web }\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @frameos-cloud/auth-web exec vitest run --config vitest.integration.config.ts --shard=\"${SHARD#auth-web }\"",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://frameos_cloud:frameos_cloud@127.0.0.1:5432/frameos_cloud_test",
+    "SHARD": "${{ matrix.leg }}"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://frameos_cloud:frameos_cloud@127.0.0.1:5432/frameos_cloud_ledger_test",
+    "SHARD": "${{ matrix.leg }}"
+   },
+   "regex": "integration\\ \\(auth\\-web\\ 1/4\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "leg": "auth-web 1/4",
+     "pool": true
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (--shard) https://raw.githubusercontent.com/FrameOS/frameos/5d8249556ba92911aa2e42053bf987e9e1461051/.github/workflows/cloud-ci.yml#L265",
+  "",
+  ""
+ ]
+}

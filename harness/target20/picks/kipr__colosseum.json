@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "CI",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kipr/colosseum/1cf9f57c0c51eec861444a14a4b05e277e1ca756/.github/workflows/ci.yml#L22 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kipr/colosseum/1cf9f57c0c51eec861444a14a4b05e277e1ca756/.github/workflows/ci.yml#L60 step: npm run test:run",
+     "https://raw.githubusercontent.com/kipr/colosseum/1cf9f57c0c51eec861444a14a4b05e277e1ca756/package.json#L22 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:run",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://colosseum:colosseum@localhost:5432/colosseum_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://colosseum:colosseum@localhost:5432/colosseum_test"
+   },
+   "regex": "CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/kipr/colosseum/1cf9f57c0c51eec861444a14a4b05e277e1ca756/vitest.config.ts#L23",
+  "https://raw.githubusercontent.com/kipr/colosseum/1cf9f57c0c51eec861444a14a4b05e277e1ca756/vitest.config.ts#L23",
+  ""
+ ]
+}

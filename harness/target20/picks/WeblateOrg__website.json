@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.11,\\ sqlite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Python ${{ matrix.python-version }}, ${{ matrix.database }}",
+   "postgres": "https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/.github/workflows/test.yml#L13 services.postgres.image postgres:19.0-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/.github/workflows/test.yml#L81 step: uv run --no-sync pytest --junitxml=junit.xml weblate_web"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest --junitxml=junit.xml weblate_web",
+   "step_env": {
+    "EINVOICE_VALIDATOR_URL": "http://localhost:7070/"
+   },
+   "env": {
+    "CI_DATABASE": "${{ matrix.database }}",
+    "DJANGO_SETTINGS_MODULE": "weblate_web.settings_test",
+    "VALIDATOR_VERSION": "2.16.4",
+    "EINVOICE_VALIDATOR_URL": "http://localhost:7070/"
+   },
+   "regex": "Python\\ 3\\.11,\\ sqlite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "database": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/.github/workflows/test.yml#L81",
+  "https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/pyproject.toml",
+  "config without -n"
+ ]
+}

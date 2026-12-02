@@ -1,0 +1,18 @@
+{
+ "repo": "SEM9-CAPSTONE/CTMS",
+ "jobs": [
+  {
+   "job_id": "web-production",
+   "name": "Production Web Runtime Checks",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/SEM9-CAPSTONE/CTMS/d274dc64f1f3db68462a58c19d72ee03da43318f/.github/workflows/ci.yml",
+   "regex": "verify / Production\\ Web\\ Runtime\\ Checks( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

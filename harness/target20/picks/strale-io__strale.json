@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/strale-io/strale/134a0487c5e0385103cb8bccd9414cf10ed65d17/.github/workflows/ci.yml#L147 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/strale-io/strale/134a0487c5e0385103cb8bccd9414cf10ed65d17/.github/workflows/ci.yml#L232 step: npx vitest run --no-file-parallelism integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --no-file-parallelism integration.test.ts",
+   "step_env": {
+    "STRALE_REQUIRE_INTEGRATION_DB": "1"
+   },
+   "env": {
+    "AUDIT_HMAC_SECRET": "ci-placeholder-secret-at-least-32-chars-long-0123456789",
+    "FRONTEND_URL": "https://strale.io",
+    "ADMIN_SECRET": "ci-placeholder-admin-secret-at-least-32-chars-0123456789",
+    "DATABASE_URL_TEST": "postgresql://postgres:test@localhost:5432/strale_test",
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/strale_test",
+    "STRALE_REQUIRE_INTEGRATION_DB": "1"
+   },
+   "regex": "integration\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/strale-io/strale/134a0487c5e0385103cb8bccd9414cf10ed65d17/.github/workflows/ci.yml#L232",
+  "",
+  ""
+ ]
+}

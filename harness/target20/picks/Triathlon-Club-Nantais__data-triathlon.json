@@ -1,0 +1,54 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Triathlon-Club-Nantais/data-triathlon/bf1c8194c5f9fef5be780da83e46828f4d0c12f7/.github/workflows/ci.yml#L143 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Triathlon-Club-Nantais/data-triathlon/bf1c8194c5f9fef5be780da83e46828f4d0c12f7/.github/workflows/ci.yml#L188 step: uv run pytest tests/test_repositories tests/test_services/test_concurrent_imports_postgres.py -m \"not integration\" -n 0"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/test_repositories tests/test_services/test_concurrent_imports_postgres.py -m \"not integration\" -n 0",
+   "step_env": {
+    "PGPASSWORD": "postgres",
+    "TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/triathlon_tests"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/triathlon",
+    "PGPASSWORD": "postgres",
+    "TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/triathlon_tests"
+   },
+   "regex": "ci / backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest -n 0 https://raw.githubusercontent.com/Triathlon-Club-Nantais/data-triathlon/bf1c8194c5f9fef5be780da83e46828f4d0c12f7/.github/workflows/ci.yml#L188",
+  "",
+  ""
+ ]
+}

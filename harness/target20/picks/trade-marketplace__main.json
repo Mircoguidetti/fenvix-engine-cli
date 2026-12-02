@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, typecheck, test, build",
+   "postgres": "https://raw.githubusercontent.com/trade-marketplace/main/8eed2f7936dd89f207836236fbf20b7c1d2f1e9d/.github/workflows/ci.yml#L32 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trade-marketplace/main/8eed2f7936dd89f207836236fbf20b7c1d2f1e9d/.github/workflows/ci.yml#L105 step: npm test -- --maxWorkers=1",
+     "https://raw.githubusercontent.com/trade-marketplace/main/8eed2f7936dd89f207836236fbf20b7c1d2f1e9d/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --maxWorkers=1",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Lint,\\ typecheck,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/trade-marketplace/main/8eed2f7936dd89f207836236fbf20b7c1d2f1e9d/package.json#L16",
+  "",
+  ""
+ ]
+}

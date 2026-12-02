@@ -1,0 +1,68 @@
+{
+ "workflow_file": "deploy-staging.yml",
+ "workflow_path": ".github/workflows/deploy-staging.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test / Backend\\ suite\\ \\(django\\ .+?/.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend_suites",
+   "name": "Backend suite (${{ matrix.suite }} ${{ matrix.shard }}/${{ matrix.shards }})",
+   "postgres": "https://raw.githubusercontent.com/phrame-org/promop/ec1ba53c879b533eadd6f49e85f039b88e4c0e92/.github/workflows/ci.yml#L68 services.postgres.image pgvector/pgvector:0.8.6-pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/phrame-org/promop/ec1ba53c879b533eadd6f49e85f039b88e4c0e92/.github/workflows/ci.yml#L149 step: pytest -n auto --dist loadfile -q --durations=20"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -n auto --dist loadfile -q --durations=20",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/promop_test",
+    "SECRET_KEY": "ci-deploy-check-secret-key-not-for-runtime-4f942b6e9d714aca",
+    "DEBUG": "False",
+    "TEST_SHARD_COUNT": "${{ matrix.shards }}",
+    "TEST_SHARD_INDEX": "${{ matrix.shard }}",
+    "PGPASSWORD": "postgres",
+    "ALLOWED_HOSTS": "promop.example.invalid",
+    "CORS_ALLOWED_ORIGINS": "https://promop.example.invalid",
+    "AUDIT_HMAC_KEY": "ci-audit-hmac-key-not-for-runtime",
+    "EXPORT_SIGNING_KEY": "ci-export-signing-key-not-for-runtime"
+   },
+   "regex": "Test / Backend\\ suite\\ \\(django\\ .+?/.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard",
+     "shards"
+    ],
+    "first_entry": {
+     "suite": "django"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard, shards) https://raw.githubusercontent.com/phrame-org/promop/ec1ba53c879b533eadd6f49e85f039b88e4c0e92/.github/workflows/ci.yml#L149",
+  "",
+  ""
+ ]
+}

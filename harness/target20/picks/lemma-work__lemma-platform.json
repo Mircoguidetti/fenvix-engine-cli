@@ -1,0 +1,62 @@
+{
+ "workflow_file": "e2e.yml",
+ "workflow_path": ".github/workflows/e2e.yml",
+ "test_workflow_file": ".github/workflows/e2e.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lemma\\-backend\\ unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-unit",
+   "name": "lemma-backend unit",
+   "postgres": "https://raw.githubusercontent.com/lemma-work/lemma-platform/aa8ec5398b90d539bfde16d3e676203374d6e1bc/.github/workflows/e2e.yml#L359 services.postgres.image pgvector/pgvector:0.8.3-pg18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lemma-work/lemma-platform/aa8ec5398b90d539bfde16d3e676203374d6e1bc/.github/workflows/e2e.yml#L384 step: make coverage-backend-unit",
+     "https://raw.githubusercontent.com/lemma-work/lemma-platform/aa8ec5398b90d539bfde16d3e676203374d6e1bc/lemma-backend/Makefile#L248 make coverage-backend-unit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make coverage-backend-unit",
+   "step_env": {
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/lemma"
+   },
+   "env": {
+    "REDIS_URL": "redis://localhost:6379",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/lemma"
+   },
+   "regex": "lemma\\-backend\\ unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lemma-work/lemma-platform/aa8ec5398b90d539bfde16d3e676203374d6e1bc/lemma-backend/Makefile#L248",
+  "https://raw.githubusercontent.com/lemma-work/lemma-platform/aa8ec5398b90d539bfde16d3e676203374d6e1bc/lemma-backend/pytest.ini",
+  "config without -n"
+ ]
+}

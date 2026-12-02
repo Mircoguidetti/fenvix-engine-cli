@@ -1,0 +1,42 @@
+{
+ "repo": "makaio-ai/makaio-framework",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "cli",
+   "name": "CLI E2E",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-e2e.yml",
+   "regex": "CLI\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "desktop",
+   "name": "Desktop E2E (Electrobun)",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-e2e.yml",
+   "regex": "Desktop\\ E2E\\ \\(Electrobun\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser",
+   "name": "Browser E2E",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-e2e.yml",
+   "regex": "Browser\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "postgres-aws.yml",
+ "workflow_path": ".github/workflows/postgres-aws.yml",
+ "test_workflow_file": ".github/workflows/postgres-aws.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/.github/workflows/postgres-aws.yml#L22 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/.github/workflows/postgres-aws.yml#L52 step: npm test",
+     "https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/implementations/postgres-aws/server/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/case_management_postgres_aws_test",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/case_management_postgres_aws_test"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/implementations/postgres-aws/server/vitest.config.ts#L10",
+  "https://raw.githubusercontent.com/usdigitalresponse/case-management/c02140268b8070142f6ff55b8217bb57f2c9c7ea/implementations/postgres-aws/server/vitest.config.ts#L10",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test-database.yml",
+ "workflow_path": ".github/workflows/test-database.yml",
+ "test_workflow_file": ".github/workflows/test-database.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-database"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/huggingface/paperswithcode/d132873582dc5c1e9c21a9d921f0af5a867d8447/.github/workflows/test-database.yml#L42 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/huggingface/paperswithcode/d132873582dc5c1e9c21a9d921f0af5a867d8447/.github/workflows/test-database.yml#L92 step: uv run pytest backend/tests/test_database_guard.py -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest backend/tests/test_database_guard.py -q",
+   "step_env": {},
+   "env": {
+    "PWC_DB_HOST": "localhost",
+    "PWC_DB_PORT": "5432",
+    "PWC_DB_NAME": "paperswithcode_hf",
+    "PWC_DB_USER": "postgres",
+    "PWC_DB_PASSWORD": "postgres",
+    "PWC_TEST_DATABASE": "1",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "test\\-database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/huggingface/paperswithcode/d132873582dc5c1e9c21a9d921f0af5a867d8447/.github/workflows/test-database.yml#L92",
+  "",
+  ""
+ ]
+}

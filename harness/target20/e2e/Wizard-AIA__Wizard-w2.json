@@ -1,0 +1,30 @@
+{
+ "repo": "Wizard-AIA/Wizard-w2",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-lifecycle",
+   "name": "Headless ReAct Stream & Arrow IPC E2E",
+   "file": ".github/workflows/e2e-integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Wizard-AIA/Wizard-w2/69a1afd37615ffe2241d8b0b8dc38b5a65f5eba7/.github/workflows/e2e-integration.yml",
+   "regex": "Headless\\ ReAct\\ Stream\\ \\&\\ Arrow\\ IPC\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E ${{ matrix.target }} (init, start, health, stop)",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/Wizard-AIA/Wizard-w2/69a1afd37615ffe2241d8b0b8dc38b5a65f5eba7/.github/workflows/release.yml",
+   "regex": "E2E\\ .*?\\ \\(init,\\ start,\\ health,\\ stop\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "python-app.yml",
+ "workflow_path": ".github/workflows/python-app.yml",
+ "test_workflow_file": ".github/workflows/python-app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BRUTEUdesc/SiteColoquios/2891883edb8e1c94de70c044ff2d8edf48c50f2f/.github/workflows/python-app.yml#L14 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BRUTEUdesc/SiteColoquios/2891883edb8e1c94de70c044ff2d8edf48c50f2f/.github/workflows/python-app.yml#L64 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {},
+   "env": {},
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BRUTEUdesc/SiteColoquios/2891883edb8e1c94de70c044ff2d8edf48c50f2f/.github/workflows/python-app.yml#L64",
+  "",
+  ""
+ ]
+}

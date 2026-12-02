@@ -1,0 +1,51 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\+\\ typecheck"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests + typecheck",
+   "postgres": "https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/.github/workflows/main.yml#L7 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/.github/workflows/main.yml#L101 step: pnpm test-unit",
+     "https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/package.json#L20 test-unit: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test-unit",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "NEXTAUTH_SECRET": "supersecret"
+   },
+   "regex": "Unit\\ tests\\ \\+\\ typecheck",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/package.json#L20",
+  "https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

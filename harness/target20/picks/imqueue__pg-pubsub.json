@@ -1,0 +1,59 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(real\\ PostgreSQL,\\ Node\\ 22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (real PostgreSQL, Node ${{ matrix.node-version }})",
+   "postgres": "https://raw.githubusercontent.com/imqueue/pg-pubsub/e2bf8be4cdd2f8163bc8d8a97f5ea51839af6f29/.github/workflows/build.yml#L74 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/imqueue/pg-pubsub/e2bf8be4cdd2f8163bc8d8a97f5ea51839af6f29/.github/workflows/build.yml#L100 step: npm run test:integration",
+     "https://raw.githubusercontent.com/imqueue/pg-pubsub/e2bf8be4cdd2f8163bc8d8a97f5ea51839af6f29/package.json#L26 test:integration: npm run build && node --test --test-concurrency=1 --test-timeout=60000 $(find test -name '*.it.js')"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {
+    "PG_TEST_DSN": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "PG_TEST_DSN": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Integration\\ \\(real\\ PostgreSQL,\\ Node\\ 22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/imqueue/pg-pubsub/e2bf8be4cdd2f8163bc8d8a97f5ea51839af6f29/package.json#L26",
+  "",
+  ""
+ ]
+}

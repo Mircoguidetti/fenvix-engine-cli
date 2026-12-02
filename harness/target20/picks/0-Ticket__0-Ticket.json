@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/0-Ticket/0-Ticket/f6788f1ab491c914ba42afda62caa3521d448986/.github/workflows/ci.yml#L48 services.postgres.image postgres:17.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/0-Ticket/0-Ticket/f6788f1ab491c914ba42afda62caa3521d448986/.github/workflows/ci.yml#L85 step: uv run pytest -m \"db or qdrant\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m \"db or qdrant\"",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@localhost:5432/postgres",
+    "QDRANT_URL": "http://localhost:6333"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/0-Ticket/0-Ticket/f6788f1ab491c914ba42afda62caa3521d448986/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/0-Ticket/0-Ticket/f6788f1ab491c914ba42afda62caa3521d448986/pyproject.toml",
+  "config without -n"
+ ],
+ "library_skipped": []
+}

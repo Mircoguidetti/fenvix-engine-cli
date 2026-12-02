@@ -1,0 +1,30 @@
+{
+ "repo": "Ac0rdP/AccordProtocol",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end tests",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/.github/workflows/frontend-ci.yml",
+   "regex": "End\\-to\\-end\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "share-links-embeds-e2e",
+   "name": "Share links & embeds E2E (signed-out)",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/.github/workflows/frontend-ci.yml",
+   "regex": "Share\\ links\\ \\&\\ embeds\\ E2E\\ \\(signed\\-out\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

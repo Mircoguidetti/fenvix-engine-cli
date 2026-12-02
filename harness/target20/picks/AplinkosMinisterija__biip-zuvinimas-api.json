@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": "Build and test",
+   "postgres": "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zuvinimas-api/d9541c3d7ac15107c25e9d2d4d15171071c488fe/.github/workflows/ci.yml#L20 services.postgres.image postgis/postgis:14-master",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zuvinimas-api/d9541c3d7ac15107c25e9d2d4d15171071c488fe/.github/workflows/ci.yml#L61 step: yarn test",
+     "https://raw.githubusercontent.com/AplinkosMinisterija/biip-zuvinimas-api/d9541c3d7ac15107c25e9d2d4d15171071c488fe/package.json#L13 test: export DB_CONNECTION=${DB_CONNECTION:-postgresql://postgres:postgres@localhost:5449/zuvinimas_test} && yarn run db:migrate && jest --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "postgresql://postgres:postgres@localhost:5449/zuvinimas_test",
+    "REDIS_CONNECTION": "redis://localhost:6379"
+   },
+   "regex": "Build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/AplinkosMinisterija/biip-zuvinimas-api/d9541c3d7ac15107c25e9d2d4d15171071c488fe/package.json#L13",
+  "",
+  ""
+ ],
+ "library_skipped": []
+}

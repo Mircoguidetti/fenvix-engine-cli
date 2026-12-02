@@ -1,0 +1,55 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hackathon-crew/contest-detective/82070797727c09783c48902a150195ce3f29e1d4/.github/workflows/backend.yml#L32 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hackathon-crew/contest-detective/82070797727c09783c48902a150195ce3f29e1d4/.github/workflows/backend.yml#L54 step: uv run pytest tests/integration tests/test_retrieval_migration.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration tests/test_retrieval_migration.py",
+   "step_env": {},
+   "env": {
+    "DETECTIVE_DB_URL": "postgresql+psycopg://contest_detective:contest_detective@localhost:5432/contest_detective",
+    "DETECTIVE_TEST_DB_URL": "postgresql+psycopg://contest_detective:contest_detective@localhost:5432/contest_detective"
+   },
+   "regex": "backend\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hackathon-crew/contest-detective/82070797727c09783c48902a150195ce3f29e1d4/.github/workflows/backend.yml#L54",
+  "",
+  ""
+ ]
+}

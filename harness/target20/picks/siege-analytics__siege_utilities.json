@@ -1,0 +1,62 @@
+{
+ "workflow_file": "publish-tag.yml",
+ "workflow_path": ".github/workflows/publish-tag.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / test\\-postgis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgis",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/siege-analytics/siege_utilities/859f330ec0e0e196870bbfd33ba9314a1de86bbb/.github/workflows/ci.yml#L322 services.postgis.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/siege-analytics/siege_utilities/859f330ec0e0e196870bbfd33ba9314a1de86bbb/.github/workflows/ci.yml#L397 step: uv run pytest -o addopts='' -v -m postgis --junitxml=postgis-results.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -o addopts='' -v -m postgis --junitxml=postgis-results.xml",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "tests.django_project.settings",
+    "SIEGE_AUTO_INIT_DIRS": "false",
+    "SIEGE_TEST_POSTGIS": "1",
+    "SIEGE_TEST_DB_HOST": "localhost",
+    "SIEGE_TEST_DB_PORT": "5432",
+    "SIEGE_TEST_DB_NAME": "siege_geo",
+    "SIEGE_TEST_DB_USER": "postgres",
+    "SIEGE_TEST_DB_PASSWORD": "postgres",
+    "SIEGE_UTILITIES_TEST_PG_DSN": "postgresql://postgres:postgres@localhost:5432/siege_geo",
+    "PACKAGES": "${{ inputs.packages }}",
+    "APT_ARCHIVE_CACHE_DIR": "${{ runner.temp }}/ci-apt-archives",
+    "APT_ATTEMPT_TIMEOUT": "${{ inputs.attempt-timeout }}",
+    "APT_FINAL_NETWORK_TIMEOUT": "${{ inputs.final-network-timeout }}",
+    "APT_DPKG_TIMEOUT": "${{ inputs.dpkg-timeout }}"
+   },
+   "regex": "ci / test\\-postgis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/siege-analytics/siege_utilities/859f330ec0e0e196870bbfd33ba9314a1de86bbb/.github/workflows/ci.yml#L397",
+  "https://raw.githubusercontent.com/siege-analytics/siege_utilities/859f330ec0e0e196870bbfd33ba9314a1de86bbb/pytest.ini",
+  "config without -n"
+ ]
+}

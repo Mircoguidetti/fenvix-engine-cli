@@ -1,0 +1,59 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/database-integration.yml",
+ "caller_job": "databases",
+ "test_job_names": [
+  "databases / integration \\(15\\-alpine, 7\\.0, pg15_mongo7\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/simtlix/simfinity.js/e579aa774361602a6ea5d89b539c9e796bdaf7f7/.github/workflows/database-integration.yml#L51 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/simtlix/simfinity.js/e579aa774361602a6ea5d89b539c9e796bdaf7f7/.github/workflows/database-integration.yml#L85 step: npm test",
+     "https://raw.githubusercontent.com/simtlix/simfinity.js/e579aa774361602a6ea5d89b539c9e796bdaf7f7/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "SIMFINITY_MONGODB_URI": "mongodb://127.0.0.1:27017/simfinity_contract_${{ matrix.database }}?replicaSet=rs0&directConnection=true",
+    "SIMFINITY_STANDALONE_MONGODB_URI": "mongodb://127.0.0.1:27018/simfinity_standalone_${{ matrix.database }}",
+    "SIMFINITY_TEST_MONGODB_URI": "mongodb://127.0.0.1:27017/simfinity_upstream_${{ matrix.database }}?replicaSet=rs0&directConnection=true",
+    "SIMFINITY_POSTGRES_URI": "postgresql://postgres:simfinity@127.0.0.1:5432/simfinity_test"
+   },
+   "env": {
+    "MONGO_VERSION": "${{ matrix.mongo }}",
+    "SIMFINITY_MONGODB_URI": "mongodb://127.0.0.1:27017/simfinity_contract_${{ matrix.database }}?replicaSet=rs0&directConnection=true",
+    "SIMFINITY_STANDALONE_MONGODB_URI": "mongodb://127.0.0.1:27018/simfinity_standalone_${{ matrix.database }}",
+    "SIMFINITY_TEST_MONGODB_URI": "mongodb://127.0.0.1:27017/simfinity_upstream_${{ matrix.database }}?replicaSet=rs0&directConnection=true",
+    "SIMFINITY_POSTGRES_URI": "postgresql://postgres:simfinity@127.0.0.1:5432/simfinity_test"
+   },
+   "regex": "databases / integration \\(15\\-alpine, 7\\.0, pg15_mongo7\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "15-alpine",
+     "mongo": "7.0",
+     "database": "pg15_mongo7"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/simtlix/simfinity.js/e579aa774361602a6ea5d89b539c9e796bdaf7f7/package.json#L11",
+  "https://raw.githubusercontent.com/simtlix/simfinity.js/e579aa774361602a6ea5d89b539c9e796bdaf7f7/vitest.config.js",
+  "config without a serial key"
+ ]
+}

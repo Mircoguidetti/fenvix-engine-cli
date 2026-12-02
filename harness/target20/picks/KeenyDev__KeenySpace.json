@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KeenyDev/KeenySpace/584e8f2a42bdb9b28f92f7bd313e8ed479ab4164/.github/workflows/ci.yml#L53 services.postgres.image postgres:17.2-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KeenyDev/KeenySpace/584e8f2a42bdb9b28f92f7bd313e8ed479ab4164/.github/workflows/ci.yml#L85 step: uv run --package keenyspace-server pytest tests/ -x -q -m \"not real_idp\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --package keenyspace-server pytest tests/ -x -q -m \"not real_idp\"",
+   "step_env": {},
+   "env": {
+    "KEENYSPACE_DB__URL": "postgresql+asyncpg://keenyspace:testpw@localhost:5432/keenyspace_test"
+   },
+   "regex": "test\\-server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/KeenyDev/KeenySpace/584e8f2a42bdb9b28f92f7bd313e8ed479ab4164/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/KeenyDev/KeenySpace/584e8f2a42bdb9b28f92f7bd313e8ed479ab4164/packages/server/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "workflow_file": "build.js.yml",
+ "workflow_path": ".github/workflows/build.js.yml",
+ "test_workflow_file": ".github/workflows/build.js.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test \\(24\\.x\\)",
+  "Notification\\ characterization"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/.github/workflows/build.js.yml#L21 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/.github/workflows/build.js.yml#L65 step: npm test",
+     "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/package.json#L146 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "PG_TEST_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "postgres",
+    "DATABASE_PASS": "postgres",
+    "DATABASE_TARGET": "schema_from_empty"
+   },
+   "regex": "Test \\(24\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "24.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "notifications",
+   "name": "Notification characterization",
+   "postgres": "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/.github/workflows/build.js.yml#L21 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/.github/workflows/build.js.yml#L96 step: npm run test:notifications",
+     "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/package.json#L151 test:notifications: vitest run --config vitest.characterization.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:notifications",
+   "step_env": {},
+   "env": {
+    "PG_TEST_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Notification\\ characterization",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/package.json#L146",
+  "https://raw.githubusercontent.com/SC-Market/sc-market-backend/7a768c625a60874e251fdd80bd5353043394a22a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

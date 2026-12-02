@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\ CI\\ pipeline"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "run CI pipeline",
+   "postgres": "https://raw.githubusercontent.com/NotAnotherCards/NotAnotherCards/2ca7478f5d02f5f44cb9fd3db74af3e1f90fe40f/.github/workflows/ci.yml#L20 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NotAnotherCards/NotAnotherCards/2ca7478f5d02f5f44cb9fd3db74af3e1f90fe40f/.github/workflows/ci.yml#L87 step: node --test scripts/design-docs.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/design-docs.test.mjs",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/postgres",
+    "BETTER_AUTH_SECRET": "ci-only-secret",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "FRONTEND_URL": "http://localhost:5173",
+    "GOOGLE_CLIENT_ID": "dummy-google-client-id",
+    "GOOGLE_CLIENT_SECRET": "dummy-google-client-secret",
+    "AI_MOCK": "1",
+    "AI_API_BASE": "",
+    "AI_FALLBACK_API_BASE": "",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/postgres",
+    "GRAFANA_ADMIN_PASSWORD": "ci-test-password",
+    "POSTGRES_EXPORTER_DATA_SOURCE_NAME": "postgresql://ci:ci@localhost:5432/postgres?sslmode=disable"
+   },
+   "regex": "run\\ CI\\ pipeline",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/NotAnotherCards/NotAnotherCards/2ca7478f5d02f5f44cb9fd3db74af3e1f90fe40f/.github/workflows/ci.yml#L87",
+  "",
+  ""
+ ]
+}

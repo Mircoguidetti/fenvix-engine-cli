@@ -1,0 +1,64 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(ubuntu\\-latest, 3\\.10, 4\\.4\\.12, true, false\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Rocketgraphai/xgt_connector/aa93791325aae539c2a9301a7abe1c9bce3813a7/.github/workflows/pytest.yml#L140 step: docker run --rm -d --name postgres -p5432:5432 -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Rocketgraphai/xgt_connector/aa93791325aae539c2a9301a7abe1c9bce3813a7/.github/workflows/pytest.yml#L79 step: pip install pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest",
+   "step_env": {},
+   "env": {
+    "NEO4J_VERSION": "${{ matrix.neo4j-version }}",
+    "WITH_GDS": "${{ matrix.gds }}",
+    "XGT_TEST_REQUIRE_DATABASES": "sqlite,mariadb,postgres,sqlserver"
+   },
+   "regex": "test \\(ubuntu\\-latest, 3\\.10, 4\\.4\\.12, true, false\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "python-version": "3.10",
+     "neo4j-version": "4.4.12",
+     "gds": true,
+     "fast": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Rocketgraphai/xgt_connector/aa93791325aae539c2a9301a7abe1c9bce3813a7/.github/workflows/pytest.yml#L79",
+  "",
+  ""
+ ]
+}

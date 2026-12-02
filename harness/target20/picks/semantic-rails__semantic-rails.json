@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/postgres-correctness.yml",
+ "caller_job": "postgres",
+ "test_job_names": [
+  "postgres / Correctness\\ \\(DuckDB\\ and\\ Postgres\\ 16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Correctness (DuckDB and Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/semantic-rails/semantic-rails/94641ee7330d27e814c43dd353b20cc83034f034/.github/workflows/postgres-correctness.yml#L18 services.postgres.image postgres:16@sha256:1a6ab3f5345eb6dbe04a1349529caabdb0ab09293a09590fad07b2246bfa4b54",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/semantic-rails/semantic-rails/94641ee7330d27e814c43dd353b20cc83034f034/.github/workflows/postgres-correctness.yml#L50 step: uv run --no-sync pytest -q -rfE tests/semantic_rails/test_adbc_adapter.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest -q -rfE tests/semantic_rails/test_adbc_adapter.py",
+   "step_env": {},
+   "env": {
+    "SR_POSTGRES_HOST": "127.0.0.1",
+    "SR_POSTGRES_PORT": "5432",
+    "SR_POSTGRES_USER": "sr_test",
+    "SR_POSTGRES_PASSWORD": "sr_test_pw",
+    "SR_POSTGRES_DATABASE": "sr_correctness",
+    "SR_INTEGRATION_STRICT": "1"
+   },
+   "regex": "postgres / Correctness\\ \\(DuckDB\\ and\\ Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/semantic-rails/semantic-rails/94641ee7330d27e814c43dd353b20cc83034f034/.github/workflows/postgres-correctness.yml#L50",
+  "https://raw.githubusercontent.com/semantic-rails/semantic-rails/94641ee7330d27e814c43dd353b20cc83034f034/pyproject.toml",
+  "config without -n"
+ ]
+}

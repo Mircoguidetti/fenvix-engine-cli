@@ -1,0 +1,18 @@
+{
+ "repo": "HeyNaija/heynaija",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/HeyNaija/heynaija/ac4066d9efb4f94b7a42d36e86a330c4217f97de/.github/workflows/ci.yml",
+   "regex": "check / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

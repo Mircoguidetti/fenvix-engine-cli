@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.11, lint\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/galaxyproject/planemo/a079b163b7b05ad702477c7102c24f89905416df/.github/workflows/ci.yaml#L48 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/galaxyproject/planemo/a079b163b7b05ad702477c7102c24f89905416df/.github/workflows/ci.yaml#L74 step: python -m pip install tox coveralls",
+     "https://raw.githubusercontent.com/galaxyproject/planemo/a079b163b7b05ad702477c7102c24f89905416df/tox.ini#L14 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install tox coveralls",
+   "step_env": {},
+   "env": {
+    "TOXENV": "py${{ matrix.python-version }}-${{ matrix.tox-action }}"
+   },
+   "regex": "test \\(3\\.11, lint\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "tox-action": "lint"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/galaxyproject/planemo/a079b163b7b05ad702477c7102c24f89905416df/tox.ini#L14",
+  "https://raw.githubusercontent.com/galaxyproject/planemo/a079b163b7b05ad702477c7102c24f89905416df/pytest.ini",
+  "config without -n"
+ ]
+}

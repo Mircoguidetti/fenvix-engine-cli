@@ -1,0 +1,59 @@
+{
+ "workflow_file": "medusa-unit-tests.yml",
+ "workflow_path": ".github/workflows/medusa-unit-tests.yml",
+ "test_workflow_file": ".github/workflows/medusa-unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LCNINE/almondyoung-server/b7cd13a3a36860376ead10edf497799d8cc667ee/.github/workflows/medusa-unit-tests.yml#L74 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LCNINE/almondyoung-server/b7cd13a3a36860376ead10edf497799d8cc667ee/.github/workflows/medusa-unit-tests.yml#L129 step: npm run test:integration:modules",
+     "https://raw.githubusercontent.com/LCNINE/almondyoung-server/b7cd13a3a36860376ead10edf497799d8cc667ee/apps/medusa/package.json#L37 test:integration:modules: TEST_TYPE=integration:modules NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --silent --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration:modules",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_OPTIONS": "--max-old-space-size=6144"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/LCNINE/almondyoung-server/b7cd13a3a36860376ead10edf497799d8cc667ee/apps/medusa/package.json#L37",
+  "",
+  ""
+ ]
+}

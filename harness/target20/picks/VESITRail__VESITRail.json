@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/VESITRail/VESITRail/3d8d24d7d9549cf9735bebb0762c44d911bea6bc/.github/workflows/ci.yml#L94 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/VESITRail/VESITRail/3d8d24d7d9549cf9735bebb0762c44d911bea6bc/.github/workflows/ci.yml#L118 step: pnpm run test:integration:coverage",
+     "https://raw.githubusercontent.com/VESITRail/VESITRail/3d8d24d7d9549cf9735bebb0762c44d911bea6bc/package.json#L55 test:integration:coverage: vitest run --project integration --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:integration:coverage",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/vesitrail_test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/VESITRail/VESITRail/3d8d24d7d9549cf9735bebb0762c44d911bea6bc/vitest.config.ts#L21",
+  "https://raw.githubusercontent.com/VESITRail/VESITRail/3d8d24d7d9549cf9735bebb0762c44d911bea6bc/vitest.config.ts#L21",
+  "config not literal"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "workflow_file": "test_lint.yml",
+ "workflow_path": ".github/workflows/test_lint.yml",
+ "test_workflow_file": ".github/workflows/test_lint.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pytest"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "Pytest",
+   "postgres": "https://raw.githubusercontent.com/Itqan-community/cms-backend/bf2a83cdcf9fcc9ac33ffe180118334048eb7616/.github/workflows/test_lint.yml#L98 compose step: docker compose -f docker-compose.local.yml up (postgres image in docker-compose.local.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Itqan-community/cms-backend/bf2a83cdcf9fcc9ac33ffe180118334048eb7616/.github/workflows/test_lint.yml#L139 step: docker compose -f docker-compose.local.yml run --rm --no-deps django uv run pytest -n auto"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose -f docker-compose.local.yml run --rm --no-deps django uv run pytest -n auto",
+   "step_env": {},
+   "env": {},
+   "regex": "Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/Itqan-community/cms-backend/bf2a83cdcf9fcc9ac33ffe180118334048eb7616/.github/workflows/test_lint.yml#L139",
+  "",
+  ""
+ ]
+}

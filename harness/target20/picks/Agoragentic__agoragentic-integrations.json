@@ -1,0 +1,100 @@
+{
+ "workflow_file": "risk-fork.yml",
+ "workflow_path": ".github/workflows/risk-fork.yml",
+ "test_workflow_file": ".github/workflows/risk-fork.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-authority",
+  "managed\\-service \\(20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-authority",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/.github/workflows/risk-fork.yml#L159 services.postgres.image docker.io/library/postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/.github/workflows/risk-fork.yml#L252 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/risk-fork/package.json#L105 test:postgres: node --test test/postgres-audit-checkpoint.test.mjs test/postgres-clean-commit-contract.test.mjs test/postgres-clean-commit-integration.test.mjs test/postgres-d"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:postgres",
+   "step_env": {},
+   "env": {
+    "AGORAGENTIC_NO_SPEND": "1",
+    "AGORAGENTIC_ALLOW_REAL_SPEND": "0",
+    "AGORAGENTIC_ALLOW_NETWORK_CANARIES": "0",
+    "RISK_FORK_TEST_POSTGRES_URL": "postgresql://risk_fork:risk_fork_ci@127.0.0.1:5432/risk_fork_test",
+    "RISK_FORK_REQUIRE_POSTGRES_TESTS": "1",
+    "RISK_FORK_TEST_POSTGRES_TLS_URL": "postgresql://risk_fork:risk_fork_ci@127.0.0.1:5432/risk_fork_test",
+    "RISK_FORK_REQUIRE_POSTGRES_TLS_TESTS": "1",
+    "POSTGRES_CONTAINER_ID": "${{ job.services.postgres.id }}"
+   },
+   "regex": "postgres\\-authority",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "managed-service",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/.github/workflows/risk-fork.yml#L159 services.postgres.image docker.io/library/postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/.github/workflows/risk-fork.yml#L87 step: npm test",
+     "https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/risk-fork/managed-service/package.json#L12 test: node --test --test-concurrency=1 test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "AGORAGENTIC_NO_SPEND": "1",
+    "AGORAGENTIC_ALLOW_REAL_SPEND": "0",
+    "AGORAGENTIC_ALLOW_NETWORK_CANARIES": "0",
+    "RISK_FORK_MANAGED_TEST_POSTGRES_URL": "postgresql://risk_fork_managed:risk_fork_managed_ci@127.0.0.1:5432/risk_fork_managed_test",
+    "RISK_FORK_MANAGED_TEST_CONFIRM_DISPOSABLE": "YES_DELETE_DATA",
+    "RISK_FORK_MANAGED_REQUIRE_POSTGRES_TESTS": "1",
+    "POSTGRES_CONTAINER_ID": "${{ job.services.postgres.id }}"
+   },
+   "regex": "managed\\-service \\(20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Agoragentic/agoragentic-integrations/79414fde887e6c1ce8cecd37e38a6e56847ef613/risk-fork/package.json#L105",
+  "",
+  ""
+ ],
+ "library_skipped": []
+}

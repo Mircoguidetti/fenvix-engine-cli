@@ -1,0 +1,87 @@
+{
+ "workflow_file": "pre-merge.yml",
+ "workflow_path": ".github/workflows/pre-merge.yml",
+ "test_workflow_file": ".github/workflows/pre-merge.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Dead\\-letter\\ queue\\ integration",
+  "Catalogue\\ watermark\\ concurrency"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "dlq-integration",
+   "name": "Dead-letter queue integration",
+   "postgres": "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/.github/workflows/pre-merge.yml#L82 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/.github/workflows/pre-merge.yml#L112 step: npm test -- --run src/lib/dead-letter-queues.integration.test.ts --maxWorkers=2",
+     "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/package.json#L17 test: cross-env NODE_ENV=test vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --run src/lib/dead-letter-queues.integration.test.ts --maxWorkers=2",
+   "step_env": {
+    "DLQ_TEST_DATABASE_URL": "postgres://postgres:dlq-local-test@127.0.0.1:5432/fluent_dlq_test"
+   },
+   "env": {
+    "CXXFLAGS": "-std=c++20",
+    "DLQ_TEST_DATABASE_URL": "postgres://postgres:dlq-local-test@127.0.0.1:5432/fluent_dlq_test"
+   },
+   "regex": "Dead\\-letter\\ queue\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "watermark-concurrency",
+   "name": "Catalogue watermark concurrency",
+   "postgres": "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/.github/workflows/pre-merge.yml#L82 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/.github/workflows/pre-merge.yml#L155 step: npm test -- --run src/domains/catalogue-sync.watermark.concurrency.integration.test.ts --maxWorkers=1",
+     "https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/package.json#L17 test: cross-env NODE_ENV=test vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --run src/domains/catalogue-sync.watermark.concurrency.integration.test.ts --maxWorkers=1",
+   "step_env": {
+    "WATERMARK_TEST_DATABASE_URL": "postgres://postgres:watermark-local-test@127.0.0.1:5432/fluent_watermark_test"
+   },
+   "env": {
+    "CXXFLAGS": "-std=c++20",
+    "WATERMARK_TEST_DATABASE_URL": "postgres://postgres:watermark-local-test@127.0.0.1:5432/fluent_watermark_test"
+   },
+   "regex": "Catalogue\\ watermark\\ concurrency",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/eten-tech-foundation/fluent-api/ccefff57bde8a72fe16e0b3f9f312b634f970529/package.json#L17",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "unit-tests.yml",
+ "workflow_path": ".github/workflows/unit-tests.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.14\\ \\(shard\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python ${{ matrix.python-version }} (shard ${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/mlflow-oidc/mlflow-oidc-auth/3bd0501af4004325fcf22ae56ac0025a698d8bac/.github/workflows/unit-tests.yml#L109 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mlflow-oidc/mlflow-oidc-auth/3bd0501af4004325fcf22ae56ac0025a698d8bac/.github/workflows/unit-tests.yml#L139 step: pip install tox",
+     "https://raw.githubusercontent.com/mlflow-oidc/mlflow-oidc-auth/3bd0501af4004325fcf22ae56ac0025a698d8bac/tox.ini#L9 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install tox",
+   "step_env": {
+    "MLFLOW_OIDC_TEST_POSTGRES_URI": "postgresql+psycopg2://mlflow_oidc:mlflow_oidc@localhost:5432/mlflow_oidc_test",
+    "SHARD_INDEX": "${{ matrix.shard }}"
+   },
+   "env": {
+    "MLFLOW_OIDC_TEST_POSTGRES_URI": "postgresql+psycopg2://mlflow_oidc:mlflow_oidc@localhost:5432/mlflow_oidc_test",
+    "SHARD_INDEX": "${{ matrix.shard }}"
+   },
+   "regex": "Python\\ 3\\.14\\ \\(shard\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "python-version": "3.14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/mlflow-oidc/mlflow-oidc-auth/3bd0501af4004325fcf22ae56ac0025a698d8bac/tox.ini#L9",
+  "",
+  ""
+ ]
+}

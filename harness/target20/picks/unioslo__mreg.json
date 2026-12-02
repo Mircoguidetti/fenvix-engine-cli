@@ -1,0 +1,60 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test \\(ubuntu\\-latest, 3\\.14\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/unioslo/mreg/77d90f6e087c738af2776c9499846314228747ac/.github/workflows/test.yml#L21 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unioslo/mreg/77d90f6e087c738af2776c9499846314228747ac/.github/workflows/test.yml#L53 step: uv run tox -r",
+     "https://raw.githubusercontent.com/unioslo/mreg/77d90f6e087c738af2776c9499846314228747ac/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run tox -r",
+   "step_env": {
+    "MREG_DB_PASSWORD": "postgres"
+   },
+   "env": {
+    "MREG_DB_PASSWORD": "postgres"
+   },
+   "regex": "Test \\(ubuntu\\-latest, 3\\.14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "python-version": "3.14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unioslo/mreg/77d90f6e087c738af2776c9499846314228747ac/tox.ini#L42",
+  "https://raw.githubusercontent.com/unioslo/mreg/77d90f6e087c738af2776c9499846314228747ac/pyproject.toml",
+  "config without -n"
+ ]
+}

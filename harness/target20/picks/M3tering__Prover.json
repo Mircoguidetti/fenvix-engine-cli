@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ingestion"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ingestion",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/M3tering/Prover/5aa598f90ebcaf86d63586220fc2fe8f9db28885/.github/workflows/test.yml#L39 services.postgres.image postgres:16-bookworm@sha256:d81f7b51697014367236d07ec58b54153fc28f828b72bf247fe5c7487520bcb0",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/M3tering/Prover/5aa598f90ebcaf86d63586220fc2fe8f9db28885/.github/workflows/test.yml#L54 step: npm test --prefix streamr-client",
+     "https://raw.githubusercontent.com/M3tering/Prover/5aa598f90ebcaf86d63586220fc2fe8f9db28885/streamr-client/package.json#L8 test: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --prefix streamr-client",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://m3tering:validation-only@localhost:5432/m3tering"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://m3tering:validation-only@localhost:5432/m3tering"
+   },
+   "regex": "ingestion",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "images.yml",
+   ".github/workflows/images.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/M3tering/Prover/5aa598f90ebcaf86d63586220fc2fe8f9db28885/streamr-client/package.json#L8",
+  "",
+  ""
+ ]
+}

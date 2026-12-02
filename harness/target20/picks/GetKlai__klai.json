@@ -1,0 +1,82 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/graph-contract.yml",
+ "caller_job": "graph-contract",
+ "test_job_names": [
+  "graph\\-contract / graph\\-contract"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "graph-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GetKlai/klai/4b2ead19d684a6c72fe195a613377a2bf6166967/.github/workflows/graph-contract.yml#L45 services.postgres.image postgres:19.0-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GetKlai/klai/4b2ead19d684a6c72fe195a613377a2bf6166967/.github/workflows/graph-contract.yml#L140 step: uv run --frozen --extra dev pytest tests/graph_contract -q --tb=short -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen --extra dev pytest tests/graph_contract -q --tb=short -p no:cacheprovider",
+   "step_env": {
+    "GRAPH_REFRESH_BUDGET_TEST_DSN": "postgresql://klai:klai@localhost:5432/graph_contract",
+    "GRAPH_CONTRACT_FALKORDB_PORT": "6379",
+    "GRAPH_CONTRACT_REQUIRED": "1"
+   },
+   "env": {
+    "FALKORDB_IMAGE": "${{ steps.image.outputs.image }}",
+    "FALKORDB_ARGS": "${{ steps.image.outputs.args }}",
+    "DATABASE_URL": "postgresql+asyncpg://klai:klai@localhost:5432/graph_contract",
+    "KNOWLEDGE_INGEST_SECRET": "test-secret-value-123",
+    "PORTAL_INTERNAL_TOKEN": "test-portal-internal-token-456",
+    "GITEA_WEBHOOK_SECRET": "test-gitea-webhook-secret-789",
+    "GRAPH_REFRESH_BUDGET_TEST_DSN": "postgresql://klai:klai@localhost:5432/graph_contract",
+    "GRAPH_CONTRACT_FALKORDB_PORT": "6379",
+    "GRAPH_CONTRACT_REQUIRED": "1"
+   },
+   "regex": "graph\\-contract / graph\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "quality.yml",
+   ".github/workflows/knowledge-ingest.yml"
+  ],
+  [
+   "quality.yml",
+   ".github/workflows/portal-api.yml"
+  ],
+  [
+   "quality.yml",
+   ".github/workflows/scribe-api.yml"
+  ],
+  [
+   "quality.yml",
+   ".github/workflows/klai-slack.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GetKlai/klai/4b2ead19d684a6c72fe195a613377a2bf6166967/.github/workflows/graph-contract.yml#L140",
+  "https://raw.githubusercontent.com/GetKlai/klai/4b2ead19d684a6c72fe195a613377a2bf6166967/klai-knowledge-ingest/pyproject.toml",
+  "config without -n"
+ ]
+}

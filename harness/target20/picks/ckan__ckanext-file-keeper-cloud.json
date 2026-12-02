@@ -1,0 +1,67 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ckan/ckanext-file-keeper-cloud/2690f112661f0c336237e1be7fa543827190554d/.github/workflows/test.yml#L17 services.postgres.image ckan/ckan-postgres-dev:2.12",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ckan/ckanext-file-keeper-cloud/2690f112661f0c336237e1be7fa543827190554d/.github/workflows/test.yml#L83 step: pytest --ckan-ini=test.ini --cov=ckanext.file_keeper_cloud --disable-warnings ckanext/file_keeper_cloud"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --ckan-ini=test.ini --cov=ckanext.file_keeper_cloud --disable-warnings ckanext/file_keeper_cloud",
+   "step_env": {},
+   "env": {
+    "CKAN_SQLALCHEMY_URL": "postgresql://ckan_default:pass@postgres/ckan_test",
+    "CKAN_DATASTORE_WRITE_URL": "postgresql://datastore_write:pass@postgres/datastore_test",
+    "CKAN_DATASTORE_READ_URL": "postgresql://datastore_read:pass@postgres/datastore_test",
+    "CKAN_SOLR_URL": "http://solr:8983/solr/ckan",
+    "CKAN_REDIS_URL": "redis://redis:6379/1",
+    "CKAN_FILE_KEEPER_TEST_MINIO_ENDPOINT": "http://silo:9000",
+    "CKAN_FILE_KEEPER_TEST_MINIO_KEY": "minioadmin",
+    "CKAN_FILE_KEEPER_TEST_MINIO_SECRET": "minioadmin",
+    "CKAN_FILE_KEEPER_TEST_MINIO_BUCKET": "file-keeper",
+    "CKAN_FILE_KEEPER_TEST_AZURITE_ACCOUNT_URL": "http://azurite:10000/{account_name}",
+    "CKAN_FILE_KEEPER_TEST_AZURITE_ACCOUNT_NAME": "devstoreaccount1",
+    "CKAN_FILE_KEEPER_TEST_AZURITE_ACCOUNT_KEY": "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==",
+    "CKAN_FILE_KEEPER_TEST_AZURITE_CONTAINER_NAME": "file-keeper",
+    "CKAN_FILE_KEEPER_TEST_GCS_ENDPOINT": "http://host.docker.internal:4443"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ckan/ckanext-file-keeper-cloud/2690f112661f0c336237e1be7fa543827190554d/.github/workflows/test.yml#L83",
+  "https://raw.githubusercontent.com/ckan/ckanext-file-keeper-cloud/2690f112661f0c336237e1be7fa543827190554d/pyproject.toml",
+  "config without -n"
+ ]
+}

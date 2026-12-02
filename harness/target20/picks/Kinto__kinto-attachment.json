@@ -1,0 +1,54 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kinto/kinto-attachment/73be49f475c9dbb4dc4423cb9cc01562f21aefbc/.github/workflows/test.yml#L23 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kinto/kinto-attachment/73be49f475c9dbb4dc4423cb9cc01562f21aefbc/.github/workflows/test.yml#L51 step: make test",
+     "https://raw.githubusercontent.com/Kinto/kinto-attachment/73be49f475c9dbb4dc4423cb9cc01562f21aefbc/Makefile#L21 make test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "unit\\-tests \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Kinto/kinto-attachment/73be49f475c9dbb4dc4423cb9cc01562f21aefbc/Makefile#L21",
+  "",
+  ""
+ ]
+}

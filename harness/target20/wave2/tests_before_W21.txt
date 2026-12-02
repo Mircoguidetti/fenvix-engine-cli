@@ -1,0 +1,20 @@
+test_W21_library_job_does_not_count (test_wave2.LibraryJob.test_W21_library_job_does_not_count)
+protects: Amendment W2-A1: a job that tests a library/SDK/client package of the repo (working directory, paths filter, test command or job name targets it) is not the counted job; the app's backend job is picked instead, and a repo with only library jobs fails `runner` with reason "only a library job"; fails_when: langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies; fails first because: the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`); no_claim: library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library) ... FAIL
+
+======================================================================
+FAIL: test_W21_library_job_does_not_count (test_wave2.LibraryJob.test_W21_library_job_does_not_count)
+protects: Amendment W2-A1: a job that tests a library/SDK/client package of the repo (working directory, paths filter, test command or job name targets it) is not the counted job; the app's backend job is picked instead, and a repo with only library jobs fails `runner` with reason "only a library job"; fails_when: langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies; fails first because: the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`); no_claim: library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/target20/test_wave2.py", line 662, in test_W21_library_job_does_not_count
+    self.assertEqual(p["workflow_file"], "server-ci.yml")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a-python-ci.yml' != 'server-ci.yml'
+- a-python-ci.yml
++ server-ci.yml
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

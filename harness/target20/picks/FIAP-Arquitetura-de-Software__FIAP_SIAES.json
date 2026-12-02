@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ testes\\ e\\ seguran\u00e7a"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "qualidade",
+   "name": "Lint, testes e seguran\u00e7a",
+   "postgres": "https://raw.githubusercontent.com/FIAP-Arquitetura-de-Software/FIAP_SIAES/e280565abad8396d94accc7d839a7c4751e220a1/.github/workflows/ci.yml#L25 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FIAP-Arquitetura-de-Software/FIAP_SIAES/e280565abad8396d94accc7d839a7c4751e220a1/.github/workflows/ci.yml#L71 step: uv run pytest --cov --cov-report=term-missing --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --cov --cov-report=term-missing --cov-fail-under=80",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "siaes",
+    "POSTGRES_USER": "siaes",
+    "POSTGRES_PASSWORD": "senha-do-banco-de-ci",
+    "JWT_SECRET_KEY": "chave-de-teste-do-ci-sem-uso-real-0123456789",
+    "ADMIN_PASSWORD": "senha-do-admin-de-ci"
+   },
+   "regex": "Lint,\\ testes\\ e\\ seguran\u00e7a",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/FIAP-Arquitetura-de-Software/FIAP_SIAES/e280565abad8396d94accc7d839a7c4751e220a1/.github/workflows/ci.yml#L71",
+  "https://raw.githubusercontent.com/FIAP-Arquitetura-de-Software/FIAP_SIAES/e280565abad8396d94accc7d839a7c4751e220a1/pyproject.toml",
+  "config without -n"
+ ]
+}

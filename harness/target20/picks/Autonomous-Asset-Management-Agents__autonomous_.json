@@ -1,0 +1,71 @@
+{
+ "workflow_file": "oss-ci.yml",
+ "workflow_path": ".github/workflows/oss-ci.yml",
+ "test_workflow_file": ".github/workflows/oss-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-oss\\-stack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-oss-stack",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Autonomous-Asset-Management-Agents/autonomous_/fbd48357740a05d7168ef35ec68f51c2d61372c5/.github/workflows/oss-ci.yml#L203 compose step: docker compose -f docker-compose.oss.yml up (postgres image in docker-compose.oss.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Autonomous-Asset-Management-Agents/autonomous_/fbd48357740a05d7168ef35ec68f51c2d61372c5/.github/workflows/oss-ci.yml step: python -m pytest tests/unit/ -m iron_dome -v    --cov=core.kill_switch --cov=core.validation --cov=core.risk_manager    --cov=core.risk_vorpruefung --cov=core.r"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "cmd": "python -m pytest tests/unit/ -m iron_dome -v    --cov=core.kill_switch --cov=core.validation --cov=core.risk_manager    --cov=core.risk_vorpruefung --cov=core.risk_deckel --cov=core.risk_bemessung    --cov=core.risk_konto --cov=core.risk_skalierer    --cov-report=term-missing    -p no:allure_pytest_bdd    -p no:warnings",
+   "step_env": {},
+   "env": {
+    "OSS_SNAPSHOT_DIR": "/tmp/aaagents-public",
+    "POSTGRES_PASSWORD": "ci-dummy-password",
+    "REDIS_PASSWORD": "ci-dummy-redis-password",
+    "PROXY_ENGINE_SHARED_SECRET": "ci-dummy-shared-secret-32chars!!",
+    "IS_CI": "true",
+    "ALPACA_API_KEY": "ci-dummy-key",
+    "ALPACA_SECRET_KEY": "ci-dummy-secret",
+    "GEMINI_API_KEY": "ci-dummy-gemini-key",
+    "AAA_REPO_ROOT": "${{ github.workspace }}",
+    "LAEUFT": "${{ (github.repository != 'Autonomous-Asset-Management-Agents/Dev-Enviroment' && steps.filter.outputs.code_changed == 'true') || (github.repository == 'Autonomous-Asset-Management-Agents/Dev-Enviroment' && (steps.filter.outputs.oss_stack == 'true' || steps.domaenen.outputs.oss_skripte == 'true')) }}",
+    "SHARED_SECRET": "${{ env.PROXY_ENGINE_SHARED_SECRET }}"
+   },
+   "regex": "test\\-oss\\-stack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Autonomous-Asset-Management-Agents/autonomous_/fbd48357740a05d7168ef35ec68f51c2d61372c5/.github/workflows/oss-ci.yml",
+  "https://raw.githubusercontent.com/Autonomous-Asset-Management-Agents/autonomous_/fbd48357740a05d7168ef35ec68f51c2d61372c5/pyproject.toml",
+  "config without -n"
+ ]
+}

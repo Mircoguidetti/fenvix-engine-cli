@@ -1,0 +1,70 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build and Test",
+   "postgres": "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/backend.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/backend.yml#L97 step: pnpm run test:unit:coverage",
+     "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/app/backend/package.json#L79 test:unit:coverage: jest --config jest.unit.config.ts --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:unit:coverage",
+   "step_env": {
+    "NODE_ENV": "test",
+    "STELLAR_NETWORK": "testnet",
+    "SUPABASE_URL": "https://test.supabase.co",
+    "SUPABASE_ANON_KEY": "test-key"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci_test:ci_test_password@localhost:5432/quickex_test",
+    "NODE_ENV": "test",
+    "STELLAR_NETWORK": "testnet",
+    "SUPABASE_URL": "https://test.supabase.co",
+    "SUPABASE_ANON_KEY": "test-key",
+    "ENABLE_RECONCILIATION_MODULE": "true",
+    "ENABLE_NOTIFICATIONS_MODULE": "true",
+    "ENABLE_DEVELOPER_MODULE": "true"
+   },
+   "regex": "Build\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/app/backend/package.json#L79",
+  "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/app/backend/jest.unit.config.ts",
+  "config without a serial key"
+ ]
+}

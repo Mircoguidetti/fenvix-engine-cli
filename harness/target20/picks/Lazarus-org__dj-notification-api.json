@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test-release",
+ "test_job_names": [
+  "Full\\ release\\ validation / PostgreSQL\\ transactions\\ and\\ concurrency"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql",
+   "name": "PostgreSQL transactions and concurrency",
+   "postgres": "https://raw.githubusercontent.com/Lazarus-org/dj-notification-api/87dc02d07f08f3867bf04423b48a6f86a3acaf17/.github/workflows/ci.yml#L99 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lazarus-org/dj-notification-api/87dc02d07f08f3867bf04423b48a6f86a3acaf17/.github/workflows/ci.yml#L124 step: uv run --locked pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --locked pytest",
+   "step_env": {},
+   "env": {
+    "DJANGO_NOTIFICATION_TEST_DATABASE": "postgresql",
+    "PGUSER": "validation",
+    "PGPASSWORD": "validation",
+    "PGDATABASE": "notification_validation",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432"
+   },
+   "regex": "Full\\ release\\ validation / PostgreSQL\\ transactions\\ and\\ concurrency",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Lazarus-org/dj-notification-api/87dc02d07f08f3867bf04423b48a6f86a3acaf17/.github/workflows/ci.yml#L124",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "farming-labs/viby-sdk",
+ "jobs": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright browser integration",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/farming-labs/viby-sdk/3ffab61784bf1afd220ff19cd15549b25813b6a1/.github/workflows/ci.yml",
+   "regex": "Playwright\\ browser\\ integration( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

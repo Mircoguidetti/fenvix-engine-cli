@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "databases \\(mysql, 3306, root, , dtd2mysql_test\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/planarnetwork/gb-transit/677aa57331c4c7871d05b10c2f7b359125bdd2fa/.github/workflows/ci.yml#L117 services.postgres.image postgres:19",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/planarnetwork/gb-transit/677aa57331c4c7871d05b10c2f7b359125bdd2fa/.github/workflows/ci.yml#L147 step: yarn vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn vitest run --config vitest.integration.config.mts",
+   "step_env": {},
+   "env": {
+    "DATABASE_DIALECT": "${{ matrix.dialect }}",
+    "DATABASE_HOSTNAME": "127.0.0.1",
+    "DATABASE_PORT": "${{ matrix.port }}",
+    "DATABASE_USERNAME": "${{ matrix.username }}",
+    "DATABASE_PASSWORD": "${{ matrix.password }}",
+    "DATABASE_NAME": "${{ matrix.name }}"
+   },
+   "regex": "databases \\(mysql, 3306, root, , dtd2mysql_test\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "dialect": "mysql",
+     "port": 3306,
+     "username": "root",
+     "password": "",
+     "name": "dtd2mysql_test"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/planarnetwork/gb-transit/677aa57331c4c7871d05b10c2f7b359125bdd2fa/vitest.integration.config.mts#L15",
+  "https://raw.githubusercontent.com/planarnetwork/gb-transit/677aa57331c4c7871d05b10c2f7b359125bdd2fa/vitest.integration.config.mts#L15",
+  ""
+ ]
+}

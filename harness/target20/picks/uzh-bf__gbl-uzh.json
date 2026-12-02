@@ -1,0 +1,59 @@
+{
+ "workflow_file": "typescript-checks.yml",
+ "workflow_path": ".github/workflows/typescript-checks.yml",
+ "test_workflow_file": ".github/workflows/typescript-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Demo\\ game\\ database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": "Demo game database tests",
+   "postgres": "https://raw.githubusercontent.com/uzh-bf/gbl-uzh/4b0a498bd56245d6b03101f5838af7199f116d02/.github/workflows/typescript-checks.yml#L110 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uzh-bf/gbl-uzh/4b0a498bd56245d6b03101f5838af7199f116d02/.github/workflows/typescript-checks.yml step: pnpm exec vitest run    --reporter=verbose --reporter=json    --outputFile.json=\"$RUNNER_TEMP/database-tests.json\"    src/services/RegistrationService.integrati"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run    --reporter=verbose --reporter=json    --outputFile.json=\"$RUNNER_TEMP/database-tests.json\"    src/services/RegistrationService.integration.test.ts    src/services/FinishGame.integration.test.ts    src/services/PlayService.integration.test.ts",
+   "step_env": {},
+   "env": {
+    "REGISTRATION_DATABASE_TESTS": "1",
+    "FINISH_GAME_DATABASE_TESTS": "1",
+    "GAMEPLAY_DATABASE_TESTS": "1"
+   },
+   "regex": "Demo\\ game\\ database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/uzh-bf/gbl-uzh/4b0a498bd56245d6b03101f5838af7199f116d02/.github/workflows/typescript-checks.yml",
+  "https://raw.githubusercontent.com/uzh-bf/gbl-uzh/4b0a498bd56245d6b03101f5838af7199f116d02/apps/demo-game/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

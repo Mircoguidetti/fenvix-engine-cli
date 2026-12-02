@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ \\(postgres\\ .+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "integration"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test-postgres",
+   "name": "Backend tests (postgres ${{ matrix.group }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/GroundedCoreAI/nexusdesk/ce0b46e3444ab84e4489f87ea818381f773f6463/.github/workflows/ci.yml#L235 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GroundedCoreAI/nexusdesk/ce0b46e3444ab84e4489f87ea818381f773f6463/.github/workflows/ci.yml#L285 step: uv run pytest -q -m postgres --splits 2 --group ${{ matrix.group }}"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -m postgres --splits 2 --group ${{ matrix.group }}",
+   "step_env": {},
+   "env": {
+    "AGENT_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/nexusdesk_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/nexusdesk_test",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/nexusdesk_test",
+    "AGENT_ENVIRONMENT": "development"
+   },
+   "regex": "Backend\\ tests\\ \\(postgres\\ .+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/GroundedCoreAI/nexusdesk/ce0b46e3444ab84e4489f87ea818381f773f6463/.github/workflows/ci.yml#L285",
+  "",
+  ""
+ ]
+}

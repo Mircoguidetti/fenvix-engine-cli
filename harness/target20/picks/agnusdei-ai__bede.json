@@ -1,0 +1,68 @@
+{
+ "workflow_file": "db-runtime-role-postgres.yml",
+ "workflow_path": ".github/workflows/db-runtime-role-postgres.yml",
+ "test_workflow_file": ".github/workflows/db-runtime-role-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Runtime\\ role\\ on\\ real\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runtime-role",
+   "name": "Runtime role on real PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/agnusdei-ai/bede/c47ae56909ef0aba316e30f8600d2f78fda0d196/.github/workflows/db-runtime-role-postgres.yml#L55 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/agnusdei-ai/bede/c47ae56909ef0aba316e30f8600d2f78fda0d196/.github/workflows/db-runtime-role-postgres.yml#L89 step: python -m pytest -v -rs tests/test_db_runtime_role.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -v -rs tests/test_db_runtime_role.py",
+   "step_env": {},
+   "env": {
+    "BEDE_REQUIRE_PG": "1",
+    "BEDE_ROLE_PG_ADMIN_URL": "postgresql+asyncpg://postgres:sample-runtime-role-admin@127.0.0.1:5432/postgres"
+   },
+   "regex": "Runtime\\ role\\ on\\ real\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test.yml",
+   ".github/workflows/test.yml"
+  ],
+  [
+   "g1-staged-qualification.yml",
+   ".github/workflows/g1-staged-qualification.yml"
+  ],
+  [
+   "pilot-diagnostic-postgres.yml",
+   ".github/workflows/pilot-diagnostic-postgres.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/agnusdei-ai/bede/c47ae56909ef0aba316e30f8600d2f78fda0d196/.github/workflows/db-runtime-role-postgres.yml#L89",
+  "",
+  ""
+ ]
+}

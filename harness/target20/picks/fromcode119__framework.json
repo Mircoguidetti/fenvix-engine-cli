@@ -1,0 +1,69 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ .+?/6"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shard",
+   "name": "Test shard ${{ matrix.shard }}/6",
+   "postgres": "https://raw.githubusercontent.com/fromcode119/framework/c0920c5598b28f3402fe48511bcbc59924a9a2f7/.github/workflows/tests.yml#L97 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fromcode119/framework/c0920c5598b28f3402fe48511bcbc59924a9a2f7/.github/workflows/tests.yml#L194 step: npm run test:framework -- --testTimeout=30000 --shard=${{ matrix.shard }}/6",
+     "https://raw.githubusercontent.com/fromcode119/framework/c0920c5598b28f3402fe48511bcbc59924a9a2f7/package.json#L62 test:framework: npm run build:frontend-icons && vitest run --config vitest.plugins.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:framework -- --testTimeout=30000 --shard=${{ matrix.shard }}/6",
+   "step_env": {
+    "TENANT_TEST_DATABASE_URL": "postgresql://fromcode_app:app_ci_only@127.0.0.1:5432/fromcode",
+    "TENANT_TEST_OWNER_URL": "postgresql://fromcode_owner:owner_ci_only@127.0.0.1:5432/fromcode",
+    "DB_READ_TEST_DATABASE_URL": "postgresql://fromcode_owner:owner_ci_only@127.0.0.1:5432/fromcode",
+    "QUEUE_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "REDIS_TEST_URL": "redis://127.0.0.1:6379",
+    "MYSQL_TEST_URL": "mysql://root:rootpw@127.0.0.1:3306/mysql"
+   },
+   "env": {
+    "DATABASE_BOOTSTRAP_URL": "postgresql://postgres:postgres@127.0.0.1:5432/fromcode",
+    "DATABASE_URL": "postgresql://fromcode_app:app_ci_only@127.0.0.1:5432/fromcode",
+    "DATABASE_MIGRATION_URL": "postgresql://fromcode_owner:owner_ci_only@127.0.0.1:5432/fromcode",
+    "TENANT_TEST_DATABASE_URL": "postgresql://fromcode_app:app_ci_only@127.0.0.1:5432/fromcode",
+    "TENANT_TEST_OWNER_URL": "postgresql://fromcode_owner:owner_ci_only@127.0.0.1:5432/fromcode",
+    "DB_READ_TEST_DATABASE_URL": "postgresql://fromcode_owner:owner_ci_only@127.0.0.1:5432/fromcode",
+    "QUEUE_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "REDIS_TEST_URL": "redis://127.0.0.1:6379",
+    "MYSQL_TEST_URL": "mysql://root:rootpw@127.0.0.1:3306/mysql"
+   },
+   "regex": "Test\\ shard\\ .+?/6",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/fromcode119/framework/c0920c5598b28f3402fe48511bcbc59924a9a2f7/package.json#L62",
+  "",
+  ""
+ ]
+}

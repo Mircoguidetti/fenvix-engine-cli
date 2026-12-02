@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Docker\\ Compose\\ Data\\ Stack\\ \\&\\ Local\\ RPC"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "compose-stack",
+   "name": "Docker Compose Data Stack & Local RPC",
+   "postgres": "https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/.github/workflows/ci.yml#L339 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/.github/workflows/ci.yml#L360 step: npx jest tests/localRpc.integration.test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest tests/localRpc.integration.test.js",
+   "step_env": {
+    "STELLAR_LOCAL_RPC_URL": "http://127.0.0.1:8000/rpc"
+   },
+   "env": {
+    "STELLAR_LOCAL_RPC_URL": "http://127.0.0.1:8000/rpc"
+   },
+   "regex": "Docker\\ Compose\\ Data\\ Stack\\ \\&\\ Local\\ RPC",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/.github/workflows/ci.yml#L360",
+  "https://raw.githubusercontent.com/StellarDevHub/soroban-playground/0b6209c70e6e648216f5fc1e9b6ab6b68cad885a/backend/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

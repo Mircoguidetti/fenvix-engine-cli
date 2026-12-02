@@ -1,0 +1,59 @@
+{
+ "workflow_file": "django.yml",
+ "workflow_path": ".github/workflows/django.yml",
+ "test_workflow_file": ".github/workflows/django.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-ubuntu"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**",
+    "!l10n_develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-ubuntu",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TabbycatDebate/tabbycat/76524ea7c026694d4b8321de2a4f0b637d9ee920/.github/workflows/django.yml#L20 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TabbycatDebate/tabbycat/76524ea7c026694d4b8321de2a4f0b637d9ee920/.github/workflows/django.yml#L68 step: npm test",
+     "https://raw.githubusercontent.com/TabbycatDebate/tabbycat/76524ea7c026694d4b8321de2a4f0b637d9ee920/package.json#L26 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "GITHUB_CI": "True",
+    "cache-name": "cache-node-modules"
+   },
+   "regex": "build\\-ubuntu",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TabbycatDebate/tabbycat/76524ea7c026694d4b8321de2a4f0b637d9ee920/package.json#L26",
+  "",
+  ""
+ ]
+}

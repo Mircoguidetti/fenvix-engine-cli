@@ -1,0 +1,53 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/MTSWebServices/data-rentgen/9aeea08c543192946598d65e948a1507999c3a7f/.github/workflows/test.yml#L38 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.test.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MTSWebServices/data-rentgen/9aeea08c543192946598d65e948a1507999c3a7f/.github/workflows/test.yml#L56 step: make test-ci",
+     "https://raw.githubusercontent.com/MTSWebServices/data-rentgen/9aeea08c543192946598d65e948a1507999c3a7f/Makefile#L109 make test-ci"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-ci",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MTSWebServices/data-rentgen/9aeea08c543192946598d65e948a1507999c3a7f/Makefile#L109",
+  "https://raw.githubusercontent.com/MTSWebServices/data-rentgen/9aeea08c543192946598d65e948a1507999c3a7f/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PennStateCS/AFCT/1eb3bfad2cbebe6f62182fdbd7b3c0bd0fddf91d/.github/workflows/ci.yml#L195 services.postgres.image postgres:15-alpine@sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PennStateCS/AFCT/1eb3bfad2cbebe6f62182fdbd7b3c0bd0fddf91d/.github/workflows/ci.yml#L232 step: npm run test:db",
+     "https://raw.githubusercontent.com/PennStateCS/AFCT/1eb3bfad2cbebe6f62182fdbd7b3c0bd0fddf91d/package.json#L33 test:db: vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:db",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://afct_user:afct_pass@localhost:5432/afct_test"
+   },
+   "regex": "test\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PennStateCS/AFCT/1eb3bfad2cbebe6f62182fdbd7b3c0bd0fddf91d/vitest.db.config.ts#L27",
+  "https://raw.githubusercontent.com/PennStateCS/AFCT/1eb3bfad2cbebe6f62182fdbd7b3c0bd0fddf91d/vitest.db.config.ts#L27",
+  ""
+ ]
+}

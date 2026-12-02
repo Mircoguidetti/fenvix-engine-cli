@@ -1,0 +1,18 @@
+{
+ "repo": "open-formulieren/open-forms",
+ "jobs": [
+  {
+   "job_id": "e2etests",
+   "name": "End-to-end tests, ${{ matrix.browser }}",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ tests,\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

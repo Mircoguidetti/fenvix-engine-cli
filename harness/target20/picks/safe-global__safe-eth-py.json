@@ -1,0 +1,75 @@
+{
+ "workflow_file": "python.yml",
+ "workflow_path": ".github/workflows/python.yml",
+ "test_workflow_file": ".github/workflows/python.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-app\\ \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-app",
+   "name": "test-app (${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/.github/workflows/python.yml#L72 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/.github/workflows/python.yml#L96 step: uv run coverage run --source=$SOURCE_FOLDER -m pytest -W ignore::DeprecationWarning -rxXs --reruns 3 --reruns-delay 10 -m \"${{ matrix.pytest-markers }}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run coverage run --source=$SOURCE_FOLDER -m pytest -W ignore::DeprecationWarning -rxXs --reruns 3 --reruns-delay 10 -m \"${{ matrix.pytest-markers }}\"",
+   "step_env": {
+    "SOURCE_FOLDER": "safe_eth",
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "ETHEREUM_MAINNET_NODE": "${{ secrets.ETHEREUM_MAINNET_NODE }}",
+    "ETHEREUM_POLYGON_NODE": "${{ secrets.ETHEREUM_POLYGON_NODE }}",
+    "ETHEREUM_4337_BUNDLER_URL": "${{ secrets.ETHEREUM_4337_BUNDLER_URL }}",
+    "ETHERSCAN_API_KEY": "${{ secrets.ETHERSCAN_API_KEY }}",
+    "BLOCKSCOUT_API_KEY": "${{ secrets.BLOCKSCOUT_API_KEY }}",
+    "ENS_CLIENT_API_KEY": "${{ secrets.ENS_CLIENT_API_KEY }}",
+    "SAFE_TRANSACTION_SERVICE_API_KEY": "${{ secrets.SAFE_TRANSACTION_SERVICE_API_KEY }}"
+   },
+   "env": {
+    "SOURCE_FOLDER": "safe_eth",
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "ETHEREUM_MAINNET_NODE": "${{ secrets.ETHEREUM_MAINNET_NODE }}",
+    "ETHEREUM_POLYGON_NODE": "${{ secrets.ETHEREUM_POLYGON_NODE }}",
+    "ETHEREUM_4337_BUNDLER_URL": "${{ secrets.ETHEREUM_4337_BUNDLER_URL }}",
+    "ETHERSCAN_API_KEY": "${{ secrets.ETHERSCAN_API_KEY }}",
+    "BLOCKSCOUT_API_KEY": "${{ secrets.BLOCKSCOUT_API_KEY }}",
+    "ENS_CLIENT_API_KEY": "${{ secrets.ENS_CLIENT_API_KEY }}",
+    "SAFE_TRANSACTION_SERVICE_API_KEY": "${{ secrets.SAFE_TRANSACTION_SERVICE_API_KEY }}"
+   },
+   "regex": "test\\-app\\ \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "pytest-markers": "not network"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/.github/workflows/python.yml#L96",
+  "https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/pyproject.toml",
+  "config without -n"
+ ]
+}

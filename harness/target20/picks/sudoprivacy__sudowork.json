@@ -1,0 +1,59 @@
+{
+ "workflow_file": "pr-webui-checks.yml",
+ "workflow_path": ".github/workflows/pr-webui-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-webui-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "WebUI\\ Checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "webui-checks",
+   "name": "WebUI Checks",
+   "postgres": "https://raw.githubusercontent.com/sudoprivacy/sudowork/039fe8d9934d1932b98552a858b02efd52dbbdde/.github/workflows/pr-webui-checks.yml#L57 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sudoprivacy/sudowork/039fe8d9934d1932b98552a858b02efd52dbbdde/.github/workflows/pr-webui-checks.yml#L115 step: bun run test:unit",
+     "https://raw.githubusercontent.com/sudoprivacy/sudowork/039fe8d9934d1932b98552a858b02efd52dbbdde/apps/webui/package.json#L21 test:unit: vitest run tests/unit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test:unit",
+   "step_env": {},
+   "env": {
+    "npm_config_cache": "${{ runner.temp }}/npm-cache",
+    "CACHE_SHARP_PREBUILD": "${{ inputs.with-prebuild }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "E2E_NO_SERVER": "1",
+    "E2E_CHROME_PATH": "${{ steps.vault-chrome.outputs.chrome-path }}"
+   },
+   "regex": "WebUI\\ Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/sudoprivacy/sudowork/039fe8d9934d1932b98552a858b02efd52dbbdde/apps/webui/vitest.config.ts#L103",
+  "https://raw.githubusercontent.com/sudoprivacy/sudowork/039fe8d9934d1932b98552a858b02efd52dbbdde/apps/webui/vitest.config.ts#L103",
+  ""
+ ]
+}

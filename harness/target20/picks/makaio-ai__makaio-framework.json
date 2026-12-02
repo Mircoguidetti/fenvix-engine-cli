@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-reusable.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Test\\ \\(storage\\-postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test_postgres",
+   "name": "Test (storage-postgres)",
+   "postgres": "https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-reusable.yml#L411 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-reusable.yml#L473 step: yarn vitest run --project Core storage/conformance"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn vitest run --project Core storage/conformance",
+   "step_env": {
+    "MAKAIO_STORAGE_TEST_DIALECT": "postgres",
+    "MAKAIO_STORAGE_TEST_URL": "postgres://postgres:postgres@localhost:5432/makaio_storage_conformance"
+   },
+   "env": {
+    "YARN_ENABLE_HARDENED_MODE": "0",
+    "MAKAIO_STORAGE_TEST_DIALECT": "postgres",
+    "MAKAIO_STORAGE_TEST_URL": "postgres://postgres:postgres@localhost:5432/makaio_storage_conformance"
+   },
+   "regex": "ci / Test\\ \\(storage\\-postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/makaio-ai/makaio-framework/ad030b89d24e6a7ae398bc60fecddc5f96ad1405/.github/workflows/ci-reusable.yml#L473",
+  "",
+  ""
+ ]
+}

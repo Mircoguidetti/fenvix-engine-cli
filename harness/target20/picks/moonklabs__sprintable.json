@@ -1,0 +1,151 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ destructive\\-schema\\ \\(shard\\) \\(.+?\\)",
+  "Backend\\ pytest\\ shard\\ plan\\ \\(story\\ \\#4731\\)\\ \u2014\\ internal,\\ not\\ required",
+  "Backend\\ pytest\\ work\\ \\(non\\-destructive\\)\\ \u2014\\ internal,\\ not\\ required \\(.+?\\)",
+  "Support\\ Gateway\\ pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test-destructive",
+   "name": "Backend destructive-schema (shard)",
+   "postgres": "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L292 services.postgres.image pgvector/pgvector:pg15@sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L1445 step: WRAPPER_SCRIPT=\"${{ github.workspace }}/scripts/run-with-stall-detection.sh\"  STALL_TIMEOUT_MIN=\"$STALL_TIMEOUT_MIN\"  STALL_EVIDENCE_DIR=\"$stall_evidence_dir\"  "
+    ]
+   },
+   "key_env": [],
+   "cmd": "WRAPPER_SCRIPT=\"${{ github.workspace }}/scripts/run-with-stall-detection.sh\"  STALL_TIMEOUT_MIN=\"$STALL_TIMEOUT_MIN\"  STALL_EVIDENCE_DIR=\"$stall_evidence_dir\"  STALL_EVIDENCE_PGDATABASE=sprintable_test_iso  FILES_LIST_FILE=/tmp/shard_files.txt  ELAPSED_OUT_FILE=\"$elapsed_file\"  FAILED_OUT_FILE=\"$failed_out\"  UNWEIGHTED_FILES_FILE=\"$unweighted_file\"  OVERAGE_THRESHOLD_SEC=\"$overage_threshold\"  OVERAGE_MULTIPLIER=\"$overage_multiplier\"  OVERAGE_OUT_FILE=\"$overage_out\"  ALEMBIC_DATABASE_URL=postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test_iso  PARITY_TEST_DATABASE_URL=postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test_iso  DATABASE_URL=postgresql+asyncpg://sprintable:sprintable@localhost:5432/sprintable_test_iso  \"${{ github.workspace }}/scripts/run-destructive-shard-loop.sh\" uv run pytest -q || loop_exit=$?",
+   "step_env": {},
+   "env": {
+    "ALEMBIC_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "PARITY_TEST_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "DATABASE_URL": "postgresql+asyncpg://sprintable:sprintable@localhost:5432/sprintable_test",
+    "JWT_SECRET": "ci-test-secret-at-least-32-chars-long",
+    "SECRET_KEY": "ci-test-secret-at-least-32-chars-long"
+   },
+   "regex": "Backend\\ destructive\\-schema\\ \\(shard\\) \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "backend-test-shard-plan",
+   "name": "Backend pytest shard plan (story #4731) \u2014 internal, not required",
+   "postgres": "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L292 services.postgres.image pgvector/pgvector:pg15@sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L1657 step: { echo \"## Backend pytest shard plan (story #4731)\"; echo '```'; cat /tmp/shard_split.log; echo '```'; } >> \"$GITHUB_STEP_SUMMARY\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "{ echo \"## Backend pytest shard plan (story #4731)\"; echo '```'; cat /tmp/shard_split.log; echo '```'; } >> \"$GITHUB_STEP_SUMMARY\"",
+   "step_env": {},
+   "env": {
+    "ALEMBIC_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "PARITY_TEST_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "DATABASE_URL": "postgresql+asyncpg://sprintable:sprintable@localhost:5432/sprintable_test",
+    "JWT_SECRET": "ci-test-secret-at-least-32-chars-long",
+    "SECRET_KEY": "ci-test-secret-at-least-32-chars-long"
+   },
+   "regex": "Backend\\ pytest\\ shard\\ plan\\ \\(story\\ \\#4731\\)\\ \u2014\\ internal,\\ not\\ required",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-test-work",
+   "name": "Backend pytest work (non-destructive) \u2014 internal, not required",
+   "postgres": "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L292 services.postgres.image pgvector/pgvector:pg15@sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L1740 step: uv run pytest -q -m \"not destructive_schema\" --durations=20 \"${files[@]}\" 2>&1 | tee /tmp/pytest_output.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -m \"not destructive_schema\" --durations=20 \"${files[@]}\" 2>&1 | tee /tmp/pytest_output.log",
+   "step_env": {},
+   "env": {
+    "ALEMBIC_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "PARITY_TEST_DATABASE_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5432/sprintable_test",
+    "DATABASE_URL": "postgresql+asyncpg://sprintable:sprintable@localhost:5432/sprintable_test",
+    "JWT_SECRET": "ci-test-secret-at-least-32-chars-long",
+    "SECRET_KEY": "ci-test-secret-at-least-32-chars-long"
+   },
+   "regex": "Backend\\ pytest\\ work\\ \\(non\\-destructive\\)\\ \u2014\\ internal,\\ not\\ required \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "gateway-test",
+   "name": "Support Gateway pytest",
+   "postgres": "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L292 services.postgres.image pgvector/pgvector:pg15@sha256:47af0b65960b14f1c6945aa4ccae37836c632e9a6fe0eea9160936e616e5b2e9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L2007 step: uv run pytest -q --durations=20 2>&1 | tee /tmp/gateway_pytest_output.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q --durations=20 2>&1 | tee /tmp/gateway_pytest_output.log",
+   "step_env": {},
+   "env": {
+    "GATEWAY_REALDB_URL": "postgresql+psycopg2://sprintable:sprintable@localhost:5433/sprintable_gateway_test"
+   },
+   "regex": "Support\\ Gateway\\ pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L1445",
+  "",
+  ""
+ ]
+}

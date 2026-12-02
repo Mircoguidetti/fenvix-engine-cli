@@ -41,6 +41,19 @@ SHARD_AXIS = re.compile(r"^(shard|shards|shard[_-]?index|shardindex|instance|chu
                         r"ci_node_index|node_index|group|test[_-]?group|part|slice|bucket|worker|runner_index|index)$", re.I)
 KEY_ENV = re.compile(r"^(OPENAI_API_KEY|ANTHROPIC_API_KEY|AZURE_OPENAI_API_KEY|GOOGLE_API_KEY|GEMINI_API_KEY|"
                      r"MISTRAL_API_KEY|COHERE_API_KEY|GROQ_API_KEY|OPENROUTER_API_KEY|LLM_API_KEY|AI_API_KEY)$")
+# Amendment W2-A1: a path segment that names a library, SDK or client package (a bare `lib/` is app code in many
+# repos and is not read as a library)
+LIB_SEG = re.compile(r"^(sdks?|clients?|libs|librar(y|ies)|[\w.]*[-_](sdks?|clients?)|(sdks?|clients?)[-_][\w.-]*)$", re.I)
+
+
+def library_path(path):
+    """The first path segment naming a library/SDK/client package, or None."""
+    for seg in str(path).strip("./").replace("\\", "/").split("/"):
+        if seg and LIB_SEG.match(seg):
+            return seg
+    return None
+
+
 AFFECTED = re.compile(r"nx\s+affected|nx-affected|turbo[^\n]*--filter=?\S*\[|--filter=\.\.\.\[", re.I)
 
 
@@ -376,6 +389,7 @@ class Repo:
                         res["runner"] = rr
                         res["evidence"]["runner"] = trail
                         res["cmd"] = line
+                        res["library"] = self.library_of(jid, job, str(cwd), line, trail)
                         res["step_env"] = {k: str(v) for k, v in (s.get("env") or {}).items()}
             if kind == "uses" and E2E_RX.search(payload):
                 res["e2e"] = True
@@ -386,6 +400,25 @@ class Repo:
         res["key_env"] = [k for k in envs if KEY_ENV.match(str(k))]
         res["env"] = {k: str(v) for k, v in envs.items()}
         return res
+
+    def library_of(self, jid, job, cwd, line, trail):
+        """Amendment W2-A1: why this test job targets a library/SDK/client package of the repo, or None."""
+        for label in (jid, job.get("name")):
+            if label and any(LIB_SEG.match(w) for w in re.split(r"[\s/()]+", str(label)) if w):
+                return f"job `{label}` names a library/SDK/client package"
+        if library_path(cwd):
+            return f"working-directory {cwd}"
+        for tok in re.split(r"[\s;&|=]+", line):
+            tok = tok.strip("'\"")
+            if "/" in tok and not tok.startswith(("-", "$", "http")) and library_path(tok):
+                return f"test command targets {tok}"
+            if tok and library_path(tok) and re.fullmatch(r"[\w.-]+", tok) and re.search(r"\bcd\s+" + re.escape(tok), line):
+                return f"test command runs in {tok}"
+        for u in trail[1:]:
+            m = re.match(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/[0-9a-f]+/([^#\s]+)", u)
+            if m and library_path(m.group(1).rsplit("/", 1)[0]):
+                return f"runner resolved in {m.group(1)}"
+        return None
 
     def cmd_lines(self, body):
         out, cur = [], ""
@@ -483,15 +516,21 @@ class Repo:
                 if isinstance(u, str) and u.startswith("./.github/workflows/"):
                     callee = u[2:].split("@")[0]
                     callee_of.setdefault(callee, []).append((p, jid, job))
+        lib_skipped = []
         for p, (t, y) in parsed.items():
             on = on_of(y)
             jobs = y.get("jobs") or {}
             tj = []
+            wf_lib = self.workflow_library(p, y, on)
             for jid, job in jobs.items():
                 if not isinstance(job, dict) or "steps" not in job:
                     continue
                 a = self.analyze_job(jid, job, p, t)
                 if a["postgres"] and a["runner"] and not a["e2e"]:
+                    lib = wf_lib or a.get("library")
+                    if lib:
+                        lib_skipped.append(f"{p} job {jid}: {lib}")
+                        continue
                     a["regex_base"] = (jid, job)
                     tj.append(a)
             if not tj:
@@ -504,13 +543,33 @@ class Repo:
             elif set(on) & {"push", "pull_request", "pull_request_target", "merge_group"}:
                 found.append(self.entry(p, t, y, p, t, tj, None, None, default_branch))
         if not found:
+            if lib_skipped:
+                return {"none": True, "library_only": "only a library job: " + "; ".join(lib_skipped)}
             return None
         order = {"push": 0, "merge_group": 1, "pull_request": 2, "pull_request_target": 3}
         found.sort(key=lambda f: (min([order[e["event"]] for e in f["events"]] or [9]), f["workflow_file"],
                                   f["caller_job"] or ""))
         best = found[0]
         best["alternatives"] = [(f["workflow_file"], f["test_workflow_file"]) for f in found[1:]]
+        best["library_skipped"] = lib_skipped
         return best
+
+    def workflow_library(self, p, y, on):
+        """Amendment W2-A1, workflow level: file name, default working-directory or a paths filter that targets only a
+        library/SDK/client package."""
+        stem = p.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        if any(LIB_SEG.match(w) for w in re.split(r"[-_.]", stem) if w) or LIB_SEG.match(stem):
+            return f"workflow file {p.rsplit('/', 1)[-1]} names a library/SDK/client package"
+        wd = ((y.get("defaults") or {}).get("run") or {}).get("working-directory") if isinstance(y.get("defaults"), dict) else None
+        if wd and library_path(wd):
+            return f"workflow working-directory {wd}"
+        for evn in ("push", "pull_request"):
+            cfg = on.get(evn) if isinstance(on, dict) else None
+            paths = [str(x) for x in (cfg or {}).get("paths") or []] if isinstance(cfg, dict) else []
+            pos = [x for x in paths if not x.startswith("!")]
+            if pos and all(library_path(x.split("*")[0]) for x in pos):
+                return f"{evn} paths filter {pos} targets only a library/SDK/client package"
+        return None
 
     def entry(self, cp, ct, cy, p, t, tj, prefix, cjid, default_branch):
         on = on_of(cy)

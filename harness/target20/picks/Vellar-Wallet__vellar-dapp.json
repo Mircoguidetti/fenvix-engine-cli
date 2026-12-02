@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/.github/workflows/ci.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/.github/workflows/ci.yml#L76 step: pnpm test",
+     "https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/apps/extension/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://vela:vela@localhost:5433/vela",
+    "CI_REQUIRE_DB": "1"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://vela:vela@localhost:5433/vela",
+    "CI_REQUIRE_DB": "1"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/apps/extension/package.json#L12",
+  "https://raw.githubusercontent.com/Vellar-Wallet/vellar-dapp/b9f0fc73c5c4f737fe66a6ddf351b9494c59ab53/apps/extension/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

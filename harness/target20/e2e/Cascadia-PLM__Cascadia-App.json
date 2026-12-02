@@ -1,0 +1,18 @@
+{
+ "repo": "Cascadia-PLM/Cascadia-App",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Cascadia-PLM/Cascadia-App/7bb8942dfc322ab48f103c9150b4cd70e4e9c0f1/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

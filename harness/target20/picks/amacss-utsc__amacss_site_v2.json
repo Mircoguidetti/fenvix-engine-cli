@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/amacss-utsc/amacss_site_v2/b2451a7dc5fc6586baa4b0bb29c9cd326ddd4d2d/.github/workflows/ci.yml#L23 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amacss-utsc/amacss_site_v2/b2451a7dc5fc6586baa4b0bb29c9cd326ddd4d2d/.github/workflows/ci.yml#L43 step: pnpm test:security",
+     "https://raw.githubusercontent.com/amacss-utsc/amacss_site_v2/b2451a7dc5fc6586baa4b0bb29c9cd326ddd4d2d/package.json#L25 test:security: node --experimental-strip-types --test --test-isolation=none tests/security.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:security",
+   "step_env": {},
+   "env": {
+    "DATABASE_URI": "postgres://amacss:amacss@localhost:5432/amacss",
+    "PAYLOAD_SECRET": "ci-only-test-secret-never-use-in-production",
+    "S3_BUCKET": "ci-only",
+    "S3_REGION": "us-east-1",
+    "S3_ACCESS_KEY_ID": "ci-only",
+    "S3_SECRET_ACCESS_KEY": "ci-only",
+    "S3_ENDPOINT": "http://127.0.0.1:9000"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-isolation=none https://raw.githubusercontent.com/amacss-utsc/amacss_site_v2/b2451a7dc5fc6586baa4b0bb29c9cd326ddd4d2d/package.json#L25",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-rust.yml",
+ "caller_job": "ci-rust",
+ "test_job_names": [
+  "ci\\-rust / Test\\ with\\ PostgreSQL\\ 18"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test with PostgreSQL 18",
+   "postgres": "https://raw.githubusercontent.com/elitea-ng/elitea-platform/5f9f4fa61937960a7d02be2c72e7d42f5a36931a/.github/workflows/ci-rust.yml#L106 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elitea-ng/elitea-platform/5f9f4fa61937960a7d02be2c72e7d42f5a36931a/.github/workflows/ci-rust.yml#L448 step: output=\"$(node --test --test-reporter=tap ../../scripts/ci/check-worker-ignored-tests.test.mjs 2>&1)\" || status=$?"
+    ]
+   },
+   "key_env": [],
+   "cmd": "output=\"$(node --test --test-reporter=tap ../../scripts/ci/check-worker-ignored-tests.test.mjs 2>&1)\" || status=$?",
+   "step_env": {},
+   "env": {
+    "DEPS": "${{ inputs.cache-dependency-path }}",
+    "MODDIRS": "${{ steps.go.outputs.moddirs }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "ELITEA_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable",
+    "ELITEA_REQUIRE_POSTGRES_RECEIPT_TESTS": "1",
+    "ELITEA_TEST_DATABASE_GUARD": "disposable-pg18",
+    "ELITEA_REQUIRE_NATS_SECURE_TEST": "1",
+    "ELITEA_TEST_BUNDLE_TLS": "${{ runner.temp }}/elitea-python-bundle-tls",
+    "PGPASSWORD": "postgres",
+    "AGENTSTATE_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/agentstate_code_owner?sslmode=disable",
+    "ELITEA_CODE_OWNER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/agentstate_code_owner?sslmode=disable",
+    "ELITEA_TEST_WORKSPACE_POSTGRES_REQUIRED": "1",
+    "TARGET_LIST": "${{ inputs.targets }}",
+    "PUBLISH": "${{ inputs.publish }}",
+    "REGISTRY": "${{ inputs.registry }}",
+    "DIGESTS_FILE": "${{ inputs.digests-file }}",
+    "WAIT_MINUTES": "${{ inputs.wait-minutes }}",
+    "WRITE": "${{ inputs.cache-write }}",
+    "REPO": "ghcr.io/elitea-ng/ci-elitea-code-runner",
+    "RESOLVED": "${{ toJSON(steps.resolve.outputs) }}",
+    "BUILT": "{\"verification\": \"${{ steps.build-verification.outputs.digest || steps.build-verification-nocache.outputs.digest }}\",\n \"default\": \"${{ steps.build-default.outputs.digest || steps.build-default-nocache.outputs.digest }}\",\n \"rust-runtime\": \"${{ steps.build-rust-runtime.outputs.digest || steps.build-rust-runtime-nocache.outputs.digest }}\"}",
+    "ELITEA_CODE_RUNNER_TEST_IMAGE": "",
+    "NPM_CONFIG_FETCH_RETRIES": "${{ env.NPM_CONFIG_FETCH_RETRIES || '6' }}",
+    "NPM_CONFIG_FETCH_RETRY_MINTIMEOUT": "${{ env.NPM_CONFIG_FETCH_RETRY_MINTIMEOUT || '20000' }}",
+    "NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT": "${{ env.NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT || '120000' }}"
+   },
+   "regex": "ci\\-rust / Test\\ with\\ PostgreSQL\\ 18",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/elitea-ng/elitea-platform/5f9f4fa61937960a7d02be2c72e7d42f5a36931a/.github/workflows/ci-rust.yml#L448",
+  "",
+  ""
+ ]
+}

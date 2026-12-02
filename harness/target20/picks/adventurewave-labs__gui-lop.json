@@ -1,0 +1,64 @@
+{
+ "workflow_file": "contracts.yml",
+ "workflow_path": ".github/workflows/contracts.yml",
+ "test_workflow_file": ".github/workflows/contracts.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "adapter\\ contract\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract-tests",
+   "name": "adapter contract tests",
+   "postgres": "https://raw.githubusercontent.com/adventurewave-labs/gui-lop/799bc0fe0c2beacad3fe353778e9f1728ceecf4c/.github/workflows/contracts.yml#L34 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adventurewave-labs/gui-lop/799bc0fe0c2beacad3fe353778e9f1728ceecf4c/.github/workflows/contracts.yml#L87 step: npm run test:contracts",
+     "https://raw.githubusercontent.com/adventurewave-labs/gui-lop/799bc0fe0c2beacad3fe353778e9f1728ceecf4c/package.json#L14 test:contracts: jest --config jest.contracts.config.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:contracts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://contracts:contracts@localhost:5432/contracts",
+    "REDIS_URL": "redis://localhost:6379",
+    "CONTRACTS_DATABASE_URL": "postgresql://contracts:contracts@localhost:5432/contracts",
+    "CONTRACTS_REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "JWT_SECRET": "ci-test-secret-not-used-in-prod",
+    "PGPASSWORD": "contracts",
+    "SMOKE_DB": "postgresql://contracts:contracts@localhost:5432/smoke"
+   },
+   "regex": "adapter\\ contract\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/adventurewave-labs/gui-lop/799bc0fe0c2beacad3fe353778e9f1728ceecf4c/jest.contracts.config.js#L32",
+  "https://raw.githubusercontent.com/adventurewave-labs/gui-lop/799bc0fe0c2beacad3fe353778e9f1728ceecf4c/jest.contracts.config.js#L32",
+  ""
+ ]
+}

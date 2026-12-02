@@ -1,0 +1,65 @@
+{
+ "workflow_file": "indexer-analytics.yml",
+ "workflow_path": ".github/workflows/indexer-analytics.yml",
+ "test_workflow_file": ".github/workflows/indexer-analytics.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Indexer\\ Tests\\ \\(SQLite\\ \\+\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "indexer",
+   "name": "Indexer Tests (SQLite + Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/.github/workflows/indexer-analytics.yml#L97 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/.github/workflows/indexer-analytics.yml#L128 step: npm test",
+     "https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/indexer/package.json#L14 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgres://accord:accord@localhost:5432/accord_indexer_test"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgres://accord:accord@localhost:5432/accord_indexer_test"
+   },
+   "regex": "Indexer\\ Tests\\ \\(SQLite\\ \\+\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Ac0rdP/AccordProtocol/d9861e3ecb94dd7efdfc95afe1970c899bf39193/indexer/package.json#L14",
+  "",
+  ""
+ ],
+ "library_skipped": []
+}

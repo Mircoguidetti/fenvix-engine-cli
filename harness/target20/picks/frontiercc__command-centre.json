@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/frontiercc/command-centre/131ce04b0831388fcb1a90236a762e895a29a65c/.github/workflows/ci.yml#L35 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/frontiercc/command-centre/131ce04b0831388fcb1a90236a762e895a29a65c/.github/workflows/ci.yml#L59 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run",
+   "step_env": {
+    "CCC_TEST_PG_URL": "postgresql://ccc:ccc-ci@127.0.0.1:5432/postgres",
+    "DATABASE_URL": "postgresql://nobody:x@127.0.0.1:1/none"
+   },
+   "env": {
+    "CCC_TEST_PG_URL": "postgresql://ccc:ccc-ci@127.0.0.1:5432/postgres",
+    "DATABASE_URL": "postgresql://nobody:x@127.0.0.1:1/none"
+   },
+   "regex": "Test\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/frontiercc/command-centre/131ce04b0831388fcb1a90236a762e895a29a65c/.github/workflows/ci.yml#L59",
+  "https://raw.githubusercontent.com/frontiercc/command-centre/131ce04b0831388fcb1a90236a762e895a29a65c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

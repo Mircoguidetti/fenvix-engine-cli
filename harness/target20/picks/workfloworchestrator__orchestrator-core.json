@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(Python\\ 3\\.11\\ /\\ Postgres\\ 15\\ /\\ Redis\\ 7\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "${{ matrix.suite }} (Python ${{ matrix.python-version }} / Postgres ${{ matrix.postgres-version }} / Redis ${{ matrix.redis-version }})",
+   "postgres": "https://raw.githubusercontent.com/workfloworchestrator/orchestrator-core/1a986f3bc9cfeb36b6f738e8a97bf3076d792a84/.github/workflows/ci.yml#L81 services.postgres.image pgvector/pgvector:pg${{ matrix.postgres-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/workfloworchestrator/orchestrator-core/1a986f3bc9cfeb36b6f738e8a97bf3076d792a84/.github/workflows/ci.yml step: uv run pytest test/integration_tests    --cov-branch --cov=orchestrator --cov-report=xml    -n auto"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest test/integration_tests    --cov-branch --cov=orchestrator --cov-report=xml    -n auto",
+   "step_env": {},
+   "env": {
+    "DATABASE_URI": "postgresql+psycopg://nwa:nwa@postgres/orchestrator-core-test",
+    "CACHE_URI": "redis://redis",
+    "POSTGRES_HOST": "postgres",
+    "ENVIRONMENT": "TESTING"
+   },
+   "regex": "Integration\\ tests\\ \\(Python\\ 3\\.11\\ /\\ Postgres\\ 15\\ /\\ Redis\\ 7\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "Integration tests",
+     "python-version": "3.11",
+     "postgres-version": "15",
+     "redis-version": "7"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/run-celery-acceptance-tests.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/run-cli-acceptance-tests.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/run-llm-acceptance-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/workfloworchestrator/orchestrator-core/1a986f3bc9cfeb36b6f738e8a97bf3076d792a84/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

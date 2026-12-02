@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck\\ /\\ Lint\\ /\\ Test\\ /\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Typecheck / Lint / Test / Build",
+   "postgres": "https://raw.githubusercontent.com/spanlens/Spanlens/6a1d308686ede1c8683a252f825952de3d3d27e4/.github/workflows/ci.yml#L14 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spanlens/Spanlens/6a1d308686ede1c8683a252f825952de3d3d27e4/.github/workflows/ci.yml#L88 step: node --test \"scripts/__tests__/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test \"scripts/__tests__/*.test.mjs\"",
+   "step_env": {},
+   "env": {
+    "LOCAL_DB_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
+    "ENCRYPTION_KEY": "${{ secrets.CI_ENCRYPTION_KEY || 'YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=' }}",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "Typecheck\\ /\\ Lint\\ /\\ Test\\ /\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/spanlens/Spanlens/6a1d308686ede1c8683a252f825952de3d3d27e4/.github/workflows/ci.yml#L88",
+  "",
+  ""
+ ]
+}

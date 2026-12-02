@@ -1,0 +1,62 @@
+{
+ "workflow_file": "integration-tests.yml",
+ "workflow_path": ".github/workflows/integration-tests.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/satmapkit/OceanDB/fbdfa2ed8d48fdb0ecdb458aa96e25fd6831e46d/.github/workflows/integration-tests.yml#L13 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/satmapkit/OceanDB/fbdfa2ed8d48fdb0ecdb458aa96e25fd6831e46d/.github/workflows/integration-tests.yml#L45 step: pytest -m uses_database"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -m uses_database",
+   "step_env": {},
+   "env": {
+    "OCEANDB_TEST_POSTGRES_HOST": "localhost",
+    "OCEANDB_TEST_POSTGRES_PORT": "5432",
+    "OCEANDB_TEST_POSTGRES_USERNAME": "postgres",
+    "OCEANDB_TEST_POSTGRES_PASSWORD": "postgres",
+    "OCEANDB_TEST_POSTGRES_DATABASE": "ocean",
+    "OCEANDB_TEST_ALONG_TRACK_DATA_DIRECTORY": "tests/data/along_track",
+    "OCEANDB_TEST_EDDY_DATA_DIRECTORY": "tests/data/eddy",
+    "OCEANDB_TEST_COPERNICUS_USERNAME": "none",
+    "OCEANDB_TEST_COPERNICUS_PASSWORD": "none"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/satmapkit/OceanDB/fbdfa2ed8d48fdb0ecdb458aa96e25fd6831e46d/.github/workflows/integration-tests.yml#L45",
+  "https://raw.githubusercontent.com/satmapkit/OceanDB/fbdfa2ed8d48fdb0ecdb458aa96e25fd6831e46d/pyproject.toml",
+  "config without -n"
+ ]
+}

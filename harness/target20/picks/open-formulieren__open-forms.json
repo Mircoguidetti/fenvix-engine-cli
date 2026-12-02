@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ the\\ Django\\ test\\ suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Run the Django test suite",
+   "postgres": "https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/.github/workflows/ci.yml#L59 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/.github/workflows/ci.yml#L117 step: npm test -- --coverage",
+     "https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/package.json#L10 test: TZ=Europe/Amsterdam vitest --project=unit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --coverage",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "dummy",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "",
+    "DEBUG": "true",
+    "CELERY_BROKER_URL": "redis://bad-host:6379/0",
+    "CELERY_ONCE_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Run\\ the\\ Django\\ test\\ suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/package.json#L10",
+  "https://raw.githubusercontent.com/open-formulieren/open-forms/2d55fe092b848ae1bfe5109fbf8698ad993d2080/vite.config.mts",
+  "config without a serial key"
+ ]
+}

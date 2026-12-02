@@ -1,0 +1,18 @@
+{
+ "repo": "alan-turing-institute/AssurancePlatform",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E and page check",
+   "file": ".github/workflows/build.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/alan-turing-institute/AssurancePlatform/43dcdd373e9b23070e962a9b6c322f7ef5c316d9/playwright.config.ts",
+   "regex": "E2E\\ and\\ page\\ check( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

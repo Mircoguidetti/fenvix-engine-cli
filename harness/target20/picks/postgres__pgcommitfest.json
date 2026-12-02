@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Django\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Django Tests",
+   "postgres": "https://raw.githubusercontent.com/postgres/pgcommitfest/95965b766f889212495d2880e7f37db303bb7241/.github/workflows/ci.yaml#L46 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/postgres/pgcommitfest/95965b766f889212495d2880e7f37db303bb7241/.github/workflows/ci.yaml#L72 step: uv run pytest --create-db"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest --create-db",
+   "step_env": {},
+   "env": {},
+   "regex": "Django\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/postgres/pgcommitfest/95965b766f889212495d2880e7f37db303bb7241/.github/workflows/ci.yaml#L72",
+  "https://raw.githubusercontent.com/postgres/pgcommitfest/95965b766f889212495d2880e7f37db303bb7241/pyproject.toml",
+  "config without -n"
+ ]
+}

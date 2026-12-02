@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/.github/workflows/ci.yml#L169 services.postgres.image postgres:17.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/.github/workflows/ci.yml#L217 step: pnpm test:all",
+     "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/package.json#L42 test:all: pnpm test && pnpm test:unit && pnpm test:db",
+     "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/package.json#L28 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:all",
+   "step_env": {},
+   "env": {
+    "SANDBOX_BILLING_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/mogplex_test",
+    "PREVIOUS_COMMIT": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/package.json#L28",
+  "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

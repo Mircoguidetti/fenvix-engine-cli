@@ -1,0 +1,54 @@
+{
+ "repo": "Pulsefy/QiuckEx",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Pay to Receipt",
+   "file": ".github/workflows/frontend-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/frontend-e2e.yml",
+   "regex": "Pay\\ to\\ Receipt( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "visual-theme",
+   "name": "Theme regression screenshots",
+   "file": ".github/workflows/frontend-theme-regression.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/frontend-theme-regression.yml",
+   "regex": "Theme\\ regression\\ screenshots( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "maestro-tests",
+   "name": "Maestro Scan-to-Pay E2E",
+   "file": ".github/workflows/mobile-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/mobile-e2e.yml",
+   "regex": "Maestro\\ Scan\\-to\\-Pay\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-testnet",
+   "name": "E2E Testnet Contract Flows",
+   "file": ".github/workflows/soroban-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Pulsefy/QiuckEx/08db8d34062e51561d8aada7bbe2c2eed9048cb4/.github/workflows/soroban-e2e.yml",
+   "regex": "E2E\\ Testnet\\ Contract\\ Flows( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "answerLoops/answerLoops",
+ "jobs": [
+  {
+   "job_id": "test-e2e",
+   "name": "Test e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/answerLoops/answerLoops/e663d011431615d89d3f1a18065bb0e89c3be0a1/playwright.config.ts",
+   "regex": "Test\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,80 @@
+{
+ "workflow_file": "analyze-test-pr.yml",
+ "workflow_path": ".github/workflows/analyze-test-pr.yml",
+ "test_workflow_file": ".github/workflows/analyze-test-pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ .+?.*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-modules",
+   "name": "Test ${{ matrix.module }}${{ matrix.shard_count > 1 && format(' ({0}/{1})', matrix.shard_index, matrix.shard_count) || '' }}",
+   "postgres": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/.github/actions/test_backend/action.yml#L180 compose step: docker compose -f infra/docker-compose.dev.yml --env-file .env.dev up (postgres image in infra/docker-compose.build.gpu.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/.github/actions/test_backend/action.yml step: uv run pytest -m \"$PYTEST_MARKERS\" --cov=.                   --timeout=\"${PYTEST_TIMEOUT_SECONDS}\"                   \"${report_args[@]}\"                   --jun"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m \"$PYTEST_MARKERS\" --cov=.                   --timeout=\"${PYTEST_TIMEOUT_SECONDS}\"                   \"${report_args[@]}\"                   --junitxml=pytest.xml || pytest_exit_code=$?",
+   "step_env": {
+    "PYTEST_TIMEOUT_SECONDS": "${{ inputs.pytest_timeout_seconds }}",
+    "PYTEST_MARKERS": "${{ inputs.pytest_markers }}",
+    "SHARD_INDEX": "${{ inputs.shard_index }}",
+    "SHARD_COUNT": "${{ inputs.shard_count }}"
+   },
+   "env": {
+    "HUGGINGFACE_API_KEY": "${{ inputs.huggingface_api_key }}",
+    "SWISS_LLM_CLOUD_API_BASE_URL": "${{ inputs.swiss_llm_cloud_api_base_url }}",
+    "SWISS_LLM_CLOUD_API_KEY": "${{ inputs.swiss_llm_cloud_api_key }}",
+    "SWISS_LLM_CLOUD_EMBEDDING_API_BASE_URL": "${{ inputs.swiss_llm_cloud_embedding_api_base_url }}",
+    "SWISS_LLM_CLOUD_EMBEDDING_API_KEY": "${{ inputs.swiss_llm_cloud_embedding_api_key }}",
+    "SWISS_LLM_CLOUD_RERANKING_API_BASE_URL": "${{ inputs.swiss_llm_cloud_reranking_api_base_url }}",
+    "SWISS_LLM_CLOUD_RERANKING_API_KEY": "${{ inputs.swiss_llm_cloud_reranking_api_key }}",
+    "SWISS_LLM_CLOUD_WHISPER_API_BASE_URL": "${{ inputs.swiss_llm_cloud_whisper_api_base_url }}",
+    "SWISS_LLM_CLOUD_WHISPER_API_KEY": "${{ inputs.swiss_llm_cloud_whisper_api_key }}",
+    "SWISS_LLM_CLOUD_OCR_API_BASE_URL": "${{ inputs.swiss_llm_cloud_ocr_api_base_url }}",
+    "SWISS_LLM_CLOUD_OCR_API_KEY": "${{ inputs.swiss_llm_cloud_ocr_api_key }}",
+    "PYTEST_TIMEOUT_SECONDS": "${{ inputs.pytest_timeout_seconds }}",
+    "PYTEST_MARKERS": "${{ inputs.pytest_markers }}",
+    "SHARD_INDEX": "${{ inputs.shard_index }}",
+    "SHARD_COUNT": "${{ inputs.shard_count }}"
+   },
+   "regex": "Test\\ .+?.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "external-tests.yml",
+   ".github/workflows/external-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/.github/actions/test_backend/action.yml",
+  "",
+  ""
+ ]
+}

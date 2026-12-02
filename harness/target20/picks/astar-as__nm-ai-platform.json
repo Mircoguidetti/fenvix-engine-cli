@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/astar-as/nm-ai-platform/a607f780d18df78c987f9fa96a49d014ddb43141/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/astar-as/nm-ai-platform/a607f780d18df78c987f9fa96a49d014ddb43141/.github/workflows/ci.yml#L53 step: python -m pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests/ -v",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/astar-as/nm-ai-platform/a607f780d18df78c987f9fa96a49d014ddb43141/.github/workflows/ci.yml#L53",
+  "https://raw.githubusercontent.com/astar-as/nm-ai-platform/a607f780d18df78c987f9fa96a49d014ddb43141/apps/backend/pytest.ini",
+  "config without -n"
+ ]
+}

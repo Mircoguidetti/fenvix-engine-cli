@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests",
+  "Production\\ Auth\\ Smoke\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/chatvector-ai/chatvector-ai/cb77160382ad530af029d0dae47827d1592c0eb9/.github/workflows/ci.yml#L16 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chatvector-ai/chatvector-ai/cb77160382ad530af029d0dae47827d1592c0eb9/.github/workflows/ci.yml#L77 step: pytest tests/ -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -v --tb=short",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/chatvector_test",
+    "CHATVECTOR_TEST_DATABASE": "chatvector_test",
+    "APP_ENV": "test",
+    "GEN_AI_KEY": "test-key-for-ci",
+    "PYTHONPATH": "backend",
+    "REDIS_URL": "redis://localhost:6379/15"
+   },
+   "env": {
+    "DATABASE_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "CHATVECTOR_TEST_DATABASE": "chatvector_test",
+    "PYTHONPATH": "backend",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/chatvector_test",
+    "APP_ENV": "test",
+    "GEN_AI_KEY": "test-key-for-ci",
+    "REDIS_URL": "redis://localhost:6379/15"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "prod-auth-smoke",
+   "name": "Production Auth Smoke Tests",
+   "postgres": "https://raw.githubusercontent.com/chatvector-ai/chatvector-ai/cb77160382ad530af029d0dae47827d1592c0eb9/.github/workflows/ci.yml#L16 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chatvector-ai/chatvector-ai/cb77160382ad530af029d0dae47827d1592c0eb9/.github/workflows/ci.yml#L137 step: pytest tests/test_prod_auth_smoke.py -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_prod_auth_smoke.py -v --tb=short",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "APP_ENV": "production",
+    "GEN_AI_KEY": "test-key-for-ci",
+    "PYTHONPATH": "backend"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "postgres",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/postgres",
+    "APP_ENV": "production",
+    "GEN_AI_KEY": "test-key-for-ci",
+    "PYTHONPATH": "backend"
+   },
+   "regex": "Production\\ Auth\\ Smoke\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/chatvector-ai/chatvector-ai/cb77160382ad530af029d0dae47827d1592c0eb9/.github/workflows/ci.yml#L77",
+  "",
+  ""
+ ]
+}

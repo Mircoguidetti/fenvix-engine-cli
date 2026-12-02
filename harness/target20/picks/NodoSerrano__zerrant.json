@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\ grants\\ \\(authenticated\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-grants",
+   "name": "db grants (authenticated)",
+   "postgres": "https://raw.githubusercontent.com/NodoSerrano/zerrant/ed920a5ec151454e20e1d8fa7f8058274ec49eb6/.github/workflows/ci.yml#L70 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NodoSerrano/zerrant/ed920a5ec151454e20e1d8fa7f8058274ec49eb6/.github/workflows/ci.yml#L76 step: pnpm exec vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run --config vitest.db.config.ts",
+   "step_env": {},
+   "env": {},
+   "regex": "db\\ grants\\ \\(authenticated\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/NodoSerrano/zerrant/ed920a5ec151454e20e1d8fa7f8058274ec49eb6/vitest.db.config.ts#L13",
+  "https://raw.githubusercontent.com/NodoSerrano/zerrant/ed920a5ec151454e20e1d8fa7f8058274ec49eb6/vitest.db.config.ts#L13",
+  ""
+ ]
+}

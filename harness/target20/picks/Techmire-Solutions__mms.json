@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ DB\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend-db",
+   "name": "Backend DB Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Techmire-Solutions/mms/f9a245eb09221e01b9da0ef4bdb888a1ed5ec84d/.github/workflows/ci.yml#L911 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Techmire-Solutions/mms/f9a245eb09221e01b9da0ef4bdb888a1ed5ec84d/.github/workflows/ci.yml step: pnpm --filter mms-api exec vitest run --config vitest.db.config.ts src/__tests__/db-integration/enrollment src/__tests__/db-integration/registration src/__tests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter mms-api exec vitest run --config vitest.db.config.ts src/__tests__/db-integration/enrollment src/__tests__/db-integration/registration src/__tests__/db-integration/attendance src/__tests__/db-integration/examination --sequence.shuffle.files --sequence.seed=20261108",
+   "step_env": {},
+   "env": {
+    "JWT_SECRET": "e2e-test-jwt-secret-key-at-least-32-chars-long",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/mms",
+    "NODE_ENV": "test",
+    "LOG_LEVEL": "silent",
+    "INSTALL_FILTER": "${{ inputs.install-filter }}"
+   },
+   "regex": "Backend\\ DB\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Techmire-Solutions/mms/f9a245eb09221e01b9da0ef4bdb888a1ed5ec84d/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

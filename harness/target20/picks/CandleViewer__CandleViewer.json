@@ -1,0 +1,75 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/_job-integration.yml",
+ "caller_job": "integration",
+ "test_job_names": [
+  "integration / integration\\-stack"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-stack",
+   "name": "integration-stack",
+   "postgres": "https://raw.githubusercontent.com/CandleViewer/CandleViewer/a1faa8373d43b694de6c3f93ed8b765ca76038b0/.github/workflows/_job-integration.yml#L225 compose step: docker compose -f infra/compose/docker-compose.yml --profile core up (postgres image in infra/compose/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CandleViewer/CandleViewer/a1faa8373d43b694de6c3f93ed8b765ca76038b0/.github/workflows/_job-integration.yml#L210 step: uv run pytest tests/integration/pipeline -m \"not integration and not fuzz and not perf and not harness and not flaky\" --no-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/integration/pipeline -m \"not integration and not fuzz and not perf and not harness and not flaky\" --no-cov",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PASSWORD": "unused-ci",
+    "GF_SECURITY_ADMIN_PASSWORD": "ci-only-${{ github.run_id }}",
+    "MINIO_ROOT_PASSWORD": "unused-ci",
+    "CV_ALERT_PAGE_WEBHOOK_URL": "http://127.0.0.1:1/unused",
+    "CV_ALERT_TICKET_WEBHOOK_URL": "http://127.0.0.1:1/unused",
+    "CV_ALERT_DEADMAN_URL": "http://127.0.0.1:1/unused",
+    "CV_LISTENER_PROBE": "1",
+    "COMPOSE_PROFILES": "core",
+    "COMPOSE_PROJECT_NAME": "cv-chaos",
+    "CV_CHAOS_MUST_RUN": "1",
+    "CV_CHAOS_LOOPBACK_DIR": "/mnt/cv-chaos-cold",
+    "GF_SECURITY_ADMIN_USER": "admin",
+    "GRAFANA_URL": "http://127.0.0.1:3001",
+    "PROM_STUB_PORT": "9090",
+    "GRAFANA_CONTAINER": "cv-grafana"
+   },
+   "regex": "integration / integration\\-stack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr.yml",
+   ".github/workflows/_job-migrations.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CandleViewer/CandleViewer/a1faa8373d43b694de6c3f93ed8b765ca76038b0/.github/workflows/_job-integration.yml#L210",
+  "https://raw.githubusercontent.com/CandleViewer/CandleViewer/a1faa8373d43b694de6c3f93ed8b765ca76038b0/services/api/pyproject.toml",
+  "config without -n"
+ ]
+}

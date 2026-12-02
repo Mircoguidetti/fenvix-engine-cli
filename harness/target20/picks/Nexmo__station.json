@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Nexmo/station/2a85e2e43382a4702b110ebf72d9a9ad1715dff1/.github/workflows/ci.yml#L16 services.db.image postgres:11",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nexmo/station/2a85e2e43382a4702b110ebf72d9a9ad1715dff1/.github/workflows/ci.yml#L146 step: yarn test",
+     "https://raw.githubusercontent.com/Nexmo/station/2a85e2e43382a4702b110ebf72d9a9ad1715dff1/package.json#L108 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {},
+   "env": {
+    "POSTGRES_USERNAME": "postgres",
+    "DOCS_BASE_PATH": "${{ github.workspace }}/vdp",
+    "RAILS_SERVE_STATIC_FILES": "1",
+    "DISABLE_SSL": "1",
+    "RAILS_LOG_TO_STDOUT": "1",
+    "RAILS_ENV": "test",
+    "BLOG_PATH": "./spec/fixtures/_blog",
+    "OAS_PATH": "${{ github.workspace }}/vdp/_open_api/definitions",
+    "FORCE_COLOR": "True"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Nexmo/station/2a85e2e43382a4702b110ebf72d9a9ad1715dff1/package.json#L108",
+  "https://raw.githubusercontent.com/Nexmo/station/2a85e2e43382a4702b110ebf72d9a9ad1715dff1/package.json",
+  "config without a serial key"
+ ]
+}

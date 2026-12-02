@@ -1,0 +1,63 @@
+{
+ "workflow_file": "sonar.yaml",
+ "workflow_path": ".github/workflows/sonar.yaml",
+ "test_workflow_file": ".github/workflows/sonar.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "SonarCloud\\ Analysis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sonar",
+   "name": "SonarCloud Analysis",
+   "postgres": "https://raw.githubusercontent.com/batlehub/batlehub/2e061942e1bea0cc911e0bc57bbd54003b07d860/.github/workflows/sonar.yaml#L64 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/batlehub/batlehub/2e061942e1bea0cc911e0bc57bbd54003b07d860/.github/workflows/sonar.yaml#L128 step: pnpm run coverage",
+     "https://raw.githubusercontent.com/batlehub/batlehub/2e061942e1bea0cc911e0bc57bbd54003b07d860/ui/package.json#L24 coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run coverage",
+   "step_env": {
+    "CI": "true"
+   },
+   "env": {
+    "CI": "true",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "PR": "${{ github.event.pull_request.number }}"
+   },
+   "regex": "SonarCloud\\ Analysis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/batlehub/batlehub/2e061942e1bea0cc911e0bc57bbd54003b07d860/ui/package.json#L24",
+  "https://raw.githubusercontent.com/batlehub/batlehub/2e061942e1bea0cc911e0bc57bbd54003b07d860/ui/vite.config.ts",
+  "config without a serial key"
+ ]
+}

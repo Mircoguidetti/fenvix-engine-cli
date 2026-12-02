@@ -637,5 +637,52 @@ class Branches(unittest.TestCase):
         "`'*' in 2.0` TypeError; a string filter iterated by character", "branch-ignore filters")
 
 
+def wf2(name, run, cwd=None, paths=None, job="test"):
+    l = [f"name: {name}", "on:", "  push:", "    branches: [main]"]
+    if paths:
+        l += ["    paths:"] + [f"      - '{x}'" for x in paths]
+    l += ["jobs:", f"  {job}:", "    runs-on: ubuntu-latest"]
+    if cwd:
+        l += ["    defaults:", "      run:", f"        working-directory: {cwd}"]
+    l += ["    services:", "      postgres:", "        image: postgres:16", "    steps:",
+          "      - uses: actions/checkout@v4", f"      - run: {run}"]
+    return "\n".join(l) + "\n"
+
+
+class LibraryJob(unittest.TestCase):
+    """Amendment W2-A1 (coordinator, founder-approved): the job that counts tests the application itself."""
+
+    def test_W21_library_job_does_not_count(self):
+        app = wf2("app", "pytest tests")
+        # langwatch shape: an SDK workflow sorts before the app workflow and its job runs in sdks/python
+        rp = Stub({".github/workflows/a-python-ci.yml": wf2("py", "pytest", cwd="sdks/python"),
+                   ".github/workflows/b-sdk-ci.yml": wf2("sdk", "pytest"),
+                   ".github/workflows/server-ci.yml": app})
+        p = rp.pick("main")
+        self.assertEqual(p["workflow_file"], "server-ci.yml")
+        self.assertTrue(any("sdks/python" in x for x in p["library_skipped"]))
+        self.assertTrue(any("b-sdk-ci.yml names" in x for x in p["library_skipped"]))
+        # paths filter on a client package; test command targets an sdk dir; job id names the client
+        for files in ({".github/workflows/a.yml": wf2("a", "npx jest", paths=["packages/js-client/**"])},
+                      {".github/workflows/a.yml": wf2("a", "pytest sdk/tests")},
+                      {".github/workflows/a.yml": wf2("a", "npx jest", job="client-sdk-tests")}):
+            p = Stub(files).pick("main")
+            self.assertTrue(p.get("none"), files)
+            self.assertIn("only a library job", p.get("library_only", ""))
+        # the app's own server package in a monorepo still counts
+        p = Stub({".github/workflows/a.yml": wf2("a", "npx vitest", cwd="packages/server")}).pick("main")
+        self.assertEqual(p["workflow_file"], "a.yml")
+        self.assertEqual(p.get("library_skipped"), [])
+        self.assertEqual(P.pick_fail_reason({"none": True, "library_only": "only a library job: x"}),
+                         "only a library job: x")
+    test_W21_library_job_does_not_count.__doc__ = card(
+        "Amendment W2-A1: a job that tests a library/SDK/client package of the repo (working directory, paths filter, "
+        "test command or job name targets it) is not the counted job; the app's backend job is picked instead, and a "
+        "repo with only library jobs fails `runner` with reason \"only a library job\"",
+        "langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies",
+        "the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`)",
+        "library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library)")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

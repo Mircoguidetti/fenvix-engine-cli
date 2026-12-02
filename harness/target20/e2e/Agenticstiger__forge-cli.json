@@ -1,0 +1,55 @@
+{
+ "repo": "Agenticstiger/forge-cli",
+ "jobs": [
+  {
+   "job_id": "duckdb-integration",
+   "name": "DuckDB end-to-end (${{ matrix.os }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/ci.yml",
+   "regex": "DuckDB\\ end\\-to\\-end\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "dbt-v2-canary",
+   "name": "dbt v2 end-to-end (dbt-oss)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/ci.yml",
+   "regex": "dbt\\ v2\\ end\\-to\\-end\\ \\(dbt\\-oss\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "mcp-output-port-postgres-e2e",
+   "name": "MCP output-port Postgres e2e (Docker)",
+   "file": ".github/workflows/integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/integration.yml",
+   "regex": "MCP\\ output\\-port\\ Postgres\\ e2e\\ \\(Docker\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mcp-output-port-snowflake-e2e",
+   "name": "MCP output-port Snowflake e2e",
+   "file": ".github/workflows/integration.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Agenticstiger/forge-cli/a54c89e0ad4f3eb07af0662088533779d1ee00fb/.github/workflows/integration.yml",
+   "regex": "MCP\\ output\\-port\\ Snowflake\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

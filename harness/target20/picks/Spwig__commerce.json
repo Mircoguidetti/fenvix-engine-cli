@@ -1,0 +1,69 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Spwig/commerce/29328921a49b6b9060e3731295c039344c76f728/.github/workflows/test.yml#L53 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Spwig/commerce/29328921a49b6b9060e3731295c039344c76f728/.github/workflows/test.yml#L129 step: pytest -n 6 tests/community_edition/ tests/integration/test_sandbox.py -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -n 6 tests/community_edition/ tests/integration/test_sandbox.py -v",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "core.settings",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "spwig_test",
+    "DB_USER": "spwig",
+    "DB_PASSWORD": "spwig",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SPWIG_SECRET_KEY": "ci-test-secret-key-not-for-production",
+    "EMAIL_ENCRYPTION_KEY": "wFUuMXZIwn5s2SAAi1hd4b9Jl0cAzyHl8Z7_fNZKeHk=",
+    "SPWIG_TELEMETRY": "0"
+   },
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 6 https://raw.githubusercontent.com/Spwig/commerce/29328921a49b6b9060e3731295c039344c76f728/.github/workflows/test.yml#L129",
+  "",
+  ""
+ ]
+}

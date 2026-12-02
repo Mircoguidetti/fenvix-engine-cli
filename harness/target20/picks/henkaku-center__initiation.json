@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ tests\\ \\(local\\ supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration tests (local supabase)",
+   "postgres": "https://raw.githubusercontent.com/henkaku-center/initiation/6ba25f04159fafbeb90b9bdd7a1a38f4b7e8e81a/.github/workflows/ci.yml#L90 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/henkaku-center/initiation/6ba25f04159fafbeb90b9bdd7a1a38f4b7e8e81a/.github/workflows/ci.yml#L107 step: pnpm exec vitest run tests/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run tests/integration",
+   "step_env": {},
+   "env": {},
+   "regex": "integration\\ tests\\ \\(local\\ supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/henkaku-center/initiation/6ba25f04159fafbeb90b9bdd7a1a38f4b7e8e81a/vitest.config.ts#L22",
+  "https://raw.githubusercontent.com/henkaku-center/initiation/6ba25f04159fafbeb90b9bdd7a1a38f4b7e8e81a/vitest.config.ts#L22",
+  ""
+ ]
+}

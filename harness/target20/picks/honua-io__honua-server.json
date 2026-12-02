@@ -1,0 +1,106 @@
+{
+ "workflow_file": "mcp-certification-focused.yml",
+ "workflow_path": ".github/workflows/mcp-certification-focused.yml",
+ "test_workflow_file": ".github/workflows/mcp-certification-focused.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Public\\ Inspector\\ UI\\ cancellation\\ controls",
+  "Installed\\ SDK\\ cancellation\\ harness\\ controls"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "trunk"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "inspector-browser-controls",
+   "name": "Public Inspector UI cancellation controls",
+   "postgres": "https://raw.githubusercontent.com/honua-io/honua-server/8841d50a92bceb7012e4aa12f9889b0e1d672e93/.github/workflows/mcp-certification-focused.yml#L41 services.postgres.image mirror.gcr.io/postgis/postgis:16-3.4@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/honua-io/honua-server/8841d50a92bceb7012e4aa12f9889b0e1d672e93/.github/workflows/mcp-certification-focused.yml#L84 step: node --test tests/mcp-certification/inspector-browser-wire.test.mjs | tee artifacts/inspector-browser-controls/wire.tap"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/mcp-certification/inspector-browser-wire.test.mjs | tee artifacts/inspector-browser-controls/wire.tap",
+   "step_env": {
+    "EXPECTED_SERVER_SOURCE": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "HONUA_MCP_OBSERVER_PGHOST": "127.0.0.1",
+    "HONUA_MCP_OBSERVER_PGPORT": "5432",
+    "HONUA_MCP_OBSERVER_PGUSER": "honua",
+    "HONUA_MCP_OBSERVER_PGPASSWORD": "honua",
+    "HONUA_MCP_OBSERVER_PGSERVER_APP_NAME": "honua-inspector-control"
+   },
+   "env": {
+    "EXPECTED_SERVER_SOURCE": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "HONUA_MCP_OBSERVER_PGHOST": "127.0.0.1",
+    "HONUA_MCP_OBSERVER_PGPORT": "5432",
+    "HONUA_MCP_OBSERVER_PGUSER": "honua",
+    "HONUA_MCP_OBSERVER_PGPASSWORD": "honua",
+    "HONUA_MCP_OBSERVER_PGSERVER_APP_NAME": "honua-inspector-control"
+   },
+   "regex": "Public\\ Inspector\\ UI\\ cancellation\\ controls",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "request-cancellation-controls",
+   "name": "Installed SDK cancellation harness controls",
+   "postgres": "https://raw.githubusercontent.com/honua-io/honua-server/8841d50a92bceb7012e4aa12f9889b0e1d672e93/.github/workflows/mcp-certification-focused.yml#L41 services.postgres.image mirror.gcr.io/postgis/postgis:16-3.4@sha256:44126d872ac91993766c341e369c539e8196614321765d36a6f1bab0419a5fa5",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/honua-io/honua-server/8841d50a92bceb7012e4aa12f9889b0e1d672e93/.github/workflows/mcp-certification-focused.yml#L161 step: node --test tests/mcp-certification/inspector-addressability.test.mjs | tee artifacts/mcp-cancellation-controls/inspector-addressability.tap"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test tests/mcp-certification/inspector-addressability.test.mjs | tee artifacts/mcp-cancellation-controls/inspector-addressability.tap",
+   "step_env": {
+    "EXPECTED_SERVER_SOURCE": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "HONUA_MCP_OBSERVER_PGHOST": "127.0.0.1",
+    "HONUA_MCP_OBSERVER_PGPORT": "5432",
+    "HONUA_MCP_OBSERVER_PGUSER": "honua",
+    "HONUA_MCP_OBSERVER_PGPASSWORD": "honua",
+    "HONUA_MCP_OBSERVER_PGSERVER_APP_NAME": "honua-observer-control"
+   },
+   "env": {
+    "EXPECTED_SERVER_SOURCE": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "HONUA_MCP_OBSERVER_PGHOST": "127.0.0.1",
+    "HONUA_MCP_OBSERVER_PGPORT": "5432",
+    "HONUA_MCP_OBSERVER_PGUSER": "honua",
+    "HONUA_MCP_OBSERVER_PGPASSWORD": "honua",
+    "HONUA_MCP_OBSERVER_PGSERVER_APP_NAME": "honua-observer-control"
+   },
+   "regex": "Installed\\ SDK\\ cancellation\\ harness\\ controls",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/honua-io/honua-server/8841d50a92bceb7012e4aa12f9889b0e1d672e93/.github/workflows/mcp-certification-focused.yml#L84",
+  "",
+  ""
+ ]
+}

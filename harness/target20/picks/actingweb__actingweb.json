@@ -1,0 +1,83 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Python\\ 3\\.11,\\ dynamodb\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (Python ${{ matrix.python-version }}, ${{ matrix.backend }})",
+   "postgres": "https://raw.githubusercontent.com/actingweb/actingweb/bc78c9d5d84a70d7886d06dbc1999c73432e4ef8/.github/workflows/tests.yml#L177 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/actingweb/actingweb/bc78c9d5d84a70d7886d06dbc1999c73432e4ef8/.github/workflows/tests.yml#L263 step: poetry run pytest tests/ --collect-only -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest tests/ --collect-only -q",
+   "step_env": {
+    "DATABASE_BACKEND": "${{ matrix.backend }}",
+    "PYTEST_WATCHDOG_SECONDS": "1500",
+    "AWS_ACCESS_KEY_ID": "test",
+    "AWS_SECRET_ACCESS_KEY": "test",
+    "AWS_DB_HOST": "http://localhost:8000",
+    "AWS_DB_PREFIX": "test",
+    "PG_DB_HOST": "localhost",
+    "PG_DB_PORT": "5432",
+    "PG_DB_NAME": "actingweb_test",
+    "PG_DB_USER": "actingweb",
+    "PG_DB_PASSWORD": "testpassword",
+    "ACTINGWEB_PG_DELETE_DIAGNOSTICS": "1"
+   },
+   "env": {
+    "COVERAGE": "${{ matrix.python-version == '3.14' }}",
+    "PG_DB_HOST": "localhost",
+    "PG_DB_PORT": "5432",
+    "PG_DB_NAME": "actingweb_test",
+    "PG_DB_USER": "actingweb",
+    "PG_DB_PASSWORD": "testpassword",
+    "DATABASE_BACKEND": "${{ matrix.backend }}",
+    "PYTEST_WATCHDOG_SECONDS": "540",
+    "AWS_ACCESS_KEY_ID": "test",
+    "AWS_SECRET_ACCESS_KEY": "test",
+    "AWS_DB_HOST": "http://localhost:8000",
+    "AWS_DB_PREFIX": "test",
+    "ACTINGWEB_PG_DELETE_DIAGNOSTICS": "1"
+   },
+   "regex": "Tests\\ \\(Python\\ 3\\.11,\\ dynamodb\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "backend": "dynamodb",
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/actingweb/actingweb/bc78c9d5d84a70d7886d06dbc1999c73432e4ef8/.github/workflows/tests.yml#L263",
+  "https://raw.githubusercontent.com/actingweb/actingweb/bc78c9d5d84a70d7886d06dbc1999c73432e4ef8/pyproject.toml",
+  "config without -n"
+ ]
+}

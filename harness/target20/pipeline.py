@@ -431,6 +431,15 @@ def cmd_pick():
         print(r, "->", p.get("workflow_file"), p.get("test_workflow_file"), p.get("runner"), p.get("error", ""))
 
 
+def pick_fail_reason(p):
+    """Why a `none`/`error` pick fails; Amendment W2-A1: a repo whose only Postgres test jobs test a library, SDK or
+    client package fails `runner` with "only a library job"."""
+    if p.get("library_only"):
+        return p["library_only"]
+    return ("Duration rule 1/3: no test job that starts Postgres and runs pytest/jest/vitest/node:test (not e2e)"
+            + (f" ({p.get('error')})" if p.get("error") else ""))
+
+
 def node_test_pick(p):
     """Amendment N1 item 5: a pick is kept on re-pick only if a test job runs node:test or its runner evidence has a
     `node --run` hop."""
@@ -710,9 +719,8 @@ def evaluate():
             rows.append(row)
             continue
         if p.get("none") or p.get("error"):
-            row.update(category="", postgres="fail", runner="fail", decision="fail",
-                       reason="Duration rule 1/3: no test job that starts Postgres and runs pytest/jest/vitest/node:test (not e2e)"
-                       + (f" ({p.get('error')})" if p.get("error") else ""))
+            row.update(category="", postgres="pass" if p.get("library_only") else "fail", runner="fail", decision="fail",
+                       reason=pick_fail_reason(p))
             rows.append(row)
             continue
         j0 = p["jobs"][0]

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ingestion\\-lease\\-lifecycle\\-postgres \\(15\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ingestion-lease-lifecycle-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/watch-duty/radio-transcription/cc8b2875d1b3da220e74af485295f39f9b5ee97c/.github/workflows/ci.yml#L498 services.postgres.image postgres:${{ matrix.postgres-version }}-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/watch-duty/radio-transcription/cc8b2875d1b3da220e74af485295f39f9b5ee97c/.github/workflows/ci.yml step: uv run python -m pytest integration_tests/storage/test_ingestion_lease_store_integration.py integration_tests/storage/test_feed_grant_heartbeat_integration.py -"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run python -m pytest integration_tests/storage/test_ingestion_lease_store_integration.py integration_tests/storage/test_feed_grant_heartbeat_integration.py -q -n 0",
+   "step_env": {
+    "INGESTION_LEASE_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "INGESTION_LEASE_EXTERNAL_POSTGRES_REQUIRED": "1",
+    "INGESTION_FEED_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "INGESTION_FEED_EXTERNAL_POSTGRES_REQUIRED": "1",
+    "EXPECTED_POSTGRES_MAJOR": "${{ matrix.postgres-version }}"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "postgres",
+    "INGESTION_LEASE_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "INGESTION_LEASE_EXTERNAL_POSTGRES_REQUIRED": "1",
+    "INGESTION_FEED_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "INGESTION_FEED_EXTERNAL_POSTGRES_REQUIRED": "1",
+    "EXPECTED_POSTGRES_MAJOR": "${{ matrix.postgres-version }}"
+   },
+   "regex": "ingestion\\-lease\\-lifecycle\\-postgres \\(15\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-version": "15"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/watch-duty/radio-transcription/cc8b2875d1b3da220e74af485295f39f9b5ee97c/pyproject.toml#L376",
+  "https://raw.githubusercontent.com/watch-duty/radio-transcription/cc8b2875d1b3da220e74af485295f39f9b5ee97c/pyproject.toml#L376",
+  ""
+ ]
+}

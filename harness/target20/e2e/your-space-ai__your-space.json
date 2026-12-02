@@ -1,0 +1,43 @@
+{
+ "repo": "your-space-ai/your-space",
+ "jobs": [
+  {
+   "job_id": "setups",
+   "name": "setups",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/.github/workflows/ci.yml",
+   "regex": "setups( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "browser",
+   "name": "Chromium owner and agent journeys",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/.github/workflows/ci.yml",
+   "regex": "Chromium\\ owner\\ and\\ agent\\ journeys( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "journeys",
+   "name": "${{ matrix.name || 'Journeys' }}",
+   "file": ".github/workflows/browser.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.runner }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/.github/workflows/browser.yml",
+   "regex": ".*?( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

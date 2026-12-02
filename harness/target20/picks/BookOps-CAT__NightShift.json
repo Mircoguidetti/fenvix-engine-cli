@@ -1,0 +1,56 @@
+{
+ "workflow_file": "tests.yaml",
+ "workflow_path": ".github/workflows/tests.yaml",
+ "test_workflow_file": ".github/workflows/tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/BookOps-CAT/NightShift/2be522d370a11dda0eb80a7d570f93648a7eb736/.github/workflows/tests.yaml#L14 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BookOps-CAT/NightShift/2be522d370a11dda0eb80a7d570f93648a7eb736/.github/workflows/tests.yaml#L38 step: uv run --frozen pytest -m \"not firewalled and not local\" --cov=nightshift/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen pytest -m \"not firewalled and not local\" --cov=nightshift/",
+   "step_env": {},
+   "env": {},
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BookOps-CAT/NightShift/2be522d370a11dda0eb80a7d570f93648a7eb736/.github/workflows/tests.yaml#L38",
+  "https://raw.githubusercontent.com/BookOps-CAT/NightShift/2be522d370a11dda0eb80a7d570f93648a7eb736/pyproject.toml",
+  "config without -n"
+ ]
+}

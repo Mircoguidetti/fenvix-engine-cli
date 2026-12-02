@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL integration",
+   "postgres": "https://raw.githubusercontent.com/farming-labs/viby-sdk/3ffab61784bf1afd220ff19cd15549b25813b6a1/.github/workflows/ci.yml#L118 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/farming-labs/viby-sdk/3ffab61784bf1afd220ff19cd15549b25813b6a1/.github/workflows/ci.yml#L140 step: npm run test:integration",
+     "https://raw.githubusercontent.com/farming-labs/viby-sdk/3ffab61784bf1afd220ff19cd15549b25813b6a1/package.json#L219 test:integration: node --import tsx --test test/postgres.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/viby_test",
+    "SCHEMA_UPGRADE_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/viby_test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/farming-labs/viby-sdk/3ffab61784bf1afd220ff19cd15549b25813b6a1/package.json#L219",
+  "",
+  ""
+ ]
+}

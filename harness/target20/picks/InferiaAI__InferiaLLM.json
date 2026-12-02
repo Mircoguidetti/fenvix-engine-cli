@@ -1,0 +1,65 @@
+{
+ "workflow_file": "docker-publish.yml",
+ "workflow_path": ".github/workflows/docker-publish.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InferiaAI/InferiaLLM/2f04b5801a49dd88e1d2488cadadf46b1040a7ab/.github/workflows/test.yml#L38 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InferiaAI/InferiaLLM/2f04b5801a49dd88e1d2488cadadf46b1040a7ab/.github/workflows/test.yml step: pytest src/tests    --junitxml=junit/test-results.xml    --cov=src    --cov-report=xml    --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest src/tests    --junitxml=junit/test-results.xml    --cov=src    --cov-report=xml    --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://inferia:inferia@localhost:5432/inferia_test",
+    "INFERIA_TEST_DATABASE_URL": "postgresql://inferia:inferia@localhost:5432/inferia_test",
+    "POSTGRES_DSN": "postgresql://inferia:inferia@localhost:5432/inferia_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "inferia",
+    "POSTGRES_PASSWORD": "inferia",
+    "POSTGRES_DB": "inferia_test"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pypi-publish.yml",
+   ".github/workflows/test.yml"
+  ],
+  [
+   "ghcr-publish.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InferiaAI/InferiaLLM/2f04b5801a49dd88e1d2488cadadf46b1040a7ab/.github/workflows/test.yml",
+  "https://raw.githubusercontent.com/InferiaAI/InferiaLLM/2f04b5801a49dd88e1d2488cadadf46b1040a7ab/pyproject.toml",
+  "config without -n"
+ ]
+}

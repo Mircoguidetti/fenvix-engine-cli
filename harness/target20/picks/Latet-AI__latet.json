@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Latet-AI/latet/e46c5fc4335e53a096d7adefcc6f5157c2504722/.github/workflows/ci.yml#L113 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Latet-AI/latet/e46c5fc4335e53a096d7adefcc6f5157c2504722/.github/workflows/ci.yml#L143 step: uv run pytest -q -m server"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -m server",
+   "step_env": {
+    "LATET_TEST_DATABASE_URL": "postgresql://latet:latet-tests-only@127.0.0.1:55432/latet",
+    "LATET_TEST_VALKEY_URL": "redis://:latet-tests-only@127.0.0.1:56379/0",
+    "LATET_TEST_REQUIRE_SERVICES": "1",
+    "HYPOTHESIS_PROFILE": "ci"
+   },
+   "env": {
+    "LATET_TEST_DATABASE_URL": "postgresql://latet:latet-tests-only@127.0.0.1:55432/latet",
+    "LATET_TEST_VALKEY_URL": "redis://:latet-tests-only@127.0.0.1:56379/0",
+    "LATET_TEST_REQUIRE_SERVICES": "1",
+    "HYPOTHESIS_PROFILE": "ci"
+   },
+   "regex": "server \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Latet-AI/latet/e46c5fc4335e53a096d7adefcc6f5157c2504722/.github/workflows/ci.yml#L143",
+  "https://raw.githubusercontent.com/Latet-AI/latet/e46c5fc4335e53a096d7adefcc6f5157c2504722/pyproject.toml",
+  "config without -n"
+ ]
+}

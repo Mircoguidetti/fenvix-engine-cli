@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci-v2.yml",
+ "workflow_path": ".github/workflows/ci-v2.yml",
+ "test_workflow_file": ".github/workflows/ci-v2.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint,\\ Test\\ \\&\\ Validate\\ Migrations \\(20\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "v2"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build, Lint, Test & Validate Migrations",
+   "postgres": "https://raw.githubusercontent.com/Nexacore-Org/NexaFx-backend/3cf4cd1188259791e3b7873dcec4c3042c833078/.github/workflows/ci-v2.yml#L28 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nexacore-Org/NexaFx-backend/3cf4cd1188259791e3b7873dcec4c3042c833078/.github/workflows/ci-v2.yml#L107 step: npm run test -- --forceExit",
+     "https://raw.githubusercontent.com/Nexacore-Org/NexaFx-backend/3cf4cd1188259791e3b7873dcec4c3042c833078/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test -- --forceExit",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "${{ secrets.DATABASE_URL || 'postgresql://postgres:password@localhost:5432/nexafx_test' }}",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET || 'test_jwt_secret_must_be_32_chars_long' }}",
+    "OTP_SECRET": "dummy_otp_secret_32_chars_long_123",
+    "REFRESH_TOKEN_SECRET": "dummy_refresh_token_secret_32_chars",
+    "STELLAR_NETWORK": "TESTNET",
+    "STELLAR_HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "STELLAR_BASE_FEE": "100",
+    "STELLAR_HOT_WALLET_SECRET": "SC_DUMMY_SECRET",
+    "WALLET_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "MAILGUN_API_KEY": "dummy_mailgun_key",
+    "MAILGUN_DOMAIN": "test.nexafx.com",
+    "MAILGUN_FROM_EMAIL": "test@nexafx.com",
+    "FRONTEND_URL": "http://localhost:3001"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "${{ secrets.DATABASE_URL || 'postgresql://postgres:password@localhost:5432/nexafx_test' }}",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET || 'test_jwt_secret_must_be_32_chars_long' }}",
+    "OTP_SECRET": "dummy_otp_secret_32_chars_long_123",
+    "REFRESH_TOKEN_SECRET": "dummy_refresh_token_secret_32_chars",
+    "STELLAR_NETWORK": "TESTNET",
+    "STELLAR_HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "STELLAR_BASE_FEE": "100",
+    "STELLAR_HOT_WALLET_SECRET": "SC_DUMMY_SECRET",
+    "WALLET_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "MAILGUN_API_KEY": "dummy_mailgun_key",
+    "MAILGUN_DOMAIN": "test.nexafx.com",
+    "MAILGUN_FROM_EMAIL": "test@nexafx.com",
+    "FRONTEND_URL": "http://localhost:3001"
+   },
+   "regex": "Build,\\ Lint,\\ Test\\ \\&\\ Validate\\ Migrations \\(20\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "20.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Nexacore-Org/NexaFx-backend/3cf4cd1188259791e3b7873dcec4c3042c833078/package.json#L17",
+  "https://raw.githubusercontent.com/Nexacore-Org/NexaFx-backend/3cf4cd1188259791e3b7873dcec4c3042c833078/jest.config.ts",
+  "config without a serial key"
+ ]
+}

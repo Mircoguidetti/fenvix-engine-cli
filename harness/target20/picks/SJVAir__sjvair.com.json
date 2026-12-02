@@ -1,0 +1,52 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SJVAir/sjvair.com/c13656b6540eb607341fe3d2253a3bfb02966869/.github/workflows/test.yml#L52 compose step: docker compose --profile test run (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SJVAir/sjvair.com/c13656b6540eb607341fe3d2253a3bfb02966869/.github/workflows/test.yml#L52 step: docker compose --profile test run --rm test pytest -n 4 --dist loadscope --reuse-db --durations=25 -o faulthandler_timeout=180"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose --profile test run --rm test pytest -n 4 --dist loadscope --reuse-db --durations=25 -o faulthandler_timeout=180",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/SJVAir/sjvair.com/c13656b6540eb607341fe3d2253a3bfb02966869/.github/workflows/test.yml#L52",
+  "",
+  ""
+ ]
+}

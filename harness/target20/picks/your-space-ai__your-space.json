@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check\\ \\(x64\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "check (${{ matrix.arch }})",
+   "postgres": "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/.github/workflows/ci.yml#L168 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/.github/workflows/ci.yml#L192 step: npm test",
+     "https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/package.json#L19 test: node --test shared/appearance/theme.test.mjs npm/bin.test.mjs && npm test --workspace server && npm test --workspace runtime && npm test --workspace cli && npm "
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://yourspace:yourspace@localhost:5432/yourspace",
+    "ARCH": "${{ matrix.arch }}"
+   },
+   "regex": "check\\ \\(x64\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "runner": "ubuntu-24.04",
+     "arch": "x64"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/your-space-ai/your-space/5d7a1f3056e8e4b2aa3ebd6fb73a60757c833967/package.json#L19",
+  "",
+  ""
+ ]
+}

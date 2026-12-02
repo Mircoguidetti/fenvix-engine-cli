@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Publication\\ commands\\ on\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-publication-postgres",
+   "name": "Publication commands on Postgres",
+   "postgres": "https://raw.githubusercontent.com/madfam-org/tezca/79aa47e92bb923ed97abf111350d3bea69a4e447/.github/workflows/ci.yml#L164 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/madfam-org/tezca/79aa47e92bb923ed97abf111350d3bea69a4e447/.github/workflows/ci.yml step: poetry run pytest    tests/api/test_labor_field_limits.py    tests/api/test_labor_rules.py    tests/api/test_labor_articles.py    tests/api/test_labor_seed_hcm."
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest    tests/api/test_labor_field_limits.py    tests/api/test_labor_rules.py    tests/api/test_labor_articles.py    tests/api/test_labor_seed_hcm.py    tests/api/test_labor_fundamentos_t1f.py    tests/api/test_labor_t1g.py    -v --no-cov",
+   "step_env": {
+    "PYTHONPATH": "apps:.",
+    "DJANGO_SETTINGS_MODULE": "apps.indigo.settings",
+    "DB_ENGINE": "django.db.backends.postgresql",
+    "DB_NAME": "leyes_mx",
+    "DB_USER": "leyes_mx",
+    "DB_PASSWORD": "leyes_mx",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432"
+   },
+   "env": {
+    "PYTHONPATH": "apps:.",
+    "DJANGO_SETTINGS_MODULE": "apps.indigo.settings",
+    "DB_ENGINE": "django.db.backends.postgresql",
+    "DB_NAME": "leyes_mx",
+    "DB_USER": "leyes_mx",
+    "DB_PASSWORD": "leyes_mx",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432"
+   },
+   "regex": "Publication\\ commands\\ on\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/madfam-org/tezca/79aa47e92bb923ed97abf111350d3bea69a4e447/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/madfam-org/tezca/79aa47e92bb923ed97abf111350d3bea69a4e447/pytest.ini",
+  "config without -n"
+ ]
+}

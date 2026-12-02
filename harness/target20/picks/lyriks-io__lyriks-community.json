@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lyriks-io/lyriks-community/6b0727e95f2158a7cdfc99982cd6136ec439fea2/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lyriks-io/lyriks-community/6b0727e95f2158a7cdfc99982cd6136ec439fea2/.github/workflows/ci.yml#L43 step: pnpm test",
+     "https://raw.githubusercontent.com/lyriks-io/lyriks-community/6b0727e95f2158a7cdfc99982cd6136ec439fea2/package.json#L23 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "LYRIKS_PG_URL": "postgres://lyriks:lyriks_test@127.0.0.1:5432/lyriks_platform"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-image.yml",
+   ".github/workflows/publish-image.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lyriks-io/lyriks-community/6b0727e95f2158a7cdfc99982cd6136ec439fea2/package.json#L23",
+  "https://raw.githubusercontent.com/lyriks-io/lyriks-community/6b0727e95f2158a7cdfc99982cd6136ec439fea2/vite.config.ts",
+  "config without a serial key"
+ ]
+}

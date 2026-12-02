@@ -1,0 +1,163 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Supplier\\ API\\ contract",
+  "User\\ API\\ contract",
+  "Key\\ API\\ contract",
+  "Model\\ API\\ contract",
+  "Usage\\ API\\ contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "supplier-contract",
+   "name": "Supplier API contract",
+   "postgres": "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L44 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L199 step: node --test frontend/scripts/gen-supplier-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/scripts/gen-supplier-contract.test.mjs",
+   "step_env": {},
+   "env": {
+    "XHUB_REGRESSION_COVERPROFILE": "coverage/medical-alias.out"
+   },
+   "regex": "Supplier\\ API\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "user-contract",
+   "name": "User API contract",
+   "postgres": "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L44 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L893 step: node --test frontend/scripts/gen-user-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/scripts/gen-user-contract.test.mjs",
+   "step_env": {},
+   "env": {
+    "XHUB_REGRESSION_COVERPROFILE": "coverage/user-contract.out"
+   },
+   "regex": "User\\ API\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "key-contract",
+   "name": "Key API contract",
+   "postgres": "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L44 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L951 step: node --test frontend/scripts/gen-key-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/scripts/gen-key-contract.test.mjs",
+   "step_env": {},
+   "env": {
+    "XHUB_REGRESSION_COVERPROFILE": "coverage/key-contract.out"
+   },
+   "regex": "Key\\ API\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "model-contract",
+   "name": "Model API contract",
+   "postgres": "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L44 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L1009 step: node --test frontend/scripts/gen-model-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/scripts/gen-model-contract.test.mjs",
+   "step_env": {},
+   "env": {
+    "XHUB_REGRESSION_COVERPROFILE": "coverage/model-contract.out"
+   },
+   "regex": "Model\\ API\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "usage-contract",
+   "name": "Usage API contract",
+   "postgres": "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L44 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L1067 step: node --test frontend/scripts/gen-usage-contract.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/scripts/gen-usage-contract.test.mjs",
+   "step_env": {},
+   "env": {
+    "XHUB_REGRESSION_COVERPROFILE": "coverage/usage-contract.out"
+   },
+   "regex": "Usage\\ API\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/XGrowthLab/xhub/f38372a7fcf55f5ff98156186f5077c927814dbe/.github/workflows/quality.yml#L199",
+  "",
+  ""
+ ]
+}

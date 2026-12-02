@@ -1,0 +1,57 @@
+{
+ "workflow_file": "cpo-starter-kit.yml",
+ "workflow_path": ".github/workflows/cpo-starter-kit.yml",
+ "test_workflow_file": ".github/workflows/cpo-starter-kit.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ivora-Charge/ivora-examples/0ab19763196ee44c7475d80f6a109b673787e5e0/.github/workflows/cpo-starter-kit.yml#L38 services.postgres.image postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ivora-Charge/ivora-examples/0ab19763196ee44c7475d80f6a109b673787e5e0/.github/workflows/cpo-starter-kit.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/Ivora-Charge/ivora-examples/0ab19763196ee44c7475d80f6a109b673787e5e0/cpo-starter-kit/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Ivora-Charge/ivora-examples/0ab19763196ee44c7475d80f6a109b673787e5e0/cpo-starter-kit/package.json#L17",
+  "https://raw.githubusercontent.com/Ivora-Charge/ivora-examples/0ab19763196ee44c7475d80f6a109b673787e5e0/cpo-starter-kit/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

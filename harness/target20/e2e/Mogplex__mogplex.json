@@ -1,0 +1,30 @@
+{
+ "repo": "Mogplex/mogplex",
+ "jobs": [
+  {
+   "job_id": "e2e-shard",
+   "name": "e2e-shard (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2404",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/.github/workflows/ci.yml",
+   "regex": "e2e\\-shard\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "blacksmith-2vcpu-ubuntu-2404",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Mogplex/mogplex/430a4fabe2dde35fdde2c858ae286c5d6f87741b/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

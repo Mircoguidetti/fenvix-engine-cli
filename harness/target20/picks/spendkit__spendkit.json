@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/spendkit/spendkit/814170f34ee44df9876390b8bc898f69c24f6256/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spendkit/spendkit/814170f34ee44df9876390b8bc898f69c24f6256/.github/workflows/ci.yml#L45 step: pnpm test",
+     "https://raw.githubusercontent.com/spendkit/spendkit/814170f34ee44df9876390b8bc898f69c24f6256/package.json#L31 test: tsx --test --test-concurrency=4 test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/agent_cards"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/spendkit/spendkit/814170f34ee44df9876390b8bc898f69c24f6256/package.json#L31",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "tests-studio.yml",
+ "workflow_path": ".github/workflows/tests-studio.yml",
+ "test_workflow_file": ".github/workflows/tests-studio.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "studio \\(3\\.13, .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "studio",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/datachain-ai/datachain/0e8f4366da2e54b9426ee714deb88459970c4103/.github/workflows/tests-studio.yml#L28 services.postgres.image postgres:16.3",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datachain-ai/datachain/0e8f4366da2e54b9426ee714deb88459970c4103/.github/workflows/tests-studio.yml step: PYTHONPATH=\"$(pwd)/..:${PYTHONPATH}\" pytest --config-file=pyproject.toml -rs --splits=6 --group=${{ matrix.group }} --durations-path=../.github/.test_durations "
+    ]
+   },
+   "key_env": [],
+   "cmd": "PYTHONPATH=\"$(pwd)/..:${PYTHONPATH}\" pytest --config-file=pyproject.toml -rs --splits=6 --group=${{ matrix.group }} --durations-path=../.github/.test_durations --splitting-algorithm=least_duration --benchmark-skip tests ../datachain/tests",
+   "step_env": {},
+   "env": {
+    "BRANCH": "${{ env.BRANCH }}",
+    "STUDIO_READ_ACCESS_TOKEN": "${{ secrets.STUDIO_READ_ACCESS_TOKEN }}",
+    "PYTHON_VERSION": "${{ matrix.pyv }}",
+    "DATACHAIN_VENV_DIR": "/tmp/local/datachain_venv/python${{ matrix.pyv }}"
+   },
+   "regex": "studio \\(3\\.13, .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {
+     "pyv": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/datachain-ai/datachain/0e8f4366da2e54b9426ee714deb88459970c4103/.github/workflows/tests-studio.yml",
+  "",
+  ""
+ ]
+}

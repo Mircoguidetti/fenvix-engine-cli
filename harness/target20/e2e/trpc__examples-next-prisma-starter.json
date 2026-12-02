@@ -1,0 +1,18 @@
+{
+ "repo": "trpc/examples-next-prisma-starter",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Build + E2E tests",
+   "file": ".github/workflows/main.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/trpc/examples-next-prisma-starter/6ea3714e5fc9d8a8910eeda3fc13cc7a3b9d05c0/.github/workflows/main.yml",
+   "regex": "Build\\ \\+\\ E2E\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}
