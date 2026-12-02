@@ -11,7 +11,9 @@ read only, attached with `add_repo` after the founder authorized it).
 (38ca83f, NOT DONE) were answered by the founder and written into the review as "Amendment after the build" (A1, A2);
 both are now applied (section "Amendment after the build"). The independent `/review` of eaea777 (new-brain
 `dbl/code-review-1.md`, NOT PASSED) found 4 BLOCKING and 6 IMPORTANT issues. All are fixed, each test-first, and the
-amendment A3 the founder added for B4 is built (section "Code review 1"). Nothing is open.
+amendment A3 the founder added for B4 is built (section "Code review 1"). Round 2 (`dbl/code-review-2.md`, on
+c47364b) confirmed every round-1 fix and found one new BLOCKING (N1) and two IMPORTANT (N2, N3). All three are fixed
+test-first, along with the minors N4 and N5 (section "Code review 2"). Nothing is open.
 
 ## Acceptance criteria
 
@@ -155,6 +157,20 @@ puts `--det` first, so the re-run (and now the chain run) reads `run --det ... r
 sees lanes that differ from the chains and sends the job to R6. That is slower, never a wrong result. Trunk's hazard
 re-run is unchanged, as the coordinator asked.
 
+## Code review 2 (new-brain `dbl/code-review-2.md`, on c47364b)
+
+Each fix has a new test, seen failing on c47364b's code: `harness/dblanes/evidence/code-review-2-before.txt`.
+
+| Item | Fix | Test, failing first |
+|---|---|---|
+| N1 (BLOCKING: a failure between R2 and the run left the locks) | The output folder and the configuration directory are now made inside the block whose `finally` is R7, so a failure there is R6 with R7. `prepare` catches every exception type, not four, so nothing leaves R2 without R7 | `test_n1_failure_right_after_prepare_runs_r7` (`mkdtemp` fails with ENOSPC right after R2) |
+| N3 (a statement over 4 KB may be split in the log) | Any logged lane or chain statement whose whole message is 4000 bytes or longer makes every file of every lane at its time touch everything. The engine's own measurement statements are exempt by exact text (`ENGINE_STMTS`); the longest is 3934 bytes and logs at about 4050 bytes with the prefix, MEASURED on PG16 here. A fragment that is neither prefixed nor a TAB continuation was already a stray line (B1) | `test_t24_long_statement_split_by_another_line`; control `test_t24_engine_measurement_is_not_a_long_statement` |
+| N2 (Vitest positional filter: chains always end in R6) | For the chain run only, `detjs db-lanes-args` drops the job's own Vitest subcommand and positional file filters, found with the project's own Vitest CLI parser. If dropping them would change any other parsed option, nothing is dropped (R6, speed only). This also removes the second `run` noted in round 1. Trunk's hazard re-run is unchanged | `test_t14_vitest_positional_filter_keeps_chains` (`tests/` as the filter) |
+| N4 (a copy finished during a signal is left) | R7 also drops any database named `fenvix_(lane|chain)_<run>_<k>` of this run, not only those R2 recorded | `test_n4_r7_drops_a_copy_it_did_not_record` |
+| N5 (redaction after cutting) | Messages are redacted before they are cut, and the pattern also matches a quote that never closes | `test_n5_redaction_of_a_cut_statement` |
+
+N6 (the `- # comment` workflow gets no lanes) and N7 (the T5 change is sound) need no change.
+
 ## Where the implementation reads the review or goes beyond the spec's file table
 
 Each item is a reading of what the review states, kept to the conservative side. None is a new exception that lets a
@@ -216,6 +232,7 @@ file be proven.
 | Regression runs trunk vs branch, parity check, report | ~2 h, mostly waiting for suites |
 | Amendment A1 (test first, fix, final re-run) and A2 (report) | ~0.5 h |
 | Code review 1: B1-B4 (A3), I1-I6, M2/M4-M6, each test-first; final re-run | ~2.5 h, about half waiting for suites |
+| Code review 2: N1-N5, each test-first; final re-run | ~1 h |
 
 ## Rollback
 
