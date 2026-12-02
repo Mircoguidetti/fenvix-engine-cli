@@ -79,8 +79,12 @@ DECLARED_LIMITS = (
     "S4: each lane database's name, oid and activity counters differ from the serial run's; they are outside the proof",
     "S7: cluster-wide views (pg_stat_activity, pg_locks, connection counts, other lanes' pg_database rows) show the "
     "other lanes",
-    "S7: a superuser connection option that silences the log (PGOPTIONS='-c log_statement=none') is not seen",
 )
+# S7's connection-option case, per S6 mode (code review 3, round 5)
+S7_OPTION_OFF = ("S7: a superuser connection option that silences error lines in the log (PGOPTIONS='-c "
+                 "log_min_messages=panic') is not seen")
+S7_OPTION_ON = ("S7: a superuser connection option that silences the log (PGOPTIONS='-c log_statement=none' or "
+                "'-c log_min_messages=panic') is not seen")
 # S6 is a switch, off by default (amendment A4)
 S6_OFF_LIMIT = ("S6: reads hidden on purpose are not watched (a superuser SET track_counts = off, ctid reads, dblink or "
                 "postgres_fdw from inside the server, the log_* settings); fenvix-run node --db-strict watches them")
@@ -92,7 +96,8 @@ S6_ON_LIMITS = (
 
 
 def declared_limits(strict: bool) -> list[str]:
-    return [DECLARED_LIMITS[0], *(S6_ON_LIMITS if strict else (S6_OFF_LIMIT,)), *DECLARED_LIMITS[1:]]
+    return [DECLARED_LIMITS[0], *(S6_ON_LIMITS if strict else (S6_OFF_LIMIT,)), *DECLARED_LIMITS[1:],
+            S7_OPTION_ON if strict else S7_OPTION_OFF]
 # amendment A2: shown when the job runs in a container and so runs one lane, as today
 A2_LIMIT = ("A2: the job runs in a container: database lanes are not used (the server log cannot be found for it yet); "
             "it ran one lane, as today")
@@ -666,6 +671,18 @@ def _attribute(t: float | None, w: dict) -> list[str]:
     return sorted(set(out))
 
 
+def _every_lane_unproven(m: R8Marks, ln: LogLine, windows: dict):
+    """A line R8 cannot read or join (code review 3, round 5): it may be part of a split error line, so every file of
+    every lane at its time is unproven, in both modes."""
+    for w in windows.values():
+        if ln.t is not None and ln.t > w.get("after", float("inf")):
+            continue
+        fs = _attribute(ln.t, w)
+        m.unproven.update(fs)
+        if fs:
+            m.lines.append((ln, "unreadable", fs))
+
+
 def _every_lane(m: R8Marks, ln: LogLine, windows: dict, kind: str):
     """Every file of every lane (or chain) at the line's time touches everything; a line after a window's after-run
     measurement marks nothing there (its lane had finished)."""
@@ -685,6 +702,8 @@ def r8(lines: list[LogLine], run: str, windows: dict, job_db: str, strict: bool 
     refused-line and SQLSTATE rules run in both modes."""
     m = R8Marks()
     for ln in lines:
+        if ln.d == STRAY:
+            _every_lane_unproven(m, ln, windows)
         if not strict:
             if ln.d == STRAY:
                 continue

@@ -962,6 +962,27 @@ def test_s6_off_r8_keeps_refused_and_class_rules():
     assert on.touch_all == {"f1"}, on
 
 
+@pytest.mark.parametrize("strict", [False, True])
+def test_unreadable_line_unproves_every_lane(strict):
+    """protects: R8, founder rule (code review 3, round 5, item 1). fails_when: a line the parser cannot read or join
+    (a split error message over 4 KB could lose its class line) leaves the files of the lanes at that time proven, in
+    either mode."""
+    log = "\n".join([_line(3, "fenvix_lane_r1_1", "00000", "LOG:  checkpoint starting"),
+                     "statement timeout without its prefix"])
+    m = D.r8(D.parse_log(log), "r1", W2, job_db="appdb", strict=strict)
+    assert {"f1", "g1"} <= m.unproven, m
+    late = _line(9.5, "fenvix_lane_r1_1", "00000", "LOG:  x") + "\nstray after the run"
+    assert D.r8(D.parse_log(late), "r1", W2, job_db="appdb", strict=strict).unproven == set()
+
+
+def test_s7_text_per_mode():
+    """Round 5, item 2: with S6 off the S7 line names the case that still matters (a superuser option that silences
+    error lines); with it on, log_statement=none as well."""
+    off, on = D.declared_limits(False), D.declared_limits(True)
+    assert any(x.startswith("S7:") and "log_min_messages" in x and "log_statement" not in x for x in off), off
+    assert any(x.startswith("S7:") and "log_min_messages" in x and "log_statement=none" in x for x in on), on
+
+
 def test_t24_lane_multi_line_statement_live(pg, tmp_path):
     """B1 on the server: a watched name on line 2 of a statement is seen in the parsed log line."""
     fresh_db(pg, "t24db")
