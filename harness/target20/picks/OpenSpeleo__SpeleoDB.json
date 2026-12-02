@@ -1,0 +1,131 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest",
+  "Chromium\\ and\\ WebKit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L170 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L242 step: make test-py",
+     "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/Makefile#L34 make test-py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-py",
+   "step_env": {
+    "PYTEST_ADDOPTS": "-m \"not local_infrastructure\"",
+    "GITLAB_GROUP_ID": "${{ vars.GITLAB_GROUP_ID }}",
+    "GITLAB_GROUP_NAME": "${{ vars.GITLAB_GROUP_NAME }}",
+    "GITLAB_HOST_URL": "${{ vars.GITLAB_HOST_URL }}",
+    "GITLAB_TOKEN": "${{ secrets.GITLAB_TOKEN }}",
+    "MAPBOX_API_TOKEN": "${{ secrets.MAPBOX_API_TOKEN }}",
+    "AWS_ACCESS_KEY_ID": "access_key",
+    "AWS_SECRET_ACCESS_KEY": "secret_key",
+    "AWS_S3_REGION_NAME": "us-east-1",
+    "AWS_STORAGE_BUCKET_NAME": "speleodb-user-artifacts-test",
+    "AWS_S3_ENDPOINT_URL": "http://localhost:9000",
+    "AWS_S3_CUSTOM_DOMAIN": "localhost:9000"
+   },
+   "env": {
+    "CELERY_BROKER_URL": "memory://",
+    "TEST_CELERY_BROKER_URL": "redis://localhost:6381/0",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "ACTION_DIRECTORY": "${{ github.action_path }}",
+    "PYTEST_ADDOPTS": "-m \"not local_infrastructure\"",
+    "GITLAB_GROUP_ID": "${{ vars.GITLAB_GROUP_ID }}",
+    "GITLAB_GROUP_NAME": "${{ vars.GITLAB_GROUP_NAME }}",
+    "GITLAB_HOST_URL": "${{ vars.GITLAB_HOST_URL }}",
+    "GITLAB_TOKEN": "${{ secrets.GITLAB_TOKEN }}",
+    "MAPBOX_API_TOKEN": "${{ secrets.MAPBOX_API_TOKEN }}",
+    "AWS_ACCESS_KEY_ID": "access_key",
+    "AWS_SECRET_ACCESS_KEY": "secret_key",
+    "AWS_S3_REGION_NAME": "us-east-1",
+    "AWS_STORAGE_BUCKET_NAME": "speleodb-user-artifacts-test",
+    "AWS_S3_ENDPOINT_URL": "http://localhost:9000",
+    "AWS_S3_CUSTOM_DOMAIN": "localhost:9000"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "browser-tests",
+   "name": "Chromium and WebKit",
+   "postgres": "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L170 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/.github/workflows/ci.yml#L334 step: pytest tests/browser/test_django_browser.py --gitlab-audit-deny-create -o faulthandler_timeout=1860 --durations=20"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/browser/test_django_browser.py --gitlab-audit-deny-create -o faulthandler_timeout=1860 --durations=20",
+   "step_env": {
+    "VIEWER_BROWSER_ARTIFACTS": "${{ runner.temp }}/speleodb-viewer-browser"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@postgres:5432/postgres",
+    "GITLAB_GROUP_ID": "0",
+    "GITLAB_GROUP_NAME": "browser-tests",
+    "GITLAB_HOST_URL": "gitlab.invalid",
+    "GITLAB_TOKEN": "unused",
+    "MAPBOX_API_TOKEN": "browser-fixture-token",
+    "AWS_ACCESS_KEY_ID": "access_key",
+    "AWS_SECRET_ACCESS_KEY": "secret_key",
+    "AWS_S3_REGION_NAME": "us-east-1",
+    "AWS_STORAGE_BUCKET_NAME": "speleodb-user-artifacts-test",
+    "AWS_S3_ENDPOINT_URL": "http://storage.invalid",
+    "AWS_S3_CUSTOM_DOMAIN": "storage.invalid",
+    "VIEWER_BROWSER_ARTIFACTS": "${{ runner.temp }}/speleodb-viewer-browser"
+   },
+   "regex": "Chromium\\ and\\ WebKit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/Makefile#L34",
+  "https://raw.githubusercontent.com/OpenSpeleo/SpeleoDB/19004823571c44b21e9867aa48f1d13ce55d5b34/pyproject.toml",
+  "config without -n"
+ ]
+}

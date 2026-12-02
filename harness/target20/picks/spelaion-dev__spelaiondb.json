@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linux\\ \u00b7\\ fmt,\\ clippy,\\ tests\\ with\\ PostgreSQL\\ \\(TLS\\),\\ MySQL,\\ SQL\\ Server,\\ SQLite,\\ DuckDB,\\ SSH\\ tunnels\\ and\\ Kubernetes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "linux",
+   "name": "Linux \u00b7 fmt, clippy, tests with PostgreSQL (TLS), MySQL, SQL Server, SQLite, DuckDB, SSH tunnels and Kubernetes",
+   "postgres": "https://raw.githubusercontent.com/spelaion-dev/spelaiondb/b262f2d5b78aafe516437623dd76ad8eb011c22d/.github/workflows/ci.yml#L189 compose step: docker compose -f testing/docker/compose.yaml up (postgres image in testing/docker/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spelaion-dev/spelaiondb/b262f2d5b78aafe516437623dd76ad8eb011c22d/.github/workflows/ci.yml#L130 step: node --test scripts/check-updater-manifest.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/check-updater-manifest.test.mjs",
+   "step_env": {},
+   "env": {
+    "SPELAION_TEST_PG": "127.0.0.1:15432",
+    "SPELAION_TEST_PGBOUNCER": "127.0.0.1:16432",
+    "SPELAION_TEST_MYSQL": "127.0.0.1:13306",
+    "SPELAION_TEST_MARIADB": "127.0.0.1:13307",
+    "SPELAION_TEST_MSSQL": "127.0.0.1:11433",
+    "SPELAION_TEST_MONGO": "127.0.0.1:27017",
+    "SPELAION_TEST_CLICKHOUSE": "127.0.0.1:18123",
+    "SPELAION_TEST_ORACLE": "127.0.0.1:11521",
+    "SPELAION_TEST_LIBSQL": "127.0.0.1:18095",
+    "SPELAION_TEST_NEO4J": "127.0.0.1:17474",
+    "SPELAION_TEST_ELASTICSEARCH": "127.0.0.1:19200",
+    "SPELAION_TEST_OPENSEARCH": "127.0.0.1:19201",
+    "SPELAION_TEST_SOLR": "127.0.0.1:18983",
+    "SPELAION_TEST_MEILISEARCH": "127.0.0.1:17700",
+    "SPELAION_TEST_DATABEND": "127.0.0.1:18320",
+    "SPELAION_TEST_SPANNER": "127.0.0.1:19021",
+    "SPELAION_TEST_REDIS": "127.0.0.1:16379",
+    "SPELAION_TEST_TRINO": "127.0.0.1:18080",
+    "SPELAION_TEST_PRESTO": "127.0.0.1:18081",
+    "SPELAION_TEST_CASSANDRA": "127.0.0.1:19142",
+    "SPELAION_TEST_TDENGINE": "127.0.0.1:16141",
+    "SPELAION_TEST_FIREBIRD": "127.0.0.1:13150",
+    "SPELAION_TEST_INFLUXDB": "127.0.0.1:18181",
+    "SPELAION_TEST_GREPTIME_MYSQL": "127.0.0.1:18402",
+    "SPELAION_TEST_GREPTIME_PG": "127.0.0.1:18403",
+    "SPELAION_TEST_GIZMOSQL": "127.0.0.1:31337",
+    "SPELAION_TEST_GIZMOSQL_SQLITE": "127.0.0.1:31338",
+    "SPELAION_TEST_HIVE": "127.0.0.1:11010",
+    "SPELAION_TEST_SSH": "127.0.0.1:2221",
+    "SPELAION_TEST_SSH_AGENT": "1",
+    "SPELAION_TEST_SOCKS": "127.0.0.1:11080",
+    "SPELAION_TEST_HTTP_PROXY": "127.0.0.1:13128",
+    "SPELAION_TEST_K8S": "/home/runner/.kube/config",
+    "MERGE_GROUP_BASE": "${{ github.event.merge_group.base_sha }}"
+   },
+   "regex": "Linux\\ \u00b7\\ fmt,\\ clippy,\\ tests\\ with\\ PostgreSQL\\ \\(TLS\\),\\ MySQL,\\ SQL\\ Server,\\ SQLite,\\ DuckDB,\\ SSH\\ tunnels\\ and\\ Kubernetes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/spelaion-dev/spelaiondb/b262f2d5b78aafe516437623dd76ad8eb011c22d/.github/workflows/ci.yml#L130",
+  "",
+  ""
+ ]
+}

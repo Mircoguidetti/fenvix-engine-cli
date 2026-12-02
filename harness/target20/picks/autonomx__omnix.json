@@ -1,0 +1,121 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "architecture\\-metrics",
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "metrics",
+   "name": "architecture-metrics",
+   "postgres": "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L71 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L104 step: python -m pytest src/tests/scripts/test_architecture_metrics.py src/tests/scripts/test_architecture_runtime_metrics.py -q --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest src/tests/scripts/test_architecture_metrics.py src/tests/scripts/test_architecture_runtime_metrics.py -q --tb=short",
+   "step_env": {},
+   "env": {
+    "OMNIX_TEST_DATABASE_URL": "postgresql://omnix_test:architecture-test-only@127.0.0.1:5432/omnix_test",
+    "OMNIX_DATABASE_URL": "postgresql://omnix_test:architecture-test-only@127.0.0.1:5432/omnix_test"
+   },
+   "regex": "architecture\\-metrics",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-postgres",
+   "name": "test-postgres",
+   "postgres": "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L71 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L222 step: python -m pytest -m \"postgres or multiprocess\" -n 2 --dist loadgroup"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -m \"postgres or multiprocess\" -n 2 --dist loadgroup",
+   "step_env": {},
+   "env": {
+    "OMNIX_TEST_DATABASE_URL": "postgresql://omnix:omnix@127.0.0.1:5432/omnix_test",
+    "OMNIX_DATABASE_URL": "postgresql://omnix_app:omnix_app@127.0.0.1:5432/omnix_test",
+    "OMNIX_MIGRATION_DATABASE_URL": "postgresql://omnix:omnix@127.0.0.1:5432/omnix_test",
+    "OMNIX_TEST_ADMIN_DATABASE_URL": "postgresql://omnix:omnix@127.0.0.1:5432/omnix_test",
+    "OMNIX_ALLOWED_HOSTS": "localhost,127.0.0.1,testserver",
+    "OMNIX_LIVE_CALL_MEASUREMENT_PATH": "artifacts/live-call-capacity.json"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "postgresql-persistence.yml",
+   ".github/workflows/postgresql-persistence.yml"
+  ],
+  [
+   "rpg-pr-deterministic.yml",
+   ".github/workflows/rpg-pr-deterministic.yml"
+  ],
+  [
+   "rpg-tests.yml",
+   ".github/workflows/rpg-tests.yml"
+  ],
+  [
+   "agent-runtime.yml",
+   ".github/workflows/agent-runtime.yml"
+  ],
+  [
+   "chatgpt-codex-provider.yml",
+   ".github/workflows/chatgpt-codex-provider.yml"
+  ],
+  [
+   "companion-activity-runtime.yml",
+   ".github/workflows/companion-activity-runtime.yml"
+  ],
+  [
+   "memory-v2-authority-stress.yml",
+   ".github/workflows/memory-v2-authority-stress.yml"
+  ],
+  [
+   "memory-v2-integration.yml",
+   ".github/workflows/memory-v2-integration.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L104",
+  "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/pyproject.toml",
+  "config without -n"
+ ]
+}

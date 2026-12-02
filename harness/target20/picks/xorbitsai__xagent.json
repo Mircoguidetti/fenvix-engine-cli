@@ -1,0 +1,67 @@
+{
+ "workflow_file": "main-push-check.yml",
+ "workflow_path": ".github/workflows/main-push-check.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Pytest\\ Milvus\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest-milvus",
+   "name": "Pytest Milvus (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/xorbitsai/xagent/df5cca12eae37069ac51b301204edd88180cb876/.github/workflows/ci.yml#L969 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/xorbitsai/xagent/df5cca12eae37069ac51b301204edd88180cb876/.github/workflows/ci.yml#L1002 step: python3 -m uv run python -m pytest ${{ matrix.paths }} -m milvus -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python3 -m uv run python -m pytest ${{ matrix.paths }} -m milvus -v",
+   "step_env": {},
+   "env": {
+    "MILVUS_URI": "http://localhost:19530",
+    "XAGENT_REQUIRE_MILVUS": "1"
+   },
+   "regex": "CI / Pytest\\ Milvus\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "paths": "tests/core/tools/core/RAG_tools/kb/test_collection_handle_contract.py tests/core/tools/core/RAG_tools/kb/test_milvus_analyzer.py tests/core/tools/core/RAG_tools/kb/test_milvus_storage.py"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "sql-worker-postgresql.yml",
+   ".github/workflows/sql-worker-postgresql.yml"
+  ],
+  [
+   "test-migrations.yml",
+   ".github/workflows/test-migrations.yml"
+  ],
+  [
+   "v1-agent-management-postgresql.yml",
+   ".github/workflows/v1-agent-management-postgresql.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/xorbitsai/xagent/df5cca12eae37069ac51b301204edd88180cb876/.github/workflows/ci.yml#L1002",
+  "",
+  ""
+ ]
+}

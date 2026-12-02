@@ -1,0 +1,56 @@
+{
+ "workflow_file": "unit-test.yml",
+ "workflow_path": ".github/workflows/unit-test.yml",
+ "test_workflow_file": ".github/workflows/unit-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KeychainMDIP/kc/2ca10d6cba7a214f308e266847ccfc4c5cec5f15/.github/workflows/unit-test.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KeychainMDIP/kc/2ca10d6cba7a214f308e266847ccfc4c5cec5f15/.github/workflows/unit-test.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/KeychainMDIP/kc/2ca10d6cba7a214f308e266847ccfc4c5cec5f15/package.json#L11 test: node --experimental-vm-modules node_modules/.bin/jest --runInBand --verbose --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "KC_SEARCH_TEST_POSTGRES_URL": "postgresql://fixture:fixture@127.0.0.1:5432/fixture",
+    "KC_LIFECYCLE_POSTGRES_TEST_URL": "postgresql://fixture:fixture@127.0.0.1:5432/fixture"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "python-sdk-tests.yml",
+   ".github/workflows/python-sdk-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/KeychainMDIP/kc/2ca10d6cba7a214f308e266847ccfc4c5cec5f15/package.json#L11",
+  "",
+  ""
+ ]
+}

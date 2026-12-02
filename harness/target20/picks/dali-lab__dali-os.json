@@ -1,0 +1,53 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-api"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/.github/workflows/test.yml#L57 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/.github/workflows/test.yml#L80 step: npm run test:integration",
+     "https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/dali-api/package.json#L16 test:integration: vitest run -c vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://dali:dali@localhost:5432/dali_integration",
+    "DIRECT_URL": "postgresql://dali:dali@localhost:5432/dali_integration"
+   },
+   "regex": "integration\\-api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/dali-api/vitest.integration.config.ts#L16",
+  "https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/dali-api/vitest.integration.config.ts#L16",
+  ""
+ ]
+}

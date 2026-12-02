@@ -1,0 +1,70 @@
+{
+ "workflow_file": "bdd.yml",
+ "workflow_path": ".github/workflows/bdd.yml",
+ "test_workflow_file": ".github/workflows/bdd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "bdd\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "bdd-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sortitionfoundation/opendlp/63f3446818850cecfc8132a0711f1534c2faff83/.github/workflows/bdd.yml#L17 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sortitionfoundation/opendlp/63f3446818850cecfc8132a0711f1534c2faff83/.github/workflows/bdd.yml#L69 step: uv run python -m pytest tests/bdd/ -v --tracing=retain-on-failure"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run python -m pytest tests/bdd/ -v --tracing=retain-on-failure",
+   "step_env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "54322",
+    "DB_PASSWORD": "abc123",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "63792",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "CI": "True"
+   },
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "54322",
+    "DB_PASSWORD": "abc123",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "63792",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "CI": "True"
+   },
+   "regex": "bdd\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "main.yml",
+   ".github/workflows/main.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sortitionfoundation/opendlp/63f3446818850cecfc8132a0711f1534c2faff83/.github/workflows/bdd.yml#L69",
+  "https://raw.githubusercontent.com/sortitionfoundation/opendlp/63f3446818850cecfc8132a0711f1534c2faff83/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "backend-db-integration.yaml",
+ "workflow_path": ".github/workflows/backend-db-integration.yaml",
+ "test_workflow_file": ".github/workflows/backend-db-integration.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ DB\\ Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration",
+   "name": "Backend DB Integration",
+   "postgres": "https://raw.githubusercontent.com/Pseudo-Lab/event-bingo/549e21bdeb521986d34cd49b847d7ab889baac4e/.github/workflows/backend-db-integration.yaml#L34 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pseudo-Lab/event-bingo/549e21bdeb521986d34cd49b847d7ab889baac4e/.github/workflows/backend-db-integration.yaml#L63 step: pip install -r requirements.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install -r requirements.txt pytest",
+   "step_env": {},
+   "env": {
+    "ENV": "test",
+    "PYTHONPATH": "app",
+    "TEST_DB_URL": "postgresql+asyncpg://event_bingo_test:event_bingo_test@127.0.0.1:55432/event_bingo_test"
+   },
+   "regex": "Backend\\ DB\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Pseudo-Lab/event-bingo/549e21bdeb521986d34cd49b847d7ab889baac4e/.github/workflows/backend-db-integration.yaml#L63",
+  "",
+  ""
+ ]
+}

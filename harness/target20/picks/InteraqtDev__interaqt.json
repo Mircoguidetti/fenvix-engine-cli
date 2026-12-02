@@ -1,0 +1,63 @@
+{
+ "workflow_file": "postgres-concurrency.yml",
+ "workflow_path": ".github/workflows/postgres-concurrency.yml",
+ "test_workflow_file": ".github/workflows/postgres-concurrency.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-suites",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InteraqtDev/interaqt/2520b15bded660e297feab608984b709a5171f75/.github/workflows/postgres-concurrency.yml#L14 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InteraqtDev/interaqt/2520b15bded660e297feab608984b709a5171f75/.github/workflows/postgres-concurrency.yml#L62 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/InteraqtDev/interaqt/2520b15bded660e297feab608984b709a5171f75/package.json#L38 test:postgres: node -e \"if (!process.env.INTERAQT_POSTGRES_DATABASE) { console.error('INTERAQT_POSTGRES_DATABASE is required for the real-PostgreSQL suites'); process.exit(1);"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:postgres",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "INTERAQT_POSTGRES_DATABASE": "interaqt_test",
+    "MYSQL_HOST": "127.0.0.1",
+    "MYSQL_USER": "root",
+    "MYSQL_PASSWORD": "root",
+    "INTERAQT_MYSQL_DATABASE": "interaqt_mysql_ci"
+   },
+   "regex": "postgres\\-suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/InteraqtDev/interaqt/2520b15bded660e297feab608984b709a5171f75/package.json#L38",
+  "https://raw.githubusercontent.com/InteraqtDev/interaqt/2520b15bded660e297feab608984b709a5171f75/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

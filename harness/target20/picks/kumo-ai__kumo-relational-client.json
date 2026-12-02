@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "relational\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "relational-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kumo-ai/kumo-relational-client/35da5ae093f08fae91abfc3e70bbd26900e5541e/.github/workflows/ci.yml#L140 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kumo-ai/kumo-relational-client/35da5ae093f08fae91abfc3e70bbd26900e5541e/.github/workflows/ci.yml#L169 step: python -m pytest tests --quiet --disable-warnings -m 'not live_nim'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests --quiet --disable-warnings -m 'not live_nim'",
+   "step_env": {},
+   "env": {
+    "KUMO_POSTGRES_TEST_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/kumo_test"
+   },
+   "regex": "relational\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kumo-ai/kumo-relational-client/35da5ae093f08fae91abfc3e70bbd26900e5541e/.github/workflows/ci.yml#L169",
+  "https://raw.githubusercontent.com/kumo-ai/kumo-relational-client/35da5ae093f08fae91abfc3e70bbd26900e5541e/packages/kumo-relational-engine/pyproject.toml",
+  "config without -n"
+ ]
+}

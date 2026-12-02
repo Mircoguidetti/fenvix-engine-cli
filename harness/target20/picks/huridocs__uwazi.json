@@ -1,0 +1,84 @@
+{
+ "workflow_file": "ci_docker_build_test_publish.yml",
+ "workflow_path": ".github/workflows/ci_docker_build_test_publish.yml",
+ "test_workflow_file": ".github/workflows/ci_docker_build_test_publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api_unit_tests\\ \\(shard\\ .+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api_unit_tests_shards",
+   "name": "api_unit_tests (shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/huridocs/uwazi/9c52ea2049be2619adeb68da33e45c6fce28547a/.github/workflows/ci_docker_build_test_publish.yml#L122 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/huridocs/uwazi/9c52ea2049be2619adeb68da33e45c6fce28547a/.github/workflows/ci_docker_build_test_publish.yml#L214 step: node --expose-gc --no-compilation-cache ./node_modules/.bin/jest app/api app/shared apps/cli --logHeapUsage --forceExit --maxWorkers=3 --shard=${{ matrix.shard "
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --expose-gc --no-compilation-cache ./node_modules/.bin/jest app/api app/shared apps/cli --logHeapUsage --forceExit --maxWorkers=3 --shard=${{ matrix.shard }}/4",
+   "step_env": {
+    "ELASTICSEARCH_URL": "http://elasticsearch:9200",
+    "DBHOST": "mongo:27017",
+    "REDIS_HOST": "redis",
+    "REDIS_PORT": "6379",
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "migrator_user",
+    "POSTGRES_PASSWORD": "migrator_user",
+    "POSTGRES_APP_USER": "app_user",
+    "POSTGRES_APP_PASSWORD": "app_user",
+    "S3_ENDPOINT": "http://minio:9000",
+    "S3_ACCESS_KEY_ID": "minioadmin",
+    "S3_SECRET_ACCESS_KEY": "minioadmin"
+   },
+   "env": {
+    "POSTGRES_HOST": "postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "migrator_user",
+    "POSTGRES_PASSWORD": "migrator_user",
+    "POSTGRES_DB": "uwazi_testing",
+    "PGPASSWORD": "admin",
+    "ELASTICSEARCH_URL": "http://elasticsearch:9200",
+    "DBHOST": "mongo:27017",
+    "REDIS_HOST": "redis",
+    "REDIS_PORT": "6379",
+    "POSTGRES_APP_USER": "app_user",
+    "POSTGRES_APP_PASSWORD": "app_user",
+    "S3_ENDPOINT": "http://minio:9000",
+    "S3_ACCESS_KEY_ID": "minioadmin",
+    "S3_SECRET_ACCESS_KEY": "minioadmin"
+   },
+   "regex": "api_unit_tests\\ \\(shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/huridocs/uwazi/9c52ea2049be2619adeb68da33e45c6fce28547a/.github/workflows/ci_docker_build_test_publish.yml#L214",
+  "",
+  ""
+ ]
+}

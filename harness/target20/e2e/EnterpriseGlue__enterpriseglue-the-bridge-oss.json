@@ -1,0 +1,31 @@
+{
+ "repo": "EnterpriseGlue/enterpriseglue-the-bridge-oss",
+ "jobs": [
+  {
+   "job_id": "native-tenancy-pooled-e2e",
+   "name": "Native pooled tenancy and segregated SSO",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/.github/workflows/ci.yml",
+   "regex": "Native\\ pooled\\ tenancy\\ and\\ segregated\\ SSO( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "authorization",
+   "name": "Authorization decisions and ${{ matrix.browser }} smoke",
+   "file": ".github/workflows/authz-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/.github/workflows/authz-pr.yml",
+   "regex": "Authorization\\ decisions\\ and\\ .*?\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}

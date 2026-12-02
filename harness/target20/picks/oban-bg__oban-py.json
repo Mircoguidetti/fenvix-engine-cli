@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci \\(\\{\"python\":\\ \"3\\.12\",\\ \"postgres\":\\ \"14\\-alpine\"\\}\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oban-bg/oban-py/5549e7836da2df71790c853cc7784c3dd003998d/.github/workflows/ci.yml#L33 services.postgres.image postgres:${{ matrix.pair.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oban-bg/oban-py/5549e7836da2df71790c853cc7784c3dd003998d/.github/workflows/ci.yml#L93 step: uv run pytest -n 4"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n 4",
+   "step_env": {
+    "DSN_BASE": "postgresql://postgres:postgres@localhost:5432"
+   },
+   "env": {
+    "DSN_BASE": "postgresql://postgres:postgres@localhost:5432"
+   },
+   "regex": "ci \\(\\{\"python\":\\ \"3\\.12\",\\ \"postgres\":\\ \"14\\-alpine\"\\}\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "pair": {
+      "python": "3.12",
+      "postgres": "14-alpine"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/oban-bg/oban-py/5549e7836da2df71790c853cc7784c3dd003998d/.github/workflows/ci.yml#L93",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/feincms/django-tree-queries/edde2eed370e50c0bbc56295439c29262b2c0296/.github/workflows/test.yml#L66 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/feincms/django-tree-queries/edde2eed370e50c0bbc56295439c29262b2c0296/.github/workflows/test.yml#L55 step: python -m pip install --upgrade tox tox-gh-actions",
+     "https://raw.githubusercontent.com/feincms/django-tree-queries/edde2eed370e50c0bbc56295439c29262b2c0296/tox.ini#L17 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox tox-gh-actions",
+   "step_env": {},
+   "env": {
+    "DB_BACKEND": "postgresql",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432"
+   },
+   "regex": "postgres \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/feincms/django-tree-queries/edde2eed370e50c0bbc56295439c29262b2c0296/tox.ini#L17",
+  "",
+  ""
+ ]
+}

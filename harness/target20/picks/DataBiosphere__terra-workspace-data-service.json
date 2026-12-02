@@ -1,0 +1,56 @@
+{
+ "workflow_file": "build-test-tag-and-publish.yml",
+ "workflow_path": ".github/workflows/build-test-tag-and-publish.yml",
+ "test_workflow_file": ".github/workflows/release-python-client.yml",
+ "caller_job": "python-client-job",
+ "test_job_names": [
+  "python\\-client\\-job / Build,\\ test\\ and\\ publish\\ Python\\ client\\ to\\ PyPI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-n-publish",
+   "name": "Build, test and publish Python client to PyPI",
+   "postgres": "https://raw.githubusercontent.com/DataBiosphere/terra-workspace-data-service/06ec0ce75f2ae7614e06fb99edb4bb2cfaf6b0b9/.github/workflows/release-python-client.yml#L20 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataBiosphere/terra-workspace-data-service/06ec0ce75f2ae7614e06fb99edb4bb2cfaf6b0b9/.github/workflows/release-python-client.yml#L103 step: pip install pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "python\\-client\\-job / Build,\\ test\\ and\\ publish\\ Python\\ client\\ to\\ PyPI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DataBiosphere/terra-workspace-data-service/06ec0ce75f2ae7614e06fb99edb4bb2cfaf6b0b9/.github/workflows/release-python-client.yml#L103",
+  "",
+  ""
+ ]
+}

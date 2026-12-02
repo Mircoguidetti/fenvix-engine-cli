@@ -1,0 +1,62 @@
+{
+ "workflow_file": "integration-tests-postgres.yml",
+ "workflow_path": ".github/workflows/integration-tests-postgres.yml",
+ "test_workflow_file": ".github/workflows/integration-tests-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests \\(psycopg2, psycopg2, postgresql\\+psycopg2://postgres:postgres@localhost:5432/postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cre-dev/xml2db/3a8bf8f60bc7eed4845261c2141b8560b4553425/.github/workflows/integration-tests-postgres.yml#L18 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cre-dev/xml2db/3a8bf8f60bc7eed4845261c2141b8560b4553425/.github/workflows/integration-tests-postgres.yml#L54 step: pytest tests -x"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests -x",
+   "step_env": {
+    "DB_STRING": "${{ matrix.db_string }}"
+   },
+   "env": {
+    "DB_STRING": "${{ matrix.db_string }}"
+   },
+   "regex": "integration\\-tests \\(psycopg2, psycopg2, postgresql\\+psycopg2://postgres:postgres@localhost:5432/postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "driver": "psycopg2",
+     "package": "psycopg2",
+     "db_string": "postgresql+psycopg2://postgres:postgres@localhost:5432/postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cre-dev/xml2db/3a8bf8f60bc7eed4845261c2141b8560b4553425/.github/workflows/integration-tests-postgres.yml#L54",
+  "https://raw.githubusercontent.com/cre-dev/xml2db/3a8bf8f60bc7eed4845261c2141b8560b4553425/pyproject.toml",
+  "config without -n"
+ ]
+}

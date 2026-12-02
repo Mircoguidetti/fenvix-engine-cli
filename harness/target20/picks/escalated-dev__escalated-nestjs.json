@@ -1,0 +1,56 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Access\\ and\\ schema\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema",
+   "name": "Access and schema (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/escalated-dev/escalated-nestjs/b08b50f565f178fb36103e9474149c6e350c3b50/.github/workflows/test.yml#L57 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/escalated-dev/escalated-nestjs/b08b50f565f178fb36103e9474149c6e350c3b50/.github/workflows/test.yml#L85 step: npx jest --runInBand test/entities/schema-portability.spec.ts test/entities/ticket-access-migration.spec.ts test/entities/sla-warning-flags-migration.spec.ts te"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx jest --runInBand test/entities/schema-portability.spec.ts test/entities/ticket-access-migration.spec.ts test/entities/sla-warning-flags-migration.spec.ts test/entities/verified-guest-access-migration.spec.ts test/entities/escalation-rule-contract-migration.spec.ts test/entities/ticket-status-categories-migration.spec.ts test/entities/custom-fields-objects-migration.spec.ts test/entities/import-jobs-migration.spec.ts test/entities/hash-api-tokens-migration.spec.ts test/entities/plugins-migration.spec.ts test/entities/roles-permissions-migration.spec.ts test/entities/two-factor-migration.spec.ts test/entities/sso-message-ids-migration.spec.ts test/entities/agent-panel-data-migration.spec.ts test/integration/ticket-access.spec.ts test/integration/reporting-databases.spec.ts test/integration/data-retention-databases.spec.ts",
+   "step_env": {},
+   "env": {
+    "ESCALATED_TEST_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/escalated_test"
+   },
+   "regex": "Access\\ and\\ schema\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/escalated-dev/escalated-nestjs/b08b50f565f178fb36103e9474149c6e350c3b50/.github/workflows/test.yml#L85",
+  "",
+  ""
+ ]
+}

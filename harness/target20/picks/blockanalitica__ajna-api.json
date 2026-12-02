@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/blockanalitica/ajna-api/7a3a7d9a0c561f5c3751bafd9792993bed37a2dd/.github/workflows/test.yml#L32 services.db.image postgres:18.3-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/blockanalitica/ajna-api/7a3a7d9a0c561f5c3751bafd9792993bed37a2dd/.github/workflows/test.yml#L57 step: uv run --no-sync pytest tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest tests/",
+   "step_env": {
+    "AJNA_DB_NAME": "ajna",
+    "AJNA_DB_USER": "ajna",
+    "AJNA_DB_HOST": "127.0.0.1",
+    "AJNA_DB_PASSWORD": "postgres"
+   },
+   "env": {
+    "DEPENDENCY_GROUP": "${{ inputs.dependency-group }}",
+    "AJNA_DB_NAME": "ajna",
+    "AJNA_DB_USER": "ajna",
+    "AJNA_DB_HOST": "127.0.0.1",
+    "AJNA_DB_PASSWORD": "postgres"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test_pr.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/blockanalitica/ajna-api/7a3a7d9a0c561f5c3751bafd9792993bed37a2dd/.github/workflows/test.yml#L57",
+  "https://raw.githubusercontent.com/blockanalitica/ajna-api/7a3a7d9a0c561f5c3751bafd9792993bed37a2dd/pyproject.toml",
+  "config without -n"
+ ]
+}

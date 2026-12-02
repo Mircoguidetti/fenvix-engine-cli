@@ -1,0 +1,113 @@
+{
+ "workflow_file": "ci-and-release.yml",
+ "workflow_path": ".github/workflows/ci-and-release.yml",
+ "test_workflow_file": ".github/workflows/ci-and-release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "seed\\-turbo\\-cache",
+  "test\\ \\(shard\\ .+?.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "integration/**",
+    "schema-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "seed-turbo-cache",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml#L773 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml step: pnpm exec turbo run test --continue=dependencies-successful    \"${excluded[@]}\" || status=1",
+     "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec turbo run test --continue=dependencies-successful    \"${excluded[@]}\" || status=1",
+   "step_env": {
+    "SKIP_ENV_VALIDATION": "true"
+   },
+   "env": {
+    "PROTOCOL_ENCRYPTION_KEY": "${{ secrets.PROTOCOL_ENCRYPTION_KEY }}",
+    "PROTOCOL_ENCRYPTION_IV": "${{ secrets.PROTOCOL_ENCRYPTION_IV }}",
+    "TEST_PROTOCOL_TOKEN": "${{ secrets.TEST_PROTOCOL_TOKEN }}",
+    "SKIP_ENV_VALIDATION": "true",
+    "R_OUTCOME": "${{ steps.r.outcome }}",
+    "LATIN1_LOCALE_OUTCOME": "${{ steps.latin1-locale.outcome }}",
+    "OBJECT_STORES_OUTCOME": "${{ steps.object-stores.outcome }}",
+    "STUDIO_SERVER_OUTCOME": "${{ steps.studio-server.outcome }}",
+    "BUILD_TYPECHECK_OUTCOME": "${{ steps.build-typecheck.outcome }}",
+    "TEST_OUTCOME": "${{ steps.test.outcome }}"
+   },
+   "regex": "seed\\-turbo\\-cache",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test",
+   "name": "test (shard ${{ matrix.shard }}${{ matrix.part && format(', part {0}', matrix.part) || '' }})",
+   "postgres": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml#L1754 step: docker run --detach --name studio-sync-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml step: pnpm exec turbo run test      --filter=\"...[$DIFF_BASE_SHA]\"      \"${SHARD_FILTERS[@]}\" \"${PART_ARGS[@]}\"",
+     "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "affected": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml#L1935",
+   "cmd": "pnpm exec turbo run test      --filter=\"...[$DIFF_BASE_SHA]\"      \"${SHARD_FILTERS[@]}\" \"${PART_ARGS[@]}\"",
+   "step_env": {
+    "DIFF_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "SHARD": "${{ matrix.shard }}",
+    "PART": "${{ matrix.part }}"
+   },
+   "env": {
+    "PROTOCOL_ENCRYPTION_KEY": "${{ secrets.PROTOCOL_ENCRYPTION_KEY }}",
+    "PROTOCOL_ENCRYPTION_IV": "${{ secrets.PROTOCOL_ENCRYPTION_IV }}",
+    "TEST_PROTOCOL_TOKEN": "${{ secrets.TEST_PROTOCOL_TOKEN }}",
+    "DIFF_BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "SHARD": "${{ matrix.shard }}",
+    "PART": "${{ matrix.part }}"
+   },
+   "regex": "test\\ \\(shard\\ .+?.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part",
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/package.json#L16",
+  "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/vitest.config.mjs",
+  "config without a serial key"
+ ]
+}

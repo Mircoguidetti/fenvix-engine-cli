@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ingestion-tests.yml",
+ "workflow_path": ".github/workflows/ingestion-tests.yml",
+ "test_workflow_file": ".github/workflows/ingestion-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SISC-IT/sisc-web/4d3676adc0e772df18fd8cd664a5483aad874b11/.github/workflows/ingestion-tests.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SISC-IT/sisc-web/4d3676adc0e772df18fd8cd664a5483aad874b11/.github/workflows/ingestion-tests.yml#L38 step: pip install -r AI/requirements.ingestion.txt pytest ruff pglast"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install -r AI/requirements.ingestion.txt pytest ruff pglast",
+   "step_env": {},
+   "env": {
+    "INGESTION_TEST_DSN": "postgresql://test:test@localhost:5432/ingestion_test_ci"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SISC-IT/sisc-web/4d3676adc0e772df18fd8cd664a5483aad874b11/.github/workflows/ingestion-tests.yml#L38",
+  "",
+  ""
+ ]
+}

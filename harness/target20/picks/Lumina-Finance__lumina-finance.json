@@ -1,0 +1,73 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/_backend-test.yml",
+ "caller_job": "backend-test",
+ "test_job_names": [
+  "backend\\-test / .*?"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "${{ inputs.tests == '' && format('Test backend {0} of 8', matrix.group) || 'Test backend changed tests' }}",
+   "postgres": "https://raw.githubusercontent.com/Lumina-Finance/lumina-finance/f93db3b450cd307a89db61df61bc558d6d66e5e2/.github/workflows/_backend-test.yml#L69 step: docker run -d --pull never --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lumina-Finance/lumina-finance/f93db3b450cd307a89db61df61bc558d6d66e5e2/.github/workflows/_backend-test.yml#L122 step: uv run pytest -n \"$(( $(nproc) - 1 ))\" \"${tests[@]}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n \"$(( $(nproc) - 1 ))\" \"${tests[@]}\"",
+   "step_env": {
+    "TESTS": "${{ inputs.tests }}"
+   },
+   "env": {
+    "TESTING": "1",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "lumina_test",
+    "DB_USER": "lumina_test",
+    "DB_PASSWORD": "lumina_test",
+    "MIGRATOR_DB_PASSWORD": "lumina_migrator",
+    "APP_DB_PASSWORD": "lumina_app",
+    "TEST_DB_HOST": "127.0.0.1",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_NAME": "lumina_test",
+    "TEST_DB_USER": "lumina_test",
+    "TEST_DB_PASSWORD": "lumina_test",
+    "JWT_ACCESS_PRIVATE_KEY_PATH": "${{ runner.temp }}/jwt-keys/access.pem",
+    "JWT_REFRESH_PRIVATE_KEY_PATH": "${{ runner.temp }}/jwt-keys/refresh.pem",
+    "TESTS": "${{ inputs.tests }}"
+   },
+   "regex": "backend\\-test / .*?",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/Lumina-Finance/lumina-finance/f93db3b450cd307a89db61df61bc558d6d66e5e2/.github/workflows/_backend-test.yml#L122",
+  "",
+  ""
+ ]
+}

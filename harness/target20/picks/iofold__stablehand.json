@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ \\&\\ Test\\ \\(Node\\ 22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build & Test (Node ${{ matrix.node-version }})",
+   "postgres": "https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/.github/workflows/ci.yml#L18 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/.github/workflows/ci.yml#L59 step: pnpm test:backend",
+     "https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/package.json#L20 test:backend: NODE_OPTIONS='--max-old-space-size=4096' timeout 600 vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:backend",
+   "step_env": {
+    "STABLEHAND_STRICT_TESTS": "1"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://stablehand:stablehand@localhost:5432/stablehand_test",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_ACCESS_KEY": "stablehand",
+    "S3_SECRET_KEY": "stablehand-dev",
+    "STABLEHAND_STRICT_TESTS": "1"
+   },
+   "regex": "Build\\ \\&\\ Test\\ \\(Node\\ 22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/vitest.config.ts#L39",
+  "https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/vitest.config.ts#L39",
+  ""
+ ]
+}

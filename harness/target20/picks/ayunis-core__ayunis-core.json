@@ -1,0 +1,62 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/.github/workflows/backend-tests.yml#L86 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/.github/workflows/backend-tests.yml#L168 step: pnpm run test:subscription-sync-lifecycle",
+     "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/package.json#L52 test:subscription-sync-lifecycle: NODE_OPTIONS=--experimental-vm-modules jest --config test/jest-subscription-sync-lifecycle.cjs --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:subscription-sync-lifecycle",
+   "step_env": {
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "NODE_OPTIONS": "--experimental-vm-modules",
+    "GOTENBERG_CONTRACT_URL": "http://127.0.0.1:3010",
+    "QUEUE_TELEMETRY_REDIS_PORT": "6379"
+   },
+   "regex": "test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/ayunis-core-backend/package.json#L52",
+  "",
+  ""
+ ]
+}

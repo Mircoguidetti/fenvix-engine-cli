@@ -1,0 +1,18 @@
+{
+ "repo": "Appsilon/mediforce",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Appsilon/mediforce/74f7b743b0a2e41484511ad2b6c75660d8680170/.github/workflows/ci.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

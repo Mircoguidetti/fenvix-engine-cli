@@ -1,0 +1,62 @@
+{
+ "workflow_file": "dockerbuild-ci.yml",
+ "workflow_path": ".github/workflows/dockerbuild-ci.yml",
+ "test_workflow_file": ".github/workflows/dockerbuild-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\-api\\-unit\\-tests\\-shards \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "issue/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-api-unit-tests-shards",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml#L233 compose step: docker compose -f ./xtm-hub-dev/docker-compose-ci.yml run (postgres image in xtm-hub-dev/docker-compose-ci-openaev.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml step: docker compose -f ./xtm-hub-dev/docker-compose-ci.yml run    -e VITEST_SHARD    -v $(pwd)/test-reports:/app/apps/backend/test-reports    backend-test sh -lc \"VI"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose -f ./xtm-hub-dev/docker-compose-ci.yml run    -e VITEST_SHARD    -v $(pwd)/test-reports:/app/apps/backend/test-reports    backend-test sh -lc \"VITEST_MODE=true yarn vitest run --shard=${VITEST_SHARD} --coverage --coverage.clean=false --includeTaskLocation --reporter=default --reporter=json --outputFile.json=./test-reports/vitest-shard-${{ matrix.shard }}.json\"",
+   "step_env": {},
+   "env": {
+    "IMAGE_TAGS": "${{ needs.build-images-tests.outputs.docker-tags }}"
+   },
+   "regex": "run\\-api\\-unit\\-tests\\-shards \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml",
+  "",
+  ""
+ ]
+}

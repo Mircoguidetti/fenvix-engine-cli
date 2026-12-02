@@ -1,0 +1,30 @@
+{
+ "repo": "bytedance/deer-flow",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/bytedance/deer-flow/c3c95fa7b5ea0bb312724bc53f9ad213098b3cb0/.github/workflows/e2e-tests.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "fullstack-replay-render",
+   "name": "Layer 2 \u2014 full-stack render (no API key)",
+   "file": ".github/workflows/replay-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bytedance/deer-flow/c3c95fa7b5ea0bb312724bc53f9ad213098b3cb0/.github/workflows/replay-e2e.yml",
+   "regex": "Layer\\ 2\\ \u2014\\ full\\-stack\\ render\\ \\(no\\ API\\ key\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

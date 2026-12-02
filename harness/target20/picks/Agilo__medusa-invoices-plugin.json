@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests \\(20, \\{\"version\":\\ \"2\\.11\\.3\",\\ \"swc\\-core\":\\ \"1\\.7\\.42\"\\}\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Agilo/medusa-invoices-plugin/d57245aac1b173804b91f8e4888b96acc3fad5f0/.github/workflows/test.yml#L88 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agilo/medusa-invoices-plugin/d57245aac1b173804b91f8e4888b96acc3fad5f0/.github/workflows/test.yml#L122 step: yarn test:integration:http",
+     "https://raw.githubusercontent.com/Agilo/medusa-invoices-plugin/d57245aac1b173804b91f8e4888b96acc3fad5f0/package.json#L55 test:integration:http: TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:integration:http",
+   "step_env": {
+    "DB_TEMP_NAME": "medusa_test"
+   },
+   "env": {
+    "DB_TEMP_NAME": "medusa_test"
+   },
+   "regex": "integration\\-tests \\(20, \\{\"version\":\\ \"2\\.11\\.3\",\\ \"swc\\-core\":\\ \"1\\.7\\.42\"\\}\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20,
+     "medusa-version": {
+      "version": "2.11.3",
+      "swc-core": "1.7.42"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Agilo/medusa-invoices-plugin/d57245aac1b173804b91f8e4888b96acc3fad5f0/package.json#L55",
+  "",
+  ""
+ ]
+}

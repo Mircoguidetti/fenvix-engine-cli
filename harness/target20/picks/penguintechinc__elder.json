@@ -1,0 +1,100 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-unit",
+  "python\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/.github/workflows/ci.yml#L89 services.postgres.image postgres:16-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/.github/workflows/ci.yml#L140 step: pytest tests/unit -p no:warnings -q --no-header --cov-fail-under=64"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/unit -p no:warnings -q --no-header --cov-fail-under=64",
+   "step_env": {
+    "DATABASE_URL": "postgresql://elder_test:test_password@localhost:55432/elder_test",
+    "REDIS_URL": "redis://localhost:56379/1",
+    "LICENSE_KEY": "PENG-TEST-TEST-TEST-TEST-ABCD",
+    "PRODUCT_NAME": "test-product"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://elder_test:test_password@localhost:55432/elder_test",
+    "REDIS_URL": "redis://localhost:56379/1",
+    "LICENSE_KEY": "PENG-TEST-TEST-TEST-TEST-ABCD",
+    "PRODUCT_NAME": "test-product"
+   },
+   "regex": "python\\-unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/.github/workflows/ci.yml#L89 services.postgres.image postgres:16-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/.github/workflows/ci.yml#L205 step: pytest tests/integration -p no:warnings -q --no-header --cov-fail-under=21"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/integration -p no:warnings -q --no-header --cov-fail-under=21",
+   "step_env": {
+    "DATABASE_URL": "postgresql://elder_test:test_password@localhost:55432/elder_test",
+    "REDIS_URL": "redis://localhost:56379/0",
+    "SECRET_KEY": "test-secret-key",
+    "LICENSE_KEY": "PENG-TEST-TEST-TEST-TEST-ABCD",
+    "PRODUCT_NAME": "test-product"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://elder_test:test_password@localhost:55432/elder_test",
+    "REDIS_URL": "redis://localhost:56379/0",
+    "SECRET_KEY": "test-secret-key",
+    "LICENSE_KEY": "PENG-TEST-TEST-TEST-TEST-ABCD",
+    "PRODUCT_NAME": "test-product"
+   },
+   "regex": "python\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/.github/workflows/ci.yml#L140",
+  "https://raw.githubusercontent.com/penguintechinc/elder/4a7dae5a5e2d4147293520e47cbbd507fe37aa25/pyproject.toml",
+  "config without -n"
+ ]
+}

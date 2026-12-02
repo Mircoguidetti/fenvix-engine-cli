@@ -1,0 +1,88 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test",
+  "Test\\ \\(macos\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/.github/workflows/ci.yml#L57 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/.github/workflows/ci.yml#L102 step: pnpm turbo run test --filter='!@internal/local-target' --filter='!@internal/prisma-cloud'",
+     "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/examples/store/modules/storefront/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm turbo run test --filter='!@internal/local-target' --filter='!@internal/prisma-cloud'",
+   "step_env": {
+    "STATE_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "STATE_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "platform-tests",
+   "name": "Test (${{ matrix.os }})",
+   "postgres": "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/.github/workflows/ci.yml#L135 action ikalnytskyi/action-setup-postgres@c4dda34aae1c821e3a771b68b73b13af3198a7ee",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/.github/workflows/ci.yml#L102 step: pnpm turbo run test --filter='!@internal/local-target' --filter='!@internal/prisma-cloud'",
+     "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/examples/store/modules/storefront/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm turbo run test --filter='!@internal/local-target' --filter='!@internal/prisma-cloud'",
+   "step_env": {
+    "STATE_TEST_DATABASE_URL": "${{ steps.postgres.outputs.connection-uri }}"
+   },
+   "env": {
+    "STATE_TEST_DATABASE_URL": "${{ steps.postgres.outputs.connection-uri }}"
+   },
+   "regex": "Test\\ \\(macos\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "macos-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/examples/store/modules/storefront/package.json#L13",
+  "https://raw.githubusercontent.com/prisma/composer/dbdbfc297727303d39053a42c8ba057496207187/examples/store/modules/storefront/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

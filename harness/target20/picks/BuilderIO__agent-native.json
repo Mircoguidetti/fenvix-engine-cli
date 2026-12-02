@@ -1,0 +1,84 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Content\\ DB\\ tests",
+  "Core\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "content-db-tests",
+   "name": "Content DB tests",
+   "postgres": "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/.github/workflows/ci.yml#L263 services.postgres.image ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/.github/workflows/ci.yml#L1311 step: pnpm test:content-db",
+     "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/package.json#L36 test:content-db: pnpm --filter content exec vitest --run --config vitest.config.ts --tags-filter \"!known-loss\" --exclude \"**/content-database-block-actions.db.test.ts\" .db.test."
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:content-db",
+   "step_env": {},
+   "env": {
+    "S2573_PGLITE_INSTALL_PREFIX": "${{ runner.temp }}/s2573-pglite",
+    "CONTENT_MIGRATION_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/content_migration_test",
+    "CONTENT_NAVIGATION_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/content_navigation_test",
+    "CONTENT_NAVIGATION_POSTGRES_REQUIRED": "1",
+    "CONTENT_ROW_MUTATION_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/content_row_mutation_test",
+    "CONTENT_BLOCK_ACTION_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/content_block_action_test"
+   },
+   "regex": "Content\\ DB\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "core-integration-tests",
+   "name": "Core integration tests",
+   "postgres": "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/.github/workflows/ci.yml#L263 services.postgres.image ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/.github/workflows/ci.yml#L1792 step: pnpm test:core-integration",
+     "https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/package.json#L41 test:core-integration: pnpm --filter @agent-native/core exec vitest --run src/agent/engine/translate-ai-sdk.integration.spec.ts src/agent/run-loop-with-resume.integration.spec.ts src/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:core-integration",
+   "step_env": {},
+   "env": {
+    "AGENT_RUN_POSTGRES_TEST_URL": "postgres://postgres@127.0.0.1:5432/agent_harness_test"
+   },
+   "regex": "Core\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/BuilderIO/agent-native/0de29d0ef18549383f46501ca0b399494e90add2/package.json#L36",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ruby.yml",
+ "workflow_path": ".github/workflows/ruby.yml",
+ "test_workflow_file": ".github/workflows/ruby.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/odontome/app/9aa5e48f4372eff0565bc3ef4609bd3065f789f9/.github/workflows/ruby.yml#L19 services.postgres.image postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/odontome/app/9aa5e48f4372eff0565bc3ef4609bd3065f789f9/.github/workflows/ruby.yml#L88 step: node --test test/javascript/*_test.js"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test test/javascript/*_test.js",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "RAILS_ENV": "production",
+    "AGENT_COVERAGE": "1",
+    "SECRET_KEY_BASE_DUMMY": "1"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/odontome/app/9aa5e48f4372eff0565bc3ef4609bd3065f789f9/.github/workflows/ruby.yml#L88",
+  "",
+  ""
+ ]
+}

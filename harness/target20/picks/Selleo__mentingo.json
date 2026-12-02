@@ -1,0 +1,57 @@
+{
+ "workflow_file": "pr-backend-ci.yml",
+ "workflow_path": ".github/workflows/pr-backend-ci.yml",
+ "test_workflow_file": ".github/workflows/pr-backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ app"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build app",
+   "postgres": "https://raw.githubusercontent.com/Selleo/mentingo/a151514ff510b96346290be542c5829c4902aa02/.github/workflows/pr-backend-ci.yml#L75 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Selleo/mentingo/a151514ff510b96346290be542c5829c4902aa02/.github/workflows/pr-backend-ci.yml#L121 step: pnpm exec jest --config ./test/jest-workflow-postgres.json --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec jest --config ./test/jest-workflow-postgres.json --runInBand",
+   "step_env": {
+    "NODE_OPTIONS": "--experimental-vm-modules"
+   },
+   "env": {
+    "NODE_OPTIONS": "--experimental-vm-modules",
+    "NODE_ENV": "production",
+    "DISABLE_OUTBOX_PROCESSING": "true"
+   },
+   "regex": "Build\\ app",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Selleo/mentingo/a151514ff510b96346290be542c5829c4902aa02/.github/workflows/pr-backend-ci.yml#L121",
+  "",
+  ""
+ ]
+}

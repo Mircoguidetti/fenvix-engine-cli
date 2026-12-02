@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/debugbundle/debugbundle/7ec122e143136a688b2f25a79facb055ba43c725/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/debugbundle/debugbundle/7ec122e143136a688b2f25a79facb055ba43c725/.github/workflows/ci.yml#L76 step: pnpm exec vitest run tests/packages/smart-reports/report-pdf.test.ts tests/packages/smart-reports/report-pdf-child.test.ts tests/packages/smart-reports/report-h"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run tests/packages/smart-reports/report-pdf.test.ts tests/packages/smart-reports/report-pdf-child.test.ts tests/packages/smart-reports/report-html.test.ts",
+   "step_env": {
+    "REPORT_PDF_TEXT_CHECK_REQUIRED": "true"
+   },
+   "env": {
+    "PROJECT_SERVICE_DB_COVERAGE": "isolated",
+    "DB_HOST": "127.0.0.1",
+    "DB_USER": "debugbundle",
+    "DB_PASSWORD": "debugbundle",
+    "DB_NAME": "debugbundle",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "HEAD_SHA": "${{ github.sha }}",
+    "REPORT_PDF_TEXT_CHECK_REQUIRED": "true"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/debugbundle/debugbundle/7ec122e143136a688b2f25a79facb055ba43c725/.github/workflows/ci.yml#L76",
+  "https://raw.githubusercontent.com/debugbundle/debugbundle/7ec122e143136a688b2f25a79facb055ba43c725/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

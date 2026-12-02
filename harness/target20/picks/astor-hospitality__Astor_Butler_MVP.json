@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ and\\ image\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend tests and image build",
+   "postgres": "https://raw.githubusercontent.com/astor-hospitality/Astor_Butler_MVP/fb242ef49d827660165ea4803f848aaad05b3fbe/.github/workflows/ci.yml#L24 services.staff-postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/astor-hospitality/Astor_Butler_MVP/fb242ef49d827660165ea4803f848aaad05b3fbe/.github/workflows/ci.yml#L92 step: node --test frontend/astor-butler/tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test frontend/astor-butler/tests/*.test.mjs",
+   "step_env": {},
+   "env": {
+    "ASTOR_STAFF_TEST_JDBC": "jdbc:postgresql://127.0.0.1:5432/staff_portal_test"
+   },
+   "regex": "Backend\\ tests\\ and\\ image\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/astor-hospitality/Astor_Butler_MVP/fb242ef49d827660165ea4803f848aaad05b3fbe/.github/workflows/ci.yml#L92",
+  "",
+  ""
+ ]
+}

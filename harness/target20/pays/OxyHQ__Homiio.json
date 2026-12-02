@@ -1,0 +1,35 @@
+{
+ "value": "unknown",
+ "kind": "expression",
+ "label": "${{ vars.CI_SELDON_RACE == 'true' && github.run_attempt == 1 && (github.event_name == 'pull_request' || github.event_name == 'merge_group') && !github.event.pull_request.head.repo.fork && 'seldon-ci' || 'ubuntu-24.04' }}",
+ "runs_on": "${{ vars.CI_SELDON_RACE == 'true' && github.run_attempt == 1 && (github.event_name == 'pull_request' || github.event_name == 'merge_group') && !github.event.pull_request.head.repo.fork && 'seldon-ci' || 'ubuntu-24.04' }}",
+ "job_id": "image-smoke",
+ "evidence": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L916",
+ "jobs": [
+  {
+   "value": "unknown",
+   "kind": "expression",
+   "label": "${{ vars.CI_SELDON_RACE == 'true' && github.run_attempt == 1 && (github.event_name == 'pull_request' || github.event_name == 'merge_group') && !github.event.pull_request.head.repo.fork && 'seldon-ci' || 'ubuntu-24.04' }}",
+   "runs_on": "${{ vars.CI_SELDON_RACE == 'true' && github.run_attempt == 1 && (github.event_name == 'pull_request' || github.event_name == 'merge_group') && !github.event.pull_request.head.repo.fork && 'seldon-ci' || 'ubuntu-24.04' }}",
+   "job_id": "image-smoke",
+   "evidence": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L916"
+  },
+  {
+   "value": "no",
+   "kind": "github-hosted",
+   "label": "ubuntu-24.04",
+   "runs_on": "ubuntu-24.04",
+   "job_id": "image-smoke-hosted",
+   "evidence": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1092"
+  },
+  {
+   "value": "no",
+   "kind": "github-hosted",
+   "label": "ubuntu-24.04",
+   "runs_on": "ubuntu-24.04",
+   "job_id": "image-smoke-rescue",
+   "evidence": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1106"
+  }
+ ],
+ "repo": "OxyHQ/Homiio"
+}

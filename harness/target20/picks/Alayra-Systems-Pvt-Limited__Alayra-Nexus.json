@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/.github/workflows/ci.yml#L90 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/.github/workflows/ci.yml#L111 step: npm test",
+     "https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/package.json#L59 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "PARITY_REDIS_URL": "redis://localhost:6379",
+    "PARITY_DATABASE_URL": "postgresql://nexus:nexus@localhost:5432/nexus_parity"
+   },
+   "env": {
+    "PARITY_REDIS_URL": "redis://localhost:6379",
+    "PARITY_DATABASE_URL": "postgresql://nexus:nexus@localhost:5432/nexus_parity"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/package.json#L59",
+  "https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

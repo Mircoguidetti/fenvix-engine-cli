@@ -1,0 +1,55 @@
+{
+ "repo": "mnema-xyz/talk",
+ "jobs": [
+  {
+   "job_id": "e2e-build",
+   "name": "e2e-build",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci.yml",
+   "regex": "e2e\\-build( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-chromium",
+   "name": "e2e-shard (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci.yml",
+   "regex": "e2e\\-shard\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "e2e-browsers",
+   "name": "e2e (${{ matrix.browser }}${{ matrix.browser == 'webkit' && format(' {0}', matrix.shard) || '' }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(.*?.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e-webkit-macos",
+   "name": "e2e (webkit-macos-calls, ${{ matrix.group.name }})",
+   "file": ".github/workflows/ci-macos-calls.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "macos-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci-macos-calls.yml",
+   "regex": "e2e\\ \\(webkit\\-macos\\-calls,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  }
+ ]
+}

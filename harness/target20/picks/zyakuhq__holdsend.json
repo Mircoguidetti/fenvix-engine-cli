@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\ Postgres\\ races"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Real Postgres races",
+   "postgres": "https://raw.githubusercontent.com/zyakuhq/holdsend/6de6f097d7c19172581827dc88ad5475828ee2cc/.github/workflows/ci.yml#L64 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zyakuhq/holdsend/6de6f097d7c19172581827dc88ad5475828ee2cc/.github/workflows/ci.yml#L89 step: npx vitest run --no-file-parallelism packages/server/test/real-postgres.test.ts packages/server/test/drafts-real-postgres.test.ts packages/server/test/schema-lo"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --no-file-parallelism packages/server/test/real-postgres.test.ts packages/server/test/drafts-real-postgres.test.ts packages/server/test/schema-locks-real-postgres.test.ts test/contracts-real-postgres.test.ts --reporter=default --reporter=json --outputFile=pg-results.json",
+   "step_env": {
+    "HOLDSEND_PG_URL": "postgres://postgres:holdsend-ci@localhost:5432/holdsend"
+   },
+   "env": {
+    "HOLDSEND_PG_URL": "postgres://postgres:holdsend-ci@localhost:5432/holdsend"
+   },
+   "regex": "Real\\ Postgres\\ races",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/zyakuhq/holdsend/6de6f097d7c19172581827dc88ad5475828ee2cc/.github/workflows/ci.yml#L89",
+  "",
+  ""
+ ]
+}

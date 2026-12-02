@@ -1,0 +1,18 @@
+{
+ "repo": "Sefaria/ai-chatbot",
+ "jobs": [
+  {
+   "job_id": "widget",
+   "name": "Widget build and e2e",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.js fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/Sefaria/ai-chatbot/c688cea9c6019e7b77f3dff9a58783e929c4812e/playwright.config.js",
+   "regex": "Widget\\ build\\ and\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

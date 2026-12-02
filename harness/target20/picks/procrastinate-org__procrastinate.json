@@ -1,0 +1,101 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "py.+?",
+  "Benchmark"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "py${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L50 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L74 step: uv run --no-group docs $TEST_GROUPS pytest --cov=procrastinate --cov-branch"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-group docs $TEST_GROUPS pytest --cov=procrastinate --cov-branch",
+   "step_env": {
+    "TEST_GROUPS": "${{ matrix.groups }}",
+    "COVERAGE_FILE": ".coverage.${{ matrix.python-version }}",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PY_COLORS": "1"
+   },
+   "env": {
+    "TEST_GROUPS": "${{ matrix.groups }}",
+    "COVERAGE_FILE": ".coverage.${{ matrix.python-version }}",
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PY_COLORS": "1"
+   },
+   "regex": "py.+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "benchmark",
+   "name": "Benchmark",
+   "postgres": "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L116 services.postgres.image postgres:${{ needs.versions.outputs.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L236 step: uv run pytest -m \"benchmark\" --benchmark-json output.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m \"benchmark\" --benchmark-json output.json",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "Benchmark",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L74",
+  "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/akalsoftware/supaforge/ccdb5cb4d764bc46c909dd5aa379f2dff2752b19/.github/workflows/integration.yml#L16 services.source-db.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/akalsoftware/supaforge/ccdb5cb4d764bc46c909dd5aa379f2dff2752b19/.github/workflows/integration.yml#L88 step: npx vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --config vitest.integration.config.ts",
+   "step_env": {
+    "SUPAFORGE_TEST_SOURCE_URL": "postgresql://postgres:source-test-pass@localhost:15432/postgres",
+    "SUPAFORGE_TEST_TARGET_URL": "postgresql://postgres:target-test-pass@localhost:15433/postgres"
+   },
+   "env": {
+    "SUPAFORGE_TEST_SOURCE_URL": "postgresql://postgres:source-test-pass@localhost:15432/postgres",
+    "SUPAFORGE_TEST_TARGET_URL": "postgresql://postgres:target-test-pass@localhost:15433/postgres"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/akalsoftware/supaforge/ccdb5cb4d764bc46c909dd5aa379f2dff2752b19/packages/cli/vitest.integration.config.ts#L8",
+  "https://raw.githubusercontent.com/akalsoftware/supaforge/ccdb5cb4d764bc46c909dd5aa379f2dff2752b19/packages/cli/vitest.integration.config.ts#L8",
+  ""
+ ]
+}

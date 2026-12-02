@@ -1,0 +1,54 @@
+{
+ "workflow_file": "merv-typescript-ci.yml",
+ "workflow_path": ".github/workflows/merv-typescript-ci.yml",
+ "test_workflow_file": ".github/workflows/merv-typescript-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(.+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/rapidreview-io/Merv/7aed93555392a11ec66fa4f771a17e7f4fd13dc1/.github/workflows/merv-typescript-ci.yml#L129 step: docker run --detach --name merv-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rapidreview-io/Merv/7aed93555392a11ec66fa4f771a17e7f4fd13dc1/.github/workflows/merv-typescript-ci.yml#L164 step: node --import tsx --test \"${files[@]}\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --import tsx --test \"${files[@]}\"",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\ \\(.+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/rapidreview-io/Merv/7aed93555392a11ec66fa4f771a17e7f4fd13dc1/.github/workflows/merv-typescript-ci.yml#L164",
+  "",
+  ""
+ ]
+}

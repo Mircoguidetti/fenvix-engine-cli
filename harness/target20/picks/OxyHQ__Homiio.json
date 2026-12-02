@@ -1,0 +1,145 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "image\\-smoke",
+  ".*?",
+  ".*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "image-smoke",
+   "name": "image-smoke",
+   "postgres": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L282 services.postgres.image postgis/postgis:17-3.5",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1064 step: for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do"
+    ]
+   },
+   "key_env": [],
+   "cmd": "for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do",
+   "step_env": {},
+   "env": {
+    "API_DOCKERFILE": "${{ steps.reviewed_api.outputs.dockerfile }}",
+    "API_CONTEXT": "${{ steps.reviewed_api.outputs.context }}",
+    "API_TARGET": "${{ steps.reviewed_api.outputs.target }}",
+    "API_BUILD_INPUTS_SHA256": "${{ steps.reviewed_api.outputs.build_inputs_sha256 }}",
+    "WORKER_DOCKERFILE": "${{ steps.reviewed_worker.outputs.dockerfile }}",
+    "WORKER_CONTEXT": "${{ steps.reviewed_worker.outputs.context }}",
+    "WORKER_TARGET": "${{ steps.reviewed_worker.outputs.target }}",
+    "WORKER_BUILD_INPUTS_SHA256": "${{ steps.reviewed_worker.outputs.build_inputs_sha256 }}",
+    "SOURCE_TREE": "${{ steps.reviewed_api.outputs.source_tree }}",
+    "READ_CACHE": "${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}",
+    "API_IMAGE": "homiio-api:ci",
+    "WORKER_IMAGE": "homiio-worker:ci",
+    "DATABASE_URL": "postgres://homiio:homiio@127.0.0.1:5435/homiio",
+    "REDIS_URL": "redis://127.0.0.1:6385"
+   },
+   "regex": "image\\-smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "image-smoke-hosted",
+   "name": "${{ vars.CI_SELDON_RACE == 'true' && 'image-smoke' || 'image-smoke (seldon twin, off)' }}",
+   "postgres": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L282 services.postgres.image postgis/postgis:17-3.5",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1064 step: for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do"
+    ]
+   },
+   "key_env": [],
+   "cmd": "for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do",
+   "step_env": {},
+   "env": {
+    "API_DOCKERFILE": "${{ steps.reviewed_api.outputs.dockerfile }}",
+    "API_CONTEXT": "${{ steps.reviewed_api.outputs.context }}",
+    "API_TARGET": "${{ steps.reviewed_api.outputs.target }}",
+    "API_BUILD_INPUTS_SHA256": "${{ steps.reviewed_api.outputs.build_inputs_sha256 }}",
+    "WORKER_DOCKERFILE": "${{ steps.reviewed_worker.outputs.dockerfile }}",
+    "WORKER_CONTEXT": "${{ steps.reviewed_worker.outputs.context }}",
+    "WORKER_TARGET": "${{ steps.reviewed_worker.outputs.target }}",
+    "WORKER_BUILD_INPUTS_SHA256": "${{ steps.reviewed_worker.outputs.build_inputs_sha256 }}",
+    "SOURCE_TREE": "${{ steps.reviewed_api.outputs.source_tree }}",
+    "READ_CACHE": "${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}",
+    "API_IMAGE": "homiio-api:ci",
+    "WORKER_IMAGE": "homiio-worker:ci",
+    "DATABASE_URL": "postgres://homiio:homiio@127.0.0.1:5435/homiio",
+    "REDIS_URL": "redis://127.0.0.1:6385"
+   },
+   "regex": ".*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "image-smoke-rescue",
+   "name": "${{ vars.CI_SELDON_RACE == 'true' && 'image-smoke' || 'image-smoke (seldon rescue, off)' }}",
+   "postgres": "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L282 services.postgres.image postgis/postgis:17-3.5",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1064 step: for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do"
+    ]
+   },
+   "key_env": [],
+   "cmd": "for pkg in typescript jest ts-jest ts-node expo react-native react-dom @biomejs/biome; do",
+   "step_env": {},
+   "env": {
+    "API_DOCKERFILE": "${{ steps.reviewed_api.outputs.dockerfile }}",
+    "API_CONTEXT": "${{ steps.reviewed_api.outputs.context }}",
+    "API_TARGET": "${{ steps.reviewed_api.outputs.target }}",
+    "API_BUILD_INPUTS_SHA256": "${{ steps.reviewed_api.outputs.build_inputs_sha256 }}",
+    "WORKER_DOCKERFILE": "${{ steps.reviewed_worker.outputs.dockerfile }}",
+    "WORKER_CONTEXT": "${{ steps.reviewed_worker.outputs.context }}",
+    "WORKER_TARGET": "${{ steps.reviewed_worker.outputs.target }}",
+    "WORKER_BUILD_INPUTS_SHA256": "${{ steps.reviewed_worker.outputs.build_inputs_sha256 }}",
+    "SOURCE_TREE": "${{ steps.reviewed_api.outputs.source_tree }}",
+    "READ_CACHE": "${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}",
+    "API_IMAGE": "homiio-api:ci",
+    "WORKER_IMAGE": "homiio-worker:ci",
+    "DATABASE_URL": "postgres://homiio:homiio@127.0.0.1:5435/homiio",
+    "REDIS_URL": "redis://127.0.0.1:6385"
+   },
+   "regex": ".*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/OxyHQ/Homiio/21f2e6c043144a75f841dd756d084f9f92efcf10/.github/workflows/ci.yml#L1064",
+  "",
+  ""
+ ]
+}

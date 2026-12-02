@@ -1,0 +1,172 @@
+{
+ "workflow_file": "testsuite.yml",
+ "workflow_path": ".github/workflows/testsuite.yml",
+ "test_workflow_file": ".github/workflows/testsuite.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testing \\(ubuntu\\-latest, 3\\.10\\)",
+  "min_deps\\ testing",
+  "min_versions\\ testing",
+  "Warnings\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Testing",
+   "postgres": "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L33 services.postgres.image postgres:10.8",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L110 step: python -m pytest --cov=hera_mc --cov-config=.coveragerc --cov-report xml:./coverage.xml --junitxml=test-reports/xunit.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest --cov=hera_mc --cov-config=.coveragerc --cov-report xml:./coverage.xml --junitxml=test-reports/xunit.xml",
+   "step_env": {
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "ENV_NAME": "tests",
+    "PYTHON": "${{ matrix.python-version }}",
+    "WITH_SUDO": "True",
+    "OS": "${{ matrix.os }}",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "Testing \\(ubuntu\\-latest, 3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "min_deps",
+   "name": "min_deps testing",
+   "postgres": "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L33 services.postgres.image postgres:10.8",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L199 step: pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml",
+   "step_env": {
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "ENV_NAME": "min_deps",
+    "PYTHON": "3.11",
+    "WITH_SUDO": "True",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "min_deps\\ testing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "min_versions",
+   "name": "min_versions testing",
+   "postgres": "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L33 services.postgres.image postgres:10.8",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L199 step: pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml",
+   "step_env": {
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "ENV_NAME": "min_versions",
+    "PYTHON": "3.10",
+    "WITH_SUDO": "True",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "min_versions\\ testing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "warning_tests",
+   "name": "Warnings Test",
+   "postgres": "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L33 services.postgres.image postgres:10.8",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L397 step: python -m pytest -W error"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -W error",
+   "step_env": {
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "ENV_NAME": "tests",
+    "PYTHON": "3.11",
+    "WITH_SUDO": "True",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "Warnings\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/.github/workflows/testsuite.yml#L110",
+  "https://raw.githubusercontent.com/HERA-Team/hera_mc/340072ab26ab17b98af355ba172636fdebc8c879/setup.cfg",
+  "config without -n"
+ ]
+}

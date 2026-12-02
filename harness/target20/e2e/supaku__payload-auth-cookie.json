@@ -1,0 +1,18 @@
+{
+ "repo": "supaku/payload-auth-cookie",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/supaku/payload-auth-cookie/8eb5b5c25d36d82657f3cda31e4916b13da18397/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

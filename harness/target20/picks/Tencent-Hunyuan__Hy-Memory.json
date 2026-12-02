@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "sdk"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sdk",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/.github/workflows/ci.yml#L33 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/.github/workflows/ci.yml#L57 step: uv run pytest tests/test_chroma_content_update.py -q -o log_cli=false -m \"integration or not integration\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/test_chroma_content_update.py -q -o log_cli=false -m \"integration or not integration\"",
+   "step_env": {},
+   "env": {
+    "HY_MEMORY_TEST_POSTGRES_DSN": "postgresql://hy_memory:hy_memory_test@localhost:5432/hy_memory_test"
+   },
+   "regex": "sdk",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/.github/workflows/ci.yml#L57",
+  "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-Memory/d8138b501a755f662a024f7e8eb879613eabf1d3/pyproject.toml",
+  "config without -n"
+ ]
+}

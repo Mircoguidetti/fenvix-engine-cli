@@ -1,0 +1,244 @@
+{
+ "workflow_file": "ci-full.yml",
+ "workflow_path": ".github/workflows/ci-full.yml",
+ "test_workflow_file": ".github/workflows/ci-full.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Authority\\ edit\\ in\\ place,\\ live\\ and\\ mutation\\ controls",
+  "Blueprint\\ runtime,\\ gate\\ and\\ installation\\ controls",
+  "Live\\ change\\-request\\ and\\ Main\\ target\\ gates\\ against\\ a\\ real\\ PostgreSQL",
+  "Live\\ authorization\\ gates\\ against\\ a\\ real\\ PostgreSQL",
+  "Task\\ read\\-load\\ contract"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "authority_edit_controls",
+   "name": "Authority edit in place, live and mutation controls",
+   "postgres": "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L71 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L1106 step: npm run test:authority-edit",
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/backend/package.json#L125 test:authority-edit: jest --runInBand --testPathIgnorePatterns=/node_modules/ --runTestsByPath src/__tests__/authorityEditLive.test.ts src/__tests__/authorityEditFollowupsLive.test."
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:authority-edit",
+   "step_env": {
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci"
+   },
+   "env": {
+    "PGHOST": "postgres",
+    "PGPORT": "5432",
+    "PGUSER": "relayhall_ci",
+    "PGPASSWORD": "relayhall_ci",
+    "PGDATABASE": "relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci",
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci"
+   },
+   "regex": "Authority\\ edit\\ in\\ place,\\ live\\ and\\ mutation\\ controls",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "blueprint_controls",
+   "name": "Blueprint runtime, gate and installation controls",
+   "postgres": "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L71 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L1244 step: python3 -c 'import pytest' 2>/dev/null || pip install --quiet --break-system-packages pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python3 -c 'import pytest' 2>/dev/null || pip install --quiet --break-system-packages pytest",
+   "step_env": {},
+   "env": {
+    "PGHOST": "postgres",
+    "PGPORT": "5432",
+    "PGUSER": "relayhall_ci",
+    "PGPASSWORD": "relayhall_ci",
+    "PGDATABASE": "relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "CI": "true"
+   },
+   "regex": "Blueprint\\ runtime,\\ gate\\ and\\ installation\\ controls",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "live_gates_targets",
+   "name": "Live change-request and Main target gates against a real PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L71 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L1438 step: npm run test:change-requests",
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/backend/package.json#L101 test:change-requests: jest --runInBand --testPathIgnorePatterns=/node_modules/ --runTestsByPath src/__tests__/changeRequestsLive.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:change-requests",
+   "step_env": {
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci"
+   },
+   "env": {
+    "PGHOST": "postgres",
+    "PGPORT": "5432",
+    "PGUSER": "relayhall_ci",
+    "PGPASSWORD": "relayhall_ci",
+    "PGDATABASE": "relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci",
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "RELAYHALL_LIVE_REQUIRED": "true"
+   },
+   "regex": "Live\\ change\\-request\\ and\\ Main\\ target\\ gates\\ against\\ a\\ real\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "live_gates",
+   "name": "Live authorization gates against a real PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L71 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L1837 step: npm run test:list-parity",
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/backend/package.json#L45 test:list-parity: jest --runInBand --testPathIgnorePatterns=/node_modules/ --runTestsByPath src/__tests__/listPointParity.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:list-parity",
+   "step_env": {
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci"
+   },
+   "env": {
+    "PGHOST": "postgres",
+    "PGPORT": "5432",
+    "PGUSER": "relayhall_ci",
+    "PGPASSWORD": "relayhall_ci",
+    "PGDATABASE": "relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "CI": "true",
+    "P2D_COMPILED": "1",
+    "RELAYHALL_BOOT_CHECK": "1",
+    "RELAYHALL_DEPLOYMENT_ID": "11111111-1111-4111-8111-111111111111",
+    "RELAYHALL_LIVE_REQUIRED": "true"
+   },
+   "regex": "Live\\ authorization\\ gates\\ against\\ a\\ real\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "scale_load",
+   "name": "Task read-load contract",
+   "postgres": "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L71 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/.github/workflows/ci-full.yml#L3569 step: npm run test:scale-load",
+     "https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/backend/package.json#L63 test:scale-load: jest --runInBand --testPathIgnorePatterns=/node_modules/ --runTestsByPath src/__tests__/scaleReadLoad.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:scale-load",
+   "step_env": {
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci"
+   },
+   "env": {
+    "PGHOST": "postgres",
+    "PGPORT": "5432",
+    "PGUSER": "relayhall_ci",
+    "PGPASSWORD": "relayhall_ci",
+    "PGDATABASE": "relayhall_ci",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "relayhall_ci",
+    "DB_USER": "relayhall_ci",
+    "DB_PASSWORD": "relayhall_ci",
+    "CI": "true",
+    "RELAYHALL_TEST_DB_URL": "postgres://relayhall_ci:relayhall_ci@postgres:5432/relayhall_ci"
+   },
+   "regex": "Task\\ read\\-load\\ contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/relayhall/relayhall/2c4667fee2c4122a300e05dcbfe95b4884b6aa79/backend/package.json#L125",
+  "",
+  ""
+ ]
+}

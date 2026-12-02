@@ -1,0 +1,81 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test / Backend\\ tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "Backend tests (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/moto-ogs/project-phoenix/2ede03181817c126b863b4329fd5ebba9bf69273/.github/workflows/test.yml#L93 services.postgres.image postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/moto-ogs/project-phoenix/2ede03181817c126b863b4329fd5ebba9bf69273/.github/workflows/test.yml#L307 step: node --test scripts/db-snapshot-roles.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/db-snapshot-roles.test.mjs",
+   "step_env": {},
+   "env": {
+    "PHX_TEST_RUN_ID": "ci-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}",
+    "BASE_REF": "${{ inputs.base_ref }}",
+    "RESTORE_SNAPSHOT": "${{ steps.db-snapshot.outputs.cache-hit == 'true' }}",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "PHOENIX_AUTH_PASSWORD": "phoenix_auth_test",
+    "PHOENIX_DEMO_PASSWORD": "phoenix_demo_test",
+    "BACKEND_CACHE_PREFIX": "backend-build${{ inputs.backend-race && '-race' || '' }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ matrix.shard }}-${{ hashFiles('backend/go.sum', 'scripts/backend-architecture/go.sum') }}-",
+    "BACKEND_SOURCE_HASH": "${{ github.event_name == 'pull_request' && 'reader' || hashFiles('backend/**/*.go', 'scripts/backend-architecture/**/*.go', 'scripts/backend-test-matrix.sh') }}",
+    "DB_DSN": "postgres://postgres:postgres@localhost:5432/phoenix_test?sslmode=disable",
+    "DB_MAX_OPEN_CONNS": "40",
+    "DB_MAX_IDLE_CONNS": "40",
+    "DB_CONN_MAX_LIFETIME": "30m",
+    "DB_CONN_MAX_IDLE_TIME": "10m",
+    "TEST_DB_DSN": "postgres://postgres:postgres@localhost:5432/phoenix_test?sslmode=disable",
+    "AUTH_JWT_SECRET": "ci-test-secret-must-be-at-least-32-chars-long",
+    "FRONTEND_URL": "http://localhost:3000",
+    "PARENTS_URL": "http://parents.localhost:3000",
+    "SCHOOL_URL": "http://schule.localhost:3000",
+    "CATERER_URL": "http://caterer.localhost:3000",
+    "TRAEGER_URL": "http://traeger.localhost:3000",
+    "NEXT_PUBLIC_OPERATOR_HOSTNAME": "operator.localhost:3000",
+    "TENANT_DOMAIN": "localhost",
+    "FULL_SUITE": "${{ !inputs.changed-scope || inputs.full-backend-suite || inputs.base_ref == '' }}",
+    "SHARD_INDEX": "${{ matrix.shard }}",
+    "BACKEND_RACE": "${{ inputs.backend-race }}",
+    "SPLIT_SUITES": "${{ inputs.backend-race }}"
+   },
+   "regex": "Test / Backend\\ tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "nightly.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/moto-ogs/project-phoenix/2ede03181817c126b863b4329fd5ebba9bf69273/.github/workflows/test.yml#L307",
+  "",
+  ""
+ ]
+}

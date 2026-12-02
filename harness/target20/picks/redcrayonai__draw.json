@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/build-web.yml",
+ "caller_job": "build-web",
+ "test_job_names": [
+  "build\\-web / build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/redcrayonai/draw/f62efdd7a5c211b0f5d79adeccf18568a816bee0/.github/workflows/build-web.yml#L23 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/redcrayonai/draw/f62efdd7a5c211b0f5d79adeccf18568a816bee0/.github/workflows/build-web.yml#L84 step: pnpm test",
+     "https://raw.githubusercontent.com/redcrayonai/draw/f62efdd7a5c211b0f5d79adeccf18568a816bee0/web/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/redcrayon_test?sslmode=disable",
+    "LABELS": "${{ toJSON(github.event.pull_request.labels.*.name) }}"
+   },
+   "regex": "build\\-web / build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/compose-smoke.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/redcrayonai/draw/f62efdd7a5c211b0f5d79adeccf18568a816bee0/web/package.json#L11",
+  "https://raw.githubusercontent.com/redcrayonai/draw/f62efdd7a5c211b0f5d79adeccf18568a816bee0/web/vite.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Temporal\\ Conformance\\ \\(live\\ PG\\ \\+\\ MySQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "temporal-conformance",
+   "name": "Temporal Conformance (live PG + MySQL)",
+   "postgres": "https://raw.githubusercontent.com/objectstack-ai/objectstack/202cc2860dfc789d3a9137e0ecf9352830a2a67a/.github/workflows/ci.yml#L2648 services.postgres.image mirror.gcr.io/pgvector/pgvector:0.8.7-pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/objectstack-ai/objectstack/202cc2860dfc789d3a9137e0ecf9352830a2a67a/.github/workflows/ci.yml#L2883 step: pnpm --filter @objectstack/metadata-protocol exec vitest run live-mysql live-postgres"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @objectstack/metadata-protocol exec vitest run live-mysql live-postgres",
+   "step_env": {
+    "OS_TEST_MYSQL_URL": "mysql://root:root@127.0.0.1:3306/conformance",
+    "OS_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "OS_EXPECT_LIVE_DIALECT_MATRIX": "1"
+   },
+   "env": {
+    "INSTALL_ARGS": "${{ inputs.install-args }}",
+    "TURBO_CACHE": "${{ (github.event_name == 'merge_group' || ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main')) && 'local:rw,remote:rw' || 'local:rw,remote:r' }}",
+    "TURBO_TOKEN": "${{ (github.event_name == 'merge_group' || github.ref == 'refs/heads/main') && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY != '' && secrets.TURBO_TOKEN || '' }}",
+    "TURBO_TEAM": "${{ vars.TURBO_TEAM }}",
+    "TURBO_REMOTE_CACHE_SIGNATURE_KEY": "${{ (github.event_name == 'merge_group' || github.ref == 'refs/heads/main') && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}",
+    "TZ": "America/New_York",
+    "OS_TEST_POSTGRES_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "OS_TEST_MYSQL_URL": "mysql://root:root@127.0.0.1:3306/conformance",
+    "OS_EXPECT_LIVE_DIALECT_MATRIX": "1"
+   },
+   "regex": "Temporal\\ Conformance\\ \\(live\\ PG\\ \\+\\ MySQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/objectstack-ai/objectstack/202cc2860dfc789d3a9137e0ecf9352830a2a67a/.github/workflows/ci.yml#L2883",
+  "",
+  ""
+ ]
+}

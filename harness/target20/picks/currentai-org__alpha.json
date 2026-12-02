@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web\\ unit\\ tests\\ \\(database\\)",
+  "agent\\-service\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web-unit-stateful",
+   "name": "web unit tests (database)",
+   "postgres": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/ci.yml#L114 services.postgres.image mirror.gcr.io/library/postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/ci.yml#L141 step: pnpm test:ci:stateful",
+     "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/package.json#L37 test:ci:stateful: CI_HERMETIC=true vitest run --project=server-stateful --no-file-parallelism --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:ci:stateful",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aipotluck_test"
+   },
+   "regex": "web\\ unit\\ tests\\ \\(database\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "agent-service",
+   "name": "agent-service tests",
+   "postgres": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/ci.yml#L195 step: service postgresql start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/ci.yml#L201 step: make test",
+     "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/agent-service/Makefile#L31 make test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test",
+   "step_env": {
+    "AGENT_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/agent_tasks_test"
+   },
+   "env": {
+    "AGENT_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/agent_tasks_test"
+   },
+   "regex": "agent\\-service\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/package.json#L37",
+  "",
+  ""
+ ]
+}

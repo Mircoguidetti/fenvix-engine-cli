@@ -1,0 +1,30 @@
+{
+ "repo": "ayunis-core/ayunis-core",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-shard",
+   "name": "Browser e2e (${{ matrix.shardIndex }}/${{ matrix.shardTotal }})",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/.github/workflows/e2e-tests.yml",
+   "regex": "Browser\\ e2e\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e",
+   "name": "Browser e2e",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/ayunis-core/ayunis-core/32ed53d0368d26980cca32c3da987699a668edd0/.github/workflows/e2e-tests.yml",
+   "regex": "Browser\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

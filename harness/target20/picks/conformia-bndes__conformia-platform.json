@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": "backend",
+ "test_job_names": [
+  "Backend / Test\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/conformia-bndes/conformia-platform/533301ccf65430c57ba32e205a27d2c934dac02c/.github/workflows/ci-backend.yml#L156 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/conformia-bndes/conformia-platform/533301ccf65430c57ba32e205a27d2c934dac02c/.github/workflows/ci-backend.yml step: uv run pytest backend/tests/ -q --durations=10    --junitxml=reports/junit-backend.xml    --cov=backend/app --cov-fail-under=70    --cov-report=term-missing:ski"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest backend/tests/ -q --durations=10    --junitxml=reports/junit-backend.xml    --cov=backend/app --cov-fail-under=70    --cov-report=term-missing:skip-covered    --cov-report=xml:reports/coverage.xml",
+   "step_env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgresql+psycopg2://migracao:migracao-descartavel@127.0.0.1:5432/migracao"
+   },
+   "env": {
+    "MIGRATION_TEST_DATABASE_URL": "postgresql+psycopg2://migracao:migracao-descartavel@127.0.0.1:5432/migracao"
+   },
+   "regex": "Backend / Test\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/conformia-bndes/conformia-platform/533301ccf65430c57ba32e205a27d2c934dac02c/.github/workflows/ci-backend.yml",
+  "",
+  ""
+ ]
+}

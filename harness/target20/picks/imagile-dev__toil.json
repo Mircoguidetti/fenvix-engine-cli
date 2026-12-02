@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Databases\\ \\(integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Databases (integration)",
+   "postgres": "https://raw.githubusercontent.com/imagile-dev/toil/f767a5788bfa5cbab8537058caa6975cad5d16cc/.github/workflows/ci.yml#L281 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/imagile-dev/toil/f767a5788bfa5cbab8537058caa6975cad5d16cc/.github/workflows/ci.yml#L267 step: npm run test:integration",
+     "https://raw.githubusercontent.com/imagile-dev/toil/f767a5788bfa5cbab8537058caa6975cad5d16cc/package.json#L56 test:integration: vitest run test/db/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {},
+   "env": {
+    "TOIL_TEST_PG_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "TOIL_TEST_MYSQL_URL": "mysql://root:mysql@localhost:3306/",
+    "TOIL_TEST_MARIADB_URL": "mysql://root:mysql@localhost:3307/",
+    "TOIL_TEST_SQLSERVER_URL": "mssql://sa:Toil-test-Pa55word@localhost:1433/master",
+    "TOIL_TEST_ORACLE_URL": "oracle://system:toil_test_pw@localhost:1521/FREEPDB1",
+    "TOIL_TEST_HIVE_URL": "hive://hive:hive@localhost:10000/?webui=10002"
+   },
+   "regex": "Databases\\ \\(integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/imagile-dev/toil/f767a5788bfa5cbab8537058caa6975cad5d16cc/package.json#L56",
+  "https://raw.githubusercontent.com/imagile-dev/toil/f767a5788bfa5cbab8537058caa6975cad5d16cc/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

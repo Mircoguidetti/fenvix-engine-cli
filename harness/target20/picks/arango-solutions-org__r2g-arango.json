@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/arango-solutions-org/r2g-arango/8358898fa9890d39c7de95f6c2f54c61a84a0a12/.github/workflows/ci.yml#L71 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arango-solutions-org/r2g-arango/8358898fa9890d39c7de95f6c2f54c61a84a0a12/.github/workflows/ci.yml#L86 step: pytest tests/integration/ -v -m integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/integration/ -v -m integration",
+   "step_env": {
+    "PG_CONN": "postgresql://r2g:r2g_test_2026@localhost:5432/northwind",
+    "MYSQL_CONN": "mysql://r2g:r2g_test_2026@localhost:3306/shop",
+    "MSSQL_CONN": "mssql://sa:r2g_Test_2026!@localhost:1433/shop",
+    "CLICKHOUSE_DSN": "clickhouse://r2g:r2g_test_2026@localhost:8124/forge",
+    "ARANGO_ENDPOINT": "http://localhost:8540",
+    "ARANGO_PASSWORD": "r2g_test_2026"
+   },
+   "env": {
+    "PG_CONN": "postgresql://r2g:r2g_test_2026@localhost:5432/northwind",
+    "MYSQL_CONN": "mysql://r2g:r2g_test_2026@localhost:3306/shop",
+    "MSSQL_CONN": "mssql://sa:r2g_Test_2026!@localhost:1433/shop",
+    "CLICKHOUSE_DSN": "clickhouse://r2g:r2g_test_2026@localhost:8124/forge",
+    "ARANGO_ENDPOINT": "http://localhost:8540",
+    "ARANGO_PASSWORD": "r2g_test_2026"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/arango-solutions-org/r2g-arango/8358898fa9890d39c7de95f6c2f54c61a84a0a12/.github/workflows/ci.yml#L86",
+  "https://raw.githubusercontent.com/arango-solutions-org/r2g-arango/8358898fa9890d39c7de95f6c2f54c61a84a0a12/pyproject.toml",
+  "config without -n"
+ ]
+}

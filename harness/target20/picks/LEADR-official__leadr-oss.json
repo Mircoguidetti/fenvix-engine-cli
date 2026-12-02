@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/LEADR-official/leadr-oss/26a6c2fe895b3c8021f200f025ed87f5797011e3/.github/workflows/ci.yaml#L61 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LEADR-official/leadr-oss/26a6c2fe895b3c8021f200f025ed87f5797011e3/.github/workflows/ci.yaml step: uv run pytest -x    --cov=src    tests -n 2 --dist loadgroup    -p no:pastebin -p no:nose -p no:doctest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -x    --cov=src    tests -n 2 --dist loadgroup    -p no:pastebin -p no:nose -p no:doctest",
+   "step_env": {
+    "DB_NAME": "${{ vars.DB_NAME }}",
+    "DB_USER": "${{ vars.DB_USER }}",
+    "DB_PASSWORD": "${{ secrets.DB_PASSWORD }}",
+    "ENABLE_ADMIN_API": "True",
+    "ENABLE_CLIENT_API": "True"
+   },
+   "env": {
+    "DB_NAME": "${{ vars.DB_NAME }}",
+    "DB_USER": "${{ vars.DB_USER }}",
+    "DB_PASSWORD": "${{ secrets.DB_PASSWORD }}",
+    "ENABLE_ADMIN_API": "True",
+    "ENABLE_CLIENT_API": "True",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 2 https://raw.githubusercontent.com/LEADR-official/leadr-oss/26a6c2fe895b3c8021f200f025ed87f5797011e3/.github/workflows/ci.yaml",
+  "",
+  ""
+ ]
+}

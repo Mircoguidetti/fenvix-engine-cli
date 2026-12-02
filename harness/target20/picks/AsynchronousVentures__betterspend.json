@@ -1,0 +1,59 @@
+{
+ "workflow_file": "docker-ci.yml",
+ "workflow_path": ".github/workflows/docker-ci.yml",
+ "test_workflow_file": ".github/workflows/docker-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Full\\ CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "full-ci",
+   "name": "Full CI",
+   "postgres": "https://raw.githubusercontent.com/AsynchronousVentures/betterspend/17b6ef3750ef90613d5b4fa5c2ffb89e4721da46/.github/workflows/docker-ci.yml#L230 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AsynchronousVentures/betterspend/17b6ef3750ef90613d5b4fa5c2ffb89e4721da46/.github/workflows/docker-ci.yml#L256 step: node --test .github/scripts/release-workflow-policy.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test .github/scripts/release-workflow-policy.test.mjs",
+   "step_env": {},
+   "env": {
+    "REDIS_TEST_URL": "redis://127.0.0.1:6379",
+    "REQUIRE_REDIS_TEST": "true",
+    "DATABASE_URL": "postgresql://betterspend@127.0.0.1:5432/betterspend_test"
+   },
+   "regex": "Full\\ CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AsynchronousVentures/betterspend/17b6ef3750ef90613d5b4fa5c2ffb89e4721da46/.github/workflows/docker-ci.yml#L256",
+  "",
+  ""
+ ]
+}

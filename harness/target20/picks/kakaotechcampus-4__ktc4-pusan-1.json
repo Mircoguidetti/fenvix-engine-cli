@@ -1,0 +1,63 @@
+{
+ "workflow_file": "be-ci.yml",
+ "workflow_path": ".github/workflows/be-ci.yml",
+ "test_workflow_file": ".github/workflows/be-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ type\\ check\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "feature/**",
+    "fix/**",
+    "chore/**",
+    "refactor/**",
+    "perf/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint, type check and test",
+   "postgres": "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-pusan-1/34d60b434b3785209169892e8ddb731fa4128cbf/.github/workflows/be-ci.yml#L42 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-pusan-1/34d60b434b3785209169892e8ddb731fa4128cbf/.github/workflows/be-ci.yml#L103 step: uv run pytest -rs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -rs",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://irya:test@localhost:5432/irya"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://irya:test@localhost:5432/irya"
+   },
+   "regex": "Lint,\\ type\\ check\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-pusan-1/34d60b434b3785209169892e8ddb731fa4128cbf/.github/workflows/be-ci.yml#L103",
+  "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-pusan-1/34d60b434b3785209169892e8ddb731fa4128cbf/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

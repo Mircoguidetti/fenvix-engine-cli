@@ -1,0 +1,64 @@
+{
+ "workflow_file": "integracao.yml",
+ "workflow_path": ".github/workflows/integracao.yml",
+ "test_workflow_file": ".github/workflows/integracao.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testes",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AppActa/acta-mcp/fa53b262552af321e0c028d9eb93c8911a5ce7fb/.github/workflows/integracao.yml#L33 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AppActa/acta-mcp/fa53b262552af321e0c028d9eb93c8911a5ce7fb/.github/workflows/integracao.yml#L42 step: pytest -q"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "cmd": "pytest -q",
+   "step_env": {},
+   "env": {
+    "ACTA_ENV": "test",
+    "ACTA_AUTH_MODE": "disabled",
+    "TEST_DATABASE_URL": "postgresql://acta:acta@localhost:5433/acta",
+    "TEST_MONGODB_URI": "mongodb://localhost:27018",
+    "TEST_QDRANT_CLUSTER_ENDPOINT": "${{ secrets.TEST_QDRANT_CLUSTER_ENDPOINT }}",
+    "TEST_QDRANT_API_KEY": "${{ secrets.TEST_QDRANT_API_KEY }}",
+    "GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}"
+   },
+   "regex": "testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AppActa/acta-mcp/fa53b262552af321e0c028d9eb93c8911a5ce7fb/.github/workflows/integracao.yml#L42",
+  "https://raw.githubusercontent.com/AppActa/acta-mcp/fa53b262552af321e0c028d9eb93c8911a5ce7fb/pyproject.toml",
+  "config without -n"
+ ]
+}

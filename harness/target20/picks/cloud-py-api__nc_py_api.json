@@ -1,0 +1,67 @@
+{
+ "workflow_file": "analysis-coverage.yml",
+ "workflow_path": ".github/workflows/analysis-coverage.yml",
+ "test_workflow_file": ".github/workflows/analysis-coverage.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "stable34\\ \u2022\\ \ud83d\udc0d3\\.11\\ \u2022\\ PgSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-pgsql",
+   "name": "${{ matrix.nextcloud }} \u2022 \ud83d\udc0d${{ matrix.python }} \u2022 PgSQL",
+   "postgres": "https://raw.githubusercontent.com/cloud-py-api/nc_py_api/e463b035328b4c3c9e46e9550dbff21e5be11b8f/.github/workflows/analysis-coverage.yml#L387 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cloud-py-api/nc_py_api/e463b035328b4c3c9e46e9550dbff21e5be11b8f/.github/workflows/analysis-coverage.yml#L141 step: coverage run --data-file=.coverage.ci -m pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "coverage run --data-file=.coverage.ci -m pytest",
+   "step_env": {
+    "NPA_TIMEOUT": "None",
+    "NPA_TIMEOUT_DAV": "None",
+    "NPA_NC_CERT": "False"
+   },
+   "env": {
+    "NC_dbname": "nextcloud_abz",
+    "DATABASE_PGSQL": "1",
+    "DB_PORT": "4444",
+    "NPA_TIMEOUT": "None",
+    "NPA_TIMEOUT_DAV": "None",
+    "NPA_NC_CERT": "False"
+   },
+   "regex": "stable34\\ \u2022\\ \ud83d\udc0d3\\.11\\ \u2022\\ PgSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "nextcloud": "stable34",
+     "python": "3.11",
+     "php": "8.2"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cloud-py-api/nc_py_api/e463b035328b4c3c9e46e9550dbff21e5be11b8f/.github/workflows/analysis-coverage.yml#L141",
+  "",
+  ""
+ ]
+}

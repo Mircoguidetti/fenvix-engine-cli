@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-postgres.yml",
+ "workflow_path": ".github/workflows/ci-postgres.yml",
+ "test_workflow_file": ".github/workflows/ci-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/.github/workflows/ci-postgres.yml#L24 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/.github/workflows/ci-postgres.yml step: pytest -q -m postgres_only    tests/integration/test_rls_audit_tables.py    tests/integration/test_rls_tenant_tables.py    tests/integration/test_admin_bypass_r"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q -m postgres_only    tests/integration/test_rls_audit_tables.py    tests/integration/test_rls_tenant_tables.py    tests/integration/test_admin_bypass_rls.py",
+   "step_env": {
+    "ABS_TEST_POSTGRES_ADMIN_URL": "postgresql://abs_admin:abs_admin@localhost:5432/abs_rls_test",
+    "ABS_TEST_POSTGRES_RLS_URL": "postgresql://abs_app_rls:abs_app_rls@localhost:5432/abs_rls_test"
+   },
+   "env": {
+    "ABS_DATABASE_URL": "postgresql://abs_app:abs_app@localhost:5432/abs_rls_test",
+    "ABS_TEST_POSTGRES_URL": "postgresql://abs_app:abs_app@localhost:5432/abs_rls_test",
+    "PGPASSWORD": "abs_app",
+    "ABS_TEST_POSTGRES_ADMIN_URL": "postgresql://abs_admin:abs_admin@localhost:5432/abs_rls_test",
+    "ABS_TEST_POSTGRES_RLS_URL": "postgresql://abs_app_rls:abs_app_rls@localhost:5432/abs_rls_test"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/.github/workflows/ci-postgres.yml",
+  "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(Python\\ 3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests (Python ${{ matrix.python }})",
+   "postgres": "https://raw.githubusercontent.com/databricks-solutions/ingestion-workbench/301e4aeffeca7c89f0f17e7f1f36b7edfebae760/.github/workflows/tests.yml#L59 step: docker run -d --name pg -p 5432:5432 -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/databricks-solutions/ingestion-workbench/301e4aeffeca7c89f0f17e7f1f36b7edfebae760/.github/workflows/tests.yml#L89 step: pytest -q -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q -p no:cacheprovider",
+   "step_env": {
+    "LAKEFED_TEST_PG": "postgresql://postgres@localhost:5432/postgres",
+    "LAKEFED_APP_TEST_PG": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "LAKEFED_TEST_PG": "postgresql://postgres@localhost:5432/postgres",
+    "LAKEFED_APP_TEST_PG": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "regex": "tests\\ \\(Python\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/databricks-solutions/ingestion-workbench/301e4aeffeca7c89f0f17e7f1f36b7edfebae760/.github/workflows/tests.yml#L89",
+  "https://raw.githubusercontent.com/databricks-solutions/ingestion-workbench/301e4aeffeca7c89f0f17e7f1f36b7edfebae760/pytest.ini",
+  "config without -n"
+ ]
+}

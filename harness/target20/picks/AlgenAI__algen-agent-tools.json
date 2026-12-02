@@ -1,0 +1,56 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL integration",
+   "postgres": "https://raw.githubusercontent.com/AlgenAI/algen-agent-tools/3bea07012bad49023656a24fe067c90e5115eea6/.github/workflows/quality.yml#L60 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AlgenAI/algen-agent-tools/3bea07012bad49023656a24fe067c90e5115eea6/.github/workflows/quality.yml#L83 step: pytest -q -p no:cacheprovider -m integration -rs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q -p no:cacheprovider -m integration -rs",
+   "step_env": {
+    "ALGEN_TOOLS_TEST_POSTGRES_DSN": "postgresql://algen:algen_password@localhost:5432/algen_tools_test"
+   },
+   "env": {
+    "ALGEN_TOOLS_TEST_POSTGRES_DSN": "postgresql://algen:algen_password@localhost:5432/algen_tools_test"
+   },
+   "regex": "PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AlgenAI/algen-agent-tools/3bea07012bad49023656a24fe067c90e5115eea6/.github/workflows/quality.yml#L83",
+  "https://raw.githubusercontent.com/AlgenAI/algen-agent-tools/3bea07012bad49023656a24fe067c90e5115eea6/pyproject.toml",
+  "config without -n"
+ ]
+}

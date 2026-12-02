@@ -1,0 +1,42 @@
+{
+ "repo": "OCLR-dev/OCLR-website",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "header-e2e",
+   "name": "header-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/.github/workflows/ci.yml",
+   "regex": "header\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "remote-e2e",
+   "name": "remote-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/.github/workflows/ci.yml",
+   "regex": "remote\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

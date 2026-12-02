@@ -1,0 +1,64 @@
+{
+ "workflow_file": "pr-validate.yml",
+ "workflow_path": ".github/workflows/pr-validate.yml",
+ "test_workflow_file": ".github/workflows/e2e.yml",
+ "caller_job": "validate-e2e",
+ "test_job_names": [
+  "validate\\-e2e / browser"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main",
+    "docs/testing-*",
+    "ci/postgresql-test-*",
+    "test/backend-e2e-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "browser",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CIT-U-Computer-Students-Society/IPES/44ea41dd6517ad1ef7551e3a09891cbfc1e60318/.github/workflows/e2e.yml#L21 services.postgres.image postgres:17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CIT-U-Computer-Students-Society/IPES/44ea41dd6517ad1ef7551e3a09891cbfc1e60318/.github/workflows/e2e.yml#L59 step: npm run test:harness",
+     "https://raw.githubusercontent.com/CIT-U-Computer-Students-Society/IPES/44ea41dd6517ad1ef7551e3a09891cbfc1e60318/frontend/package.json#L20 test:harness: node --test scripts/verify-evidence.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:harness",
+   "step_env": {},
+   "env": {
+    "IPES_TEST_BOOTSTRAP_PASSWORD": "ipes_test_bootstrap_local",
+    "IPES_E2E_EXPANDED": "${{ inputs.expanded && '1' || '0' }}"
+   },
+   "regex": "validate\\-e2e / browser",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "e2e-expanded.yml",
+   ".github/workflows/e2e.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CIT-U-Computer-Students-Society/IPES/44ea41dd6517ad1ef7551e3a09891cbfc1e60318/frontend/package.json#L20",
+  "",
+  ""
+ ]
+}

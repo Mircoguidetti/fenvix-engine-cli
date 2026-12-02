@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ format\\ and\\ types"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, format and types",
+   "postgres": "https://raw.githubusercontent.com/brume-app/brume/3f11b9a967b58783ae190abcfea26487c3e96efe/.github/workflows/ci.yml#L22 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/brume-app/brume/3f11b9a967b58783ae190abcfea26487c3e96efe/.github/workflows/ci.yml#L50 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/brume-app/brume/3f11b9a967b58783ae190abcfea26487c3e96efe/package.json#L15 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:coverage",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://brume:brume@localhost:5432/brume"
+   },
+   "regex": "Lint,\\ format\\ and\\ types",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/brume-app/brume/3f11b9a967b58783ae190abcfea26487c3e96efe/package.json#L15",
+  "https://raw.githubusercontent.com/brume-app/brume/3f11b9a967b58783ae190abcfea26487c3e96efe/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

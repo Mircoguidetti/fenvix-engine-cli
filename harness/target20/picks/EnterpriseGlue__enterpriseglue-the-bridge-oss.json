@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/.github/workflows/ci.yml#L554 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/.github/workflows/ci.yml#L669 step: pnpm run test:mission-control-regressions",
+     "https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/package.json#L88 test:mission-control-regressions: pnpm --dir backend exec vitest run __tests__/modules/mission-control/decisions/routes.test.ts __tests__/modules/mission-control/engines/routes.test.ts __tests__"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:mission-control-regressions",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_TYPE": "${{ matrix.database }}",
+    "PLAYWRIGHT_BROWSERS_PATH": "~/.cache/ms-playwright",
+    "JWT_SECRET": "test-secret-please-change-00000000000000",
+    "CAMUNDA_BASE_URL": "http://localhost:9080/engine-rest",
+    "POSTGRES_HOST": "${{ matrix.database == 'postgres' && 'localhost' || '' }}",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "${{ matrix.database == 'postgres' && 'postgres' || '' }}",
+    "POSTGRES_PASSWORD": "${{ matrix.database == 'postgres' && 'postgres' || '' }}",
+    "POSTGRES_DATABASE": "${{ matrix.database == 'postgres' && 'postgres' || '' }}",
+    "POSTGRES_SCHEMA": "main",
+    "POSTGRES_SSL_REJECT_UNAUTHORIZED": "False",
+    "ORACLE_HOST": "${{ matrix.database == 'oracle' && 'localhost' || '' }}",
+    "ORACLE_PORT": "1521",
+    "ORACLE_USER": "${{ matrix.database == 'oracle' && 'main' || '' }}",
+    "ORACLE_PASSWORD": "${{ matrix.database == 'oracle' && 'oracle123' || '' }}",
+    "ORACLE_SERVICE_NAME": "${{ matrix.database == 'oracle' && 'XEPDB1' || '' }}",
+    "ORACLE_SCHEMA": "${{ matrix.database == 'oracle' && 'MAIN' || '' }}",
+    "ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "SESSION_RACE_DISPOSABLE_POSTGRES": "true",
+    "MIGRATION_TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "database": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "authz-pr.yml",
+   ".github/workflows/authz-pr.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/e351ae43392383a074c252636706d1df811c60be/package.json#L88",
+  "",
+  ""
+ ]
+}

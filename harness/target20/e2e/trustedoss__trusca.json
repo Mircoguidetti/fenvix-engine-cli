@@ -1,0 +1,31 @@
+{
+ "repo": "trustedoss/trusca",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.shard }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/trustedoss/trusca/386e74f64f1d31b37832497d6a1f15c7c54f5588/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "ui-gates",
+   "name": "ui-gates",
+   "file": ".github/workflows/ui-gates.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/trustedoss/trusca/386e74f64f1d31b37832497d6a1f15c7c54f5588/.github/workflows/ui-gates.yml",
+   "regex": "ui\\-gates( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

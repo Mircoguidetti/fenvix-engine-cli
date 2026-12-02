@@ -1,0 +1,59 @@
+{
+ "repo": "boxlite-ai/boxlite",
+ "jobs": [
+  {
+   "job_id": "serve-rest-e2e",
+   "name": "REST Server E2E (Linux)",
+   "file": ".github/workflows/test.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "boxlite-4vcpu-16gbmem-64gbdisk",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/test.yml",
+   "regex": "REST\\ Server\\ E2E\\ \\(Linux\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "start-runner",
+   "name": "Start E2E Runner",
+   "file": ".github/workflows/e2e-local.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/e2e-local.yml",
+   "regex": "Start\\ E2E\\ Runner( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Integration Tests",
+   "file": ".github/workflows/e2e-local.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": [
+    "self-hosted",
+    "gcp-e2e",
+    "${{ needs.start-runner.outputs.instance }}"
+   ],
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/e2e-local.yml",
+   "regex": "E2E\\ Integration\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "stop-runner",
+   "name": "Stop E2E Runner",
+   "file": ".github/workflows/e2e-local.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/e2e-local.yml",
+   "regex": "Stop\\ E2E\\ Runner( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

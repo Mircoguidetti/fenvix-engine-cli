@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GBSL-Informatik/teaching-api/18664653fad74b1dbacc12a3606c7d2f72ad83b8/.github/workflows/test.yml#L15 services.postgres.image postgres:17.2",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GBSL-Informatik/teaching-api/18664653fad74b1dbacc12a3606c7d2f72ad83b8/.github/workflows/test.yml#L50 step: yarn test",
+     "https://raw.githubusercontent.com/GBSL-Informatik/teaching-api/18664653fad74b1dbacc12a3606c7d2f72ad83b8/package.json#L23 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/teaching_api_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/teaching_api_test?schema=public"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/teaching_api_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/teaching_api_test?schema=public"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/GBSL-Informatik/teaching-api/18664653fad74b1dbacc12a3606c7d2f72ad83b8/vitest.config.ts#L15",
+  "https://raw.githubusercontent.com/GBSL-Informatik/teaching-api/18664653fad74b1dbacc12a3606c7d2f72ad83b8/vitest.config.ts#L15",
+  ""
+ ]
+}

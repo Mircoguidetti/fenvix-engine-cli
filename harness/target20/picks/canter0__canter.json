@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Go\\ standard"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "go-suites",
+   "name": "Go ${{ matrix.mode }}",
+   "postgres": "https://raw.githubusercontent.com/canter0/canter/a432e2c2647c8d5f7a58caaf0bddb3970cd2b278/.github/workflows/ci.yml#L62 services.postgres.image mirror.gcr.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/canter0/canter/a432e2c2647c8d5f7a58caaf0bddb3970cd2b278/.github/workflows/ci.yml#L86 step: npm test --prefix harness",
+     "https://raw.githubusercontent.com/canter0/canter/a432e2c2647c8d5f7a58caaf0bddb3970cd2b278/harness/package.json#L9 test: node --test runner.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test --prefix harness",
+   "step_env": {},
+   "env": {
+    "CANTER_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres?sslmode=disable"
+   },
+   "regex": "Go\\ standard",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "mode": "standard",
+     "test_flags": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/canter0/canter/a432e2c2647c8d5f7a58caaf0bddb3970cd2b278/harness/package.json#L9",
+  "",
+  ""
+ ]
+}

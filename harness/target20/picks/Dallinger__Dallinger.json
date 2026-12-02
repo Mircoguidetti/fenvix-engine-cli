@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Dallinger/Dallinger/1f9cd3fcaf8c6ac5e9c1b8c02303863b70887345/.github/workflows/ci.yml#L74 services.postgres.image postgres:18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Dallinger/Dallinger/1f9cd3fcaf8c6ac5e9c1b8c02303863b70887345/.github/workflows/ci.yml#L116 step: pip install --upgrade pip wheel tox",
+     "https://raw.githubusercontent.com/Dallinger/Dallinger/1f9cd3fcaf8c6ac5e9c1b8c02303863b70887345/tox.ini#L16 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install --upgrade pip wheel tox",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://dallinger:dallinger@localhost/dallinger",
+    "PORT": "5000",
+    "base_port": "5000",
+    "threads": "1",
+    "mturk_worker_id": "${{ secrets.MTURK_WORKER_ID }}",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "PROLIFIC_RESEARCHER_API_TOKEN": "${{ secrets.PROLIFIC_RESEARCHER_API_TOKEN }}",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "build \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Dallinger/Dallinger/1f9cd3fcaf8c6ac5e9c1b8c02303863b70887345/tox.ini#L16",
+  "https://raw.githubusercontent.com/Dallinger/Dallinger/1f9cd3fcaf8c6ac5e9c1b8c02303863b70887345/pytest.ini",
+  "config without -n"
+ ]
+}

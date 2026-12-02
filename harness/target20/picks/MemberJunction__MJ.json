@@ -1,0 +1,74 @@
+{
+ "workflow_file": "eds-integration.yml",
+ "workflow_path": ".github/workflows/eds-integration.yml",
+ "test_workflow_file": ".github/workflows/eds-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ reference\\ driver\\ \\(integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "next"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-driver-integration",
+   "name": "Postgres reference driver (integration)",
+   "postgres": "https://raw.githubusercontent.com/MemberJunction/MJ/83c8554992c125cdcbb8c08704d3231ca1b6d3ed/.github/workflows/eds-integration.yml#L73 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MemberJunction/MJ/83c8554992c125cdcbb8c08704d3231ca1b6d3ed/.github/workflows/eds-integration.yml#L122 step: pnpm run test",
+     "https://raw.githubusercontent.com/MemberJunction/MJ/83c8554992c125cdcbb8c08704d3231ca1b6d3ed/packages/ExternalDataSources/Providers/Postgres/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test",
+   "step_env": {
+    "RUN_PG_INTEGRATION": "1",
+    "PG_HOST": "localhost",
+    "PG_PORT": "5432",
+    "PG_DATABASE": "eds_ci",
+    "PG_USER": "eds_ci",
+    "PG_PASSWORD": "eds_ci_pass"
+   },
+   "env": {
+    "TURBO_TOKEN": "${{ github.event_name != 'pull_request' && secrets.TURBO_TOKEN || '' }}",
+    "TURBO_TEAM": "${{ vars.TURBO_TEAM }}",
+    "TURBO_API": "${{ vars.TURBO_API }}",
+    "TURBO_REMOTE_CACHE_SIGNATURE_KEY": "${{ github.event_name != 'pull_request' && secrets.TURBO_REMOTE_CACHE_SIGNATURE_KEY || '' }}",
+    "IGNORE_SCRIPTS": "${{ inputs.ignore-scripts }}",
+    "RUN_PG_INTEGRATION": "1",
+    "PG_HOST": "localhost",
+    "PG_PORT": "5432",
+    "PG_DATABASE": "eds_ci",
+    "PG_USER": "eds_ci",
+    "PG_PASSWORD": "eds_ci_pass"
+   },
+   "regex": "Postgres\\ reference\\ driver\\ \\(integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MemberJunction/MJ/83c8554992c125cdcbb8c08704d3231ca1b6d3ed/packages/ExternalDataSources/Providers/Postgres/package.json#L13",
+  "https://raw.githubusercontent.com/MemberJunction/MJ/83c8554992c125cdcbb8c08704d3231ca1b6d3ed/packages/ExternalDataSources/Providers/Postgres/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/freelawproject/wiki/e2725902a777923bc126ecfd05b7e3fa2229adb4/.github/workflows/tests.yml compose step: docker compose -f docker-compose.yml -f <(echo 'services: { wiki-django: { image: \"wiki\", entrypoint: [\"sleep\", \"infinity\"], command: \"\" }, wiki-daemon: { image: \"wiki\", entrypoint: [\"sleep\", \"infinity\"], command: \"\" } }') up (postgres image in docker/wiki/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/freelawproject/wiki/e2725902a777923bc126ecfd05b7e3fa2229adb4/.github/workflows/tests.yml#L91 step: docker compose exec wiki-django python -m pytest --tb=short -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose exec wiki-django python -m pytest --tb=short -q",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/freelawproject/wiki/e2725902a777923bc126ecfd05b7e3fa2229adb4/.github/workflows/tests.yml#L91",
+  "",
+  ""
+ ]
+}

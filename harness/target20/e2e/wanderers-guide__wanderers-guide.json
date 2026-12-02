@@ -1,0 +1,30 @@
+{
+ "repo": "wanderers-guide/wanderers-guide",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-browser",
+   "name": "e2e-browser",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/wanderers-guide/wanderers-guide/d761e750c03d02880dc3ec3b8e156f5c06f528af/.github/workflows/e2e.yml",
+   "regex": "e2e\\-browser( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/wanderers-guide/wanderers-guide/d761e750c03d02880dc3ec3b8e156f5c06f528af/.github/workflows/e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "currentai-org/alpha",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "live",
+   "name": "@live scenarios on ${{ matrix.target }}",
+   "file": ".github/workflows/live-suite.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/live-suite.yml",
+   "regex": "@live\\ scenarios\\ on\\ .*?( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "run",
+   "name": "One spec against a local copy of chat",
+   "file": ".github/workflows/one-spec.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/.github/workflows/one-spec.yml",
+   "regex": "One\\ spec\\ against\\ a\\ local\\ copy\\ of\\ chat( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci-build.yml",
+ "workflow_path": ".github/workflows/ci-build.yml",
+ "test_workflow_file": ".github/workflows/ci-build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ Unit\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": "Database Unit Tests",
+   "postgres": "https://raw.githubusercontent.com/slackapi/python-slack-sdk/f69c50710c49e1a09babb3ea47f14f01b56629c7/.github/workflows/ci-build.yml#L135 services.postgres.image postgres@sha256:e4842c8a99ca99339e1693e6fe5fe62c7becb31991f066f989047dfb2fbf47af",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/slackapi/python-slack-sdk/f69c50710c49e1a09babb3ea47f14f01b56629c7/.github/workflows/ci-build.yml#L166 step: PYTHONPATH=$PWD:$PYTHONPATH pytest -s tests/slack_sdk/oauth/installation_store/test_sqlalchemy.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "PYTHONPATH=$PWD:$PYTHONPATH pytest -s tests/slack_sdk/oauth/installation_store/test_sqlalchemy.py",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://test_user:password@localhost/test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://test_user:password@localhost/test",
+    "ASYNC_TEST_DATABASE_URL": "postgresql+asyncpg://test_user:password@localhost/test"
+   },
+   "regex": "Database\\ Unit\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/slackapi/python-slack-sdk/f69c50710c49e1a09babb3ea47f14f01b56629c7/.github/workflows/ci-build.yml#L166",
+  "https://raw.githubusercontent.com/slackapi/python-slack-sdk/f69c50710c49e1a09babb3ea47f14f01b56629c7/pyproject.toml",
+  "config without -n"
+ ]
+}

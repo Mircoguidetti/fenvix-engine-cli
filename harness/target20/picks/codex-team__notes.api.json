@@ -1,0 +1,55 @@
+{
+ "workflow_file": "run-tests.yml",
+ "workflow_path": ".github/workflows/run-tests.yml",
+ "test_workflow_file": ".github/workflows/run-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(\\$\\{\\{\\ github\\.head_ref\\ \\}\\}\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/codex-team/notes.api/6de8a16697b5f3bbe48aaa709bc9605a6c7f0ce5/.github/workflows/run-tests.yml#L29 services.postgres.image postgres:14",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codex-team/notes.api/6de8a16697b5f3bbe48aaa709bc9605a6c7f0ce5/.github/workflows/run-tests.yml#L67 step: yarn coverage",
+     "https://raw.githubusercontent.com/codex-team/notes.api/6de8a16697b5f3bbe48aaa709bc9605a6c7f0ce5/package.json#L17 coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn coverage",
+   "step_env": {},
+   "env": {},
+   "regex": "tests \\(\\$\\{\\{\\ github\\.head_ref\\ \\}\\}\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "branch": "${{ github.head_ref }}"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/codex-team/notes.api/6de8a16697b5f3bbe48aaa709bc9605a6c7f0ce5/vitest.config.js#L8",
+  "https://raw.githubusercontent.com/codex-team/notes.api/6de8a16697b5f3bbe48aaa709bc9605a6c7f0ce5/vitest.config.js#L8",
+  ""
+ ]
+}

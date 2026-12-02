@@ -1,0 +1,18 @@
+{
+ "repo": "iofold/stablehand",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/iofold/stablehand/f6bd70f50149597f8da3babdc251c335c6fcd125/playwright.config.ts",
+   "regex": "E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

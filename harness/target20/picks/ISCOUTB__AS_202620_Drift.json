@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pruebas\\ del\\ backend",
+  "SonarQube\\ Cloud"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Pruebas del backend",
+   "postgres": "https://raw.githubusercontent.com/ISCOUTB/AS_202620_Drift/2ff4dd21b5cc118556c52b4c1106ffd412993545/.github/workflows/ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISCOUTB/AS_202620_Drift/2ff4dd21b5cc118556c52b4c1106ffd412993545/.github/workflows/ci.yml#L84 step: python -m pytest tests -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests -q",
+   "step_env": {
+    "DRIFT_TEST_DATABASE_URL": "postgresql://drift:solo-para-ci@127.0.0.1:5432/drift_test",
+    "DRIFT_CONTRACT_TOKEN": "solo-para-ci-contrato"
+   },
+   "env": {
+    "DRIFT_ADMIN_TOKEN": "solo-para-ci-contrato",
+    "DRIFT_RATE_LIMIT_PER_MINUTE": "0",
+    "DRIFT_TEST_DATABASE_URL": "postgresql://drift:solo-para-ci@127.0.0.1:5432/drift_test",
+    "DRIFT_CONTRACT_TOKEN": "solo-para-ci-contrato"
+   },
+   "regex": "Pruebas\\ del\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sonarqube",
+   "name": "SonarQube Cloud",
+   "postgres": "https://raw.githubusercontent.com/ISCOUTB/AS_202620_Drift/2ff4dd21b5cc118556c52b4c1106ffd412993545/.github/workflows/ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISCOUTB/AS_202620_Drift/2ff4dd21b5cc118556c52b4c1106ffd412993545/.github/workflows/ci.yml#L193 step: python -m pytest tests -q --ignore=tests/test_contract.py --cov=app --cov-branch --cov-report=xml:coverage.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests -q --ignore=tests/test_contract.py --cov=app --cov-branch --cov-report=xml:coverage.xml",
+   "step_env": {
+    "DRIFT_TEST_DATABASE_URL": "postgresql://drift:solo-para-ci@127.0.0.1:5432/drift_test"
+   },
+   "env": {
+    "DRIFT_TEST_DATABASE_URL": "postgresql://drift:solo-para-ci@127.0.0.1:5432/drift_test",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "SonarQube\\ Cloud",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ISCOUTB/AS_202620_Drift/2ff4dd21b5cc118556c52b4c1106ffd412993545/.github/workflows/ci.yml#L84",
+  "",
+  ""
+ ]
+}

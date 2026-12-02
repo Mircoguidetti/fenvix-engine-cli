@@ -1,0 +1,69 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Morphotech/plato/5222e14a0a1a4a6cc1062208756883eefa8948bd/.github/workflows/tests.yml#L23 services.postgres.image postgres:17.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Morphotech/plato/5222e14a0a1a4a6cc1062208756883eefa8948bd/.github/workflows/tests.yml#L65 step: poetry run coverage run -m pytest && poetry run coverage xml -i -o coverage.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run coverage run -m pytest && poetry run coverage xml -i -o coverage.xml",
+   "step_env": {},
+   "env": {
+    "DATA_DIR": "${{ github.workspace }}/plato-data/",
+    "CREDENTIALS_DIR": "${{ github.workspace }}/credentials",
+    "TEMPLATE_DIRECTORY": "${{ github.workspace }}/plato-data/templates/",
+    "TEMPLATE_DIRECTORY_NAME": "templating",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5456",
+    "DB_USERNAME": "test",
+    "DB_PASSWORD": "test",
+    "DB_DATABASE": "test",
+    "BUCKET_NAME": "test_template_bucket",
+    "STORAGE_TYPE": "s3",
+    "POSTGRES_VER": "17.5",
+    "SONAR_TOKEN": "${{ secrets.SONAR_KEY }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Morphotech/plato/5222e14a0a1a4a6cc1062208756883eefa8948bd/.github/workflows/tests.yml#L65",
+  "",
+  ""
+ ]
+}

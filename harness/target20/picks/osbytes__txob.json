@@ -1,0 +1,61 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/coverage.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / build \\(22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/osbytes/txob/745984acb9ff7498c25f633c74a22fde7817d4ad/.github/workflows/coverage.yml#L18 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/osbytes/txob/745984acb9ff7498c25f633c74a22fde7817d4ad/.github/workflows/coverage.yml#L82 step: pnpm test:ci",
+     "https://raw.githubusercontent.com/osbytes/txob/745984acb9ff7498c25f633c74a22fde7817d4ad/package.json#L183 test:ci: pnpm test --run --coverage",
+     "https://raw.githubusercontent.com/osbytes/txob/745984acb9ff7498c25f633c74a22fde7817d4ad/package.json#L182 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:ci",
+   "step_env": {
+    "TXOB_TEST_PG_URL": "postgres://postgres:txob@localhost:5432/postgres",
+    "TXOB_TEST_MONGO_URL": "mongodb://localhost:27017/?directConnection=true",
+    "TXOB_TEST_REDIS_URL": "redis://localhost:6379",
+    "TXOB_TEST_DYNAMODB_URL": "http://localhost:8000"
+   },
+   "env": {
+    "TXOB_TEST_PG_URL": "postgres://postgres:txob@localhost:5432/postgres",
+    "TXOB_TEST_MONGO_URL": "mongodb://localhost:27017/?directConnection=true",
+    "TXOB_TEST_REDIS_URL": "redis://localhost:6380",
+    "TXOB_TEST_DYNAMODB_URL": "http://localhost:8000"
+   },
+   "regex": "test / build \\(22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/osbytes/txob/745984acb9ff7498c25f633c74a22fde7817d4ad/package.json#L182",
+  "",
+  ""
+ ]
+}

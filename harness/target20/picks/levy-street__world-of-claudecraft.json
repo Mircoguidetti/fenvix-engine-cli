@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Release\\ tests \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "release-gate",
+   "name": "Release tests",
+   "postgres": "https://raw.githubusercontent.com/levy-street/world-of-claudecraft/d2b91e0884cb269422c28d0b42d2a30a01de130a/.github/workflows/ci.yml#L850 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/levy-street/world-of-claudecraft/d2b91e0884cb269422c28d0b42d2a30a01de130a/.github/workflows/ci.yml#L1918 step: npm test -- --shard=${{ matrix.shard }}/8 --maxWorkers=\"$(node -p 'Math.max(1, Math.floor(require(\"node:os\").availableParallelism() / 2))')\"",
+     "https://raw.githubusercontent.com/levy-street/world-of-claudecraft/d2b91e0884cb269422c28d0b42d2a30a01de130a/package.json#L51 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test -- --shard=${{ matrix.shard }}/8 --maxWorkers=\"$(node -p 'Math.max(1, Math.floor(require(\"node:os\").availableParallelism() / 2))')\"",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/wocc_ci",
+    "WOCC_EXPECT_PG": "1",
+    "MEDIAWIKI_SEED_RELEASE_TIER": "1"
+   },
+   "regex": "Release\\ tests \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/levy-street/world-of-claudecraft/d2b91e0884cb269422c28d0b42d2a30a01de130a/package.json#L51",
+  "",
+  ""
+ ]
+}

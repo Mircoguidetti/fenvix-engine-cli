@@ -1,0 +1,51 @@
+{
+ "workflow_file": "publish.yaml",
+ "workflow_path": ".github/workflows/publish.yaml",
+ "test_workflow_file": ".github/workflows/checks.yaml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / backend\\ \\(ruff,\\ pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "backend (ruff, pytest)",
+   "postgres": "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/.github/workflows/checks.yaml#L32 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/.github/workflows/checks.yaml#L65 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q",
+   "step_env": {
+    "RADD_TEST_DATABASE_URL": "postgresql+psycopg://radd:radd@localhost:5432/radd_test"
+   },
+   "env": {
+    "RADD_TEST_DATABASE_URL": "postgresql+psycopg://radd:radd@localhost:5432/radd_test"
+   },
+   "regex": "test / backend\\ \\(ruff,\\ pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/.github/workflows/checks.yaml#L65",
+  "https://raw.githubusercontent.com/Radd-HQ/Radd/83066daa771facb8b1cb334a738c99a457d605ab/server/pyproject.toml",
+  "config without -n"
+ ]
+}

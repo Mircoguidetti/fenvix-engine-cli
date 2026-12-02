@@ -1,0 +1,58 @@
+{
+ "workflow_file": "live-tests.yml",
+ "workflow_path": ".github/workflows/live-tests.yml",
+ "test_workflow_file": ".github/workflows/live-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\+\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests + build",
+   "postgres": "https://raw.githubusercontent.com/OilpriceAPI/mcp-server/220c43a7e8a6b9dfb03190a66e3f567e56086138/.github/workflows/live-tests.yml#L29 services.postgres.image postgres:16.4-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OilpriceAPI/mcp-server/220c43a7e8a6b9dfb03190a66e3f567e56086138/.github/workflows/live-tests.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/OilpriceAPI/mcp-server/220c43a7e8a6b9dfb03190a66e3f567e56086138/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "MCP_OAUTH_TEST_DATABASE_URL": "postgres://postgres:ci-only-not-a-secret@127.0.0.1:5432/mcp_oauth_test"
+   },
+   "env": {
+    "MCP_OAUTH_TEST_DATABASE_URL": "postgres://postgres:ci-only-not-a-secret@127.0.0.1:5432/mcp_oauth_test",
+    "OILPRICEAPI_KEY": "${{ secrets.OILPRICEAPI_TEST_KEY }}"
+   },
+   "regex": "Unit\\ tests\\ \\+\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OilpriceAPI/mcp-server/220c43a7e8a6b9dfb03190a66e3f567e56086138/package.json#L19",
+  "https://raw.githubusercontent.com/OilpriceAPI/mcp-server/220c43a7e8a6b9dfb03190a66e3f567e56086138/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

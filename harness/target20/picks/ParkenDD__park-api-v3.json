@@ -1,0 +1,53 @@
+{
+ "workflow_file": "lint-test.yml",
+ "workflow_path": ".github/workflows/lint-test.yml",
+ "test_workflow_file": ".github/workflows/lint-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ParkenDD/park-api-v3/a22c7bbf51d4d0077af1859903f46d955d6013ff/.github/workflows/lint-test.yml#L60 services.postgresql.image postgis/postgis:15-3.5-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ParkenDD/park-api-v3/a22c7bbf51d4d0077af1859903f46d955d6013ff/.github/workflows/lint-test.yml#L83 step: uv run python -m pytest tests/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run python -m pytest tests/integration",
+   "step_env": {},
+   "env": {
+    "TZ": "Europe/Berlin"
+   },
+   "regex": "test\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ParkenDD/park-api-v3/a22c7bbf51d4d0077af1859903f46d955d6013ff/.github/workflows/lint-test.yml#L83",
+  "https://raw.githubusercontent.com/ParkenDD/park-api-v3/a22c7bbf51d4d0077af1859903f46d955d6013ff/pyproject.toml",
+  "config without -n"
+ ]
+}

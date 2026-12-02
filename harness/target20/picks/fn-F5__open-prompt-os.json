@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ Build\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck, Build & Test",
+   "postgres": "https://raw.githubusercontent.com/fn-F5/open-prompt-os/3002210ccd7165b35a90f4816cffa70b1064c8e4/.github/workflows/ci.yml#L25 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fn-F5/open-prompt-os/3002210ccd7165b35a90f4816cffa70b1064c8e4/.github/workflows/ci.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/fn-F5/open-prompt-os/3002210ccd7165b35a90f4816cffa70b1064c8e4/package.json#L15 test: turbo run test",
+     "https://raw.githubusercontent.com/fn-F5/open-prompt-os/3002210ccd7165b35a90f4816cffa70b1064c8e4/apps/api/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "admin",
+    "POSTGRES_PASSWORD": "ci_password",
+    "POSTGRES_DB": "open_prompt_os"
+   },
+   "regex": "Typecheck,\\ Build\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/fn-F5/open-prompt-os/3002210ccd7165b35a90f4816cffa70b1064c8e4/apps/api/package.json#L10",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "django.yaml",
+ "workflow_path": ".github/workflows/django.yaml",
+ "test_workflow_file": ".github/workflows/django.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\ \\(3\\.10\\.8\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "build (3.10.8)",
+   "postgres": "https://raw.githubusercontent.com/OurPlanscape/Planscape/0e0fa14ed5566502b06edbbbf36069a64537be99/.github/workflows/django.yaml#L64 services.postgres.image postgis/postgis:15-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OurPlanscape/Planscape/0e0fa14ed5566502b06edbbbf36069a64537be99/.github/workflows/django.yaml#L124 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "SECRET_KEY": "c25df907e3b95b0138b24f2bba3621f697d38196b0afe7a50c",
+    "AWS_ACCESS_KEY_ID": "fakekey",
+    "AWS_SECRET_ACCESS_KEY": "fakekey",
+    "AWS_DEFAULT_REGION": "us-west-2",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CACHEOPS_REDIS": "redis://localhost:6379/0"
+   },
+   "env": {
+    "PGPASSWORD": "password",
+    "SECRET_KEY": "c25df907e3b95b0138b24f2bba3621f697d38196b0afe7a50c",
+    "AWS_ACCESS_KEY_ID": "fakekey",
+    "AWS_SECRET_ACCESS_KEY": "fakekey",
+    "AWS_DEFAULT_REGION": "us-west-2",
+    "CELERY_BROKER_URL": "redis://localhost:6379/0",
+    "CACHEOPS_REDIS": "redis://localhost:6379/0"
+   },
+   "regex": "build\\ \\(3\\.10\\.8\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n 8 https://raw.githubusercontent.com/OurPlanscape/Planscape/0e0fa14ed5566502b06edbbbf36069a64537be99/pyproject.toml#L137",
+  "https://raw.githubusercontent.com/OurPlanscape/Planscape/0e0fa14ed5566502b06edbbbf36069a64537be99/pyproject.toml#L137",
+  ""
+ ]
+}

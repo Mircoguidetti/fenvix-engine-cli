@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scheduler"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scheduler",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CoinRithm/coinrithm-agent-trading/ac40431dc7599a8f011df8876ae7972848bdeb8c/.github/workflows/ci.yml#L190 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CoinRithm/coinrithm-agent-trading/ac40431dc7599a8f011df8876ae7972848bdeb8c/.github/workflows/ci.yml#L50 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/CoinRithm/coinrithm-agent-trading/ac40431dc7599a8f011df8876ae7972848bdeb8c/packages/scheduler/package.json#L11 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:coverage",
+   "step_env": {},
+   "env": {
+    "CAPACITY_TEST_DATABASE_URL": "postgresql://postgres:local-ci-only@127.0.0.1:5432/capacity_admission_test"
+   },
+   "regex": "scheduler",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/CoinRithm/coinrithm-agent-trading/ac40431dc7599a8f011df8876ae7972848bdeb8c/packages/scheduler/package.json#L11",
+  "https://raw.githubusercontent.com/CoinRithm/coinrithm-agent-trading/ac40431dc7599a8f011df8876ae7972848bdeb8c/packages/scheduler/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

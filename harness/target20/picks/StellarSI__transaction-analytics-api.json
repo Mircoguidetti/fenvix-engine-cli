@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/StellarSI/transaction-analytics-api/a38f85d8563970b2183ce5a68ffad75f096c055d/.github/workflows/ci.yml#L75 services.postgres.image timescale/timescaledb:latest-pg15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StellarSI/transaction-analytics-api/a38f85d8563970b2183ce5a68ffad75f096c055d/.github/workflows/ci.yml#L108 step: npm run test:integration",
+     "https://raw.githubusercontent.com/StellarSI/transaction-analytics-api/a38f85d8563970b2183ce5a68ffad75f096c055d/package.json#L15 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration",
+   "step_env": {
+    "DATABASE_URL": "postgres://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "API_KEY_SALT": "integration-test-salt-min-16-chars"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "API_KEY_SALT": "integration-test-salt-min-16-chars"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/StellarSI/transaction-analytics-api/a38f85d8563970b2183ce5a68ffad75f096c055d/package.json#L15",
+  "https://raw.githubusercontent.com/StellarSI/transaction-analytics-api/a38f85d8563970b2183ce5a68ffad75f096c055d/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

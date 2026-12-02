@@ -1,0 +1,57 @@
+{
+ "workflow_file": "security-regressions.yml",
+ "workflow_path": ".github/workflows/security-regressions.yml",
+ "test_workflow_file": ".github/workflows/security-regressions.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Audit\\ and\\ PostgreSQL\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "security",
+   "name": "Audit and PostgreSQL isolation",
+   "postgres": "https://raw.githubusercontent.com/Nebutra/Nebutra-Sailor/36d9ea358c95d57943ce5cc8e8dbe47f6053d5f9/.github/workflows/security-regressions.yml#L48 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nebutra/Nebutra-Sailor/36d9ea358c95d57943ce5cc8e8dbe47f6053d5f9/.github/workflows/security-regressions.yml#L67 step: node --test scripts/ci/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/ci/*.test.mjs",
+   "step_env": {},
+   "env": {
+    "CI": "True",
+    "RLS_ATTACK_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/rls_test"
+   },
+   "regex": "Audit\\ and\\ PostgreSQL\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Nebutra/Nebutra-Sailor/36d9ea358c95d57943ce5cc8e8dbe47f6053d5f9/.github/workflows/security-regressions.yml#L67",
+  "",
+  ""
+ ]
+}

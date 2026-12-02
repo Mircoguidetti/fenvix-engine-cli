@@ -1,0 +1,59 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/aau-cph-sw5/case-a-emergency-scenarios/b2a6480a3b00ce6bde2c039c5c266a9e3aa187f3/.github/workflows/tests.yml#L77 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aau-cph-sw5/case-a-emergency-scenarios/b2a6480a3b00ce6bde2c039c5c266a9e3aa187f3/.github/workflows/tests.yml#L131 step: npx c8 --reporter=none --check-coverage=false node --env-file-if-exists=.env --import tsx --import ./tests/integration/setup-env.ts --test --test-concurrency=1 "
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx c8 --reporter=none --check-coverage=false node --env-file-if-exists=.env --import tsx --import ./tests/integration/setup-env.ts --test --test-concurrency=1    --test-reporter=spec --test-reporter-destination=stdout    --test-reporter=./scripts/node-test-summary.mjs --test-reporter-destination=test-results/integration.json    \"tests/integration/**/*.test.{js,mjs,ts}\"",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://metro_app:metro_app@localhost:5432/metro",
+    "TEST_OWNER_DATABASE_URL": "postgresql://metro:metro@localhost:5432/metro",
+    "JWT_SECRET": "test-only-jwt-secret-not-for-production"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/aau-cph-sw5/case-a-emergency-scenarios/b2a6480a3b00ce6bde2c039c5c266a9e3aa187f3/.github/workflows/tests.yml#L131",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "repo": "sealant-sh/sealant",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "changes",
+   "name": "What the e2e jobs cover",
+   "file": ".github/workflows/kubernetes-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/kubernetes-e2e.yml",
+   "regex": "What\\ the\\ e2e\\ jobs\\ cover( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "docker",
+   "name": "Docker runtime e2e",
+   "file": ".github/workflows/kubernetes-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ inputs.runner == 'box' && fromJSON('[\"self-hosted\",\"box\",\"linux\",\"x64\"]') || 'ubuntu-24.04' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/kubernetes-e2e.yml",
+   "regex": "Docker\\ runtime\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "kubernetes",
+   "name": "Kubernetes cross-node e2e (kind, generic RWX)",
+   "file": ".github/workflows/kubernetes-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ inputs.runner == 'box' && fromJSON('[\"self-hosted\",\"box\",\"linux\",\"x64\"]') || 'ubuntu-24.04' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/kubernetes-e2e.yml",
+   "regex": "Kubernetes\\ cross\\-node\\ e2e\\ \\(kind,\\ generic\\ RWX\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "workspace-e2e",
+   "name": "Workspace runtime e2e (pinned sealantd)",
+   "file": ".github/workflows/next.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/next.yml",
+   "regex": "Workspace\\ runtime\\ e2e\\ \\(pinned\\ sealantd\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "workspace-e2e",
+   "name": "Workspace runtime e2e (pinned sealantd)",
+   "file": ".github/workflows/release.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/release.yml",
+   "regex": "Workspace\\ runtime\\ e2e\\ \\(pinned\\ sealantd\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(py3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uwcirg/truenth-portal/90c7f8b6b129df057eff2909f6e380a8c8d10806/.github/workflows/test.yaml#L13 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uwcirg/truenth-portal/90c7f8b6b129df057eff2909f6e380a8c8d10806/.github/workflows/test.yaml#L46 step: python3 -m pip install tox",
+     "https://raw.githubusercontent.com/uwcirg/truenth-portal/90c7f8b6b129df057eff2909f6e380a8c8d10806/tox.ini#L9 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python3 -m pip install tox",
+   "step_env": {},
+   "env": {
+    "TOXENV": "${{ matrix.tox_env }}",
+    "SECRET_KEY": "static secret key",
+    "SQLALCHEMY_DATABASE_TEST_URI": "postgresql://postgres:wplatrop@postgres/portaldb",
+    "REDIS_URL": "redis://redis:6379/0"
+   },
+   "regex": "test \\(py3\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "tox_env": "py3"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uwcirg/truenth-portal/90c7f8b6b129df057eff2909f6e380a8c8d10806/tox.ini#L9",
+  "https://raw.githubusercontent.com/uwcirg/truenth-portal/90c7f8b6b129df057eff2909f6e380a8c8d10806/setup.cfg",
+  "config without -n"
+ ]
+}

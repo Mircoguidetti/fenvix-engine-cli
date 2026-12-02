@@ -1,0 +1,404 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ conformance\\ tests\\ \\(Postgres\\ 16,\\ core\\)",
+  "Row\\ storage\\ interop\\ with\\ the\\ JavaScript\\ SDK\\ \\(Postgres\\ 16\\)",
+  "Reporting\\ status\\ conformance\\ \\(Postgres\\ 16\\)",
+  "Durable\\ materializer\\ and\\ frozen\\ artifacts\\ \\(Postgres\\ 16\\)",
+  "Authenticated\\ receipts\\ and\\ installed\\ replay\\ \\(Postgres\\ 16\\)",
+  "Receipt\\ ownership\\ maintenance\\ upgrade\\ \\(Postgres\\ 16\\)",
+  "Frozen\\ authorized\\ feed\\ and\\ mounted\\ isolation\\ \\(Postgres\\ 16\\)",
+  "Feed\\ ownership\\ maintenance\\ upgrade\\ \\(Postgres\\ 16\\)",
+  "Installed\\ frozen\\ feed\\ \\(Python\\ 3\\.10\\ VCS\\ and\\ sdist\\)",
+  "Production\\ reporting\\ status,\\ ownership\\ and\\ notification\\ contracts",
+  "Installed\\ production\\ reporting\\ \\(base\\-vcs,\\ Python\\ 3\\.10\\)",
+  "Installed\\ production\\ ownership\\ maintenance\\ upgrade"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "conductor/reporting-webhook-activity-1168b",
+    "conductor/reporting-status-notifications-1168c",
+    "conductor/1167b1-materializer-contracts",
+    "conductor/1167b2-durable-managed-reporting",
+    "conductor/reporting-receipt-ingress-b22",
+    "conductor/reporting-frozen-account-feed-b23",
+    "conductor/reporting-schema-proof-receipt-diagnostics-hardening",
+    "conductor/reporting-production-tier-capabilities-b24",
+    "conductor/reporting-adcp-rc4-adoption"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg-conformance",
+   "name": "Postgres conformance tests (Postgres 16, ${{ matrix.lane }})",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L259 step: python scripts/reporting_test_harness.py pytest tests/conformance/signing/test_pg_replay_store.py             tests/conformance/signing/test_pg_replay_store_e2e"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest tests/conformance/signing/test_pg_replay_store.py             tests/conformance/signing/test_pg_replay_store_e2e.py             tests/conformance/decisioning/test_pg_buyer_agent_registry.py             tests/conformance/decisioning/test_pg_idempotency_backend.py             tests/conformance/decisioning/test_pg_idempotency_reservation.py             tests/test_decisioning_task_polling.py             tests/test_decisioning_task_lifecycle.py             tests/test_decisioning_lazy_pg_stores.py             tests/conformance/decisioning/test_pg_task_webhook_outbox.py             tests/conformance/decisioning/test_pg_notification_outbox.py             tests/conformance/decisioning/test_pg_webhook_delivery_supervisor.py             tests/test_notification_outbox.py             tests/test_notification_outbox_artifacts.py             tests/conformance/decisioning/test_pg_reference_workflow_queue.py             tests/conformance/reporting/             tests/test_reporting_storyboard_orchestration.py::test_database_owner_returns_node_postgres_uri_after_psycopg_validation             tests/test_reporting_storyboard_orchestration.py::test_node_database_url_materializes_libpq_default_user             --ignore=tests/conformance/reporting/test_reporting_notification_process_matrix.py             --ignore-glob='tests/conformance/reporting/test_reporting_status_*.py'             --ignore=tests/conformance/reporting/test_reporting_materializer_rolling.py             --ignore=tests/conformance/reporting/test_reporting_materializer_process.py             --ignore=tests/conformance/reporting/test_reporting_materializer_migration.py             --ignore=tests/conformance/reporting/test_reporting_materializer_installed_pg.py             --ignore-glob='tests/conformance/reporting/test_reporting_receipt_*.py'             --ignore-glob='tests/conformance/reporting/test_reporting_feed_*.py'             --ignore-glob='tests/conformance/reporting/test_reporting_production*.py'             --ignore-glob='tests/conformance/reporting/test_reporting_projection*.py'             --ignore=tests/conformance/reporting/test_reporting_tier_projection.py             --ignore=tests/conformance/reporting/test_reporting_schedule_schema.py             --ignore=tests/conformance/reporting/test_reporting_rc6_rolling.py             -v -ra",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_test",
+    "PG_LANE": "${{ matrix.lane }}"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_test",
+    "PG_LANE": "${{ matrix.lane }}"
+   },
+   "regex": "Postgres\\ conformance\\ tests\\ \\(Postgres\\ 16,\\ core\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "lane": "core",
+     "timeout_minutes": 45
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "reporting-js-interop",
+   "name": "Row storage interop with the JavaScript SDK (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L317 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python -m pytest -n0 -p no:cacheprovider -v -ra    tests/conformance/reporting/test_reporting_row_storage_interop_pg.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -n0 -p no:cacheprovider -v -ra    tests/conformance/reporting/test_reporting_row_storage_interop_pg.py",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_interop_test",
+    "ADCP_JS_SDK_DIR": "${{ github.workspace }}/adcp-client-js",
+    "ADCP_REQUIRE_JS_INTEROP": "1"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_interop_test",
+    "ADCP_JS_SDK_DIR": "${{ github.workspace }}/adcp-client-js",
+    "ADCP_REQUIRE_JS_INTEROP": "1"
+   },
+   "regex": "Row\\ storage\\ interop\\ with\\ the\\ JavaScript\\ SDK\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-status",
+   "name": "Reporting status conformance (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L292 step: python scripts/reporting_test_harness.py pytest tests/conformance/reporting/test_reporting_status_*.py -v -ra"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest tests/conformance/reporting/test_reporting_status_*.py -v -ra",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_status_test"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_status_test"
+   },
+   "regex": "Reporting\\ status\\ conformance\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-materializer",
+   "name": "Durable materializer and frozen artifacts (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_materializer_migration.py    tests/conformance/reporting/test_reporting_materializer_process.py    tests/conformance/reporting/test_reporting_materializer_installed_pg.py    -v -s -ra | tee materializer-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_materializer_test",
+    "ADCP_PYTHON310": "${{ steps.materializer-python310.outputs.python-path }}"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_materializer_test",
+    "ADCP_PYTHON310": "${{ steps.materializer-python310.outputs.python-path }}"
+   },
+   "regex": "Durable\\ materializer\\ and\\ frozen\\ artifacts\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-receipts",
+   "name": "Authenticated receipts and installed replay (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    \"${receipt_tests[@]}\"    -v -s -ra | tee pg-reporting-receipts-evidence.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    \"${receipt_tests[@]}\"    -v -s -ra | tee pg-reporting-receipts-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_receipts_test",
+    "ADCP_PYTHON310": "${{ steps.receipt-python310.outputs.python-path }}"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_receipts_test",
+    "ADCP_PYTHON310": "${{ steps.receipt-python310.outputs.python-path }}"
+   },
+   "regex": "Authenticated\\ receipts\\ and\\ installed\\ replay\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-receipt-compatibility",
+   "name": "Receipt ownership maintenance upgrade (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_reconciliation_migration.py    -v -ra",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_receipt_maintenance_test"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_receipt_maintenance_test"
+   },
+   "regex": "Receipt\\ ownership\\ maintenance\\ upgrade\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-feed",
+   "name": "Frozen authorized feed and mounted isolation (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    \"${feed_tests[@]}\"    -v -s -ra | tee pg-reporting-feed-evidence.log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    \"${feed_tests[@]}\"    -v -s -ra | tee pg-reporting-feed-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_test"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_test"
+   },
+   "regex": "Frozen\\ authorized\\ feed\\ and\\ mounted\\ isolation\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-feed-compatibility",
+   "name": "Feed ownership maintenance upgrade (Postgres 16)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_generation_migration.py    -v -s -ra | tee pg-reporting-feed-compatibility-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_rolling_test"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_rolling_test"
+   },
+   "regex": "Feed\\ ownership\\ maintenance\\ upgrade\\ \\(Postgres\\ 16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-feed-installed",
+   "name": "Installed frozen feed (Python 3.10 VCS and sdist)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_feed_packaging.py    tests/conformance/reporting/test_reporting_fe"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_feed_packaging.py    tests/conformance/reporting/test_reporting_feed_installed_pg.py    tests/conformance/reporting/test_reporting_feed_hardening_installed.py    -v -s -ra | tee pg-reporting-feed-installed-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_installed_test",
+    "ADCP_PYTHON310": "${{ steps.feed-python310.outputs.python-path }}",
+    "ADCP_HARDENING_EVIDENCE": "${{ runner.temp }}/hardening-installed-evidence"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_feed_installed_test",
+    "ADCP_PYTHON310": "${{ steps.feed-python310.outputs.python-path }}",
+    "ADCP_HARDENING_EVIDENCE": "${{ runner.temp }}/hardening-installed-evidence"
+   },
+   "regex": "Installed\\ frozen\\ feed\\ \\(Python\\ 3\\.10\\ VCS\\ and\\ sdist\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-production",
+   "name": "Production reporting status, ownership and notification contracts",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    \"${source_tests[@]}\"    \"${projection_tests[@]}\"    tests/conformance/reporting/test_reporting_tier_projectio"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    \"${source_tests[@]}\"    \"${projection_tests[@]}\"    tests/conformance/reporting/test_reporting_tier_projection.py    tests/conformance/reporting/test_reporting_schedule_schema.py    tests/test_reporting_capability_models.py    tests/test_reporting_revision_ownership.py    tests/test_reporting_production_public.py    tests/test_schema_datetime_formats.py    tests/test_rc6_adoption.py    -v -s -ra | tee pg-reporting-production-evidence.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_test"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_test"
+   },
+   "regex": "Production\\ reporting\\ status,\\ ownership\\ and\\ notification\\ contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-production-installed",
+   "name": "Installed production reporting (${{ matrix.cell }}, Python 3.10)",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_production_packaging.py    -k \"$PRODUCTION_CELL\" -v -s -ra | tee p"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_production_packaging.py    -k \"$PRODUCTION_CELL\" -v -s -ra | tee pg-reporting-production-installed.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_installed_test",
+    "ADCP_PYTHON310": "${{ steps.production-python310.outputs.python-path }}",
+    "ADCP_PRODUCTION_EVIDENCE": "${{ runner.temp }}/production-installed-evidence",
+    "PRODUCTION_CELL": "${{ matrix.cell }}"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_installed_test",
+    "ADCP_PYTHON310": "${{ steps.production-python310.outputs.python-path }}",
+    "ADCP_PRODUCTION_EVIDENCE": "${{ runner.temp }}/production-installed-evidence",
+    "PRODUCTION_CELL": "${{ matrix.cell }}"
+   },
+   "regex": "Installed\\ production\\ reporting\\ \\(base\\-vcs,\\ Python\\ 3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "cell": "base-vcs"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "pg-reporting-production-compatibility",
+   "name": "Installed production ownership maintenance upgrade",
+   "postgres": "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L213 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml step: python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python scripts/reporting_test_harness.py pytest    tests/conformance/reporting/test_reporting_caller_ownership.py    tests/conformance/reporting/test_reporting_ownership_packaging.py    -v -s -ra | tee pg-reporting-production-rolling.log",
+   "step_env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_rolling_test",
+    "ADCP_PYTHON310": "${{ steps.production-python310.outputs.python-path }}",
+    "ADCP_PRODUCTION_EVIDENCE": "${{ runner.temp }}/production-rolling-evidence"
+   },
+   "env": {
+    "ADCP_PG_TEST_URL": "postgresql://postgres@localhost:5432/adcp_production_rolling_test",
+    "ADCP_PYTHON310": "${{ steps.production-python310.outputs.python-path }}",
+    "ADCP_PRODUCTION_EVIDENCE": "${{ runner.temp }}/production-rolling-evidence"
+   },
+   "regex": "Installed\\ production\\ ownership\\ maintenance\\ upgrade",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/.github/workflows/ci.yml#L259",
+  "https://raw.githubusercontent.com/adcontextprotocol/adcp-client-python/05d4b434986c4d090509bf18d2050dc7b4b8f435/pyproject.toml",
+  "config without -n"
+ ]
+}

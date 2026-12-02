@@ -1,0 +1,52 @@
+{
+ "workflow_file": "analysis.yml",
+ "workflow_path": ".github/workflows/analysis.yml",
+ "test_workflow_file": ".github/workflows/analysis.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python",
+   "postgres": "https://raw.githubusercontent.com/bcgov/quickstart-openshift-modules/7b4959bc4348146892ffd94a86a0e403486d10de/.github/workflows/analysis.yml#L64 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bcgov/quickstart-openshift-modules/7b4959bc4348146892ffd94a86a0e403486d10de/.github/workflows/analysis.yml#L139 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {},
+   "env": {},
+   "regex": "Python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bcgov/quickstart-openshift-modules/7b4959bc4348146892ffd94a86a0e403486d10de/.github/workflows/analysis.yml#L139",
+  "https://raw.githubusercontent.com/bcgov/quickstart-openshift-modules/7b4959bc4348146892ffd94a86a0e403486d10de/backend-py/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "workflow_file": "validate-feature-branch.yml",
+ "workflow_path": ".github/workflows/validate-feature-branch.yml",
+ "test_workflow_file": ".github/workflows/validate-feature-branch.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/anct-cnum/suite-gestionnaire-numerique/a6098377d0a503a513f282db976ebe1d897b33a8/.github/workflows/validate-feature-branch.yml#L58 services.postgres.image postgis/postgis:16-3.5-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/anct-cnum/suite-gestionnaire-numerique/a6098377d0a503a513f282db976ebe1d897b33a8/.github/workflows/validate-feature-branch.yml#L74 step: pnpm dotenv:test -- vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm dotenv:test -- vitest run --coverage",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/anct-cnum/suite-gestionnaire-numerique/a6098377d0a503a513f282db976ebe1d897b33a8/.github/workflows/validate-feature-branch.yml#L74",
+  "https://raw.githubusercontent.com/anct-cnum/suite-gestionnaire-numerique/a6098377d0a503a513f282db976ebe1d897b33a8/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

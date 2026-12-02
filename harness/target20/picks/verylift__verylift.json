@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/verylift/verylift/758349c6cd398612a7ce3dc88230176d29aa4b92/.github/workflows/ci.yml#L56 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/verylift/verylift/758349c6cd398612a7ce3dc88230176d29aa4b92/.github/workflows/ci.yml#L98 step: uv run pytest -n auto --cov=. --cov-report=xml --cov-fail-under=95"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n auto --cov=. --cov-report=xml --cov-fail-under=95",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-test-secret-key-not-for-production",
+    "FIELD_ENCRYPTION_KEYS": "jqYD4XF_xHNlD6704PvRDVc0zN84H6XCHSw_leZxIZs=",
+    "DEBUG": "False",
+    "ALLOWED_HOSTS": "localhost",
+    "DATABASE_URL": "postgres://verylift:verylift@localhost:5432/verylift_test",
+    "OIDC_CLIENT_ID": "",
+    "OIDC_CLIENT_SECRET": ""
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/verylift/verylift/758349c6cd398612a7ce3dc88230176d29aa4b92/.github/workflows/ci.yml#L98",
+  "",
+  ""
+ ]
+}

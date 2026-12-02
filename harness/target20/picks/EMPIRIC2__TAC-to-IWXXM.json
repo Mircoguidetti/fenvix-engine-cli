@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(alembic\\ upgrade\\ idempotency\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "stage"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-alembic",
+   "name": "Test (alembic upgrade idempotency)",
+   "postgres": "https://raw.githubusercontent.com/EMPIRIC2/TAC-to-IWXXM/a9a08aa8cb38c2e90fdd33f95890e9849bf6824e/.github/workflows/ci-cd.yml#L773 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EMPIRIC2/TAC-to-IWXXM/a9a08aa8cb38c2e90fdd33f95890e9849bf6824e/.github/workflows/ci-cd.yml#L810 step: make test-alembic",
+     "https://raw.githubusercontent.com/EMPIRIC2/TAC-to-IWXXM/a9a08aa8cb38c2e90fdd33f95890e9849bf6824e/Makefile#L349 make test-alembic"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-alembic",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/tac_alembic_test",
+    "ALEMBIC_TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/tac_alembic_test"
+   },
+   "regex": "Test\\ \\(alembic\\ upgrade\\ idempotency\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/EMPIRIC2/TAC-to-IWXXM/a9a08aa8cb38c2e90fdd33f95890e9849bf6824e/Makefile#L349",
+  "https://raw.githubusercontent.com/EMPIRIC2/TAC-to-IWXXM/a9a08aa8cb38c2e90fdd33f95890e9849bf6824e/pyproject.toml",
+  "config without -n"
+ ]
+}

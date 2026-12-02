@@ -1,0 +1,66 @@
+{
+ "workflow_file": "test-backend.yml",
+ "workflow_path": ".github/workflows/test-backend.yml",
+ "test_workflow_file": ".github/workflows/test-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TheDeveloperDen/DevBin/2c61dae5ae7787be938ec38ffd034159c4d6e663/.github/workflows/test-backend.yml#L19 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TheDeveloperDen/DevBin/2c61dae5ae7787be938ec38ffd034159c4d6e663/.github/workflows/test-backend.yml#L58 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "APP_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5433/devbin_test",
+    "APP_BASE_FOLDER_PATH": "./files/devbin_test_files",
+    "APP_DEBUG": "true",
+    "APP_CORS_DOMAINS": "[\"http://test\"]",
+    "APP_ALLOW_CORS_WILDCARD": "false"
+   },
+   "env": {
+    "APP_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5433/devbin_test",
+    "APP_BASE_FOLDER_PATH": "./files/devbin_test_files",
+    "APP_DEBUG": "true",
+    "APP_CORS_DOMAINS": "[\"http://test\"]",
+    "APP_ALLOW_CORS_WILDCARD": "false"
+   },
+   "regex": "test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TheDeveloperDen/DevBin/2c61dae5ae7787be938ec38ffd034159c4d6e663/.github/workflows/test-backend.yml#L58",
+  "https://raw.githubusercontent.com/TheDeveloperDen/DevBin/2c61dae5ae7787be938ec38ffd034159c4d6e663/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

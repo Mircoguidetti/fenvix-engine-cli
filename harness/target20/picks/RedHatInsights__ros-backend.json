@@ -1,0 +1,75 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/RedHatInsights/ros-backend/d032f05c95a6fbe3342384944366bcfafdff7038/.github/workflows/build.yml#L19 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RedHatInsights/ros-backend/d032f05c95a6fbe3342384944366bcfafdff7038/.github/workflows/build.yml#L76 step: pip install pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest pytest-cov",
+   "step_env": {
+    "DB_NAME": "ros_db_test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "15432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "env": {
+    "DB_NAME": "ros_db_test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "15432",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "build_with_latest_direct_deps.yml",
+   ".github/workflows/build_with_latest_direct_deps.yml"
+  ],
+  [
+   "build_with_latest_indirect_deps.yml",
+   ".github/workflows/build_with_latest_indirect_deps.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RedHatInsights/ros-backend/d032f05c95a6fbe3342384944366bcfafdff7038/.github/workflows/build.yml#L76",
+  "https://raw.githubusercontent.com/RedHatInsights/ros-backend/d032f05c95a6fbe3342384944366bcfafdff7038/pytest.ini",
+  "config without -n"
+ ]
+}

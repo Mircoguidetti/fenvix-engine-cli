@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Cross\\-host\\ PostgreSQL\\ accounting\\ gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "distributed-accounting",
+   "name": "Cross-host PostgreSQL accounting gate",
+   "postgres": "https://raw.githubusercontent.com/Shards-foundation/Shards-kernel/61cc6e82ee25aefa0a9c95ae75aedda42a7090ae/.github/workflows/ci.yml#L117 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shards-foundation/Shards-kernel/61cc6e82ee25aefa0a9c95ae75aedda42a7090ae/.github/workflows/ci.yml#L138 step: python -m pip install -e \".[postgres,crypto]\" pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install -e \".[postgres,crypto]\" pytest pytest-cov",
+   "step_env": {},
+   "env": {
+    "SHARDS_TEST_POSTGRES_DSN": "postgresql://postgres:test-only@127.0.0.1:5432/shards_test",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "Cross\\-host\\ PostgreSQL\\ accounting\\ gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "published-v0.1.3-acceptance.yml",
+   ".github/workflows/published-v0.1.3-acceptance.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Shards-foundation/Shards-kernel/61cc6e82ee25aefa0a9c95ae75aedda42a7090ae/.github/workflows/ci.yml#L138",
+  "",
+  ""
+ ]
+}

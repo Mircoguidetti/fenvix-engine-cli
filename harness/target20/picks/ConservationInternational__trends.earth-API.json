@@ -1,0 +1,82 @@
+{
+ "workflow_file": "run-tests.yml",
+ "workflow_path": ".github/workflows/run-tests.yml",
+ "test_workflow_file": ".github/workflows/run-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.13\\)",
+  "comprehensive\\-integration\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/.github/workflows/run-tests.yml#L23 services.postgres.image postgis/postgis:16-3.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/.github/workflows/run-tests.yml#L137 step: poetry run pytest --collect-only -q tests/ | head -50"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest --collect-only -q tests/ | head -50",
+   "step_env": {},
+   "env": {},
+   "regex": "test \\(3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "comprehensive-integration-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/.github/workflows/run-tests.yml#L23 services.postgres.image postgis/postgis:16-3.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/.github/workflows/run-tests.yml step: poetry run pytest tests/test_integration.py    --tb=long    --continue-on-collection-errors    --timeout=300    --junitxml=comprehensive-integration-results.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest tests/test_integration.py    --tb=long    --continue-on-collection-errors    --timeout=300    --junitxml=comprehensive-integration-results.xml    -v",
+   "step_env": {},
+   "env": {},
+   "regex": "comprehensive\\-integration\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/.github/workflows/run-tests.yml#L137",
+  "https://raw.githubusercontent.com/ConservationInternational/trends.earth-API/455121ed8f73ef76c36fe9e338e677a293ba12cc/pytest.ini",
+  "config without -n"
+ ]
+}

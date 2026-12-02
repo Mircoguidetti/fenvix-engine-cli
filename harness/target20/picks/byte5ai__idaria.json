@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "middleware\\ \\(lint\\ \\+\\ typecheck\\ \\+\\ test\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "middleware",
+   "name": "middleware (lint + typecheck + test)",
+   "postgres": "https://raw.githubusercontent.com/byte5ai/idaria/ae3a11bf3ffb9a8e2f73947960d4743b29aa5086/.github/workflows/ci.yml#L76 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/byte5ai/idaria/ae3a11bf3ffb9a8e2f73947960d4743b29aa5086/.github/workflows/ci.yml#L97 step: node --test ../.agents/resume.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ../.agents/resume.test.mjs",
+   "step_env": {},
+   "env": {
+    "IDARIA_EXPECT_LOOPBACK": "1",
+    "UPDATER_TOKEN": "ci-render-only-not-a-secret",
+    "GRAPH_PG_TEST_URL": "postgres://idaria:idaria-ci@localhost:5432/idaria",
+    "MEMORY_PG_TEST_URL": "postgres://idaria:idaria-ci@localhost:5432/idaria",
+    "PG_TEST_FLOOR": "904"
+   },
+   "regex": "middleware\\ \\(lint\\ \\+\\ typecheck\\ \\+\\ test\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/byte5ai/idaria/ae3a11bf3ffb9a8e2f73947960d4743b29aa5086/.github/workflows/ci.yml#L97",
+  "",
+  ""
+ ]
+}

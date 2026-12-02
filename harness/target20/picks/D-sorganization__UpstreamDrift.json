@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-standard.yml",
+ "workflow_path": ".github/workflows/ci-standard.yml",
+ "test_workflow_file": ".github/workflows/ci-standard.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "alembic\\-postgres\\-round\\-trip"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "alembic-postgres-round-trip",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/D-sorganization/UpstreamDrift/9c733ca91e4e88bc1a4d16ee2289327524a6b892/.github/workflows/ci-standard.yml#L2824 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/D-sorganization/UpstreamDrift/9c733ca91e4e88bc1a4d16ee2289327524a6b892/.github/workflows/ci-standard.yml#L2920 step: python3 -m pytest -p pytest_timeout -p asyncio tests/integration/test_alembic_round_trip.py    -m \"not slow and not benchmark and not perf and not requires_gl a"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python3 -m pytest -p pytest_timeout -p asyncio tests/integration/test_alembic_round_trip.py    -m \"not slow and not benchmark and not perf and not requires_gl and not requires_network and not requires_gpu and not requires_mocap_fixtures\"    --timeout=180    --timeout-method=thread    --durations=10    -vv --tb=short",
+   "step_env": {
+    "ALEMBIC_ROUND_TRIP_DATABASE_URL": "postgresql+psycopg://upstreamdrift:upstreamdrift@localhost:${{ job.services.postgres.ports['5432'] }}/upstreamdrift_migrations",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+   },
+   "env": {
+    "ALEMBIC_ROUND_TRIP_DATABASE_URL": "postgresql+psycopg://upstreamdrift:upstreamdrift@localhost:${{ job.services.postgres.ports['5432'] }}/upstreamdrift_migrations",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+   },
+   "regex": "alembic\\-postgres\\-round\\-trip",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/D-sorganization/UpstreamDrift/9c733ca91e4e88bc1a4d16ee2289327524a6b892/.github/workflows/ci-standard.yml#L2920",
+  "https://raw.githubusercontent.com/D-sorganization/UpstreamDrift/9c733ca91e4e88bc1a4d16ee2289327524a6b892/pyproject.toml",
+  "config without -n"
+ ]
+}

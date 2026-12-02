@@ -1,0 +1,55 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/inwords/commonex/4ed90f5e7e8f0894d3e4c1754ae8272e89d4eca5/.github/workflows/main.yml#L171 compose step: docker compose -f docker-compose.test.yml up (postgres image in infra/docker-compose-prod.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inwords/commonex/4ed90f5e7e8f0894d3e4c1754ae8272e89d4eca5/.github/workflows/main.yml#L186 step: npm run test:cov",
+     "https://raw.githubusercontent.com/inwords/commonex/4ed90f5e7e8f0894d3e4c1754ae8272e89d4eca5/backend/package.json#L21 test:cov: jest --coverage --runInBand --ci"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:cov",
+   "step_env": {},
+   "env": {},
+   "regex": "backend\\-checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/inwords/commonex/4ed90f5e7e8f0894d3e4c1754ae8272e89d4eca5/backend/package.json#L21",
+  "",
+  ""
+ ]
+}

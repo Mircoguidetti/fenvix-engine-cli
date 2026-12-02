@@ -1,0 +1,66 @@
+{
+ "workflow_file": "datafn-postgres.yml",
+ "workflow_path": ".github/workflows/datafn-postgres.yml",
+ "test_workflow_file": ".github/workflows/datafn-postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DataFn\\ revisions\\ tests\\ with\\ a\\ Postgres\\ server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "next",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "DataFn revisions tests with a Postgres server",
+   "postgres": "https://raw.githubusercontent.com/21nCo/superfunctions/9a631e07a70f88ae0f5e308ddfa85a1c3b94f0a4/.github/workflows/datafn-postgres.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/21nCo/superfunctions/9a631e07a70f88ae0f5e308ddfa85a1c3b94f0a4/.github/workflows/datafn-postgres.yml step: npx vitest run --maxWorkers=2 --minWorkers=1 __tests__/revisions-postgres-writes.test.ts __tests__/revisions-postgres-server.test.ts __tests__/revisions-postgre"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --maxWorkers=2 --minWorkers=1 __tests__/revisions-postgres-writes.test.ts __tests__/revisions-postgres-server.test.ts __tests__/revisions-postgres.test.ts",
+   "step_env": {
+    "PGUSER": "datafn",
+    "PGPASSWORD": "${{ format('datafn-ci-{0}-{1}', github.run_id, github.run_attempt) }}",
+    "DATAFN_TEST_POSTGRES_URL": "postgres://localhost:5434/datafn_test",
+    "DATAFN_TEST_POSTGRES_REQUIRED": "1"
+   },
+   "env": {
+    "PGUSER": "datafn",
+    "PGPASSWORD": "${{ format('datafn-ci-{0}-{1}', github.run_id, github.run_attempt) }}",
+    "DATAFN_TEST_POSTGRES_URL": "postgres://localhost:5434/datafn_test",
+    "DATAFN_TEST_POSTGRES_REQUIRED": "1"
+   },
+   "regex": "DataFn\\ revisions\\ tests\\ with\\ a\\ Postgres\\ server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/21nCo/superfunctions/9a631e07a70f88ae0f5e308ddfa85a1c3b94f0a4/.github/workflows/datafn-postgres.yml",
+  "",
+  ""
+ ]
+}

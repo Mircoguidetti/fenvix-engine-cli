@@ -1,0 +1,62 @@
+{
+ "workflow_file": "release-gate.yml",
+ "workflow_path": ".github/workflows/release-gate.yml",
+ "test_workflow_file": ".github/workflows/release-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci/indexer"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "codex/revision2-cotsel-foundations",
+    "codex/revision2-cotsel-lifecycle"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "indexer",
+   "name": "ci/indexer",
+   "postgres": "https://raw.githubusercontent.com/Agroasys/Cotsel/1b483b9bf2846df0b720620351c1876f2648371d/.github/workflows/release-gate.yml#L324 services.postgres.image postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agroasys/Cotsel/1b483b9bf2846df0b720620351c1876f2648371d/.github/workflows/release-gate.yml#L880 step: pnpm --filter @agroasys/shared-db run test:staging-repair:postgres && pnpm --filter ./indexer exec node --test tests/adopt-staging-history.postgres.check.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @agroasys/shared-db run test:staging-repair:postgres && pnpm --filter ./indexer exec node --test tests/adopt-staging-history.postgres.check.mjs",
+   "step_env": {
+    "REPAIR_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/cotsel_indexer_test"
+   },
+   "env": {
+    "WORKSPACE": "indexer",
+    "INDEXER_MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/cotsel_indexer_test",
+    "REPAIR_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/cotsel_indexer_test"
+   },
+   "regex": "ci/indexer",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Agroasys/Cotsel/1b483b9bf2846df0b720620351c1876f2648371d/.github/workflows/release-gate.yml#L880",
+  "",
+  ""
+ ]
+}

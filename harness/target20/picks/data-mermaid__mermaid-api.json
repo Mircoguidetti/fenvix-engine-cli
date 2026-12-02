@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy-cdk.yml",
+ "workflow_path": ".github/workflows/deploy-cdk.yml",
+ "test_workflow_file": ".github/workflows/_test.yml",
+ "caller_job": "call-test",
+ "test_job_names": [
+  "call\\-test / test"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/data-mermaid/mermaid-api/a11da8bedf0b5cee5e0593712b73f83f373ea1cf/.github/workflows/_test.yml#L24 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/data-mermaid/mermaid-api/a11da8bedf0b5cee5e0593712b73f83f373ea1cf/.github/workflows/_test.yml#L115 step: pytest --no-migrations --cov --cov-report=term-missing --cov-report=html:htmlcov --cov-report=xml:coverage.xml --cov-fail-under=80 -q api/tests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --no-migrations --cov --cov-report=term-missing --cov-report=html:htmlcov --cov-report=xml:coverage.xml --cov-fail-under=80 -q api/tests",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "${{ secrets.TEST_SECRET_KEY }}",
+    "ENV": "local",
+    "DB_NAME": "mermaid",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "${{ secrets.TEST_POSTGRES_PASSWORD }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DJANGO_SETTINGS_MODULE": "app.settings",
+    "DRF_RECAPTCHA_TESTING": "True",
+    "MERMAID_API_SIGNING_SECRET": "${{ secrets.TEST_MERMAID_API_SIGNING_SECRET}}",
+    "MERMAID_API_AUDIENCE": "https://ci-test-api.datamermaid.org",
+    "AUTH0_MANAGEMENT_API_AUDIENCE": "https://ci-test-management.datamermaid.org",
+    "AUTH0_DOMAIN": "ci-test.auth0.com",
+    "DEFAULT_DOMAIN_API": "localhost:8080",
+    "DEFAULT_DOMAIN_COLLECT": "localhost:8888",
+    "SQS_ENDPOINT_URL": "http://localhost:9324",
+    "AWS_ACCESS_KEY_ID": "testing",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.TEST_AWS_SECRET_ACCESS_KEY }}",
+    "AWS_REGION": "us-east-1"
+   },
+   "regex": "call\\-test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/data-mermaid/mermaid-api/a11da8bedf0b5cee5e0593712b73f83f373ea1cf/.github/workflows/_test.yml#L115",
+  "https://raw.githubusercontent.com/data-mermaid/mermaid-api/a11da8bedf0b5cee5e0593712b73f83f373ea1cf/src/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "django.yaml",
+ "workflow_path": ".github/workflows/django.yaml",
+ "test_workflow_file": ".github/workflows/django.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Django"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "Test Django",
+   "postgres": "https://raw.githubusercontent.com/sound-data/blog-demo-django-app/8cfc8d6e134fd7a127c1a59eaece37a33f6014af/.github/workflows/django.yaml#L16 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sound-data/blog-demo-django-app/8cfc8d6e134fd7a127c1a59eaece37a33f6014af/.github/workflows/django.yaml#L11 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {
+    "DATABASE_URL": "postgres://blog_demo_django_app:security_is_important@localhost/blog_demo_django_app"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://blog_demo_django_app:security_is_important@localhost/blog_demo_django_app"
+   },
+   "regex": "Test\\ Django",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sound-data/blog-demo-django-app/8cfc8d6e134fd7a127c1a59eaece37a33f6014af/.github/workflows/django.yaml#L11",
+  "https://raw.githubusercontent.com/sound-data/blog-demo-django-app/8cfc8d6e134fd7a127c1a59eaece37a33f6014af/pyproject.toml",
+  "config without -n"
+ ]
+}

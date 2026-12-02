@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kukan-project/kukan/c1802334837d960d5fba6eaed1b50f78aa6bb362/.github/workflows/ci.yml#L373 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kukan-project/kukan/c1802334837d960d5fba6eaed1b50f78aa6bb362/.github/workflows/ci.yml#L458 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/kukan-project/kukan/c1802334837d960d5fba6eaed1b50f78aa6bb362/package.json#L21 test:integration: vitest run --project='*-integration'"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:integration",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "kukan",
+    "POSTGRES_USER": "kukan",
+    "POSTGRES_PASSWORD": "kukan"
+   },
+   "env": {
+    "EVENT_NAME": "${{ github.event_name }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "PUSH_BEFORE": "${{ github.event.before }}",
+    "PUSH_AFTER": "${{ github.sha }}",
+    "IGNORE": "${{ inputs.ignore }}",
+    "ONLY": "${{ inputs.only }}",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "kukan",
+    "POSTGRES_USER": "kukan",
+    "POSTGRES_PASSWORD": "kukan"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/kukan-project/kukan/c1802334837d960d5fba6eaed1b50f78aa6bb362/vitest.config.ts#L194",
+  "https://raw.githubusercontent.com/kukan-project/kukan/c1802334837d960d5fba6eaed1b50f78aa6bb362/vitest.config.ts#L194",
+  "config not literal"
+ ]
+}

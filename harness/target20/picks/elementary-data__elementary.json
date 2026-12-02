@@ -1,0 +1,72 @@
+{
+ "workflow_file": "test-all-warehouses.yml",
+ "workflow_path": ".github/workflows/test-all-warehouses.yml",
+ "test_workflow_file": ".github/workflows/test-warehouse.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  },
+  {
+   "event": "pull_request_target",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/elementary-data/elementary/bd1df89a03a57a78468ef7926f6acd305d26c598/.github/workflows/test-warehouse.yml#L211 compose step: docker compose up (postgres image in tests/e2e_dbt_project/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/elementary-data/elementary/bd1df89a03a57a78468ef7926f6acd305d26c598/.github/workflows/test-warehouse.yml#L411 step: pytest -vv tests/unit --warehouse-type \"$WAREHOUSE_TYPE\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -vv tests/unit --warehouse-type \"$WAREHOUSE_TYPE\"",
+   "step_env": {},
+   "env": {
+    "CI_WAREHOUSE_SECRETS": "${{ secrets.CI_WAREHOUSE_SECRETS || '' }}",
+    "ELEMENTARY_DBT_PACKAGE_PATH": "${{ env.ELEMENTARY_DBT_PACKAGE_PATH }}",
+    "SLACK_WEBHOOK": "${{ secrets.CI_SLACK_WEBHOOK }}",
+    "SLACK_TOKEN": "${{ secrets.CI_SLACK_TOKEN }}"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test-all-warehouses.yml",
+   ".github/workflows/test-warehouse.yml"
+  ],
+  [
+   "test-release.yml",
+   ".github/workflows/test-warehouse.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/elementary-data/elementary/bd1df89a03a57a78468ef7926f6acd305d26c598/.github/workflows/test-warehouse.yml#L411",
+  "",
+  ""
+ ]
+}

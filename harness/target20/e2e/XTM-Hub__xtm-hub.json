@@ -1,0 +1,42 @@
+{
+ "repo": "XTM-Hub/xtm-hub",
+ "jobs": [
+  {
+   "job_id": "run-e2e-tests-shards",
+   "name": "run-e2e-tests-shards",
+   "file": ".github/workflows/dockerbuild-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml",
+   "regex": "run\\-e2e\\-tests\\-shards( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "run-e2e-platform-tests",
+   "name": "run-e2e-platform-tests (${{ matrix.platform }})",
+   "file": ".github/workflows/dockerbuild-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml",
+   "regex": "run\\-e2e\\-platform\\-tests\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "run-e2e-tests",
+   "name": "run-e2e-tests",
+   "file": ".github/workflows/dockerbuild-ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/XTM-Hub/xtm-hub/f6cc223efe49b27fc415ddf96a19ea118a2a20f9/.github/workflows/dockerbuild-ci.yml",
+   "regex": "run\\-e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

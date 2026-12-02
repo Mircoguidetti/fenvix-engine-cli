@@ -1,0 +1,138 @@
+{
+ "repo": "complexdatacollective/network-canvas-monorepo",
+ "jobs": [
+  {
+   "job_id": "e2e-policy",
+   "name": "e2e-policy",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "e2e\\-policy( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "pick-e2e-runner",
+   "name": "pick-e2e-runner",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "pick\\-e2e\\-runner( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-queue-watchdog",
+   "name": "e2e-queue-watchdog",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "e2e\\-queue\\-watchdog( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "warm-playwright-cache",
+   "name": "warm-playwright-cache",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "warm\\-playwright\\-cache( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "interview-e2e",
+   "name": "interview-e2e",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(needs.pick-e2e-runner.outputs.runs_on) }}",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "interview\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "interview-e2e-native",
+   "name": "interview-e2e-native",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "interview\\-e2e\\-native( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "interviewer-e2e",
+   "name": "interviewer-e2e",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "interviewer\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "interviewer-e2e-native",
+   "name": "interviewer-e2e-native",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "interviewer\\-e2e\\-native( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "architect-e2e",
+   "name": "architect-e2e",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "architect\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "architect-e2e-native",
+   "name": "architect-e2e-native",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "architect\\-e2e\\-native( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-report",
+   "name": "e2e-report",
+   "file": ".github/workflows/ci-and-release.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/.github/workflows/ci-and-release.yml",
+   "regex": "e2e\\-report( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

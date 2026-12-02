@@ -1,0 +1,65 @@
+{
+ "workflow_file": "financial-durability.yml",
+ "workflow_path": ".github/workflows/financial-durability.yml",
+ "test_workflow_file": ".github/workflows/financial-durability.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "financial\\-durability"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "financial-durability",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AzamanLTD/AZM-backend/45e61f6378257e366ea88f4911ec16536284468b/.github/workflows/financial-durability.yml#L56 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AzamanLTD/AZM-backend/45e61f6378257e366ea88f4911ec16536284468b/.github/workflows/financial-durability.yml#L95 step: npm run test:money",
+     "https://raw.githubusercontent.com/AzamanLTD/AZM-backend/45e61f6378257e366ea88f4911ec16536284468b/package.json#L24 test:money: node --import tsx --test src/money/__tests__/money.unit.test.ts src/money/__tests__/money.fx.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:money",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/azm_test?schema=public",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/azm_test?schema=public",
+    "JWT_SECRET": "test_secret_exactly_32_characters_long",
+    "ENCRYPTION_KEY": "3f9a2c8e1d4b6a0f7e5c3d2b1a098877665544332211ffeeddccbbaa99887766",
+    "NODE_ENV": "test",
+    "ADAPTER_SHA": "ea0e580f2d507e242c4b18e62f2a52175f621d8a"
+   },
+   "regex": "financial\\-durability",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "test.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AzamanLTD/AZM-backend/45e61f6378257e366ea88f4911ec16536284468b/package.json#L24",
+  "",
+  ""
+ ]
+}

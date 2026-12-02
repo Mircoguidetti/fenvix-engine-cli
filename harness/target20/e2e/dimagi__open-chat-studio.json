@@ -1,0 +1,18 @@
+{
+ "repo": "dimagi/open-chat-studio",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/lint_and_test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/dimagi/open-chat-studio/3cc3fa27d6b85131abb607dc2d636189ae714132/.github/workflows/lint_and_test.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

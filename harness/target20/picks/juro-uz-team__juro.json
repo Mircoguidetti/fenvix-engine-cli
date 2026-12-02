@@ -1,0 +1,52 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/juro-uz-team/juro/33b0a8709e3a3a30a97839b1ed3603d6fc506729/.github/workflows/ci.yml#L16 services.postgres.image pgvector/pgvector:0.8.2-pg17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/juro-uz-team/juro/33b0a8709e3a3a30a97839b1ed3603d6fc506729/.github/workflows/ci.yml#L57 step: npm run test:auth-browser --prefix apps/platform",
+     "https://raw.githubusercontent.com/juro-uz-team/juro/33b0a8709e3a3a30a97839b1ed3603d6fc506729/apps/platform/package.json#L19 test:auth-browser: node --test tests/browser/auth.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:auth-browser --prefix apps/platform",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://juro:isolated-ci-only@127.0.0.1:55432/juro",
+    "PRIVATE_DEVELOPMENT": "true",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "validate / validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/juro-uz-team/juro/33b0a8709e3a3a30a97839b1ed3603d6fc506729/apps/platform/package.json#L19",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rust"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rust",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/o3kio/o3k/86eb540e7de4d6a4b38fbe00def88e3025574601/.github/workflows/ci.yml#L59 services.postgres.image postgres:16.4",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/o3kio/o3k/86eb540e7de4d6a4b38fbe00def88e3025574601/.github/workflows/ci.yml#L280 step: node --test packaging/get-o3k-worker/test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test packaging/get-o3k-worker/test.mjs",
+   "step_env": {},
+   "env": {
+    "O3K_DATABASE_URL": "postgres://o3k:password@127.0.0.1:5432/o3k_endpoint_test_ci",
+    "O3K_TEST_DATABASE_PURPOSE": "endpoint",
+    "PGPASSWORD": "password",
+    "O3K_PP6_PG_EVIDENCE_PATH": "${{ runner.temp }}/pp6-postgres-resource-pressure.json",
+    "O3K_PP6_SOURCE_HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "O3K_PP6_CONFIG_EVIDENCE_DIR": "${{ runner.temp }}/pp6-config-evidence",
+    "O3K_DOCTOR_POSTGRES_URL": "postgres://o3k:password@127.0.0.1:5432/o3k_doctor_test_ci",
+    "O3K_PP6_DIAGNOSTICS_PG_URL": "postgres://o3k:password@127.0.0.1:5432/o3k_diagnostics_test_ci",
+    "O3K_SQLITE_PRESSURE_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "O3K_SQLITE_PRESSURE_EVIDENCE_PATH": "${{ runner.temp }}/pp6-sqlite-disk-pressure.json",
+    "O3K_P13_EVIDENCE_DIR": "${{ runner.temp }}/p13-5e-evidence"
+   },
+   "regex": "rust",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/o3kio/o3k/86eb540e7de4d6a4b38fbe00def88e3025574601/.github/workflows/ci.yml#L280",
+  "",
+  ""
+ ]
+}

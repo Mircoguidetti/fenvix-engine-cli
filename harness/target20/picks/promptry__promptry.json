@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/promptry/promptry/a331006cde0dc56c8c00b01449e7a8a860ad55fe/.github/workflows/ci.yml#L54 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/promptry/promptry/a331006cde0dc56c8c00b01449e7a8a860ad55fe/.github/workflows/ci.yml#L83 step: pytest tests/test_postgres_parity.py -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_postgres_parity.py -q",
+   "step_env": {
+    "PROMPTRY_POSTGRES_DSN": "postgresql://promptry:promptry@localhost:5432/promptry_test"
+   },
+   "env": {
+    "PROMPTRY_POSTGRES_DSN": "postgresql://promptry:promptry@localhost:5432/promptry_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/promptry/promptry/a331006cde0dc56c8c00b01449e7a8a860ad55fe/.github/workflows/ci.yml#L83",
+  "https://raw.githubusercontent.com/promptry/promptry/a331006cde0dc56c8c00b01449e7a8a860ad55fe/pyproject.toml",
+  "config without -n"
+ ]
+}

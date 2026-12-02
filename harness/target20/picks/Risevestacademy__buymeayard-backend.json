@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \u2192\\ Test\\ \u2192\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint \u2192 Test \u2192 Build",
+   "postgres": "https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/.github/workflows/ci.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/.github/workflows/ci.yml#L79 step: pnpm test",
+     "https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/package.json#L9 test: turbo run test",
+     "https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/apps/api/package.json#L14 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/buymeayard_test?schema=public",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/buymeayard_test?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "BETTER_AUTH_SECRET": "ci-test-secret-that-is-at-least-32-chars-long",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NODE_ENV": "test",
+    "KYC_DB_TEST_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "Lint\\ \u2192\\ Test\\ \u2192\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/apps/api/package.json#L14",
+  "https://raw.githubusercontent.com/Risevestacademy/buymeayard-backend/119c36cd67edf1c709cb7073eed1db8a24e7cf13/apps/api/package.json",
+  "config without a serial key"
+ ]
+}

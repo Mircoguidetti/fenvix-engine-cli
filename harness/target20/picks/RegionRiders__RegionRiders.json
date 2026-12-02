@@ -1,0 +1,63 @@
+{
+ "workflow_file": "coverage.yml",
+ "workflow_path": ".github/workflows/coverage.yml",
+ "test_workflow_file": ".github/workflows/coverage.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/RegionRiders/RegionRiders/3df85a79c0a08608b308c4e090713954aaa6dfb5/.github/workflows/coverage.yml#L21 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RegionRiders/RegionRiders/3df85a79c0a08608b308c4e090713954aaa6dfb5/.github/workflows/coverage.yml#L59 step: corepack yarn jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "corepack yarn jest --coverage",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "regionriders",
+    "POSTGRES_USER": "regionriders_user",
+    "POSTGRES_PASSWORD": "regionriders_pass",
+    "OAUTH_ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "OAUTH_ENCRYPTION_SALT": "0123456789abcdef0123456789abcdef"
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/RegionRiders/RegionRiders/3df85a79c0a08608b308c4e090713954aaa6dfb5/.github/workflows/coverage.yml#L59",
+  "https://raw.githubusercontent.com/RegionRiders/RegionRiders/3df85a79c0a08608b308c4e090713954aaa6dfb5/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

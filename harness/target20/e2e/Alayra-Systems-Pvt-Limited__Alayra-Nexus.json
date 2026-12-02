@@ -1,0 +1,18 @@
+{
+ "repo": "Alayra-Systems-Pvt-Limited/Alayra-Nexus",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Postgres + Redis + browser)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Alayra-Systems-Pvt-Limited/Alayra-Nexus/cef97e801a052d400b239fc618f29b26e176fca2/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(Postgres\\ \\+\\ Redis\\ \\+\\ browser\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

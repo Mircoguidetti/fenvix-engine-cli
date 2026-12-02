@@ -1,0 +1,18 @@
+{
+ "repo": "dali-lab/dali-os",
+ "jobs": [
+  {
+   "job_id": "e2e-api",
+   "name": "e2e-api",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-2vcpu-ubuntu-2404",
+   "why": "Playwright default workers (half the runner's cores), dali-api/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/dali-lab/dali-os/9c22ae694497202fe129cc20d42354cac36cb629/.github/workflows/test.yml",
+   "regex": "e2e\\-api( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "migration-tests.yml",
+ "workflow_path": ".github/workflows/migration-tests.yml",
+ "test_workflow_file": ".github/workflows/migration-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migration\\ tests\\ \\(.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "branch-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-tests",
+   "name": "Migration tests (${{ matrix.db.label }})",
+   "postgres": "https://raw.githubusercontent.com/privacyidea/privacyidea/4ab8c563cd41fe314a7b9e8de94878c12b88dd09/.github/workflows/migration-tests.yml#L137 services.postgresql.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/privacyidea/privacyidea/4ab8c563cd41fe314a7b9e8de94878c12b88dd09/.github/workflows/migration-tests.yml#L180 step: python -b -m pytest -v --tb=short -m migration tests/test_migrations.py tests/test_migration_*.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -b -m pytest -v --tb=short -m migration tests/test_migrations.py tests/test_migration_*.py",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ matrix.db.db_url }}",
+    "PYTHONWARNINGS": "once::DeprecationWarning"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "${{ matrix.db.db_url }}",
+    "PYTHONWARNINGS": "once::DeprecationWarning"
+   },
+   "regex": "Migration\\ tests\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": {
+      "label": "MariaDB 10.11",
+      "db_url": "mysql+pymysql://privacyidea:privacyidea@127.0.0.1:3306/privacyidea_migration_test",
+      "pip_extra": "PyMySQL"
+     }
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "unit-tests-mariadb.yml",
+   ".github/workflows/unit-tests.yml"
+  ],
+  [
+   "unit-tests-postgres.yml",
+   ".github/workflows/unit-tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/privacyidea/privacyidea/4ab8c563cd41fe314a7b9e8de94878c12b88dd09/.github/workflows/migration-tests.yml#L180",
+  "https://raw.githubusercontent.com/privacyidea/privacyidea/4ab8c563cd41fe314a7b9e8de94878c12b88dd09/pyproject.toml",
+  "config without -n"
+ ]
+}

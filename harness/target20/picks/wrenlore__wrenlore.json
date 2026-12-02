@@ -1,0 +1,65 @@
+{
+ "workflow_file": "history-regressions.yml",
+ "workflow_path": ".github/workflows/history-regressions.yml",
+ "test_workflow_file": ".github/workflows/history-regressions.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "history"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "history",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wrenlore/wrenlore/06d6b7cc1b4ff760b4323de6b1cce7273988060f/.github/workflows/history-regressions.yml#L35 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wrenlore/wrenlore/06d6b7cc1b4ff760b4323de6b1cce7273988060f/.github/workflows/history-regressions.yml#L60 step: pnpm --filter server exec jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter server exec jest --runInBand",
+   "step_env": {},
+   "env": {
+    "WRENLORE_HISTORY_TEST": "disposable",
+    "DATABASE_URL": "postgresql://wrenlore:disposable-test-only@127.0.0.1:5432/wrenlore_history_test",
+    "REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "history",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "mcp-regressions.yml",
+   ".github/workflows/mcp-regressions.yml"
+  ],
+  [
+   "social-auth-regressions.yml",
+   ".github/workflows/social-auth-regressions.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/wrenlore/wrenlore/06d6b7cc1b4ff760b4323de6b1cce7273988060f/.github/workflows/history-regressions.yml#L60",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Cognipeer/agent-server/ca0f6e2988ef8ef035325e41480a639e516f4502/.github/workflows/build.yml#L26 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cognipeer/agent-server/ca0f6e2988ef8ef035325e41480a639e516f4502/.github/workflows/build.yml#L59 step: npm test",
+     "https://raw.githubusercontent.com/Cognipeer/agent-server/ca0f6e2988ef8ef035325e41480a639e516f4502/package.json#L58 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "MONGODB_URL": "mongodb://localhost:27017",
+    "PG_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "REQUIRE_ALL_PROVIDERS": "1",
+    "MONGOMS_DISABLE_POSTINSTALL": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Cognipeer/agent-server/ca0f6e2988ef8ef035325e41480a639e516f4502/package.json#L58",
+  "https://raw.githubusercontent.com/Cognipeer/agent-server/ca0f6e2988ef8ef035325e41480a639e516f4502/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

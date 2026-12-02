@@ -1,0 +1,92 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Foundation\\ PG\\ Group\\ A\\ PostgreSQL\\ 14",
+  "Foundation\\ PG\\ Group\\ B\\ PostgreSQL\\ 14"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "foundation-pg-group-a",
+   "name": "Foundation PG Group A PostgreSQL ${{ matrix.postgresql }}",
+   "postgres": "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml#L157 services.postgres.image postgres:${{ matrix.postgresql }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml step: uv run --frozen pytest services/backend/tests/integration/test_foundation_postgres.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen pytest services/backend/tests/integration/test_foundation_postgres.py",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "qualification",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "qualification-admin"
+   },
+   "regex": "Foundation\\ PG\\ Group\\ A\\ PostgreSQL\\ 14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgresql": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "foundation-pg-group-b",
+   "name": "Foundation PG Group B PostgreSQL ${{ matrix.postgresql }}",
+   "postgres": "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml#L157 services.postgres.image postgres:${{ matrix.postgresql }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml step: uv run --frozen pytest services/backend/tests/integration/test_agent_mutations.py -k component"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen pytest services/backend/tests/integration/test_agent_mutations.py -k component",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGDATABASE": "qualification",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "qualification-admin"
+   },
+   "regex": "Foundation\\ PG\\ Group\\ B\\ PostgreSQL\\ 14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgresql": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/pyproject.toml",
+  "config without -n"
+ ]
+}

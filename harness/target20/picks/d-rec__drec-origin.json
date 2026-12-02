@@ -1,0 +1,50 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/d-rec/drec-origin/c32fff56b8fd46fc871c75d2e69a1897d917b0cb/.github/workflows/check.yml#L77 services.postgres.image postgres:13",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/d-rec/drec-origin/c32fff56b8fd46fc871c75d2e69a1897d917b0cb/.github/workflows/check.yml#L143 step: pnpm run test:jest --passWithNoTests",
+     "https://raw.githubusercontent.com/d-rec/drec-origin/c32fff56b8fd46fc871c75d2e69a1897d917b0cb/apps/drec-api/package.json#L40 test:jest: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:jest --passWithNoTests",
+   "step_env": {},
+   "env": {},
+   "regex": "unit\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/d-rec/drec-origin/c32fff56b8fd46fc871c75d2e69a1897d917b0cb/apps/drec-api/package.json#L40",
+  "https://raw.githubusercontent.com/d-rec/drec-origin/c32fff56b8fd46fc871c75d2e69a1897d917b0cb/apps/drec-api/jest.config.js",
+  "config without a serial key"
+ ]
+}

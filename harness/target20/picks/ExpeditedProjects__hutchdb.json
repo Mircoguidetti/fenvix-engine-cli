@@ -1,0 +1,55 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ExpeditedProjects/hutchdb/2a097318d317abc62a0f3d2e3aa0e7e8ae6ff44b/.github/workflows/test.yml#L39 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ExpeditedProjects/hutchdb/2a097318d317abc62a0f3d2e3aa0e7e8ae6ff44b/.github/workflows/test.yml#L63 step: npm test",
+     "https://raw.githubusercontent.com/ExpeditedProjects/hutchdb/2a097318d317abc62a0f3d2e3aa0e7e8ae6ff44b/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "HUTCH_TEST_DATABASE_URL": "postgresql://hutch:hutch@localhost:5432/hutch_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ExpeditedProjects/hutchdb/2a097318d317abc62a0f3d2e3aa0e7e8ae6ff44b/vitest.config.mts#L30",
+  "https://raw.githubusercontent.com/ExpeditedProjects/hutchdb/2a097318d317abc62a0f3d2e3aa0e7e8ae6ff44b/vitest.config.mts#L30",
+  ""
+ ]
+}

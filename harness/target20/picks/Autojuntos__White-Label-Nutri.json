@@ -1,0 +1,55 @@
+{
+ "workflow_file": "testes.yml",
+ "workflow_path": ".github/workflows/testes.yml",
+ "test_workflow_file": ".github/workflows/testes.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testes",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Autojuntos/White-Label-Nutri/2191ebf89983568308997f596af4af7cd9803199/.github/workflows/testes.yml#L15 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Autojuntos/White-Label-Nutri/2191ebf89983568308997f596af4af7cd9803199/.github/workflows/testes.yml#L49 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -q",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/nutri_teste",
+    "SECRET_KEY": "chave-apenas-para-testes-de-integracao-continua"
+   },
+   "regex": "testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Autojuntos/White-Label-Nutri/2191ebf89983568308997f596af4af7cd9803199/.github/workflows/testes.yml#L49",
+  "https://raw.githubusercontent.com/Autojuntos/White-Label-Nutri/2191ebf89983568308997f596af4af7cd9803199/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ChicoState/betterticket/1b64e6d5f015081ff8ea99f26308f928e879874b/.github/workflows/pr-checks.yml#L14 services.postgres.image postgres:17.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ChicoState/betterticket/1b64e6d5f015081ff8ea99f26308f928e879874b/.github/workflows/pr-checks.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/ChicoState/betterticket/1b64e6d5f015081ff8ea99f26308f928e879874b/package.json#L24 test: vitest run --passWithNoTests && pnpm --recursive --if-present test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://betterticket:betterticket_ci@localhost:5432/betterticket",
+    "OBJECT_STORAGE_ENDPOINT": "http://localhost:8333",
+    "OBJECT_STORAGE_BUCKET": "betterticket-ci",
+    "OBJECT_STORAGE_ACCESS_KEY": "betterticket_local",
+    "OBJECT_STORAGE_SECRET_KEY": "betterticket_local_secret",
+    "OBJECT_STORAGE_REGION": "us-east-1",
+    "OBJECT_STORAGE_FORCE_PATH_STYLE": "true",
+    "OBJECT_STORAGE_AUTO_CREATE_BUCKET": "true"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ChicoState/betterticket/1b64e6d5f015081ff8ea99f26308f928e879874b/package.json#L24",
+  "https://raw.githubusercontent.com/ChicoState/betterticket/1b64e6d5f015081ff8ea99f26308f928e879874b/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

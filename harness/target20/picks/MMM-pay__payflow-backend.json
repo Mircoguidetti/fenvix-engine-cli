@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "test (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/MMM-pay/payflow-backend/537c9acc08f666811e1f89c2138135da8e13452f/.github/workflows/ci.yml#L118 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MMM-pay/payflow-backend/537c9acc08f666811e1f89c2138135da8e13452f/.github/workflows/ci.yml#L86 step: npm test",
+     "https://raw.githubusercontent.com/MMM-pay/payflow-backend/537c9acc08f666811e1f89c2138135da8e13452f/package.json#L30 test: node --experimental-strip-types --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://payflow:payflow@localhost:5432/payflow_test",
+    "LOG_LEVEL": "fatal"
+   },
+   "regex": "test\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MMM-pay/payflow-backend/537c9acc08f666811e1f89c2138135da8e13452f/package.json#L30",
+  "",
+  ""
+ ]
+}

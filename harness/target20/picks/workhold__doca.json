@@ -1,0 +1,59 @@
+{
+ "workflow_file": "database-upgrade.yml",
+ "workflow_path": ".github/workflows/database-upgrade.yml",
+ "test_workflow_file": ".github/workflows/database-upgrade.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 17"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL ${{ matrix.version }}",
+   "postgres": "https://raw.githubusercontent.com/workhold/doca/c855cc16b3778701aa503b565d420d733153e21a/.github/workflows/database-upgrade.yml#L111 services.postgres.image postgres:${{ matrix.version }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/workhold/doca/c855cc16b3778701aa503b565d420d733153e21a/.github/workflows/database-upgrade.yml#L137 step: pnpm exec vitest run tests/user-groups.test.ts tests/user-groups-schema.test.ts tests/permissions-v2.test.ts tests/permission-inheritance.test.ts tests/site-log"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run tests/user-groups.test.ts tests/user-groups-schema.test.ts tests/permissions-v2.test.ts tests/permission-inheritance.test.ts tests/site-logo.test.ts tests/schema-column-alignment.test.ts tests/schema-reconciliation-postgres.test.ts tests/mcp.test.ts tests/mcp-schema.test.ts tests/mcp-execution-schema.test.ts tests/folder-sharing.test.ts tests/resource-handover.test.ts tests/files.test.ts tests/knowledge-books.test.ts tests/knowledge-book-payload-storage.test.ts tests/knowledge-book-batch-checkpoints.test.ts tests/knowledge-book-checkpoint-runtime.test.ts tests/knowledge-book-startup-upgrade.test.ts tests/plugin-managed-storage.test.ts tests/plugin-databases.test.ts tests/plugin-postgres-permissions.test.ts tests/plugin-manager.test.ts tests/plugin-selection.test.ts tests/plugin-credentials.test.ts tests/editor-package-upgrade.test.ts tests/sheet-package-upgrade.test.ts tests/browser-clipper.test.ts tests/browser-clipper-schema.test.ts tests/browser-assistant.test.ts tests/browser-assistant-empty-scope.test.ts tests/file-trash-clear.test.ts tests/ai-session-source.test.ts tests/ai-source-lifecycle.test.ts tests/community.test.ts --maxWorkers=2",
+   "step_env": {
+    "DOCA_TEST_POSTGRES": "postgres://postgres:isolated-test@127.0.0.1:5432/doca_test"
+   },
+   "env": {
+    "DOCA_TEST_POSTGRES": "postgres://postgres:isolated-test@127.0.0.1:5432/doca_test",
+    "DOCA_QA_ISOLATED": "1"
+   },
+   "regex": "PostgreSQL\\ 17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "version": 17
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/workhold/doca/c855cc16b3778701aa503b565d420d733153e21a/.github/workflows/database-upgrade.yml#L137",
+  "",
+  ""
+ ]
+}

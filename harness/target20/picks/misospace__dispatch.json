@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-integration",
+   "name": "Database integration",
+   "postgres": "https://raw.githubusercontent.com/misospace/dispatch/8d797ab1fb1f6065949505cd3d6b46a4514c84ac/.github/workflows/ci.yaml#L97 services.postgres.image postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/misospace/dispatch/8d797ab1fb1f6065949505cd3d6b46a4514c84ac/.github/workflows/ci.yaml#L394 step: npx vitest run src/lib/pr-fix-queue-deleted.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run src/lib/pr-fix-queue-deleted.integration.test.ts",
+   "step_env": {
+    "RUN_DB_INTEGRATION": "1"
+   },
+   "env": {
+    "RUN_DB_INTEGRATION": "1"
+   },
+   "regex": "Database\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/misospace/dispatch/8d797ab1fb1f6065949505cd3d6b46a4514c84ac/.github/workflows/ci.yaml#L394",
+  "https://raw.githubusercontent.com/misospace/dispatch/8d797ab1fb1f6065949505cd3d6b46a4514c84ac/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "API Tests",
+   "postgres": "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/test.yml#L955 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/.github/workflows/test.yml#L993 step: yarn nx run api:test --coverage --skip-nx-cache",
+     "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/apps/api/project.json#L105 nx api:test executor"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn nx run api:test --coverage --skip-nx-cache",
+   "step_env": {},
+   "env": {
+    "REDIS_HOST": "localhost",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_DATABASE": "boxlite"
+   },
+   "regex": "API\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/apps/api/project.json#L105",
+  "https://raw.githubusercontent.com/boxlite-ai/boxlite/b51313b6679bfb0fe4ea76dcc3b003588a02fca2/apps/package.json",
+  "config without a serial key"
+ ]
+}

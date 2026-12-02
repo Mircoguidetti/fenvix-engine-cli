@@ -1,0 +1,58 @@
+{
+ "workflow_file": "snapshot-export.yml",
+ "workflow_path": ".github/workflows/snapshot-export.yml",
+ "test_workflow_file": ".github/workflows/snapshot-export.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "snapshot\\-export"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "snapshot-export",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wanderers-guide/wanderers-guide/d761e750c03d02880dc3ec3b8e156f5c06f528af/.github/workflows/snapshot-export.yml#L30 services.source.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wanderers-guide/wanderers-guide/d761e750c03d02880dc3ec3b8e156f5c06f528af/.github/workflows/snapshot-export.yml#L71 step: node --test scripts/snapshot-export-native.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/snapshot-export-native.test.mjs",
+   "step_env": {
+    "PGPASSWORD": "${{ format('fixture-{0}-{1}', github.run_id, github.run_attempt) }}"
+   },
+   "env": {
+    "PGPASSWORD": "${{ format('fixture-{0}-{1}', github.run_id, github.run_attempt) }}"
+   },
+   "regex": "snapshot\\-export",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/wanderers-guide/wanderers-guide/d761e750c03d02880dc3ec3b8e156f5c06f528af/.github/workflows/snapshot-export.yml#L71",
+  "",
+  ""
+ ]
+}

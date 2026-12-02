@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck\\ \\+\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "typecheck + test",
+   "postgres": "https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/.github/workflows/ci.yml#L24 services.postgres.image pgvector/pgvector:0.8.1-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/.github/workflows/ci.yml#L72 step: pnpm test",
+     "https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/package.json#L20 test: turbo run test",
+     "https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/apps/backend/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/lumigap_integration_test",
+    "REDIS_URL": "redis://localhost:6379/15",
+    "NODE_ENV": "test",
+    "EMAIL_DELIVERY_MODE": "disabled",
+    "STORAGE_PROVIDER": "local",
+    "LOG_LEVEL": "error",
+    "STUDENT_AFFILIATION_INTEGRATION": "1",
+    "LECTURER_VERIFICATION_INTEGRATION": "1",
+    "MENTORSHIP_INTEGRATION": "1"
+   },
+   "regex": "typecheck\\ \\+\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/apps/backend/package.json#L13",
+  "https://raw.githubusercontent.com/Khoa-Hoa-Technology-Solution-Company/lumi-gap/025b247d553e88cfd08fab6112626ec9cd472982/apps/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

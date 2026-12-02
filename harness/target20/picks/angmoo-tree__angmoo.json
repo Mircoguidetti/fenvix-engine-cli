@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgresql"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/angmoo-tree/angmoo/c495489815b4af6afc87f8c2286648b6f7014490/.github/workflows/ci.yml#L249 services.postgres.image pgvector/pgvector:0.8.7-pg17-trixie@sha256:7a7e9f22015b67edb4bef5c59daeebcd7e74bfa570df6ce60ae01237c8648a84",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/angmoo-tree/angmoo/c495489815b4af6afc87f8c2286648b6f7014490/.github/workflows/ci.yml#L287 step: uv run --project backend python -m pytest backend/tests/postgresql -q --junitxml=artifacts/postgresql-ci/junit.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --project backend python -m pytest backend/tests/postgresql -q --junitxml=artifacts/postgresql-ci/junit.xml",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": "backend",
+    "ANGMOO_DENY_EXTERNAL_NETWORK": "1",
+    "ANGMOO_SOURCE_SHA": "${{ github.sha }}",
+    "ANGMOO_EXPERIMENT_DATABASE_URL": "postgresql+psycopg://angmoo_pg_run01_admin:synthetic-pg-ci-only@127.0.0.1:15414/angmoo_pg_run01",
+    "ANGMOO_TEST_ADMIN_DSN": "postgresql+psycopg://angmoo_pg_run01_admin:synthetic-pg-ci-only@127.0.0.1:15414/angmoo_pg_run01",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "postgresql",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/angmoo-tree/angmoo/c495489815b4af6afc87f8c2286648b6f7014490/.github/workflows/ci.yml#L287",
+  "",
+  ""
+ ]
+}

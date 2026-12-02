@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bluelibs/runner/b71d6e4aa5f0dd96ea5a9ae47770bc5aeeb093e8/.github/workflows/ci.yml#L35 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bluelibs/runner/b71d6e4aa5f0dd96ea5a9ae47770bc5aeeb093e8/.github/workflows/ci.yml#L81 step: npm run test:benchmark-compare",
+     "https://raw.githubusercontent.com/bluelibs/runner/b71d6e4aa5f0dd96ea5a9ae47770bc5aeeb093e8/package.json#L136 test:benchmark-compare: node --test scripts/__tests__/compare-benchmarks.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:benchmark-compare",
+   "step_env": {},
+   "env": {
+    "DURABLE_INTEGRATION": "1",
+    "DURABLE_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "DURABLE_TEST_RABBIT_URL": "amqp://127.0.0.1:5672",
+    "DURABLE_TEST_POSTGRES_URL": "postgresql://runner:runner@127.0.0.1:5432/runner_test",
+    "RESILIENCE_REDIS_URL": "redis://127.0.0.1:6379",
+    "EVENT_LANES_INTEGRATION": "1",
+    "EVENT_LANES_TEST_RABBIT_URL": "amqp://127.0.0.1:5672"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/bluelibs/runner/b71d6e4aa5f0dd96ea5a9ae47770bc5aeeb093e8/package.json#L136",
+  "",
+  ""
+ ]
+}

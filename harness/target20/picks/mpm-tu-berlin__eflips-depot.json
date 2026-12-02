@@ -1,0 +1,56 @@
+{
+ "workflow_file": "unittests.yml",
+ "workflow_path": ".github/workflows/unittests.yml",
+ "test_workflow_file": ".github/workflows/unittests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unittests \\(3\\.11, postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unittests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mpm-tu-berlin/eflips-depot/7e7dde354135bf6f55006b20dbd285ddb0c47596/.github/workflows/unittests.yml#L21 services.postgres.image ${{ matrix.DATABASE == 'postgres' && 'postgis/postgis' || '' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mpm-tu-berlin/eflips-depot/7e7dde354135bf6f55006b20dbd285ddb0c47596/.github/workflows/unittests.yml#L98 step: poetry run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest",
+   "step_env": {
+    "PYTHONPATH": "tests:."
+   },
+   "env": {
+    "PYTHONPATH": "tests:."
+   },
+   "regex": "unittests \\(3\\.11, postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "PYTHON_VERSION": "3.11",
+     "DATABASE": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mpm-tu-berlin/eflips-depot/7e7dde354135bf6f55006b20dbd285ddb0c47596/.github/workflows/unittests.yml#L98",
+  "https://raw.githubusercontent.com/mpm-tu-berlin/eflips-depot/7e7dde354135bf6f55006b20dbd285ddb0c47596/pyproject.toml",
+  "config without -n"
+ ]
+}

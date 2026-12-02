@@ -1,0 +1,30 @@
+{
+ "repo": "huridocs/uwazi",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "cypress-component-shards",
+   "name": "Component testing (shard ${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci_cypress_component.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/huridocs/uwazi/9c52ea2049be2619adeb68da33e45c6fce28547a/.github/workflows/ci_cypress_component.yml",
+   "regex": "Component\\ testing\\ \\(shard\\ .*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "cypress-component",
+   "name": "Component testing",
+   "file": ".github/workflows/ci_cypress_component.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/huridocs/uwazi/9c52ea2049be2619adeb68da33e45c6fce28547a/.github/workflows/ci_cypress_component.yml",
+   "regex": "Component\\ testing( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

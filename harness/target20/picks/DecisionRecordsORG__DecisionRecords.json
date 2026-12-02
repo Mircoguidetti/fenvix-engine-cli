@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend-postgres",
+   "name": "Backend Tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/DecisionRecordsORG/DecisionRecords/a9ea1328c570d9a3fb3125ceb6d4a211796e6b00/.github/workflows/ci.yml#L258 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DecisionRecordsORG/DecisionRecords/a9ea1328c570d9a3fb3125ceb6d4a211796e6b00/.github/workflows/ci.yml#L231 step: pip install pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pip install pytest pytest-cov",
+   "step_env": {},
+   "env": {
+    "DECISION_RECORDS_EDITION": "community",
+    "DATABASE_URL": "sqlite:///test.db",
+    "TEST_DATABASE_URL": "postgresql://decisions:ci-test-password@127.0.0.1:5432/decisions_test",
+    "SECRET_KEY": "test-secret-key",
+    "FLASK_ENV": "testing"
+   },
+   "regex": "Backend\\ Tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DecisionRecordsORG/DecisionRecords/a9ea1328c570d9a3fb3125ceb6d4a211796e6b00/.github/workflows/ci.yml#L231",
+  "",
+  ""
+ ]
+}

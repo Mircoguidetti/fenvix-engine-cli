@@ -1,0 +1,52 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/.github/workflows/ci.yml#L37 compose step: docker compose up (postgres image in docker-compose.production.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/.github/workflows/ci.yml#L70 step: docker compose run --rm django bash -c \"python manage.py compilemessages --ignore=node_modules --ignore=.venv && python -m pytest -q --create-db -m \\\"\\\"\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose run --rm django bash -c \"python manage.py compilemessages --ignore=node_modules --ignore=.venv && python -m pytest -q --create-db -m \\\"\\\"\"",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/.github/workflows/ci.yml#L70",
+  "https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/pytest.ini",
+  "config without -n"
+ ]
+}

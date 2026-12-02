@@ -1,0 +1,58 @@
+{
+ "workflow_file": "rust-scoring.yml",
+ "workflow_path": ".github/workflows/rust-scoring.yml",
+ "test_workflow_file": ".github/workflows/rust-scoring.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "service\\-live\\-parity"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "service-live-parity",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cine-labs/cine-rec-engine/3a53902a53c9fd7c81516ccc7ee235eff8607629/.github/workflows/rust-scoring.yml#L51 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cine-labs/cine-rec-engine/3a53902a53c9fd7c81516ccc7ee235eff8607629/.github/workflows/rust-scoring.yml#L153 step: python -m pytest tests/integration/test_service_rs_parity.py -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest tests/integration/test_service_rs_parity.py -q",
+   "step_env": {
+    "CINE_REC_REQUIRE_DB": "1"
+   },
+   "env": {
+    "CINE_REC_INTEGRATION_DSN": "postgresql://demo:demo@127.0.0.1:5432/demo",
+    "DATABASE_URL": "postgresql://demo:demo@127.0.0.1:5432/demo",
+    "CINE_REC_REQUIRE_DB": "1"
+   },
+   "regex": "service\\-live\\-parity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cine-labs/cine-rec-engine/3a53902a53c9fd7c81516ccc7ee235eff8607629/.github/workflows/rust-scoring.yml#L153",
+  "https://raw.githubusercontent.com/cine-labs/cine-rec-engine/3a53902a53c9fd7c81516ccc7ee235eff8607629/pyproject.toml",
+  "config without -n"
+ ]
+}

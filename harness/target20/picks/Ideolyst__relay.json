@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "PostgreSQL integration",
+   "postgres": "https://raw.githubusercontent.com/Ideolyst/relay/b20c3bd86131290aff7facdb65f36d0ca5dd72b6/.github/workflows/ci.yml#L45 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ideolyst/relay/b20c3bd86131290aff7facdb65f36d0ca5dd72b6/.github/workflows/ci.yml#L77 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/Ideolyst/relay/b20c3bd86131290aff7facdb65f36d0ca5dd72b6/package.json#L16 test:integration: node --env-file-if-exists=.env --test-concurrency=1 --import tsx --test tests/api.test.ts tests/worker-*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:integration",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://relay:relay_ci_only@127.0.0.1:5432/relay_worker_test",
+    "TEST_DATABASE_URL": "postgresql://relay:relay_ci_only@127.0.0.1:5432/relay_worker_test",
+    "BETTER_AUTH_URL": "http://localhost:3110",
+    "BETTER_AUTH_SECRET": "relay-ci-only-auth-secret-not-for-deployments",
+    "ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "INTERNAL_API_TOKEN": "relay-ci-only-internal-token"
+   },
+   "regex": "PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Ideolyst/relay/b20c3bd86131290aff7facdb65f36d0ca5dd72b6/package.json#L16",
+  "",
+  ""
+ ]
+}

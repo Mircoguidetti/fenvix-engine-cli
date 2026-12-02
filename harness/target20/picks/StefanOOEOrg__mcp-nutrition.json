@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/StefanOOEOrg/mcp-nutrition/19e10b060d15dde607e80150b36a567e3d687788/.github/workflows/ci.yml#L25 services.postgres.image postgres:17.11",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StefanOOEOrg/mcp-nutrition/19e10b060d15dde607e80150b36a567e3d687788/.github/workflows/ci.yml#L49 step: python -m pytest -q -rs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -q -rs",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:55432/test",
+    "TEST_REQUIRE_DB": "1"
+   },
+   "regex": "test \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/StefanOOEOrg/mcp-nutrition/19e10b060d15dde607e80150b36a567e3d687788/.github/workflows/ci.yml#L49",
+  "https://raw.githubusercontent.com/StefanOOEOrg/mcp-nutrition/19e10b060d15dde607e80150b36a567e3d687788/pytest.ini",
+  "config without -n"
+ ]
+}

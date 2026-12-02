@@ -1,0 +1,18 @@
+{
+ "repo": "crazy-staff/crazy-hub",
+ "jobs": [
+  {
+   "job_id": "e2e-app",
+   "name": "e2e-app",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/crazy-staff/crazy-hub/537d3c7fdc52414456d73cb0ff45ace4419a2a0a/.github/workflows/ci.yml",
+   "regex": "e2e\\-app( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

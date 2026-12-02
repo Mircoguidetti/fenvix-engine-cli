@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Live\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "live",
+   "name": "Live Postgres",
+   "postgres": "https://raw.githubusercontent.com/Idle-Sync/db-conn-mcp/44f13ae9b0dfefdad753d4d6968bd055b2264ae1/.github/workflows/ci.yml#L81 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Idle-Sync/db-conn-mcp/44f13ae9b0dfefdad753d4d6968bd055b2264ae1/.github/workflows/ci.yml#L103 step: python -m pytest -q -rs tests/test_postgres_live.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -q -rs tests/test_postgres_live.py",
+   "step_env": {
+    "DB_CONN_MCP_TEST_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "DB_CONN_MCP_TEST_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Live\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Idle-Sync/db-conn-mcp/44f13ae9b0dfefdad753d4d6968bd055b2264ae1/.github/workflows/ci.yml#L103",
+  "https://raw.githubusercontent.com/Idle-Sync/db-conn-mcp/44f13ae9b0dfefdad753d4d6968bd055b2264ae1/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-py",
+   "name": "Test Python",
+   "postgres": "https://raw.githubusercontent.com/madfam-org/selva-office/e23f2279695a207c0b37f6d8b19915f81bbf4ea5/.github/workflows/ci.yml#L335 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/madfam-org/selva-office/e23f2279695a207c0b37f6d8b19915f81bbf4ea5/.github/workflows/ci.yml step: uv run pytest tests/unit    --cov    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=0    -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit    --cov    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=0    -q",
+   "step_env": {
+    "ENVIRONMENT": "development",
+    "DATABASE_URL": "postgresql://selva:selva@localhost:5432/selva",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "ENVIRONMENT": "development",
+    "DATABASE_URL": "postgresql+asyncpg://selva:selva@localhost:5432/selva",
+    "REDIS_URL": "redis://localhost:6379",
+    "SELVA_RLS_TEST_DATABASE_URL": "postgresql://selva:selva@localhost:5432/selva"
+   },
+   "regex": "Test\\ Python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/madfam-org/selva-office/e23f2279695a207c0b37f6d8b19915f81bbf4ea5/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/madfam-org/selva-office/e23f2279695a207c0b37f6d8b19915f81bbf4ea5/pyproject.toml",
+  "config without -n"
+ ]
+}

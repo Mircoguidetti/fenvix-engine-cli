@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/.github/workflows/ci.yml#L49 services.postgres.image pgvector/pgvector:0.8.7-pg17-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/.github/workflows/ci.yml#L85 step: npm test",
+     "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://oclr_test:isolated_ci_fixture@127.0.0.1:5432/oclr_test",
+    "TEST_DATABASE_URL": "postgresql://oclr_test:isolated_ci_fixture@127.0.0.1:5432/oclr_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/vitest.config.ts#L11",
+  "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/vitest.config.ts#L11",
+  ""
+ ]
+}

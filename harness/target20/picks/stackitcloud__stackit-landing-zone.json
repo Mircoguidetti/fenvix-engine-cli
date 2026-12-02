@@ -1,0 +1,55 @@
+{
+ "workflow_file": "validate-configurator.yml",
+ "workflow_path": ".github/workflows/validate-configurator.yml",
+ "test_workflow_file": ".github/workflows/validate-configurator.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/stackitcloud/stackit-landing-zone/6e41fe12b5b61edaf990d369f7b339d4edec135f/.github/workflows/validate-configurator.yml#L73 services.postgres.image postgres@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stackitcloud/stackit-landing-zone/6e41fe12b5b61edaf990d369f7b339d4edec135f/.github/workflows/validate-configurator.yml#L102 step: node --test ../infra/ci/prepare-release.test.mjs ../infra/ci/runtime-features.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ../infra/ci/prepare-release.test.mjs ../infra/ci/runtime-features.test.mjs",
+   "step_env": {},
+   "env": {
+    "LZC_RELEASE_MODE": "dev-skip-assistant-qualification",
+    "LZC_TEST_DATABASE_URL": "postgres://postgres:lzc-test-only@127.0.0.1:5432/configurator_test"
+   },
+   "regex": "application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/stackitcloud/stackit-landing-zone/6e41fe12b5b61edaf990d369f7b339d4edec135f/.github/workflows/validate-configurator.yml#L102",
+  "",
+  ""
+ ]
+}

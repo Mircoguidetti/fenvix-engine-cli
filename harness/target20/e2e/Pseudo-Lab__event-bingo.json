@@ -1,0 +1,18 @@
+{
+ "repo": "Pseudo-Lab/event-bingo",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "Frontend E2E",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores), frontend/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/Pseudo-Lab/event-bingo/549e21bdeb521986d34cd49b847d7ab889baac4e/.github/workflows/ci.yaml",
+   "regex": "Frontend\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

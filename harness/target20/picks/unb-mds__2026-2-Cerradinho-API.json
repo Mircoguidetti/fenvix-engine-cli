@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/unb-mds/2026-2-Cerradinho-API/ea6aa50d0af190131da0a687c036536a210876aa/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/unb-mds/2026-2-Cerradinho-API/ea6aa50d0af190131da0a687c036536a210876aa/.github/workflows/ci.yml#L54 step: pytest --ignore=tests/contract --ignore=tests/integration --cov=app --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --ignore=tests/contract --ignore=tests/integration --cov=app --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/unb-mds/2026-2-Cerradinho-API/ea6aa50d0af190131da0a687c036536a210876aa/.github/workflows/ci.yml#L54",
+  "https://raw.githubusercontent.com/unb-mds/2026-2-Cerradinho-API/ea6aa50d0af190131da0a687c036536a210876aa/backend/pytest.ini",
+  "config without -n"
+ ]
+}

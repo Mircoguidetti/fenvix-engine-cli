@@ -1,0 +1,66 @@
+{
+ "workflow_file": "deploy-test-on-develop-merge.yml",
+ "workflow_path": ".github/workflows/deploy-test-on-develop-merge.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/streetlives/streetlives-api/944e13ea3b00310260a3c21b865b8926634561f8/.github/workflows/ci.yml#L26 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/streetlives/streetlives-api/944e13ea3b00310260a3c21b865b8926634561f8/.github/workflows/ci.yml#L75 step: npm test",
+     "https://raw.githubusercontent.com/streetlives/streetlives-api/944e13ea3b00310260a3c21b865b8926634561f8/package.json#L18 test: NODE_ENV=test jest --runInBand --coverage --forceExit"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5432",
+    "DATABASE_NAME": "test",
+    "DATABASE_USER": "streetlives",
+    "DATABASE_PASSWORD": "password",
+    "DATABASE_LOGGING": "false",
+    "OPENAI_API_KEY": "test-key-placeholder",
+    "CACHE_URL": "redis://localhost:6379",
+    "PGPASSWORD": "password"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "deploy-prod.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/streetlives/streetlives-api/944e13ea3b00310260a3c21b865b8926634561f8/package.json#L18",
+  "",
+  ""
+ ]
+}

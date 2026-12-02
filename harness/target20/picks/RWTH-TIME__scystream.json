@@ -1,0 +1,76 @@
+{
+ "workflow_file": "superset.yaml",
+ "workflow_path": ".github/workflows/superset.yaml",
+ "test_workflow_file": ".github/workflows/superset.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Superset\\ end\\ to\\ end"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Superset end to end",
+   "postgres": "https://raw.githubusercontent.com/RWTH-TIME/scystream/f5d616b6662f383db070f1ec8fe4563a4a16f9a9/.github/workflows/superset.yaml compose step: docker compose -f superset/docker-compose.test.yml up (postgres image in docker-compose.dev.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RWTH-TIME/scystream/f5d616b6662f383db070f1ec8fe4563a4a16f9a9/.github/workflows/superset.yaml#L96 step: pytest tests/integration/test_superset_e2e.py -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/integration/test_superset_e2e.py -v",
+   "step_env": {
+    "SCYSTREAM_E2E": "1",
+    "DEVELOPMENT": "true",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5434",
+    "DEFAULT_CB_CONFIG_PG_HOST": "data-postgres",
+    "DEFAULT_CB_CONFIG_PG_PORT": "5432",
+    "DEFAULT_CB_CONFIG_PG_HOST_DEV": "localhost",
+    "DEFAULT_CB_CONFIG_PG_PORT_DEV": "5433",
+    "EXTERNAL_URL_DATA_S3": "http://localhost:9002",
+    "SUPERSET_HOST": "http://localhost:8088",
+    "SUPERSET_PUBLIC_URL": "http://localhost:8088"
+   },
+   "env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5434",
+    "SCYSTREAM_E2E": "1",
+    "DEVELOPMENT": "true",
+    "DEFAULT_CB_CONFIG_PG_HOST": "data-postgres",
+    "DEFAULT_CB_CONFIG_PG_PORT": "5432",
+    "DEFAULT_CB_CONFIG_PG_HOST_DEV": "localhost",
+    "DEFAULT_CB_CONFIG_PG_PORT_DEV": "5433",
+    "EXTERNAL_URL_DATA_S3": "http://localhost:9002",
+    "SUPERSET_HOST": "http://localhost:8088",
+    "SUPERSET_PUBLIC_URL": "http://localhost:8088"
+   },
+   "regex": "Superset\\ end\\ to\\ end",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RWTH-TIME/scystream/f5d616b6662f383db070f1ec8fe4563a4a16f9a9/.github/workflows/superset.yaml#L96",
+  "https://raw.githubusercontent.com/RWTH-TIME/scystream/f5d616b6662f383db070f1ec8fe4563a4a16f9a9/core/pytest.ini",
+  "config without -n"
+ ]
+}

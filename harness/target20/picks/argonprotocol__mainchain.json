@@ -1,0 +1,64 @@
+{
+ "workflow_file": "nodejs.yml",
+ "workflow_path": ".github/workflows/nodejs.yml",
+ "test_workflow_file": ".github/workflows/nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ bindings\\ on\\ .+?\\ \\-\\ node@22"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-linux",
+   "name": "Test bindings on ${{ matrix.target }} - node@${{ matrix.node }}",
+   "postgres": "https://raw.githubusercontent.com/argonprotocol/mainchain/22c232dba912b43147e03bc9f5987cfbf4e9e10e/.github/workflows/nodejs.yml#L204 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/argonprotocol/mainchain/22c232dba912b43147e03bc9f5987cfbf4e9e10e/.github/workflows/nodejs.yml#L184 step: yarn test:ci",
+     "https://raw.githubusercontent.com/argonprotocol/mainchain/22c232dba912b43147e03bc9f5987cfbf4e9e10e/package.json#L13 test:ci: yarn pretest:ci && vitest --run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:ci",
+   "step_env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "AWS_S3_ENDPOINT": "http://localhost:9000",
+    "RUSTFLAGS": "-C link-args=-Wl,--warn-unresolved-symbols",
+    "RUST_LOG": "debug,sqlx=info",
+    "SKIP_WASM_BUILD": "1"
+   },
+   "env": {
+    "CARGO_INCREMENTAL": "0",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "AWS_S3_ENDPOINT": "http://localhost:9000",
+    "RUSTFLAGS": "-C link-args=-Wl,--warn-unresolved-symbols",
+    "RUST_LOG": "debug,sqlx=info",
+    "SKIP_WASM_BUILD": "1"
+   },
+   "regex": "Test\\ bindings\\ on\\ .+?\\ \\-\\ node@22",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22,
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/argonprotocol/mainchain/22c232dba912b43147e03bc9f5987cfbf4e9e10e/vitest.config.ts#L19",
+  "https://raw.githubusercontent.com/argonprotocol/mainchain/22c232dba912b43147e03bc9f5987cfbf4e9e10e/vitest.config.ts#L19",
+  ""
+ ]
+}

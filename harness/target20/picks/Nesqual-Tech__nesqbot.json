@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ \\(api\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python (${{ matrix.app }})",
+   "postgres": "https://raw.githubusercontent.com/Nesqual-Tech/nesqbot/0243fdd3dac87336864d9a71bba0df7a576d2a9e/.github/workflows/ci.yml#L37 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nesqual-Tech/nesqbot/0243fdd3dac87336864d9a71bba0df7a576d2a9e/.github/workflows/ci.yml#L156 step: python -m pytest -q --maxfail=1"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -q --maxfail=1",
+   "step_env": {},
+   "env": {
+    "NESQ_ENV": "test",
+    "DATABASE_URL": "postgresql+asyncpg://nesq:nesq@localhost:5432/nesqbot_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET": "ci-not-a-real-secret",
+    "BOT_DESKTOP_MODE": "mock",
+    "BOTS_DIR": "${{ github.workspace }}/bots",
+    "TEMPORAL_TEST_SERVER_CACHE": "${{ github.workspace }}/.cache/temporal"
+   },
+   "regex": "Python\\ \\(api\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "app": "api"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Nesqual-Tech/nesqbot/0243fdd3dac87336864d9a71bba0df7a576d2a9e/.github/workflows/ci.yml#L156",
+  "",
+  ""
+ ]
+}

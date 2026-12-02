@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci.yml#L168 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/.github/workflows/ci.yml#L286 step: make test-scripts",
+     "https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/Makefile#L94 make test-scripts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-scripts",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://mnema:mnema@localhost:5432/mnema_test?sslmode=disable",
+    "PR_TITLE": "${{ github.event.pull_request.title }}",
+    "PR_BODY": "${{ github.event.pull_request.body }}",
+    "PR_RANGE": "${{ format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) }}",
+    "OPENAPI_DIFF_RANGE": "${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}"
+   },
+   "regex": "backend\\-checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mnema-xyz/talk/d9d55963ba8806c30ad9b0def0063fd5c381ec99/Makefile#L94",
+  "",
+  ""
+ ]
+}
