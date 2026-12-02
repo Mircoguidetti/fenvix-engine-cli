@@ -1033,6 +1033,7 @@ class Prepared:
         self.job = e.job.db
         self.lane_dbs: list[str] = []
         self.created: list[str] = []  # the databases this run created (R7 drops these only)
+        self.attempted: list[str] = []  # a CREATE DATABASE sent for a name that did not exist then (N4)
         self.chain_dbs: list[str] = []
         self.locked: list[str] = []
         self.templated = False
@@ -1084,6 +1085,8 @@ class Prepared:
     def _copy(self, name: str):
         """R2.3-5 for one copy: CREATE DATABASE ... TEMPLATE <job> OWNER <owner>, the items, the row check, then S6."""
         owner = self.x(f"SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = {lit(self.job)}")
+        if self.x(f"SELECT count(*) FROM pg_database WHERE datname = {lit(name)}") == "0":
+            self.attempted.append(name)
         self.x(f"CREATE DATABASE {ident(name)} TEMPLATE {ident(self.job)} OWNER {ident(owner)}")
         self.created.append(name)
         stmts = self.x(copy_items_sql(self.job, name))
@@ -1132,10 +1135,9 @@ class Prepared:
         except (PgError, OSError) as e:
             faults.append(f"R7: cannot list databases: {e}")
             present = set(self.created)
-        # also any database of this run's names R2 did not get to record (a signal during CREATE DATABASE: the server
-        # may finish the copy; code review 2, N4)
-        ours = [x for x in present if re.fullmatch(rf"fenvix_(lane|chain)_{re.escape(self.run)}_[0-9a-z]+", x)]
-        for name in list(dict.fromkeys([x for x in self.created if x in present] + ours)):
+        # also a copy whose CREATE DATABASE was under way when R2 stopped (a signal: the server may finish the copy;
+        # code review 2, N4). Only a name that did not exist before that CREATE: never a database this run did not make
+        for name in list(dict.fromkeys([x for x in self.created + self.attempted if x in present])):
             do(f"ALTER DATABASE {ident(name)} IS_TEMPLATE false")
             do(f"DROP DATABASE IF EXISTS {ident(name)} WITH (FORCE)")
         if self.templated:

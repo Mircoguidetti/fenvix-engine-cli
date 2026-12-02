@@ -150,8 +150,10 @@ def test_t5_busy_job_db_gets_no_lanes(pg, tmp_path):
         except D.NotPrepared as ex:
             assert "being accessed by other users" in str(ex), ex
         else:
+            act = pg.psql("template1", "SELECT pid, state, query FROM pg_stat_activity WHERE datname='t5db'")
             p.cleanup()
-            pytest.fail("the busy job database got lanes")
+            pytest.fail(f"the busy job database got lanes; busy psql exit={busy.poll()} "
+                        f"stderr={busy.stderr.read().decode() if busy.poll() is not None else ''!r}; t5db sessions: {act!r}")
     finally:
         pg.psql("template1", "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='t5db' "
                              "AND query LIKE '%pg_sleep%' AND pid <> pg_backend_pid()")
@@ -780,9 +782,12 @@ def test_n4_r7_drops_a_copy_it_did_not_record(pg, tmp_path):
     fresh_db(pg, "n4db")
     e = elig(pg, job_env(pg, tmp_path, "n4db"))
     p = D.prepare(e, 1, "n4")
+    # as _copy records a name before its CREATE DATABASE, which the server then finishes after the client was killed
+    p.attempted.append("fenvix_lane_n4_2")
     pg.psql("template1", "CREATE DATABASE fenvix_lane_n4_2")
     assert p.cleanup() == []
     assert no_lanes_left(pg, "n4")
+    # control: a database of the same form that this run did not try to create stays (T20's error case)
 
 
 def test_n5_redaction_of_a_cut_statement():
