@@ -45,18 +45,29 @@ and `runner/bootstrap.sh`.
 
 ## Final run on this branch
 
-At commit 8c683bb (code review 1 fixed; the report commit changes no code). The native core was built first with
-`node node/scripts/build.js`. MEASURED, this branch:
+At commit 95e9924 (code review 2 fixed; the report commit after it changes no code). MEASURED, this branch:
 
-- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `69 passed in
-  762.21s`: 47 unit and 22 E2E, which is the 51 before plus 18 code-review tests.
+- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `75 passed in
+  875.57s` (52 unit, 23 E2E).
 - `cd node && node --test test/dblanes-seams.test.js` → tests 5, pass 5, fail 0.
 - `python3 harness/dblanes/probe_parity.py .../dbl/probes` → `PARITY OK`, exit 0.
-- Python runner tests (the criterion 5 command) → `1 failed, 161 passed, 1 skipped`. The failing test is the same one
-  that fails on trunk.
-- Node suite (`cd node && timeout 7000 npm test`; re-run because `parallel-rerun.js` and `repro.js` changed): tests 1275, pass 1267, fail 4, cancelled 3, skipped 1 (trunk 028dfbf6: tests 1270, pass 1257,
-  fail 8, cancelled 4). No test fails on the branch that does not fail on trunk; every test that failed here is on
-  trunk's failing list (`harness/dblanes/evidence/node-suite-after-code-review-1.txt`).
+- Python runner tests (the criterion 5 command) → `1 failed, 161 passed, 1 skipped`, the same failing test as on trunk.
+- Node suite: last run at 8c683bb, after code review 1. It gave tests 1275, pass 1267, fail 4, cancelled 3, skipped 1
+  (trunk 028dfbf6: tests 1270, pass 1257, fail 8, cancelled 4). No test fails on the branch that does not fail on
+  trunk; evidence in `harness/dblanes/evidence/node-suite-after-code-review-1.txt`. Round 2 changes on the node side
+  only `dblanes-merge.js` (loaded by `detjs db-lanes-*` alone) and one added export in `vitest/cli.js`, so the suite was
+  not re-run.
+
+**The first full run after round 2's fixes** (`harness/dblanes/evidence/code-review-2-final-run-1.txt`) had 2 unit
+failures:
+- **T20's error case (a fault of my N4 fix).** I had first made R7 drop every database named like the run's. That also
+  dropped the database T20 creates itself under the third copy's name to make R2 fail. R7 now drops only a name for
+  which this run sent `CREATE DATABASE` while the name did not exist. The N4 test simulates exactly that, and T20's
+  error case is the control.
+- **T5 got lanes once** with its busy session apparently in place. It passed alone twice, in the full unit file, and in
+  the full run above. The cause is UNKNOWN, because the cluster and its log are gone with the test session. T5 now puts
+  the busy session's exit status and the job database's sessions in its failure message. T5's check itself is
+  unchanged.
 
 The first full run after the fixes (`harness/dblanes/evidence/code-review-1-final-run-1.txt`) had 19 unit failures,
 all from one cause:
