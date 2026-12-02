@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/JJSGxKD/rubezh/aa23f8429d153e4a9fb606fbf260b246547c7802/.github/workflows/ci.yml#L38 services.postgres.image postgres:17.11-alpine3.24@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JJSGxKD/rubezh/aa23f8429d153e4a9fb606fbf260b246547c7802/.github/workflows/ci.yml#L31 step: pnpm test",
+     "https://raw.githubusercontent.com/JJSGxKD/rubezh/aa23f8429d153e4a9fb606fbf260b246547c7802/package.json#L26 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/rubezh_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/rubezh_test?schema=public",
+    "PLAYTEST_TEST_REDIS_URL": "redis://localhost:6379/15"
+   },
+   "regex": "gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/JJSGxKD/rubezh/aa23f8429d153e4a9fb606fbf260b246547c7802/package.json#L26",
+  "https://raw.githubusercontent.com/JJSGxKD/rubezh/aa23f8429d153e4a9fb606fbf260b246547c7802/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "lyraflow/lyraflow",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

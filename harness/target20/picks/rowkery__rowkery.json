@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "linux"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "linux",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rowkery/rowkery/ade40a6d0014a613c42687a2fadcb333707eeb72/.github/workflows/ci.yml#L28 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rowkery/rowkery/ade40a6d0014a613c42687a2fadcb333707eeb72/.github/workflows/ci.yml#L124 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run",
+   "step_env": {},
+   "env": {
+    "ROWKERY_PG_HOST": "127.0.0.1",
+    "ROWKERY_PG_PORT": "54329",
+    "ROWKERY_PG_USER": "rowkery",
+    "ROWKERY_PG_PASSWORD": "rowkery",
+    "ROWKERY_PG_DB": "rowkery"
+   },
+   "regex": "linux",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/rowkery/rowkery/ade40a6d0014a613c42687a2fadcb333707eeb72/.github/workflows/ci.yml#L124",
+  "https://raw.githubusercontent.com/rowkery/rowkery/ade40a6d0014a613c42687a2fadcb333707eeb72/apps/rowkery-tauri/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

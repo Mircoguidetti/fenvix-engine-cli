@@ -1,0 +1,18 @@
+{
+ "repo": "SciTrek/uni-volunteer-scheduler",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "playwright e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.js fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/playwright.config.js",
+   "regex": "playwright\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

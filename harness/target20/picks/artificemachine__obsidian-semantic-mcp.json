@@ -1,0 +1,53 @@
+{
+ "workflow_file": "docker-hub.yml",
+ "workflow_path": ".github/workflows/docker-hub.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/artificemachine/obsidian-semantic-mcp/4da5ef14200a6f35bd10a6dc8d361085749618b1/.github/workflows/tests.yml#L21 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/artificemachine/obsidian-semantic-mcp/4da5ef14200a6f35bd10a6dc8d361085749618b1/.github/workflows/tests.yml#L50 step: uv run pytest -q --tb=short --cov=src --cov-report=xml --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q --tb=short --cov=src --cov-report=xml --cov-report=term",
+   "step_env": {
+    "OBSIDIAN_VAULT": "/tmp/test-vault",
+    "PYTEST_DATABASE_URL": "postgresql://obsidian:obsidian_test_password@localhost:5432/obsidian_brain_test"
+   },
+   "env": {
+    "OBSIDIAN_VAULT": "/tmp/test-vault",
+    "PYTEST_DATABASE_URL": "postgresql://obsidian:obsidian_test_password@localhost:5432/obsidian_brain_test"
+   },
+   "regex": "test / unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/artificemachine/obsidian-semantic-mcp/4da5ef14200a6f35bd10a6dc8d361085749618b1/.github/workflows/tests.yml#L50",
+  "https://raw.githubusercontent.com/artificemachine/obsidian-semantic-mcp/4da5ef14200a6f35bd10a6dc8d361085749618b1/pyproject.toml",
+  "config without -n"
+ ]
+}

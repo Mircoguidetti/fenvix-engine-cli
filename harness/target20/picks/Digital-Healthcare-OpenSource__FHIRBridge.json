@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/.github/workflows/ci.yml#L74 step: pnpm test",
+     "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/package.json#L36 test: turbo run test",
+     "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/packages/api/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "PORT": "3002",
+    "HOST": "0.0.0.0",
+    "JWT_SECRET": "ci-jwt-secret-for-testing-only-minimum-32chars",
+    "HMAC_SECRET": "ci-hmac-secret-for-testing-only-minimum-32ch",
+    "API_KEYS": "test-key-free,test-key-paid",
+    "DATABASE_URL": "postgresql://fhirbridge_test:testpass@localhost:5433/fhirbridge_test",
+    "REDIS_URL": "redis://localhost:6380",
+    "LOG_LEVEL": "silent",
+    "NODE_ENV": "test",
+    "NO_COLOR": "1"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/packages/api/package.json#L21",
+  "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/packages/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

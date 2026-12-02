@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/kannaka-labs/0xSCADA/e460f18672a9dff72d013f0da23bc9ce37634db5/.github/workflows/ci.yml#L229 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kannaka-labs/0xSCADA/e460f18672a9dff72d013f0da23bc9ce37634db5/.github/workflows/ci.yml#L247 step: npm run test:integration --if-present",
+     "https://raw.githubusercontent.com/kannaka-labs/0xSCADA/e460f18672a9dff72d013f0da23bc9ce37634db5/package.json#L17 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:integration --if-present",
+   "step_env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/oxscada_test",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/oxscada_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kannaka-labs/0xSCADA/e460f18672a9dff72d013f0da23bc9ce37634db5/package.json#L17",
+  "https://raw.githubusercontent.com/kannaka-labs/0xSCADA/e460f18672a9dff72d013f0da23bc9ce37634db5/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

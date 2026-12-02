@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fanilabs/backend/0ae0856f1ec672a5c92a1d1fca062a2faec956e1/.github/workflows/ci.yml#L36 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fanilabs/backend/0ae0856f1ec672a5c92a1d1fca062a2faec956e1/.github/workflows/ci.yml#L23 step: pnpm test",
+     "https://raw.githubusercontent.com/fanilabs/backend/0ae0856f1ec672a5c92a1d1fca062a2faec956e1/package.json#L28 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/app_test",
+    "REQUIRE_DATABASE": "true"
+   },
+   "regex": "database\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/fanilabs/backend/0ae0856f1ec672a5c92a1d1fca062a2faec956e1/package.json#L28",
+  "https://raw.githubusercontent.com/fanilabs/backend/0ae0856f1ec672a5c92a1d1fca062a2faec956e1/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

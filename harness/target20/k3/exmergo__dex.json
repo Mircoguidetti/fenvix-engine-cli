@@ -1,0 +1,102 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+filename%3Aintegration.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"packages/dex-core/tests/test_plugin_manifests.py",
+"packages/dex-core/tests/test_skill_bodies.py",
+"packages/dex-core/tests/adapters/test_base.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"evals/tests/test_cli.py",
+"packages/dex-core/tests/test_plugin_manifests.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aexmergo%2Fdex+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/dex-core/tests/test_plugin_manifests.py",
+"url": "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/packages/dex-core/tests/test_plugin_manifests.py"
+},
+{
+"term": "openai",
+"path": "packages/dex-core/tests/test_skill_bodies.py",
+"url": "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/packages/dex-core/tests/test_skill_bodies.py"
+},
+{
+"term": "openai",
+"path": "packages/dex-core/tests/adapters/test_base.py",
+"url": "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/packages/dex-core/tests/adapters/test_base.py"
+},
+{
+"term": "anthropic",
+"path": "evals/tests/test_cli.py",
+"url": "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/evals/tests/test_cli.py"
+},
+{
+"term": "anthropic",
+"path": "packages/dex-core/tests/test_plugin_manifests.py",
+"url": "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/packages/dex-core/tests/test_plugin_manifests.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T03:56:12Z"
+}

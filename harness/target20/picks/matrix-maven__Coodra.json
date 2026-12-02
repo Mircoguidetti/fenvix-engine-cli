@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\ migrations\\ \\(integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "postgres migrations (integration)",
+   "postgres": "https://raw.githubusercontent.com/matrix-maven/Coodra/09dee66f6fe50094bc7afd38fa5456fde5bad05e/.github/workflows/ci.yml#L103 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/matrix-maven/Coodra/09dee66f6fe50094bc7afd38fa5456fde5bad05e/.github/workflows/ci.yml#L185 step: pnpm exec turbo run test:integration --concurrency=1",
+     "https://raw.githubusercontent.com/matrix-maven/Coodra/09dee66f6fe50094bc7afd38fa5456fde5bad05e/apps/mcp-server/package.json#L22 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec turbo run test:integration --concurrency=1",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://coodra:coodra_ci_password@127.0.0.1:5432/coodra",
+    "REDIS_URL": "redis://127.0.0.1:6379/0",
+    "COODRA_MODE": "team",
+    "CLERK_SECRET_KEY": "sk_test_replace_me"
+   },
+   "regex": "postgres\\ migrations\\ \\(integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/matrix-maven/Coodra/09dee66f6fe50094bc7afd38fa5456fde5bad05e/apps/mcp-server/package.json#L22",
+  "https://raw.githubusercontent.com/matrix-maven/Coodra/09dee66f6fe50094bc7afd38fa5456fde5bad05e/apps/mcp-server/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

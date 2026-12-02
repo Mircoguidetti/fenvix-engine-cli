@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(.+?\\ of\\ 3\\)",
+  "Backup"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-shard",
+   "name": "Test (${{ matrix.shard }} of 3)",
+   "postgres": "https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml#L157 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml step: npx vitest run --coverage --shard=${{ matrix.shard }}/3 --coverage.reporter=json --coverage.thresholds.100=false --coverage.thresholds.perFile=false"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --coverage --shard=${{ matrix.shard }}/3 --coverage.reporter=json --coverage.thresholds.100=false --coverage.thresholds.perFile=false",
+   "step_env": {},
+   "env": {
+    "PGHOST": "postgres",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "LOCAL_POSTGRES_HOST": "postgres",
+    "PLAYWRIGHT_BROWSERS_PATH": "/ms-playwright"
+   },
+   "regex": "Test\\ \\(.+?\\ of\\ 3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "backup",
+   "name": "Backup",
+   "postgres": "https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml#L157 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml#L229 step: npm test",
+     "https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/backup/package.json#L6 test: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "Backup",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

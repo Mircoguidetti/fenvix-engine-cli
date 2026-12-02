@@ -1,0 +1,55 @@
+{
+ "workflow_file": "chief-receipt.yml",
+ "workflow_path": ".github/workflows/chief-receipt.yml",
+ "test_workflow_file": ".github/workflows/chief-receipt.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Chief\\ receipt\\ Postgres\\ journey"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "journey",
+   "name": "Chief receipt Postgres journey",
+   "postgres": "https://raw.githubusercontent.com/ArdurAI/ardur-bot/461a905484612e3151d0dfb85bad66bf485c6b38/.github/workflows/chief-receipt.yml#L14 services.postgres.image mirror.gcr.io/library/postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ArdurAI/ardur-bot/461a905484612e3151d0dfb85bad66bf485c6b38/.github/workflows/chief-receipt.yml#L52 step: pnpm exec vitest run packages/testkit/src/chief-loop.postgres.test.ts packages/adapters/src/bot-comms.postgres.test.ts --maxWorkers=2 --silent=false --reporter="
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run packages/testkit/src/chief-loop.postgres.test.ts packages/adapters/src/bot-comms.postgres.test.ts --maxWorkers=2 --silent=false --reporter=verbose",
+   "step_env": {},
+   "env": {
+    "TESTKIT_SKIP_ROOT_ENV": "1",
+    "DATABASE_URL": "postgres://fixture:fixture@127.0.0.1:5432/chief_receipt_fixture",
+    "VERIFY_DATABASE": "1"
+   },
+   "regex": "Chief\\ receipt\\ Postgres\\ journey",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/ArdurAI/ardur-bot/461a905484612e3151d0dfb85bad66bf485c6b38/.github/workflows/chief-receipt.yml#L52",
+  "",
+  ""
+ ]
+}

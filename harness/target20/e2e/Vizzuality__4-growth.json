@@ -1,0 +1,18 @@
+{
+ "repo": "Vizzuality/4-growth",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Vizzuality/4-growth/3a9f6e7b557890f3cff08a6da4e4641582ec9982/.github/workflows/e2e-tests.yml",
+   "regex": "e2e\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

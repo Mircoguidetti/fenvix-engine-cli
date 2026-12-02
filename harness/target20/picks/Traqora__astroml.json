@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.10"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-typecheck-test",
+   "name": "Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/.github/workflows/ci.yml#L21 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/.github/workflows/ci.yml#L93 step: pytest tests/ -v --tb=short -p no:randomly --continue-on-collection-errors --cov=astroml --cov=api --cov-report=xml --junitxml=test-results/pytest-${{ matrix.py"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -v --tb=short -p no:randomly --continue-on-collection-errors --cov=astroml --cov=api --cov-report=xml --junitxml=test-results/pytest-${{ matrix.python-version }}.xml",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://astroml:astroml@localhost:5432/astroml_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "PYTHONPATH": "."
+   },
+   "regex": "Python\\ 3\\.10",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/.github/workflows/ci.yml#L93",
+  "https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/pyproject.toml",
+  "config without -n"
+ ]
+}

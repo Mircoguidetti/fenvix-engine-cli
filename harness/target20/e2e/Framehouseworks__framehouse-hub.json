@@ -1,0 +1,18 @@
+{
+ "repo": "Framehouseworks/framehouse-hub",
+ "jobs": [
+  {
+   "job_id": "e2e_shard",
+   "name": "E2E / Shard ${{ matrix.shard }} of 2",
+   "file": ".github/workflows/pr-validation.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/.github/workflows/pr-validation.yml",
+   "regex": "E2E\\ /\\ Shard\\ .*?\\ of\\ 2( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

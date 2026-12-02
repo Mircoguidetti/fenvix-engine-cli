@@ -1,0 +1,59 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/MolaLimitless/JLUhot/f80d4099d78f2ec34fbff7257c52dc14b3f7644d/.github/workflows/check.yml#L63 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MolaLimitless/JLUhot/f80d4099d78f2ec34fbff7257c52dc14b3f7644d/.github/workflows/check.yml#L96 step: npm test",
+     "https://raw.githubusercontent.com/MolaLimitless/JLUhot/f80d4099d78f2ec34fbff7257c52dc14b3f7644d/package.json#L24 test: node --test-global-setup=tests/databases.ts --import ./tests/databases.ts --test --test-concurrency=6 --test-timeout=120000 \"tests/*.test.ts\" \"modules/*/tests/*"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/aihot_ci",
+    "SITE_URL": "http://127.0.0.1:3000",
+    "API_BASE_URL": "http://127.0.0.1:3001",
+    "SESSION_SECRET": "ci-session-secret-0123456789abcdef",
+    "IMG_PROXY_SIGN_SECRET": "ci-img-secret-0123456789abcdef"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MolaLimitless/JLUhot/f80d4099d78f2ec34fbff7257c52dc14b3f7644d/package.json#L24",
+  "",
+  ""
+ ]
+}

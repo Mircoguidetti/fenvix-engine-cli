@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mcquilleninteractive/validibot/d5ccc37fd5cd167a12c21805afbaf9c49f89cbfa/.github/workflows/ci.yml#L79 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mcquilleninteractive/validibot/d5ccc37fd5cd167a12c21805afbaf9c49f89cbfa/.github/workflows/ci.yml#L172 step: uv run --frozen --group dev --extra docker-runner pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen --group dev --extra docker-runner pytest",
+   "step_env": {},
+   "env": {
+    "REDIS_URL": "redis://localhost:6379/0",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "postgres",
+    "DJANGO_SECRET_KEY": "fake-key-for-ci-only",
+    "DJANGO_MFA_ENCRYPTION_KEY": "qYy0eDvn7TRiLVXGJk1XeXgvr1SYathyVc9X-7HIV5E=",
+    "DJANGO_SETTINGS_MODULE": "config.settings.production",
+    "DJANGO_API_KEY_DIGEST_KEY": "fake-api-key-digest-key-for-ci-only",
+    "DJANGO_ALLOWED_HOSTS": "localhost",
+    "DEPLOYMENT_TARGET": "self_hosted",
+    "EMAIL_HOST": "localhost",
+    "WORKER_API_KEY": "fake-worker-key-for-ci-only"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mcquilleninteractive/validibot/d5ccc37fd5cd167a12c21805afbaf9c49f89cbfa/.github/workflows/ci.yml#L172",
+  "https://raw.githubusercontent.com/mcquilleninteractive/validibot/d5ccc37fd5cd167a12c21805afbaf9c49f89cbfa/pyproject.toml",
+  "config without -n"
+ ]
+}

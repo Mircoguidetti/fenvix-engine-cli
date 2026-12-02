@@ -1,0 +1,50 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sttimothyto/volunteerdb/e791e3207820efa6d337c6f5233913185a72df95/.github/workflows/ci.yml#L52 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sttimothyto/volunteerdb/e791e3207820efa6d337c6f5233913185a72df95/.github/workflows/ci.yml#L89 step: uv run pytest -q -m pure"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -m pure",
+   "step_env": {},
+   "env": {
+    "VDB_DATABASE_URL": "postgresql+asyncpg://volunteerdb:volunteerdb@localhost:5432/volunteerdb",
+    "UV_FROZEN": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sttimothyto/volunteerdb/e791e3207820efa6d337c6f5233913185a72df95/.github/workflows/ci.yml#L89",
+  "https://raw.githubusercontent.com/sttimothyto/volunteerdb/e791e3207820efa6d337c6f5233913185a72df95/pyproject.toml",
+  "config without -n"
+ ]
+}

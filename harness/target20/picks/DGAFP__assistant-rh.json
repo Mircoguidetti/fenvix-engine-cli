@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-tests.yml",
+ "workflow_path": ".github/workflows/ci-tests.yml",
+ "test_workflow_file": ".github/workflows/ci-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DGAFP/assistant-rh/eddbd2691fe311083d4b2b3ce123a514074feaa7/.github/workflows/ci-tests.yml#L20 services.api-postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DGAFP/assistant-rh/eddbd2691fe311083d4b2b3ce123a514074feaa7/.github/workflows/ci-tests.yml#L54 step: uv run --no-sync python -m pytest apps/api/tests --ignore=apps/api/tests/core/test_m0b_companion.py -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync python -m pytest apps/api/tests --ignore=apps/api/tests/core/test_m0b_companion.py -v",
+   "step_env": {},
+   "env": {
+    "UV_CACHE_DIR": ".uv-cache",
+    "API_SYNTHETIC_POSTGRES_DSN": "postgresql://assistant_rh_api:assistant_rh_api@127.0.0.1:55433/assistant_rh_api_test?sslmode=disable",
+    "COMPOSE_PROJECT_NAME": "api-auth-smoke",
+    "API_PORT": "0",
+    "API_POSTGRES_PORT": "0"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DGAFP/assistant-rh/eddbd2691fe311083d4b2b3ce123a514074feaa7/.github/workflows/ci-tests.yml#L54",
+  "",
+  ""
+ ]
+}

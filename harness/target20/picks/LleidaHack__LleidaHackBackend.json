@@ -1,0 +1,57 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LleidaHack/LleidaHackBackend/58d4643fc1c9dcd168a55b6fe48b6bb3b1ff9571/.github/workflows/tests.yml#L25 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LleidaHack/LleidaHackBackend/58d4643fc1c9dcd168a55b6fe48b6bb3b1ff9571/.github/workflows/tests.yml#L45 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q",
+   "step_env": {},
+   "env": {
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379/15",
+    "TEST_DATABASE_URL": "postgresql://audit_test:local-test-password@127.0.0.1:5432/lleidahack_test"
+   },
+   "regex": "tests / tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LleidaHack/LleidaHackBackend/58d4643fc1c9dcd168a55b6fe48b6bb3b1ff9571/.github/workflows/tests.yml#L45",
+  "https://raw.githubusercontent.com/LleidaHack/LleidaHackBackend/58d4643fc1c9dcd168a55b6fe48b6bb3b1ff9571/pyproject.toml",
+  "config without -n"
+ ]
+}

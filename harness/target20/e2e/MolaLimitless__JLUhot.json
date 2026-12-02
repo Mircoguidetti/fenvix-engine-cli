@@ -1,0 +1,18 @@
+{
+ "repo": "MolaLimitless/JLUhot",
+ "jobs": [
+  {
+   "job_id": "web-e2e-smoke",
+   "name": "Web Tests & Smoke",
+   "file": ".github/workflows/check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/MolaLimitless/JLUhot/f80d4099d78f2ec34fbff7257c52dc14b3f7644d/.github/workflows/check.yml",
+   "regex": "Web\\ Tests\\ \\&\\ Smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

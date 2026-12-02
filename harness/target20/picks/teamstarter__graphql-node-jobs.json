@@ -1,0 +1,66 @@
+{
+ "workflow_file": "nodejs.yml",
+ "workflow_path": ".github/workflows/nodejs.yml",
+ "test_workflow_file": ".github/workflows/nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(22\\.17\\.0\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/teamstarter/graphql-node-jobs/69ad8095a2d9ee622c2cf5411eddc5974f0daa91/.github/workflows/nodejs.yml#L14 services.postgres.image postgres:11.13",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamstarter/graphql-node-jobs/69ad8095a2d9ee622c2cf5411eddc5974f0daa91/.github/workflows/nodejs.yml#L34 step: yarn test",
+     "https://raw.githubusercontent.com/teamstarter/graphql-node-jobs/69ad8095a2d9ee622c2cf5411eddc5974f0daa91/package.json#L93 test: NO_ASYNC=true NODE_ENV=test PORT=3332 TZ=UTC node --max-old-space-size=8192 ./node_modules/.bin/jest --config ./tests/jest.config.js --runInBand --ci --forceExi"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {
+    "NODE_ENV": "test",
+    "CI": "True",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "gnj-dev",
+    "PGUSER": "gnj",
+    "PGPASSWORD": "gnj"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "CI": "True",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "gnj-dev",
+    "PGUSER": "gnj",
+    "PGPASSWORD": "gnj"
+   },
+   "regex": "build \\(22\\.17\\.0\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.17.0"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/teamstarter/graphql-node-jobs/69ad8095a2d9ee622c2cf5411eddc5974f0daa91/package.json#L93",
+  "",
+  ""
+ ]
+}

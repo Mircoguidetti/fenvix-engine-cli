@@ -1,0 +1,18 @@
+{
+ "repo": "INTAFACED/intafaced",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "money",
+   "name": "Money browser checks",
+   "file": ".github/workflows/customer-money-browser.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/.github/workflows/customer-money-browser.yml",
+   "regex": "Money\\ browser\\ checks( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

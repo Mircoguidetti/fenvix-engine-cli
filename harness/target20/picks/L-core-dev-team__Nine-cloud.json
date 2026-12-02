@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/L-core-dev-team/Nine-cloud/684aced90726dc9366cb0f156629a992c5e756a4/.github/workflows/ci.yml#L23 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/L-core-dev-team/Nine-cloud/684aced90726dc9366cb0f156629a992c5e756a4/.github/workflows/ci.yml#L60 step: pnpm exec vitest run scripts/audit/license-check.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run scripts/audit/license-check.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/jiuxiao_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/jiuxiao_test",
+    "JIUXIAO_BUILD_TARGET": "release",
+    "REVIEW_SHA": "${{ github.event.pull_request.head.sha || github.sha }}",
+    "TEST_SMTP_URL": "smtp://127.0.0.1:11025",
+    "MAILPIT_API_URL": "http://127.0.0.1:18025",
+    "TEST_POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "GITHUB_TOKEN": "${{ github.token }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/L-core-dev-team/Nine-cloud/684aced90726dc9366cb0f156629a992c5e756a4/.github/workflows/ci.yml#L60",
+  "",
+  ""
+ ]
+}

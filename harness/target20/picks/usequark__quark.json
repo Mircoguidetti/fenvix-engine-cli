@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/usequark/quark/ab07338c9f566990314cedbe78a1083411453477/.github/workflows/ci.yml#L75 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usequark/quark/ab07338c9f566990314cedbe78a1083411453477/.github/workflows/ci.yml#L125 step: pnpm test",
+     "https://raw.githubusercontent.com/usequark/quark/ab07338c9f566990314cedbe78a1083411453477/package.json#L22 test: node --test 'scripts/*.test.mjs' && turbo run test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "POSTGRES_USER": "quark_user",
+    "POSTGRES_PASSWORD": "test_password",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "quark_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "NEXTAUTH_SECRET": "ci-test-secret-not-for-production"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/usequark/quark/ab07338c9f566990314cedbe78a1083411453477/package.json#L22",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "pr-validation.yml",
+ "workflow_path": ".github/workflows/pr-validation.yml",
+ "test_workflow_file": ".github/workflows/pr-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration_tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/.github/workflows/pr-validation.yml#L129 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/.github/workflows/pr-validation.yml step: pnpm run test:int    --reporter=verbose    --reporter=junit    --outputFile.junit=test-results/junit.xml",
+     "https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/package.json#L24 test:int: cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm run test:int    --reporter=verbose    --reporter=junit    --outputFile.junit=test-results/junit.xml",
+   "step_env": {
+    "PAYLOAD_SECRET": "ci_secret"
+   },
+   "env": {
+    "PAYLOAD_SECRET": "ci_secret"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/package.json#L24",
+  "https://raw.githubusercontent.com/Framehouseworks/framehouse-hub/69440188b2e17e6e7ccb5029e8e86fcdbc694650/./vitest.config.mts",
+  "config without a serial key"
+ ]
+}

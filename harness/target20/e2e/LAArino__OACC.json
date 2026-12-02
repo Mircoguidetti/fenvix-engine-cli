@@ -1,0 +1,18 @@
+{
+ "repo": "LAArino/OACC",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "identity",
+   "name": "Identity E2E (Compose stack, test SAML IdP)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LAArino/OACC/ec707712872b843bafdc6dc8b37232648707c874/.github/workflows/e2e.yml",
+   "regex": "Identity\\ E2E\\ \\(Compose\\ stack,\\ test\\ SAML\\ IdP\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

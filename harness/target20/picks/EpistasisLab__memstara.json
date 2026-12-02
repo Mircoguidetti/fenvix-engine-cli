@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "PostgreSQL integration",
+   "postgres": "https://raw.githubusercontent.com/EpistasisLab/memstara/d08ea3b8ddef075cc08a556dc741b8f69c81817d/.github/workflows/ci.yml#L118 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EpistasisLab/memstara/d08ea3b8ddef075cc08a556dc741b8f69c81817d/.github/workflows/ci.yml#L133 step: uv run --frozen --extra dev --extra runtime pytest tests/integration --run-integration -q --junitxml=test-results/postgres.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --frozen --extra dev --extra runtime pytest tests/integration --run-integration -q --junitxml=test-results/postgres.xml",
+   "step_env": {},
+   "env": {
+    "MEMSTARA_TEST_DATABASE_URL": "postgresql://memstara_test:memstara_test@127.0.0.1:5432/memstara_test"
+   },
+   "regex": "PostgreSQL\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/EpistasisLab/memstara/d08ea3b8ddef075cc08a556dc741b8f69c81817d/.github/workflows/ci.yml#L133",
+  "https://raw.githubusercontent.com/EpistasisLab/memstara/d08ea3b8ddef075cc08a556dc741b8f69c81817d/pyproject.toml",
+  "config without -n"
+ ]
+}

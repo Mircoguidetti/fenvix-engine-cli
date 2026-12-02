@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Sunyata-OU/Web-Service-Python/bb1f4f99fb7e27ec0b51428b695c4924714758c5/.github/workflows/ci.yml#L18 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sunyata-OU/Web-Service-Python/bb1f4f99fb7e27ec0b51428b695c4924714758c5/.github/workflows/ci.yml step: uv run pytest src/tests/test_basic.py                src/tests/test_config.py                src/tests/test_utils.py                src/tests/test_s3.py        "
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest src/tests/test_basic.py                src/tests/test_config.py                src/tests/test_utils.py                src/tests/test_s3.py                src/tests/test_celery.py                -v --cov=src --cov-report=xml --cov-report=term",
+   "step_env": {
+    "POSTGRES_USER": "test_user",
+    "POSTGRES_PASSWORD": "test_pass",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "test_db",
+    "S3_ACCESS_KEY_ID": "test_key",
+    "S3_ACCESS_KEY": "test_secret",
+    "S3_BUCKET": "test-bucket",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "ENVIRONMENT": "testing",
+    "DEBUG": "False",
+    "LOG_LEVEL": "WARNING"
+   },
+   "env": {
+    "POSTGRES_USER": "test_user",
+    "POSTGRES_PASSWORD": "test_pass",
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "test_db",
+    "S3_ACCESS_KEY_ID": "test_key",
+    "S3_ACCESS_KEY": "test_secret",
+    "S3_BUCKET": "test-bucket",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "ENVIRONMENT": "testing",
+    "DEBUG": "False",
+    "LOG_LEVEL": "WARNING"
+   },
+   "regex": "test \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Sunyata-OU/Web-Service-Python/bb1f4f99fb7e27ec0b51428b695c4924714758c5/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Sunyata-OU/Web-Service-Python/bb1f4f99fb7e27ec0b51428b695c4924714758c5/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "feat/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "DB Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/sas-com/DiagnoLeads/1f5719afe8a4c757a3e49d72d7ca572dd8a69143/.github/workflows/ci.yml#L152 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sas-com/DiagnoLeads/1f5719afe8a4c757a3e49d72d7ca572dd8a69143/.github/workflows/ci.yml#L194 step: bunx vitest --run test/unit/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bunx vitest --run test/unit/integration",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/diagnoleads_test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/diagnoleads_test",
+    "BETTER_AUTH_SECRET": "e2e-test-secret-at-least-32-chars-long",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/diagnoleads_test",
+    "BETTER_AUTH_SECRET": "e2e-test-secret-at-least-32-chars-long",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "SKIP_ENV_VALIDATION": "True",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/diagnoleads_test"
+   },
+   "regex": "DB\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/sas-com/DiagnoLeads/1f5719afe8a4c757a3e49d72d7ca572dd8a69143/.github/workflows/ci.yml#L194",
+  "https://raw.githubusercontent.com/sas-com/DiagnoLeads/1f5719afe8a4c757a3e49d72d7ca572dd8a69143/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

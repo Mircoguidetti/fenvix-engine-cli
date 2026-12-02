@@ -1,0 +1,18 @@
+{
+ "repo": "Digital-Healthcare-OpenSource/FHIRBridge",
+ "jobs": [
+  {
+   "job_id": "web-e2e",
+   "name": "Web E2E (Playwright, Chromium)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Digital-Healthcare-OpenSource/FHIRBridge/b88f4239c5110452fa7ea4c39ab417afbe1b421a/playwright.config.ts",
+   "regex": "Web\\ E2E\\ \\(Playwright,\\ Chromium\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

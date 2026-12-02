@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SFU-Blueprint/RPRC/002a0bfd318be2ccbda0c53e2399653f5a00a089/.github/workflows/ci.yml#L32 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SFU-Blueprint/RPRC/002a0bfd318be2ccbda0c53e2399653f5a00a089/.github/workflows/ci.yml#L65 step: npm test",
+     "https://raw.githubusercontent.com/SFU-Blueprint/RPRC/002a0bfd318be2ccbda0c53e2399653f5a00a089/package.json#L12 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "SUPABASE_DB_PASSWORD": "postgres",
+    "SUPABASE_ACCESS_TOKEN": "${{ secrets.SUPABASE_ACCESS_TOKEN }}"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SFU-Blueprint/RPRC/002a0bfd318be2ccbda0c53e2399653f5a00a089/package.json#L12",
+  "https://raw.githubusercontent.com/SFU-Blueprint/RPRC/002a0bfd318be2ccbda0c53e2399653f5a00a089/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

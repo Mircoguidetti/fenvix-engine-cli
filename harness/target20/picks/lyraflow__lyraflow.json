@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/.github/workflows/ci.yml#L87 compose step: docker compose -f docker-compose.test.yml up (postgres image in docker-compose.ci.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/.github/workflows/ci.yml#L88 step: pnpm test",
+     "https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/package.json#L11 test: vitest run && pnpm --filter @lyraflow/ui test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/vitest.config.ts#L26",
+  "https://raw.githubusercontent.com/lyraflow/lyraflow/e7070c1f95ef3e8e46e884d66b75a2c9576ec53d/vitest.config.ts#L26",
+  ""
+ ]
+}

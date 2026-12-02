@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\(web\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit tests (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/.github/workflows/ci.yml#L183 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/.github/workflows/ci.yml#L298 step: bun run test -- $FILTER",
+     "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/package.json#L56 test: turbo run test",
+     "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/apps/web/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test -- $FILTER",
+   "step_env": {
+    "FILTER": "${{ matrix.filter }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://hushos:ci@127.0.0.1:5432/hushos",
+    "FILTER": "${{ matrix.filter }}"
+   },
+   "regex": "Unit\\ tests\\ \\(web\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "web",
+     "filter": "--filter=@hushos/web -- --project=!db"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/apps/web/vitest.config.ts#L45",
+  "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/apps/web/vitest.config.ts#L45",
+  ""
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "workflow_file": "api-tests.yml",
+ "workflow_path": ".github/workflows/api-tests.yml",
+ "test_workflow_file": ".github/workflows/api-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-tests-integration",
+   "name": "API Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Vizzuality/4-growth/3a9f6e7b557890f3cff08a6da4e4641582ec9982/.github/workflows/api-tests.yml#L25 services.database.image postgres:13",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vizzuality/4-growth/3a9f6e7b557890f3cff08a6da4e4641582ec9982/.github/workflows/api-tests.yml#L62 step: pnpm test",
+     "https://raw.githubusercontent.com/Vizzuality/4-growth/3a9f6e7b557890f3cff08a6da4e4641582ec9982/api/package.json#L16 test: jest --config ./test/jest-e2e.config.json -i && jest --config ./test/jest-integration.config.json -i && jest --config ./test/jest-unit.config.json"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {},
+   "regex": "API\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Vizzuality/4-growth/3a9f6e7b557890f3cff08a6da4e4641582ec9982/api/package.json#L16",
+  "",
+  ""
+ ]
+}

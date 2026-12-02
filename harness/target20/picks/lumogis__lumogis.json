@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/.github/workflows/ci.yml#L80 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/.github/workflows/ci.yml step: cd orchestrator && python -m pytest tests/ -x -q    --cov=. --cov-report=lcov:\"$GITHUB_WORKSPACE/coverage-orchestrator.lcov\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "cd orchestrator && python -m pytest tests/ -x -q    --cov=. --cov-report=lcov:\"$GITHUB_WORKSPACE/coverage-orchestrator.lcov\"",
+   "step_env": {
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_DB": "lumogis",
+    "POSTGRES_USER": "lumogis",
+    "POSTGRES_PASSWORD": "lumogis",
+    "QDRANT_URL": "http://127.0.0.1:${{ job.services.qdrant.ports['6333'] }}",
+    "LUMOGIS_INTEGRATION_POSTGRES_DSN": "postgresql://lumogis:lumogis@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/lumogis",
+    "FALKORDB_URL": "redis://127.0.0.1:${{ job.services.falkordb.ports['6379'] }}",
+    "RUN_FALKORDB_BANK_ISOLATION": "1",
+    "RUN_FALKORDB_ENTITY_EDGES": "1",
+    "RUN_M1_COMPAT": "1",
+    "LUM811_IMAP_HOST": "127.0.0.1",
+    "LUM811_IMAP_PORT": "${{ job.services.greenmail.ports['3143'] }}",
+    "LUM811_SMTP_HOST": "127.0.0.1",
+    "LUM811_SMTP_PORT": "${{ job.services.greenmail.ports['3025'] }}",
+    "LUMOGIS_REQUIRE_INTEGRATION_DB": "1"
+   },
+   "env": {
+    "TMPDIR": "${{ runner.temp }}",
+    "PGPASSWORD": "lumogis",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_DB": "lumogis",
+    "POSTGRES_USER": "lumogis",
+    "POSTGRES_PASSWORD": "lumogis",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}",
+    "LUMOGIS_MIGRATIONS_DIR": "${{ github.workspace }}/postgres/migrations",
+    "CI_QDRANT_PORT": "${{ job.services.qdrant.ports['6333'] }}",
+    "QDRANT_URL": "http://127.0.0.1:${{ job.services.qdrant.ports['6333'] }}",
+    "LUMOGIS_INTEGRATION_POSTGRES_DSN": "postgresql://lumogis:lumogis@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/lumogis",
+    "FALKORDB_URL": "redis://127.0.0.1:${{ job.services.falkordb.ports['6379'] }}",
+    "RUN_FALKORDB_BANK_ISOLATION": "1",
+    "RUN_FALKORDB_ENTITY_EDGES": "1",
+    "RUN_M1_COMPAT": "1",
+    "LUM811_IMAP_HOST": "127.0.0.1",
+    "LUM811_IMAP_PORT": "${{ job.services.greenmail.ports['3143'] }}",
+    "LUM811_SMTP_HOST": "127.0.0.1",
+    "LUM811_SMTP_PORT": "${{ job.services.greenmail.ports['3025'] }}",
+    "LUMOGIS_REQUIRE_INTEGRATION_DB": "1",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/orchestrator/pytest.ini",
+  "config without -n"
+ ]
+}

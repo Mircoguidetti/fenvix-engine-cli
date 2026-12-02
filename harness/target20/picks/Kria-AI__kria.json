@@ -1,0 +1,116 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "journey\\-library",
+  "journey\\-offline"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "journey-library",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/.github/workflows/ci.yml#L259 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/.github/workflows/ci.yml#L456 step: command = [\"python3\", \"-m\", \"pytest\", *tests, \"-s\", \"--junitxml=../../../test-results/kri-384-library/junit.xml\"]"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "cmd": "command = [\"python3\", \"-m\", \"pytest\", *tests, \"-s\", \"--junitxml=../../../test-results/kri-384-library/junit.xml\"]",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nova_library_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "STORAGE_PROVIDER": "gcs",
+    "STORAGE_BUCKET": "nova-test",
+    "OPENAI_API_KEY": "sk-test",
+    "GEMINI_API_KEY": "test",
+    "WHISPER_BACKEND": "local",
+    "PACKAGES": "${{ inputs.packages }}",
+    "APT_ARCHIVES_DIR": "${{ steps.key.outputs.dir }}",
+    "EXTRAS": "${{ inputs.extras }}"
+   },
+   "regex": "journey\\-library",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "journey-offline",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/.github/workflows/ci.yml#L259 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/.github/workflows/ci.yml#L520 step: python3 -m pytest $tests -q -n 4"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY"
+   ],
+   "cmd": "python3 -m pytest $tests -q -n 4",
+   "step_env": {
+    "PYTHONPATH": "${{ github.workspace }}/src/apps/api",
+    "STORAGE_BUCKET": "replay",
+    "DATABASE_URL": "postgresql://replay@localhost/replay",
+    "KRIA_JOURNEY_HEAD_SHA": "${{ github.sha }}"
+   },
+   "env": {
+    "EXTRAS": "${{ inputs.extras }}",
+    "PACKAGES": "${{ inputs.packages }}",
+    "APT_ARCHIVES_DIR": "${{ steps.key.outputs.dir }}",
+    "PYTHONPATH": "${{ github.workspace }}/src/apps/api",
+    "STORAGE_BUCKET": "replay",
+    "DATABASE_URL": "postgresql://replay@localhost/replay",
+    "KRIA_JOURNEY_HEAD_SHA": "${{ github.sha }}",
+    "JOURNEY_IDS": "${{ needs.changes.outputs.journey_ids }}",
+    "STORAGE_PROVIDER": "gcs",
+    "OPENAI_API_KEY": "ci-noop",
+    "GEMINI_API_KEY": "test",
+    "INTERNAL_API_KEY": "test",
+    "TOKEN_ENCRYPTION_KEY": "${{ secrets.TOKEN_ENCRYPTION_KEY_TEST }}",
+    "NOVA_EVAL_MODE": "replay"
+   },
+   "regex": "journey\\-offline",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/.github/workflows/ci.yml#L456",
+  "https://raw.githubusercontent.com/Kria-AI/kria/d2cd116f36733d753fab476585ea2fbb23e48824/src/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

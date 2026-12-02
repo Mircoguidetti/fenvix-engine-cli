@@ -1,0 +1,87 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web",
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "web",
+   "postgres": "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L119 compose step: docker compose -f compose.dev.yaml up (postgres image in compose.dev.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L144 step: pnpm exec vitest run src/server/engine-service.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run src/server/engine-service.test.ts",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://commitscape:commitscape@localhost:5434/commitscape",
+    "TEST_S3_ENDPOINT": "http://localhost:9100",
+    "CARD_BUDGET_MS": "500"
+   },
+   "regex": "web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "coverage",
+   "name": "coverage",
+   "postgres": "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L119 compose step: docker compose -f compose.dev.yaml up (postgres image in compose.dev.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L199 step: pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" exec vitest run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" exec vitest run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage",
+   "step_env": {
+    "CARD_BUDGET_MS": "1000"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://commitscape:commitscape@localhost:5434/commitscape",
+    "TEST_S3_ENDPOINT": "http://localhost:9100",
+    "INSTA_UPDATE": "no",
+    "CARD_BUDGET_MS": "1000"
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L144",
+  "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/apps/site/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

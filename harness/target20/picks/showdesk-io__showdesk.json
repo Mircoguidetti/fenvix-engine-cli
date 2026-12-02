@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/showdesk-io/showdesk/803e41855aa03b9504681423d7662e9dbd63315c/.github/workflows/ci.yml#L42 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/showdesk-io/showdesk/803e41855aa03b9504681423d7662e9dbd63315c/.github/workflows/ci.yml#L98 step: python -m pytest -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -v --tb=short",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://showdesk:showdesk@localhost:5432/showdesk_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "CELERY_BROKER_URL": "redis://localhost:6379/1",
+    "DJANGO_SECRET_KEY": "ci-test-secret-key",
+    "DJANGO_SETTINGS_MODULE": "config.settings.development"
+   },
+   "regex": "ci / Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/showdesk-io/showdesk/803e41855aa03b9504681423d7662e9dbd63315c/.github/workflows/ci.yml#L98",
+  "",
+  ""
+ ]
+}

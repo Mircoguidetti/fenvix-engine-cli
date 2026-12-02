@@ -1,0 +1,79 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Full\\ Backend\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "full-backend-integration-tests",
+   "name": "Full Backend Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/test.yml#L356 services.postgres.image postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/test.yml step: SANCTUARY_INTEGRATION_ATTEMPT=\"$attempt\"             \"${{ github.workspace }}/scripts/ci/with-runner-lock.sh\" node-toolchain             \"${{ github.workspace }",
+     "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/server/package.json#L23 test:run:ci: vitest run --pool threads --maxWorkers=1 --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "cmd": "SANCTUARY_INTEGRATION_ATTEMPT=\"$attempt\"             \"${{ github.workspace }}/scripts/ci/with-runner-lock.sh\" node-toolchain             \"${{ github.workspace }}/scripts/ci/backend-integration-shards.sh\" \"${specs[@]}\"           && \"${{ github.workspace }}/scripts/ci/prepare-integration-db.sh\"           && \"${{ github.workspace }}/scripts/ci/with-runner-lock.sh\" node-toolchain                \"${{ github.workspace }}/scripts/ci/retry-vitest-infrastructure-failure.sh\"                \"backend integration destructive\"                \"${{ github.workspace }}/scripts/ci/time-command.sh\"                \"backend integration destructive\"                npm run test:run:ci -- \"${destructive_specs[@]}\";",
+   "step_env": {
+    "JWT_SECRET": "test-jwt-secret-for-ci-minimum-32-chars",
+    "ENCRYPTION_KEY": "test-encryption-key-32-chars-long!",
+    "NODE_ENV": "test",
+    "PRISMA_TRANSACTION_MAX_WAIT_MS": "10000",
+    "PRISMA_TRANSACTION_TIMEOUT_MS": "30000",
+    "SANCTUARY_VITEST_INFRA_ATTEMPTS": "5",
+    "SANCTUARY_REQUIRE_REDIS_INTEGRATION": "true"
+   },
+   "env": {
+    "DIAGNOSTIC_DIR": "${{ github.workspace }}/.tmp/ci-diagnostics/backend-integration",
+    "SANCTUARY_INSTALL_NPM": "${{ inputs.install-npm }}",
+    "SERVER_NODE_MODULES_CACHE_HIT": "${{ steps.cache-server-node-modules.outputs.cache-hit }}",
+    "SERVER_PRISMA_CACHE_HIT": "${{ steps.cache-server-prisma.outputs.cache-hit }}",
+    "POSTGRES_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "POSTGRES_PASSWORD": "sanctuary-ci-${{ github.run_id }}-${{ github.run_attempt }}-full-integration",
+    "REDIS_PORT": "${{ job.services.redis.ports['6379'] }}",
+    "REDIS_PASSWORD": "sanctuary-redis-ci-${{ github.run_id }}-${{ github.run_attempt }}-full-integration",
+    "JWT_SECRET": "test-jwt-secret-for-ci-minimum-32-chars",
+    "ENCRYPTION_KEY": "test-encryption-key-32-chars-long!",
+    "NODE_ENV": "test",
+    "PRISMA_TRANSACTION_MAX_WAIT_MS": "10000",
+    "PRISMA_TRANSACTION_TIMEOUT_MS": "30000",
+    "SANCTUARY_VITEST_INFRA_ATTEMPTS": "5",
+    "SANCTUARY_REQUIRE_REDIS_INTEGRATION": "true"
+   },
+   "regex": "Full\\ Backend\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/server/package.json#L23",
+  "",
+  ""
+ ]
+}

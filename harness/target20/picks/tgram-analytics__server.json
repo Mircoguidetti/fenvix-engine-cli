@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Python\\ 3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (Python ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/tgram-analytics/server/6c592dd9cef9042756c6cc31c476fe1b3eeb4beb/.github/workflows/ci.yml#L54 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tgram-analytics/server/6c592dd9cef9042756c6cc31c476fe1b3eeb4beb/.github/workflows/ci.yml#L91 step: pytest --cov=app --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --cov=app --cov-report=xml",
+   "step_env": {
+    "TELEGRAM_BOT_TOKEN": "1234567890:test-token-for-testing-only",
+    "ADMIN_CHAT_ID": "123456789",
+    "DATABASE_URL": "postgresql+asyncpg://tga:testpassword@localhost/tganalytics_test",
+    "SECRET_KEY": "ci-secret-key-not-for-production",
+    "WEBHOOK_BASE_URL": "https://example.com"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://tga:testpassword@localhost/tganalytics_test",
+    "TELEGRAM_BOT_TOKEN": "1234567890:test-token-for-testing-only",
+    "ADMIN_CHAT_ID": "123456789",
+    "SECRET_KEY": "ci-secret-key-not-for-production",
+    "WEBHOOK_BASE_URL": "https://example.com"
+   },
+   "regex": "Test\\ \\(Python\\ 3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/tgram-analytics/server/6c592dd9cef9042756c6cc31c476fe1b3eeb4beb/.github/workflows/ci.yml#L91",
+  "https://raw.githubusercontent.com/tgram-analytics/server/6c592dd9cef9042756c6cc31c476fe1b3eeb4beb/pyproject.toml",
+  "config without -n"
+ ]
+}

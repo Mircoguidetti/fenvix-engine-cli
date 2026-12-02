@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-tests\\ \\(locked\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": "python-tests (${{ matrix.resolution }})",
+   "postgres": "https://raw.githubusercontent.com/TransluceAI/fxtr/93ff9fc8773d634b69130a48c4df5019f677969f/.github/workflows/ci.yml#L50 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TransluceAI/fxtr/93ff9fc8773d634b69130a48c4df5019f677969f/.github/workflows/ci.yml#L84 step: uv run --no-sync pytest -n auto"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest -n auto",
+   "step_env": {},
+   "env": {
+    "FXTR_TEST_DATABASE_URL": "postgresql+asyncpg://fxtr:fxtr@localhost:5432/fxtr?ssl=disable",
+    "FXTR_TEST_EXAMPLE_PROJECT": "1"
+   },
+   "regex": "python\\-tests\\ \\(locked\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "resolution": "locked",
+     "sync": "--frozen"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/TransluceAI/fxtr/93ff9fc8773d634b69130a48c4df5019f677969f/.github/workflows/ci.yml#L84",
+  "",
+  ""
+ ]
+}

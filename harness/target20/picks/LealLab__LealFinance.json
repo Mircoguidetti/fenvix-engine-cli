@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/LealLab/LealFinance/76a714ad8d73b6bbd6b1a5e281dbd51a3f6b1261/.github/workflows/ci.yml#L22 services.postgres.image postgres:18.4-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LealLab/LealFinance/76a714ad8d73b6bbd6b1a5e281dbd51a3f6b1261/.github/workflows/ci.yml#L90 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg://lealfinance:ci-password@localhost:5432/lealfinance_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://lealfinance:ci-password@localhost:5432/lealfinance_test",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LealLab/LealFinance/76a714ad8d73b6bbd6b1a5e281dbd51a3f6b1261/.github/workflows/ci.yml#L90",
+  "https://raw.githubusercontent.com/LealLab/LealFinance/76a714ad8d73b6bbd6b1a5e281dbd51a3f6b1261/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

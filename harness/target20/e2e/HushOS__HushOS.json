@@ -1,0 +1,55 @@
+{
+ "repo": "HushOS/HushOS",
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Check and migrate",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : 6",
+   "evidence": "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/playwright.config.ts",
+   "regex": "Check\\ and\\ migrate( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Browser tests (chromium ${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(chromium\\ .*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "e2e-families",
+   "name": "Browser tests (families ${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(families\\ .*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e-webkit",
+   "name": "Browser tests (webkit ${{ matrix.shard }}/5, macOS)",
+   "file": ".github/workflows/webkit.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "macos-15",
+   "why": "matrix of 5 jobs",
+   "evidence": "https://raw.githubusercontent.com/HushOS/HushOS/9ce4381d4070e6eac8ad0ae15524c8f79a709572/.github/workflows/webkit.yml",
+   "regex": "Browser\\ tests\\ \\(webkit\\ .*?/5,\\ macOS\\)( \\(.*\\))?",
+   "matrix_jobs": 5
+  }
+ ]
+}

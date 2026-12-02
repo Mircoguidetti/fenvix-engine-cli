@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 14\\ /\\ pgvector\\ 0\\.8\\.2"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql-14",
+   "name": "PostgreSQL 14 / pgvector 0.8.2",
+   "postgres": "https://raw.githubusercontent.com/ProjForge/Forge/341651c74b31117df60b6e284f1cdfcf4a30081a/.github/workflows/ci.yml#L103 compose step: docker compose -f packages/schema/compose.yaml up (postgres image in packages/schema/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ProjForge/Forge/341651c74b31117df60b6e284f1cdfcf4a30081a/.github/workflows/ci.yml#L147 step: node --test scripts/acceptance/mcp-sdk-compatibility.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/acceptance/mcp-sdk-compatibility.test.mjs",
+   "step_env": {
+    "FORGE_MCP_FIXTURE_DATABASE_URL": "postgresql://forge_runtime:forge_ci_runtime_local_only@127.0.0.1:55432/forge_test"
+   },
+   "env": {
+    "FORGE_TEST_DATABASE_URL": "postgresql://forge_test:forge_test_local_only@127.0.0.1:55432/forge_test",
+    "FORGE_TEST_RESET": "1",
+    "FORGE_ADMIN_DATABASE_URL": "postgresql://forge_test:forge_test_local_only@127.0.0.1:55432/forge_test",
+    "FORGE_RUNTIME_PASSWORD": "forge_ci_runtime_local_only",
+    "FORGE_DATABASE_URL": "postgresql://forge_runtime:forge_ci_runtime_local_only@127.0.0.1:55432/forge_test",
+    "FORGE_TEST_REQUIRE_LIMITED_ROLE": "1",
+    "FORGE_MCP_FIXTURE_DATABASE_URL": "postgresql://forge_runtime:forge_ci_runtime_local_only@127.0.0.1:55432/forge_test",
+    "FORGE_COORDINATOR_TEST_ADMIN_URL": "postgresql://forge_test:forge_test_local_only@127.0.0.1:55432/forge_test",
+    "FORGE_COORDINATOR_TEST_ALLOW_SETUP": "1"
+   },
+   "regex": "PostgreSQL\\ 14\\ /\\ pgvector\\ 0\\.8\\.2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ProjForge/Forge/341651c74b31117df60b6e284f1cdfcf4a30081a/.github/workflows/ci.yml#L147",
+  "",
+  ""
+ ]
+}

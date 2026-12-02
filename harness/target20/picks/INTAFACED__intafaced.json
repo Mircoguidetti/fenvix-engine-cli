@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-full",
+   "name": "Tests (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/.github/workflows/ci.yml#L378 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/.github/workflows/ci.yml#L824 step: pnpm test --continue --concurrency=3 --summarize \"${filters[@]}\" \"${piece[@]}\" 2>&1 | tee \"$RUNNER_TEMP/test-output.log\"",
+     "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/package.json#L20 test: turbo run test",
+     "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/apps/admin/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --continue --concurrency=3 --summarize \"${filters[@]}\" \"${piece[@]}\" 2>&1 | tee \"$RUNNER_TEMP/test-output.log\"",
+   "step_env": {
+    "INTAFACED_TEST_RESULTS": "${{ runner.temp }}/test-results"
+   },
+   "env": {
+    "HIT": "${{ steps.java-archives.outputs.cache-hit }}",
+    "POSTGRES_USER": "intafaced",
+    "POSTGRES_DB": "intafaced",
+    "PGPASSWORD": "intafaced",
+    "PGHOST": "localhost",
+    "SHARD": "${{ matrix.shard }}",
+    "CI": "true",
+    "INTAFACED_TEST_RESULTS": "${{ runner.temp }}/test-results",
+    "OUTCOME": "${{ steps.test.outcome }}",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "Tests\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/apps/admin/package.json#L11",
+  "",
+  ""
+ ]
+}

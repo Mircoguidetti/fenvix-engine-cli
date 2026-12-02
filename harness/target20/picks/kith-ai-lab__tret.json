@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kith-ai-lab/tret/83780f459b472afc1fd36c3b79918fbf248a8e9f/.github/workflows/ci.yml#L60 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kith-ai-lab/tret/83780f459b472afc1fd36c3b79918fbf248a8e9f/.github/workflows/ci.yml#L96 step: pytest tests/test_migrations_postgres.py -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_migrations_postgres.py -q",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "tret",
+    "TRET_TEST_POSTGRES_URL": "postgresql+asyncpg://tret:tret@localhost:5432/postgres",
+    "TRET_DATABASE_URL": "postgresql+asyncpg://tret:tret@localhost:5432/tret_cli"
+   },
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kith-ai-lab/tret/83780f459b472afc1fd36c3b79918fbf248a8e9f/.github/workflows/ci.yml#L96",
+  "https://raw.githubusercontent.com/kith-ai-lab/tret/83780f459b472afc1fd36c3b79918fbf248a8e9f/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

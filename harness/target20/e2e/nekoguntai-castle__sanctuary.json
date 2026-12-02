@@ -1,0 +1,76 @@
+{
+ "repo": "nekoguntai-castle/sanctuary",
+ "jobs": [
+  {
+   "job_id": "full-browser-e2e-tests",
+   "name": "Full Browser E2E Tests",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "docker-socket",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/test.yml",
+   "regex": "Full\\ Browser\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "full-render-e2e-tests",
+   "name": "Full Render E2E Tests",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "docker-socket",
+   "why": "--workers=6",
+   "evidence": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/test.yml",
+   "regex": "Full\\ Render\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "fresh-install-test",
+   "name": "Fresh Install E2E Test",
+   "file": ".github/workflows/install-test.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": [
+    "ubuntu-22.04",
+    "docker-socket"
+   ],
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/install-test.yml",
+   "regex": "Fresh\\ Install\\ E2E\\ Test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "install-script-test",
+   "name": "Install Script E2E Test",
+   "file": ".github/workflows/install-test.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": [
+    "ubuntu-22.04",
+    "docker-socket"
+   ],
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/install-test.yml",
+   "regex": "Install\\ Script\\ E2E\\ Test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "fresh-install-test",
+   "name": "Fresh Install E2E",
+   "file": ".github/workflows/release-candidate.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": [
+    "ubuntu-22.04",
+    "docker-socket"
+   ],
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nekoguntai-castle/sanctuary/c90036b8b60fc8e68343571af389b3e9fb6ac355/.github/workflows/release-candidate.yml",
+   "regex": "Fresh\\ Install\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

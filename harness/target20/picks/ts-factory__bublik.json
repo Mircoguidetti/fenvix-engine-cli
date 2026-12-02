@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Unit\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "Run Unit Tests",
+   "postgres": "https://raw.githubusercontent.com/ts-factory/bublik/ad942fdbe622396844e91b80a12047ca9fc1e15a/.github/workflows/ci.yaml#L56 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ts-factory/bublik/ad942fdbe622396844e91b80a12047ca9fc1e15a/.github/workflows/ci.yaml#L156 step: python -m pytest bublik/mcp/tests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest bublik/mcp/tests",
+   "step_env": {},
+   "env": {
+    "BUBLIK_HOST": "http://localhost",
+    "URL_PREFIX": "",
+    "BUBLIK_UI_DIR": "/tmp/bublik-ui",
+    "BUBLIK_UI_APP": "bublik-v2",
+    "BUBLIK_DOCS_DIR": "/tmp/bublik-docs",
+    "BUBLIK_DOCS_DIST": "ts-factory",
+    "BUBLIK_WEB_STATIC": "",
+    "ANALYTICS_ENABLED": "false",
+    "ANALYTICS_DB_PATH": "/tmp/analytics.db",
+    "AI_CHAT_ENABLED": "false",
+    "AI_CHAT_FILE_STORAGE_BACKEND": "local",
+    "AI_CHAT_FILE_STORAGE_DIR": "/tmp/ai-chat-files",
+    "MANAGEMENT_COMMANDS_LOG": "/tmp/bublik-management-commands",
+    "PER_CONF_DIR": "",
+    "DB_NAME": "bublik",
+    "DB_USER": "bublik",
+    "DB_PASSWORD": "bublik",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "CELERY_APP": "bublik.interfaces",
+    "CELERY_BROKER_URL": "amqp://localhost",
+    "CELERY_RESULT_BACKEND": "rpc://",
+    "CELERY_ACCEPT_CONTENT": "['application/json']",
+    "CELERY_TASK_SERIALIZER": "json",
+    "CELERY_RESULT_SERIALIZER": "json",
+    "CELERY_CREATE_DIRS": "1",
+    "S3_ENDPOINT_URL": "http://localhost:8333",
+    "S3_PUBLIC_ENDPOINT_URL": "",
+    "S3_BUCKET": "bublik-ai-chat-files",
+    "S3_REGION": "us-east-1",
+    "S3_PRESIGN_EXPIRY": "300"
+   },
+   "regex": "Run\\ Unit\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ts-factory/bublik/ad942fdbe622396844e91b80a12047ca9fc1e15a/.github/workflows/ci.yaml#L156",
+  "",
+  ""
+ ]
+}

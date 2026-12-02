@@ -1,0 +1,49 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Redis\\ Sentinel"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "redis-sentinel",
+   "name": "Redis Sentinel",
+   "postgres": "https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/.github/workflows/ci.yaml#L73 compose step: docker compose -f tests/sentinel/compose.yaml run (postgres image in docker-compose.dev.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/.github/workflows/ci.yaml#L111 step: [ \"$rc\" -eq 1 ] || { echo \"expected pytest to exit 1, got $rc\" >&2; exit 1; }"
+    ]
+   },
+   "key_env": [],
+   "cmd": "[ \"$rc\" -eq 1 ] || { echo \"expected pytest to exit 1, got $rc\" >&2; exit 1; }",
+   "step_env": {},
+   "env": {},
+   "regex": "Redis\\ Sentinel",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/.github/workflows/ci.yaml#L111",
+  "https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/pytest.ini",
+  "config without -n"
+ ]
+}

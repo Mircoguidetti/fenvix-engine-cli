@@ -1,0 +1,56 @@
+{
+ "workflow_file": "backend-cd-pr-merge.yml",
+ "workflow_path": ".github/workflows/backend-cd-pr-merge.yml",
+ "test_workflow_file": ".github/workflows/backend-ci-pr.yml",
+ "caller_job": "backend-ci",
+ "test_job_names": [
+  "backend\\-ci / Unit\\ Testing \\(3\\.12\\.5\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "testing",
+   "name": "Unit Testing",
+   "postgres": "https://raw.githubusercontent.com/National-Digital-Twin/VISTA/df381fc6199566c7011d62efd0bdd364b5ec16ef/.github/workflows/backend-ci-pr.yml#L143 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/National-Digital-Twin/VISTA/df381fc6199566c7011d62efd0bdd364b5ec16ef/.github/workflows/backend-ci-pr.yml#L218 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest",
+   "step_env": {
+    "DJANGO_SECRET_KEY": "fake-secret-key"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/test_db",
+    "PYTHONUNBUFFERED": "1",
+    "DJANGO_SECRET_KEY": "fake-secret-key"
+   },
+   "regex": "backend\\-ci / Unit\\ Testing \\(3\\.12\\.5\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12.5"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "gitflow-release.yml",
+   ".github/workflows/backend-ci-pr.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/National-Digital-Twin/VISTA/df381fc6199566c7011d62efd0bdd364b5ec16ef/.github/workflows/backend-ci-pr.yml#L218",
+  "",
+  ""
+ ]
+}

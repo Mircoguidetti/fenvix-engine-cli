@@ -1,0 +1,70 @@
+{
+ "workflow_file": "egeria-advisor.yml",
+ "workflow_path": ".github/workflows/egeria-advisor.yml",
+ "test_workflow_file": ".github/workflows/egeria-advisor.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ea\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ea-tests",
+   "name": "ea-tests",
+   "postgres": "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L46 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L147 step: uv run pytest tests/unit -q --no-header -rs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit -q --no-header -rs",
+   "step_env": {},
+   "env": {
+    "PGVECTOR_HOST": "localhost",
+    "PGVECTOR_PORT": "5442",
+    "PGVECTOR_DBNAME": "egeria_advisor",
+    "PGVECTOR_USER": "egeria_advisor",
+    "PGVECTOR_PASSWORD": "advisor",
+    "EA_SKIP_LIVE": "1",
+    "MLFLOW_TRACKING_URI": "http://127.0.0.1:1",
+    "PHOENIX_ENABLE": "false",
+    "EA_RENDER_HARNESS_REQUIRED": "1",
+    "EA_JSDOM_DIR": "${{ github.workspace }}/packages/resource-explorer/frontend-build/node_modules",
+    "EVENT": "${{ github.event_name }}",
+    "BASE": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "ea\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "resource-explorer.yml",
+   ".github/workflows/resource-explorer.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/.github/workflows/egeria-advisor.yml#L147",
+  "https://raw.githubusercontent.com/odpi/egeria-trellis/e98f1c53b83950bd3873dd6424ef99ba57ca29e4/packages/egeria-advisor/pyproject.toml",
+  "config without -n"
+ ]
+}

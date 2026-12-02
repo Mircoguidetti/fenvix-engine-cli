@@ -1,0 +1,135 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ Lint\\ \\&\\ Test",
+  "Integration\\ Fixtures\\ \\(Postgres\\ \\+\\ Redis\\)",
+  "Chaos\\ Engineering\\ Fault\\ Injection\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "contribution"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Build, Lint & Test",
+   "postgres": "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L93 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L137 step: npm run test:scripts",
+     "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/package.json#L30 test:scripts: vitest run --config scripts/vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:scripts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/stellar_alerts?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-integration-test-secret-key-min-32-chars!!",
+    "MASTER_ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "NODE_ENV": "test",
+    "TELEGRAM_BOT_TOKEN": "test-telegram-token",
+    "NEXTAUTH_SECRET": "ci-build-dummy-secret-key-123456",
+    "NEXT_PUBLIC_API_URL": "http://localhost:3001"
+   },
+   "regex": "Build,\\ Lint\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "Integration Fixtures (Postgres + Redis)",
+   "postgres": "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L93 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L248 step: npm run test:fixtures",
+     "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/apps/api/package.json#L24 test:fixtures: vitest run --config vitest.integration.config.ts --run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:fixtures",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5432/stellar_alerts_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5432/stellar_alerts_test",
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5432/stellar_alerts_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgrespassword@localhost:5432/stellar_alerts_test",
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test"
+   },
+   "regex": "Integration\\ Fixtures\\ \\(Postgres\\ \\+\\ Redis\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "chaos",
+   "name": "Chaos Engineering Fault Injection Suite",
+   "postgres": "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L293 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/.github/workflows/ci.yml#L323 step: npx vitest run src/__tests__/chaos.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run src/__tests__/chaos.test.ts",
+   "step_env": {
+    "TOXIPROXY_URL": "http://localhost:8474",
+    "TOXIPROXY_UPSTREAM_HOST": "host.docker.internal",
+    "TOXIPROXY_REDIS_UPSTREAM_HOST": "host.docker.internal"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://user:password@localhost:5432/stellar_alerts?schema=public",
+    "TOXIPROXY_URL": "http://localhost:8474",
+    "TOXIPROXY_UPSTREAM_HOST": "host.docker.internal",
+    "TOXIPROXY_REDIS_UPSTREAM_HOST": "host.docker.internal"
+   },
+   "regex": "Chaos\\ Engineering\\ Fault\\ Injection\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/package.json#L30",
+  "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/scripts/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

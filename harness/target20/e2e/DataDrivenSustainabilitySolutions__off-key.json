@@ -1,0 +1,18 @@
+{
+ "repo": "DataDrivenSustainabilitySolutions/off-key",
+ "jobs": [
+  {
+   "job_id": "deployment-smoke",
+   "name": "deployment-smoke (${{ matrix.lane }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/DataDrivenSustainabilitySolutions/off-key/7a47a57c3228c01a886e5e149999a037fdf4b8b5/.github/workflows/ci.yml",
+   "regex": "deployment\\-smoke\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

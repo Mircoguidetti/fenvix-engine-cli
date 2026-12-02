@@ -1,0 +1,50 @@
+{
+ "workflow_file": "cd.yml",
+ "workflow_path": ".github/workflows/cd.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "\ud83e\uddf9\\ Lint\\ and\\ Test / \ud83e\uddf9\\ Lint\\ and\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint_and_test",
+   "name": "\ud83e\uddf9 Lint and Test",
+   "postgres": "https://raw.githubusercontent.com/MTES-MCT/dahlia/3d5f86944ce51fbc69a403b131811b10f4eda9d1/.github/workflows/ci.yml#L17 services.postgres.image postgres:17-alpine3.23",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MTES-MCT/dahlia/3d5f86944ce51fbc69a403b131811b10f4eda9d1/.github/workflows/ci.yml#L58 step: pnpm test:unit",
+     "https://raw.githubusercontent.com/MTES-MCT/dahlia/3d5f86944ce51fbc69a403b131811b10f4eda9d1/package.json#L32 test:unit: vitest run --config vitest.unit.config.mts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:unit",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://dahlia:dahlia@localhost:5432/dahlia_test?schema=public"
+   },
+   "regex": "\ud83e\uddf9\\ Lint\\ and\\ Test / \ud83e\uddf9\\ Lint\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MTES-MCT/dahlia/3d5f86944ce51fbc69a403b131811b10f4eda9d1/package.json#L32",
+  "https://raw.githubusercontent.com/MTES-MCT/dahlia/3d5f86944ce51fbc69a403b131811b10f4eda9d1/vitest.unit.config.mts",
+  "config without a serial key"
+ ]
+}

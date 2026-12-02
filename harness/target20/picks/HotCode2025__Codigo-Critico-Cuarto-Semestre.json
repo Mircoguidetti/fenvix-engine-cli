@@ -1,0 +1,55 @@
+{
+ "workflow_file": "agrotech-tests.yml",
+ "workflow_path": ".github/workflows/agrotech-tests.yml",
+ "test_workflow_file": ".github/workflows/agrotech-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ de\\ la\\ API"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests de la API",
+   "postgres": "https://raw.githubusercontent.com/HotCode2025/Codigo-Critico-Cuarto-Semestre/e41fae076c921fbcd88f56408b3eaa155ded6a87/.github/workflows/agrotech-tests.yml#L38 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HotCode2025/Codigo-Critico-Cuarto-Semestre/e41fae076c921fbcd88f56408b3eaa155ded6a87/.github/workflows/agrotech-tests.yml#L58 step: npm test",
+     "https://raw.githubusercontent.com/HotCode2025/Codigo-Critico-Cuarto-Semestre/e41fae076c921fbcd88f56408b3eaa155ded6a87/Metodologia%20de%20Sistema%20II/agrotech-mvp-modernizado%20%28nube%29%20V2.1/server/package.json#L13 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:test@localhost:5432/postgres"
+   },
+   "regex": "Tests\\ de\\ la\\ API",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/HotCode2025/Codigo-Critico-Cuarto-Semestre/e41fae076c921fbcd88f56408b3eaa155ded6a87/Metodologia%20de%20Sistema%20II/agrotech-mvp-modernizado%20%28nube%29%20V2.1/server/package.json#L13",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "quality",
+   "postgres": "https://raw.githubusercontent.com/gitmono-dev/megaui/79428c1704cba307cea8fb64477d77cad0393c40/.github/workflows/ci.yml#L100 step: pg_ctl",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gitmono-dev/megaui/79428c1704cba307cea8fb64477d77cad0393c40/.github/workflows/ci.yml#L247 step: pnpm vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm vitest run",
+   "step_env": {
+    "VITEST_MAX_WORKERS": "1",
+    "TMPDIR": "${{ env.MEGAUI_TEST_TMPDIR }}"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "MEGAUI_APP_NAME": "megaui",
+    "APP_BASE_URL": "http://127.0.0.1:3000",
+    "BETTER_AUTH_URL": "http://127.0.0.1:3000",
+    "BETTER_AUTH_SECRET": "ci-test-secret-at-least-32-bytes-long!!",
+    "BETTER_AUTH_TRUSTED_ORIGINS": "http://127.0.0.1:3000",
+    "EMAIL_PROVIDER": "test",
+    "EMAIL_DEFAULT_FROM": "noreply@example.com",
+    "POSTGRES_CONTAINER": "megaui-ci-postgres-${{ github.run_id }}",
+    "VITEST_MAX_WORKERS": "1",
+    "TMPDIR": "${{ env.MEGAUI_TEST_TMPDIR }}"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/gitmono-dev/megaui/79428c1704cba307cea8fb64477d77cad0393c40/.github/workflows/ci.yml#L247",
+  "https://raw.githubusercontent.com/gitmono-dev/megaui/79428c1704cba307cea8fb64477d77cad0393c40/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

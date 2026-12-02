@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "CI",
+   "postgres": "https://raw.githubusercontent.com/dovetail/conduit/f70eaccbbbd3edbfb71bc676cef25e9c1531e159/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dovetail/conduit/f70eaccbbbd3edbfb71bc676cef25e9c1531e159/.github/workflows/ci.yml#L45 step: npm test",
+     "https://raw.githubusercontent.com/dovetail/conduit/f70eaccbbbd3edbfb71bc676cef25e9c1531e159/package.json#L28 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {
+    "CONDUIT_DATA_DIR": "${{ runner.temp }}/conduit-data",
+    "DATABASE_URL": "postgres://conduit:conduit@localhost:5432/conduit",
+    "DATABASE_SSL": "disable"
+   },
+   "regex": "CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dovetail/conduit/f70eaccbbbd3edbfb71bc676cef25e9c1531e159/package.json#L28",
+  "https://raw.githubusercontent.com/dovetail/conduit/f70eaccbbbd3edbfb71bc676cef25e9c1531e159/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

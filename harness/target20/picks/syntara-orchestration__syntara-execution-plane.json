@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-integration\\-postgres",
+  "test\\-integration\\-postgres\\-kind"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/.github/workflows/ci.yml#L99 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/.github/workflows/ci.yml#L121 step: make test-coverage TEST_ARGS='tests/integration/postgres -v'",
+     "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/Makefile#L14 make test-coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-coverage TEST_ARGS='tests/integration/postgres -v'",
+   "step_env": {},
+   "env": {
+    "EP_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/execution_plane",
+    "EP_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/execution_plane",
+    "EP_CREDENTIAL_ENCRYPTION_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   },
+   "regex": "test\\-integration\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-integration-postgres-kind",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/.github/workflows/ci.yml#L99 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/.github/workflows/ci.yml#L220 step: make test-coverage TEST_ARGS='tests/integration/kind -m integration -v --timeout=600'",
+     "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/Makefile#L14 make test-coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test-coverage TEST_ARGS='tests/integration/kind -m integration -v --timeout=600'",
+   "step_env": {},
+   "env": {
+    "EP_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/execution_plane",
+    "EP_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/execution_plane",
+    "EP_CREDENTIAL_ENCRYPTION_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "EP_KIND_CREDENTIAL_REF": "3679517c-ba49-5f27-868e-37e42d1184c1",
+    "EP_API_URL": "http://127.0.0.1:8001",
+    "EP_AO_JWT_PUBLIC_KEY_PATH": ".secrets/ao-jwt-public.pem",
+    "EP_AO_JWT_ISSUER": "http://localhost:8000"
+   },
+   "regex": "test\\-integration\\-postgres\\-kind",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/Makefile#L14",
+  "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/pyproject.toml",
+  "config without -n"
+ ]
+}

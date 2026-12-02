@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/veetlyn/veetlyn/2732e1c80b2ab21e5a6122933487e8c4bc75b01c/.github/workflows/ci.yml#L21 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/veetlyn/veetlyn/2732e1c80b2ab21e5a6122933487e8c4bc75b01c/.github/workflows/ci.yml#L53 step: pnpm test",
+     "https://raw.githubusercontent.com/veetlyn/veetlyn/2732e1c80b2ab21e5a6122933487e8c4bc75b01c/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test",
+   "step_env": {},
+   "env": {
+    "PLATFORM_NAME": "Platform",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/jendal_test"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/veetlyn/veetlyn/2732e1c80b2ab21e5a6122933487e8c4bc75b01c/vitest.config.ts#L25",
+  "https://raw.githubusercontent.com/veetlyn/veetlyn/2732e1c80b2ab21e5a6122933487e8c4bc75b01c/vitest.config.ts#L25",
+  ""
+ ]
+}

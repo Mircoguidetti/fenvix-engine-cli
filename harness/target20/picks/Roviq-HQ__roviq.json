@@ -1,0 +1,88 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/.github/workflows/ci.yml#L109 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/.github/workflows/ci.yml#L212 step: pnpx nx affected -t test",
+     "https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/libs/backend/notifications/project.json#L7 nx notifications:test executor"
+    ]
+   },
+   "key_env": [],
+   "affected": "https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/.github/workflows/ci.yml#L212",
+   "cmd": "pnpx nx affected -t test",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://roviq_pooler:roviq_pooler_dev@localhost:5432/roviq_test",
+    "DATABASE_URL_MIGRATE": "postgresql://roviq:roviq_dev@localhost:5432/roviq_test",
+    "DATABASE_URL_AUDIT": "postgresql://roviq_audit_writer:roviq_audit_writer_dev@localhost:5432/roviq_test",
+    "DATABASE_URL_TEST": "postgresql://roviq_pooler:roviq_pooler_dev@localhost:5432/roviq_test",
+    "DATABASE_URL_TEST_MIGRATE": "postgresql://roviq:roviq_dev@localhost:5432/roviq_test",
+    "REDIS_URL": "redis://:roviq_redis_dev@localhost:6379",
+    "NATS_URL": "nats://gateway:roviq_nats_gateway_dev@localhost:4222",
+    "NATS_TEST_URL": "nats://localhost:4224",
+    "JWT_SECRET": "ci-only-access-token-key-for-the-test-database",
+    "JWT_REFRESH_SECRET": "ci-only-refresh-token-key-for-the-test-database",
+    "JWT_EXPIRATION": "15m",
+    "JWT_REFRESH_EXPIRATION": "7d",
+    "WEBAUTHN_RP_ID": "localhost",
+    "WEBAUTHN_RP_NAME": "Roviq",
+    "ALLOWED_ORIGINS": "http://localhost:4200,http://admin.localhost:4200,http://reseller.localhost:4200",
+    "BILLING_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "IDENTITY_ENCRYPTION_KEY": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ROVIQ_EE": "true",
+    "S3_ENDPOINT": "http://localhost:9002",
+    "S3_PUBLIC_ENDPOINT": "http://localhost:9002",
+    "S3_REGION": "us-east-1",
+    "S3_ACCESS_KEY": "roviq_storage",
+    "S3_SECRET_KEY": "roviq_storage_dev",
+    "S3_BUCKET_PRIVATE": "roviq-private",
+    "S3_BUCKET_PUBLIC": "roviq-public",
+    "S3_PUBLIC_BASE_URL": "http://localhost:9002/roviq-public",
+    "BILLING_RETURN_URL": "http://localhost:4200/billing/subscriptions",
+    "USER_GROUPS_GATE_SPECS": "apps/api-gateway/src/__tests__/user-groups-security-invariants.integration.spec.ts",
+    "AUTH_GATE_SPECS": "libs/database/src/__tests__/security-invariants.integration.spec.ts libs/database/src/__tests__/auth-invariants-db.integration.spec.ts apps/api-gateway/src/admin/reseller/__tests__/reseller-suspension.integration.spec.ts apps/api-gateway/src/auth/__tests__/impersonation.integration.spec.ts",
+    "PGHOST": "localhost",
+    "PGPASSWORD": "roviq_dev"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/libs/backend/notifications/project.json#L7",
+  "https://raw.githubusercontent.com/Roviq-HQ/roviq/74e4f7682a59d76561e4b647184acc3e630d479f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

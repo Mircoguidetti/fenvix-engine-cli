@@ -1,0 +1,54 @@
+{
+ "workflow_file": "verification-fast.yml",
+ "workflow_path": ".github/workflows/verification-fast.yml",
+ "test_workflow_file": ".github/workflows/verification-fast.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Real\\ Postgres\\ lanes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Real Postgres lanes",
+   "postgres": "https://raw.githubusercontent.com/goatcitadel/GoatCitadel/4a0dc783eda20b5bd0400eb27d8bd2bbb748b8e2/.github/workflows/verification-fast.yml#L177 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/goatcitadel/GoatCitadel/4a0dc783eda20b5bd0400eb27d8bd2bbb748b8e2/.github/workflows/verification-fast.yml#L229 step: pnpm --filter @goatcitadel/gateway exec vitest run src/services/chat-turn-control.real-postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter @goatcitadel/gateway exec vitest run src/services/chat-turn-control.real-postgres.test.ts",
+   "step_env": {},
+   "env": {
+    "GOATCITADEL_TEST_POSTGRES_URL": "postgresql://postgres:postgres@127.0.0.1:5432/goatcitadel_test"
+   },
+   "regex": "Real\\ Postgres\\ lanes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/goatcitadel/GoatCitadel/4a0dc783eda20b5bd0400eb27d8bd2bbb748b8e2/.github/workflows/verification-fast.yml#L229",
+  "",
+  ""
+ ]
+}

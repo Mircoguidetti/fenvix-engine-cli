@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ type\\ check,\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Lint, type check, test",
+   "postgres": "https://raw.githubusercontent.com/LAArino/OACC/ec707712872b843bafdc6dc8b37232648707c874/.github/workflows/ci.yml#L29 services.postgres.image postgres:16.15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAArino/OACC/ec707712872b843bafdc6dc8b37232648707c874/.github/workflows/ci.yml#L117 step: node --test \"tools/scripts/**/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test \"tools/scripts/**/*.test.mjs\"",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://oecp:oecp-ci@localhost:5432/oecp",
+    "DATABASE_URL_TEST": "postgres://oecp:oecp-ci@localhost:5432/postgres",
+    "VALKEY_URL": "redis://localhost:6379/0",
+    "KEYCLOAK_ISSUER": "https://auth.ci.invalid/realms/oecp",
+    "KEYCLOAK_JWKS_URL": "https://auth.ci.invalid/realms/oecp/protocol/openid-connect/certs"
+   },
+   "regex": "Lint,\\ type\\ check,\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LAArino/OACC/ec707712872b843bafdc6dc8b37232648707c874/.github/workflows/ci.yml#L117",
+  "",
+  ""
+ ]
+}

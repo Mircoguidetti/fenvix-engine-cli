@@ -1,0 +1,109 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Release\\ gate:\\ typecheck,\\ build,\\ boot",
+  "Targeted\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate-build",
+   "name": "Release gate: typecheck, build, boot",
+   "postgres": "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L307 services.postgres.image timescale/timescaledb-ha:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L434 step: pnpm exec vitest run src/routers/mcp/tools/token-budget.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run src/routers/mcp/tools/token-budget.test.ts",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/synap_test",
+    "PINO_PRETTY": "false",
+    "UPDATE_TOKEN_BUDGET": "1"
+   },
+   "env": {
+    "LAYOUT_TOKEN": "${{ steps.app-token.outputs.token || inputs.cross-repo-token }}",
+    "PR_BODY": "${{ github.event.pull_request.body }}",
+    "REFS": "${{ inputs.refs }}",
+    "READ_PINS": "${{ inputs.read-pins }}",
+    "NODE_PIN": "${{ hashFiles('.node-version') }}",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "FIX": "gh run download ${{ github.run_id }} -R ${{ github.repository }} -n generated-api-types -D /tmp/api-types-${{ github.run_id }} && mv /tmp/api-types-${{ github.run_id }}/generated.d.ts packages/api-types/src/generated.d.ts",
+    "TESTED": "${{ github.sha }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/synap_test",
+    "PINO_PRETTY": "false",
+    "UPDATE_TOKEN_BUDGET": "1",
+    "BASE_URL": "http://localhost:4000"
+   },
+   "regex": "Release\\ gate:\\ typecheck,\\ build,\\ boot",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "targeted-tests",
+   "name": "Targeted tests",
+   "postgres": "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L307 services.postgres.image timescale/timescaledb-ha:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L1151 step: (cd \"$dir\" && npx vitest run $rel) || failed=\"$failed $dir\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "(cd \"$dir\" && npx vitest run $rel) || failed=\"$failed $dir\"",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/synap_test",
+    "NODE_ENV": "test",
+    "FILES": "${{ needs.changes.outputs.negctl_tests }}"
+   },
+   "env": {
+    "LAYOUT_TOKEN": "${{ steps.app-token.outputs.token || inputs.cross-repo-token }}",
+    "PR_BODY": "${{ github.event.pull_request.body }}",
+    "REFS": "${{ inputs.refs }}",
+    "READ_PINS": "${{ inputs.read-pins }}",
+    "NODE_PIN": "${{ hashFiles('.node-version') }}",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/synap_test",
+    "NODE_ENV": "test",
+    "FILES": "${{ needs.changes.outputs.negctl_tests }}"
+   },
+   "regex": "Targeted\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L434",
+  "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/packages/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}
