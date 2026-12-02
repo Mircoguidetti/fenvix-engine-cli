@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "next"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Suite",
+   "postgres": "https://raw.githubusercontent.com/useplunk/plunk/693981b33877a3a532bf18390d552d01c5ff6857/.github/workflows/ci.yml#L21 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/useplunk/plunk/693981b33877a3a532bf18390d552d01c5ff6857/.github/workflows/ci.yml#L146 step: yarn test:run",
+     "https://raw.githubusercontent.com/useplunk/plunk/693981b33877a3a532bf18390d552d01c5ff6857/package.json#L18 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:run",
+   "step_env": {
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/plunk_test",
+    "DIRECT_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/plunk_test",
+    "NODE_ENV": "test"
+   },
+   "regex": "Test\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/useplunk/plunk/693981b33877a3a532bf18390d552d01c5ff6857/package.json#L18",
+  "https://raw.githubusercontent.com/useplunk/plunk/693981b33877a3a532bf18390d552d01c5ff6857/vitest.config.ts",
+  "config without a serial key"
+ ]
+}
