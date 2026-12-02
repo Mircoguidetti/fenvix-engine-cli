@@ -1,0 +1,68 @@
+{
+ "workflow_file": "test-action-proposal-boundary.yaml",
+ "workflow_path": ".github/workflows/test-action-proposal-boundary.yaml",
+ "test_workflow_file": ".github/workflows/test-action-proposal-boundary.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ migration\\ round\\ trip"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-contract",
+   "name": "PostgreSQL migration round trip",
+   "postgres": "https://raw.githubusercontent.com/GoogleCloudPlatform/fsi-gecx-bundle/3b4054b496a3911f439ecc53db01a9194be1a176/.github/workflows/test-action-proposal-boundary.yaml#L142 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GoogleCloudPlatform/fsi-gecx-bundle/3b4054b496a3911f439ecc53db01a9194be1a176/.github/workflows/test-action-proposal-boundary.yaml#L211 step: uv run --frozen pytest -q -rs tests/test_playbook_repository.py tests/test_playbook_retrieval.py tests/test_playbook_change_requests.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q -rs tests/test_playbook_repository.py tests/test_playbook_retrieval.py tests/test_playbook_change_requests.py",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q -rs tests/test_playbook_repository.py tests/test_playbook_retrieval.py tests/test_playbook_change_requests.py` in banking-service",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:secret@127.0.0.1:5432/banking",
+    "PLAYBOOK_TEST_DATABASE_URL": "postgresql://postgres:secret@127.0.0.1:5432/banking",
+    "GOOGLE_CLOUD_PROJECT": "playbook-contract-test",
+    "SKIP_IAM_GRANTS": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:secret@127.0.0.1:5432/banking",
+    "SKIP_IAM_GRANTS": "true",
+    "PLAYBOOK_TEST_DATABASE_URL": "postgresql://postgres:secret@127.0.0.1:5432/banking",
+    "GOOGLE_CLOUD_PROJECT": "playbook-contract-test"
+   },
+   "regex": "PostgreSQL\\ migration\\ round\\ trip",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GoogleCloudPlatform/fsi-gecx-bundle/3b4054b496a3911f439ecc53db01a9194be1a176/.github/workflows/test-action-proposal-boundary.yaml#L211",
+  "https://raw.githubusercontent.com/GoogleCloudPlatform/fsi-gecx-bundle/3b4054b496a3911f439ecc53db01a9194be1a176/banking-service/pytest.ini",
+  "config without -n"
+ ]
+}

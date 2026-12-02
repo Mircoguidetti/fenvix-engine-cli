@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Node\\ 22\\.x"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Node ${{ matrix.node }}",
+   "postgres": "https://raw.githubusercontent.com/oathe-ai/oathe/590c95d8e88658461769482902615ae465000f75/.github/workflows/ci.yml#L25 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oathe-ai/oathe/590c95d8e88658461769482902615ae465000f75/.github/workflows/ci.yml#L55 step: npm test",
+     "https://raw.githubusercontent.com/oathe-ai/oathe/590c95d8e88658461769482902615ae465000f75/package.json#L15 test: npm run test:unit && npm run test:heavy",
+     "https://raw.githubusercontent.com/oathe-ai/oathe/590c95d8e88658461769482902615ae465000f75/package.json#L16 test:unit: node --test tests/exec-results.test.mjs tests/forwarder.test.mjs tests/activation.test.mjs tests/atif.test.mjs tests/blocks.test.mjs tests/board-render.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "Node\\ 22\\.x",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "22.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/oathe-ai/oathe/590c95d8e88658461769482902615ae465000f75/package.json#L16",
+  "",
+  ""
+ ]
+}

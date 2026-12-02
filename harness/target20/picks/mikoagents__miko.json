@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "Release\\ checks / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/.github/workflows/ci.yml#L84 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/.github/workflows/ci.yml#L113 step: npm test",
+     "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/package.json#L42 test: npm run test:scripts && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "RUN_RUNG_E_E2E": "${{ vars.RUN_RUNG_E_E2E }}"
+   },
+   "regex": "Release\\ checks / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/vitest.config.ts#L13",
+  ""
+ ]
+}

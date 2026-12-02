@@ -1,0 +1,118 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-checks",
+  "performance\\-budgets"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L29 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L96 step: node --test scripts/check-migration-prefixes.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/check-migration-prefixes.test.js",
+   "library": null,
+   "app_test": "test target: `node --test scripts/check-migration-prefixes.test.js` in .",
+   "step_env": {},
+   "env": {
+    "FORMAT_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/crowdpay_test",
+    "PGPASSWORD": "password",
+    "DATABASE_URL_SCHEMA_CHECK": "postgresql://postgres:password@localhost:5432/crowdpay_schema_check",
+    "DATABASE_URL_MIGRATION_CHECK": "postgresql://postgres:password@localhost:5432/crowdpay_test",
+    "JWT_SECRET": "testsecret",
+    "PLATFORM_SECRET_KEY": "SCVMQUS5EMTHWBLJTE5XCSCMHB2ZOVKRR4ATVTRPUNRCOGKRENIL3LHR",
+    "STELLAR_NETWORK": "testnet",
+    "STELLAR_HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "USDC_ISSUER": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "WALLET_ENCRYPTION_KEY": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ENABLE_CAMPAIGN_STATUS_CRON": "false"
+   },
+   "regex": "backend\\-checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "performance-budgets",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L29 services.postgres.image postgres:15",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L337 step: node --test load-tests/__tests__/budget-check.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L364 step `Start backend for performance test`: node src/index.js > /tmp/backend-perf.log 2>&1 &",
+   "cmd": "node --test load-tests/__tests__/budget-check.test.js",
+   "library": null,
+   "app_test": "test target: `node --test load-tests/__tests__/budget-check.test.js` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/crowdpay_test",
+    "PGPASSWORD": "password",
+    "NODE_ENV": "test",
+    "PORT": "3001",
+    "REDIS_URL": "redis://localhost:6379",
+    "WORKER_ENABLED": "false",
+    "JWT_SECRET": "testsecret",
+    "JWT_ISSUER": "crowdpay-test",
+    "JWT_AUDIENCE": "crowdpay-test",
+    "API_KEY_PEPPER": "test-pepper",
+    "PLATFORM_SECRET_KEY": "SCVMQUS5EMTHWBLJTE5XCSCMHB2ZOVKRR4ATVTRPUNRCOGKRENIL3LHR",
+    "ARBITRATOR_SECRET_KEY": "SCVMQUS5EMTHWBLJTE5XCSCMHB2ZOVKRR4ATVTRPUNRCOGKRENIL3LHR",
+    "WALLET_ENCRYPTION_KEY": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "OPS_API_KEY": "test-ops-key",
+    "UNSUBSCRIBE_SECRET": "test-unsubscribe-secret",
+    "IMPACT_SIGNING_SECRET": "test-impact-secret",
+    "STELLAR_NETWORK": "testnet",
+    "STELLAR_HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "USDC_ISSUER": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+   },
+   "regex": "performance\\-budgets",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Savitura/crowdpay/2847bc8c8e5bc7f93bf3c390108223e583214474/.github/workflows/ci.yml#L96",
+  "",
+  ""
+ ]
+}

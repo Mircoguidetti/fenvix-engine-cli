@@ -1,0 +1,18 @@
+{
+ "repo": "ULTRA-OS-Project/UltraCanvas",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "dbadmin-browser",
+   "name": "UltraDBAdmin in the browser (end to end)",
+   "file": ".github/workflows/wasm-build.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/ULTRA-OS-Project/UltraCanvas/f588c31d07b21bbb9d6980dfc5b7b472cce1f69a/.github/workflows/wasm-build.yml",
+   "regex": "UltraDBAdmin\\ in\\ the\\ browser\\ \\(end\\ to\\ end\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ and\\ integration\\ coverage",
+  "Object\\ storage\\ conformance"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": "Unit and integration coverage",
+   "postgres": "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/.github/workflows/ci.yml#L29 services.postgres.image postgres:18@sha256:6d732ddbc9cca651c7cbda3f2b84bc515c6d09de796204176c9e312ce8069c6c",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/.github/workflows/ci.yml#L182 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/package.json#L28 test:coverage: vitest run --coverage --project unit --project integration --project sandbox-integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {
+    "APP_BASE_URL": "http://localhost:5173",
+    "MAILER_MODE": "sink",
+    "NODE_ENV": "test",
+    "NODE_OPTIONS": "--max-old-space-size=4096"
+   },
+   "env": {
+    "APP_BASE_URL": "http://localhost:5173",
+    "MAILER_MODE": "sink",
+    "NODE_ENV": "test",
+    "NODE_OPTIONS": "--max-old-space-size=4096"
+   },
+   "regex": "Unit\\ and\\ integration\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "storage-conformance",
+   "name": "Object storage conformance",
+   "postgres": "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/.github/workflows/ci.yml#L391 compose step: docker compose -f infra/docker/s3-conformance/compose.yml --profile versity run (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/.github/workflows/ci.yml#L394 step: pnpm test:integration:storage",
+     "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/package.json#L50 test:integration:storage: vitest run --project storage-conformance"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration:storage",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration:storage` in .",
+   "step_env": {
+    "S3_CONFORMANCE": "1",
+    "S3_ENDPOINT": "http://127.0.0.1:9200",
+    "S3_ACCESS_KEY": "conformance",
+    "S3_SECRET_KEY": "conformance-secret",
+    "S3_BUCKET": "nojv",
+    "S3_REGION": "us-east-1"
+   },
+   "env": {
+    "S3_CONFORMANCE": "1",
+    "S3_ENDPOINT": "http://127.0.0.1:9200",
+    "S3_ACCESS_KEY": "conformance",
+    "S3_SECRET_KEY": "conformance-secret",
+    "S3_BUCKET": "nojv",
+    "S3_REGION": "us-east-1"
+   },
+   "regex": "Object\\ storage\\ conformance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/vitest.config.ts#L145",
+  "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/vitest.config.ts#L145",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Adapter\\ Integration\\ \\(mysql\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "adapter-integration",
+   "name": "Adapter Integration (${{ matrix.adapter }})",
+   "postgres": "https://raw.githubusercontent.com/lti-tool/lti-tool/f382200a0c986d49b6bc34b745ad123622ff319c/.github/workflows/ci.yml#L133 services.postgresql.image ${{ matrix.adapter == 'postgresql' && 'postgres:16' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lti-tool/lti-tool/f382200a0c986d49b6bc34b745ad123622ff319c/.github/workflows/ci.yml#L171 step: npx vitest run packages/${{ matrix.adapter }}/test/*.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run packages/${{ matrix.adapter }}/test/*.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run packages/${{ matrix.adapter }}/test/*.integration.test.ts` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ matrix.database-url }}"
+   },
+   "env": {
+    "DATABASE_URL": "${{ matrix.database-url }}"
+   },
+   "regex": "Adapter\\ Integration\\ \\(mysql\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "adapter": "mysql",
+     "database-url": "mysql://lti_user:lti_password@127.0.0.1:3306/lti_test?allowPublicKeyRetrieval=true"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lti-tool/lti-tool/f382200a0c986d49b6bc34b745ad123622ff319c/.github/workflows/ci.yml#L171",
+  "",
+  ""
+ ]
+}

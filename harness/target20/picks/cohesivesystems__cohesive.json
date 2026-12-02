@@ -1,0 +1,63 @@
+{
+ "workflow_file": "cohesive-ci.yml",
+ "workflow_path": ".github/workflows/cohesive-ci.yml",
+ "test_workflow_file": ".github/workflows/cohesive-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-test\\-pack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test-pack",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cohesivesystems/cohesive/f52002e9f11baaef6045c502eba257c23433d014/.github/workflows/cohesive-ci.yml#L26 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cohesivesystems/cohesive/f52002e9f11baaef6045c502eba257c23433d014/.github/workflows/cohesive-ci.yml#L57 step: node --test ./eng/check-package-version-availability.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test ./eng/check-package-version-availability.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test ./eng/check-package-version-availability.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "COHESIVE_MIMESIS_PYTHON": "python",
+    "COHESIVE_ORDER_EXAMPLE_SCHEDULER_CONNECTION_STRING": "Endpoint=http://127.0.0.1:8080;TaskHub=default;Authentication=None",
+    "COHESIVE_ORDER_EXAMPLE_TEST_CONNECTION_STRING": "Host=127.0.0.1;Port=5432;Database=postgres;Username=postgres;Password=cohesive-test-only",
+    "COHESIVE_POSTGRES_TEST_CONNECTION_STRING": "Host=127.0.0.1;Port=5432;Database=postgres;Username=postgres;Password=cohesive-test-only"
+   },
+   "regex": "build\\-test\\-pack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cohesivesystems/cohesive/f52002e9f11baaef6045c502eba257c23433d014/.github/workflows/cohesive-ci.yml#L57",
+  "",
+  ""
+ ]
+}

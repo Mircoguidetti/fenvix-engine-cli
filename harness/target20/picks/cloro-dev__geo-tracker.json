@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cloro-dev/geo-tracker/3a4e919ba0e4c76b5fe38d2b0ae655570783c4d1/.github/workflows/ci.yml#L29 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cloro-dev/geo-tracker/3a4e919ba0e4c76b5fe38d2b0ae655570783c4d1/.github/workflows/ci.yml#L53 step: pnpm test",
+     "https://raw.githubusercontent.com/cloro-dev/geo-tracker/3a4e919ba0e4c76b5fe38d2b0ae655570783c4d1/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/geo_tracker_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/geo_tracker_test"
+   },
+   "regex": "check \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/cloro-dev/geo-tracker/3a4e919ba0e4c76b5fe38d2b0ae655570783c4d1/vitest.config.mts#L14",
+  "https://raw.githubusercontent.com/cloro-dev/geo-tracker/3a4e919ba0e4c76b5fe38d2b0ae655570783c4d1/vitest.config.mts#L14",
+  ""
+ ]
+}

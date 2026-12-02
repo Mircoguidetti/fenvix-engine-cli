@@ -1,0 +1,63 @@
+{
+ "workflow_file": "postgres-jobs-ci.yml",
+ "workflow_path": ".github/workflows/postgres-jobs-ci.yml",
+ "test_workflow_file": ".github/workflows/postgres-jobs-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ integration\\ \\(SKIP\\ LOCKED\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "Postgres integration (SKIP LOCKED)",
+   "postgres": "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/.github/workflows/postgres-jobs-ci.yml#L69 services.postgres.image postgres:15-alpine@sha256:fe0737ba566a2c5b2a28f34433c0a423261900ec17b9bf7ad115e1aae7e57f1b",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/.github/workflows/postgres-jobs-ci.yml#L116 step: pnpm vitest run tests/integration/job-backend-postgres-real.test.ts tests/integration/storage-manager-postgres-real.test.ts tests/integration/cron-lock-postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run tests/integration/job-backend-postgres-real.test.ts tests/integration/storage-manager-postgres-real.test.ts tests/integration/cron-lock-postgres-real.test.ts tests/integration/user-pools-survive-a-dropped-idle-connection.test.ts tests/integration/use-database-postgres-survives-a-dropped-connection.test.ts tests/integration/start-and-dev-create-the-postgres-job-table.test.ts tests/integration/ready-route-reports-the-job-database.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run tests/integration/job-backend-postgres-real.test.ts tests/integration/storage-manager-postgres-real.test.ts tests/integration/cron-lock-postgres` in .",
+   "step_env": {},
+   "env": {
+    "PG_USER": "postgres",
+    "PG_PASSWORD": "postgres",
+    "PG_DATABASE": "theokit_test"
+   },
+   "regex": "Postgres\\ integration\\ \\(SKIP\\ LOCKED\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/vitest.config.ts#L106",
+  "https://raw.githubusercontent.com/usetheokit/theokit/861624cc9771d4335d402ba2f6865f1bc008df24/vitest.config.ts#L106",
+  ""
+ ]
+}

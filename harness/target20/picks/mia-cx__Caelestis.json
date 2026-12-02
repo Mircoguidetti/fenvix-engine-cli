@@ -1,0 +1,59 @@
+{
+ "workflow_file": "dependabot-validation.yml",
+ "workflow_path": ".github/workflows/dependabot-validation.yml",
+ "test_workflow_file": ".github/workflows/portable-ci.yml",
+ "caller_job": "portable",
+ "test_job_names": [
+  "portable / runtime"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "runtime",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mia-cx/Caelestis/7eeba2bbd1b791cd6ce9d83d4eddb21adb3d7c47/.github/workflows/portable-ci.yml#L188 services.postgres.image postgres:17@sha256:67f41722b7a8cbdb868a44a4995c846eddfdc2973bccb291ce937dce88ad5675",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mia-cx/Caelestis/7eeba2bbd1b791cd6ce9d83d4eddb21adb3d7c47/.github/workflows/portable-ci.yml#L225 step: pnpm --filter @caelestis/backend --filter @caelestis/frontend --filter @caelestis/storage --filter @caelestis/wire-schema exec vitest run --maxWorkers=1 --testT"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @caelestis/backend --filter @caelestis/frontend --filter @caelestis/storage --filter @caelestis/wire-schema exec vitest run --maxWorkers=1 --testTimeout=30000 --hookTimeout=30000",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @caelestis/backend --filter @caelestis/frontend --filter @caelestis/storage --filter @caelestis/wire-schema exec vitest run --maxWorkers=1 --testT` in .",
+   "step_env": {},
+   "env": {
+    "CAELESTIS_TEST_POSTGRES_URL": "postgresql://postgres:portable-test@127.0.0.1:5432/caelestis",
+    "CAELESTIS_TEST_MARIADB_URL": "mariadb://root:portable-test@127.0.0.1:3306/caelestis",
+    "CAELESTIS_TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "CAELESTIS_TEST_FRONTEND_HANDLER": "${{ github.workspace }}/apps/frontend/build/handler.js",
+    "CAELESTIS_TARGET": "node",
+    "CAELESTIS_BUILD_ID": "${{ inputs.release_sha || github.sha }}"
+   },
+   "regex": "portable / runtime",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "portable-release.yml",
+   ".github/workflows/portable-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/mia-cx/Caelestis/7eeba2bbd1b791cd6ce9d83d4eddb21adb3d7c47/.github/workflows/portable-ci.yml#L225",
+  "",
+  ""
+ ]
+}

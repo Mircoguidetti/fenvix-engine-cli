@@ -1,0 +1,71 @@
+{
+ "workflow_file": "postgresql-releases.yml",
+ "workflow_path": ".github/workflows/postgresql-releases.yml",
+ "test_workflow_file": ".github/workflows/postgresql-releases.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.14, 9\\.6\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "[0-9]+.[0-9]+"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/half-orm/half-orm/66043198bb3f27e29b524e3e6ca3e1e93a5dc96f/.github/workflows/postgresql-releases.yml#L42 step: service postgresql start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/half-orm/half-orm/66043198bb3f27e29b524e3e6ca3e1e93a5dc96f/.github/workflows/postgresql-releases.yml#L53 step: uv pip install --system coveralls coverage flake8 pytest psycopg[binary]"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv pip install --system coveralls coverage flake8 pytest psycopg[binary]",
+   "library": null,
+   "app_test": "test target: `uv pip install --system coveralls coverage flake8 pytest psycopg[binary]` in .",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "COVERALLS_FLAG_NAME": "PostgreSQL ${{matrix.postgresql-version}}",
+    "COVERALLS_PARALLEL": "True"
+   },
+   "regex": "test \\(3\\.14, 9\\.6\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.14",
+     "postgresql-version": "9.6"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "python-package.yml",
+   ".github/workflows/python-package.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/half-orm/half-orm/66043198bb3f27e29b524e3e6ca3e1e93a5dc96f/.github/workflows/postgresql-releases.yml#L53",
+  "",
+  ""
+ ]
+}

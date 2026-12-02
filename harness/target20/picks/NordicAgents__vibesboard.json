@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci-test.yml",
+ "workflow_path": ".github/workflows/ci-test.yml",
+ "test_workflow_file": ".github/workflows/ci-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ and\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit and integration tests",
+   "postgres": "https://raw.githubusercontent.com/NordicAgents/vibesboard/274cbdceeb5bc94b8fe4595feef466510dba90f5/.github/workflows/ci-test.yml#L45 compose step: docker compose -f docker-compose.dev.yml up (postgres image in docker-compose.dev.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NordicAgents/vibesboard/274cbdceeb5bc94b8fe4595feef466510dba90f5/.github/workflows/ci-test.yml#L78 step: bun run test:coverage",
+     "https://raw.githubusercontent.com/NordicAgents/vibesboard/274cbdceeb5bc94b8fe4595feef466510dba90f5/package.json#L25 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test:coverage",
+   "library": null,
+   "app_test": "test target: `bun run test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://vibesboard_app:vibesboard_app@localhost:5432/vibesboard_dev",
+    "DATABASE_MIGRATE_URL": "postgres://vibesboard_migrate:vibesboard_migrate@localhost:5432/vibesboard_dev",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "vibesboard-files",
+    "S3_ACCESS_KEY_ID": "vibesboard",
+    "S3_SECRET_ACCESS_KEY": "vibesboard",
+    "S3_FORCE_PATH_STYLE": "true"
+   },
+   "regex": "Unit\\ and\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NordicAgents/vibesboard/274cbdceeb5bc94b8fe4595feef466510dba90f5/package.json#L25",
+  "https://raw.githubusercontent.com/NordicAgents/vibesboard/274cbdceeb5bc94b8fe4595feef466510dba90f5/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/aideui/starter/a6c51846c9cd68c345d60070cfbdcc3eeb241efd/.github/workflows/ci.yml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aideui/starter/a6c51846c9cd68c345d60070cfbdcc3eeb241efd/.github/workflows/ci.yml#L45 step: pnpm test",
+     "https://raw.githubusercontent.com/aideui/starter/a6c51846c9cd68c345d60070cfbdcc3eeb241efd/package.json#L30 test: NODE_ENV=test tsx --test --test-concurrency=1 tests/apps/*.test.ts tests/ask-ai/*.test.ts tests/auth/*.test.ts tests/db/*.test.ts tests/harness/*.test.ts tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/aideui/starter/a6c51846c9cd68c345d60070cfbdcc3eeb241efd/.github/workflows/ci.yml#L51 step `Demo HTTP workflows`: node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3167 > /tmp/forge-http.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://forge:forge_ci_password@127.0.0.1:5432/forge_semantic_test_ci",
+    "AUTH_MODE": "demo",
+    "AUTH_SECRET": "ci-auth-secret-0123456789abcdef0",
+    "SEMANTIC_ENABLED": "true",
+    "POSTGRES_PASSWORD": "forge_ci_password",
+    "SEMANTIC_HTTP_ORIGIN": "http://127.0.0.1:3167",
+    "SECURITY_TEST_ORIGIN": "http://127.0.0.1:3168"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/aideui/starter/a6c51846c9cd68c345d60070cfbdcc3eeb241efd/package.json#L30",
+  "",
+  ""
+ ]
+}

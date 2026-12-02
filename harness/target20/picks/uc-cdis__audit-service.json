@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/uc-cdis/audit-service/8e4381549c675de556ad8a0b039d75febeeee196/.github/workflows/ci.yaml#L11 services.postgres.image postgres:9.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uc-cdis/audit-service/8e4381549c675de556ad8a0b039d75febeeee196/.github/workflows/ci.yaml#L38 step: poetry run pytest tests/ -vv --cov=src --cov=migrations/versions --cov-report xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest tests/ -vv --cov=src --cov=migrations/versions --cov-report xml",
+   "library": null,
+   "app_test": "test target: `poetry run pytest tests/ -vv --cov=src --cov=migrations/versions --cov-report xml` in .",
+   "step_env": {},
+   "env": {
+    "COVERALLS_REPO_TOKEN": "${{ secrets.COVERALLS_TOKEN }}",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uc-cdis/audit-service/8e4381549c675de556ad8a0b039d75febeeee196/.github/workflows/ci.yaml#L38",
+  "https://raw.githubusercontent.com/uc-cdis/audit-service/8e4381549c675de556ad8a0b039d75febeeee196/pyproject.toml",
+  "config without -n"
+ ]
+}

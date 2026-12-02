@@ -1,0 +1,66 @@
+{
+ "workflow_file": "api-locked.yml",
+ "workflow_path": ".github/workflows/api-locked.yml",
+ "test_workflow_file": ".github/workflows/api-locked.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Locked\\ PostgreSQL\\ \\&\\ Redis\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Locked PostgreSQL & Redis Tests",
+   "postgres": "https://raw.githubusercontent.com/Anvilary/RoadForge/0f4188b807c84f9cfb4844daa14038ca22b84529/.github/workflows/api-locked.yml#L65 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Anvilary/RoadForge/0f4188b807c84f9cfb4844daa14038ca22b84529/.github/workflows/api-locked.yml#L149 step: uv run --no-sync python -m pytest -q --junitxml=pytest-report.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync python -m pytest -q --junitxml=pytest-report.xml",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync python -m pytest -q --junitxml=pytest-report.xml` in apps/backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://roadforge:roadforge@localhost:5432/roadforge_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://roadforge:roadforge@localhost:5432/roadforge_test",
+    "REAL_REDIS_TEST_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Locked\\ PostgreSQL\\ \\&\\ Redis\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Anvilary/RoadForge/0f4188b807c84f9cfb4844daa14038ca22b84529/.github/workflows/api-locked.yml#L149",
+  "https://raw.githubusercontent.com/Anvilary/RoadForge/0f4188b807c84f9cfb4844daa14038ca22b84529/apps/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

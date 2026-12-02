@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-api\\ \\(.+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-api",
+   "name": "test-api (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/StoryFunnels/storyOS/caf6f62828b1015b26880d09db80e667840b0583/.github/workflows/ci.yml#L51 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/StoryFunnels/storyOS/caf6f62828b1015b26880d09db80e667840b0583/.github/workflows/ci.yml#L254 step: pnpm --filter @storyos/api exec vitest run --shard=${{ matrix.shard }}/4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @storyos/api exec vitest run --shard=${{ matrix.shard }}/4",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @storyos/api exec vitest run --shard=${{ matrix.shard }}/4` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://storyos:storyos@localhost:5432/storyos_test",
+    "CI": "true"
+   },
+   "regex": "test\\-api\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/StoryFunnels/storyOS/caf6f62828b1015b26880d09db80e667840b0583/.github/workflows/ci.yml#L254",
+  "",
+  ""
+ ]
+}

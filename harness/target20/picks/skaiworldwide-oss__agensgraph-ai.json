@@ -1,0 +1,72 @@
+{
+ "workflow_file": "langchain.yaml",
+ "workflow_path": ".github/workflows/langchain.yaml",
+ "test_workflow_file": ".github/workflows/langchain.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "against\\ 2\\.14\\.1\\ \\(ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "against-a-release",
+   "name": "against ${{ matrix.release }} (${{ matrix.runner }})",
+   "postgres": "https://raw.githubusercontent.com/skaiworldwide-oss/agensgraph-ai/405482e2a60447a6c3ba235d7aae6335c8268bbf/.github/workflows/langchain.yaml#L136 step: docker run -d --name agensgraph -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/skaiworldwide-oss/agensgraph-ai/405482e2a60447a6c3ba235d7aae6335c8268bbf/.github/workflows/langchain.yaml#L160 step: uv run python -X dev -m pytest -q -rs tests/unit_tests tests/integration_tests tests/compat"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -X dev -m pytest -q -rs tests/unit_tests tests/integration_tests tests/compat",
+   "library": null,
+   "app_test": "test target: `uv run python -X dev -m pytest -q -rs tests/unit_tests tests/integration_tests tests/compat` in .",
+   "step_env": {
+    "AGENSGRAPH_TEST_DSN": "postgresql://${{ env.AG_USER }}:agens@127.0.0.1:5432/postgres",
+    "AGENSGRAPH_COMPAT_DSNS": "${{ matrix.release }}=postgresql://${{ env.AG_USER }}:agens@127.0.0.1:5432/postgres",
+    "AGENSGRAPH_COMPAT_DOCKER": "${{ matrix.release }}=agensgraph",
+    "REQUIRE_SERVER": "1",
+    "SKIP_LEDGER": "tests/skip_ledger.toml"
+   },
+   "env": {
+    "AG_USER": "${{ startsWith(matrix.release, '2.18') && 'agens' || 'postgres' }}",
+    "AGENSGRAPH_TEST_DSN": "postgresql://${{ env.AG_USER }}:agens@127.0.0.1:5432/postgres",
+    "AGENSGRAPH_COMPAT_DSNS": "${{ matrix.release }}=postgresql://${{ env.AG_USER }}:agens@127.0.0.1:5432/postgres",
+    "AGENSGRAPH_COMPAT_DOCKER": "${{ matrix.release }}=agensgraph",
+    "REQUIRE_SERVER": "1",
+    "SKIP_LEDGER": "tests/skip_ledger.toml"
+   },
+   "regex": "against\\ 2\\.14\\.1\\ \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "release": "2.14.1",
+     "runner": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/skaiworldwide-oss/agensgraph-ai/405482e2a60447a6c3ba235d7aae6335c8268bbf/.github/workflows/langchain.yaml#L160",
+  "https://raw.githubusercontent.com/skaiworldwide-oss/agensgraph-ai/405482e2a60447a6c3ba235d7aae6335c8268bbf/langchain/pyproject.toml",
+  "config without -n"
+ ]
+}

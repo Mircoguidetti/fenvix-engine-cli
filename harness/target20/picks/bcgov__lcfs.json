@@ -1,0 +1,98 @@
+{
+ "workflow_file": "pr-test.yaml",
+ "workflow_path": ".github/workflows/pr-test.yaml",
+ "test_workflow_file": ".github/workflows/pr-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(Shard\\ .+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests (Shard ${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/bcgov/lcfs/fe51256655b2a50fcddb25f71e624e61a30d0e32/.github/workflows/pr-test.yaml#L78 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bcgov/lcfs/fe51256655b2a50fcddb25f71e624e61a30d0e32/.github/workflows/pr-test.yaml#L362 step: poetry run pytest --splits ${{ strategy.job-total }} --group ${{ matrix.shard }} --store-durations --maxfail=1 --tb=short --disable-warnings --quiet --junitxml="
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest --splits ${{ strategy.job-total }} --group ${{ matrix.shard }} --store-durations --maxfail=1 --tb=short --disable-warnings --quiet --junitxml=pytest-results-shard-${{ matrix.shard }}.xml || [ $? -eq 5 ]",
+   "library": null,
+   "app_test": "test target: `poetry run pytest --splits ${{ strategy.job-total }} --group ${{ matrix.shard }} --store-durations --maxfail=1 --tb=short --disable-warnings --quiet --junitxml=` in .",
+   "step_env": {
+    "LCFS_DB_HOST": "localhost",
+    "LCFS_DB_PORT": "5432",
+    "LCFS_DB_USER": "lcfs",
+    "LCFS_DB_PASS": "development_only",
+    "LCFS_DB_BASE": "lcfs_shard_${{ matrix.shard }}",
+    "LCFS_REDIS_HOST": "localhost",
+    "LCFS_REDIS_PORT": "6379",
+    "LCFS_REDIS_PASSWORD": "development_only",
+    "APP_ENVIRONMENT": "dev",
+    "LCFS_CHES_CLIENT_ID": "mock_client_id",
+    "LCFS_CHES_CLIENT_SECRET": "mock_client_secret",
+    "LCFS_CHES_AUTH_URL": "http://mock_auth_url",
+    "LCFS_CHES_SENDER_EMAIL": "noreply@gov.bc.ca",
+    "LCFS_CHES_SENDER_NAME": "Mock Notification System",
+    "LCFS_CHES_EMAIL_URL": "http://mock_email_url"
+   },
+   "env": {
+    "LCFS_DB_HOST": "localhost",
+    "LCFS_DB_PORT": "5432",
+    "LCFS_DB_USER": "lcfs",
+    "LCFS_DB_PASS": "development_only",
+    "LCFS_DB_BASE": "lcfs_shard_${{ matrix.shard }}",
+    "LCFS_REDIS_HOST": "localhost",
+    "LCFS_REDIS_PORT": "6379",
+    "LCFS_REDIS_PASSWORD": "development_only",
+    "APP_ENVIRONMENT": "dev",
+    "LCFS_CHES_CLIENT_ID": "mock_client_id",
+    "LCFS_CHES_CLIENT_SECRET": "mock_client_secret",
+    "LCFS_CHES_AUTH_URL": "http://mock_auth_url",
+    "LCFS_CHES_SENDER_EMAIL": "noreply@gov.bc.ca",
+    "LCFS_CHES_SENDER_NAME": "Mock Notification System",
+    "LCFS_CHES_EMAIL_URL": "http://mock_email_url"
+   },
+   "regex": "Backend\\ Tests\\ \\(Shard\\ .+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "prod-ci.yaml",
+   ".github/workflows/prod-ci.yaml"
+  ],
+  [
+   "test-ci.yaml",
+   ".github/workflows/test-ci.yaml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/bcgov/lcfs/fe51256655b2a50fcddb25f71e624e61a30d0e32/.github/workflows/pr-test.yaml#L362",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/Tnsor-Labs/brokoli/90da271345f5ff6b935e0dbdd3084317ce4715e9/.github/workflows/ci.yml#L92 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tnsor-Labs/brokoli/90da271345f5ff6b935e0dbdd3084317ce4715e9/.github/workflows/ci.yml#L198 step: pip install --quiet pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install --quiet pytest",
+   "library": null,
+   "app_test": "test target: `pip install --quiet pytest` in .",
+   "step_env": {},
+   "env": {
+    "BROKOLI_TEST_SQLSERVER_URL": "sqlserver://sa:Brokoli%2112345@localhost:1433?database=master&encrypt=disable",
+    "BROKOLI_TEST_POSTGRES_URL": "postgres://brokoli:brokoli@localhost:5432/brokoli_test?sslmode=disable",
+    "BROKOLI_TEST_MYSQL_URL": "mysql://brokoli:br@k:li/pw#1@tcp(localhost:3306)/brokoli_test",
+    "BROKOLI_TEST_POSTGRES_EXECATTEMPT_URL": "postgres://brokoli:brokoli@localhost:5432/brokoli_test?sslmode=disable",
+    "BROKOLI_TEST_CLICKHOUSE_URL": "clickhouse://brokoli:brokoli@localhost:9000/brokoli_test",
+    "BROKOLI_TEST_MYSQL_HOST": "localhost",
+    "BROKOLI_TEST_MYSQL_PORT": "3306",
+    "BROKOLI_TEST_MYSQL_USER": "brokoli",
+    "BROKOLI_TEST_MYSQL_PASSWORD": "br@k:li/pw#1",
+    "BROKOLI_TEST_MYSQL_DB": "brokoli_test",
+    "BROKOLI_TEST_MYSQL_ROOT_URL": "mysql://root:rootpw@tcp(localhost:3306)/brokoli_test"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Tnsor-Labs/brokoli/90da271345f5ff6b935e0dbdd3084317ce4715e9/.github/workflows/ci.yml#L198",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "infrastructure-tests.yml",
+ "workflow_path": ".github/workflows/infrastructure-tests.yml",
+ "test_workflow_file": ".github/workflows/infrastructure-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-infrastructure"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-infrastructure",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FuzeOne/FuzeInfra/1ba54fd718e29bd37e1b8a4c5239ced0088878af/.github/workflows/infrastructure-tests.yml#L148 compose step: docker-compose -f docker-compose.FuzeInfra.yml -f docker-compose.ci.yml up (postgres image in docker-compose.FuzeInfra.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FuzeOne/FuzeInfra/1ba54fd718e29bd37e1b8a4c5239ced0088878af/.github/workflows/infrastructure-tests.yml step: pytest -v --junitxml=unit-test-results.xml    tests/test_custom_hostname_api.py    tests/test_ingress_wildcard_priority.py    tests/test_local_overlay_installab"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/FuzeOne/FuzeInfra/1ba54fd718e29bd37e1b8a4c5239ced0088878af/.github/workflows/infrastructure-tests.yml#L264 step `Test Neo4j`: timeout 120 bash -c 'until curl -f http://localhost:7474; do sleep 2; done'",
+   "cmd": "pytest -v --junitxml=unit-test-results.xml    tests/test_custom_hostname_api.py    tests/test_ingress_wildcard_priority.py    tests/test_local_overlay_installable.py    tests/test_chroma_helm_security.py    tests/test_fuzequality_provisioning.py    tests/test_a2a_surface.py    tests/test_litellm_ci_routing.py    tests/test_capability_delegation.py    tests/test_deployment_watchdog.py    tests/test_desktop_env_projection.py    tests/test_selfheal_metrics.py    tests/test_arc_selfheal_offvlan.py    tests/test_arc_selfheal_dns_reachability.py    tests/test_helm_chart_config_has_chart.py    tests/test_headlamp_readonly.py    tests/test_argo_alert.py    tests/test_workload_identity_rbac.py    tests/test_consumer_appproject_policy.py    tests/test_networkpolicy_edge.py    tests/test_prometheus_backup_retry.py    tests/test_loki_log_alerts.py    tests/test_prometheus_rule_quarantine.py    tests/test_alertmanager_storage.py    tests/test_argo_terminate_op_guard.py",
+   "library": null,
+   "app_test": "test target: `pytest -v --junitxml=unit-test-results.xml    tests/test_custom_hostname_api.py    tests/test_ingress_wildcard_priority.py    tests/test_local_overlay_installab` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-infrastructure",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/FuzeOne/FuzeInfra/1ba54fd718e29bd37e1b8a4c5239ced0088878af/.github/workflows/infrastructure-tests.yml",
+  "https://raw.githubusercontent.com/FuzeOne/FuzeInfra/1ba54fd718e29bd37e1b8a4c5239ced0088878af/pytest.ini",
+  "config without -n"
+ ]
+}

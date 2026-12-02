@@ -1,0 +1,30 @@
+{
+ "repo": "mikoagents/miko",
+ "jobs": [
+  {
+   "job_id": "browser-e2e",
+   "name": "browser-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env[\"CI\"] === \"true\" ? \"50%\" : 2",
+   "evidence": "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/playwright.config.ts",
+   "regex": "Release\\ checks / browser\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "hub-e2e",
+   "name": "hub-e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env[\"CI\"] === \"true\" ? \"50%\" : 2",
+   "evidence": "https://raw.githubusercontent.com/mikoagents/miko/5f6a358efaa24870000d544b0c3ea0c0ae960342/playwright.config.ts",
+   "regex": "Release\\ checks / hub\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

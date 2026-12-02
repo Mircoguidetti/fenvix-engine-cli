@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ quality\\ gates\\ \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-quality",
+   "name": "Python quality gates (${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/LEO-Pharma-GIT/flakegraph/d763432341738c0af47735319ab99d023c39ffe7/.github/workflows/ci.yml#L30 services.postgres.image postgres:17.9-bookworm@sha256:47f917f7409eacd22fc5dfb1dee634e1b55cf0c01d1a7eb701be2227a03e0641",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LEO-Pharma-GIT/flakegraph/d763432341738c0af47735319ab99d023c39ffe7/.github/workflows/ci.yml#L86 step: uv run pytest --cov=kg_processor --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=kg_processor --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=kg_processor --cov-report=term-missing` in .",
+   "step_env": {},
+   "env": {
+    "KG_TEST_POSTGRES_DSN": "postgresql://flakegraph:flakegraph@localhost:5432/flakegraph",
+    "OPTIONAL_APIS": "monitoring.coreos.com/v1/ServiceMonitor,monitoring.coreos.com/v1/PodMonitor,monitoring.coreos.com/v1/PrometheusRule,keda.sh/v1alpha1/ScaledObject,postgresql.cnpg.io/v1/Cluster,traefik.io/v1alpha1/Middleware,traefik.io/v1alpha1/IngressRoute"
+   },
+   "regex": "Python\\ quality\\ gates\\ \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LEO-Pharma-GIT/flakegraph/d763432341738c0af47735319ab99d023c39ffe7/.github/workflows/ci.yml#L86",
+  "https://raw.githubusercontent.com/LEO-Pharma-GIT/flakegraph/d763432341738c0af47735319ab99d023c39ffe7/pyproject.toml",
+  "config without -n"
+ ]
+}

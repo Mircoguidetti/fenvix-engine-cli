@@ -1,0 +1,72 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ PostgreSQL\\ Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Backend - PostgreSQL Integration",
+   "postgres": "https://raw.githubusercontent.com/pentascripts-organization/EcoByteMetrics/1ca247b21035b0f7ec5129a1f6542649da19fedb/.github/workflows/backend-ci.yml#L56 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pentascripts-organization/EcoByteMetrics/1ca247b21035b0f7ec5129a1f6542649da19fedb/.github/workflows/backend-ci.yml#L136 step: npm run test:worker:postgres",
+     "https://raw.githubusercontent.com/pentascripts-organization/EcoByteMetrics/1ca247b21035b0f7ec5129a1f6542649da19fedb/backend/package.json#L13 test:worker:postgres: tsx --test tests/integration/carbon.postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/pentascripts-organization/EcoByteMetrics/1ca247b21035b0f7ec5129a1f6542649da19fedb/.github/workflows/backend-ci.yml#L141 step `Start backend and verify health endpoint`: npm start > \"$RUNNER_TEMP/backend.log\" 2>&1 &",
+   "cmd": "npm run test:worker:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:worker:postgres` in backend",
+   "step_env": {},
+   "env": {
+    "PORT": "3000",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "ecobytemetrics",
+    "POSTGRES_PASSWORD": "ecobytemetrics_ci",
+    "POSTGRES_DATABASE": "ecobytemetrics_test",
+    "JWT_SECRET": "ci-only-secret-not-used-outside-tests-2026",
+    "JWT_EXPIRES_IN": "1h",
+    "API_METRIC": "http://127.0.0.1:9",
+    "API_CARBON": "http://127.0.0.1:9",
+    "AUTH_TEST_BASE_URL": "http://127.0.0.1:3000"
+   },
+   "regex": "Backend\\ \\-\\ PostgreSQL\\ Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/pentascripts-organization/EcoByteMetrics/1ca247b21035b0f7ec5129a1f6542649da19fedb/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

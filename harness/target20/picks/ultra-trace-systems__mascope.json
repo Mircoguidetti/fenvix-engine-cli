@@ -1,0 +1,77 @@
+{
+ "workflow_file": "tests.yaml",
+ "workflow_path": ".github/workflows/tests.yaml",
+ "test_workflow_file": ".github/workflows/tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "master",
+    "epic/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ultra-trace-systems/mascope/51995dd4e01de3ae0371b417df223335a08737b6/.github/workflows/tests.yaml#L747 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ultra-trace-systems/mascope/51995dd4e01de3ae0371b417df223335a08737b6/.github/workflows/tests.yaml#L810 step: uv run pytest server/backend/tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest server/backend/tests/ -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest server/backend/tests/ -v` in .",
+   "step_env": {
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "mascope_user",
+    "POSTGRES_TEST_PASSWORD": "test_postgres_password_for_testing_only"
+   },
+   "env": {
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_USER": "mascope_user",
+    "POSTGRES_TEST_PASSWORD": "test_postgres_password_for_testing_only"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "reproducibility.yaml",
+   ".github/workflows/reproducibility.yaml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/sdk-compat.yaml job contract: workflow file sdk-compat.yaml names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ultra-trace-systems/mascope/51995dd4e01de3ae0371b417df223335a08737b6/.github/workflows/tests.yaml#L810",
+  "",
+  ""
+ ]
+}

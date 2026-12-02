@@ -1,0 +1,56 @@
+{
+ "workflow_file": "build-and-test.yml",
+ "workflow_path": ".github/workflows/build-and-test.yml",
+ "test_workflow_file": ".github/workflows/build-and-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cfe-lab/Kive/a76e57bb29e19b62fb6afce29f4acf1a2c80fda3/.github/workflows/build-and-test.yml#L8 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cfe-lab/Kive/a76e57bb29e19b62fb6afce29f4acf1a2c80fda3/.github/workflows/build-and-test.yml#L79 step: coverage run -m pytest --flake8"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run -m pytest --flake8",
+   "library": null,
+   "app_test": "test target: `coverage run -m pytest --flake8` in .",
+   "step_env": {},
+   "env": {
+    "KIVE_DB_USER": "postgres",
+    "KIVE_DB_PASSWORD": "postgres",
+    "KIVE_DB_HOST": "localhost",
+    "KIVE_STATIC_ROOT": "/tmp/kive_test_static_root"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cfe-lab/Kive/a76e57bb29e19b62fb6afce29f4acf1a2c80fda3/.github/workflows/build-and-test.yml#L79",
+  "",
+  ""
+ ]
+}

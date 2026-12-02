@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": "Backend Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/radioso-ai/radioso/36097c550db34a31d2cd2bead6a65e8deb3ca404/.github/workflows/ci.yml#L370 services.postgres.image pgvector/pgvector:0.8.5-pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/radioso-ai/radioso/36097c550db34a31d2cd2bead6a65e8deb3ca404/.github/workflows/ci.yml#L432 step: pnpm run test:integration",
+     "https://raw.githubusercontent.com/radioso-ai/radioso/36097c550db34a31d2cd2bead6a65e8deb3ca404/backend/package.json#L74 test:integration: pnpm run build:routine-definition && pnpm run build:routine-document && pnpm run build:conversation-engine && pnpm run build:conversation-defaults && pnpm run b"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm run test:integration` in backend",
+   "step_env": {},
+   "env": {
+    "INTEGRATION_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/radioso_test",
+    "ABUSE_CONTROL_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "RADIOSO_INTEGRATION_DATABASE_NAME": "radioso_test"
+   },
+   "regex": "Backend\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/radioso-ai/radioso/36097c550db34a31d2cd2bead6a65e8deb3ca404/backend/package.json#L74",
+  "https://raw.githubusercontent.com/radioso-ai/radioso/36097c550db34a31d2cd2bead6a65e8deb3ca404/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

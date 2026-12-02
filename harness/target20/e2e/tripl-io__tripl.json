@@ -1,0 +1,18 @@
+{
+ "repo": "tripl-io/tripl",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright against the dev stack)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/tripl-io/tripl/071ef89c16aa18592f89b341b77978a1d97177c5/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(Playwright\\ against\\ the\\ dev\\ stack\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

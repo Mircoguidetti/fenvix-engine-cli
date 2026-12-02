@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-lineage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-lineage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Contentrain/studio/be82c2127c25e9feea0827a33417de0a6bd9bdc4/.github/workflows/ci.yml#L31 services.postgres.image mirror.gcr.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Contentrain/studio/be82c2127c25e9feea0827a33417de0a6bd9bdc4/.github/workflows/ci.yml#L68 step: pnpm test:contract && pnpm test:runtime",
+     "https://raw.githubusercontent.com/Contentrain/studio/be82c2127c25e9feea0827a33417de0a6bd9bdc4/package.json#L36 test:contract: vitest run --config vitest.contract.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:contract && pnpm test:runtime",
+   "library": null,
+   "app_test": "test target: `pnpm test:contract && pnpm test:runtime` in .",
+   "step_env": {
+    "CONTRACT_PG_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "NUXT_POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "CONTRACT_PG_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "RLS_DB_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "postgres\\-lineage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Contentrain/studio/be82c2127c25e9feea0827a33417de0a6bd9bdc4/vitest.contract.config.ts#L36",
+  "https://raw.githubusercontent.com/Contentrain/studio/be82c2127c25e9feea0827a33417de0a6bd9bdc4/vitest.contract.config.ts#L36",
+  ""
+ ]
+}

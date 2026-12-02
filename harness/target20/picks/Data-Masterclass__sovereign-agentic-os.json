@@ -1,0 +1,195 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-langgraph\\-pg",
+  "test\\-postgres",
+  "test\\-dagster\\-feed",
+  "test\\-dagster\\-identity",
+  "test\\-opa\\-bundle"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-langgraph-pg",
+   "name": "test-langgraph-pg",
+   "postgres": "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L313 services.postgres.image postgres:17@sha256:5c855ad7b85e68e48a62f34662853f38b57c1c1d80f3a927ab58034fd6d31c5e",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L57 step: node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=4 'tabs/**/*.pg.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=4 'tabs/**/*.pg.test.ts'",
+   "library": null,
+   "app_test": "test target: `node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=4 'tabs/**/*.pg.test.ts'` in os-ui",
+   "step_env": {
+    "AGENT_RUNS_TEST_DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/agent_runs",
+    "REQUIRE_PG_TESTS": "1"
+   },
+   "env": {
+    "AGENT_RUNS_TEST_DATABASE_URL": "postgres://postgres:ci@127.0.0.1:5432/agent_runs",
+    "REQUIRE_PG_TESTS": "1"
+   },
+   "regex": "test\\-langgraph\\-pg",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-postgres",
+   "name": "test-postgres",
+   "postgres": "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L313 services.postgres.image postgres:17@sha256:5c855ad7b85e68e48a62f34662853f38b57c1c1d80f3a927ab58034fd6d31c5e",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L57 step: node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=2 core/testing/postgres/*.it.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=2 core/testing/postgres/*.it.ts",
+   "library": null,
+   "app_test": "test target: `node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-concurrency=2 core/testing/postgres/*.it.ts` in os-ui",
+   "step_env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-dagster-feed",
+   "name": "test-dagster-feed",
+   "postgres": "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L313 services.postgres.image postgres:17@sha256:5c855ad7b85e68e48a62f34662853f38b57c1c1d80f3a927ab58034fd6d31c5e",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L57 step: node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-timeout=900000 ../tests/dagster/repo-status.int.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-timeout=900000 ../tests/dagster/repo-status.int.test.ts",
+   "library": null,
+   "app_test": "test target: `node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test --test-timeout=900000 ../tests/dagster/repo-status.int.test.ts` in os-ui",
+   "step_env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres",
+    "WP16_DAGSTER_IMAGE": "sovereign-os/dagster:ci",
+    "WP16_WORK_PARENT": "${{ runner.temp }}",
+    "WP16_KEEP": "1"
+   },
+   "env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres",
+    "WP16_DAGSTER_IMAGE": "sovereign-os/dagster:ci",
+    "WP16_WORK_PARENT": "${{ runner.temp }}",
+    "WP16_KEEP": "1"
+   },
+   "regex": "test\\-dagster\\-feed",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-dagster-identity",
+   "name": "test-dagster-identity",
+   "postgres": "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L313 services.postgres.image postgres:17@sha256:5c855ad7b85e68e48a62f34662853f38b57c1c1d80f3a927ab58034fd6d31c5e",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L1236 step: node --import ./scripts/test-setup.mjs --test --test-timeout=60000 ../tests/dagster/stop-server.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --import ./scripts/test-setup.mjs --test --test-timeout=60000 ../tests/dagster/stop-server.test.ts",
+   "library": null,
+   "app_test": "test target: `node --import ./scripts/test-setup.mjs --test --test-timeout=60000 ../tests/dagster/stop-server.test.ts` in os-ui",
+   "step_env": {},
+   "env": {
+    "LH_WORK_PARENT": "${{ runner.temp }}",
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres"
+   },
+   "regex": "test\\-dagster\\-identity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-opa-bundle",
+   "name": "test-opa-bundle",
+   "postgres": "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L313 services.postgres.image postgres:17@sha256:5c855ad7b85e68e48a62f34662853f38b57c1c1d80f3a927ab58034fd6d31c5e",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L57 step: node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test ../tests/opa/$t.int.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test ../tests/opa/$t.int.test.ts",
+   "library": null,
+   "app_test": "test target: `node --experimental-test-module-mocks --import ./scripts/test-setup.mjs --test ../tests/opa/$t.int.test.ts` in os-ui",
+   "step_env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres",
+    "OPA_IT_DIR": "${{ runner.temp }}"
+   },
+   "env": {
+    "OS_PG_TEST_URL": "postgres://postgres:ci-only-throwaway@127.0.0.1:5432/postgres",
+    "OPA_IT_DIR": "${{ runner.temp }}"
+   },
+   "regex": "test\\-opa\\-bundle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Data-Masterclass/sovereign-agentic-os/d3aa698844df7aa5606e619a2cbbdfe045770fe0/.github/workflows/ci.yml#L57",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "back-ci.yml",
+ "workflow_path": ".github/workflows/back-ci.yml",
+ "test_workflow_file": ".github/workflows/back-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "back\\-ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "back-ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gip-inclusion/dora/b084037517422177d31e5a1e3044255d0f690683/.github/workflows/back-ci.yml#L45 services.postgres.image postgis/postgis:16-3.4-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gip-inclusion/dora/b084037517422177d31e5a1e3044255d0f690683/.github/workflows/back-ci.yml#L107 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in back",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.test",
+    "DJANGO_SECRET_KEY": "foo",
+    "DATABASE_URL": "postgresql://postgres@localhost:5432/dora",
+    "REDIS_URL": "redis://localhost:6379",
+    "AWS_S3_ENDPOINT_URL": "http://localhost:9000",
+    "AWS_ACCESS_KEY_ID": "s3-access-key",
+    "AWS_SECRET_ACCESS_KEY": "s3-secret-key",
+    "REQUIREMENTS_PATH": "requirements/test.txt",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_HOST": "localhost"
+   },
+   "regex": "back\\-ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/gip-inclusion/dora/b084037517422177d31e5a1e3044255d0f690683/.github/workflows/back-ci.yml#L107",
+  "https://raw.githubusercontent.com/gip-inclusion/dora/b084037517422177d31e5a1e3044255d0f690683/back/pyproject.toml",
+  "config without -n"
+ ]
+}

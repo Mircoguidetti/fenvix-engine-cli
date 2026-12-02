@@ -1,0 +1,62 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.11\\ \\-\\ SQLAlchemy\\ 2\\.0"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Python ${{ matrix.python-version }} - SQLAlchemy ${{ matrix.sqlalchemy-version }}",
+   "postgres": "https://raw.githubusercontent.com/PnX-SI/Utils-Flask-SQLAlchemy/bdc1ea7ce0ed26461d73d0da34321d28c6cd25d6/.github/workflows/pytest.yml#L19 services.postgres.image postgis/postgis:15-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PnX-SI/Utils-Flask-SQLAlchemy/bdc1ea7ce0ed26461d73d0da34321d28c6cd25d6/.github/workflows/pytest.yml#L62 step: pytest -v --cov --cov-report xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v --cov --cov-report xml",
+   "library": null,
+   "app_test": "test target: `pytest -v --cov --cov-report xml` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Python\\ 3\\.11\\ \\-\\ SQLAlchemy\\ 2\\.0",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "sqlalchemy-version": "2.0"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PnX-SI/Utils-Flask-SQLAlchemy/bdc1ea7ce0ed26461d73d0da34321d28c6cd25d6/.github/workflows/pytest.yml#L62",
+  "https://raw.githubusercontent.com/PnX-SI/Utils-Flask-SQLAlchemy/bdc1ea7ce0ed26461d73d0da34321d28c6cd25d6/pyproject.toml",
+  "config without -n"
+ ]
+}

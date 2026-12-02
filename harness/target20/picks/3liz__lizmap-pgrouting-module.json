@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "sql \\(13\\-3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sql",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/3liz/lizmap-pgrouting-module/593a767a3f94ca42fd264b51b764ecea624e7908/.github/workflows/ci.yml#L29 services.postgres.image 3liz/postgis:${{ matrix.pg_version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/3liz/lizmap-pgrouting-module/593a767a3f94ca42fd264b51b764ecea624e7908/.github/workflows/ci.yml#L59 step: pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v",
+   "library": null,
+   "app_test": "test target: `pytest -v` in tests/sql",
+   "step_env": {},
+   "env": {
+    "POSTGRES_DB": "lizmap",
+    "POSTGRES_USER": "lizmap",
+    "POSTGRES_PASSWORD": "lizmap1234!",
+    "POSTGRES_HOST": "localhost"
+   },
+   "regex": "sql \\(13\\-3\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "pg_version": "13-3"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/3liz/lizmap-pgrouting-module/593a767a3f94ca42fd264b51b764ecea624e7908/.github/workflows/ci.yml#L59",
+  "",
+  ""
+ ]
+}

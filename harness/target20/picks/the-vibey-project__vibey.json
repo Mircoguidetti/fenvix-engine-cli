@@ -1,0 +1,125 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "gates",
+  "No\\-loss\\ property\\ suite\\ \\(10,000\\ examples\\)",
+  "PostgreSQL\\ .+?\\ compatibility"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gates",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml#L327 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml#L394 step: uv run pytest -q -p no:cacheprovider --cov=vibey --cov-branch --cov-report="
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -p no:cacheprovider --cov=vibey --cov-branch --cov-report=",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -p no:cacheprovider --cov=vibey --cov-branch --cov-report=` in .",
+   "step_env": {},
+   "env": {
+    "VIBEY_TEST_DATABASE_URL": "postgresql://vibey:vibey@localhost:5432/vibey_test",
+    "VIBEY_TEST_RABBITMQ_URL": "http://localhost:15672",
+    "VIBEY_TEST_RABBITMQ_USER": "vibey",
+    "VIBEY_TEST_RABBITMQ_PASSWORD": "vibey"
+   },
+   "regex": "gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "noloss",
+   "name": "No-loss property suite (10,000 examples)",
+   "postgres": "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml#L327 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml#L478 step: uv run pytest -m noloss --hypothesis-profile=noloss --hypothesis-show-statistics -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m noloss --hypothesis-profile=noloss --hypothesis-show-statistics -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m noloss --hypothesis-profile=noloss --hypothesis-show-statistics -p no:cacheprovider` in .",
+   "step_env": {},
+   "env": {
+    "VIBEY_TEST_DATABASE_URL": "postgresql://vibey:vibey@localhost:5432/vibey_test"
+   },
+   "regex": "No\\-loss\\ property\\ suite\\ \\(10,000\\ examples\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-compatibility",
+   "name": "PostgreSQL ${{ matrix.postgres }} compatibility",
+   "postgres": "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml#L510 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/.github/workflows/ci.yml step: uv run pytest -q -p no:cacheprovider tests/infrastructure/db tests/infrastructure/test_cluster_preflight.py tests/cli/test_main_integration.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/infrastructure/db tests/infrastructure/test_cluster_preflight.py tests/cli/test_main_integration.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -p no:cacheprovider tests/infrastructure/db tests/infrastructure/test_cluster_preflight.py tests/cli/test_main_integration.py` in .",
+   "step_env": {},
+   "env": {
+    "VIBEY_TEST_DATABASE_URL": "postgresql://vibey:vibey@localhost:5432/vibey_test"
+   },
+   "regex": "PostgreSQL\\ .+?\\ compatibility",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/pyproject.toml#L341",
+  "https://raw.githubusercontent.com/the-vibey-project/vibey/9864f698cb6835dea8227e8b359a9f5cb66b24d3/pyproject.toml#L341",
+  ""
+ ]
+}

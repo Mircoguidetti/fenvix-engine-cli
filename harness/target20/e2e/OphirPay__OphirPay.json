@@ -1,0 +1,18 @@
+{
+ "repo": "OphirPay/OphirPay",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "smoke-tests",
+   "name": "Playwright Smoke Tests (Staging)",
+   "file": ".github/workflows/staging-smoke.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: OFFLINE ? 1 : process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/OphirPay/OphirPay/0168d67670327faeabb570fa66fb4890a6ce48dd/playwright.config.ts",
+   "regex": "Playwright\\ Smoke\\ Tests\\ \\(Staging\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test",
+  "Stress\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/.github/workflows/ci.yml#L66 services.postgres.image postgres:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/.github/workflows/ci.yml#L120 step: yarn test",
+     "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/package.json#L41 test: nx run-many --target=test --parallel=false --runInBand --detectOpenHandles --all --coverage=true --coverageReporters=lcov --watch=false --browsers=ChromeHeadles",
+     "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/apps/api/project.json#L45 nx api:test executor"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "stress-test",
+   "name": "Stress Test",
+   "postgres": "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/.github/workflows/ci.yml#L66 services.postgres.image postgres:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/.github/workflows/ci.yml#L182 step: yarn test:stress",
+     "https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/package.json#L60 test:stress: jest --config=libs/pg-pubsub/jest.config.ts --testPathIgnorePatterns='integration' --testMatch='**/*.stress.spec.ts' --runInBand --detectOpenHandles"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:stress",
+   "library": null,
+   "app_test": "test target: `yarn test:stress` in .",
+   "step_env": {
+    "STRESS_MESSAGE_COUNT": "500",
+    "STRESS_BATCH_SIZE": "50",
+    "STRESS_TIMEOUT_MS": "120000"
+   },
+   "env": {
+    "STRESS_MESSAGE_COUNT": "500",
+    "STRESS_BATCH_SIZE": "50",
+    "STRESS_TIMEOUT_MS": "120000"
+   },
+   "regex": "Stress\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/cisstech/nestkit/1c91e2cd1f20dfb4df6f362ecb6cabb6423117d4/apps/api/project.json#L45",
+  "",
+  ""
+ ]
+}

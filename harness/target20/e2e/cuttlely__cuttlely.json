@@ -1,0 +1,18 @@
+{
+ "repo": "cuttlely/cuttlely",
+ "jobs": [
+  {
+   "job_id": "cypress",
+   "name": "cypress",
+   "file": ".github/workflows/main.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/.github/workflows/main.yml",
+   "regex": "cypress( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

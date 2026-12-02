@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "server",
+   "postgres": "https://raw.githubusercontent.com/RoboticsClubatUCF/Robotics-Club-Website/94e66a9e0380e733369758be0e687836c22c3567/.github/workflows/ci.yml#L109 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RoboticsClubatUCF/Robotics-Club-Website/94e66a9e0380e733369758be0e687836c22c3567/.github/workflows/ci.yml#L209 step: npx vitest run src/routes/member/dues.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/routes/member/dues.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/routes/member/dues.test.ts` in server",
+   "step_env": {
+    "STRIPE_SECRET_KEY": "sk_test_00000000000000000000000000",
+    "STRIPE_WEBHOOK_SECRET": "whsec_0000000000000000000000000000000000"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://rccf:rccf@localhost:5432/rccf?schema=public",
+    "CORS_ORIGINS": "http://localhost:5173",
+    "TRUST_PROXY": "false",
+    "STRIPE_SECRET_KEY": "sk_test_00000000000000000000000000",
+    "STRIPE_WEBHOOK_SECRET": "whsec_0000000000000000000000000000000000"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/RoboticsClubatUCF/Robotics-Club-Website/94e66a9e0380e733369758be0e687836c22c3567/server/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/RoboticsClubatUCF/Robotics-Club-Website/94e66a9e0380e733369758be0e687836c22c3567/server/vitest.config.ts#L13",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "cohory/cohory",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright on Compose (${{ matrix.part }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/cohory/cohory/f054381dd5a7a628667b1a2595698fb5b32fe9bd/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ on\\ Compose\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}

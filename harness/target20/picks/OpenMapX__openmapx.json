@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(database,\\ .+?,\\ .+?/.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "test (database, ${{ matrix.group }}, ${{ matrix.part }}/${{ matrix.total }})",
+   "postgres": "https://raw.githubusercontent.com/OpenMapX/openmapx/2c8d19eb76c2cf38d8b5a851d116f6c6a683f84d/.github/workflows/ci.yml#L418 services.postgis.image ghcr.io/baosystems/postgis:18-3.6@sha256:dd7515b7d8b8b8bac3516a9c3e12584df5890b0864c29295c1b934ecd1db81a7",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenMapX/openmapx/2c8d19eb76c2cf38d8b5a851d116f6c6a683f84d/.github/workflows/ci.yml#L484 step: OPENMAPX_RUN_SECRET_MOUNT_TESTS=1 OPENMAPX_SECRET_MOUNT_TEST_IMAGE=\"$image\" pnpm exec vitest run --project node packages/cli/__tests__/transitous-api-keys-mount"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "OPENMAPX_RUN_SECRET_MOUNT_TESTS=1 OPENMAPX_SECRET_MOUNT_TEST_IMAGE=\"$image\" pnpm exec vitest run --project node packages/cli/__tests__/transitous-api-keys-mount.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `OPENMAPX_RUN_SECRET_MOUNT_TESTS=1 OPENMAPX_SECRET_MOUNT_TEST_IMAGE=\"$image\" pnpm exec vitest run --project node packages/cli/__tests__/transitous-api-keys-mount` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/openmapx_test",
+    "OPENMAPX_RUN_DATABASE_TESTS": "1",
+    "OPENMAPX_RUN_RESTORE_DATABASE_TESTS": "1",
+    "TEST_DB_GROUP": "${{ matrix.group }}",
+    "TEST_DB_PART": "${{ matrix.part }}",
+    "TEST_DB_TOTAL": "${{ matrix.total }}",
+    "OPENMAPX_TEST_SHARD_RECEIPT": "${{ runner.temp }}/database-${{ matrix.group }}-${{ matrix.part }}.json",
+    "OPENMAPX_RUN_CRASH_POINT_TESTS": "${{ matrix.group == 'crash-points' && '1' || '0' }}",
+    "OPENMAPX_RUN_CRASH_DISK_TESTS": "${{ matrix.group == 'crash-points' && '1' || '0' }}"
+   },
+   "regex": "test\\ \\(database,\\ .+?,\\ .+?/.+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OpenMapX/openmapx/2c8d19eb76c2cf38d8b5a851d116f6c6a683f84d/.github/workflows/ci.yml#L484",
+  "https://raw.githubusercontent.com/OpenMapX/openmapx/2c8d19eb76c2cf38d8b5a851d116f6c6a683f84d/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

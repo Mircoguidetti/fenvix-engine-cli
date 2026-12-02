@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ 3\\.8\\ /\\ Django\\ 4\\.2"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/botify-labs/django-readonly-field/b4c62da8f511e4e0d448185410ce3a6c6c560b83/.github/workflows/ci.yml#L51 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/botify-labs/django-readonly-field/b4c62da8f511e4e0d448185410ce3a6c6c560b83/.github/workflows/ci.yml#L77 step: pipx install tox",
+     "https://raw.githubusercontent.com/botify-labs/django-readonly-field/b4c62da8f511e4e0d448185410ce3a6c6c560b83/tox.ini#L26 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pipx install tox",
+   "library": null,
+   "app_test": "test target: `pipx install tox` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/test",
+    "COVERAGE_FILE": ".coverage.${{ matrix.tox_env }}"
+   },
+   "regex": "Python\\ 3\\.8\\ /\\ Django\\ 4\\.2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "Python 3.8 / Django 4.2",
+     "python_version": "3.8",
+     "tox_env": "py38-django42"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/botify-labs/django-readonly-field/b4c62da8f511e4e0d448185410ce3a6c6c560b83/tox.ini#L26",
+  "https://raw.githubusercontent.com/botify-labs/django-readonly-field/b4c62da8f511e4e0d448185410ce3a6c6c560b83/pyproject.toml",
+  "config without -n"
+ ]
+}

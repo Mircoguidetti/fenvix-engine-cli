@@ -1,0 +1,97 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ migrations\\ \\(empty\\)",
+  "Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-migrations",
+   "name": "Database migrations (${{ matrix.scenario }})",
+   "postgres": "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/.github/workflows/test.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/.github/workflows/test.yml#L53 step: node --test tests/integration/migrations.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/integration/migrations.test.js",
+   "library": null,
+   "app_test": "test target: `node --test tests/integration/migrations.test.js` in .",
+   "step_env": {
+    "MIGRATION_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/sendam_migration_test",
+    "MIGRATION_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "Database\\ migrations\\ \\(empty\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "scenario": "empty"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/.github/workflows/test.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/.github/workflows/test.yml#L106 step: npm test",
+     "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/package.json#L35 test: npm run test --workspace=apps/api",
+     "https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/apps/api/package.json#L18 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/sendam_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:password@localhost:5432/sendam_test"
+   },
+   "regex": "Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/EF-CHAIN/SendAm/3566b8443ca97544db3dee3c9d187ab4def974cb/.github/workflows/test.yml#L53",
+  "",
+  ""
+ ]
+}

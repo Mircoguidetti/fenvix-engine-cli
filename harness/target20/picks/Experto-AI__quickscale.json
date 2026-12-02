@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Fail\\ Fast\\ Backups\\ PG18\\ Contract",
+  "Run\\ Tests\\ \\(Unit\\ \\+\\ Integration\\) \\(3\\.14\\.9\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backups-validation",
+   "name": "Fail Fast Backups PG18 Contract",
+   "postgres": "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/.github/workflows/ci.yml#L72 services.postgres.image postgres:18.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/.github/workflows/ci.yml#L108 step: PYTHONPATH=\"quickscale_modules/backups:quickscale_modules/backups/src\"    poetry run pytest quickscale_modules/backups/tests -q --no-cov      -p pytest_django -"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "PYTHONPATH=\"quickscale_modules/backups:quickscale_modules/backups/src\"    poetry run pytest quickscale_modules/backups/tests -q --no-cov      -p pytest_django --ds=tests.settings",
+   "library": null,
+   "app_test": "test target: `PYTHONPATH=\"quickscale_modules/backups:quickscale_modules/backups/src\"    poetry run pytest quickscale_modules/backups/tests -q --no-cov      -p pytest_django -` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Fail\\ Fast\\ Backups\\ PG18\\ Contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test",
+   "name": "Run Tests (Unit + Integration)",
+   "postgres": "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/.github/workflows/ci.yml#L72 services.postgres.image postgres:18.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/.github/workflows/ci.yml#L798 step: make test-integration-worker-pool",
+     "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/Makefile#L795 make test-integration-worker-pool"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-integration-worker-pool",
+   "library": null,
+   "app_test": "test target: `make test-integration-worker-pool` in .",
+   "step_env": {},
+   "env": {
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "Run\\ Tests\\ \\(Unit\\ \\+\\ Integration\\) \\(3\\.14\\.9\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.14.9"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/.github/workflows/ci.yml#L108",
+  "https://raw.githubusercontent.com/Experto-AI/quickscale/e6e821533e6b43b2b7f3f39403d27c0fe31d2ee5/pyproject.toml",
+  "config without -n"
+ ]
+}

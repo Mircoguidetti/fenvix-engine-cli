@@ -1,0 +1,18 @@
+{
+ "repo": "fastly/fastly-log-analytics",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright (${{ matrix.browser }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/fastly/fastly-log-analytics/f6667ceb4664096ed5e4c04872bac7a915bbbece/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

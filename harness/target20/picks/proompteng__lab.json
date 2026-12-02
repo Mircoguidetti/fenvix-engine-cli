@@ -1,0 +1,64 @@
+{
+ "workflow_file": "pull-request.yml",
+ "workflow_path": ".github/workflows/pull-request.yml",
+ "test_workflow_file": ".github/workflows/jangar-ci.yml",
+ "caller_job": "jangar",
+ "test_job_names": [
+  "Jangar\\ CI / atlas\\-search\\-integration"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "atlas-search-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/proompteng/lab/e397da143e0768019432d03a198dbfd5bf46eaf3/.github/workflows/jangar-ci.yml#L29 services.postgres.image mirror.gcr.io/pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/proompteng/lab/e397da143e0768019432d03a198dbfd5bf46eaf3/.github/workflows/jangar-ci.yml step: bunx vitest run --config vitest.config.ts src/server/__tests__/atlas-code-search.integration.test.ts src/server/__tests__/kysely-migrations.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bunx vitest run --config vitest.config.ts src/server/__tests__/atlas-code-search.integration.test.ts src/server/__tests__/kysely-migrations.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `bunx vitest run --config vitest.config.ts src/server/__tests__/atlas-code-search.integration.test.ts src/server/__tests__/kysely-migrations.integration.test.ts` in services/jangar",
+   "step_env": {},
+   "env": {
+    "ATLAS_INTEGRATION_DATABASE_URL": "postgresql://atlas:atlas@127.0.0.1:5432/atlas_test?sslmode=disable",
+    "ATLAS_REQUIRE_INTEGRATION_TESTS": "1"
+   },
+   "regex": "Jangar\\ CI / atlas\\-search\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pull-request.yml",
+   ".github/workflows/torghut-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/proompteng/lab/e397da143e0768019432d03a198dbfd5bf46eaf3/.github/workflows/jangar-ci.yml",
+  "https://raw.githubusercontent.com/proompteng/lab/e397da143e0768019432d03a198dbfd5bf46eaf3/services/jangar/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

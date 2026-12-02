@@ -1,0 +1,63 @@
+{
+ "workflow_file": "pull_request.yml",
+ "workflow_path": ".github/workflows/pull_request.yml",
+ "test_workflow_file": ".github/workflows/pull_request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/utfpr/hcf-api/13030b8d909316106e7a58b57ffa35c685d97f6d/.github/workflows/pull_request.yml#L55 services.postgres.image postgis/postgis:18-3.6",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/utfpr/hcf-api/13030b8d909316106e7a58b57ffa35c685d97f6d/.github/workflows/pull_request.yml#L81 step: yarn test:integration",
+     "https://raw.githubusercontent.com/utfpr/hcf-api/13030b8d909316106e7a58b57ffa35c685d97f6d/package.json#L25 test:integration: vitest --run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:integration",
+   "library": null,
+   "app_test": "test target: `yarn test:integration` in .",
+   "step_env": {},
+   "env": {
+    "PG_HOST": "localhost",
+    "PG_PORT": "5432",
+    "PG_DATABASE": "herbario_test",
+    "PG_USERNAME": "postgres",
+    "PG_PASSWORD": "secret",
+    "JWT_SECRET": "test-jwt-secret-for-auth-sessions",
+    "CORS_ORIGINS": "http://localhost:5173",
+    "PGPASSWORD": "${{ env.PG_PASSWORD }}"
+   },
+   "regex": "integration\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/utfpr/hcf-api/13030b8d909316106e7a58b57ffa35c685d97f6d/package.json#L25",
+  "https://raw.githubusercontent.com/utfpr/hcf-api/13030b8d909316106e7a58b57ffa35c685d97f6d/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

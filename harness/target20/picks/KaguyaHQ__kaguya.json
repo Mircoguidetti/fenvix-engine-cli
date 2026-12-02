@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/format.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / format"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "format",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KaguyaHQ/kaguya/2a08317fe075e4cc3cb9c17c8eb979e10461f13a/.github/workflows/format.yml#L19 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KaguyaHQ/kaguya/2a08317fe075e4cc3cb9c17c8eb979e10461f13a/.github/workflows/format.yml#L71 step: node --test test/js/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/js/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test test/js/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "MIX_ENV": "test"
+   },
+   "regex": "checks / format",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/KaguyaHQ/kaguya/2a08317fe075e4cc3cb9c17c8eb979e10461f13a/.github/workflows/format.yml#L71",
+  "",
+  ""
+ ]
+}

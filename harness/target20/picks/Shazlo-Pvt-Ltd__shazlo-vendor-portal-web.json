@@ -1,0 +1,64 @@
+{
+ "workflow_file": "services-ci.yml",
+ "workflow_path": ".github/workflows/services-ci.yml",
+ "test_workflow_file": ".github/workflows/services-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(identity\\-api\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Shazlo-Pvt-Ltd/shazlo-vendor-portal-web/a3f6f9709335e5b4c934a56171c7f5cf892224b0/.github/workflows/services-ci.yml#L31 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Shazlo-Pvt-Ltd/shazlo-vendor-portal-web/a3f6f9709335e5b4c934a56171c7f5cf892224b0/.github/workflows/services-ci.yml step: pytest --junitxml=reports/pytest.xml    --cov=\"$package\" --cov-branch --cov-fail-under=\"$floor\"    --cov-report=term:skip-covered --cov-report=xml:reports/cover"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --junitxml=reports/pytest.xml    --cov=\"$package\" --cov-branch --cov-fail-under=\"$floor\"    --cov-report=term:skip-covered --cov-report=xml:reports/coverage.xml",
+   "library": null,
+   "app_test": "test target: `pytest --junitxml=reports/pytest.xml    --cov=\"$package\" --cov-branch --cov-fail-under=\"$floor\"    --cov-report=term:skip-covered --cov-report=xml:reports/cover` in ${{ startsWith(matrix.service, 'py-') && format('packages/{0}', matrix.service) || format('services/{0}', matrix.service) }}",
+   "step_env": {
+    "SERVICE": "${{ matrix.service }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://shazlo:shazlo@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "SERVICE": "${{ matrix.service }}"
+   },
+   "regex": "test \\(identity\\-api\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "service": "identity-api"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Shazlo-Pvt-Ltd/shazlo-vendor-portal-web/a3f6f9709335e5b4c934a56171c7f5cf892224b0/.github/workflows/services-ci.yml",
+  "",
+  ""
+ ]
+}

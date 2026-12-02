@@ -1,0 +1,30 @@
+{
+ "repo": "washu-tag/scout",
+ "jobs": [
+  {
+   "job_id": "deploy-and-test-e2e",
+   "name": "deploy-and-test-e2e",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-24.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/washu-tag/scout/b4455445cde9c4769c1269d1e11b8f2548e3f0df/.github/workflows/ci.yaml",
+   "regex": "deploy\\-and\\-test\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "smoke-test",
+   "name": "smoke-test-${{ matrix.side }}",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/washu-tag/scout/b4455445cde9c4769c1269d1e11b8f2548e3f0df/.github/workflows/ci.yaml",
+   "regex": "smoke\\-test\\-.*?( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

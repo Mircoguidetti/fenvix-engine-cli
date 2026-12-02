@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ tests\\ \\(shard\\ .+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-test",
+   "name": "Server tests (shard ${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/mx-space/byline/edec6af812b4d1e0572e487c7d8be4079e1df77f/.github/workflows/ci.yml#L67 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mx-space/byline/edec6af812b4d1e0572e487c7d8be4079e1df77f/.github/workflows/ci.yml#L91 step: pnpm -C apps/server exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm -C apps/server exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}",
+   "library": null,
+   "app_test": "test target: `pnpm -C apps/server exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}` in .",
+   "step_env": {
+    "NODE_ENV": "development",
+    "CI": "True",
+    "REDIS_BINARY_PATH": "/usr/bin/redis-server",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "SNOWFLAKE_WORKER_ID": "1",
+    "PG_VERIFY_URL": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_URL": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_CONNECTION_STRING": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_HOST": "127.0.0.1",
+    "PG_PORT": "5432",
+    "PG_USER": "mx",
+    "PG_PASSWORD": "mx",
+    "PG_DATABASE": "byline_test"
+   },
+   "env": {
+    "REDISMS_DISABLE_POSTINSTALL": "1",
+    "NODE_ENV": "development",
+    "CI": "True",
+    "REDIS_BINARY_PATH": "/usr/bin/redis-server",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "SNOWFLAKE_WORKER_ID": "1",
+    "PG_VERIFY_URL": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_URL": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_CONNECTION_STRING": "postgres://mx:mx@127.0.0.1:5432/byline_test",
+    "PG_HOST": "127.0.0.1",
+    "PG_PORT": "5432",
+    "PG_USER": "mx",
+    "PG_PASSWORD": "mx",
+    "PG_DATABASE": "byline_test"
+   },
+   "regex": "Server\\ tests\\ \\(shard\\ .+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/mx-space/byline/edec6af812b4d1e0572e487c7d8be4079e1df77f/.github/workflows/ci.yml#L91",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration",
+  "external\\-adapters\\-windows"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L78 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L111 step: node --test tools/probe_mcp.test.mjs tools/operation_receipt.test.mjs tools/consume_operation_receipt.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L149 step `Start control and execution planes`: > output/runner-ci.log 2>&1 &",
+   "cmd": "node --test tools/probe_mcp.test.mjs tools/operation_receipt.test.mjs tools/consume_operation_receipt.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tools/probe_mcp.test.mjs tools/operation_receipt.test.mjs tools/consume_operation_receipt.test.mjs` in .",
+   "step_env": {
+    "CRONY_MCP_TEST_BINARY": "${{ github.workspace }}/target/debug/crony-mcp"
+   },
+   "env": {
+    "ECORP_CI_OWNED_SERVER": "1",
+    "CRONY_SERVER_HTTP": "http://127.0.0.1:18471",
+    "CRONY_TEST_SERVER_BINARY": "${{ github.workspace }}/target/debug/crony-server",
+    "CRONY_TEST_SERVER_PID_FILE": "${{ github.workspace }}/output/server-ci.json",
+    "DATABASE_URL": "postgres://crony:crony@127.0.0.1:55471/crony",
+    "CRONY_MCP_TEST_BINARY": "${{ github.workspace }}/target/debug/crony-mcp",
+    "CRONY_EXTERNAL_ADAPTER_TEST": "1",
+    "CRONY_TASK_GRAPH_TEST": "1",
+    "CRONY_ARTIFACT_STAGING_TEST": "1",
+    "CRONY_IDENTITY_TEST": "1",
+    "CRONY_AUTH_TEST_PORT": "18473",
+    "FAKE_OIDC_PORT": "18472",
+    "CRONY_BUDGET_TEST": "1",
+    "CRONY_BUDGET_RUNNER_ID": "runner-local",
+    "CRONY_BUDGET_OUTPUT": "${{ github.workspace }}/output/e2e-budgets.json"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "external-adapters-windows",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L328 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L319 step: node --test tools/owned_test_stack.test.mjs tools/ci_owned_test_server.test.mjs tools/ci_external_adapters_windows.test.mjs tools/factory_budget_process.test.mj"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tools/owned_test_stack.test.mjs tools/ci_owned_test_server.test.mjs tools/ci_external_adapters_windows.test.mjs tools/factory_budget_process.test.mjs tools/e2e_predispatch_failure.test.mjs tools/factory_budget_provenance.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tools/owned_test_stack.test.mjs tools/ci_owned_test_server.test.mjs tools/ci_external_adapters_windows.test.mjs tools/factory_budget_process.test.mj` in .",
+   "step_env": {
+    "ECORP_OWNED_PROCESS_TEST": "1"
+   },
+   "env": {
+    "ECORP_OWNED_PROCESS_TEST": "1"
+   },
+   "regex": "external\\-adapters\\-windows",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/All-The-Vibes/ecorp/878a1774774b0630c904cbaf4b05e1b346777817/.github/workflows/ci.yml#L111",
+  "",
+  ""
+ ]
+}

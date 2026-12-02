@@ -1,0 +1,63 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\(Node\\.js\\ 20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Backend Tests (Node.js 20)",
+   "postgres": "https://raw.githubusercontent.com/hust-open-atom-club/Open-Source-Dashboard/7ec92c1d8776614636ea41813a005b8a9ae7e846/.github/workflows/backend-ci.yml#L25 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hust-open-atom-club/Open-Source-Dashboard/7ec92c1d8776614636ea41813a005b8a9ae7e846/.github/workflows/backend-ci.yml#L56 step: npm test",
+     "https://raw.githubusercontent.com/hust-open-atom-club/Open-Source-Dashboard/7ec92c1d8776614636ea41813a005b8a9ae7e846/backend/package.json#L8 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {
+    "SNAPSHOT_TEST_DATABASE_URL": "postgres://postgres:snapshot_test@localhost:5432/snapshot_test"
+   },
+   "env": {
+    "SNAPSHOT_TEST_DATABASE_URL": "postgres://postgres:snapshot_test@localhost:5432/snapshot_test"
+   },
+   "regex": "Backend\\ Tests\\ \\(Node\\.js\\ 20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hust-open-atom-club/Open-Source-Dashboard/7ec92c1d8776614636ea41813a005b8a9ae7e846/backend/package.json#L8",
+  "",
+  ""
+ ]
+}

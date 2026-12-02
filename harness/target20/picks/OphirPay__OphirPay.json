@@ -1,0 +1,59 @@
+{
+ "workflow_file": "prisma-ci.yml",
+ "workflow_path": ".github/workflows/prisma-ci.yml",
+ "test_workflow_file": ".github/workflows/prisma-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ schema,\\ replay\\ migrations,\\ and\\ test\\ invariants"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "prisma",
+   "name": "Validate schema, replay migrations, and test invariants",
+   "postgres": "https://raw.githubusercontent.com/OphirPay/OphirPay/0168d67670327faeabb570fa66fb4890a6ce48dd/.github/workflows/prisma-ci.yml#L60 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OphirPay/OphirPay/0168d67670327faeabb570fa66fb4890a6ce48dd/.github/workflows/prisma-ci.yml#L124 step: npx vitest run src/__tests__/prisma-schema-ci.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run src/__tests__/prisma-schema-ci.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/__tests__/prisma-schema-ci.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://prisma:prisma@localhost:5432/ophirpay_ci",
+    "DIRECT_DATABASE_URL": "postgresql://prisma:prisma@localhost:5432/ophirpay_ci"
+   },
+   "regex": "Validate\\ schema,\\ replay\\ migrations,\\ and\\ test\\ invariants",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OphirPay/OphirPay/0168d67670327faeabb570fa66fb4890a6ce48dd/.github/workflows/prisma-ci.yml#L124",
+  "https://raw.githubusercontent.com/OphirPay/OphirPay/0168d67670327faeabb570fa66fb4890a6ce48dd/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

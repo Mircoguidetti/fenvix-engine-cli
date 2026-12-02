@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/cipansor/cipansor/de06e083e964bcc622a34a5dfca3471909be7412/.github/workflows/ci.yml#L160 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cipansor/cipansor/de06e083e964bcc622a34a5dfca3471909be7412/.github/workflows/ci.yml#L214 step: node --test tests/load/run-load-tests.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/load/run-load-tests.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/load/run-load-tests.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/cipansor_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "test-jwt-secret-key-for-ci",
+    "RUN_DB_TESTS": "1"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cipansor/cipansor/de06e083e964bcc622a34a5dfca3471909be7412/.github/workflows/ci.yml#L214",
+  "",
+  ""
+ ]
+}

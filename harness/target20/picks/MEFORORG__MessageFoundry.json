@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\ store"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-store",
+   "name": "postgres store",
+   "postgres": "https://raw.githubusercontent.com/MEFORORG/MessageFoundry/89f5b5e046ef3792a65d68e6d9799d69442321df/.github/workflows/ci.yml#L4375 services.postgres.image postgres:16@sha256:65b16a8b326e0cfbdf33fa7e783f2a0cb352a61448616ccccfd616ef42aa0f65",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MEFORORG/MessageFoundry/89f5b5e046ef3792a65d68e6d9799d69442321df/.github/workflows/ci.yml#L4490 step: pytest tests/test_postgres_store.py tests/test_adr0157_postgres_fence.py -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_postgres_store.py tests/test_adr0157_postgres_fence.py -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_postgres_store.py tests/test_adr0157_postgres_fence.py -v` in .",
+   "step_env": {
+    "MEFOR_TEST_POSTGRES": "1",
+    "MEFOR_STORE_BACKEND": "postgres",
+    "MEFOR_STORE_SCHEMA_MANAGEMENT": "auto",
+    "MEFOR_STORE_SERVER": "localhost",
+    "MEFOR_STORE_PORT": "5432",
+    "MEFOR_STORE_DATABASE": "messagefoundry",
+    "MEFOR_STORE_USERNAME": "postgres",
+    "MEFOR_STORE_PASSWORD": "mefor"
+   },
+   "env": {
+    "PG": "${{ job.services.postgres.id }}",
+    "MEFOR_TEST_POSTGRES": "1",
+    "MEFOR_STORE_BACKEND": "postgres",
+    "MEFOR_STORE_SCHEMA_MANAGEMENT": "auto",
+    "MEFOR_STORE_SERVER": "localhost",
+    "MEFOR_STORE_PORT": "5432",
+    "MEFOR_STORE_DATABASE": "messagefoundry",
+    "MEFOR_STORE_USERNAME": "postgres",
+    "MEFOR_STORE_PASSWORD": "mefor",
+    "MEFOR_STORE_POOL_SIZE": "4"
+   },
+   "regex": "postgres\\ store",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MEFORORG/MessageFoundry/89f5b5e046ef3792a65d68e6d9799d69442321df/.github/workflows/ci.yml#L4490",
+  "https://raw.githubusercontent.com/MEFORORG/MessageFoundry/89f5b5e046ef3792a65d68e6d9799d69442321df/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "workflow_file": "selftest.yml",
+ "workflow_path": ".github/workflows/selftest.yml",
+ "test_workflow_file": ".github/workflows/selftest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "bootstrap\\-linux \\(22\\)",
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "bootstrap-linux",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L1290 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L1478 step: if CI=true RLS_SUITE_READY=1 SUPABASE_URL=\"$API_URL\" SUPABASE_ANON_KEY=\"$ANON_KEY\"     SUPABASE_SERVICE_ROLE_KEY=\"$SERVICE_ROLE_KEY\"     pnpm exec vitest run te"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "if CI=true RLS_SUITE_READY=1 SUPABASE_URL=\"$API_URL\" SUPABASE_ANON_KEY=\"$ANON_KEY\"     SUPABASE_SERVICE_ROLE_KEY=\"$SERVICE_ROLE_KEY\"     pnpm exec vitest run tests/rls/resource-limits.test.ts > limits-canary.log 2>&1; then",
+   "library": null,
+   "app_test": "test target: `if CI=true RLS_SUITE_READY=1 SUPABASE_URL=\"$API_URL\" SUPABASE_ANON_KEY=\"$ANON_KEY\"     SUPABASE_SERVICE_ROLE_KEY=\"$SERVICE_ROLE_KEY\"     pnpm exec vitest run te` in .selftest/boot",
+   "step_env": {},
+   "env": {
+    "NODE_MAJOR": "${{ matrix.node }}",
+    "HARNESS_REQUIRE_TOOLCHAINS": "",
+    "CI": "false",
+    "HARNESS_SESSION_ID": "selftest-stop-budget",
+    "HARNESS_PROMPT_ID": "selftest-stop-budget"
+   },
+   "regex": "bootstrap\\-linux \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L1290 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L2451 step: pnpm --filter mobile exec jest --silent __tests__/live-api-proof.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L2438 step `Boot the web app (which hosts /api/trpc)`: pnpm --filter web run dev > /tmp/web.log 2>&1 &",
+   "cmd": "pnpm --filter mobile exec jest --silent __tests__/live-api-proof.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter mobile exec jest --silent __tests__/live-api-proof.test.ts` in .selftest/app",
+   "step_env": {},
+   "env": {
+    "HARNESS_INTEGRATION_LANE": "1",
+    "LIVE_PROOF": "1",
+    "NODE_ENV": "development",
+    "EXPO_PUBLIC_WEB_ORIGIN": "http://127.0.0.1:3000"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cogvera-labs/next-expo-supabase-agent-harness/ad4ffefde5f944b9626b9e19b5e03191aad0c6f6/.github/workflows/selftest.yml#L1478",
+  "",
+  ""
+ ]
+}

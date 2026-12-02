@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\+\\ typecheck\\ \\+\\ test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Lint + typecheck + test",
+   "postgres": "https://raw.githubusercontent.com/AperturePrism/AperturePrism-AI-Review/8e31d3d009c771c54338b27b8caf5c033677414e/.github/workflows/ci.yml#L25 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AperturePrism/AperturePrism-AI-Review/8e31d3d009c771c54338b27b8caf5c033677414e/.github/workflows/ci.yml#L78 step: npm run test",
+     "https://raw.githubusercontent.com/AperturePrism/AperturePrism-AI-Review/8e31d3d009c771c54338b27b8caf5c033677414e/package.json#L27 test: npm run build --workspaces --if-present && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {
+    "APERTUREPRISM_INTEGRATION_DATABASE_URL": "postgres://review_test:review_test@localhost:5432/review_test",
+    "APERTUREPRISM_INTEGRATION_REDIS_URL": "redis://localhost:6379",
+    "DATABASE_URL": "${{ env.APERTUREPRISM_INTEGRATION_DATABASE_URL }}"
+   },
+   "regex": "Lint\\ \\+\\ typecheck\\ \\+\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/AperturePrism/AperturePrism-AI-Review/8e31d3d009c771c54338b27b8caf5c033677414e/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/AperturePrism/AperturePrism-AI-Review/8e31d3d009c771c54338b27b8caf5c033677414e/vitest.config.ts#L6",
+  "config not literal"
+ ]
+}

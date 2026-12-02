@@ -1,0 +1,18 @@
+{
+ "repo": "PaloAltoNetworks/shifter",
+ "jobs": [
+  {
+   "job_id": "shifter-platform-e2e",
+   "name": "SPA E2E (shifter_platform frontend)",
+   "file": ".github/workflows/_quality.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/PaloAltoNetworks/shifter/2221d4deb65e15539b313ab2a2d66d0bf0f0c65d/.github/workflows/_quality.yml",
+   "regex": "Quality / SPA\\ E2E\\ \\(shifter_platform\\ frontend\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

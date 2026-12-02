@@ -1,0 +1,30 @@
+{
+ "repo": "AZX-PBC-OSS/TaskQ",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/AZX-PBC-OSS/TaskQ/2b9a8c130774c85503b01b4b8de8cb25ae768ee0/.github/workflows/ci.yaml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "system-e2e",
+   "name": "system-e2e",
+   "file": ".github/workflows/ci.yaml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/AZX-PBC-OSS/TaskQ/2b9a8c130774c85503b01b4b8de8cb25ae768ee0/.github/workflows/ci.yaml",
+   "regex": "system\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

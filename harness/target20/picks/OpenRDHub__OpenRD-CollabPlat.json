@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend-test.yml",
+ "workflow_path": ".github/workflows/backend-test.yml",
+ "test_workflow_file": ".github/workflows/backend-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OpenRDHub/OpenRD-CollabPlat/25bb350ef13ed92abe32e1ce25a097706b609f18/.github/workflows/backend-test.yml#L21 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenRDHub/OpenRD-CollabPlat/25bb350ef13ed92abe32e1ce25a097706b609f18/.github/workflows/backend-test.yml#L65 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "testing",
+    "DATABASE_URL": "postgresql+asyncpg://openrd:openrd@localhost:5432/openrd_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET_KEY": "ci-only-secret-key-do-not-use-in-production"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenRDHub/OpenRD-CollabPlat/25bb350ef13ed92abe32e1ce25a097706b609f18/.github/workflows/backend-test.yml#L65",
+  "https://raw.githubusercontent.com/OpenRDHub/OpenRD-CollabPlat/25bb350ef13ed92abe32e1ce25a097706b609f18/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

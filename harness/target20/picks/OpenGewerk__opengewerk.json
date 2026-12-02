@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typpr\u00fcfung,\\ Lint\\ und\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "code",
+   "name": "Typpr\u00fcfung, Lint und Tests",
+   "postgres": "https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/.github/workflows/ci.yml#L250 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/.github/workflows/ci.yml#L292 step: pnpm run test",
+     "https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/package.json#L16 test: turbo run test",
+     "https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/packages/domain/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test",
+   "library": null,
+   "app_test": "test target: `pnpm run test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://opengewerk:opengewerk@127.0.0.1:5433/opengewerk_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://opengewerk:opengewerk@127.0.0.1:5433/opengewerk_test"
+   },
+   "regex": "Typpr\u00fcfung,\\ Lint\\ und\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/packages/domain/package.json#L20",
+  "https://raw.githubusercontent.com/OpenGewerk/opengewerk/7531ef366242c9e0bae5d0d1b28ad27a9386ef6d/packages/domain/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

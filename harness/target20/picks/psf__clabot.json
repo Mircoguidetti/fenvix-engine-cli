@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/psf/clabot/092cc52a51d28b54393177be48aded837860a566/.github/workflows/ci.yml#L30 compose step: docker compose run (postgres image in compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/psf/clabot/092cc52a51d28b54393177be48aded837860a566/.github/workflows/ci.yml#L36 step: docker compose run --rm web pytest --cov --cov-report term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run --rm web pytest --cov --cov-report term",
+   "library": null,
+   "app_test": "test target: `docker compose run --rm web pytest --cov --cov-report term` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/psf/clabot/092cc52a51d28b54393177be48aded837860a566/.github/workflows/ci.yml#L36",
+  "https://raw.githubusercontent.com/psf/clabot/092cc52a51d28b54393177be48aded837860a566/pyproject.toml",
+  "config without -n"
+ ]
+}

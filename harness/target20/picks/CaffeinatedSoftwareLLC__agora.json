@@ -1,0 +1,128 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ part\\ .+?/4",
+  "Backend\\ tests\\ that\\ use\\ agora\\-mcp\\ or\\ agora\\-host",
+  "agora\\-push\\-relay\\ \\(type\\-check\\ \\+\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-shard",
+   "name": "Backend part ${{ matrix.shard }}/4",
+   "postgres": "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L148 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L182 step: npm test -- --shard=${{ matrix.shard }}/4",
+     "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/package.json#L6 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --shard=${{ matrix.shard }}/4",
+   "library": null,
+   "app_test": "test target: `npm test -- --shard=${{ matrix.shard }}/4` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://accord:accord@localhost:5432/accord_test",
+    "TEST_DATABASE_URL": "postgres://accord:accord@localhost:5432/accord_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-secret-not-for-prod",
+    "AGORA_ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+   },
+   "regex": "Backend\\ part\\ .+?/4",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "backend-cross",
+   "name": "Backend tests that use agora-mcp or agora-host",
+   "postgres": "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L148 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L223 step: npx vitest run $(grep -rlE \"from '(\\.\\./)+agora-(mcp|host)/\" test | sort)"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run $(grep -rlE \"from '(\\.\\./)+agora-(mcp|host)/\" test | sort)",
+   "library": null,
+   "app_test": "test target: `npx vitest run $(grep -rlE \"from '(\\.\\./)+agora-(mcp|host)/\" test | sort)` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://accord:accord@localhost:5432/accord_test",
+    "TEST_DATABASE_URL": "postgres://accord:accord@localhost:5432/accord_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "ci-secret-not-for-prod",
+    "AGORA_ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+   },
+   "regex": "Backend\\ tests\\ that\\ use\\ agora\\-mcp\\ or\\ agora\\-host",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "agora-push-relay",
+   "name": "agora-push-relay (type-check + tests)",
+   "postgres": "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L148 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/.github/workflows/ci.yml#L182 step: npm test",
+     "https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/agora-push-relay/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in agora-push-relay",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://accord:accord@localhost:5432/accord_test"
+   },
+   "regex": "agora\\-push\\-relay\\ \\(type\\-check\\ \\+\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/CaffeinatedSoftwareLLC/agora/a5db4f14037884c1fbe534360bd4629a6a20dba9/package.json#L6",
+  "",
+  ""
+ ]
+}

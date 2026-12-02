@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Dashboard\\ Server\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "trunk",
+    "main",
+    "task/sonar-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "dashboard-server-test",
+   "name": "Dashboard Server Tests",
+   "postgres": "https://raw.githubusercontent.com/microboxlabs/modulariot/23891f331d79c10bda0f57e20a71e8e77fe930ba/.github/workflows/ci.yaml#L178 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/microboxlabs/modulariot/23891f331d79c10bda0f57e20a71e8e77fe930ba/.github/workflows/ci.yaml#L166 step: npm test",
+     "https://raw.githubusercontent.com/microboxlabs/modulariot/23891f331d79c10bda0f57e20a71e8e77fe930ba/turbo-repo/examples/dashboard-ui-standalone/package.json#L11 test: node --test test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in turbo-repo/examples/dashboard-ui-standalone",
+   "step_env": {},
+   "env": {
+    "NODE_PATH": "${{ runner.temp }}/dashboard-test-peers/node_modules",
+    "MIOT_DASHBOARD_TEST_POSTGRES_URL": "postgresql://dashboard_test:dashboard_test@localhost:5432/dashboard_test"
+   },
+   "regex": "Dashboard\\ Server\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/microboxlabs/modulariot/23891f331d79c10bda0f57e20a71e8e77fe930ba/turbo-repo/examples/dashboard-ui-standalone/package.json#L11",
+  "",
+  ""
+ ]
+}

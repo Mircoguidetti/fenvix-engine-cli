@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Postgres,\\ .+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": "Tests (Postgres, ${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/HarvardMadSys/cloud-agent/a9d018a15b214b58a4813163bc1014d275a41456/.github/workflows/ci.yml#L582 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HarvardMadSys/cloud-agent/a9d018a15b214b58a4813163bc1014d275a41456/.github/workflows/ci.yml#L761 step: uv run pytest -q -n 4 --dist loadfile -m \"dbtest\" --junitxml=\"${RUNNER_TEMP}/dbtest.xml\" \"${paths[@]}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -n 4 --dist loadfile -m \"dbtest\" --junitxml=\"${RUNNER_TEMP}/dbtest.xml\" \"${paths[@]}\"",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -n 4 --dist loadfile -m \"dbtest\" --junitxml=\"${RUNNER_TEMP}/dbtest.xml\" \"${paths[@]}\"` in .",
+   "step_env": {},
+   "env": {
+    "SHARD": "${{ matrix.shard }}/2"
+   },
+   "regex": "Tests\\ \\(Postgres,\\ .+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/HarvardMadSys/cloud-agent/a9d018a15b214b58a4813163bc1014d275a41456/.github/workflows/ci.yml#L761",
+  "",
+  ""
+ ]
+}

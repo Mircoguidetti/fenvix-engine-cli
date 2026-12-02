@@ -1,0 +1,18 @@
+{
+ "repo": "NOJV-TW/NOJV",
+ "jobs": [
+  {
+   "job_id": "browser-smoke",
+   "name": "Core browser smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/NOJV-TW/NOJV/c096e0c0810bbc191c84dc5b63b87cdfd06c508f/.github/workflows/ci.yml",
+   "regex": "Core\\ browser\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

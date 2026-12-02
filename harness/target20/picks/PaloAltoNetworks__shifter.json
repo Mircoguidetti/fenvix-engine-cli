@@ -1,0 +1,76 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/_quality.yml",
+ "caller_job": "quality",
+ "test_job_names": [
+  "Quality / Tests\\ \\(shifter_platform,\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shifter-platform-tests-postgres",
+   "name": "Tests (shifter_platform, PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/PaloAltoNetworks/shifter/2221d4deb65e15539b313ab2a2d66d0bf0f0c65d/.github/workflows/_quality.yml#L691 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PaloAltoNetworks/shifter/2221d4deb65e15539b313ab2a2d66d0bf0f0c65d/.github/workflows/_quality.yml step: uv run pytest tests/ -m \"not redis and not openfga\"    --junit-xml=postgres-junit.xml -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -m \"not redis and not openfga\"    --junit-xml=postgres-junit.xml -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -m \"not redis and not openfga\"    --junit-xml=postgres-junit.xml -p no:cacheprovider` in shifter/shifter_platform",
+   "step_env": {
+    "TESTING": "1",
+    "TEST_DB_BACKEND": "postgres",
+    "DJANGO_DEBUG": "true",
+    "DJANGO_SECRET_KEY": "${{ github.run_id }}-${{ github.run_attempt }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "shifter",
+    "DB_USER": "test",
+    "DB_PASSWORD": "test"
+   },
+   "env": {
+    "TESTING": "1",
+    "TEST_DB_BACKEND": "postgres",
+    "DJANGO_DEBUG": "true",
+    "DJANGO_SECRET_KEY": "${{ github.run_id }}-${{ github.run_attempt }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "shifter",
+    "DB_USER": "test",
+    "DB_PASSWORD": "test"
+   },
+   "regex": "Quality / Tests\\ \\(shifter_platform,\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/PaloAltoNetworks/shifter/2221d4deb65e15539b313ab2a2d66d0bf0f0c65d/shifter/shifter_platform/pyproject.toml#L123",
+  "https://raw.githubusercontent.com/PaloAltoNetworks/shifter/2221d4deb65e15539b313ab2a2d66d0bf0f0c65d/shifter/shifter_platform/pyproject.toml#L123",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "docker-build.yml",
+ "workflow_path": ".github/workflows/docker-build.yml",
+ "test_workflow_file": ".github/workflows/docker-build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "backend-tests",
+   "postgres": "https://raw.githubusercontent.com/stemhub-org/Stemhub/b787959329aec7291107d3987eba47ef7d6094b1/.github/workflows/docker-build.yml#L56 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stemhub-org/Stemhub/b787959329aec7291107d3987eba47ef7d6094b1/.github/workflows/docker-build.yml step: pytest backend/tests    --cov=backend/src/stemhub    --cov-report=term-missing    --cov-report=xml:backend/coverage.xml    --cov-report=html:backend/htmlcov    "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest backend/tests    --cov=backend/src/stemhub    --cov-report=term-missing    --cov-report=xml:backend/coverage.xml    --cov-report=html:backend/htmlcov    --cov-fail-under=78",
+   "library": null,
+   "app_test": "test target: `pytest backend/tests    --cov=backend/src/stemhub    --cov-report=term-missing    --cov-report=xml:backend/coverage.xml    --cov-report=html:backend/htmlcov    ` in .",
+   "step_env": {},
+   "env": {
+    "STEMHUB_TEST_DATABASE_URL": "postgresql+asyncpg://ci:ci@127.0.0.1:5432/ci"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/stemhub-org/Stemhub/b787959329aec7291107d3987eba47ef7d6094b1/.github/workflows/docker-build.yml",
+  "",
+  ""
+ ]
+}

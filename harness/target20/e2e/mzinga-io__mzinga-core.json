@@ -1,0 +1,20 @@
+{
+ "repo": "mzinga-io/mzinga-core",
+ "jobs": [
+  {
+   "job_id": "tests-e2e",
+   "name": "tests-e2e",
+   "file": ".github/workflows/main.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "self-hosted"
+   ],
+   "why": "matrix of 9 jobs",
+   "evidence": "https://raw.githubusercontent.com/mzinga-io/mzinga-core/ca21ff9696fca5495c8d4fc0014b9bdb53821a59/.github/workflows/main.yml",
+   "regex": "tests\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 9
+  }
+ ],
+ "other_workflows": []
+}

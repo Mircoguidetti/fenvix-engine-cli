@@ -1,0 +1,105 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\ \\(ubuntu\\-latest,\\ 24\\.15\\.0\\)",
+  "analyst\\-postgres\\ \\(14\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "build (ubuntu-latest, 24.15.0)",
+   "postgres": "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/.github/workflows/main.yml#L127 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/.github/workflows/main.yml#L156 step: pnpm harness:check",
+     "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/package.json#L18 harness:check: node packages/harness/check.mjs && node --test packages/harness/test/kraken.test.mjs packages/harness/test/native-playbook-assignment.test.mjs packages/harness/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm harness:check",
+   "library": null,
+   "app_test": "test target: `pnpm harness:check` in .",
+   "step_env": {},
+   "env": {
+    "PUPPETEER_SKIP_DOWNLOAD": "True",
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "PGPASSWORD": "postgres",
+    "CUTTLELY_TEST_PG_REQUIRED": "1",
+    "CUTTLELY_TEST_LEGACY_RUNTIME": "1"
+   },
+   "regex": "build\\ \\(ubuntu\\-latest,\\ 24\\.15\\.0\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "analyst-postgres",
+   "name": "analyst-postgres (${{ matrix.postgres }})",
+   "postgres": "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/.github/workflows/main.yml#L273 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/.github/workflows/main.yml#L297 step: node --test scripts/analyst-relations.test.mjs scripts/analyst-guard-parity.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/analyst-relations.test.mjs scripts/analyst-guard-parity.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/analyst-relations.test.mjs scripts/analyst-guard-parity.test.mjs` in .",
+   "step_env": {
+    "PGPASSWORD": "postgres",
+    "CUTTLELY_TEST_PG_REQUIRED": "1"
+   },
+   "env": {
+    "PUPPETEER_SKIP_DOWNLOAD": "True",
+    "PGPASSWORD": "postgres",
+    "CUTTLELY_TEST_PG_REQUIRED": "1",
+    "CUTTLELY_TEST_GUARD_LEGACY_ROUND_TRIPS": "1",
+    "CUTTLELY_TEST_PG_URL": "postgres://postgres@localhost:5432/postgres"
+   },
+   "regex": "analyst\\-postgres\\ \\(14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "release-prepare.yml",
+   ".github/workflows/release-prepare.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/cuttlely/cuttlely/0a2b5e20aac809ba0d6a3dbb88ba9bb25e57633e/package.json#L18",
+  "",
+  ""
+ ]
+}

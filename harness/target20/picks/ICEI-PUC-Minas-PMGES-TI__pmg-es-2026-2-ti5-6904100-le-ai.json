@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci-back-acervo.yml",
+ "workflow_path": ".github/workflows/ci-back-acervo.yml",
+ "test_workflow_file": ".github/workflows/ci-back-acervo.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint,\\ build,\\ test\\ and\\ audit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": "lint, build, test and audit",
+   "postgres": "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-le-ai/5ce0fc7f3780d9a78d2bb3fea8a1511cf55743b9/.github/workflows/ci-back-acervo.yml#L40 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-le-ai/5ce0fc7f3780d9a78d2bb3fea8a1511cf55743b9/.github/workflows/ci-back-acervo.yml#L73 step: npm test",
+     "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-le-ai/5ce0fc7f3780d9a78d2bb3fea8a1511cf55743b9/code/back/acervo/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in code/back/acervo",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TESTE": "postgresql://postgres:teste@localhost:5432/leai_teste"
+   },
+   "regex": "lint,\\ build,\\ test\\ and\\ audit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci-back-leitura.yml",
+   ".github/workflows/ci-back-leitura.yml"
+  ],
+  [
+   "ci-scripts-ingestao.yml",
+   ".github/workflows/ci-scripts-ingestao.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-le-ai/5ce0fc7f3780d9a78d2bb3fea8a1511cf55743b9/code/back/acervo/package.json#L17",
+  "https://raw.githubusercontent.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-2-ti5-6904100-le-ai/5ce0fc7f3780d9a78d2bb3fea8a1511cf55743b9/code/back/acervo/package.json",
+  "config without a serial key"
+ ]
+}

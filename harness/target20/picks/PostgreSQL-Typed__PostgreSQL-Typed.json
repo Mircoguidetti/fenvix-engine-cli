@@ -1,0 +1,95 @@
+{
+ "workflow_file": "CI.yml",
+ "workflow_path": ".github/workflows/CI.yml",
+ "test_workflow_file": ".github/workflows/package.yml",
+ "caller_job": "CLI",
+ "test_job_names": [
+  "@PostgreSQL\\-Typed/CLI / Test\\ Node\\-20\\ Postgres\\-11"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "Test",
+   "name": "Test Node-${{matrix.node}} Postgres-${{matrix.postgres}}",
+   "postgres": "https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/.github/workflows/package.yml#L58 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/.github/workflows/package.yml#L88 step: pnpm test:ci --filter ${{ inputs.package }}",
+     "https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/package.json#L28 test:ci: turbo run test:ci --force --no-cache",
+     "https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/packages/cache/package.json#L48 test:ci: vitest --run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:ci --filter ${{ inputs.package }}",
+   "library": null,
+   "app_test": "test target: `pnpm test:ci --filter ${{ inputs.package }}` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}",
+    "TURBO_API": "${{ secrets.TURBO_API }}",
+    "TURBO_REMOTE_ONLY": "True"
+   },
+   "regex": "@PostgreSQL\\-Typed/CLI / Test\\ Node\\-20\\ Postgres\\-11",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "20",
+     "postgres": "11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ],
+  [
+   "CI.yml",
+   ".github/workflows/package.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/packages/cache/package.json#L48",
+  "https://raw.githubusercontent.com/PostgreSQL-Typed/PostgreSQL-Typed/0e9dd9982b84c387c38adf7d943b7873dc0aad7a/packages/cache/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

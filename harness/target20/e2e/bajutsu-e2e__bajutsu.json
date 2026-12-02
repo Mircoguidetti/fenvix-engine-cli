@@ -1,0 +1,90 @@
+{
+ "repo": "bajutsu-e2e/bajutsu",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (android)",
+   "file": ".github/workflows/android-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/android-e2e.yml",
+   "regex": "E2E\\ \\(android\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E (iOS)",
+   "file": ".github/workflows/ios-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/ios-e2e.yml",
+   "regex": "E2E\\ \\(iOS\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-e2e",
+   "name": "smoke (playwright)",
+   "file": ".github/workflows/web-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/web-e2e.yml",
+   "regex": "smoke\\ \\(playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-conformance",
+   "name": "conformance (playwright)",
+   "file": ".github/workflows/web-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/web-e2e.yml",
+   "regex": "conformance\\ \\(playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-network",
+   "name": "network (playwright)",
+   "file": ".github/workflows/web-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/web-e2e.yml",
+   "regex": "network\\ \\(playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-codegen",
+   "name": "codegen (playwright)",
+   "file": ".github/workflows/web-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/web-e2e.yml",
+   "regex": "codegen\\ \\(playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E (web)",
+   "file": ".github/workflows/web-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/bajutsu-e2e/bajutsu/4d4049fcf8d7a1df449d06bb3a80a4293bdcd68c/.github/workflows/web-e2e.yml",
+   "regex": "E2E\\ \\(web\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
