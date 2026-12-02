@@ -1,0 +1,61 @@
+{
+ "workflow_file": "db-testing.yml",
+ "workflow_path": ".github/workflows/db-testing.yml",
+ "test_workflow_file": ".github/workflows/db-testing.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db_validation_tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db_validation_tests",
+   "name": "db_validation_tests",
+   "postgres": "https://raw.githubusercontent.com/openobserve/openobserve/fa9b044d164402183d83aa12d75f8c419069e37b/.github/workflows/db-testing.yml#L77 services.postgres.image postgres:17.5-alpine3.22",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openobserve/openobserve/fa9b044d164402183d83aa12d75f8c419069e37b/.github/workflows/db-testing.yml#L215 step: rye run pytest -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "rye run pytest -v --tb=short",
+   "step_env": {},
+   "env": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "TOKEN": "${{ inputs.token }}",
+    "RYE_TOOLCHAIN": "${{ steps.setup-python.outputs.python-path }}"
+   },
+   "regex": "db_validation_tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/openobserve/openobserve/fa9b044d164402183d83aa12d75f8c419069e37b/.github/workflows/db-testing.yml#L215",
+  "https://raw.githubusercontent.com/openobserve/openobserve/fa9b044d164402183d83aa12d75f8c419069e37b/tests/db-testing/pyproject.toml",
+  "config without -n"
+ ]
+}

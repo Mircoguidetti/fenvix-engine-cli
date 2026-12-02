@@ -1,0 +1,64 @@
+{
+ "workflow_file": "third-party.yml",
+ "workflow_path": ".github/workflows/third-party.yml",
+ "test_workflow_file": ".github/workflows/third-party.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Polar\\ \\(main\\ branch\\)\\ on\\ Python\\ 3\\.14"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-polar",
+   "name": "Test Polar (main branch) on Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/pydantic/pydantic/1cf2055e62c225057c7e1a3a81c3317c37c1b3e4/.github/workflows/third-party.yml#L313 services.postgres.image postgres:15.1-bullseye",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pydantic/pydantic/1cf2055e62c225057c7e1a3a81c3317c37c1b3e4/.github/workflows/third-party.yml#L421 step: uv run --no-sync pytest -n auto --no-cov tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest -n auto --no-cov tests/",
+   "step_env": {},
+   "env": {
+    "POLAR_ENV": "testing",
+    "POLAR_EMAIL_RENDERER_BINARY_PATH": "${{ github.workspace }}/server/emails/bin/react-email-pkg",
+    "MINIO_HOST": "127.0.0.1",
+    "MINIO_ROOT_USER": "polar",
+    "MINIO_ROOT_PASSWORD": "polarpolar",
+    "ACCESS_KEY": "polar-development",
+    "SECRET_ACCESS_KEY": "polar123456789",
+    "BUCKET_NAME": "polar-s3",
+    "BUCKET_TESTING_NAME": "testing-polar-s3",
+    "POLICY_FILE": "policy.json"
+   },
+   "regex": "Test\\ Polar\\ \\(main\\ branch\\)\\ on\\ Python\\ 3\\.14",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/pydantic/pydantic/1cf2055e62c225057c7e1a3a81c3317c37c1b3e4/.github/workflows/third-party.yml#L421",
+  "",
+  ""
+ ]
+}

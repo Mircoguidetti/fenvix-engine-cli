@@ -1,0 +1,64 @@
+{
+ "workflow_file": "platform-native-mobile-ci.yml",
+ "workflow_path": ".github/workflows/platform-native-mobile-ci.yml",
+ "test_workflow_file": ".github/workflows/platform-native-mobile-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "native\\ server\\ journeys"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-journeys",
+   "name": "native server journeys",
+   "postgres": "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/.github/workflows/platform-native-mobile-ci.yml#L52 services.postgres.image pgvector/pgvector:pg15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/.github/workflows/platform-native-mobile-ci.yml step: poetry run pytest    test/native_mobile/auth_journey.py    test/native_mobile/auth_process_test.py    test/native_mobile/jwks_recovery_journey.py    backend/api"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest    test/native_mobile/auth_journey.py    test/native_mobile/auth_process_test.py    test/native_mobile/jwks_recovery_journey.py    backend/api/features/chat/pending_retries_test.py    backend/copilot/pending_retries_db_test.py    --cov=backend --cov-report=xml:native-server-coverage.xml    --junitxml=native-server-results.xml -q",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/native_mobile_test?schema=platform",
+    "DIRECT_URL": "postgresql://postgres:postgres@127.0.0.1:5432/native_mobile_test?schema=platform",
+    "REDIS_CLUSTER_HOST": "127.0.0.1",
+    "REDIS_CLUSTER_PORT": "17000",
+    "JWT_JWKS_URL": "http://127.0.0.1:1/api/auth/jwks",
+    "POETRY_VIRTUALENVS_IN_PROJECT": "true",
+    "PYTHON_CACHE_HIT": "${{ steps.python-cache.outputs.cache-hit }}",
+    "FRONTEND_CACHE_HIT": "${{ steps.frontend-cache.outputs.cache-hit }}"
+   },
+   "regex": "native\\ server\\ journeys",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/.github/workflows/platform-native-mobile-ci.yml",
+  "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/0a0e0111fa9bca0bce3f932dfdde7c77338c96be/autogpt_platform/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

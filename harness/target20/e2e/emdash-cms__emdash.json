@@ -1,0 +1,79 @@
+{
+ "repo": "emdash-cms/emdash",
+ "jobs": [
+  {
+   "job_id": "test-e2e-playground",
+   "name": "Playground E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/playwright.config.ts",
+   "regex": "Playground\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-e2e-rollup",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-e2e-node",
+   "name": "Node E2E shard (${{ matrix.shardIndex }}/${{ matrix.shardTotal }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/.github/workflows/ci.yml",
+   "regex": "Node\\ E2E\\ shard\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "test-e2e-cloudflare",
+   "name": "Cloudflare E2E shard (${{ matrix.shardIndex }}/${{ matrix.shardTotal }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/.github/workflows/ci.yml",
+   "regex": "Cloudflare\\ E2E\\ shard\\ \\(.*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "test-e2e-table",
+   "name": "Table E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/playwright.config.ts",
+   "regex": "Table\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "measure",
+   "name": "Visual Regression",
+   "file": ".github/workflows/visual.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/playwright.config.ts",
+   "regex": "Visual\\ Regression( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

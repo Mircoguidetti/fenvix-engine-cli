@@ -1,0 +1,56 @@
+{
+ "workflow_file": "full-suite.yml",
+ "workflow_path": ".github/workflows/full-suite.yml",
+ "test_workflow_file": ".github/workflows/cicd.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI/CD / Core\\ Postgres\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "core-postgres",
+   "name": "Core Postgres tests",
+   "postgres": "https://raw.githubusercontent.com/yc-software/qm/89843966acd2497595d3b9b1ecdf23a3dadc4489/.github/workflows/cicd.yml#L125 services.postgres.image pgvector/pgvector:0.8.1-pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/yc-software/qm/89843966acd2497595d3b9b1ecdf23a3dadc4489/.github/workflows/cicd.yml#L402 step: node --experimental-test-module-mocks --test test/model-overlay-postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --experimental-test-module-mocks --test test/model-overlay-postgres.test.ts",
+   "step_env": {
+    "MODEL_OVERLAY_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/qm"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://qm_installer:qm_installer@localhost:5432/qm_upgrade",
+    "PG_DUMP": "docker exec -i ${{ job.services.postgres.id }} pg_dump",
+    "MODEL_OVERLAY_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/qm",
+    "MEMORABLE_E2E_DB_URL": "postgres://postgres:postgres@localhost:5432/qm",
+    "MEMORABLE_E2E_BIN": "node node_modules/memorable-cli/dist/cli.js",
+    "QM_UPGRADE_APP_URL": "postgres://schema_admin:schema_admin@localhost:5432/qm_upgrade"
+   },
+   "regex": "CI/CD / Core\\ Postgres\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/yc-software/qm/89843966acd2497595d3b9b1ecdf23a3dadc4489/.github/workflows/cicd.yml#L402",
+  "",
+  ""
+ ]
+}

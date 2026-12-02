@@ -1,0 +1,56 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/simple-login/app/f5c0ed6ed115a498042450502d1326ba112e3a40/.github/workflows/main.yml#L55 services.postgres.image postgres:13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/simple-login/app/f5c0ed6ed115a498042450502d1326ba112e3a40/.github/workflows/main.yml#L113 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "GITHUB_ACTIONS_TEST": "True"
+   },
+   "env": {
+    "GITHUB_ACTIONS_TEST": "True"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/simple-login/app/f5c0ed6ed115a498042450502d1326ba112e3a40/.github/workflows/main.yml#L113",
+  "",
+  ""
+ ]
+}

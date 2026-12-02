@@ -1,0 +1,67 @@
+{
+ "workflow_file": "integration-package-tests.yaml",
+ "workflow_path": ".github/workflows/integration-package-tests.yaml",
+ "test_workflow_file": ".github/workflows/integration-package-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ prefect\\-dbt\\ integration\\ tests\\ \\(Python\\ 3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-prefect-dbt-integration-tests",
+   "name": "Run prefect-dbt integration tests (Python ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/.github/workflows/integration-package-tests.yaml#L148 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/.github/workflows/integration-package-tests.yaml step: uv run --group integration pytest -m integration --verbose"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --group integration pytest -m integration --verbose",
+   "step_env": {
+    "PREFECT_API_DATABASE_CONNECTION_URL": "sqlite+aiosqlite:///./orion-tests.db"
+   },
+   "env": {
+    "PREFECT_API_DATABASE_CONNECTION_URL": "sqlite+aiosqlite:///./orion-tests.db"
+   },
+   "regex": "Run\\ prefect\\-dbt\\ integration\\ tests\\ \\(Python\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "integration-tests.yaml",
+   ".github/workflows/integration-tests.yaml"
+  ],
+  [
+   "python-tests.yaml",
+   ".github/workflows/python-tests.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/.github/workflows/integration-package-tests.yaml",
+  "https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/src/integrations/prefect-dbt/pyproject.toml",
+  "config without -n"
+ ]
+}
