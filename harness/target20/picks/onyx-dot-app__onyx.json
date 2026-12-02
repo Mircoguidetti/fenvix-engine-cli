@@ -1,0 +1,79 @@
+{
+ "workflow_file": "pr-database-tests.yml",
+ "workflow_path": ".github/workflows/pr-database-tests.yml",
+ "test_workflow_file": ".github/workflows/pr-database-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/onyx-dot-app/onyx/0d4a5a3cccf8bb8862f89fab07b19eecb4c97de3/.github/workflows/pr-database-tests.yml#L85 compose step: docker compose -f docker-compose.yml -f docker-compose.dev.yml up (postgres image in cli/internal/deploy/deployfiles/embedded/docker_compose/docker-compose.prod.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/onyx-dot-app/onyx/0d4a5a3cccf8bb8862f89fab07b19eecb4c97de3/.github/workflows/pr-database-tests.yml step: pytest --durations=10 tests/integration/tests/migrations/test_alembic_main.py tests/integration/tests/migrations/test_alembic_tenants.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --durations=10 tests/integration/tests/migrations/test_alembic_main.py tests/integration/tests/migrations/test_alembic_tenants.py",
+   "library": null,
+   "app_test": "test target: `pytest --durations=10 tests/integration/tests/migrations/test_alembic_main.py tests/integration/tests/migrations/test_alembic_tenants.py` in ./backend",
+   "step_env": {},
+   "env": {
+    "REQUIREMENTS": "${{ inputs.requirements }}",
+    "VENV_DIR": "${{ runner.temp }}/venv",
+    "ECR_REGISTRY": "${{ inputs.ecr-registry }}",
+    "AWS_REGION": "${{ inputs.region }}"
+   },
+   "regex": "database\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pr-integration-tests.yml",
+   ".github/workflows/pr-integration-tests.yml"
+  ],
+  [
+   "pr-recommended-models-chat-test.yml",
+   ".github/workflows/reusable-nightly-llm-provider-chat.yml"
+  ],
+  [
+   "nightly-llm-provider-chat.yml",
+   ".github/workflows/reusable-nightly-llm-provider-chat.yml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/mcp-compatibility.yml job native-clients: job `native-clients` names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/onyx-dot-app/onyx/0d4a5a3cccf8bb8862f89fab07b19eecb4c97de3/.github/workflows/pr-database-tests.yml",
+  "https://raw.githubusercontent.com/onyx-dot-app/onyx/0d4a5a3cccf8bb8862f89fab07b19eecb4c97de3/backend/pytest.ini",
+  "config without -n"
+ ]
+}

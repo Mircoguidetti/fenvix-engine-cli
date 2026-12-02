@@ -1,0 +1,100 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Package\\ Tests\\ \\(.+?/4\\)",
+  "Test\\ Examples"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-packages",
+   "name": "Package Tests (${{ matrix.index }}/4)",
+   "postgres": "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/.github/workflows/ci.yml#L235 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/.github/workflows/ci.yml#L287 step: pnpm coverage:packages --reporter=default --reporter=github-actions --reporter=blob --shard=${{ matrix.index }}/4",
+     "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/package.json#L26 coverage:packages: turbo run build --filter='!./examples/**' --filter='!./test/**' && vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm coverage:packages --reporter=default --reporter=github-actions --reporter=blob --shard=${{ matrix.index }}/4",
+   "library": null,
+   "app_test": "test target: `pnpm coverage:packages --reporter=default --reporter=github-actions --reporter=blob --shard=${{ matrix.index }}/4` in .",
+   "step_env": {
+    "VITEST_COVERAGE_SHARD": "${{ matrix.index }}"
+   },
+   "env": {
+    "TEST_TIMEOUT_MULTIPLIER": "2",
+    "MYSQL_URL": "mysql://root:root@127.0.0.1:3306/mysql?allowPublicKeyRetrieval=true",
+    "MARIADB_URL": "mysql://root:root@127.0.0.1:3308/mysql",
+    "VITEST_COVERAGE_SHARD": "${{ matrix.index }}"
+   },
+   "regex": "Package\\ Tests\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "index"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "test-examples",
+   "name": "Test Examples",
+   "postgres": "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/.github/workflows/ci.yml#L235 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/.github/workflows/ci.yml#L379 step: pnpm test:examples",
+     "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/package.json#L17 test:examples: turbo run test --filter='./examples/**' --continue",
+     "https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/apps/telemetry-backend/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:examples",
+   "library": null,
+   "app_test": "test target: `pnpm test:examples` in .",
+   "step_env": {},
+   "env": {
+    "TEST_TIMEOUT_MULTIPLIER": "2",
+    "WRANGLER_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE": "postgres://postgres:postgres@127.0.0.1:5433/prisma_8_cloudflare_worker",
+    "MYSQL_URL": "mysql://root:root@127.0.0.1:3306/mysql?allowPublicKeyRetrieval=true",
+    "MARIADB_URL": "mysql://root:root@127.0.0.1:3308/mysql"
+   },
+   "regex": "Test\\ Examples",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (index) https://raw.githubusercontent.com/prisma/orm/c65be4d0ca6a51b2a7406d53504a703fd87b359d/package.json#L26",
+  "",
+  ""
+ ]
+}

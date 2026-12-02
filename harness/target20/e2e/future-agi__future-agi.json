@@ -1,0 +1,66 @@
+{
+ "repo": "future-agi/future-agi",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.stack }}, ${{ matrix.shard }}/${{ matrix.total }})",
+   "file": ".github/workflows/e2e-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/.github/workflows/e2e-ci.yml",
+   "regex": "e2e\\ \\(.*?,\\ .*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "skills-receipts",
+   "name": "Skills E2E receipts",
+   "file": ".github/workflows/e2e-ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/.github/workflows/e2e-ci.yml",
+   "regex": "Skills\\ E2E\\ receipts( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "report",
+   "name": "e2e report (${{ matrix.stack }})",
+   "file": ".github/workflows/e2e-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "e2e/playwright.config.ts workers: process.env.CI ? 2 : 3",
+   "evidence": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/playwright.config.ts",
+   "regex": "e2e\\ report\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests Pass",
+   "file": ".github/workflows/e2e-ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/.github/workflows/e2e-ci.yml",
+   "regex": "E2E\\ Tests\\ Pass( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.suite }}, Compose ${{ matrix.compose }})",
+   "file": ".github/workflows/update-ci.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/.github/workflows/update-ci.yml",
+   "regex": "e2e\\ \\(.*?,\\ Compose\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  }
+ ]
+}

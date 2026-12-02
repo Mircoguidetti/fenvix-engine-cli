@@ -1,0 +1,58 @@
+{
+ "workflow_file": "python.yml",
+ "workflow_path": ".github/workflows/python.yml",
+ "test_workflow_file": ".github/workflows/python.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "Tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/bookwyrm-social/bookwyrm/1d96c3bd7058c1e0e1d21f8e2cf1797b0b9dc007/.github/workflows/python.yml#L25 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bookwyrm-social/bookwyrm/1d96c3bd7058c1e0e1d21f8e2cf1797b0b9dc007/.github/workflows/python.yml#L57 step: pytest -n 3"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -n 3",
+   "library": null,
+   "app_test": "test target: `pytest -n 3` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 3 https://raw.githubusercontent.com/bookwyrm-social/bookwyrm/1d96c3bd7058c1e0e1d21f8e2cf1797b0b9dc007/.github/workflows/python.yml#L57",
+  "",
+  ""
+ ]
+}

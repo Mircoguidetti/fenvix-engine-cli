@@ -1,0 +1,62 @@
+{
+ "workflow_file": "pythonbuild.yml",
+ "workflow_path": ".github/workflows/pythonbuild.yml",
+ "test_workflow_file": ".github/workflows/pythonbuild.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres \\(py310\\-postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/spotify/luigi/b61d78e7787a9c4bd707dd0a8b05c873a47b7c67/.github/workflows/pythonbuild.yml#L84 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/spotify/luigi/b61d78e7787a9c4bd707dd0a8b05c873a47b7c67/.github/workflows/pythonbuild.yml#L31 step: uv tool install --python-preference only-managed --python 3.12 tox --with tox-uv",
+     "https://raw.githubusercontent.com/spotify/luigi/b61d78e7787a9c4bd707dd0a8b05c873a47b7c67/tox.ini#L8 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv tool install --python-preference only-managed --python 3.12 tox --with tox-uv",
+   "library": null,
+   "app_test": "test target: `uv tool install --python-preference only-managed --python 3.12 tox --with tox-uv` in .",
+   "step_env": {},
+   "env": {
+    "TOXENV": "${{ matrix.tox-env }}",
+    "CODECOV_TOKEN": "${{ secrets.CODECOV_TOKEN }}"
+   },
+   "regex": "postgres \\(py310\\-postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "tox-env": "py310-postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/spotify/luigi/b61d78e7787a9c4bd707dd0a8b05c873a47b7c67/tox.ini#L8",
+  "https://raw.githubusercontent.com/spotify/luigi/b61d78e7787a9c4bd707dd0a8b05c873a47b7c67/tox.ini",
+  "config without -n"
+ ]
+}

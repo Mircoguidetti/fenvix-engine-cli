@@ -1,0 +1,71 @@
+{
+ "workflow_file": "api_test.yml",
+ "workflow_path": ".github/workflows/api_test.yml",
+ "test_workflow_file": ".github/workflows/api_test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL,\\ MySQL\\ \\&\\ Redis\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-tests",
+   "name": "PostgreSQL, MySQL & Redis Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/volcengine/OpenViking/2ced8d6ae5ab95b57ef7df9d8a8eff6be12d6b18/.github/workflows/api_test.yml#L191 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/volcengine/OpenViking/2ced8d6ae5ab95b57ef7df9d8a8eff6be12d6b18/.github/workflows/api_test.yml step: uv run --no-sync python -m pytest --noconftest -q -o addopts=''    tests/misc/test_database_integration_ci.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync python -m pytest --noconftest -q -o addopts=''    tests/misc/test_database_integration_ci.py",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync python -m pytest --noconftest -q -o addopts=''    tests/misc/test_database_integration_ci.py` in .",
+   "step_env": {},
+   "env": {
+    "OV_TEST_POSTGRES": "${{ format('{{\"host\":\"{0}\",\"port\":5432,\"user\":\"openviking_test\",\"password\":\"integration-test-password\",\"database\":\"openviking_test\"}}', needs.native-runtime.outputs.test_container != '' && 'postgres' || '127.0.0.1') }}",
+    "OV_TEST_MYSQL": "${{ format('{{\"host\":\"{0}\",\"port\":3306,\"user\":\"openviking_test\",\"password\":\"integration-test-password\",\"database\":\"openviking_test\"}}', needs.native-runtime.outputs.test_container != '' && 'mysql' || '127.0.0.1') }}",
+    "OPENVIKING_WATCH_MYSQL_PARAMS": "${{ format('{{\"host\":\"{0}\",\"port\":3306,\"user\":\"openviking_test\",\"password\":\"integration-test-password\",\"database\":\"openviking_test\"}}', needs.native-runtime.outputs.test_container != '' && 'mysql' || '127.0.0.1') }}",
+    "OPENVIKING_WATCH_POSTGRES_PARAMS": "${{ format('{{\"host\":\"{0}\",\"port\":5432,\"user\":\"openviking_test\",\"password\":\"integration-test-password\",\"database\":\"openviking_test\"}}', needs.native-runtime.outputs.test_container != '' && 'postgres' || '127.0.0.1') }}",
+    "OV_TEST_REDIS": "${{ needs.native-runtime.outputs.test_container != '' && 'redis://redis:6379' || 'redis://127.0.0.1:6379' }}",
+    "OPENVIKING_CONFIG_FILE": "${{ github.workspace }}/.venv/database-test-ov.conf",
+    "UBUNTU_MIRROR": "${{ runner.environment == 'self-hosted' && vars.CI_UBUNTU_MIRROR || '' }}",
+    "DEBIAN_FRONTEND": "noninteractive",
+    "PYTHONIOENCODING": "utf-8",
+    "OV_REQUIRE_RAGFS_BUILD": "0",
+    "OV_SKIP_STUDIO_BUILD": "1",
+    "OV_SKIP_CPP_BUILD": "1",
+    "OV_SKIP_RAGFS_BUILD": "1",
+    "OV_SKIP_OV_BUILD": "1"
+   },
+   "regex": "PostgreSQL,\\ MySQL\\ \\&\\ Redis\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/volcengine/OpenViking/2ced8d6ae5ab95b57ef7df9d8a8eff6be12d6b18/.github/workflows/api_test.yml",
+  "https://raw.githubusercontent.com/volcengine/OpenViking/2ced8d6ae5ab95b57ef7df9d8a8eff6be12d6b18/pyproject.toml",
+  "config without -n"
+ ]
+}

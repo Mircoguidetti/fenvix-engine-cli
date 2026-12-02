@@ -1,0 +1,57 @@
+{
+ "workflow_file": "release-standalone-docker-img-postgres-offical.yml",
+ "workflow_path": ".github/workflows/release-standalone-docker-img-postgres-offical.yml",
+ "test_workflow_file": ".github/workflows/run-backend-tests.yml",
+ "caller_job": "infisical-tests",
+ "test_job_names": [
+  "Run\\ tests\\ before\\ deployment / Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check-be-pr",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/Infisical/infisical/d52f8877031e05f158e24627425f74ace99114e3/.github/workflows/run-backend-tests.yml#L61 compose step: docker compose -f docker-compose.e2e-dbs.yml up (postgres image in docker-compose.dev-read-replica.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Infisical/infisical/d52f8877031e05f158e24627425f74ace99114e3/.github/workflows/run-backend-tests.yml#L63 step: npm run test:unit",
+     "https://raw.githubusercontent.com/Infisical/infisical/d52f8877031e05f158e24627425f74ace99114e3/backend/package.json#L22 test:unit: vitest run -c vitest.unit.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in backend",
+   "step_env": {},
+   "env": {
+    "E2E_TEST_ORACLE_DB_19_HOST": "${{ secrets.E2E_TEST_ORACLE_DB_19_HOST }}",
+    "E2E_TEST_ORACLE_DB_19_USERNAME": "${{ secrets.E2E_TEST_ORACLE_DB_19_USERNAME }}",
+    "E2E_TEST_ORACLE_DB_19_PASSWORD": "${{ secrets.E2E_TEST_ORACLE_DB_19_PASSWORD }}",
+    "E2E_TEST_ORACLE_DB_19_DATABASE": "${{ secrets.E2E_TEST_ORACLE_DB_19_DATABASE }}"
+   },
+   "regex": "Run\\ tests\\ before\\ deployment / Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Infisical/infisical/d52f8877031e05f158e24627425f74ace99114e3/backend/package.json#L22",
+  "https://raw.githubusercontent.com/Infisical/infisical/d52f8877031e05f158e24627425f74ace99114e3/backend/vitest.unit.config.mts",
+  "config without a serial key"
+ ]
+}

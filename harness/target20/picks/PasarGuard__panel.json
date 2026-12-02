@@ -1,0 +1,96 @@
+{
+ "workflow_file": "test-database-migrations.yml",
+ "workflow_path": ".github/workflows/test-database-migrations.yml",
+ "test_workflow_file": ".github/workflows/test-database-migrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres \\(.+?\\)",
+  "test\\-timescaledb \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/.github/workflows/test-database-migrations.yml#L59 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/.github/workflows/test-database-migrations.yml#L47 step: make test",
+     "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/Makefile#L95 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test",
+   "library": null,
+   "app_test": "test target: `make test` in .",
+   "step_env": {},
+   "env": {
+    "PYTEST_ADDOPTS": "--shard-index=${{ matrix.shard }} --shard-count=2"
+   },
+   "regex": "test\\-postgres \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "test-timescaledb",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/.github/workflows/test-database-migrations.yml#L104 services.timescaledb.image timescale/timescaledb:latest-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/.github/workflows/test-database-migrations.yml#L47 step: make test",
+     "https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/Makefile#L95 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test",
+   "library": null,
+   "app_test": "test target: `make test` in .",
+   "step_env": {
+    "ROLE": "all-in-one"
+   },
+   "env": {
+    "PYTEST_ADDOPTS": "--shard-index=${{ matrix.shard }} --shard-count=2",
+    "ROLE": "all-in-one"
+   },
+   "regex": "test\\-timescaledb \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/PasarGuard/panel/2b75db15cb0019a00252c59f9d1c34e6082a121f/Makefile#L95",
+  "",
+  ""
+ ]
+}

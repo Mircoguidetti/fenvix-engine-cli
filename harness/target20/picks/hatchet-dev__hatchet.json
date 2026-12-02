@@ -1,0 +1,59 @@
+{
+ "workflow_file": "sdk-python.yml",
+ "workflow_path": ".github/workflows/sdk-python.yml",
+ "test_workflow_file": ".github/workflows/sdk-python.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?, true\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-python.yml#L115 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-python.yml#L190 step: poetry run pytest -s -vvv --maxfail=5 --capture=no --retries 3 --retry-delay 2 -n 12 --timeout 180 -o timeout_func_only=true"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-python.yml#L150 step `Setup`: go run ./cmd/hatchet-engine --config ./generated/ > engine.log 2>&1 &",
+   "cmd": "poetry run pytest -s -vvv --maxfail=5 --capture=no --retries 3 --retry-delay 2 -n 12 --timeout 180 -o timeout_func_only=true",
+   "library": null,
+   "app_test": "test target: `poetry run pytest -s -vvv --maxfail=5 --capture=no --retries 3 --retry-delay 2 -n 12 --timeout 180 -o timeout_func_only=true` in .; library target (workflow file sdk-python.yml names a library/SDK/client package) counts: the job starts the app backend",
+   "step_env": {},
+   "env": {},
+   "regex": "test \\(.+?, true\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null,
+     "concurrency-in-memory-index": "true"
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 12 https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-python.yml#L190",
+  "",
+  ""
+ ]
+}

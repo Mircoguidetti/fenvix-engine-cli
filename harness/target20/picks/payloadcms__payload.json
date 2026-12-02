@@ -1,0 +1,75 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "int\\-.+?.*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests-int",
+   "name": "int-${{ matrix.database }}${{ matrix.total-shards > 1 && format(' ({0}/{1})', matrix.shard, matrix.total-shards) || '' }}",
+   "postgres": "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/.github/actions/start-services/action.yml#L33 compose step: docker compose -f test/docker-compose.yml --profile storage up (postgres image in examples/astro/payload/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/.github/workflows/main.yml#L401 step: pnpm test:int --shard=${{ matrix.shard }}/${{ matrix.total-shards }} -t '^(?!.*Canary).*$'",
+     "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/package.json#L142 test:int: cross-env NODE_OPTIONS=\"$NODE_OPTIONS --no-deprecation --no-experimental-strip-types\" NODE_NO_WARNINGS=1 DISABLE_LOGGING=true vitest --project int --no-cache"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:int --shard=${{ matrix.shard }}/${{ matrix.total-shards }} -t '^(?!.*Canary).*$'",
+   "library": null,
+   "app_test": "test target: `pnpm test:int --shard=${{ matrix.shard }}/${{ matrix.total-shards }} -t '^(?!.*Canary).*$'` in .",
+   "step_env": {
+    "NODE_OPTIONS": "${{ env.NODE_HEAP_HIGH }}",
+    "PAYLOAD_DATABASE": "${{ matrix.database }}",
+    "POSTGRES_URL": "${{ steps.db.outputs.POSTGRES_URL }}",
+    "MONGODB_URL": "${{ steps.db.outputs.MONGODB_URL }}",
+    "MONGODB_ATLAS_URL": "${{ steps.db.outputs.MONGODB_ATLAS_URL }}"
+   },
+   "env": {
+    "AWS_ENDPOINT_URL": "http://127.0.0.1:4566",
+    "AWS_ACCESS_KEY_ID": "localstack",
+    "AWS_SECRET_ACCESS_KEY": "localstack",
+    "AWS_REGION": "us-east-1",
+    "GH_TOKEN": "${{ github.token }}",
+    "DO_NOT_TRACK": "1",
+    "NODE_OPTIONS": "${{ env.NODE_HEAP_HIGH }}",
+    "PAYLOAD_DATABASE": "${{ matrix.database }}",
+    "POSTGRES_URL": "${{ steps.db.outputs.POSTGRES_URL }}",
+    "MONGODB_URL": "${{ steps.db.outputs.MONGODB_URL }}",
+    "MONGODB_ATLAS_URL": "${{ steps.db.outputs.MONGODB_ATLAS_URL }}"
+   },
+   "regex": "int\\-.+?.*?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (--shard) https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/package.json#L142",
+  "",
+  ""
+ ]
+}

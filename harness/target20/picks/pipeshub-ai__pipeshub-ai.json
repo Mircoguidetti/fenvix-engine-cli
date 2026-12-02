@@ -1,0 +1,88 @@
+{
+ "workflow_file": "db-migrations.yml",
+ "workflow_path": ".github/workflows/db-migrations.yml",
+ "test_workflow_file": ".github/workflows/db-migrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations\\ \\(17,\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "migrations (${{ matrix.pg }}, ${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/pipeshub-ai/pipeshub-ai/d48f1b0eff66197caf0a2ac7a721e99b5d998629/.github/workflows/db-migrations.yml#L101 step: docker run -d --name pg --network host --tmpfs /pgdata:rw,mode=0700 -e PGDATA=/pgdata -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pipeshub-ai/pipeshub-ai/d48f1b0eff66197caf0a2ac7a721e99b5d998629/.github/workflows/db-migrations.yml#L145 step: python -m pytest -q --durations=25 --junitxml=\"$RUNNER_TEMP/db-junit.xml\" $FILES"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --durations=25 --junitxml=\"$RUNNER_TEMP/db-junit.xml\" $FILES",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --durations=25 --junitxml=\"$RUNNER_TEMP/db-junit.xml\" $FILES` in backend/db",
+   "step_env": {
+    "MIGRATE_TEST_PG_EXTERNAL": "127.0.0.1:5432",
+    "MIGRATE_TEST_PGBOUNCER": "/usr/sbin/pgbouncer",
+    "FILES": "${{ matrix.files }}"
+   },
+   "env": {
+    "IMAGE": "${{ matrix.pg == '17' && 'pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd' || 'pgvector/pgvector:0.8.7-pg18-bookworm@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782' }}",
+    "PG_ADMIN_URL": "postgresql://postgres@127.0.0.1:5432/ci_catalog",
+    "PG_BOOTSTRAP_EXTENSIONS": "vector,pg_trgm",
+    "PG_BOOTSTRAP_ALLOW_NO_PASSWORD": "1",
+    "PG_MIGRATE_URL": "postgresql+psycopg://pipeshub_migrate@127.0.0.1:5432/ci_catalog",
+    "MIGRATE_TEST_PG_EXTERNAL": "127.0.0.1:5432",
+    "MIGRATE_TEST_PGBOUNCER": "/usr/sbin/pgbouncer",
+    "FILES": "${{ matrix.files }}"
+   },
+   "regex": "migrations\\ \\(17,\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "pg": "17"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "backend-matrix.yml",
+   ".github/workflows/backend-matrix.yml"
+  ],
+  [
+   "integration-tests.yml",
+   ".github/workflows/integration-tests.yml"
+  ],
+  [
+   "weekly-coverage.yml",
+   ".github/workflows/unit-test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/pipeshub-ai/pipeshub-ai/d48f1b0eff66197caf0a2ac7a721e99b5d998629/.github/workflows/db-migrations.yml#L145",
+  "",
+  ""
+ ]
+}

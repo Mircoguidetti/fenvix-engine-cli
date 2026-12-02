@@ -1,0 +1,30 @@
+{
+ "repo": "paperclipai/paperclip",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "ci / e2e",
+   "file": ".github/workflows/merge-queue-checks.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/paperclipai/paperclip/debfa75a7a851efa92a3757572c1669008e73776/.github/workflows/merge-queue-checks.yml",
+   "regex": "ci\\ /\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "visual",
+   "name": "Storybook visual regression",
+   "file": ".github/workflows/storybook-visual.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/paperclipai/paperclip/debfa75a7a851efa92a3757572c1669008e73776/.github/workflows/storybook-visual.yml",
+   "regex": "Storybook\\ visual\\ regression( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

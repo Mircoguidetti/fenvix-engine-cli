@@ -1,0 +1,42 @@
+{
+ "repo": "payloadcms/payload",
+ "jobs": [
+  {
+   "job_id": "e2e-matrix",
+   "name": "Setup E2E Matrix",
+   "file": ".github/workflows/main.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/.github/workflows/main.yml",
+   "regex": "Setup\\ E2E\\ Matrix( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-prep",
+   "name": "E2E Prep",
+   "file": ".github/workflows/main.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/.github/workflows/main.yml",
+   "regex": "E2E\\ Prep( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "tests-e2e",
+   "name": "E2E - ${{ matrix.suite || 'all suites' }} [${{ matrix.framework }}]${{ matrix.total-shards > 1 && format(' ({0}/{1})', matrix.shard, matrix.total-shards) || '' }}${{ matrix.disableCacheComponents && ' [without cacheComponents]' || '' }}",
+   "file": ".github/workflows/main.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "--shard",
+   "evidence": "https://raw.githubusercontent.com/payloadcms/payload/58c6bf0c2c5a0580756525d4777bf39c20aca41f/.github/workflows/main.yml",
+   "regex": "E2E\\ \\-\\ .*?\\ \\[.*?\\].*?.*?( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,54 @@
+{
+ "repo": "langchain-ai/open-swe",
+ "jobs": [
+  {
+   "job_id": "e2e-changes",
+   "name": "Detect E2E changes",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/langchain-ai/open-swe/eda424e88e0fd088b7c7f8623fd88163eaf5def5/.github/workflows/ci.yml",
+   "regex": "Detect\\ E2E\\ changes( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser-e2e",
+   "name": "Browser E2E (${{ matrix.shard }}/6)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/langchain-ai/open-swe/eda424e88e0fd088b7c7f8623fd88163eaf5def5/.github/workflows/ci.yml",
+   "regex": "Browser\\ E2E\\ \\(.*?/6\\)( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "desktop-e2e",
+   "name": "Desktop E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/langchain-ai/open-swe/eda424e88e0fd088b7c7f8623fd88163eaf5def5/.github/workflows/ci.yml",
+   "regex": "Desktop\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/langchain-ai/open-swe/eda424e88e0fd088b7c7f8623fd88163eaf5def5/.github/workflows/ci.yml",
+   "regex": "Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

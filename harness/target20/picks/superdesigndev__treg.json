@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/superdesigndev/treg/93f5b40d5b8551442336e9f8558a63fb2a23c526/.github/workflows/ci.yml#L102 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/superdesigndev/treg/93f5b40d5b8551442336e9f8558a63fb2a23c526/.github/workflows/ci.yml#L177 step: uv run --frozen --with pytest-xdist python -m pytest -n auto --dist worksteal -v -o faulthandler_timeout=300"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen --with pytest-xdist python -m pytest -n auto --dist worksteal -v -o faulthandler_timeout=300",
+   "library": null,
+   "app_test": "test target: `uv run --frozen --with pytest-xdist python -m pytest -n auto --dist worksteal -v -o faulthandler_timeout=300` in .",
+   "step_env": {},
+   "env": {
+    "TREG_TEST_DB_URL": "postgresql+asyncpg://treg:treg@127.0.0.1:5432/treg_test",
+    "TREG_TEST_POOLER_URL": "postgresql+asyncpg://treg:treg@127.0.0.1:6432/treg_test",
+    "TREG_TEST_KV_URL": "redis://127.0.0.1:6379/15",
+    "TREG_TEST_SHARD": "${{ matrix.shard }}/2",
+    "PYTHONUNBUFFERED": "1",
+    "REDIS_CONTAINER": "${{ job.services.redis.id }}",
+    "PGPASSWORD": "treg"
+   },
+   "regex": "test\\-postgres \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/superdesigndev/treg/93f5b40d5b8551442336e9f8558a63fb2a23c526/.github/workflows/ci.yml#L177",
+  "",
+  ""
+ ]
+}

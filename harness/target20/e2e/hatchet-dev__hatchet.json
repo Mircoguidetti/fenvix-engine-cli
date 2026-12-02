@@ -1,0 +1,138 @@
+{
+ "repo": "hatchet-dev/hatchet",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-seeded",
+   "name": "e2e-seeded",
+   "file": ".github/workflows/app.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubicloud-standard-4",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/app.yml",
+   "regex": "e2e\\-seeded( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright-version",
+   "name": "playwright-version",
+   "file": ".github/workflows/app.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/app.yml",
+   "regex": "playwright\\-version( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-isolated",
+   "name": "e2e-isolated",
+   "file": ".github/workflows/app.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/app.yml",
+   "regex": "e2e\\-isolated( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build-push-e2e-go",
+   "name": "hatchet-e2e-go",
+   "file": ".github/workflows/e2e-image.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/e2e-image.yml",
+   "regex": "hatchet\\-e2e\\-go( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build-push-e2e-python",
+   "name": "hatchet-e2e-python",
+   "file": ".github/workflows/e2e-image.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/e2e-image.yml",
+   "regex": "hatchet\\-e2e\\-python( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build-push-e2e-typescript",
+   "name": "hatchet-e2e-typescript",
+   "file": ".github/workflows/e2e-image.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/e2e-image.yml",
+   "regex": "hatchet\\-e2e\\-typescript( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build-push-e2e-ruby",
+   "name": "hatchet-e2e-ruby",
+   "file": ".github/workflows/e2e-image.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/e2e-image.yml",
+   "regex": "hatchet\\-e2e\\-ruby( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test-e2e",
+   "name": "test-e2e",
+   "file": ".github/workflows/sdk-typescript.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubicloud-standard-4",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-typescript.yml",
+   "regex": "test\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "pi-durable-e2e",
+   "name": "pi-durable-e2e",
+   "file": ".github/workflows/sdk-typescript.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubicloud-standard-4",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/sdk-typescript.yml",
+   "regex": "pi\\-durable\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/test.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubicloud-standard-8",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/test.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-pgmq",
+   "name": "e2e-pgmq",
+   "file": ".github/workflows/test.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubicloud-standard-8",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/hatchet-dev/hatchet/0fd5d576496a50b0cf2404fd04f7e605fc8960c6/.github/workflows/test.yml",
+   "regex": "e2e\\-pgmq( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

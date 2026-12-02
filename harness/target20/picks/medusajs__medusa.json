@@ -1,0 +1,117 @@
+{
+ "workflow_file": "action.yml",
+ "workflow_path": ".github/workflows/action.yml",
+ "test_workflow_file": ".github/workflows/action.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "HTTP\\ Integration\\ Tests\\ \\-\\ Shard\\ .+?",
+  "Module\\ Integration\\ Tests\\ \\-\\ Shard\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests-http-matrix",
+   "name": "HTTP Integration Tests - Shard ${{ matrix.shard_index }}",
+   "postgres": "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/.github/workflows/action.yml#L224 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/.github/workflows/action.yml#L338 step: yarn test:integration:http -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}",
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/package.json#L132 test:integration:http: turbo run test:integration:chunk --no-daemon --no-cache --force --filter=integration-tests-http",
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/integration-tests/http/package.json#L9 test:integration:chunk: jest --silent --no-cache --bail --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:integration:http -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}",
+   "library": null,
+   "app_test": "test target: `yarn test:integration:http -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}` in .",
+   "step_env": {
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "NODE_OPTIONS": "--max_old_space_size=4096"
+   },
+   "env": {
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "NODE_OPTIONS": "--max_old_space_size=4096"
+   },
+   "regex": "HTTP\\ Integration\\ Tests\\ \\-\\ Shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "shard_index"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "integration-tests-modules-matrix",
+   "name": "Module Integration Tests - Shard ${{ matrix.shard_index }}",
+   "postgres": "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/.github/workflows/action.yml#L224 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/.github/workflows/action.yml#L416 step: yarn test:integration:modules -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}",
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/package.json#L133 test:integration:modules: turbo run test:integration:chunk --no-daemon --no-cache --force --filter=integration-tests-modules",
+     "https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/integration-tests/http/package.json#L9 test:integration:chunk: jest --silent --no-cache --bail --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:integration:modules -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}",
+   "library": null,
+   "app_test": "test target: `yarn test:integration:modules -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}` in .",
+   "step_env": {
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "CHUNK": "${{ matrix.chunk }}",
+    "CHUNKS": "${{ needs.setup.outputs.module-chunks }}"
+   },
+   "env": {
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "CHUNK": "${{ matrix.chunk }}",
+    "CHUNKS": "${{ needs.setup.outputs.module-chunks }}"
+   },
+   "regex": "Module\\ Integration\\ Tests\\ \\-\\ Shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "shard_index"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard_index) https://raw.githubusercontent.com/medusajs/medusa/070868c1b23efa70dbca731e256a77d052017999/integration-tests/http/package.json#L9",
+  "",
+  ""
+ ]
+}

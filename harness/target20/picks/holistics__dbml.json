@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\ \\(22\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "build (22.x)",
+   "postgres": "https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/.github/workflows/test.yml#L31 services.postgres.image postgres:15-bullseye",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/.github/workflows/test.yml#L111 step: yarn coverage",
+     "https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/package.json#L16 coverage: npx lerna run coverage",
+     "https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/packages/dbml-cli/package.json#L11 coverage: vitest --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn coverage",
+   "library": null,
+   "app_test": "test target: `yarn coverage` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "testtest"
+   },
+   "regex": "build\\ \\(22\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/packages/dbml-cli/package.json#L11",
+  "https://raw.githubusercontent.com/holistics/dbml/8bb98721c916d86ce39805ab6bed498ba6a66b92/packages/dbml-cli/vite.config.ts",
+  "config without a serial key"
+ ]
+}

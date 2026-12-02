@@ -1,0 +1,73 @@
+{
+ "workflow_file": "test_server.yaml",
+ "workflow_path": ".github/workflows/test_server.yaml",
+ "test_workflow_file": ".github/workflows/test_server.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server:\\ Tests\\ \ud83d\udc0d\\ \\(.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Server: Tests \ud83d\udc0d (${{ matrix.shard == 'tinybird' && 'Tinybird' || format('{0}/4', matrix.shard) }})",
+   "postgres": "https://raw.githubusercontent.com/polarsource/polar/b2e191304e82ce419ee27fe4722689d733706f07/.github/workflows/test_server.yaml#L386 services.postgres.image postgres:18.6-bookworm",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/polarsource/polar/b2e191304e82ce419ee27fe4722689d733706f07/.github/workflows/test_server.yaml#L656 step: POLAR_TEST_WORKER_ID=\"gw$i\" uv run pytest -p no:xdist \"${split_args[@]}\" -m \"not tinybird and not benchmark\" -p no:sugar -p no:cov -p no:codspeed -p no:locust -"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/polarsource/polar/b2e191304e82ce419ee27fe4722689d733706f07/.github/workflows/test_server.yaml#L443 step `\ud83d\udc26 Start Tinybird Local`: nohup bash -c '",
+   "cmd": "POLAR_TEST_WORKER_ID=\"gw$i\" uv run pytest -p no:xdist \"${split_args[@]}\" -m \"not tinybird and not benchmark\" -p no:sugar -p no:cov -p no:codspeed -p no:locust --durations=10 \"${files[@]}\" > \"$RUNNER_TEMP/gw$i.log\" 2>&1 &",
+   "library": null,
+   "app_test": "test target: `POLAR_TEST_WORKER_ID=\"gw$i\" uv run pytest -p no:xdist \"${split_args[@]}\" -m \"not tinybird and not benchmark\" -p no:sugar -p no:cov -p no:codspeed -p no:locust -` in ./server",
+   "step_env": {},
+   "env": {
+    "POLAR_ENV": "testing",
+    "POLAR_EMAIL_RENDERER_BINARY_PATH": "${{ matrix.shard == 'tinybird' && '/tmp/email-renderer' || format('{0}/server/emails/bin/react-email-pkg', github.workspace) }}",
+    "POLAR_TEST_DATABASE_TEMPLATE": "polar_test",
+    "POLAR_TEST_SKIP_DB_DROP": "true",
+    "POLAR_TEST_XDIST": "true",
+    "POLAR_TEST_TINYBIRD_REQUIRED": "${{ matrix.shard == 'tinybird' && 'true' || 'false' }}",
+    "BASE_SHA": "${{ github.event.merge_group.base_sha }}",
+    "GHCR_TOKEN": "${{ github.token }}",
+    "PREBAKED_IMAGE": "ghcr.io/polarsource/polar-tinybird-test",
+    "TINYBIRD_PREBAKED": "${{ steps.tinybird.outputs.prebaked }}",
+    "POLAR_TEST_TINYBIRD_TOKEN_FILE": "${{ runner.temp }}/tinybird-token"
+   },
+   "regex": "Server:\\ Tests\\ \ud83d\udc0d\\ \\(.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/polarsource/polar/b2e191304e82ce419ee27fe4722689d733706f07/.github/workflows/test_server.yaml#L656",
+  "",
+  ""
+ ]
+}

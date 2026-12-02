@@ -1,0 +1,30 @@
+{
+ "repo": "pipeshub-ai/pipeshub-ai",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "E2E smoke (browser)",
+   "file": ".github/workflows/e2e-smoke.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/volume=100gb",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/pipeshub-ai/pipeshub-ai/d48f1b0eff66197caf0a2ac7a721e99b5d998629/.github/workflows/e2e-smoke.yml",
+   "regex": "E2E\\ smoke\\ \\(browser\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "${{ matrix.lane == 'harness' && 'es-pr' || 'es-engine-nightly' }} (run.sh ${{ matrix.lane }})",
+   "file": ".github/workflows/harness-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/volume=100gb",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/pipeshub-ai/pipeshub-ai/d48f1b0eff66197caf0a2ac7a721e99b5d998629/.github/workflows/harness-e2e.yml",
+   "regex": ".*?\\ \\(run\\.sh\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  }
+ ]
+}
