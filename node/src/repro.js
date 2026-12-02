@@ -103,10 +103,23 @@ function flatIds(children, idOf, kidsOf) {
 
 const ANSI = /\u001b\[[0-9;]*[A-Za-z]/g;
 
+// A promise-rejection wrapper (database lanes, R10 Proven, amendment A3): the error a runner throws when a promise
+// given to `.resolves` / `.rejects` settled the other way. Its class is an assertion's, but it carries whatever the
+// promise did (a driver timeout, a refused connection). Jest (expect/build/index.js makeResolveMatcher /
+// makeRejectMatcher), Vitest (@vitest/expect `.resolves` / `.rejects`), and node:assert's doesNotReject / rejects.
+const PROMISE_WRAPPER = [
+  /Received promise (rejected instead of resolved|resolved instead of rejected)/,
+  /value must be a promise or a function returning a promise/,
+  /^promise (rejected|resolved) [\s\S]* instead of (resolving|rejecting)/,
+  /^Got unwanted rejection\b/,
+  /^Missing expected rejection\b/,
+];
+
 /**
  * [exception type, phase, message (first lines, 200 chars), file:line of the first frame in the project, constructor
- * name]. The constructor name (database lanes, R10 Proven, review Q1): Jest's `expect` throws a JestAssertionError
- * whose `name` is `Error`.
+ * name, wrapper mark]. The constructor name (database lanes, R10 Proven, review Q1): Jest's `expect` throws a
+ * JestAssertionError whose `name` is `Error`. The wrapper mark ('promise', or '' when none is recognised): amendment
+ * A3, read on the whole message.
  */
 function exceptionOf(err, phase, root) {
   let e = err;
@@ -118,7 +131,8 @@ function exceptionOf(err, phase, root) {
   const text = msg.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 4).join(' / ').slice(0, 200);
   let ctor = '';
   try { ctor = e.constructor && typeof e.constructor.name === 'string' ? e.constructor.name : ''; } catch { ctor = ''; }
-  return [name, phase, text, whereOf(String(e.stack || ''), root), ctor];
+  const wrap = PROMISE_WRAPPER.some((re) => re.test(msg)) ? 'promise' : '';
+  return [name, phase, text, whereOf(String(e.stack || ''), root), ctor, wrap];
 }
 
 function whereOf(stack, root) {

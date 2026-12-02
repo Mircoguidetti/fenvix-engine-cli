@@ -48,6 +48,18 @@ function merge(spec) {
   return { ok: true, status, tests: res.nTests, order_digest: res.orderDigest };
 }
 
+// Database lanes R11 (code review 1, I4): the chain run's arguments, built by trunk's one-lane re-run builder.
+//   detjs db-lanes-args SPEC.json   SPEC: {cmd, argv, files, extra, root}; prints the arguments as a JSON array
+function argsMain(argv) {
+  let spec;
+  try { spec = JSON.parse(fs.readFileSync(argv[0], 'utf8')); } catch (e) {
+    process.stderr.write(`detjs db-lanes-args: cannot read ${argv[0]}: ${e && e.message}\n`);
+    return 2;
+  }
+  process.stdout.write(`${JSON.stringify(rerun.rerunArgv(spec.cmd, spec.argv, spec.files, spec.root || process.cwd(), spec.extra || []))}\n`);
+  return 0;
+}
+
 function main(argv) {
   let spec;
   try { spec = JSON.parse(fs.readFileSync(argv[0], 'utf8')); } catch (e) {
@@ -60,4 +72,4 @@ function main(argv) {
   return r.ok ? 0 : 1;
 }
 
-module.exports = { merge, main };
+module.exports = { merge, main, argsMain };

@@ -74,6 +74,8 @@ PREFIX = "%m [%p] fenvix h=%h d=%d u=%u a=%a e=%e "
 # R8: watched names (S6), matched case-insensitively as plain substrings of a lane statement line
 WATCHED = ("track_counts", "pg_stat_reset", "ctid", "dblink", "postgres_fdw", "log_statement", "log_min_", "set_config")
 # E9: accepted running values of log_min_messages (review round 4 Q2: not `log`)
+END_MARK = "fenvix_end_{run}"  # the end-of-run statement per lane/chain database (code review 1, I5)
+END_WAIT = 30.0  # seconds R8 waits for those lines in the log (a limit this build chose; past it: R6)
 LOG_MIN_OK = {"error", "warning", "notice", "info", "debug1", "debug2", "debug3", "debug4", "debug5"}
 # R2.4: settings whose values are lists stored already quoted: emitted raw (P1d)
 LIST_SETTINGS = ("search_path", "temp_tablespaces", "session_preload_libraries", "shared_preload_libraries",
@@ -133,10 +135,28 @@ def psql(a: Addr, sql: str | None = None, db: str | None = None, *, stdin: str |
     return subprocess.run(cmd, input=stdin, capture_output=True, text=True, env=client_env(a))
 
 
+SECRET_RE = re.compile(r"(\bPASSWORD\s+)'(?:[^']|'')*'", re.I)
+
+
+def redact(text: str) -> str:
+    """A role verifier never leaves in a message (code review 1, I3): PASSWORD '<...>' -> PASSWORD <redacted>."""
+    return SECRET_RE.sub(r"\1<redacted>", text)
+
+
 def q(a: Addr, sql: str, db: str | None = None) -> str:
-    r = psql(a, sql, db)
+    """One statement. A statement carrying a password goes through stdin (never argv), and an error never echoes it."""
+    secret = bool(SECRET_RE.search(sql))
+    r = psql(a, None, db, stdin=sql) if secret else psql(a, sql, db)
     if r.returncode != 0:
-        raise PgError(f"{sql[:120]}: {r.stderr.strip() or r.stdout.strip()}")
+        raise PgError(redact(f"{sql[:120]}: {r.stderr.strip() or r.stdout.strip()}"))
+    return r.stdout.rstrip("\n")
+
+
+def script(a: Addr, sql: str, db: str | None = None) -> str:
+    """Several statements through stdin (one psql parse: a quoted value may hold a newline; code review 1, M2)."""
+    r = psql(a, None, db, stdin=sql)
+    if r.returncode != 0:
+        raise PgError(redact(f"{sql[:120]}: {r.stderr.strip() or r.stdout.strip()}"))
     return r.stdout.rstrip("\n")
 
 
@@ -232,6 +252,8 @@ def _flow(s: str):
 
 
 def _split_key(c: str):
+    if not c:
+        return None, None
     if c[0] in "'\"":
         end = c.find(c[0], 1)
         if end < 0 or not c[end + 1:].startswith(":"):
@@ -386,6 +408,8 @@ def read_workflow(env: dict) -> tuple[Service | None, str]:
         return None, f"E2: workflow {rel} unreadable: {e}"
     except Unreadable as e:
         return None, f"E2: workflow {rel} unreadable: {e}"
+    except Exception as e:  # noqa: BLE001  any reader failure is "unreadable", never a crash (code review 1, B3)
+        return None, f"E2: workflow {rel} unreadable: {type(e).__name__}: {e}"
     if not isinstance(doc, dict) or not isinstance(doc.get("jobs"), dict):
         return None, f"E2: workflow {rel} has no jobs mapping"
     on = doc.get("on", doc.get(True))
@@ -525,11 +549,24 @@ LINE_RE = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d+)?) (\S+) \[(\d+)
                      r"e=([0-9A-Z]{5}) (.*)$")
 
 
+STRAY = "<stray>"  # LogLine.d of a line that neither carries the engine's prefix nor continues one (code review 1, B1)
+
+
 def parse_log(text: str) -> list[LogLine]:
-    out = []
+    """The prefixed lines; a TAB-started line continues the previous line's message (PostgreSQL logs a multi-line
+    statement as one prefixed line, then one TAB-started line per further line). Once the first prefixed line is seen,
+    any other non-empty line is kept as a stray line (d=STRAY, the previous line's time): R8 counts it as touching
+    everything (fail safe)."""
+    out: list[LogLine] = []
     for ln in text.splitlines():
         m = LINE_RE.match(ln)
         if not m:
+            if not out or not ln.strip():
+                continue
+            if ln.startswith("\t"):
+                out[-1].msg += "\n" + ln[1:]
+            else:
+                out.append(LogLine(out[-1].t, "", "", STRAY, "", "", "", ln))
             continue
         t = None
         if m.group(2) in ("UTC", "GMT"):
@@ -596,6 +633,13 @@ def r8(lines: list[LogLine], run: str, windows: dict, job_db: str) -> R8Marks:
     the lane (or chain) databases; a file's start is its boundary measurement, its end its `leave`."""
     m = R8Marks()
     for ln in lines:
+        if ln.d == STRAY:
+            for w in windows.values():
+                fs = _attribute(ln.t, w)
+                m.touch_all.update(fs)
+                if fs:
+                    m.lines.append((ln, "stray", fs))
+            continue
         if ln.e == "55000" and "not currently accepting connections" in ln.msg and _remote(ln.h):
             m.refused.append(ln)
             continue
@@ -928,7 +972,8 @@ def cluster_state(admin: Addr, run: str) -> dict:
 def snap_lines(s: dict) -> list[str]:
     out = []
     for r in s["roles"]:
-        out.append(f"role {r['name']} {r['attrs']} {r['limit']} {r['password'] or '<none>'} {r['valid'] or '<none>'}")
+        pw = ("verifier:" + hashlib.sha256(r["password"].encode()).hexdigest()[:12]) if r["password"] else "<none>"
+        out.append(f"role {r['name']} {r['attrs']} {r['limit']} {pw} {r['valid'] or '<none>'}")
     for m in s["members"]:
         out.append(f"member {m['role']} {m['member']} grantor={m['grantor']} {m['opts']}")
     for d in s["databases"]:
@@ -980,6 +1025,7 @@ class Prepared:
         self.connectable: list[str] = []
         self.baselines: dict[str, tuple[str, float]] = {}
         self.done = False
+        self.old_signals: dict = {}
 
     # -- names
     def lane_name(self, k: int) -> str:
@@ -994,14 +1040,31 @@ class Prepared:
     def read_log(self) -> str:
         return self.e.log.read(self.lock_time)
 
+    def read_log_complete(self, dbs: list[str], deadline: float = END_WAIT) -> str:
+        """R8's read after a run (code review 1, I5): one end-of-run statement per database, then the log is read
+        until each one's line is in it. A read without them is incomplete: PgError (the run goes to R6)."""
+        mark = END_MARK.format(run=self.run)
+        for db in dbs:
+            q(self.admin, f"SELECT 1 /* {mark} */", db)
+        t0 = time.monotonic()
+        while True:
+            text = self.read_log()
+            seen = {ln.d for ln in parse_log(text) if is_statement(ln.msg) and mark in ln.msg}
+            missing = [db for db in dbs if db not in seen]
+            if not missing:
+                return text
+            if time.monotonic() - t0 > deadline:
+                raise PgError(f"R8: the server log lacks the end-of-run line of {', '.join(missing)} after {deadline:g} s")
+            time.sleep(0.5)
+
     def _copy(self, name: str):
         """R2.3-5 for one copy: CREATE DATABASE ... TEMPLATE <job> OWNER <owner>, the items, the row check, then S6."""
         owner = self.x(f"SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = {lit(self.job)}")
         self.x(f"CREATE DATABASE {ident(name)} TEMPLATE {ident(self.job)} OWNER {ident(owner)}")
         self.created.append(name)
         stmts = self.x(copy_items_sql(self.job, name))
-        for s in stmts.splitlines():
-            self.x(s)
+        if stmts.strip():
+            script(self.admin, stmts, "template1")
         got = dbrow(self.admin, name)
         if got != self.before:
             raise PgError(f"R2.5: {name} differs from the job database: {got} != {self.before}")
@@ -1067,6 +1130,12 @@ class Prepared:
                 faults.append(f"R7: {e}")
         shutil.rmtree(self.dumps, ignore_errors=True)
         self.done = True
+        for sig, h in self.old_signals.items():
+            try:
+                signal.signal(sig, h if h is not None else signal.SIG_DFL)
+            except ValueError:
+                pass
+        self.old_signals = {}
         return faults
 
 
@@ -1075,6 +1144,7 @@ def prepare(e: Elig, n: int, run: str) -> Prepared:
     if not re.fullmatch(r"[a-z0-9]{1,20}", run):
         raise NotPrepared(f"run id {run!r} is not [a-z0-9]{{1,20}}")
     p = Prepared(e, run, n)
+    on_signals(p)
     try:
         a = p.admin
         # R2.1
@@ -1145,14 +1215,18 @@ def _self_test(p: Prepared):
 
 
 def on_signals(p: Prepared):
-    """R7 on a catchable signal: clean up, then exit as the signal would."""
+    """R7 on a catchable signal: clean up, then exit as the signal would. Installed by prepare as soon as the run's
+    state exists (code review 1, I1); cleanup puts the previous handlers back (M4)."""
     def handler(sig, _frame):
         if not p.done:
             for f in p.cleanup():
                 sys.stderr.write(f"fenvix-run: database lanes: ENGINE FAULT {f}\n")
         sys.exit(128 + sig)
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(s, handler)
+        try:
+            p.old_signals[s] = signal.signal(s, handler)
+        except ValueError:  # not the main thread: no handler can be installed (the caller's own handling stands)
+            pass
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1212,9 +1286,9 @@ def undo_restore(p: Prepared) -> R9Result:
     def do(sql, db="template1"):
         try:
             q(a, sql, db)
-            done.append(sql)
+            done.append(redact(sql))
         except (PgError, OSError) as e:
-            fails.append(f"{sql[:100]}: {e}")
+            fails.append(redact(f"{sql[:100]}: {e}"))
 
     restarted = False
     try:
@@ -1463,13 +1537,23 @@ def failed_by_label(res: dict, labels: list[str]) -> dict[str, list[str]]:
     return out
 
 
+def used_db(d, rwf) -> bool:
+    """R10 Proven's "connected to the service": the file's own footprint saw a connection, or its lane database shows
+    activity in its window (its measured reads or writes: a connection it did not open itself, such as a child
+    process's; code review 1, I6)."""
+    return (isinstance(d, dict) and bool(d.get("connect_service"))) or bool(rwf and (rwf[0] or rwf[1]))
+
+
 def assertion_only(res: dict, label: str, failed: list[str]) -> bool:
     """R10 Proven: every failed record is an assertion failure by error class, from the repro side data (exceptions
-    [id][0]; file_error[0]): AssertionError, or a recorded constructor name JestAssertionError (review Q1). No recorded
-    exception: not an assertion (fail safe)."""
+    [id][0]; file_error[0]): AssertionError, or a recorded constructor name JestAssertionError (review Q1), that is not a
+    promise-rejection wrapper (amendment A3). No recorded exception: not an assertion (fail safe)."""
     exc = res.get("exceptions") or {}
     def ok(e):
-        return isinstance(e, list) and bool(e) and (e[0] == "AssertionError" or (len(e) > 4 and e[4] == "JestAssertionError"))
+        # amendment A3: a promise-rejection wrapper (Jest/Vitest .resolves/.rejects) is not an assertion; e[5] is
+        # repro.exceptionOf's wrapper mark ("" when none was recognised; absent: not an assertion, fail safe)
+        return isinstance(e, list) and len(e) > 5 and e[5] == "" and \
+            (e[0] == "AssertionError" or e[4] == "JestAssertionError")
     fe = (res.get("file_errors") or {}).get(label_file(label))
     if fe is not None and not ok(fe):
         return False
@@ -1552,7 +1636,7 @@ def judge(p: Prepared, meta: dict, res: dict, code: int, incomplete: str | None,
     unproven = set(marks.unproven)
     for f in order:
         d = (db.get("files") or {}).get(f)
-        if failed[f] and isinstance(d, dict) and d.get("connect_service") and not assertion_only(res, f, failed[f]):
+        if failed[f] and used_db(d, rw.get(f)) and not assertion_only(res, f, failed[f]):
             unproven.add(f)
     proven, wr = prove(order, lane, rw, unproven)
     j = Judged("lanes", proven=proven, rw=rw, wr=wr, order=order, marks=marks,
@@ -1566,11 +1650,11 @@ def judge(p: Prepared, meta: dict, res: dict, code: int, incomplete: str | None,
             return j
     elif code != 0:
         return Judged("r6", f"lane exit {code} and every failed record belongs to unproven files, or none (R12)",
-                      marks=marks)
+                      marks=marks, proven=proven, unproven=j.unproven)
     if not j.unproven:
         return j
     if db.get("coverage"):
-        return Judged("r6", "coverage on with unproven files (R12)", marks=marks)
+        return Judged("r6", "coverage on with unproven files (R12)", marks=marks, proven=proven, unproven=j.unproven)
     j.kind = "chains"
     j.chains = chains(order, rw, wr, proven)
     return j
@@ -1609,7 +1693,7 @@ def recheck_chains(p: Prepared, j: Judged, meta: dict, res: dict, code: int, inc
     # is not an assertion failure is not shown to be the serial outcome (T19: two chains creating one role)
     for f in sorted(targets):
         d = (db.get("files") or {}).get(f)
-        if failed[f] and isinstance(d, dict) and d.get("connect_service") and not assertion_only(res, f, failed[f]):
+        if failed[f] and used_db(d, rw_re.get(f)) and not assertion_only(res, f, failed[f]):
             return f"chain target {f} failed without an assertion failure (R10, R12)"
     if code != 0 and not any(failed[f] for f in targets):
         return f"chain run exit {code} without a failed record of a chain target (R12)"
@@ -1629,42 +1713,23 @@ def write_config(path: Path, p: Prepared, dbs: list[str], env: dict) -> None:
         json.dump(cfg, fh)
 
 
-def chain_args(runner: str, args: list[str], labels: list[str], project: Path) -> list[str]:
-    """The chain run's runner arguments: the job's options (no file selection: the chain files are the arguments, as
-    node/src/parallel-rerun.js builds them), no wrapper-owned or lane options."""
-    keep, skip = [], False
-    for a in args:
-        if skip:
-            skip = False
-            continue
-        if DET_OWN.match(a):
-            if "=" not in a and a in ("--det-trace", "--det-compare", "--det-order", "--det-outcomes", "--det-workers",
-                                      "--det-plan", "--det-cache", "--det-cache-receipts", "--det-cache-summary",
-                                      "--det-cache-max-age"):
-                skip = True
-            continue
-        if a.startswith("-"):
-            keep.append(a)
-    paths = list(dict.fromkeys(str(project / label_file(lb)) for lb in labels))
-    if runner == "jest":
-        return [*keep, "--runTestsByPath", *paths]
-    if runner == "vitest":
-        return ["run", *[k for k in keep if k not in ("run",)], *paths]
-    return [*keep, *paths]
-
-
 def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str], project: Path, out: Path,
-             outputs: tuple[Path, Path], run_detjs, read_lane, proof_of, merge, log, docker: str = "docker"):
+             outputs: tuple[Path, Path], run_detjs, read_lane, proof_of, merge, log, docker: str = "docker",
+             rerun_argv=None):
     """The database-lane run of one `fenvix-run node` job. Returns (code, info), or (None, info) when the job keeps
     trunk behaviour (not eligible, or R2 failed and was cleaned up). run_detjs(args, env) -> code; read_lane(outcomes,
-    trace) -> (meta, res, footer); proof_of(meta, footer, res) -> incomplete field or None; merge(...) -> error or None."""
+    trace) -> (meta, res, footer); proof_of(meta, footer, res) -> incomplete field or None; merge(...) -> error or None;
+    rerun_argv(args, files, extra) -> the chain run's detjs arguments (trunk's one-lane re-run builder)."""
     import secrets
     info: dict = {"used": False}
     n, why_n = lanes_for(runner, runner_args)
     if not n or n <= 1:
         info["reason"] = why_n if not n else f"E1: {n} lane ({why_n})"
         return None, info
-    e = eligible(env, runner, n, docker=docker)
+    try:
+        e = eligible(env, runner, n, docker=docker)
+    except Exception as x:  # noqa: BLE001  R1 never crashes a job: trunk behaviour (code review 1, B3)
+        e = Elig(False, f"R1: eligibility check failed: {type(x).__name__}: {x}")
     if not e.ok:
         info["reason"] = e.reason
         if not e.reason.startswith("E2: GITHUB_") and not e.reason.startswith("E1"):
@@ -1678,67 +1743,85 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
         info["reason"] = f"R2: {x}"
         log(f"database lanes: not prepared ({x}); the job runs as today")
         return None, info
-    on_signals(p)
     log(f"database lanes: {n} copies of {e.job.db} (run {run_id}) in {time.monotonic() - t0:.2f} s")
     info.update({"used": True, "run": run_id, "lanes": n, "job_database": e.job.db, "service_key": e.service_key,
                  "prepare_seconds": round(time.monotonic() - t0, 3)})
     outcomes_p, trace_p = outputs
     work = out / "dblanes"
     work.mkdir(parents=True, exist_ok=True)
+    # the lane configuration holds the admin password and the lane URLs: a 0700 directory outside `out` (which a job
+    # may upload), removed when the run ends (code review 1, I2)
+    cfgdir = Path(tempfile.mkdtemp(prefix=f"fenvix-dblanes-cfg-{run_id}-"))
+    os.chmod(cfgdir, 0o700)
     s3 = None
     judged: Judged | None = None
     try:
-        cfg = work / "lanes.json"
-        write_config(cfg, p, p.lane_dbs, env)
-        a2 = list(args) + ([] if any(x.startswith("--det-workers") for x in args) else [f"--det-workers={n}"])
-        code = run_detjs(a2, {**env, "DETJS_DB_LANES": str(cfg)})
-        after = {d: (measure(p.admin, d), time.time()) for d in p.lane_dbs}
-        meta, res, footer = read_lane(outcomes_p, trace_p)
-        judged = judge(p, meta, res, code, proof_of(meta, footer, res), after, p.read_log())
-        info["proven"] = sorted(f for f, ok in judged.proven.items() if ok)
-        info["unproven"] = judged.unproven
-        if judged.marks:
-            info["r8"] = [f"{kind} {ln.e} d={ln.d}: {', '.join(fs)}" for ln, kind, fs in judged.marks.lines][:50]
-        if judged.kind == "chains":
-            info["chains"] = judged.chains
-            dbs = p.make_chains(len(judged.chains))
-            cfg2 = work / "chains.json"
-            write_config(cfg2, p, dbs, env)
-            plan = work / "chain-plan.json"
-            # one chain alone would be a one-lane run, which has no lanes to measure in: an empty second lane keeps it
-            # a planned lane run (the empty lane runs nothing and gets no database)
-            plan.write_text(json.dumps({"lanes": judged.chains + ([[]] if len(judged.chains) == 1 else [])}))
-            t_c, o_c = work / "chain-trace.jsonl", work / "chain-outcomes.json"
-            for x in (t_c, o_c):
-                x.unlink(missing_ok=True)
-            labels = [f for c in judged.chains for f in c]
-            ca = ["--det", f"--det-trace={t_c}", f"--det-outcomes={o_c}", f"--det-plan={plan}",
-                  *chain_args(runner, runner_args, labels, project)]
-            if runner == "vitest":
-                ca = ["--det", f"--det-trace={t_c}", f"--det-outcomes={o_c}", f"--det-plan={plan}",
-                      *chain_args(runner, runner_args, labels, project)]
-            code_c = run_detjs(ca, {**env, "DETJS_DB_LANES": str(cfg2)})
-            after_c = {d: (measure(p.admin, d), time.time()) for d in p.chain_dbs}
-            meta_c, res_c, footer_c = read_lane(o_c, t_c)
-            why = recheck_chains(p, judged, meta_c, res_c, code_c, proof_of(meta_c, footer_c, res_c), after_c, p.read_log())
-            if why is None:
-                err = merge(trace_p, t_c, outcomes_p, o_c, [label_file(f) for f in judged.unproven],
-                            {"run": run_id, "chains": judged.chains, "unproven": judged.unproven})
-                if err:
-                    why = f"the merge of the chain records failed: {err} (R12)"
-            if why:
-                judged = Judged("r6", why, r9=not run_checks(p).ok, marks=judged.marks)
-            else:
-                info["result"] = "lanes + chains" + (f" ({judged.cause})" if judged.cause else "")
-                code = merged_code(outcomes_p)
-                if judged.cause:  # A1: the job's colour does not change
-                    code = max(code, 1)
-        elif judged.kind == "lanes":
-            info["result"] = "lanes" + (f" ({judged.cause})" if judged.cause else "")
-            if judged.cause and code == 0:
-                code = 1
+        try:
+            cfg = cfgdir / "lanes.json"
+            write_config(cfg, p, p.lane_dbs, env)
+            a2 = list(args) + ([] if any(x.startswith("--det-workers") for x in args) else [f"--det-workers={n}"])
+            code = run_detjs(a2, {**env, "DETJS_DB_LANES": str(cfg)})
+            after = {d: (measure(p.admin, d), time.time()) for d in p.lane_dbs}
+            meta, res, footer = read_lane(outcomes_p, trace_p)
+            judged = judge(p, meta, res, code, proof_of(meta, footer, res), after, p.read_log_complete(p.lane_dbs))
+            info["proven"] = sorted(f for f, ok in judged.proven.items() if ok)
+            info["unproven"] = judged.unproven
+            if judged.marks:
+                info["r8"] = [f"{kind} {ln.e} d={ln.d}: {', '.join(fs)}" for ln, kind, fs in judged.marks.lines][:50]
+            if judged.kind == "chains":
+                info["chains"] = judged.chains
+                dbs = p.make_chains(len(judged.chains))
+                cfg2 = cfgdir / "chains.json"
+                write_config(cfg2, p, dbs, env)
+                plan = work / "chain-plan.json"
+                # one chain alone would be a one-lane run, which has no lanes to measure in: an empty second lane
+                # keeps it a planned lane run (the empty lane runs nothing and gets no database)
+                plan.write_text(json.dumps({"lanes": judged.chains + ([[]] if len(judged.chains) == 1 else [])}))
+                t_c, o_c = work / "chain-trace.jsonl", work / "chain-outcomes.json"
+                for x in (t_c, o_c):
+                    x.unlink(missing_ok=True)
+                labels = [f for c in judged.chains for f in c]
+                if rerun_argv is None:
+                    raise PgError("R11: no chain argument builder")
+                # the chain run's arguments: built by trunk's one-lane re-run builder (node/src/parallel-rerun.js
+                # rerunArgv: the job's own arguments, its options with their values, then the chain files; code review
+                # 1, I4)
+                ca = rerun_argv(args, [label_file(f) for f in dict.fromkeys(labels)],
+                                [f"--det-trace={t_c}", f"--det-outcomes={o_c}", f"--det-plan={plan}"])
+                code_c = run_detjs(ca, {**env, "DETJS_DB_LANES": str(cfg2)})
+                after_c = {d: (measure(p.admin, d), time.time()) for d in p.chain_dbs}
+                meta_c, res_c, footer_c = read_lane(o_c, t_c)
+                why = recheck_chains(p, judged, meta_c, res_c, code_c, proof_of(meta_c, footer_c, res_c), after_c,
+                                     p.read_log_complete(p.chain_dbs))
+                if why is None:
+                    err = merge(trace_p, t_c, outcomes_p, o_c, [label_file(f) for f in judged.unproven],
+                                {"run": run_id, "chains": judged.chains, "unproven": judged.unproven})
+                    if err:
+                        why = f"the merge of the chain records failed: {err} (R12)"
+                if why:
+                    judged = Judged("r6", why, r9=not run_checks(p).ok, marks=judged.marks)
+                else:
+                    info["result"] = "lanes + chains" + (f" ({judged.cause})" if judged.cause else "")
+                    lane_code = code
+                    code = merged_code(outcomes_p)
+                    if judged.cause:  # A1: the job's colour does not change (nor a run-level exit 2: M6)
+                        code = max(code, lane_code, 1)
+            elif judged.kind == "lanes":
+                info["result"] = "lanes" + (f" ({judged.cause})" if judged.cause else "")
+                if judged.cause and code == 0:
+                    code = 1
+        except Exception as x:  # noqa: BLE001  after R2 any engine error is R6, never a crash (code review 1, B2)
+            try:
+                r9 = not run_checks(p).ok
+            except Exception:  # noqa: BLE001
+                r9 = True
+            judged = Judged("r6", f"engine error: {redact(f'{type(x).__name__}: {x}')[:400]}", r9=r9,
+                            marks=judged.marks if judged is not None else None)
         if judged.kind == "r6" and judged.r9:
-            r = undo_restore(p)
+            try:
+                r = undo_restore(p)
+            except Exception as x:  # noqa: BLE001  an R9 that cannot finish is S3 (not proven), never a crash (B2)
+                r = R9Result(False, f"R9 did not finish: {redact(f'{type(x).__name__}: {x}')[:400]}")
             info["r9"] = {"equal": r.equal, "why": r.why}
             if not r.equal:
                 s3 = r.why
@@ -1747,6 +1830,7 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
         for f in faults:
             log(f"database lanes: ENGINE FAULT {f}")
         info["cleanup_faults"] = faults
+        shutil.rmtree(cfgdir, ignore_errors=True)
     if judged is not None and judged.kind == "r6":
         info["result"] = f"one lane ({judged.cause})"
         log(f"database lanes: {judged.cause}; ran one lane")

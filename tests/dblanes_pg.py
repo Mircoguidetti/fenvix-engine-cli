@@ -139,6 +139,13 @@ if a[:1] == ["ps"]:
         print(cfg["id"])
     sys.exit(0)
 if a[:1] == ["logs"]:
+    n = cfg.get("fail_logs_after")  # tests: `docker logs` fails from its (n+1)-th call (code review 1, B2)
+    if n is not None:
+        cf = cfg["log"] + ".logs-calls"
+        c = int(open(cf).read()) if os.path.exists(cf) else 0
+        open(cf, "w").write(str(c + 1))
+        if c >= n:
+            sys.stderr.write("Error response from daemon: simulated failure\n"); sys.exit(1)
     since = None
     if "--since" in a:
         since = float(a[a.index("--since") + 1])

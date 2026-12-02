@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -59,6 +60,22 @@ def test_t1_lane_row_equals_job_row(pg, tmp_path):
     finally:
         assert p.cleanup() == []
     assert no_lanes_left(pg, "t1")
+
+
+def test_t1_comment_with_newline(pg, tmp_path):
+    """protects: R2.4-5 (code review 1, M2). fails_when: a database comment holding a newline breaks R2 (no lanes) or
+    the lane row differs from the job row."""
+    fresh_db(pg, "t1ndb")
+    pg.psql("template1", "COMMENT ON DATABASE t1ndb IS E'line one\\nline two; DROP'")
+    e = elig(pg, job_env(pg, tmp_path, "t1ndb"))
+    assert e.ok, e.reason
+    before = D.dbrow(e.admin, "t1ndb")
+    p = D.prepare(e, 2, "t1n")
+    try:
+        for db in p.lane_dbs:
+            assert D.dbrow(e.admin, db, lane=True) == before
+    finally:
+        assert p.cleanup() == []
 
 
 # ---------------------------------------------------------------------------------------------------------------- T2
@@ -169,6 +186,17 @@ def test_t7_control_postgres_only(pg, tmp_path):
     fresh_db(pg, "t7db")
     e = elig(pg, job_env(pg, tmp_path, "t7db"))
     assert e.ok, e.reason
+
+
+def test_t7_comment_sequence_item_fails_closed(pg, tmp_path):
+    """protects: E2, criterion 4 (code review 1, B3). fails_when: a workflow with a "- # comment" sequence item raises
+    (any eligible-runner job crashes) instead of a clean E2 answer."""
+    fresh_db(pg, "t7db")
+    env = job_env(pg, tmp_path, "t7db", wf="pg_comment_item.yml")
+    e = elig(pg, env)  # must not raise
+    assert not e.ok and "E2" in e.reason, e.reason
+    svc, why = D.read_workflow(env)
+    assert svc is None and "unreadable" in why, why
 
 
 # --------------------------------------------------------------------------------------------------------------- T12
@@ -327,6 +355,27 @@ def test_t15_statement_lines_touch_all():
     assert m.touch_all == {"f2"}  # the self-test's statement (before the baseline) marks no file
 
 
+@pytest.mark.parametrize("head", ["LOG:  statement: SELECT 1", "LOG:  execute <unnamed>: SELECT 1"])
+def test_t24_watched_name_on_a_continuation_line(head):
+    """protects: R8 S6 (code review 1, B1). fails_when: a watched name on the second line of a logged statement (a TAB
+    continuation line, simple or extended protocol) leaves its file proven."""
+    log = _line(3, "fenvix_lane_r1_1", "00000", head) + "\n\t  , set_config('log_statement', 'none', false);"
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    assert m.touch_all == {"f1"}, m
+
+
+def test_t24_unparsed_line_in_the_run_touches_all():
+    """B1 (fail safe): a non-empty line that neither carries the engine's prefix nor continues a statement, once the
+    prefix is in effect, marks every file of every lane at that time as touching everything."""
+    log = "\n".join([_line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT 1"),
+                     "some stray output without the prefix"])
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    assert m.touch_all == {"f1"}, m
+    before = D.r8(D.parse_log("entrypoint: starting\n" + _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT 1")),
+                  "r1", WINDOWS, job_db="appdb")
+    assert before.touch_all == set()  # before the first prefixed line: the customer's prefix era, not the run
+
+
 # --------------------------------------------------------------------------------------------------------------- T16
 def test_t16_refused_lines():
     """protects: R8 refused. fails_when: a TCP refused attempt is missed, a [local] one counted, or the self-test
@@ -408,6 +457,38 @@ def test_t17_undo_restore(pg, tmp_path):
     assert pg.psql("template1", "SELECT current_user, current_setting('work_mem')", user="aux", pw="aux_pw") == "aux|3MB"
     assert pg.psql("t17db", "SELECT current_user", user="legacy", pw="legacy_pw") == "legacy"
     assert pg.psql("postgres", "SELECT count(*) FROM pg_namespace WHERE nspname='app_schema'") in ("0", "1")
+
+
+def test_t17_role_verifiers_never_leave(pg, tmp_path, monkeypatch):
+    """protects: R9, code quality "the password only in PGPASSWORD" (code review 1, I3). fails_when: a role verifier
+    appears in a psql argv, in R9's messages, or in snap_lines."""
+    fresh_db(pg, "t17vdb")
+    pg.psql("template1", "DROP ROLE IF EXISTS vrole")
+    pg.psql("template1", "SET password_encryption = 'md5'; CREATE ROLE vrole LOGIN PASSWORD 'v_pw'")
+    verifier = pg.psql("template1", "SELECT rolpassword FROM pg_authid WHERE rolname = 'vrole'")
+    assert verifier.startswith("md5")
+    e = elig(pg, job_env(pg, tmp_path, "t17vdb"))
+    p = D.prepare(e, 1, "t17v")
+    argv = []
+    real = D.subprocess.run
+
+    def spy(cmd, *a, **k):
+        argv.append(" ".join(map(str, cmd)))
+        return real(cmd, *a, **k)
+    try:
+        pg.psql(p.lane_dbs[0], "ALTER ROLE vrole PASSWORD 'other'")
+        monkeypatch.setattr(D.subprocess, "run", spy)
+        r = D.undo_restore(p)
+        assert r.equal, r.why
+        bad = [x for x in argv if verifier in x or re.search(r"PASSWORD\s+'", x, re.I)]
+        assert not bad, bad
+        assert verifier not in r.why and not any(verifier in str(x) for x in r.statements)
+        assert not any(verifier in x for x in D.snap_lines(D.cluster_state(e.admin, "t17v")))
+    finally:
+        monkeypatch.setattr(D.subprocess, "run", real)
+        assert p.cleanup() == []
+    assert pg.psql("template1", "SELECT current_user", user="vrole", pw="v_pw") == "vrole"
+    pg.psql("template1", "DROP ROLE vrole")
 
 
 def test_t17_restart_reported(tmp_path):
@@ -496,6 +577,172 @@ def test_t20_sigterm(pg, tmp_path):
     _clean_state(pg, "t20sig", "t20db", before, prefix)
 
 
+def _repair(pg, run):
+    """After a test that may leave R2's state behind: unlock, untemplate, drop the run's databases, reset the prefix."""
+    for db in pg.psql("template1", "SELECT datname FROM pg_database WHERE NOT datallowconn AND datname <> 'template0'").split():
+        pg.psql("template1", f"ALTER DATABASE {db} ALLOW_CONNECTIONS true")
+    for db in pg.psql("template1", "SELECT datname FROM pg_database WHERE datistemplate AND datname NOT IN "
+                      "('template0', 'template1')").split():
+        pg.psql("template1", f"ALTER DATABASE {db} IS_TEMPLATE false")
+    for db in pg.psql("template1", f"SELECT datname FROM pg_database WHERE datname LIKE 'fenvix_%{run}%'").split():
+        pg.psql("template1", f"DROP DATABASE {db} WITH (FORCE)")
+    pg.psql("template1", "ALTER SYSTEM RESET log_line_prefix")
+    pg.psql("template1", "SELECT pg_reload_conf()")
+
+
+def test_t20_sigterm_during_prepare(pg, tmp_path):
+    """protects: R7 "always (error or catchable signal)" (code review 1, I1). fails_when: a SIGTERM between copy 1 and
+    copy 2 of R2 leaves a lock, a template flag, a lane database or the engine's prefix behind."""
+    fresh_db(pg, "t20db")
+    before = D.dbrow(D.Addr("127.0.0.1", pg.published, "postgres", "postgres", "template1"), "t20db")
+    prefix = pg.psql("template1", "SHOW log_line_prefix")
+    env = job_env(pg, tmp_path, "t20db")
+    script = (f"import sys, time; sys.path.insert(0, {str(ROOT / 'runner')!r}); import dblanes as D\n"
+              f"env = {json.dumps(env)}\n"
+              f"e = D.eligible(env, 'vitest', 3, docker={str(pg.shim / 'docker')!r})\n"
+              "orig = D.Prepared._copy\n"
+              "def slow(self, name):\n"
+              "    orig(self, name)\n"
+              "    if name.endswith('_1'):\n"
+              "        print('COPIED1', flush=True); time.sleep(60)\n"
+              "D.Prepared._copy = slow\n"
+              "D.prepare(e, 3, 't20mid')\n")
+    proc = subprocess.Popen([sys.executable, "-c", script], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        assert proc.stdout.readline().strip() == "COPIED1", proc.stderr.read()
+        proc.send_signal(signal.SIGTERM)
+        proc.wait(timeout=60)
+        assert proc.returncode != 0
+        _clean_state(pg, "t20mid", "t20db", before, prefix)
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+        _repair(pg, "t20mid")
+
+
+def _run_node(pg, tmp_path, monkeypatch, db, *, after_lane=None, judged=None):
+    """D.run_node with real R1/R2/R7 on the scratch cluster and stand-ins for detjs: every run exits 0 and writes nothing.
+    after_lane() is called right after the lane run (to break something); judged replaces judge's verdict."""
+    fresh_db(pg, db)
+    env = {**job_env(pg, tmp_path, db), "PATH": os.environ.get("PATH", "")}
+    calls = []
+    state = {"lane_done": False}
+
+    def run_detjs(a, e):
+        calls.append((list(a), dict(e)))
+        if not state["lane_done"]:
+            state["lane_done"] = True
+            if after_lane:
+                after_lane()
+        return 0
+    if judged is not None:
+        monkeypatch.setattr(D, "judge", lambda *a, **k: judged)
+    out = tmp_path / "out"
+    out.mkdir()
+    code, info = D.run_node(env=env, runner="vitest", args=["--det", "run", "--maxWorkers=2"],
+                            runner_args=["run", "--maxWorkers=2"], project=tmp_path, out=out,
+                            outputs=(out / "outcomes.json", out / "trace.jsonl"), run_detjs=run_detjs,
+                            read_lane=lambda o, t: ({}, {}, {}), proof_of=lambda *a: None, merge=lambda *a: None,
+                            log=lambda m: None, docker=str(pg.shim / "docker"))
+    return code, info, calls, out
+
+
+def _went_r6(code, info, calls, pg):
+    assert info.get("used") and info.get("result", "").startswith("one lane (engine error"), info
+    last_args, last_env = calls[-1]
+    assert "--det-workers=1" in last_args and "DETJS_DB_LANES" not in last_env, calls[-1]
+    assert code == 0
+    assert pg.psql("template1", "SELECT count(*) FROM pg_database WHERE datname LIKE 'fenvix_%'") == "0"
+    assert pg.psql("template1", "SELECT count(*) FROM pg_database WHERE NOT datallowconn AND datname <> 'template0'") == "0"
+
+
+def test_b2_docker_logs_failure_goes_r6(pg, tmp_path, monkeypatch):
+    """protects: R5/R6 (code review 1, B2). fails_when: `docker logs` failing after the lane run raises out of
+    run_node (an engine-caused red) instead of R6 with the one-lane run's exit code."""
+    cfg = json.loads((pg.shim / "docker-shim.json").read_text())
+    calls_file = Path(cfg["log"] + ".logs-calls")
+    calls_file.unlink(missing_ok=True)
+    (pg.shim / "docker-shim.json").write_text(json.dumps({**cfg, "fail_logs_after": 1}))
+    try:
+        code, info, calls, _ = _run_node(pg, tmp_path, monkeypatch, "b2db")
+    finally:
+        (pg.shim / "docker-shim.json").write_text(json.dumps(cfg))
+        calls_file.unlink(missing_ok=True)
+        _repair(pg, "")
+    _went_r6(code, info, calls, pg)
+
+
+def test_b2_chain_copy_failure_goes_r6(pg, tmp_path, monkeypatch):
+    """B2: a CREATE DATABASE failure while making the chain copies goes to R6."""
+    def boom(self, k):
+        raise D.PgError("CREATE DATABASE: could not write to file (disk full)")
+    monkeypatch.setattr(D.Prepared, "make_chains", boom)
+    j = D.Judged("chains", chains=[["tests/a.test.js"]], unproven=["tests/a.test.js"], order=["tests/a.test.js"])
+    try:
+        code, info, calls, _ = _run_node(pg, tmp_path, monkeypatch, "b2db", judged=j)
+    finally:
+        _repair(pg, "")
+    _went_r6(code, info, calls, pg)
+
+
+def test_b2_undo_failure_is_not_proven(pg, tmp_path, monkeypatch):
+    """B2: R9 failing on a catalogue read (cluster_state) ends in R6 and NOT PROVEN (S3), never a traceback."""
+    real = D.cluster_state
+    broken = {"on": False}
+
+    def cs(admin, run):
+        if broken["on"]:
+            raise D.PgError("cluster_state: server closed the connection")
+        return real(admin, run)
+    monkeypatch.setattr(D, "cluster_state", cs)
+    j = D.Judged("r6", "a cluster check failed (R5)", r9=True)
+    try:
+        code, info, calls, _ = _run_node(pg, tmp_path, monkeypatch, "b2db", judged=j,
+                                         after_lane=lambda: broken.update(on=True))
+    finally:
+        _repair(pg, "")
+    assert info.get("result", "").startswith("one lane"), info
+    assert info.get("not_proven") and code == 1, info
+    assert "--det-workers=1" in calls[-1][0]
+
+
+def test_i2_no_credentials_left_in_out(pg, tmp_path, monkeypatch):
+    """protects: code quality "the password only in PGPASSWORD" (code review 1, I2). fails_when: the admin password or
+    a lane URL is left in a file under the output directory, or the lane configuration outlives the run."""
+    seen = []
+    code, info, calls, out = _run_node(pg, tmp_path, monkeypatch, "i2db")
+    for a, e in calls:
+        if "DETJS_DB_LANES" in e:
+            seen.append(Path(e["DETJS_DB_LANES"]))
+    assert seen, calls
+    for f in seen:
+        assert not f.exists(), f
+        assert out not in f.parents, f
+    for f in out.rglob("*"):
+        if f.is_file():
+            t = f.read_text(errors="replace")
+            assert "postgres:postgres@" not in t and '"password"' not in t, f
+
+
+def test_i5_log_read_waits_for_end_markers(pg, tmp_path):
+    """protects: R8 (code review 1, I5). fails_when: the log read after a run is taken as complete without each lane's
+    end-of-run line, so a late line of a lane's last file is missed."""
+    fresh_db(pg, "i5db")
+    e = elig(pg, job_env(pg, tmp_path, "i5db"))
+    p = D.prepare(e, 2, "i5")
+    try:
+        text = p.read_log_complete(p.lane_dbs, deadline=20)
+        lines = D.parse_log(text)
+        for db in p.lane_dbs:
+            assert any(l.d == db and D.END_MARK.format(run="i5") in l.msg for l in lines), db
+        real = p.e.log.read
+        p.e.log.read = lambda since: "\n".join(x for x in real(since).splitlines() if "fenvix_end_i5" not in x)
+        with pytest.raises(D.PgError):
+            p.read_log_complete(p.lane_dbs, deadline=2)
+    finally:
+        assert p.cleanup() == []
+
+
 # --------------------------------------------------------------------------------------------------------------- T24
 def test_t24_e9_role_setting(pg, tmp_path):
     """protects: E9, R8 S6. fails_when: ALTER ROLE app SET log_statement = 'none' gets lanes (rv3, P20)."""
@@ -537,5 +784,19 @@ def test_t24_lane_log_statement(pg, tmp_path):
         lines = [l for l in D.parse_log(p.read_log()) if l.d == lane and "statement:" in l.msg]
         assert any(D.watched(l.msg) for l in lines)
         assert len([l for l in lines if D.watched(l.msg)]) >= 2
+    finally:
+        assert p.cleanup() == []
+
+
+def test_t24_lane_multi_line_statement_live(pg, tmp_path):
+    """B1 on the server: a watched name on line 2 of a statement is seen in the parsed log line."""
+    fresh_db(pg, "t24db")
+    e = elig(pg, job_env(pg, tmp_path, "t24db"))
+    p = D.prepare(e, 1, "t24m")
+    try:
+        lane = p.lane_dbs[0]
+        pg.psql(lane, "SELECT 1\n  , set_config('log_statement', 'none', false)")
+        lines = [l for l in D.parse_log(p.read_log()) if l.d == lane and D.is_statement(l.msg)]
+        assert any("set_config" in l.msg and D.watched(l.msg) for l in lines), [l.msg for l in lines]
     finally:
         assert p.cleanup() == []

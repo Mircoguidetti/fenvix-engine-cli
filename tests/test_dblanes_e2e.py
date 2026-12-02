@@ -385,6 +385,56 @@ def test_t23_expect_failure_red_at_once(pg, installed, tmp_path, runner):
     assert code == 1 and s["outcomes"]["tests/a.test.js::a"] == "failed", show(code, s, log)
 
 
+@pytest.mark.parametrize("runner", ["vitest", "jest"])
+def test_t23_resolves_wrapper_is_not_an_assertion(pg, installed, tmp_path, runner):
+    """protects: R10 proven, amendment A3 (code review 1, B4). fails_when: a driver timeout inside
+    `await expect(q(...)).resolves` (Vitest/Jest wrap the rejection in an AssertionError / JestAssertionError) is
+    reported red at once from the lane run on a suite that passes serially."""
+    fresh(pg, "t23rdb")
+    files = {"res": LANE_ONLY + " await expect(q('SELECT pg_sleep($1)', [inLane ? 1 : 0], undefined, { query_timeout: 200 }))"
+                    ".resolves.toBeDefined();",
+             "ok": "await q('SELECT 1');"}
+    proj = project(installed, tmp_path, runner, files)
+    code, s, log = job(pg, proj, runner, "t23rdb", tmp_path, "v1", args=["--det-workers=2"])
+    d = dbl(s)
+    assert d.get("used"), show(code, s, log)
+    assert "tests/res.test.js" in d.get("unproven", []), show(code, s, log)
+    assert code == 0 and set(s["outcomes"].values()) == {"passed"}, show(code, s, log)
+
+
+@pytest.mark.parametrize("runner", ["vitest", "jest"])
+def test_t14_chain_args_keep_option_values(pg, installed, tmp_path, runner):
+    """protects: R11 (code review 1, I4). fails_when: the chain run drops the value of an option the job passes as a
+    separate argument (`--testTimeout 30000`), so the chain run breaks and the job goes to R6 instead of chains."""
+    reset = lambda: fresh(pg, "t14adb", "CREATE TABLE app_schema.tags (name text PRIMARY KEY, n int)",  # noqa: E731
+                          "CREATE TABLE app_schema.src (x int)", "CREATE TABLE app_schema.dst (x int)")
+    proj = project(installed, tmp_path, runner, P19_FILES)
+    cs, ss, ls = serial(pg, proj, runner, "t14adb", tmp_path, reset=reset)
+    reset()
+    code, s, log = job(pg, proj, runner, "t14adb", tmp_path, "v1", args=["--det-workers=7", "--testTimeout", "30000"])
+    d = dbl(s)
+    assert d.get("chains") and d.get("result") == "lanes + chains", show(code, s, log)
+    assert s["outcomes"] == ss["outcomes"] and code == cs == 1, show(code, s, log)
+
+
+def test_t23_child_process_connection_counts(pg, installed, tmp_path):
+    """protects: R10 proven (code review 1, I6). fails_when: a file whose database traffic goes through a connection
+    its own process did not open (a child process) and that fails without an assertion stays proven."""
+    fresh(pg, "t23cdb")
+    child = ("const pg = require('pg'); const c = new pg.Client({ connectionString: process.env.DATABASE_URL }); "
+             "c.connect().then(() => c.query('SELECT count(*) FROM app_schema.users')).then(() => c.end())")
+    files = {"child": "const { execFileSync } = await import('node:child_process'); "
+                      f"execFileSync(process.execPath, ['-e', {json.dumps(child)}], {{ cwd: process.cwd() }}); "
+                      "throw new Error('boom after the child');",
+             "ok": "await q('SELECT 1');"}
+    proj = project(installed, tmp_path, "vitest", files)
+    code, s, log = job(pg, proj, "vitest", "t23cdb", tmp_path, "v1", args=["--det-workers=2"])
+    d = dbl(s)
+    assert d.get("used"), show(code, s, log)
+    assert "tests/child.test.js" in d.get("unproven", []), show(code, s, log)
+    assert code == 1 and s["outcomes"]["tests/child.test.js::child"] == "failed", show(code, s, log)
+
+
 # ----------------------------------------------------------------------------------------------------------------- T24
 def test_t24_superuser_bypass_unproven(pg, installed, tmp_path):
     """protects: E9, R8 S6. fails_when: a superuser SET log_statement = 'none' (or set_config), then SET track_counts =

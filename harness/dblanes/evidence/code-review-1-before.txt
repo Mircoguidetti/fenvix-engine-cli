@@ -1,0 +1,65 @@
+Code review 1 (new-brain dbl/code-review-1.md), failing first. Each new test run on the code before its fix.
+
+== unit (B1, B3, I3, M2), on eaea777's runner/dblanes.py: python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k 'newline or comment_sequence or continuation or unparsed or multi_line or verifiers'
+E           dblanes.PgError: COMMENT ON DATABASE fenvix_lane_t1n_1 IS 'line one: ERROR:  unterminated quoted string at or near "'line one"
+E           dblanes.NotPrepared: COMMENT ON DATABASE fenvix_lane_t1n_1 IS 'line one: ERROR:  unterminated quoted string at or near "'line one"
+E       IndexError: string index out of range
+E       AssertionError: R8Marks(unproven=set(), touch_all=set(), refused=[], lines=[])
+E       AssertionError: R8Marks(unproven=set(), touch_all=set(), refused=[], lines=[])
+E       AssertionError: R8Marks(unproven=set(), touch_all=set(), refused=[], lines=[])
+E           AssertionError: ['/usr/bin/psql -X -v ON_ERROR_STOP=1 -At -F | -h 127.0.0.1 -p 37717 -U postgres -d template1 -c ALTER ROLE "vrole" WI...EROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS CONNECTION LIMIT -1 PASSWORD \'md55c52fdebb0851f0274144e1bc2f32644\'']
+E           AssertionError: ['LOG:  statement: SELECT 1 /* fenvix_probe_t24m track_counts */', "LOG:  statement: SET statement_timeout = '10ms';",...t: SELECT 'RESET ' || coalesce(stats_reset::text, '-') FROM pg_stat_database WHERE datname = current_database();", ...]
+FAILED tests/test_dblanes.py::test_t1_comment_with_newline - dblanes.NotPrepa...
+FAILED tests/test_dblanes.py::test_t7_comment_sequence_item_fails_closed - In...
+FAILED tests/test_dblanes.py::test_t24_watched_name_on_a_continuation_line[LOG:  statement: SELECT 1]
+FAILED tests/test_dblanes.py::test_t24_watched_name_on_a_continuation_line[LOG:  execute <unnamed>: SELECT 1]
+FAILED tests/test_dblanes.py::test_t24_unparsed_line_in_the_run_touches_all
+FAILED tests/test_dblanes.py::test_t17_role_verifiers_never_leave - Assertion...
+FAILED tests/test_dblanes.py::test_t24_lane_multi_line_statement_live - Asser...
+7 failed, 34 deselected in 23.86s
+
+== unit (B2, I1, I2, I5), before their fixes: python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k 'during_prepare or b2_ or i2_ or i5_'
+E       AssertionError: assert False
+E           dblanes.PgError: docker logs failed: Error response from daemon: simulated failure
+E       dblanes.PgError: CREATE DATABASE: could not write to file (disk full)
+E           dblanes.PgError: cluster_state: server closed the connection
+E           AssertionError: PosixPath('/tmp/pytest-of-root/pytest-27/test_i2_no_credentials_left_in0/out/dblanes/lanes.json')
+E           AttributeError: 'Prepared' object has no attribute 'read_log_complete'
+FAILED tests/test_dblanes.py::test_t20_sigterm_during_prepare - AssertionErro...
+FAILED tests/test_dblanes.py::test_b2_docker_logs_failure_goes_r6 - dblanes.P...
+FAILED tests/test_dblanes.py::test_b2_chain_copy_failure_goes_r6 - dblanes.Pg...
+FAILED tests/test_dblanes.py::test_b2_undo_failure_is_not_proven - dblanes.Pg...
+FAILED tests/test_dblanes.py::test_i2_no_credentials_left_in_out - AssertionE...
+FAILED tests/test_dblanes.py::test_i5_log_read_waits_for_end_markers - Attrib...
+6 failed, 41 deselected in 37.67s
+
+== E2E (B4, I4, I6), on a worktree at eaea777 with the new tests: python3 -m pytest -q -p no:cacheprovider tests/test_dblanes_e2e.py -k 'resolves_wrapper or keep_option_values or child_process'
+E         database_lanes={"used": true, "run": "2024d3af9c", "lanes": 2, "job_database": "t23rdb", "service_key": "43051", "prepare_seconds": 3.765, "proven": ["tests/ok.test.js", "tests/res.test.js"], "unproven": [], "r8": [], "result": "lanes (a proven file failed (tests/res.test.js): red at once (R12))", "cleanup_faults": [], "seconds": 6.67}
+E          [31m❯[39m tests/res.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 226[2mms[22m[39m
+E         [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+E         [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+E         detjs: status: failed=1 not_proven=0 passed=1 skipped=0
+E         database_lanes={"used": true, "run": "49e71e5b98", "lanes": 2, "job_database": "t23rdb", "service_key": "43051", "prepare_seconds": 3.419, "proven": ["tests/ok.test.js", "tests/res.test.js"], "unproven": [], "r8": [], "result": "lanes (a proven file failed (tests/res.test.js): red at once (R12))", "cleanup_faults": [], "seconds": 6.738}
+E         Test Suites: 1 failed, 1 passed, 2 total
+E         Tests:       1 failed, 1 passed, 2 total
+E         detjs: status: failed=1 not_proven=0 passed=1 skipped=0
+E         database_lanes={"used": true, "run": "86cbdda53e", "lanes": 7, "job_database": "t14adb", "service_key": "43051", "prepare_seconds": 7.566, "proven": ["tests/0_z.test.js", "tests/1_a.test.js"], "unproven": ["tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.test.js", "tests/5_h.test.js", "tests/6_g.test.js"], "r8": [], "chains": [["tests/1_a.test.js", "tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.te
+E         detjs: status: failed=0 not_proven=0 passed=7 skipped=0
+E         detjs: status: failed=1 not_proven=0 passed=4 skipped=0
+E         detjs: status: failed=2 not_proven=0 passed=5 skipped=0
+E         database_lanes={"used": true, "run": "4cabdf7bd6", "lanes": 7, "job_database": "t14adb", "service_key": "43051", "prepare_seconds": 7.218, "proven": ["tests/0_z.test.js", "tests/1_a.test.js"], "unproven": ["tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.test.js", "tests/5_h.test.js", "tests/6_g.test.js"], "r8": [], "chains": [["tests/1_a.test.js", "tests/2_b.test.js", "tests/3_e.test.js", "tests/4_f.te
+E         detjs: status: failed=0 not_proven=0 passed=0 skipped=0
+E         Test Suites: 2 failed, 5 passed, 7 total
+E         Tests:       2 failed, 5 passed, 7 total
+E         detjs: status: failed=2 not_proven=0 passed=5 skipped=0
+E         database_lanes={"used": true, "run": "e22898326a", "lanes": 2, "job_database": "t23cdb", "service_key": "43051", "prepare_seconds": 5.446, "proven": ["tests/child.test.js", "tests/ok.test.js"], "unproven": [], "r8": [], "result": "lanes (a proven file failed (tests/child.test.js): red at once (R12))", "cleanup_faults": [], "seconds": 7.541}
+E          [31m❯[39m tests/child.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 60[2mms[22m[39m
+E         [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+E         [2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+E         detjs: status: failed=1 not_proven=0 passed=1 skipped=0
+FAILED tests/test_dblanes_e2e.py::test_t23_resolves_wrapper_is_not_an_assertion[vitest]
+FAILED tests/test_dblanes_e2e.py::test_t23_resolves_wrapper_is_not_an_assertion[jest]
+FAILED tests/test_dblanes_e2e.py::test_t14_chain_args_keep_option_values[vitest]
+FAILED tests/test_dblanes_e2e.py::test_t14_chain_args_keep_option_values[jest]
+FAILED tests/test_dblanes_e2e.py::test_t23_child_process_connection_counts - ...
+5 failed, 17 deselected in 72.61s (0:01:12)

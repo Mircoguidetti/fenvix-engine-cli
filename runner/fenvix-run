@@ -1024,9 +1024,23 @@ def run_with_db_lanes(detjs, runner, args, runner_args, project, out, env, outco
             rep = {"ok": False, "why": f"exit {r.returncode}: {r.stdout[-300:]}"}
         return None if rep.get("ok") else rep.get("why", "merge failed")
 
-    code, info = dblanes.run_node(env=env, runner=runner, args=args, runner_args=runner_args, project=project, out=out,
-                                  outputs=(outcomes_p, trace_p), run_detjs=run, read_lane=read_lane, proof_of=proof_of,
-                                  merge=merge, log=log)
+    def rerun_argv(a, files, extra):
+        # the chain run's arguments: trunk's one-lane re-run builder (node/src/parallel-rerun.js rerunArgv)
+        spec = out / "dblanes" / "args.json"
+        spec.write_text(json.dumps({"cmd": runner, "argv": a, "files": files, "extra": extra, "root": str(project)}))
+        r = subprocess.run([*detjs, "db-lanes-args", str(spec)], cwd=project, env=env, capture_output=True, text=True)
+        sys.stderr.write(r.stderr)
+        if r.returncode != 0:
+            raise dblanes.PgError(f"detjs db-lanes-args: exit {r.returncode}")
+        return json.loads(r.stdout.strip().splitlines()[-1])
+
+    try:
+        code, info = dblanes.run_node(env=env, runner=runner, args=args, runner_args=runner_args, project=project,
+                                      out=out, outputs=(outcomes_p, trace_p), run_detjs=run, read_lane=read_lane,
+                                      proof_of=proof_of, merge=merge, log=log, rerun_argv=rerun_argv)
+    except Exception as e:  # noqa: BLE001  run_node handles its own errors after R2; anything else: trunk (B2)
+        log(f"database lanes: engine error ({type(e).__name__}: {e}); the job runs as today")
+        code, info = None, {"used": False, "reason": f"engine error: {type(e).__name__}"}
     if code is None:
         code, _ = run_detjs(detjs, runner, args, project, env)
     return code, time.monotonic() - t0, info

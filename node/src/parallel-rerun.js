@@ -228,6 +228,40 @@ function rerunArgs(argv) {
   return out;
 }
 
+/**
+ * The arguments after `detjs <cmd>` of a run of exactly `files` (relative to root) with the user's own arguments:
+ * the one-lane re-run's, and database lanes' chain run (runner/dblanes.py R11). `extra` goes after the user's
+ * arguments, before the files.
+ */
+function rerunArgv(cmd, argv, files, root, extra) {
+  // The argument form of src/isolate.js: the user's own arguments, then the files. Jest needs --runTestsByPath for
+  // paths to be paths; Vitest and node:test take them as they are.
+  //
+  // node:test needs the user's own file patterns dropped first. Its patterns and my paths are a UNION, so
+  // `t/*.test.js` plus the explicit path of a file in it makes node:test run that file TWICE -- measured: the
+  // merged trace held every record of the affected files twice, and the second copy of a file had seen the state
+  // the first one left. `parseNodeArgs` is the same splitter the node:test shell itself uses, so flags that take a
+  // separate value (`--test-reporter foo`) keep theirs instead of being read as patterns.
+  const fileArgs = cmd === 'jest'
+    ? ['--runTestsByPath', ...files.map((f) => path.resolve(root, f))]
+    : files.map((f) => path.resolve(root, f));
+  const dropPatterns = (a) => {
+    if (cmd !== 'node-test') return a;
+    try {
+      const { parseNodeArgs } = require('./nodetest/cli');
+      const { patterns } = parseNodeArgs(a);
+      const drop = new Set(patterns);
+      return a.filter((x) => !drop.has(x));
+    } catch { return a; }
+  };
+  // Vitest's subcommand is positional: drop whatever the user wrote (`run`, `watch`, `dev`) and always re-run with
+  // `run`, as src/isolate.js does. Appending `run` to a `watch` would have produced `watch ... run`.
+  const kept = dropPatterns(rerunArgs(argv));
+  return cmd === 'vitest'
+    ? ['run', ...(['run', 'watch', 'dev'].includes(kept[0]) ? kept.slice(1) : kept), ...extra, ...fileArgs]
+    : [...kept, ...extra, ...fileArgs];
+}
+
 async function main(cmd, argv) {
   const session = require('./session');
   const { opts } = session.parseArgs(argv);
@@ -287,33 +321,8 @@ async function main(cmd, argv) {
   const o2path = opts.outcomes ? path.join(work, 'rerun.outcomes.json') : null;
   // pass 1 wrote the user's outcomes file only if its identity changed (an earlier run's file is never rewritten: /review F9)
   const o1Fresh = opts.outcomes ? outcomesStamp1 !== traceStamp(path.resolve(root, opts.outcomes)) : false;
-  // The argument form of src/isolate.js: the user's own arguments, then the files. Jest needs --runTestsByPath for
-  // paths to be paths; Vitest and node:test take them as they are.
-  //
-  // node:test needs the user's own file patterns dropped first. Its patterns and my paths are a UNION, so
-  // `t/*.test.js` plus the explicit path of a file in it makes node:test run that file TWICE -- measured: the
-  // merged trace held every record of the affected files twice, and the second copy of a file had seen the state
-  // the first one left. `parseNodeArgs` is the same splitter the node:test shell itself uses, so flags that take a
-  // separate value (`--test-reporter foo`) keep theirs instead of being read as patterns.
-  const fileArgs = cmd === 'jest'
-    ? ['--runTestsByPath', ...affected.map((f) => path.resolve(root, f))]
-    : affected.map((f) => path.resolve(root, f));
-  const dropPatterns = (a) => {
-    if (cmd !== 'node-test') return a;
-    try {
-      const { parseNodeArgs } = require('./nodetest/cli');
-      const { patterns } = parseNodeArgs(a);
-      const drop = new Set(patterns);
-      return a.filter((x) => !drop.has(x));
-    } catch { return a; }
-  };
-  // Vitest's subcommand is positional: drop whatever the user wrote (`run`, `watch`, `dev`) and always re-run with
-  // `run`, as src/isolate.js does. Appending `run` to a `watch` would have produced `watch ... run`.
-  const kept = dropPatterns(rerunArgs(argv));
-  const args2 = cmd === 'vitest'
-    ? [...process.execArgv, BIN, cmd, 'run', ...(['run', 'watch', 'dev'].includes(kept[0]) ? kept.slice(1) : kept),
-      '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...fileArgs]
-    : [...process.execArgv, BIN, cmd, ...kept, '--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : []), ...fileArgs];
+  const args2 = [...process.execArgv, BIN, cmd, ...rerunArgv(cmd, argv, affected, root,
+    ['--det-workers=1', `--det-trace=${t2path}`, ...(o2path ? [`--det-outcomes=${o2path}`] : [])])];
   const r0 = phases.now();
   const p2 = spawnSync(process.execPath, args2, { cwd: root, env: env2, stdio: 'inherit' });
   phases.mark('rerun_one_lane', { count: affected.length, ms: phases.now() - r0 });
@@ -505,4 +514,4 @@ function mergeOutcomes(o1Path, o2Path, affected, complete, { fresh = true, selec
   fs.writeFileSync(o1Path, JSON.stringify(o1));
 }
 
-module.exports = { main, finishRerun, mergeOutcomes, spliceRecords, readTrace, writeRecordParts, shouldWrap, hazardFiles, rerunArgs, fileOf, labelFile, accountRerun, wrapperRunnerCode };
+module.exports = { main, rerunArgv, finishRerun, mergeOutcomes, spliceRecords, readTrace, writeRecordParts, shouldWrap, hazardFiles, rerunArgs, fileOf, labelFile, accountRerun, wrapperRunnerCode };
