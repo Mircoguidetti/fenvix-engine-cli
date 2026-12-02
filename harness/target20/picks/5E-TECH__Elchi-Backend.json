@@ -49,7 +49,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest --runInBand --ci --testPathPatterns '\\.pg\\.spec\\.ts$'` in .",
+   "backend_start": null
   },
   {
    "job_id": "warehouse-postgres-specs",
@@ -112,7 +114,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest --runInBand --ci apps/catalog-service/src/warehouse/warehouse.pg.spec.ts apps/order-service/src/warehouse/order-warehouse.pg.spec.ts apps/order-service` in .",
+   "backend_start": null
   }
  ],
  "runner": "jest",

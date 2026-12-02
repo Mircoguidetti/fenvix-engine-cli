@@ -675,12 +675,30 @@ class LibraryJob(unittest.TestCase):
         self.assertEqual(p.get("library_skipped"), [])
         self.assertEqual(P.pick_fail_reason({"none": True, "library_only": "only a library job: x"}),
                          "only a library job: x")
+        # Correction W2-A1b: an SDK/client job counts when the job starts the app's backend (langwatch shape)
+        sdk = wf2("sdk", "pytest", cwd="sdks/python") + (
+            "      - run: |\n          pnpm --filter @app/api start > /tmp/server.log 2>&1 &\n"
+            "          timeout 60 bash -c 'until curl -f http://localhost:5560/health; do sleep 1; done'\n")
+        p = Stub({".github/workflows/a-python-ci.yml": sdk}).pick("main")
+        self.assertEqual(p["workflow_file"], "a-python-ci.yml")
+        self.assertIn("pnpm --filter @app/api start", p["jobs"][0]["backend_start"])
+        self.assertIn("sdks/python", p["jobs"][0]["app_test"])
+        # every counted job records its test target and the backend step or its absence
+        p = Stub({".github/workflows/a.yml": wf2("a", "pytest tests")}).pick("main")
+        self.assertIsNone(p["jobs"][0]["backend_start"])
+        self.assertIn("pytest tests", p["jobs"][0]["app_test"])
+        p = Stub({".github/workflows/a.yml": wf2("a", "pytest", cwd="sdks/python")}).pick("main")
+        self.assertIn("no step starts the app backend", p["library_only"])
     test_W21_library_job_does_not_count.__doc__ = card(
-        "Amendment W2-A1: a job that tests a library/SDK/client package of the repo (working directory, paths filter, "
-        "test command or job name targets it) is not the counted job; the app's backend job is picked instead, and a "
-        "repo with only library jobs fails `runner` with reason \"only a library job\"",
-        "langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies",
-        "the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`)",
+        "Amendment W2-A1 with Correction W2-A1b: a job that tests a library/SDK/client package of the repo (working "
+        "directory, paths filter, test command or job name targets it) and starts no app backend is not the counted job; "
+        "the app's backend job is picked instead, and a repo with only such jobs fails `runner` with reason \"only a library "
+        "job\"; an SDK/client job that starts the app's backend in the job counts; every job records its test target and "
+        "the backend step or its absence",
+        "an SDK/client job that starts no backend stays the picked job, a library-only repo qualifies, or an SDK job that "
+        "starts the app backend (langwatch sdk-python-ci.yml) is dropped",
+        "the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`); after "
+        "W2-A1 and before W2-A1b, an SDK job that starts the backend was skipped and no `backend_start`/`app_test` existed",
         "library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library)")
 
 

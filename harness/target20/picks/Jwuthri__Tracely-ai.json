@@ -1,52 +1,12 @@
 {
- "workflow_file": "ci.yml",
- "workflow_path": ".github/workflows/ci.yml",
- "test_workflow_file": ".github/workflows/ci.yml",
- "caller_job": null,
- "test_job_names": [
-  "backend\\ \u00b7\\ ruff\\ \\+\\ pytest"
- ],
- "events": [
-  {
-   "event": "push"
-  },
-  {
-   "event": "pull_request",
-   "fork_ok": true,
-   "branches": null
-  }
- ],
- "jobs": [
-  {
-   "job_id": "backend",
-   "name": "backend \u00b7 ruff + pytest",
-   "postgres": "https://raw.githubusercontent.com/Jwuthri/Tracely-ai/8afc8e57ed3c5d2135d2e37a063d32d751d478a0/.github/workflows/ci.yml#L27 services.postgres.image postgres:17",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/Jwuthri/Tracely-ai/8afc8e57ed3c5d2135d2e37a063d32d751d478a0/.github/workflows/ci.yml#L54 step: uv run pytest -q backend/tests sdk/tests"
-    ]
-   },
-   "key_env": [],
-   "cmd": "uv run pytest -q backend/tests sdk/tests",
-   "step_env": {},
-   "env": {
-    "TRACELY_TEST_PG_URL": "postgresql://postgres:test@localhost:5432/spans"
-   },
-   "regex": "backend\\ \u00b7\\ ruff\\ \\+\\ pytest",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  }
- ],
- "runner": "pytest",
- "alternatives": [],
- "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/Jwuthri/Tracely-ai/8afc8e57ed3c5d2135d2e37a063d32d751d478a0/.github/workflows/ci.yml#L54"
- ]
+ "none": true,
+ "library_only": "only a library job: .github/workflows/ci.yml job backend: test command targets sdk/tests",
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ci.yml",
+   [
+    "backend\\ \u00b7\\ ruff\\ \\+\\ pytest"
+   ]
+  ]
+ }
 }

@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -q --maxfail=1 -m \"not slow\"` in templates",
+   "backend_start": null
   },
   {
    "job_id": "perf",
@@ -71,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/performance/ -v -m slow --maxfail=1    2>&1 | tee _perf/throughput.log` in templates",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

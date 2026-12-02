@@ -54,6 +54,12 @@ def library_path(path):
     return None
 
 
+# Correction W2-A1b: a step that starts the application's backend inside the job (a backgrounded server, a process
+# manager, or a wait loop on a local HTTP port)
+BACKEND_START = re.compile(r"(^|\n)[^\n#]*\S[^\n&]*(?<![&|])&\s*($|\n)|\bnohup\b|\bpm2\s+start\b|\bwait-on\s+(https?|tcp):|"
+                           r"until\s+curl\b[^\n]*(localhost|127\.0\.0\.1|0\.0\.0\.0)", re.I)
+
+
 AFFECTED = re.compile(r"nx\s+affected|nx-affected|turbo[^\n]*--filter=?\S*\[|--filter=\.\.\.\[", re.I)
 
 
@@ -343,7 +349,7 @@ class Repo:
 
     def analyze_job(self, jid, job, path, text):
         res = {"job_id": jid, "name": job.get("name"), "postgres": None, "runner": None, "e2e": False,
-               "evidence": {}, "key_env": []}
+               "evidence": {}, "key_env": [], "backend_start": None}
         svc = job.get("services") or {}
         if isinstance(svc, dict):
             for sname, sv in svc.items():
@@ -360,6 +366,13 @@ class Repo:
             if isinstance(s.get("env"), dict):
                 envs.update(s["env"])
             first = payload.strip().splitlines()[0] if payload.strip() else payload
+            if kind == "run" and res["backend_start"] is None and not E2E_RX.search(payload):
+                m = BACKEND_START.search(payload)
+                if m:
+                    line = next((l.strip() for l in payload.splitlines()
+                                 if l.strip() and BACKEND_START.search(l + "\n")), m.group(0).strip())
+                    res["backend_start"] = ev(self.repo, self.sha, p, t, line[:70]) + \
+                        f" step `{s.get('name') or ''}`: {line[:160]}"
             if res["postgres"] is None:
                 if kind == "run":
                     m = PG_STEP.search(payload)
@@ -390,6 +403,7 @@ class Repo:
                         res["evidence"]["runner"] = trail
                         res["cmd"] = line
                         res["library"] = self.library_of(jid, job, str(cwd), line, trail)
+                        res["app_test"] = f"test target: `{line[:160]}` in {cwd}"
                         res["step_env"] = {k: str(v) for k, v in (s.get("env") or {}).items()}
             if kind == "uses" and E2E_RX.search(payload):
                 res["e2e"] = True
@@ -528,9 +542,11 @@ class Repo:
                 a = self.analyze_job(jid, job, p, t)
                 if a["postgres"] and a["runner"] and not a["e2e"]:
                     lib = wf_lib or a.get("library")
-                    if lib:
-                        lib_skipped.append(f"{p} job {jid}: {lib}")
+                    if lib and not a["backend_start"]:
+                        lib_skipped.append(f"{p} job {jid}: {lib}; no step starts the app backend")
                         continue
+                    if lib:
+                        a["app_test"] = f"{a.get('app_test')}; library target ({lib}) counts: the job starts the app backend"
                     a["regex_base"] = (jid, job)
                     tj.append(a)
             if not tj:

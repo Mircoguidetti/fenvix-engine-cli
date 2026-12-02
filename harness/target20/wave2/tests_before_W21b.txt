@@ -1,0 +1,17 @@
+test_W21_library_job_does_not_count (test_wave2.LibraryJob.test_W21_library_job_does_not_count)
+protects: Amendment W2-A1 with Correction W2-A1b: a job that tests a library/SDK/client package of the repo (working directory, paths filter, test command or job name targets it) and starts no app backend is not the counted job; the app's backend job is picked instead, and a repo with only such jobs fails `runner` with reason "only a library job"; an SDK/client job that starts the app's backend in the job counts; every job records its test target and the backend step or its absence; fails_when: langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies; fails first because: the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`); after W2-A1 and before W2-A1b, an SDK job that starts the backend was skipped and no `backend_start`/`app_test` existed; no_claim: library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library) ... ERROR
+
+======================================================================
+ERROR: test_W21_library_job_does_not_count (test_wave2.LibraryJob.test_W21_library_job_does_not_count)
+protects: Amendment W2-A1 with Correction W2-A1b: a job that tests a library/SDK/client package of the repo (working directory, paths filter, test command or job name targets it) and starts no app backend is not the counted job; the app's backend job is picked instead, and a repo with only such jobs fails `runner` with reason "only a library job"; an SDK/client job that starts the app's backend in the job counts; every job records its test target and the backend step or its absence; fails_when: langwatch's sdk-python-ci.yml (sdks/python) stays the picked job, or a library-only repo qualifies; fails first because: the pick had no library check (no `library_skipped`/`library_only`, no `pipeline.pick_fail_reason`); after W2-A1 and before W2-A1b, an SDK job that starts the backend was skipped and no `backend_start`/`app_test` existed; no_claim: library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/fenvix-engine-cli/harness/target20/test_wave2.py", line 683, in test_W21_library_job_does_not_count
+    self.assertEqual(p["workflow_file"], "a-python-ci.yml")
+                     ~^^^^^^^^^^^^^^^^^
+KeyError: 'workflow_file'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (errors=1)

@@ -668,7 +668,7 @@ COLS = ["url", "sha", "stars", "owner_type", "wave", "language", "category", "ba
         "DECLARED_min", "n", "n_label", "declared_api_url", "ci_parallel", "ci_parallel_evidence", "affected_only",
         "k3_classification", "k3_evidence", "search_route", "real_app", "real_app_evidence", "humans",
         "humans_evidence", "last_commit", "last_commit_evidence", "closed_90d", "closed_90d_evidence", "org_or_50",
-        "org_or_50_evidence", "agents", "agents_evidence", "postgres", "postgres_evidence", "runner", "runner_evidence",
+        "org_or_50_evidence", "agents", "agents_evidence", "postgres", "postgres_evidence", "runner", "runner_evidence", "app_test_evidence",
         "long", "long_evidence", "k3_eligible", "company_product", "company_product_evidence", "pays_for_ci",
         "pays_for_ci_evidence", "e2e_jobs", "e2e_min", "e2e_other_min", "decision", "reason"]
 
@@ -728,6 +728,10 @@ def evaluate():
         row.update(base_runner=p["runner"], test_workflow=raw_wf(r, sha, p),
                    postgres="pass", postgres_evidence=" | ".join(j["postgres"] for j in p["jobs"]),
                    runner="pass", runner_evidence=" -> ".join(j0["evidence"]["runner"]),
+                   app_test_evidence=" | ".join(
+                       f"{j.get('job_id', '?')}: {j.get('app_test') or 'test target UNKNOWN (pick before W2-A1)'}; backend start: "
+                       + (j.get("backend_start") or "no step starts the app backend") for j in p["jobs"])
+                   + (f" | library jobs skipped: {'; '.join(p['library_skipped'])}" if p.get("library_skipped") else ""),
                    ci_parallel=p["ci_parallel"][0], ci_parallel_evidence=p["ci_parallel"][1],
                    affected_only="affected-only CI " + next((j["affected"] for j in p["jobs"] if j.get("affected")), "")
                    if any(j.get("affected") for j in p["jobs"]) else "")

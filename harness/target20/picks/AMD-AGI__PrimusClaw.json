@@ -53,7 +53,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `expected='tsx --test test/*.test.ts'` in claw",
+   "backend_start": null
   },
   {
    "job_id": "claw-rolling-restart",
@@ -82,7 +84,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx --no-install tsx --test --test-reporter=spec test/rolling-restart-chaos.test.ts | tee \"$RUNNER_TEMP/chaos.log\"` in claw/packages/api",
+   "backend_start": null
   }
  ],
  "runner": "node:test",
