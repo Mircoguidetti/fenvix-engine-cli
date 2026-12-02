@@ -1,0 +1,70 @@
+{
+ "workflow_file": "sdk-release.yml",
+ "workflow_path": ".github/workflows/sdk-release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "run-ci",
+ "test_job_names": [
+  "run\\-ci / pytest\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "pytest (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/Skyvern-AI/skyvern/e3a6bfbdedc7908fb40b9f70d3a90e9f5680ccca/.github/workflows/ci.yml#L21 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Skyvern-AI/skyvern/e3a6bfbdedc7908fb40b9f70d3a90e9f5680ccca/.github/workflows/ci.yml#L170 step: uv run pytest --capture=fd --disable-warnings --splits \"$SHARDS\" --group \"$SHARD\""
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "cmd": "uv run pytest --capture=fd --disable-warnings --splits \"$SHARDS\" --group \"$SHARD\"",
+   "step_env": {
+    "ENABLE_OPENAI": "true",
+    "OPENAI_API_KEY": "sk-dummy",
+    "AWS_ACCESS_KEY_ID": "dummy",
+    "AWS_SECRET_ACCESS_KEY": "dummy",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARDS": "${{ strategy.job-total }}"
+   },
+   "env": {
+    "ENABLE_OPENAI": "true",
+    "OPENAI_API_KEY": "sk-dummy",
+    "AWS_ACCESS_KEY_ID": "dummy",
+    "AWS_SECRET_ACCESS_KEY": "dummy",
+    "SHARD": "${{ matrix.shard }}",
+    "SHARDS": "${{ strategy.job-total }}"
+   },
+   "regex": "run\\-ci / pytest\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "build-docker-image.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Skyvern-AI/skyvern/e3a6bfbdedc7908fb40b9f70d3a90e9f5680ccca/.github/workflows/ci.yml#L170",
+  "",
+  ""
+ ]
+}

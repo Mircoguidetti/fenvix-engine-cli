@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ and\\ MySQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev-*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-dialects",
+   "name": "Postgres and MySQL",
+   "postgres": "https://raw.githubusercontent.com/Termix-SSH/Termix/c43f799d72db2253b24568cc581cf95b8a7a18c3/.github/workflows/pr-check.yml#L117 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Termix-SSH/Termix/c43f799d72db2253b24568cc581cf95b8a7a18c3/.github/workflows/pr-check.yml#L173 step: npx vitest run src/backend/tests/database/repositories --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run src/backend/tests/database/repositories --no-file-parallelism",
+   "step_env": {
+    "TEST_DIALECT": "postgres",
+    "TEST_DATABASE_URL": "postgres://termix:termix@127.0.0.1:5432/termix_test"
+   },
+   "env": {
+    "TEST_DIALECT": "mysql",
+    "TEST_DATABASE_URL": "mysql://termix:termix@127.0.0.1:3306/termix_test"
+   },
+   "regex": "Postgres\\ and\\ MySQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Termix-SSH/Termix/c43f799d72db2253b24568cc581cf95b8a7a18c3/.github/workflows/pr-check.yml#L173",
+  "",
+  ""
+ ]
+}
