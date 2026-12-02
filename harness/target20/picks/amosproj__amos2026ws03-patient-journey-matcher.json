@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "crawler"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "crawler",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/amosproj/amos2026ws03-patient-journey-matcher/0822f5e436eca99e13975d687df8d6f296bca4ea/.github/workflows/ci.yml#L21 services.postgres.image pgvector/pgvector:0.8.7-pg18-trixie",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/amosproj/amos2026ws03-patient-journey-matcher/0822f5e436eca99e13975d687df8d6f296bca4ea/.github/workflows/ci.yml#L41 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in crawler",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "crawler",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/amosproj/amos2026ws03-patient-journey-matcher/0822f5e436eca99e13975d687df8d6f296bca4ea/.github/workflows/ci.yml#L41",
+  "https://raw.githubusercontent.com/amosproj/amos2026ws03-patient-journey-matcher/0822f5e436eca99e13975d687df8d6f296bca4ea/crawler/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Back\\-end"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "back-end",
+   "name": "Back-end",
+   "postgres": "https://raw.githubusercontent.com/ailabs26/ailabs-museum/f064d672d324aa4b9d675539c114abd763796f11/.github/workflows/ci.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ailabs26/ailabs-museum/f064d672d324aa4b9d675539c114abd763796f11/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/ailabs26/ailabs-museum/f064d672d324aa4b9d675539c114abd763796f11/back-end/package.json#L23 test: node -r reflect-metadata -r ts-node/register --test src/modules/rooms/tests/*.spec.ts src/modules/stats/tests/*.spec.ts src/modules/moderation/tests/*.spec.ts s"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in back-end",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aura_test",
+    "CORE_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aura_test",
+    "MEDIA_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/aura_test"
+   },
+   "regex": "Back\\-end",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ailabs26/ailabs-museum/f064d672d324aa4b9d675539c114abd763796f11/back-end/package.json#L23",
+  "",
+  ""
+ ]
+}

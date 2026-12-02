@@ -1,0 +1,70 @@
+{
+ "workflow_file": "pipeline.yaml",
+ "workflow_path": ".github/workflows/pipeline.yaml",
+ "test_workflow_file": ".github/workflows/pipeline.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Atrocit/farstorm/b6854adc02c886b868f918b09b39e9e559f989ca/.github/workflows/pipeline.yaml#L36 services.postgres.image postgres:latest",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Atrocit/farstorm/b6854adc02c886b868f918b09b39e9e559f989ca/.github/workflows/pipeline.yaml#L61 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/Atrocit/farstorm/b6854adc02c886b868f918b09b39e9e559f989ca/package.json#L39 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {
+    "BASEURL": "http://localhost:3000",
+    "DB_HOST": "localhost",
+    "DB_NAME": "farstorm",
+    "DB_PASSWORD": "pg",
+    "DB_USERNAME": "pg"
+   },
+   "env": {
+    "NPM_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "BASEURL": "http://localhost:3000",
+    "DB_HOST": "localhost",
+    "DB_NAME": "farstorm",
+    "DB_PASSWORD": "pg",
+    "DB_USERNAME": "pg"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Atrocit/farstorm/b6854adc02c886b868f918b09b39e9e559f989ca/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/Atrocit/farstorm/b6854adc02c886b868f918b09b39e9e559f989ca/vitest.config.ts#L7",
+  ""
+ ]
+}

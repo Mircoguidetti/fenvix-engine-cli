@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres\\-shard\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres-shard",
+   "name": "test-postgres-shard (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/acgs-ai/Acgs-Swarm/85609132f935a5e1fdcdbc62a116144d4de7c46c/.github/workflows/ci.yml#L99 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/acgs-ai/Acgs-Swarm/85609132f935a5e1fdcdbc62a116144d4de7c46c/.github/workflows/ci.yml step: python -m pytest -q @shard-args.txt    --import-mode=importlib --durations=15    --junitxml=\"shard-results-${{ matrix.shard }}.xml\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q @shard-args.txt    --import-mode=importlib --durations=15    --junitxml=\"shard-results-${{ matrix.shard }}.xml\"",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q @shard-args.txt    --import-mode=importlib --durations=15    --junitxml=\"shard-results-${{ matrix.shard }}.xml\"` in .",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "APCC_POSTGRES_DSN": "host=127.0.0.1 port=5432 dbname=apcc_test user=apcc",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "test\\-postgres\\-shard\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/acgs-ai/Acgs-Swarm/85609132f935a5e1fdcdbc62a116144d4de7c46c/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Database tests",
+   "postgres": "https://raw.githubusercontent.com/Anonify-v2-0/Anonify2.0/8501fa0fd89ae12f80e51e345d762a9eff72f388/.github/workflows/ci.yml#L284 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Anonify-v2-0/Anonify2.0/8501fa0fd89ae12f80e51e345d762a9eff72f388/.github/workflows/ci.yml#L387 step: pnpm test:db",
+     "https://raw.githubusercontent.com/Anonify-v2-0/Anonify2.0/8501fa0fd89ae12f80e51e345d762a9eff72f388/package.json#L16 test:db: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://anonify:anonify@localhost:5432/anonify_test",
+    "TEST_DATABASE_URL": "postgresql://anonify:anonify@localhost:5432/anonify_test",
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "DATABASE_DRIVER": "postgres",
+    "STORAGE_DRIVER": "local",
+    "WORKFLOW_POSTGRES_URL": "postgresql://anonify:anonify@localhost:5432/anonify_test"
+   },
+   "regex": "Database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Anonify-v2-0/Anonify2.0/8501fa0fd89ae12f80e51e345d762a9eff72f388/vitest.integration.config.ts#L26",
+  "https://raw.githubusercontent.com/Anonify-v2-0/Anonify2.0/8501fa0fd89ae12f80e51e345d762a9eff72f388/vitest.integration.config.ts#L26",
+  ""
+ ]
+}

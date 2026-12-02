@@ -1,0 +1,18 @@
+{
+ "repo": "ailabs26/ailabs-museum",
+ "jobs": [
+  {
+   "job_id": "front-end-e2e",
+   "name": "Front-end E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "front-end/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/ailabs26/ailabs-museum/f064d672d324aa4b9d675539c114abd763796f11/front-end/playwright.config.ts",
+   "regex": "Front\\-end\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

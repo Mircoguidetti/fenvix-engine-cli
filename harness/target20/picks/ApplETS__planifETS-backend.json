@@ -1,0 +1,115 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Tests",
+  "Integration\\ Tests",
+  "Coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "Unit Tests",
+   "postgres": "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L100 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L133 step: yarn test:unit",
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/package.json#L30 test:unit: jest --config ./jest/unit.config.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:unit",
+   "library": null,
+   "app_test": "test target: `yarn test:unit` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Unit\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L100 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L174 step: yarn run test:integration",
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/package.json#L32 test:integration: jest --config ./jest/integration.config.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn run test:integration",
+   "library": null,
+   "app_test": "test target: `yarn run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "coverage",
+   "name": "Coverage",
+   "postgres": "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L100 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/.github/workflows/ci.yml#L254 step: yarn run test:cov",
+     "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/package.json#L31 test:cov: jest --config ./jest/unit.config.mjs --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn run test:cov",
+   "library": null,
+   "app_test": "test target: `yarn run test:cov` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/package.json#L30",
+  "https://raw.githubusercontent.com/ApplETS/planifETS-backend/af95926dd713b848e0c2b98f89e8cffa317f399d/./jest/unit.config.mjs",
+  "config without a serial key"
+ ]
+}
