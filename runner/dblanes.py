@@ -597,9 +597,9 @@ def watched(msg: str) -> bool:
     return any(w in low for w in WATCHED)
 
 
-def long_statement(ln: LogLine) -> bool:
-    """N3: a logged statement of LONG bytes or more, other than the engine's own measurement statements."""
-    if ln.size < LONG or not is_statement(ln.msg):
+def long_message(ln: LogLine) -> bool:
+    """N3/I2: a logged message of LONG bytes or more, other than the engine's own measurement statements."""
+    if ln.size < LONG:
         return False
     body = ln.msg.split(": ", 2)[-1] if ln.msg.startswith("LOG:  statement:") else None
     return body not in ENGINE_STMTS
@@ -644,31 +644,40 @@ def _attribute(t: float | None, w: dict) -> list[str]:
     return sorted(set(out))
 
 
+def _every_lane(m: R8Marks, ln: LogLine, windows: dict, kind: str):
+    """Every file of every lane (or chain) at the line's time touches everything; a line after a window's after-run
+    measurement marks nothing there (its lane had finished)."""
+    for w in windows.values():
+        if ln.t is not None and ln.t > w.get("after", float("inf")):
+            continue
+        fs = _attribute(ln.t, w)
+        m.touch_all.update(fs)
+        if fs:
+            m.lines.append((ln, kind, fs))
+
+
 def r8(lines: list[LogLine], run: str, windows: dict, job_db: str) -> R8Marks:
     """R8 over a run's log lines. windows: {database: {"baseline": t, "files": [(label, start, end)], "after": t}} of
     the lane (or chain) databases; a file's start is its boundary measurement, its end its `leave`."""
     m = R8Marks()
     for ln in lines:
         if ln.d == STRAY:
-            for w in windows.values():
-                fs = _attribute(ln.t, w)
-                m.touch_all.update(fs)
-                if fs:
-                    m.lines.append((ln, "stray", fs))
+            _every_lane(m, ln, windows, "stray")
             continue
         if ln.e == "55000" and "not currently accepting connections" in ln.msg and _remote(ln.h):
             m.refused.append(ln)
             continue
+        # a continuation line may be the tail of another session's statement that the server's stderr pipe split
+        # (code review 3, I2): a watched name in the continuation text of any message, of any database or process,
+        # marks every lane at that time
+        if "\n" in ln.msg and watched(ln.msg.split("\n", 1)[1]):
+            _every_lane(m, ln, windows, "continuation")
         w = windows.get(ln.d)
         if w is None:
             continue
-        if long_statement(ln):
-            # it may have been split and interleaved: its file, and every file of every lane at that time, touches all
-            for w2 in windows.values():
-                fs = _attribute(ln.t, w2)
-                m.touch_all.update(fs)
-                if fs:
-                    m.lines.append((ln, "long", fs))
+        if long_message(ln):
+            # it may have been split and interleaved (N3; any message, I2): every file of every lane at that time
+            _every_lane(m, ln, windows, "long")
             continue
         if shared_server_error(ln.e):
             fs = _attribute(ln.t, w)

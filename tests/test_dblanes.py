@@ -140,11 +140,23 @@ def test_t5_busy_job_db_gets_no_lanes(pg, tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith("PG")}
     env["PGPASSWORD"] = "app_pw"
     busy = subprocess.Popen(["psql", "-X", "-h", "127.0.0.1", "-p", str(pg.published), "-U", "app", "-d", "t5db",
-                             "-c", "SELECT pg_sleep(120)"], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    # the session outlives R2 whatever R2's start dumps take (they grow with the cluster's databases), and ends here
+                             "-c", "SET statement_timeout = 0", "-c", "SELECT pg_sleep(120)"], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    # the session outlives R2 whatever R2's start dumps take (they grow with the cluster's databases), and ends here;
+    # statement_timeout off: the fixture gives app '12s' in the job database (code review 3, I1)
+    real_copy = D.Prepared._copy
+    seen = []
+
+    def copy(self, name):
+        alive = pg.psql("template1", "SELECT count(*) FROM pg_stat_activity WHERE datname='t5db' AND state='active' "
+                                     "AND query LIKE '%pg_sleep%'")
+        seen.append((busy.poll(), alive))
+        assert busy.poll() is None and alive == "1", f"fixture broken: the busy session is gone ({seen[-1]})"
+        return real_copy(self, name)
     try:
         assert wait_for(lambda: pg.psql("template1", "SELECT count(*) FROM pg_stat_activity WHERE datname='t5db' "
                                                      "AND query LIKE '%pg_sleep%'") == "1")
+        D.Prepared._copy = copy
         try:
             p = D.prepare(e, 2, "t5")
         except D.NotPrepared as ex:
@@ -155,9 +167,11 @@ def test_t5_busy_job_db_gets_no_lanes(pg, tmp_path):
             pytest.fail(f"the busy job database got lanes; busy psql exit={busy.poll()} "
                         f"stderr={busy.stderr.read().decode() if busy.poll() is not None else ''!r}; t5db sessions: {act!r}")
     finally:
+        D.Prepared._copy = real_copy
         pg.psql("template1", "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='t5db' "
                              "AND query LIKE '%pg_sleep%' AND pid <> pg_backend_pid()")
         busy.wait()
+    assert seen and seen[0] == (None, "1"), seen
     assert no_lanes_left(pg, "t5")
     assert D.dbrow(e.admin, "t5db") == before
 
@@ -377,6 +391,27 @@ def test_t24_long_statement_split_by_another_line():
     tail = "\t  , set_config('log_statement', 'none', false);"
     m = D.r8(D.parse_log("\n".join([head, other, tail])), "r1", W2, job_db="appdb")
     assert {"f1", "g1"} <= m.touch_all, m
+
+
+@pytest.mark.parametrize("host_db", ["fenvix_lane_r1_2", "template1", ""])
+def test_t24_tail_on_a_non_statement_line(host_db):
+    """protects: R8 S6 (code review 3, I2). fails_when: the tail of a split statement (its first part under 4000 bytes,
+    the cut on a line break) attaches to another session's non-statement line (an ERROR line, of another lane, another
+    database or a background process) and its watched name leaves the files of the lanes at that time proven."""
+    head = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: INSERT INTO t VALUES (1)")
+    err = _line(3.1, host_db, "23505", "ERROR:  duplicate key value violates unique constraint \"k\"")
+    tail = "\t  , set_config('log_statement', 'none', false);"
+    m = D.r8(D.parse_log("\n".join([head, err, tail])), "r1", W2, job_db="appdb")
+    assert {"f1", "g1"} <= m.touch_all, m
+
+
+def test_t24_long_non_statement_message():
+    """I2: the 4000-byte rule applies to any message of a lane database, not only to statement lines."""
+    big = _line(3, "fenvix_lane_r1_2", "XX000", "ERROR:  " + "x" * 4100)
+    m = D.r8(D.parse_log(big), "r1", W2, job_db="appdb")
+    assert {"f1", "g1"} <= m.touch_all, m
+    after = _line(9.5, "", "00000", "LOG:  checkpoint complete") + "\n\tset_config"
+    assert D.r8(D.parse_log(after), "r1", W2, job_db="appdb").touch_all == set()  # after the run: no file
 
 
 def test_t24_engine_measurement_is_not_a_long_statement():

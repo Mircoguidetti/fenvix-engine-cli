@@ -1,0 +1,12 @@
+Code review 3 (new-brain dbl/code-review-3.md).
+
+== I2, failing first on 012ff69's runner/dblanes.py: python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k 'non_statement or t5_busy'
+FAILED tests/test_dblanes.py::test_t24_tail_on_a_non_statement_line[fenvix_lane_r1_2]
+FAILED tests/test_dblanes.py::test_t24_tail_on_a_non_statement_line[template1]
+FAILED tests/test_dblanes.py::test_t24_tail_on_a_non_statement_line[] - Asser...
+FAILED tests/test_dblanes.py::test_t24_long_non_statement_message - Assertion...
+4 failed, 1 passed, 51 deselected in 10.07s
+
+== I1 (T5), the cause, MEASURED on a scratch PG16 cluster seeded by tests/dblanes_pg.py (app has statement_timeout '12s' in the job database):
+'-c SELECT pg_sleep(20)': exit 1 after 12.0 s; stderr: 'ERROR:  canceling statement due to statement timeout'
+'-c SET statement_timeout = 0 -c SELECT pg_sleep(14)': exit 0 after 14.0 s; stderr: ''
