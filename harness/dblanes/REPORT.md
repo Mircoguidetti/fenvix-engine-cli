@@ -13,7 +13,9 @@ both are now applied (section "Amendment after the build"). The independent `/re
 `dbl/code-review-1.md`, NOT PASSED) found 4 BLOCKING and 6 IMPORTANT issues. All are fixed, each test-first, and the
 amendment A3 the founder added for B4 is built (section "Code review 1"). Round 2 (`dbl/code-review-2.md`, on
 c47364b) confirmed every round-1 fix and found one new BLOCKING (N1) and two IMPORTANT (N2, N3). All three are fixed
-test-first, along with the minors N4 and N5 (section "Code review 2"). Nothing is open.
+test-first, along with the minors N4 and N5 (section "Code review 2"). Round 3 (`dbl/code-review-3.md`, on 012ff69)
+PASSED with no BLOCKING issue. Its two IMPORTANT items, I1 and I2, are fixed (section "Code review 3"). Nothing is open;
+the merge waits for the coordinator.
 
 ## Acceptance criteria
 
@@ -182,6 +184,28 @@ Each fix has a new test, seen failing on c47364b's code: `harness/dblanes/eviden
 
 N6 (the `- # comment` workflow gets no lanes) and N7 (the T5 change is sound) need no change.
 
+## Code review 3 (new-brain `dbl/code-review-3.md`, on 012ff69: PASS)
+
+Evidence: `harness/dblanes/evidence/code-review-3-before.txt`.
+
+- **I1: T5 was a fixture artifact.** The fixture gives the app role `statement_timeout = '12s'` in the job database
+  (`tests/dblanes_pg.py`), which cancels T5's busy `pg_sleep(120)` after 12 s. MEASURED: `exit 1 after 12.0 s;
+  ERROR: canceling statement due to statement timeout`. So whenever R2 took longer than 12 s to reach its first copy, it
+  met an idle database.
+
+  **Change to an existing test:** T5 (a test of this branch) now runs `SET statement_timeout = 0` before
+  `pg_sleep(120)`. A wrapper on `Prepared._copy` asserts, at R2's first copy, that the busy session is still alive and
+  active; if it is not, the test fails as "fixture broken", never as "got lanes". What T5 checks is unchanged. The
+  round-2 failure marked UNKNOWN above is this cause.
+- **I2: a split tail on a non-statement line.**
+  - `r8` now looks for watched names in the continuation text of every log message, from any database or background
+    process, not only in statement lines. One found there makes every file of every lane at that time touch
+    everything. A line after a window's after-run measurement marks nothing in that window.
+  - The 4000-byte rule now applies to every message of a lane or chain database, with the engine's own measurement
+    statements still exempt.
+  - Tests, failing first: `test_t24_tail_on_a_non_statement_line`, with the tail after an ERROR line of another lane,
+    of `template1`, or of a background process; and `test_t24_long_non_statement_message`.
+
 ## Where the implementation reads the review or goes beyond the spec's file table
 
 Each item is a reading of what the review states, kept to the conservative side. None is a new exception that lets a
@@ -244,6 +268,7 @@ file be proven.
 | Amendment A1 (test first, fix, final re-run) and A2 (report) | ~0.5 h |
 | Code review 1: B1-B4 (A3), I1-I6, M2/M4-M6, each test-first; final re-run | ~2.5 h, about half waiting for suites |
 | Code review 2: N1-N5, each test-first; final re-run | ~1 h |
+| Code review 3: I1, I2; two full runs in a row | ~1 h, mostly waiting for suites |
 
 ## Rollback
 
