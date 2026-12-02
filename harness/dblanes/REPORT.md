@@ -9,7 +9,9 @@ read only, attached with `add_repo` after the founder authorized it).
 
 **Status.** Everything is built and every test T1-T24 passes on this branch. The two points the first report left open
 (38ca83f, NOT DONE) were answered by the founder and written into the review as "Amendment after the build" (A1, A2);
-both are now applied (section "Amendment after the build"). Nothing is open.
+both are now applied (section "Amendment after the build"). The independent `/review` of eaea777 (new-brain
+`dbl/code-review-1.md`, NOT PASSED) found 4 BLOCKING and 6 IMPORTANT issues. All are fixed, each test-first, and the
+amendment A3 the founder added for B4 is built (section "Code review 1"). Nothing is open.
 
 ## Acceptance criteria
 
@@ -34,21 +36,34 @@ both are now applied (section "Amendment after the build"). Nothing is open.
 - The rest of the Python suite (detpy runners: django, doctest, nose2, unittest, ward, zope) was not run on either tree. It needs the `detpy` wheel, which is not installed in this container (`python3 -c "import detpy"` → `ModuleNotFoundError: No module named 'detpy'`). This branch changes no Python file those suites import. Result: UNKNOWN.
 
 Changes to existing tests, validators, CI steps, timeouts, thresholds, snapshots or suppressions: **none**. The only
-existing files changed are `node/src/parallel.js`, `node/src/repro.js` and `runner/fenvix-run` (code, 7 deleted lines in
-all). The others are additions: `node/bin/detjs.js`, `node/src/{jest/cli,jest/worker,nodetest/cli,vitest/cli,session}.js`
+existing files changed are `node/src/parallel.js`, `node/src/repro.js`, `node/src/parallel-rerun.js` and
+`runner/fenvix-run` (code). `parallel-rerun.js` changes only in form: the one-lane re-run's argument builder moved into
+an exported `rerunArgv` that the hazard re-run itself calls, with the same output (I4). The others are additions: `node/bin/detjs.js`, `node/src/{jest/cli,jest/worker,nodetest/cli,vitest/cli,session}.js`
 and `runner/bootstrap.sh`.
 
 ## Final run on this branch
 
-At commit 8e7df33 (A1 applied; the report commit after it changes no code). MEASURED, this branch:
+At commit 8c683bb (code review 1 fixed; the report commit changes no code). The native core was built first with
+`node node/scripts/build.js`. MEASURED, this branch:
 
-- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `51 passed in 552.21s`
-  (34 unit, 17 E2E: the 16 before plus `test_t14_chains_red_at_once`).
+- `python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py tests/test_dblanes_e2e.py` → `69 passed in
+  762.21s`: 47 unit and 22 E2E, which is the 51 before plus 18 code-review tests.
 - `cd node && node --test test/dblanes-seams.test.js` → tests 5, pass 5, fail 0.
 - `python3 harness/dblanes/probe_parity.py .../dbl/probes` → `PARITY OK`, exit 0.
-- Python runner tests (criterion 5 command) at 8e7df33 → `1 failed, 161 passed, 1 skipped`, the same failing test as on
-  trunk. The node suite was not re-run after A1, because A1 changes only `runner/dblanes.py` and that suite does not
-  load it.
+- Python runner tests (the criterion 5 command) → `1 failed, 161 passed, 1 skipped`. The failing test is the same one
+  that fails on trunk.
+- Node suite (`cd node && timeout 7000 npm test`; re-run because `parallel-rerun.js` and `repro.js` changed): NODE_RESULT
+
+The first full run after the fixes (`harness/dblanes/evidence/code-review-1-final-run-1.txt`) had 19 unit failures,
+all from one cause:
+- T5's busy session (`pg_sleep(12)`) ended before R2 reached the copy, because R2's start dumps grow with the cluster's
+  databases and this round added some;
+- so R2 succeeded, and the test did not clean up;
+- the `postgres` database therefore stayed locked for every later unit test.
+
+**Change to an existing test, timeout:** T5 (`test_t5_busy_job_db_gets_no_lanes`, a test of this branch) now holds its
+session with `pg_sleep(120)` and terminates it in `finally`, so the session outlives R2 whatever the dumps take. If R2
+does succeed, the test cleans up before it fails. What T5 checks is unchanged.
 
 ## Tests (each keeps its card in the docstring or comment: `protects`, `fails_when`, `no_claim`)
 
@@ -67,7 +82,8 @@ At commit 8e7df33 (A1 applied; the report commit after it changes no code). MEAS
 | T20 | `tests/test_dblanes.py` (green, red, error after copy 2 of 4, SIGTERM) | pass |
 | T21 | `tests/test_dblanes_e2e.py` | pass |
 | T22, T23 | `tests/test_dblanes_e2e.py` | pass |
-| T24 | `tests/test_dblanes.py` (E9, S6) + `tests/test_dblanes_e2e.py` (superuser bypass → unproven) | pass |
+| T24 | `tests/test_dblanes.py` (E9, S6, and code review 1 B1: continuation and stray lines, a live multi-line statement) + `tests/test_dblanes_e2e.py` (superuser bypass → unproven) | pass |
+| Code review 1 | B2, I1, I2, I5 in `tests/test_dblanes.py`; B4/A3, I4, I6 in `tests/test_dblanes_e2e.py`; B3 in T7, I3 in T17, M2 in T1 (table in section "Code review 1") | pass |
 
 Failing first (MEASURED, trunk 028dfbf6):
 - unit: `tests/test_dblanes.py` stops at collection with `ModuleNotFoundError: No module named 'dblanes'`;
@@ -96,6 +112,47 @@ The two seam tests that pass on trunk are the "without database lanes" controls.
    name, which the review does not specify. Such a job fails E7 and runs one lane, as today. No build change. It is to
    be measured with O2 on a fenvix machine.
 
+## Code review 1 (new-brain `dbl/code-review-1.md`, on eaea777)
+
+Each fix has a new test, seen failing on the code before the fix:
+- evidence: `harness/dblanes/evidence/code-review-1-before.txt`;
+- the end-to-end ones ran on a worktree at eaea777 with the new tests.
+
+All pass now (section "Final run").
+
+| Item | Fix (`runner/dblanes.py` unless named) | Test, failing first |
+|---|---|---|
+| B1 (S6 bypass: watched name on line 2) | `parse_log` appends TAB-started continuation lines to the previous line's message. Once the first prefixed line is seen, any other non-empty line is a stray line: R8 marks every file of every lane at that time as touching everything | `test_t24_watched_name_on_a_continuation_line` (simple and extended protocol); `test_t24_unparsed_line_in_the_run_touches_all`; `test_t24_lane_multi_line_statement_live` (live server) |
+| B2 (exception after R2 crashes the job) | Every engine error after R2 is caught and becomes R6 (`engine error: ...`), then R9 if a cluster check fails, then R7. An R9 that cannot finish is S3 (not proven). `fenvix-run` also falls back to trunk if `run_node` raises | `test_b2_docker_logs_failure_goes_r6`; `test_b2_chain_copy_failure_goes_r6`; `test_b2_undo_failure_is_not_proven` |
+| B3 (`- # comment` crashes every job) | `_split_key("")` returns no key; `read_workflow` maps any reader exception to "E2 unreadable"; `run_node` turns an exception from `eligible()` into "not eligible" (trunk) | `test_t7_comment_sequence_item_fails_closed` (fixture `pg_comment_item.yml`) |
+| B4 / A3 (`.resolves` wrapper read as an assertion) | `repro.exceptionOf` records a 6th element, a wrapper mark, read on the whole message. It matches Jest's "Received promise rejected instead of resolved" (and the reverse), Jest's "value must be a promise", Vitest's "promise rejected ... instead of resolving" (and the reverse), and node:assert's "Got unwanted rejection" and "Missing expected rejection". `assertion_only` accepts a record only with that mark present and empty; a missing mark counts as not an assertion (fail safe) | `test_t23_resolves_wrapper_is_not_an_assertion` (Vitest, Jest: a driver timeout inside `await expect(q()).resolves`) |
+| I1 (signal during R2) | `prepare` installs the R7 handlers as soon as the run's state exists; `cleanup` puts the previous handlers back (M4) | `test_t20_sigterm_during_prepare` (SIGTERM between copy 1 and copy 2) |
+| I2 (admin password in the uploaded output) | The lane and chain configurations are written to a 0700 temporary directory outside `out` and removed when the run ends | `test_i2_no_credentials_left_in_out` |
+| I3 (verifiers in logs, summary and argv) | A statement carrying `PASSWORD '...'` goes to psql through stdin. Error messages and R9's statements are redacted (`PASSWORD <redacted>`), and `snap_lines` shows a verifier only as `verifier:<sha256 prefix>` | `test_t17_role_verifiers_never_leave` |
+| I4 (chain run drops option values) | The chain run's arguments come from trunk's own builder. It is now exported as `rerunArgv` from `node/src/parallel-rerun.js`, reached through a new `detjs db-lanes-args` | `test_t14_chain_args_keep_option_values` (Vitest, Jest with `--testTimeout 30000`) |
+| I5 (log read not known complete) | After each run, one end-of-run statement per lane or chain database (`SELECT 1 /* fenvix_end_<run> */`). The log is read again until every one is in it; past 30 s (a limit this build chose) the run goes to R6 | `test_i5_log_read_waits_for_end_markers` |
+| I6 (`connect_service` from the footprint only) | R10 Proven's assertion-only rule also applies when the file's widened window shows measured reads or writes on its lane database (a connection its own process did not open). Applied in `judge` and in the chain recheck | `test_t23_child_process_connection_counts` (the query runs in a child process) |
+| M2 | R2.4's statements go to psql as one script through stdin, so a comment or setting holding a newline is copied | `test_t1_comment_with_newline` |
+| M4 | handlers restored (with I1) | |
+| M5 | the duplicated Vitest chain-argument code is gone (with I4) | |
+| M6 | after chains on the A1 path the exit code is `max(merged, lane exit, 1)`, so a lane exit 2 stays 2 | |
+
+Also changed: when `judge` sends a job to R6 because every failed record belongs to unproven files (or because
+coverage is on), the summary still lists the proven and unproven files.
+
+**Not fixed (not one-line; each fails closed or costs speed only):**
+- **M1:** the reader refuses flow mappings with `${{ }}`, which costs lanes on those workflows;
+- **M3:** counter keys `schema.relname` could collide, but `measure.sql` is the review's reference and the parity check
+  holds it identical;
+- **M7:** T19's `max_connections` case is still unit-only;
+- **M8, M9:** notes only.
+
+**An observation on I4.** Trunk's builder keeps the user's Vitest `run` when it is not the first argument. `fenvix-run`
+puts `--det` first, so the re-run (and now the chain run) reads `run --det ... run ...`, and Vitest takes the second
+`run` as a file filter. In a chain run, a file the plan does not name changes the run's lanes. The chain check then
+sees lanes that differ from the chains and sends the job to R6. That is slower, never a wrong result. Trunk's hazard
+re-run is unchanged, as the coordinator asked.
+
 ## Where the implementation reads the review or goes beyond the spec's file table
 
 Each item is a reading of what the review states, kept to the conservative side. None is a new exception that lets a
@@ -113,9 +170,10 @@ file be proven.
 - **Lane count.** E1 reads it from the runner's arguments. Vitest `--fileParallelism` without `--maxWorkers` → no lanes.
 - **Waits and log reads.** These are the limits I chose; both are fail-closed:
   - the server must take the engine's `log_line_prefix` within 5 s of the reload;
-  - the self-test reads the log once.
+  - the self-test reads the log once;
+  - after a run, R8 waits up to 30 s for each database's end-of-run line (I5).
 
-  Either failing means no lanes.
+  The first two failing mean no lanes; the third means R6.
 - **Restoring `template1`.** R9 uses a work database `fenvix_lane_<run>_r9` (dropped by R7) to restore it.
 - **R9 and S3.** A change to `pg_parameter_acl` is treated as S3: R6 runs, and the result is not proven.
 - **R3 placement.** For Vitest and node:test, R3 is applied in `parallel.js` `enter()`, which both runners call. The
@@ -124,6 +182,7 @@ file be proven.
 - **Seams outside the spec's table:**
   - `detjs db-lanes-merge` (`node/src/dblanes-merge.js`), which reuses `parallel-rerun.js`'s splice and trace merge for
     R12;
+  - `detjs db-lanes-args` (same file), trunk's re-run argument builder for the chain run (I4);
   - a `coverage` flag passed to `collect` from the three runner CLIs (R12, coverage threshold);
   - `DETJS_DB_LANES` added to `PROOF_ENV`, so a job that sets it itself is not proven;
   - `session.js` copies that file into the detjs dir as 0600 and removes the env var;
@@ -154,6 +213,7 @@ file be proven.
 | `fenvix-run` orchestration (R11, R12, R5, R6), `db-lanes-merge`, E2E T8, T10, T14, T18, T19, T21-T24 | ~2.5 h |
 | Regression runs trunk vs branch, parity check, report | ~2 h, mostly waiting for suites |
 | Amendment A1 (test first, fix, final re-run) and A2 (report) | ~0.5 h |
+| Code review 1: B1-B4 (A3), I1-I6, M2/M4-M6, each test-first; final re-run | ~2.5 h, about half waiting for suites |
 
 ## Rollback
 
