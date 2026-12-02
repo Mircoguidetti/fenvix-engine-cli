@@ -1,0 +1,910 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+filename%3Aintegration-db.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 158,
+"n_paths": 158,
+"test_paths": [
+"src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py",
+"src/cofounder_agent/tests/unit/services/test_telemetry.py",
+"src/cofounder_agent/tests/unit/services/test_chat_tools.py",
+"src/cofounder_agent/tests/integration/test_llm_dispatcher.py",
+"src/cofounder_agent/tests/unit/services/test_llm_providers.py",
+"src/cofounder_agent/tests/unit/services/test_short_package.py",
+"src/cofounder_agent/tests/unit/services/test_youtube_playlists.py",
+"src/cofounder_agent/tests/unit/services/test_youtube_quota_stop.py",
+"src/cofounder_agent/tests/integration/test_plugin_config.py",
+"src/cofounder_agent/tests/unit/services/atoms/test_qa_freshness_atom.py",
+"src/cofounder_agent/tests/unit/services/test_provider_tools_contract.py",
+"src/cofounder_agent/tests/unit/services/tts_providers/test_chatterbox.py",
+"src/cofounder_agent/tests/unit/services/test_voice_agent_build_stt_tts.py",
+"src/cofounder_agent/tests/unit/services/test_youtube_playlist_shelves.py",
+"src/cofounder_agent/tests/unit/services/tts_providers/test_truncation_guard.py",
+"src/cofounder_agent/tests/unit/modules/content/test_anonymous_authority.py",
+"src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py",
+"src/cofounder_agent/tests/unit/services/test_loopshaped_silent_failures.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py",
+"src/cofounder_agent/tests/unit/services/test_cost_guard.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_dispatcher_silent_failures.py",
+"src/cofounder_agent/tests/unit/plugins/test_registry.py",
+"src/cofounder_agent/tests/unit/services/test_tts_service.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py",
+"src/cofounder_agent/tests/unit/services/test_voice_agent_model_tag.py",
+"src/cofounder_agent/tests/unit/conftest.py",
+"src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py",
+"src/cofounder_agent/tests/unit/services/test_data_chart.py",
+"src/cofounder_agent/tests/unit/services/test_deepeval_rails.py",
+"src/cofounder_agent/tests/unit/services/test_admin_db.py",
+"src/cofounder_agent/tests/unit/services/test_image_captioner.py",
+"src/cofounder_agent/tests/unit/brain/test_sentry_scrub.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py",
+"src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py",
+"src/cofounder_agent/tests/unit/services/test_database_response_models.py",
+"src/cofounder_agent/tests/unit/services/test_guardrails_rails.py",
+"src/cofounder_agent/tests/unit/services/tts_providers/test_text_casing.py",
+"src/cofounder_agent/tests/unit/services/test_litellm_provider.py",
+"src/cofounder_agent/tests/unit/routes/test_settings_routes.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py",
+"src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py",
+"src/cofounder_agent/tests/integration/test_litellm_cost_parity.py",
+"src/cofounder_agent/tests/unit/services/caption_providers/test_speaches.py",
+"src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py",
+"src/cofounder_agent/tests/unit/services/test_multi_model_qa.py",
+"src/cofounder_agent/tests/unit/services/test_content_validator.py",
+"src/cofounder_agent/tests/unit/services/test_podcast_service.py",
+"src/cofounder_agent/tests/unit/services/jobs/test_media_distribute.py",
+"src/cofounder_agent/tests/unit/services/test_settings_defaults.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_ollama_multi_host_unload.py",
+"src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"src/cofounder_agent/tests/unit/services/test_brain_health_probes.py",
+"src/cofounder_agent/tests/unit/services/test_content_router_service.py",
+"src/cofounder_agent/tests/unit/services/test_brain_operator_url_probe.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py",
+"src/cofounder_agent/tests/unit/services/stages/test_generate_media_scripts.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_model_api_base_overrides.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py",
+"src/cofounder_agent/tests/unit/services/integrations/test_telegram_cli_passthrough.py",
+"src/cofounder_agent/tests/unit/services/migrations/test_operator_url_probe_overrides_seed.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 136,
+"n_paths": 136,
+"test_paths": [
+"src/cofounder_agent/tests/unit/plugins/test_anthropic_provider.py",
+"scripts/experiments/ab_writer_test.py",
+"src/cofounder_agent/tests/unit/services/test_cost_lookup.py",
+"src/cofounder_agent/tests/unit/services/test_vram_budget.py",
+"src/cofounder_agent/tests/unit/services/test_operating_record.py",
+"src/cofounder_agent/tests/unit/services/test_self_review_cloud_writer.py",
+"src/cofounder_agent/tests/unit/services/test_image_service_cloud_query.py",
+"src/cofounder_agent/tests/unit/services/test_title_generation_cloud_writer.py",
+"src/cofounder_agent/tests/unit/services/test_llm_throughput.py",
+"src/cofounder_agent/tests/unit/scripts/test_gitleaks_canary.py",
+"src/cofounder_agent/tests/unit/services/test_self_review_num_ctx.py",
+"src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py",
+"src/cofounder_agent/tests/unit/services/test_setting_overrides.py",
+"src/cofounder_agent/tests/unit/services/test_pipeline_architect_model_resolution.py",
+"src/cofounder_agent/tests/unit/services/test_post_summaries.py",
+"src/cofounder_agent/tests/unit/services/test_litellm_provider.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py",
+"src/cofounder_agent/tests/unit/services/test_settings_categories.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py",
+"src/cofounder_agent/tests/unit/services/test_image_providers_pexels.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py",
+"src/cofounder_agent/tests/unit/services/test_taste_review.py",
+"src/cofounder_agent/tests/unit/conftest.py",
+"src/cofounder_agent/tests/unit/routes/test_remediation_routes.py",
+"src/cofounder_agent/tests/unit/services/test_llm_text.py",
+"src/cofounder_agent/tests/unit/services/test_required_models.py",
+"src/cofounder_agent/tests/unit/routes/test_triage_default_router.py",
+"src/cofounder_agent/tests/unit/plugins/test_registry_completeness.py",
+"src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py",
+"src/cofounder_agent/tests/integration/test_litellm_cost_parity.py",
+"src/cofounder_agent/tests/unit/services/test_admin_db.py",
+"src/cofounder_agent/tests/unit/services/atoms/test_citation_match.py",
+"src/cofounder_agent/tests/unit/services/test_cost_guard.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_response_cost.py",
+"src/cofounder_agent/tests/unit/services/test_brain_health_probes.py",
+"src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py",
+"src/cofounder_agent/tests/unit/services/test_multi_model_qa_helpers.py",
+"src/cofounder_agent/tests/unit/services/test_content_validator.py",
+"src/cofounder_agent/tests/unit/services/atoms/test_narrate_bundle.py",
+"src/cofounder_agent/tests/unit/scripts/test_settings_phantom_read_lint.py",
+"src/cofounder_agent/tests/unit/services/test_settings_defaults.py",
+"src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py",
+"src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py",
+"src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"src/cofounder_agent/tests/unit/brain/test_alert_dispatcher_dedup.py",
+"src/cofounder_agent/tests/unit/services/test_research_quality_service.py",
+"src/cofounder_agent/tests/unit/services/atoms/test_qa_title_coherence_atom.py",
+"src/cofounder_agent/tests/unit/services/test_database_response_models.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_coldload_guard.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_per_call_timeout.py",
+"src/cofounder_agent/tests/unit/services/test_content_router_service.py",
+"src/cofounder_agent/tests/unit/services/test_cost_aggregation_service.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_coldload_guard.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_gpu_lock_pinned_endpoint.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_thinking_models.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_pinned_endpoint_num_ctx.py",
+"src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 32,
+"n_paths": 32,
+"test_paths": [
+"src/cofounder_agent/tests/unit/services/test_langchain_community_pin_canary.py",
+"src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py",
+"src/cofounder_agent/tests/unit/services/test_judge_json_mode.py",
+"src/cofounder_agent/tests/unit/poindexter/cli/test_cli_warning_suppression.py",
+"src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"src/cofounder_agent/tests/unit/services/test_ragas_eval.py",
+"src/cofounder_agent/tests/unit/services/test_judge_thinking_budget.py",
+"src/cofounder_agent/tests/unit/services/test_lane_b_misc_migration.py",
+"src/cofounder_agent/tests/unit/services/test_multi_model_qa_skip_surfacing.py",
+"src/cofounder_agent/tests/unit/services/test_module_paths.py",
+"src/cofounder_agent/tests/unit/scripts/test_ops_dependency_review.py",
+"src/cofounder_agent/tests/unit/services/test_sentry_integration.py",
+"src/cofounder_agent/tests/unit/services/test_content_validator_url_verifier.py",
+"src/cofounder_agent/tests/unit/services/test_template_runner_state_partition.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py",
+"src/cofounder_agent/tests/unit/services/test_rag_engine.py",
+"src/cofounder_agent/tests/unit/poindexter/memory/test_rag_engine_routing.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGlad-Labs%2Fpoindexter+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_telemetry.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_telemetry.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_chat_tools.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_chat_tools.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/integration/test_llm_dispatcher.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/integration/test_llm_dispatcher.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_llm_providers.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_short_package.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_short_package.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_youtube_playlists.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_youtube_playlists.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_youtube_quota_stop.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_youtube_quota_stop.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/integration/test_plugin_config.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/integration/test_plugin_config.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/atoms/test_qa_freshness_atom.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/atoms/test_qa_freshness_atom.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_provider_tools_contract.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_provider_tools_contract.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/tts_providers/test_chatterbox.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/tts_providers/test_chatterbox.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_voice_agent_build_stt_tts.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_voice_agent_build_stt_tts.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_youtube_playlist_shelves.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_youtube_playlist_shelves.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/tts_providers/test_truncation_guard.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/tts_providers/test_truncation_guard.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/modules/content/test_anonymous_authority.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/modules/content/test_anonymous_authority.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_loopshaped_silent_failures.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_loopshaped_silent_failures.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_cost_guard.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_cost_guard.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_dispatcher_silent_failures.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_dispatcher_silent_failures.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/plugins/test_registry.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/plugins/test_registry.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_tts_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_tts_service.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_voice_agent_model_tag.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_voice_agent_model_tag.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/conftest.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/conftest.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_data_chart.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_data_chart.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_deepeval_rails.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_deepeval_rails.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_admin_db.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_admin_db.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_image_captioner.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_image_captioner.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/brain/test_sentry_scrub.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/brain/test_sentry_scrub.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_database_response_models.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_database_response_models.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_guardrails_rails.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_guardrails_rails.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/tts_providers/test_text_casing.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/tts_providers/test_text_casing.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_litellm_provider.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_litellm_provider.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/routes/test_settings_routes.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/routes/test_settings_routes.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/integration/test_litellm_cost_parity.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/integration/test_litellm_cost_parity.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/caption_providers/test_speaches.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/caption_providers/test_speaches.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_multi_model_qa.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_multi_model_qa.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_content_validator.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_content_validator.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_podcast_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_podcast_service.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/jobs/test_media_distribute.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/jobs/test_media_distribute.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_settings_defaults.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_settings_defaults.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_ollama_multi_host_unload.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_ollama_multi_host_unload.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_brain_health_probes.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_brain_health_probes.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_content_router_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_content_router_service.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/test_brain_operator_url_probe.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_brain_operator_url_probe.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/stages/test_generate_media_scripts.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/stages/test_generate_media_scripts.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_model_api_base_overrides.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_model_api_base_overrides.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/integrations/test_telegram_cli_passthrough.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/integrations/test_telegram_cli_passthrough.py"
+},
+{
+"term": "openai",
+"path": "src/cofounder_agent/tests/unit/services/migrations/test_operator_url_probe_overrides_seed.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/migrations/test_operator_url_probe_overrides_seed.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/plugins/test_anthropic_provider.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/plugins/test_anthropic_provider.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/experiments/ab_writer_test.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/scripts/experiments/ab_writer_test.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_cost_lookup.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_cost_lookup.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_vram_budget.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_vram_budget.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_operating_record.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_operating_record.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_self_review_cloud_writer.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_self_review_cloud_writer.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_image_service_cloud_query.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_image_service_cloud_query.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_title_generation_cloud_writer.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_title_generation_cloud_writer.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_llm_throughput.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_llm_throughput.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/scripts/test_gitleaks_canary.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/scripts/test_gitleaks_canary.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_self_review_num_ctx.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_self_review_num_ctx.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/plugins/test_llm_resilience.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_setting_overrides.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_setting_overrides.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_pipeline_architect_model_resolution.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_pipeline_architect_model_resolution.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_post_summaries.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_post_summaries.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_litellm_provider.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_litellm_provider.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_api_base_scope.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_api_keys.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_cloud_max_tokens.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_ollama_only_params.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_settings_categories.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_settings_categories.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_paid_endpoint_policy.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_image_providers_pexels.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_image_providers_pexels.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_cost_guard_local_fallback.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_taste_review.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_taste_review.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/conftest.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/routes/test_remediation_routes.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/routes/test_remediation_routes.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_llm_text.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_llm_text.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_required_models.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_required_models.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/routes/test_triage_default_router.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/routes/test_triage_default_router.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/plugins/test_registry_completeness.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/plugins/test_registry_completeness.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_llm_providers_dispatcher.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/integration/test_litellm_cost_parity.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/integration/test_litellm_cost_parity.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_admin_db.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_admin_db.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/atoms/test_citation_match.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/atoms/test_citation_match.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_cost_guard.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_cost_guard.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_response_cost.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_response_cost.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_brain_health_probes.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_brain_health_probes.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/infrastructure/test_grafana_cost_model_grouping.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_multi_model_qa_helpers.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_multi_model_qa_helpers.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_content_validator.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_content_validator.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/atoms/test_narrate_bundle.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/atoms/test_narrate_bundle.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/scripts/test_settings_phantom_read_lint.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/scripts/test_settings_phantom_read_lint.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_settings_defaults.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_settings_defaults.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_litellm_langfuse_callback.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_ollama_model_validator.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/brain/test_alert_dispatcher_dedup.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/brain/test_alert_dispatcher_dedup.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_research_quality_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_research_quality_service.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/atoms/test_qa_title_coherence_atom.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/atoms/test_qa_title_coherence_atom.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_database_response_models.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_database_response_models.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_coldload_guard.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_coldload_guard.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_openai_compat_paid_endpoint_policy.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_per_call_timeout.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_per_call_timeout.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_content_router_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_content_router_service.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/test_cost_aggregation_service.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_cost_aggregation_service.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_coldload_guard.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_coldload_guard.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_gpu_lock_pinned_endpoint.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_gpu_lock_pinned_endpoint.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_thinking_models.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_thinking_models.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_pinned_endpoint_num_ctx.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_pinned_endpoint_num_ctx.py"
+},
+{
+"term": "anthropic",
+"path": "src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/llm_providers/test_litellm_multi_image_route.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_langchain_community_pin_canary.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_langchain_community_pin_canary.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_judge_json_mode.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_judge_json_mode.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/poindexter/cli/test_cli_warning_suppression.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/poindexter/cli/test_cli_warning_suppression.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_sentry_integration_import_closure.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_ragas_eval.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_ragas_eval.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_judge_thinking_budget.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_judge_thinking_budget.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_lane_b_misc_migration.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_lane_b_misc_migration.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_multi_model_qa_skip_surfacing.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_multi_model_qa_skip_surfacing.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_module_paths.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_module_paths.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/scripts/test_ops_dependency_review.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/scripts/test_ops_dependency_review.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_sentry_integration.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_sentry_integration.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_content_validator_url_verifier.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_content_validator_url_verifier.py"
+},
+{
+"term": "langchain",
+"path": "src/cofounder_agent/tests/unit/services/test_template_runner_state_partition.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_template_runner_state_partition.py"
+},
+{
+"term": "llama_index",
+"path": "src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/poindexter/test_cli_import_closure.py"
+},
+{
+"term": "llama_index",
+"path": "src/cofounder_agent/tests/unit/services/test_rag_engine.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/services/test_rag_engine.py"
+},
+{
+"term": "llama_index",
+"path": "src/cofounder_agent/tests/unit/poindexter/memory/test_rag_engine_routing.py",
+"url": "https://raw.githubusercontent.com/Glad-Labs/poindexter/14e93ae920232fa5cca9f09b1f950016845081e3/src/cofounder_agent/tests/unit/poindexter/memory/test_rag_engine_routing.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T10:15:03Z"
+}
