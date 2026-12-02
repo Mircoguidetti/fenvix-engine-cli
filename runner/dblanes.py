@@ -77,11 +77,22 @@ WATCHED = ("track_counts", "pg_stat_reset", "ctid", "dblink", "postgres_fdw", "l
 # the review's declared limits (S4, S6, S7), shown next to the proof of a job that ran with database lanes
 DECLARED_LIMITS = (
     "S4: each lane database's name, oid and activity counters differ from the serial run's; they are outside the proof",
-    "S6: SQL run inside a function body (dynamic SQL) is not seen by the server-log check",
     "S7: cluster-wide views (pg_stat_activity, pg_locks, connection counts, other lanes' pg_database rows) show the "
     "other lanes",
     "S7: a superuser connection option that silences the log (PGOPTIONS='-c log_statement=none') is not seen",
 )
+# S6 is a switch, off by default (amendment A4)
+S6_OFF_LIMIT = ("S6: reads hidden on purpose are not watched (a superuser SET track_counts = off, ctid reads, dblink or "
+                "postgres_fdw from inside the server, the log_* settings); fenvix-run node --db-strict watches them")
+S6_ON_LIMITS = (
+    "S6: SQL run inside a function body (dynamic SQL) is not seen by the server-log check",
+    "S6 (--db-strict): every SQL statement of the lanes is in the database's log, which GitHub prints into the CI job "
+    "log when it stops the service containers",
+)
+
+
+def declared_limits(strict: bool) -> list[str]:
+    return [DECLARED_LIMITS[0], *(S6_ON_LIMITS if strict else (S6_OFF_LIMIT,)), *DECLARED_LIMITS[1:]]
 # amendment A2: shown when the job runs in a container and so runs one lane, as today
 A2_LIMIT = ("A2: the job runs in a container: database lanes are not used (the server log cannot be found for it yet); "
             "it ran one lane, as today")
@@ -667,11 +678,26 @@ def _every_lane(m: R8Marks, ln: LogLine, windows: dict, kind: str):
             m.lines.append((ln, kind, fs))
 
 
-def r8(lines: list[LogLine], run: str, windows: dict, job_db: str) -> R8Marks:
+def r8(lines: list[LogLine], run: str, windows: dict, job_db: str, strict: bool = False) -> R8Marks:
     """R8 over a run's log lines. windows: {database: {"baseline": t, "files": [(label, start, end)], "after": t}} of
-    the lane (or chain) databases; a file's start is its boundary measurement, its end its `leave`."""
+    the lane (or chain) databases; a file's start is its boundary measurement, its end its `leave`. strict (S6 on,
+    amendment A4): the statement-line rules (watched names, continuations, long messages, stray lines) run; the
+    refused-line and SQLSTATE rules run in both modes."""
     m = R8Marks()
     for ln in lines:
+        if not strict:
+            if ln.d == STRAY:
+                continue
+            if ln.e == "55000" and "not currently accepting connections" in ln.msg and _remote(ln.h):
+                m.refused.append(ln)
+                continue
+            w = windows.get(ln.d)
+            if w is not None and shared_server_error(ln.e):
+                fs = _attribute(ln.t, w)
+                m.unproven.update(fs)
+                if fs:
+                    m.lines.append((ln, "class", fs))
+            continue
         if ln.d == STRAY:
             _every_lane(m, ln, windows, "stray")
             continue
@@ -703,12 +729,13 @@ def r8(lines: list[LogLine], run: str, windows: dict, job_db: str) -> R8Marks:
     return m
 
 
-def self_test_missing(lines: list[LogLine], run: str, lane1: str) -> list[str]:
+def self_test_missing(lines: list[LogLine], run: str, lane1: str, strict: bool = True) -> list[str]:
     probe = f"fenvix_probe_{run}"
     miss = []
     if not any(ln.e in ("28P01", "28000") and "FATAL" in ln.msg and ln.u == probe and _remote(ln.h) for ln in lines):
         miss.append("failed login")
-    if not any(ln.d == lane1 and is_statement(ln.msg) and probe in ln.msg and "track_counts" in ln.msg for ln in lines):
+    if strict and not any(ln.d == lane1 and is_statement(ln.msg) and probe in ln.msg and "track_counts" in ln.msg
+                          for ln in lines):
         miss.append("statement line")
     if not any(ln.d == lane1 and ln.e == "57014" for ln in lines):
         miss.append("57014 line")
@@ -1048,8 +1075,9 @@ def _dump_digest(admin: Addr, name: str) -> str:
 # R2: prepare, and the run's state until R7
 
 class Prepared:
-    def __init__(self, e: Elig, run: str, n: int):
+    def __init__(self, e: Elig, run: str, n: int, strict: bool = False):
         self.e, self.admin, self.run, self.n = e, e.admin, run, n
+        self.strict = strict  # S6 on (amendment A4): log_statement = 'all' on the lane and chain databases
         self.job = e.job.db
         self.lane_dbs: list[str] = []
         self.created: list[str] = []  # the databases this run created (R7 drops these only)
@@ -1089,12 +1117,12 @@ class Prepared:
         """R8's read after a run (code review 1, I5): one end-of-run statement per database, then the log is read
         until each one's line is in it. A read without them is incomplete: PgError (the run goes to R6)."""
         mark = END_MARK.format(run=self.run)
-        for db in dbs:
-            q(self.admin, f"SELECT 1 /* {mark} */", db)
+        for db in dbs:  # a LOG line: in the log whether or not log_statement is set (S6 off or on, A4)
+            q(self.admin, f"DO $$ BEGIN RAISE LOG '{mark}'; END $$", db)
         t0 = time.monotonic()
         while True:
             text = self.read_log()
-            seen = {ln.d for ln in parse_log(text) if is_statement(ln.msg) and mark in ln.msg}
+            seen = {ln.d for ln in parse_log(text) if ln.msg.startswith(f"LOG:  {mark}")}
             missing = [db for db in dbs if db not in seen]
             if not missing:
                 return text
@@ -1115,7 +1143,8 @@ class Prepared:
         got = dbrow(self.admin, name)
         if got != self.before:
             raise PgError(f"R2.5: {name} differs from the job database: {got} != {self.before}")
-        self.x(f"ALTER DATABASE {ident(name)} SET log_statement = 'all'")
+        if self.strict:
+            self.x(f"ALTER DATABASE {ident(name)} SET log_statement = 'all'")
         if dbrow(self.admin, name, lane=True) != self.before:
             raise PgError(f"R2.5: {name} differs from the job database after S6's setting")
 
@@ -1188,11 +1217,11 @@ class Prepared:
         return faults
 
 
-def prepare(e: Elig, n: int, run: str) -> Prepared:
+def prepare(e: Elig, n: int, run: str, strict: bool = False) -> Prepared:
     """R2, in order; any error or difference: R7, one lane (NotPrepared)."""
     if not re.fullmatch(r"[a-z0-9]{1,20}", run):
         raise NotPrepared(f"run id {run!r} is not [a-z0-9]{{1,20}}")
-    p = Prepared(e, run, n)
+    p = Prepared(e, run, n, strict)
     on_signals(p)
     try:
         a = p.admin
@@ -1254,11 +1283,12 @@ def _self_test(p: Prepared):
     r = psql(Addr(a.host, a.port, probe, "fenvix-probe", "template1"), "SELECT 1")
     if r.returncode == 0:
         raise PgError(f"E7 self-test: the login as {probe} succeeded")
-    q(a, f"SELECT 1 /* {probe} track_counts */", lane1)
+    if p.strict:
+        q(a, f"SELECT 1 /* {probe} track_counts */", lane1)
     r = psql(a, None, lane1, stdin="SET statement_timeout = '10ms';\nSELECT pg_sleep(1);\n")
     if "57014" not in r.stderr and "statement timeout" not in r.stderr:
         raise PgError(f"E7 self-test: no statement timeout on {lane1}: {r.stderr.strip()}")
-    missing = self_test_missing(parse_log(p.read_log()), p.run, lane1)
+    missing = self_test_missing(parse_log(p.read_log()), p.run, lane1, p.strict)
     if missing:
         raise PgError(f"E7 self-test: the server log ({p.e.log.cid}) lacks the {', '.join(missing)}")
 
@@ -1674,7 +1704,7 @@ def judge(p: Prepared, meta: dict, res: dict, code: int, incomplete: str | None,
     if sorted(order) != sorted(lane) or len(lanes) > len(p.lane_dbs):
         return Judged("r6", "the lane run's files differ from its plan (R10)")
     meas, windows = _measurements(p, lanes, db, p.lane_dbs, after)
-    marks = r8(lines, p.run, windows, p.job)
+    marks = r8(lines, p.run, windows, p.job, p.strict)
     if marks.refused:
         ln = marks.refused[0]
         return Judged("r6", f"a refused connection to the locked database {ln.d} from {ln.h} (R8)", marks=marks)
@@ -1726,7 +1756,7 @@ def recheck_chains(p: Prepared, j: Judged, meta: dict, res: dict, code: int, inc
     if [list(x) for x in lanes] != [list(c) for c in j.chains]:
         return f"the chain run's lanes {lanes} differ from the chains {j.chains} (R11)"
     meas, windows = _measurements(p, lanes, db, p.chain_dbs, after)
-    marks = r8(parse_log(log_text), p.run, windows, p.job)
+    marks = r8(parse_log(log_text), p.run, windows, p.job, p.strict)
     if marks.refused:
         return "a refused connection during the chain run (R8)"
     if marks.unproven or marks.touch_all:
@@ -1771,6 +1801,7 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
     rerun_argv(args, files, extra) -> the chain run's detjs arguments (trunk's one-lane re-run builder)."""
     import secrets
     info: dict = {"used": False}
+    strict = env.get("FENVIX_DB_STRICT") == "1"  # S6 on (amendment A4): fenvix-run node --db-strict sets it
     n, why_n = lanes_for(runner, runner_args)
     if not n or n <= 1:
         info["reason"] = why_n if not n else f"E1: {n} lane ({why_n})"
@@ -1793,13 +1824,14 @@ def run_node(*, env: dict, runner: str, args: list[str], runner_args: list[str],
     run_id = secrets.token_hex(5)
     t0 = time.monotonic()
     try:
-        p = prepare(e, n, run_id)
+        p = prepare(e, n, run_id, strict)
     except NotPrepared as x:
         info["reason"] = f"R2: {x}"
         log(f"database lanes: not prepared ({x}); the job runs as today")
         return None, info
     log(f"database lanes: {n} copies of {e.job.db} (run {run_id}) in {time.monotonic() - t0:.2f} s")
-    info["declared_limits"] = list(DECLARED_LIMITS)
+    info["declared_limits"] = declared_limits(strict)
+    info["strict"] = strict
     info.update({"used": True, "run": run_id, "lanes": n, "job_database": e.job.db, "service_key": e.service_key,
                  "prepare_seconds": round(time.monotonic() - t0, 3)})
     outcomes_p, trace_p = outputs

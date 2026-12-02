@@ -363,18 +363,18 @@ def test_t15_r8_classes(e):
     """protects: R8 classes. fails_when: a 57014/57P01/55P03/40P01/53300 line in a lane's window leaves its file
     proven."""
     log = "\n".join([_line(3, "fenvix_lane_r1_1", e, "ERROR:  something")])
-    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb", strict=True)
     assert m.unproven == {"f1"} and not m.touch_all and not m.refused
-    between = D.r8(D.parse_log(_line(4.5, "fenvix_lane_r1_1", e, "ERROR:  x")), "r1", WINDOWS, job_db="appdb")
+    between = D.r8(D.parse_log(_line(4.5, "fenvix_lane_r1_1", e, "ERROR:  x")), "r1", WINDOWS, job_db="appdb", strict=True)
     assert between.unproven == {"f1", "f2"}
-    ok = D.r8(D.parse_log(_line(3, "fenvix_lane_r1_1", "23505", "ERROR:  duplicate key")), "r1", WINDOWS, job_db="appdb")
+    ok = D.r8(D.parse_log(_line(3, "fenvix_lane_r1_1", "23505", "ERROR:  duplicate key")), "r1", WINDOWS, job_db="appdb", strict=True)
     assert ok.unproven == set()
 
 
 def test_t15_statement_lines_touch_all():
     log = "\n".join([_line(6, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT * FROM t WHERE CTID = '(0,1)'"),
                      _line(0.5, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT 1 /* fenvix_probe_r1 track_counts */")])
-    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb", strict=True)
     assert m.touch_all == {"f2"}  # the self-test's statement (before the baseline) marks no file
 
 
@@ -389,7 +389,7 @@ def test_t24_long_statement_split_by_another_line():
     head = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: INSERT INTO t VALUES " + "(1)," * 1000)
     other = _line(3.1, "fenvix_lane_r1_2", "00000", "LOG:  statement: SELECT 1")
     tail = "\t  , set_config('log_statement', 'none', false);"
-    m = D.r8(D.parse_log("\n".join([head, other, tail])), "r1", W2, job_db="appdb")
+    m = D.r8(D.parse_log("\n".join([head, other, tail])), "r1", W2, job_db="appdb", strict=True)
     assert {"f1", "g1"} <= m.touch_all, m
 
 
@@ -401,17 +401,17 @@ def test_t24_tail_on_a_non_statement_line(host_db):
     head = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: INSERT INTO t VALUES (1)")
     err = _line(3.1, host_db, "23505", "ERROR:  duplicate key value violates unique constraint \"k\"")
     tail = "\t  , set_config('log_statement', 'none', false);"
-    m = D.r8(D.parse_log("\n".join([head, err, tail])), "r1", W2, job_db="appdb")
+    m = D.r8(D.parse_log("\n".join([head, err, tail])), "r1", W2, job_db="appdb", strict=True)
     assert {"f1", "g1"} <= m.touch_all, m
 
 
 def test_t24_long_non_statement_message():
     """I2: the 4000-byte rule applies to any message of a lane database, not only to statement lines."""
     big = _line(3, "fenvix_lane_r1_2", "XX000", "ERROR:  " + "x" * 4100)
-    m = D.r8(D.parse_log(big), "r1", W2, job_db="appdb")
+    m = D.r8(D.parse_log(big), "r1", W2, job_db="appdb", strict=True)
     assert {"f1", "g1"} <= m.touch_all, m
     after = _line(9.5, "", "00000", "LOG:  checkpoint complete") + "\n\tset_config"
-    assert D.r8(D.parse_log(after), "r1", W2, job_db="appdb").touch_all == set()  # after the run: no file
+    assert D.r8(D.parse_log(after), "r1", W2, job_db="appdb", strict=True).touch_all == set()  # after the run: no file
 
 
 def test_t24_engine_measurement_is_not_a_long_statement():
@@ -422,12 +422,12 @@ def test_t24_engine_measurement_is_not_a_long_statement():
         body = stmt.split("\n")
         lines.append(_line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: " + body[0]))
         lines += ["\t" + x for x in body[1:]]
-    m = D.r8(D.parse_log("\n".join(lines)), "r1", WINDOWS, job_db="appdb")
+    m = D.r8(D.parse_log("\n".join(lines)), "r1", WINDOWS, job_db="appdb", strict=True)
     assert m.touch_all == set(), m
     big = max(D.ENGINE_STMTS, key=len)
     assert len(big) > 3900
     other = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: " + big.replace("CAT", "CAU", 1).replace("\n", " "))
-    assert D.r8(D.parse_log(other), "r1", WINDOWS, job_db="appdb").touch_all == {"f1"}
+    assert D.r8(D.parse_log(other), "r1", WINDOWS, job_db="appdb", strict=True).touch_all == {"f1"}
 
 
 @pytest.mark.parametrize("head", ["LOG:  statement: SELECT 1", "LOG:  execute <unnamed>: SELECT 1"])
@@ -435,7 +435,7 @@ def test_t24_watched_name_on_a_continuation_line(head):
     """protects: R8 S6 (code review 1, B1). fails_when: a watched name on the second line of a logged statement (a TAB
     continuation line, simple or extended protocol) leaves its file proven."""
     log = _line(3, "fenvix_lane_r1_1", "00000", head) + "\n\t  , set_config('log_statement', 'none', false);"
-    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb", strict=True)
     assert m.touch_all == {"f1"}, m
 
 
@@ -444,10 +444,10 @@ def test_t24_unparsed_line_in_the_run_touches_all():
     prefix is in effect, marks every file of every lane at that time as touching everything."""
     log = "\n".join([_line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT 1"),
                      "some stray output without the prefix"])
-    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb")
+    m = D.r8(D.parse_log(log), "r1", WINDOWS, job_db="appdb", strict=True)
     assert m.touch_all == {"f1"}, m
     before = D.r8(D.parse_log("entrypoint: starting\n" + _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: SELECT 1")),
-                  "r1", WINDOWS, job_db="appdb")
+                  "r1", WINDOWS, job_db="appdb", strict=True)
     assert before.touch_all == set()  # before the first prefixed line: the customer's prefix era, not the run
 
 
@@ -456,11 +456,11 @@ def test_t16_refused_lines():
     """protects: R8 refused. fails_when: a TCP refused attempt is missed, a [local] one counted, or the self-test
     passes without its own line. no_claim: log drivers other than Docker's default."""
     msg = 'FATAL:  database "appdb" is not currently accepting connections'
-    tcp = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, a="[unknown]")), "r1", WINDOWS, job_db="appdb")
+    tcp = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, a="[unknown]")), "r1", WINDOWS, job_db="appdb", strict=True)
     assert tcp.refused
-    local = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, h="[local]", a="[unknown]")), "r1", WINDOWS, job_db="appdb")
+    local = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, h="[local]", a="[unknown]")), "r1", WINDOWS, job_db="appdb", strict=True)
     assert not local.refused
-    loop = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, h="127.0.0.1", a="[unknown]")), "r1", WINDOWS, job_db="appdb")
+    loop = D.r8(D.parse_log(_line(3, "appdb", "55000", msg, h="127.0.0.1", a="[unknown]")), "r1", WINDOWS, job_db="appdb", strict=True)
     assert not loop.refused
 
 
@@ -919,7 +919,7 @@ def test_t24_lane_log_statement(pg, tmp_path):
     with a watched name (P20)."""
     fresh_db(pg, "t24db")
     e = elig(pg, job_env(pg, tmp_path, "t24db"))
-    p = D.prepare(e, 1, "t24s")
+    p = D.prepare(e, 1, "t24s", strict=True)
     try:
         lane = p.lane_dbs[0]
         pg.psql(lane, "SET log_statement = 'none'; SET track_counts = off; SELECT count(*) FROM app_schema.users")
@@ -931,11 +931,42 @@ def test_t24_lane_log_statement(pg, tmp_path):
         assert p.cleanup() == []
 
 
+def test_s6_off_by_default_live(pg, tmp_path):
+    """protects: amendment A4 (S6 is a switch, off by default). fails_when: without the switch a lane database gets
+    log_statement (every test statement would reach the customer's CI log), or with it a lane database does not."""
+    fresh_db(pg, "s6db")
+    e = elig(pg, job_env(pg, tmp_path, "s6db"))
+    setting = ("SELECT count(*) FROM pg_db_role_setting s JOIN pg_database d ON d.oid = s.setdatabase "
+               "WHERE d.datname = '{db}' AND 'log_statement=all' = ANY(s.setconfig)")
+    for strict, want in ((False, "0"), (True, "1")):
+        p = D.prepare(e, 1, "s6" + ("on" if strict else "off"), strict=strict) if strict else D.prepare(e, 1, "s6off")
+        try:
+            lane = p.lane_dbs[0]
+            assert pg.psql("template1", setting.format(db=lane)) == want, (strict, lane)
+            pg.psql(lane, "SELECT 1 AS fenvix_s6_probe")
+            text = p.read_log_complete(p.lane_dbs, deadline=20)  # the end-of-run line is logged in both modes
+            logged = any(l.d == lane and D.is_statement(l.msg) and "fenvix_s6_probe" in l.msg for l in D.parse_log(text))
+            assert logged == strict, (strict, logged)
+        finally:
+            assert p.cleanup() == []
+
+
+def test_s6_off_r8_keeps_refused_and_class_rules():
+    """A4: with the switch off R8's statement-line rule does not run; the refused-line and SQLSTATE rules do."""
+    stmt = _line(3, "fenvix_lane_r1_1", "00000", "LOG:  statement: SET track_counts = off")
+    cls = _line(6, "fenvix_lane_r1_1", "57014", "ERROR:  canceling statement due to statement timeout")
+    ref = _line(3, "appdb", "55000", 'FATAL:  database "appdb" is not currently accepting connections', a="[unknown]")
+    m = D.r8(D.parse_log("\n".join([stmt, cls, ref])), "r1", WINDOWS, job_db="appdb", strict=False)
+    assert m.touch_all == set() and m.unproven == {"f2"} and m.refused, m
+    on = D.r8(D.parse_log(stmt), "r1", WINDOWS, job_db="appdb", strict=True)
+    assert on.touch_all == {"f1"}, on
+
+
 def test_t24_lane_multi_line_statement_live(pg, tmp_path):
     """B1 on the server: a watched name on line 2 of a statement is seen in the parsed log line."""
     fresh_db(pg, "t24db")
     e = elig(pg, job_env(pg, tmp_path, "t24db"))
-    p = D.prepare(e, 1, "t24m")
+    p = D.prepare(e, 1, "t24m", strict=True)
     try:
         lane = p.lane_dbs[0]
         pg.psql(lane, "SELECT 1\n  , set_config('log_statement', 'none', false)")

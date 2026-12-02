@@ -1,0 +1,22 @@
+Amendment A4 (S6 a switch, off by default), failing first on 8a46b7e's code:
+python3 -m pytest -q -p no:cacheprovider tests/test_dblanes.py -k s6_off; python3 -m pytest -q -p no:cacheprovider tests/test_dblanes_e2e.py -k 's6_off or superuser_bypass'
+E               AssertionError: (False, 'fenvix_lane_s6off_1')
+E               assert '1' == '0'
+E       TypeError: r8() got an unexpected keyword argument 'strict'
+FAILED tests/test_dblanes.py::test_s6_off_by_default_live - AssertionError: (...
+FAILED tests/test_dblanes.py::test_s6_off_r8_keeps_refused_and_class_rules - ...
+2 failed, 57 deselected in 6.44s
+E       AssertionError: exit 2
+E       assert (None)
+E       AssertionError: exit 0
+E         [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+E         [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+E         [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+E         [2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+E         detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+E         detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+E         detjs: status: failed=0 not_proven=0 passed=2 skipped=0
+E       assert 'tests/2_s.test.js' not in ['tests/2_s.test.js']
+FAILED tests/test_dblanes_e2e.py::test_t24_superuser_bypass_unproven - Assert...
+FAILED tests/test_dblanes_e2e.py::test_s6_off_by_default_e2e - AssertionError...
+2 failed, 24 deselected in 17.73s

@@ -1084,6 +1084,8 @@ def cmd_node(a: argparse.Namespace, extra: list[str]) -> int:
     for p in (receipts, csum_p, outcomes_p, trace_p):
         p.unlink(missing_ok=True)
     env = without_client_env(dict(os.environ))
+    if getattr(a, "db_strict", False):
+        env["FENVIX_DB_STRICT"] = "1"  # database lanes: S6 on (amendment A4)
     kept, dropped = split_wrapper_owned(extra)
     if dropped:
         log("ignored (the wrapper sets them): " + " ".join(shlex.quote(x) for x in dropped))
@@ -1370,6 +1372,9 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--title", default=None, help="heading of the step summary")
         p.add_argument("--no-rerun", action="store_true", help="do not re-run failures alone")
         p.add_argument("--max-reruns", type=int, default=20, help="failures re-run alone at most (default 20)")
+        p.add_argument("--db-strict", action="store_true",
+                       help="database lanes: log and watch every lane statement (S6; the database's log, and so every "
+                            "test statement, goes into the CI job log). Also FENVIX_DB_STRICT=1")
         return cmd_node(p.parse_args(argv[1:]), extra)
     verify = bool(argv) and argv[0] == "verify"
     if verify:

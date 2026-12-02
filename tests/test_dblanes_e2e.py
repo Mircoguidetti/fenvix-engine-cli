@@ -75,7 +75,7 @@ def project(installed, tmp: Path, runner: str, files: dict[str, str], extra: dic
 
 
 def job(pg, proj: Path, runner: str, db: str, tmp: Path, name: str, args=(), env_extra=None, dblanes=True,
-        wf="pg_only.yml"):
+        wf="pg_only.yml", wrapper_args=()):
     """One job through fenvix-run node. Returns (exit, summary, log)."""
     det, det_env = _detjs()
     out = tmp / name
@@ -87,7 +87,7 @@ def job(pg, proj: Path, runner: str, db: str, tmp: Path, name: str, args=(), env
         env.update(workflow(tmp / f"wf-{name}", wf, pg.published))
     (tmp / "seen").mkdir(exist_ok=True)
     argv = [sys.executable, str(WRAPPER), "node", "--project", str(proj), "--runner", runner, "--out", str(out),
-            "--key", f"dbl/{name}", "--no-rerun", "--", *args]
+            "--key", f"dbl/{name}", "--no-rerun", *wrapper_args, "--", *args]
     r = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=1200)
     s = json.loads((out / "summary.json").read_text()) if (out / "summary.json").exists() else {}
     return r.returncode, s, r.stdout + r.stderr
@@ -486,8 +486,31 @@ def test_t24_superuser_bypass_unproven(pg, installed, tmp_path):
              "2_s": "await q(\"SET log_statement = 'none'; SET track_counts = off; SELECT count(*) FROM app_schema.tags\");",
              "3_c": "await q(\"SELECT set_config('log_statement', 'none', false); SET track_counts = off; SELECT count(*) FROM app_schema.tags\");"}
     proj = project(installed, tmp_path, "vitest", files)
-    code, s, log = job(pg, proj, "vitest", "t24db", tmp_path, "v1", args=["--det-workers=3"])
+    # S6 is a switch (amendment A4): T24 runs with it on
+    code, s, log = job(pg, proj, "vitest", "t24db", tmp_path, "v1", args=["--det-workers=3"], wrapper_args=["--db-strict"])
     d = dbl(s)
-    assert d.get("used"), show(code, s, log)
+    assert d.get("used") and d.get("strict"), show(code, s, log)
     assert {"tests/2_s.test.js", "tests/3_c.test.js"} <= set(d.get("unproven", [])), show(code, s, log)
     assert code == 0, show(code, s, log)
+    assert any("CI job log" in x for x in s.get("declared_limits", [])), s.get("declared_limits")
+
+
+def test_s6_off_by_default_e2e(pg, installed, tmp_path):
+    """protects: amendment A4. fails_when: without --db-strict the statements are logged and watched (S6 on), or the
+    read-hiding cases are not a declared limit next to the proof; with FENVIX_DB_STRICT=1 S6 is on."""
+    fresh(pg, "s6edb", "CREATE TABLE app_schema.tags (name text PRIMARY KEY, n int)")
+    files = {"1_w": "await q(\"INSERT INTO app_schema.tags VALUES ('w', 1)\");",
+             "2_s": "await q(\"SET log_statement = 'none'; SET track_counts = off; SELECT count(*) FROM app_schema.tags\");"}
+    proj = project(installed, tmp_path, "vitest", files)
+    code, s, log = job(pg, proj, "vitest", "s6edb", tmp_path, "off", args=["--det-workers=2"])
+    d = dbl(s)
+    assert d.get("used") and not d.get("strict") and code == 0, show(code, s, log)
+    assert "tests/2_s.test.js" not in d.get("unproven", []), show(code, s, log)
+    lim = s.get("declared_limits", [])
+    assert any(x.startswith("S6:") and "--db-strict" in x and "track_counts" in x for x in lim), lim
+    assert not any("CI job log" in x for x in lim), lim
+    fresh(pg, "s6edb", "CREATE TABLE app_schema.tags (name text PRIMARY KEY, n int)")
+    code, s, log = job(pg, proj, "vitest", "s6edb", tmp_path, "on", args=["--det-workers=2"],
+                       env_extra={"FENVIX_DB_STRICT": "1"})
+    d = dbl(s)
+    assert d.get("used") and d.get("strict") and "tests/2_s.test.js" in d.get("unproven", []), show(code, s, log)
