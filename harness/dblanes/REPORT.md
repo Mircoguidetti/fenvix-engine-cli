@@ -14,8 +14,9 @@ both are now applied (section "Amendment after the build"). The independent `/re
 amendment A3 the founder added for B4 is built (section "Code review 1"). Round 2 (`dbl/code-review-2.md`, on
 c47364b) confirmed every round-1 fix and found one new BLOCKING (N1) and two IMPORTANT (N2, N3). All three are fixed
 test-first, along with the minors N4 and N5 (section "Code review 2"). Round 3 (`dbl/code-review-3.md`, on 012ff69)
-PASSED with no BLOCKING issue. Its two IMPORTANT items, I1 and I2, are fixed (section "Code review 3"). Nothing is open;
-the merge waits for the coordinator.
+PASSED with no BLOCKING issue. Its two IMPORTANT items, I1 and I2, are fixed (section "Code review 3"). The coordinator
+then found one more gap against the plan: S4's declared limits were not shown next to the proof. That is fixed too
+(section "Declared limits next to the proof"). Nothing is open; the merge waits for the coordinator.
 
 ## Acceptance criteria
 
@@ -208,6 +209,28 @@ Evidence: `harness/dblanes/evidence/code-review-3-before.txt`.
   - Tests, failing first: `test_t24_tail_on_a_non_statement_line`, with the tail after an ERROR line of another lane,
     of `template1`, or of a background process; and `test_t24_long_non_statement_message`.
 
+## Declared limits next to the proof (eng review S4, S6, S7; amendment A2)
+
+- **Before:** the plan says the declared limits are "shown next to the proof", but neither `runner/dblanes.py` nor
+  `runner/fenvix-run` wrote them anywhere.
+- **Now:** when a job ran with database lanes, `summary.json` has a `declared_limits` list right after `proof`, and the
+  step summary has a "Declared limits (database lanes)" section. Each limit is one short line (`DECLARED_LIMITS` in
+  `runner/dblanes.py`):
+  - **S4:** a lane database's name, oid and activity counters differ from the serial run's, and are outside the proof;
+  - **S6:** SQL inside a function body is not seen by the log check;
+  - **S7:** cluster-wide views (`pg_stat_activity`, `pg_locks`, connection counts, other lanes' `pg_database` rows)
+    show the other lanes;
+  - **S7:** a superuser connection option that silences the log (`PGOPTIONS='-c log_statement=none'`) is not seen.
+- **A2:** when the job's workflow runs it in a `container:` and lanes were not used, the A2 line alone is written ("one
+  lane, as today").
+  - In a container job the service is reached by its name on the job's network, so outside that network the run
+    stops at E3, before E7.
+  - The A2 line is therefore tied to "the job runs in a container", whatever check stopped the lanes.
+- **Tests, failing first** (`harness/dblanes/evidence/declared-limits-before.txt`):
+  - `test_declared_limits_next_to_the_proof` (E2E: `summary.json` and the step summary);
+  - `test_declared_limit_a2_container_job` (E2E, fixture `pg_container.yml`);
+  - `test_declared_limit_a2_from_run_node` (unit, with a no-container control).
+
 ## Where the implementation reads the review or goes beyond the spec's file table
 
 Each item is a reading of what the review states, kept to the conservative side. None is a new exception that lets a
@@ -271,6 +294,7 @@ file be proven.
 | Code review 1: B1-B4 (A3), I1-I6, M2/M4-M6, each test-first; final re-run | ~2.5 h, about half waiting for suites |
 | Code review 2: N1-N5, each test-first; final re-run | ~1 h |
 | Code review 3: I1, I2; two full runs in a row | ~1 h, mostly waiting for suites |
+| Declared limits next to the proof (S4, S6, S7, A2), test-first; final checks | ~0.75 h |
 
 ## Rollback
 
