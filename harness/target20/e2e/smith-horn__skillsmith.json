@@ -1,0 +1,126 @@
+{
+ "repo": "smith-horn/skillsmith",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "Inventory round-trip test",
+   "file": ".github/workflows/cross-harness-inventory-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/cross-harness-inventory-e2e.yml",
+   "regex": "Inventory\\ round\\-trip\\ test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "test",
+   "name": "Round-trip test",
+   "file": ".github/workflows/device-login-roundtrip.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/device-login-roundtrip.yml",
+   "regex": "Round\\-trip\\ test( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-tests",
+   "name": "CLI E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/e2e-tests.yml",
+   "regex": "CLI\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mcp-e2e-tests",
+   "name": "MCP E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/e2e-tests.yml",
+   "regex": "MCP\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "security-e2e-tests",
+   "name": "Security E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/e2e-tests.yml",
+   "regex": "Security\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "smoke",
+   "name": "E2E Smoke (PR)",
+   "file": ".github/workflows/vscode-e2e.yml",
+   "tool": "webdriverio",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/vscode-e2e.yml",
+   "regex": "E2E\\ Smoke\\ \\(PR\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "full",
+   "name": "E2E Full (nightly)",
+   "file": ".github/workflows/vscode-e2e.yml",
+   "tool": "webdriverio",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/vscode-e2e.yml",
+   "regex": "E2E\\ Full\\ \\(nightly\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Website Account E2E",
+   "file": ".github/workflows/website-account-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/website-account-e2e.yml",
+   "regex": "Website\\ Account\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Website Skills E2E Run",
+   "file": ".github/workflows/website-skills-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/website-skills-e2e.yml",
+   "regex": "Website\\ Skills\\ E2E\\ Run( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "gate",
+   "name": "Website Skills E2E Gate",
+   "file": ".github/workflows/website-skills-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/website-skills-e2e.yml",
+   "regex": "Website\\ Skills\\ E2E\\ Gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

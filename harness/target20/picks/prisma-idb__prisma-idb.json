@@ -1,0 +1,60 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-prisma\\-idb"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-prisma-idb",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/.github/workflows/build.yml#L162 services.postgres.image postgres:16@sha256:95206741a5b214807675e14165369d05b93a9cf692223b616d07cca227e74b0b",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/.github/workflows/build.yml#L270 step: pnpm test:prisma-idb",
+     "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/package.json#L30 test:prisma-idb: turbo run test --filter=@prisma-idb/adapter-idb --filter=@prisma-idb/client-idb --filter=@prisma-idb/driver-idb --filter=@prisma-idb/family-idb --filter=@prisma",
+     "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/packages/prisma-orm/adapter-idb/package.json#L27 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:prisma-idb",
+   "library": null,
+   "app_test": "test target: `pnpm test:prisma-idb` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5433/postgres"
+   },
+   "regex": "test\\-prisma\\-idb",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/packages/prisma-orm/adapter-idb/package.json#L27",
+  "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/packages/prisma-orm/adapter-idb/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

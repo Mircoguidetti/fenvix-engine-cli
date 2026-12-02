@@ -1,0 +1,57 @@
+{
+ "workflow_file": "deploy-flow.yml",
+ "workflow_path": ".github/workflows/deploy-flow.yml",
+ "test_workflow_file": ".github/workflows/test-and-lint.yml",
+ "caller_job": "test-and-lint",
+ "test_job_names": [
+  "test\\-and\\-lint / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/viet-aus-it/vait-discord-bot/c8cbf8d944977d39e68bd71b4b3a4f89d0f5bc0c/.github/workflows/test-and-lint.yml#L39 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/viet-aus-it/vait-discord-bot/c8cbf8d944977d39e68bd71b4b3a4f89d0f5bc0c/.github/workflows/test-and-lint.yml#L60 step: pnpm run test:silent",
+     "https://raw.githubusercontent.com/viet-aus-it/vait-discord-bot/c8cbf8d944977d39e68bd71b4b3a4f89d0f5bc0c/package.json#L26 test:silent: dotenvx run -- vitest --silent"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:silent",
+   "library": null,
+   "app_test": "test target: `pnpm run test:silent` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-and\\-lint / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pull-request-flow.yml",
+   ".github/workflows/test-and-lint.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/viet-aus-it/vait-discord-bot/c8cbf8d944977d39e68bd71b4b3a4f89d0f5bc0c/package.json#L26",
+  "https://raw.githubusercontent.com/viet-aus-it/vait-discord-bot/c8cbf8d944977d39e68bd71b4b3a4f89d0f5bc0c/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

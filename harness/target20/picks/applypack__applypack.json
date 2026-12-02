@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint:types\\ \\+\\ tests\\ \\+\\ prisma\\ validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "lint:types + tests + prisma validate",
+   "postgres": "https://raw.githubusercontent.com/applypack/applypack/38639ddd931954fcdef5f887119a41c45ef7aa84/.github/workflows/test.yml#L17 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/applypack/applypack/38639ddd931954fcdef5f887119a41c45ef7aa84/.github/workflows/test.yml#L68 step: npm test",
+     "https://raw.githubusercontent.com/applypack/applypack/38639ddd931954fcdef5f887119a41c45ef7aa84/package.json#L55 test: tsx --test $(find src -name '*.test.ts')"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "ANTHROPIC_API_KEY": "sk-ci-dummy",
+    "AI_PROVIDER": "claude_code"
+   },
+   "regex": "lint:types\\ \\+\\ tests\\ \\+\\ prisma\\ validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/applypack/applypack/38639ddd931954fcdef5f887119a41c45ef7aa84/package.json#L55",
+  "",
+  ""
+ ]
+}

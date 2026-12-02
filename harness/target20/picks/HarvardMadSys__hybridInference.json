@@ -1,0 +1,94 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HarvardMadSys/hybridInference/f94b5a47108d7762a28feb81c54e2b68cb2316c9/.github/workflows/ci.yml#L527 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HarvardMadSys/hybridInference/f94b5a47108d7762a28feb81c54e2b68cb2316c9/.github/workflows/ci.yml#L610 step: echo \"::warning title=Unknown runner architecture::Using conservative pytest worker budget for ${CI_RUNNER_ARCH}\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"::warning title=Unknown runner architecture::Using conservative pytest worker budget for ${CI_RUNNER_ARCH}\"",
+   "library": null,
+   "app_test": "test target: `echo \"::warning title=Unknown runner architecture::Using conservative pytest worker budget for ${CI_RUNNER_ARCH}\"` in .",
+   "step_env": {
+    "CI_RUNNER_NAME": "${{ runner.name }}",
+    "CI_RUNNER_ARCH": "${{ runner.arch }}"
+   },
+   "env": {
+    "CI_RUNNER_NAME": "${{ runner.name }}",
+    "CI_RUNNER_ARCH": "${{ runner.arch }}",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "TEST_DB_NAME": "hybridinference_test_db",
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres",
+    "PYTEST_SHARD": "${{ matrix.shard }}",
+    "PYTEST_SHARDS": "4",
+    "PYTEST_SHARD_FILE": "${{ runner.temp }}/pytest-shard-${{ matrix.shard }}.txt",
+    "TEST_DB_REQUIRED": "1",
+    "USER_AUTH_ENABLED": "1",
+    "API_KEY_SECRET": "integration-test-secret-for-ci-only",
+    "DB_HOST": "localhost",
+    "DB_PORT": "${{ job.services.postgres.ports['5432'] }}",
+    "DB_NAME": "hybridinference_test_db",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "JWT_SECRET_KEY": "test-secret-key-for-ci-only-do-not-use-in-production",
+    "JWT_ALGORITHM": "HS256",
+    "JWT_ACCESS_TOKEN_EXPIRE_MINUTES": "15",
+    "JWT_REFRESH_TOKEN_EXPIRE_DAYS": "30",
+    "SIGNUP_ENABLED": "1",
+    "SIGNUP_DEFAULT_DAILY_QUOTA_USD": "100.00",
+    "SIGNUP_REQUIRE_EMAIL_VERIFICATION": "0",
+    "COOKIE_SECURE": "0",
+    "COOKIE_SAMESITE": "lax",
+    "BASE_URL": "http://localhost:8000",
+    "PYTEST_FILE_DURATIONS_OUTPUT": "${{ runner.temp }}/pytest-file-durations-${{ matrix.shard }}.json"
+   },
+   "regex": "test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/HarvardMadSys/hybridInference/f94b5a47108d7762a28feb81c54e2b68cb2316c9/.github/workflows/ci.yml#L610",
+  "",
+  ""
+ ]
+}

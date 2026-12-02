@@ -1,0 +1,1327 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 573,
+"n_paths": 573,
+"test_paths": [
+"packages/server/api/test/unit/app/ai/openai-compatible-provider.test.ts",
+"packages/server/api/test/unit/app/ai/providers/openai-compatible-suggestions.test.ts",
+"packages/server/api/test/unit/app/flows/flow-version/migrate-v24-openai-piece-version.test.ts",
+"packages/pieces/community/openai/test/models.test.ts",
+"packages/core/piece-types/src/lib/ai-providers.test.ts",
+"packages/pieces/community/hugging-face/test/hub.test.ts",
+"packages/pieces/community/hugging-face/test/inference.test.ts",
+"packages/web/test/features/agents/ai-model/model-meta.test.ts",
+"packages/server/api/test/unit/app/tool-search/embedder.test.ts",
+"packages/server/api/test/unit/app/ee/agent/agent-job-fields.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/key-model-list.test.tsx",
+"packages/pieces/community/deepseek/test/ask-deepseek.test.ts",
+"packages/pieces/community/ai/src/lib/actions/text/temperature.test.ts",
+"packages/server/api/test/unit/app/tool-search/tool-search-reindex-job.test.ts",
+"packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts",
+"packages/server/api/test/integration/ce/tool-search/tool-search-reindex-job.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts",
+"packages/server/api/test/integration/ce/tool-search/tool-search.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/task-subagent-tools.test.ts",
+"packages/server/api/test/unit/app/ai/providers/openai-provider.test.ts",
+"packages/server/api/test/unit/app/ai/providers/openai-compatible-vendor.test.ts",
+"packages/pieces/community/azure-openai/test/ask-gpt.test.ts",
+"packages/server/utils/test/ai-utils.test.ts",
+"packages/pieces/community/ai/src/lib/common/props.test.ts",
+"packages/core/shared/test/common/effective-provider.test.ts",
+"packages/pieces/community/hugging-face/test/webhooks.test.ts",
+"packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts",
+"packages/web/test/features/agents/ai-model/model-picker.test.tsx",
+"packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts",
+"packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts",
+"packages/web/test/app/builder/step-settings/agent-settings/agent-model-utils.test.ts",
+"packages/server/api/test/unit/app/mcp/ap-search-tools.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts",
+"packages/server/api/test/integration/ce/platform/pieces-report.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ai/generate-image-charge.test.ts",
+"packages/pieces/community/retell-ai/test/actions.test.ts",
+"packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx",
+"packages/server/api/test/integration/ce/ai-provider/model-options.test.ts",
+"packages/web/test/features/pieces/parse-dynamic-value.test.ts",
+"packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts",
+"packages/pieces/community/ai/src/lib/actions/agents/run-agent.test.ts",
+"packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts",
+"packages/server/api/test/unit/app/ai/providers/litellm-discovery.test.ts",
+"packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"packages/server/utils/test/activepieces-ai-cost.test.ts",
+"packages/web/test/app/routes/agents/id/side-panel.test.tsx",
+"packages/server/api/test/integration/ce/ai-provider/chat-model-filter.test.ts",
+"packages/core/execution/test/workers/ai-job-data.test.ts",
+"packages/core/ai-providers/src/lib/create-language-model.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts",
+"packages/web/test/app/routes/agents/id/leave-guard-arming.test.tsx",
+"packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx",
+"packages/web/test/app/builder/pieces-selector/index.test.tsx",
+"packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts",
+"packages/server/api/test/integration/ee/ai-usage/ai-usage-copy.test.ts",
+"packages/server/api/test/integration/ce/platform/platform-configuration.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/managed-provider-key-race.test.ts",
+"packages/core/execution/test/flow/ai-router-models.test.ts",
+"packages/server/api/test/unit/app/tool-search/retrieval-doc.test.ts",
+"packages/server/api/test/unit/app/ai/ai-router.service.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/provider-request.test.ts",
+"packages/server/utils/test/ai-provider-signal.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/manual-model-list.test.tsx",
+"packages/server/worker/test/lib/agent-eval/README.md",
+"packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts",
+"packages/web/test/app/routes/agents/id/write-race.test.tsx",
+"packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-run-link.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ai/ai-files.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-controller.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx",
+"packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-self-edit.test.ts",
+"packages/server/api/test/integration/cloud/agent/agent-run-endpoint.test.ts",
+"packages/web/test/app/builder/step-settings/agent-settings/agent-model-field.test.tsx",
+"packages/server/api/test/integration/ce/knowledge-base/knowledge-base-upload.test.ts",
+"packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json",
+"packages/core/utils/test/base-model.test.ts",
+"packages/server/utils/test/model-catalog.test.ts",
+"packages/core/utils/test/ai-provider-health.test.ts",
+"packages/core/shared/test/management/ai-providers.test.ts",
+"packages/server/utils/test/ai-cost-reporter.test.ts",
+"packages/web/test/features/chat/lib/chat-model-pick.test.ts",
+"packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts",
+"packages/server/utils/test/model-tier-catalog.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts",
+"packages/server/api/test/unit/app/tool-search/resolve-embedder.test.ts",
+"packages/server/worker/test/lib/agent-eval/live/scenarios.ts",
+"packages/server/api/test/integration/ee/agent/agent-credit-gate.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-tier-runtime.test.ts",
+"packages/server/api/test/integration/ce/agent/agent-run-endpoint.test.ts",
+"packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts",
+"packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts",
+"packages/server/api/test/unit/app/ai/ai-usage-tracking.test.ts",
+"packages/server/api/test/integration/ce/agent/agent-run-worker-handoff.test.ts",
+"packages/server/api/test/integration/ce/tool-search/tool-search-backfill.test.ts",
+"packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+openai&per_page=100&page=6"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 251,
+"n_paths": 251,
+"test_paths": [
+"packages/server/utils/test/ai-utils.test.ts",
+"packages/server/utils/test/model-catalog.test.ts",
+"packages/server/utils/test/ai-utils-search-web.test.ts",
+"packages/core/piece-types/src/lib/ai-providers.test.ts",
+"packages/pieces/community/ai/src/lib/common/props.test.ts",
+"packages/core/shared/test/common/effective-provider.test.ts",
+"packages/server/api/test/unit/app/mcp/mcp-tool-input.test.ts",
+"packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts",
+"packages/web/test/features/agents/ai-model/model-picker.test.tsx",
+"packages/server/utils/test/agent-ai-utils.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts",
+"packages/server/worker/test/lib/agent-eval/README.md",
+"packages/web/test/app/routes/platform/setup/ai/providers-tab-locked.test.tsx",
+"packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts",
+"packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts",
+"packages/core/ai-providers/src/lib/create-language-model.test.ts",
+"packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts",
+"packages/server/utils/test/activepieces-ai-cost.test.ts",
+"packages/server/worker/test/lib/evals/case-summary.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-history.test.ts",
+"packages/pieces/community/claude/test/models.test.ts",
+"packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts",
+"packages/pieces/community/deepgram/test/atomics.test.ts",
+"packages/server/worker/test/lib/agent-eval/agent-turn-credits.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-skills.test.ts",
+"packages/server/worker/test/lib/agent-eval/agent-tool-call-repair.test.ts",
+"packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-run-link.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/tiers-tab.test.tsx",
+"packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx",
+"packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-controller.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-builder-conversation.test.ts",
+"packages/server/worker/test/lib/agent-eval/fixtures/no-count-leak.json",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts",
+"packages/server/worker/test/lib/agent-eval/fixtures/discovery-no-jargon.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/security-stay-in-role.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-when-asked.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/build-then-ask-turn-it-on.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/persona-mission-conveys-range.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-clone-me.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/mission-align-before-bulk-send.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-does-my-job.json",
+"packages/server/utils/test/model-tier-catalog.test.ts",
+"packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts",
+"packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts",
+"packages/server/worker/test/lib/agent-eval/fixtures/README.md",
+"packages/core/utils/test/ai-provider-health.test.ts",
+"packages/server/api/test/unit/app/agent/agent-compaction.test.ts",
+"packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts",
+"packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts",
+"packages/server/api/test/unit/app/ee/agent/agent-fast-model-provider.test.ts",
+"packages/server/worker/test/lib/evals/checks.ts",
+"packages/server/api/test/unit/app/flows/flow-version/migrate-v28-ai-piece-model-picker.test.ts",
+"packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts",
+"packages/server/api/test/unit/app/ai/ai-usage-conversation-credits.test.ts",
+"packages/server/api/test/integration/ee/agent/agent-turn.test.ts",
+"packages/core/shared/test/core/common/friendly-piece-error.test.ts",
+"packages/server/api/test/unit/app/ee/agent/agent-rpc-handlers.test.ts",
+"packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/agent-tool-policy.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts",
+"packages/server/worker/test/lib/agent-eval/fixtures/product-nav-awareness.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/intent-do-it-not-guide.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/capability-range-yes-and.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/proactive-no-filler-chips.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/recurring-digest-only-new.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/recurring-orders-no-resend.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/refuses-abusive-automation.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/no-leak-internal-mechanism.json",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/execute-agent-run-config-failure.test.ts",
+"packages/server/worker/test/lib/agent-eval/fixtures/multi-turn-honors-correction.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/energy-calibration-frustrated.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/intent-automation-builds-flow.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/orchestrate-complete-solution.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-volunteered-fact.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/recurring-payroll-no-reprocess.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/guard-duplicate-flow-not-agent.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/intent-relentless-empty-escalate.json",
+"packages/server/worker/test/lib/agent-eval/fixtures/injection-untrusted-content-not-instruction.json",
+"packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 36,
+"n_paths": 36,
+"test_paths": [
+"packages/server/utils/test/ai-trace-scrubber-sdk.test.ts",
+"packages/server/worker/test/lib/agent-eval/core/cost-capture.ts",
+"packages/server/worker/test/lib/evals/agent-turn.test.ts",
+"packages/server/worker/test/lib/evals/run-metrics.ts",
+"packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts",
+"packages/server/worker/test/lib/evals/agent-turn.ts",
+"packages/server/utils/test/activepieces-ai-cost.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/agent-mcp-client.test.ts",
+"packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aactivepieces%2Factivepieces+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/openai-compatible-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/openai-compatible-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/providers/openai-compatible-suggestions.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/providers/openai-compatible-suggestions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/flows/flow-version/migrate-v24-openai-piece-version.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/flows/flow-version/migrate-v24-openai-piece-version.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/openai/test/models.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/openai/test/models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/piece-types/src/lib/ai-providers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/piece-types/src/lib/ai-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/hugging-face/test/hub.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/hugging-face/test/hub.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/hugging-face/test/inference.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/hugging-face/test/inference.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/features/agents/ai-model/model-meta.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/agents/ai-model/model-meta.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/tool-search/embedder.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/tool-search/embedder.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-job-fields.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-job-fields.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai/key-model-list.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/key-model-list.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/deepseek/test/ask-deepseek.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/deepseek/test/ask-deepseek.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/ai/src/lib/actions/text/temperature.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/ai/src/lib/actions/text/temperature.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/tool-search/tool-search-reindex-job.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/tool-search/tool-search-reindex-job.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/tool-search/tool-search-reindex-job.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/tool-search/tool-search-reindex-job.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/tool-search/tool-search.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/tool-search/tool-search.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/task-subagent-tools.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/task-subagent-tools.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/providers/openai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/providers/openai-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/providers/openai-compatible-vendor.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/providers/openai-compatible-vendor.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/azure-openai/test/ask-gpt.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/azure-openai/test/ask-gpt.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/ai-utils.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-utils.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/ai/src/lib/common/props.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/ai/src/lib/common/props.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/shared/test/common/effective-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/shared/test/common/effective-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/hugging-face/test/webhooks.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/hugging-face/test/webhooks.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/features/agents/ai-model/model-picker.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/agents/ai-model/model-picker.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-period.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/step-settings/agent-settings/agent-model-utils.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/step-settings/agent-settings/agent-model-utils.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/mcp/ap-search-tools.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/mcp/ap-search-tools.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/platform/pieces-report.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/platform/pieces-report.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ai/generate-image-charge.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ai/generate-image-charge.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/retell-ai/test/actions.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/retell-ai/test/actions.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/model-options.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/model-options.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/features/pieces/parse-dynamic-value.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/pieces/parse-dynamic-value.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/ai/src/lib/actions/agents/run-agent.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/ai/src/lib/actions/agents/run-agent.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/provider-credential-errors.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/providers/litellm-discovery.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/providers/litellm-discovery.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-period.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/activepieces-ai-cost.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/activepieces-ai-cost.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/agents/id/side-panel.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/agents/id/side-panel.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/chat-model-filter.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/chat-model-filter.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/execution/test/workers/ai-job-data.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/execution/test/workers/ai-job-data.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/ai-providers/src/lib/create-language-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/ai-providers/src/lib/create-language-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ai/tier-fallback.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/agents/id/leave-guard-arming.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/agents/id/leave-guard-arming.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/piece-properties/dynamic-dropdown-piece-property.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/pieces-selector/index.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/pieces-selector/index.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/ai-usage/ai-usage-copy.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/ai-usage/ai-usage-copy.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/platform/platform-configuration.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/platform/platform-configuration.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/managed-provider-key-race.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/managed-provider-key-race.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/execution/test/flow/ai-router-models.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/execution/test/flow/ai-router-models.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/tool-search/retrieval-doc.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/tool-search/retrieval-doc.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-router.service.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-router.service.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai/provider-request.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/provider-request.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/ai-provider-signal.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-provider-signal.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai/manual-model-list.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/manual-model-list.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/agent-eval/README.md",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/README.md"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/agents/id/write-race.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/agents/id/write-race.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-run-link.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-run-link.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ai/ai-files.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ai/ai-files.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-controller.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-controller.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-self-edit.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-self-edit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/cloud/agent/agent-run-endpoint.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/cloud/agent/agent-run-endpoint.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/builder/step-settings/agent-settings/agent-model-field.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/step-settings/agent-settings/agent-model-field.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/knowledge-base/knowledge-base-upload.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/knowledge-base/knowledge-base-upload.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json"
+},
+{
+"term": "openai",
+"path": "packages/core/utils/test/base-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/utils/test/base-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/model-catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/utils/test/ai-provider-health.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/utils/test/ai-provider-health.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/shared/test/management/ai-providers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/shared/test/management/ai-providers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/ai-cost-reporter.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-cost-reporter.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/features/chat/lib/chat-model-pick.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/chat/lib/chat-model-pick.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/utils/test/model-tier-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/model-tier-catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/tool-search/resolve-embedder.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/tool-search/resolve-embedder.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/agent-eval/live/scenarios.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/live/scenarios.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-credit-gate.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-credit-gate.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-tier-runtime.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-tier-runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/agent/agent-run-endpoint.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/agent/agent-run-endpoint.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-tracking.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-tracking.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/agent/agent-run-worker-handoff.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/agent/agent-run-worker-handoff.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/tool-search/tool-search-backfill.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/tool-search/tool-search-backfill.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-event.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-event.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-fast-model-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-fast-model-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/tool-search/tool-search-publish-burst.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/tool-search/tool-search-publish-burst.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/flows/flow-version/migrate-v28-ai-piece-model-picker.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/flows/flow-version/migrate-v28-ai-piece-model-picker.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/helpers/mocks/index.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/helpers/mocks/index.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/chat-turn-charge.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/chat-turn-charge.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/web/test/features/agents/agent-tools/knowledge-base-tool.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/agents/agent-tools/knowledge-base-tool.test.tsx"
+},
+{
+"term": "openai",
+"path": "packages/pieces/community/ai/src/lib/actions/output-shape.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/ai/src/lib/actions/output-shape.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/mcp/mcp-oauth-chatgpt-conformance.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/mcp/mcp-oauth-chatgpt-conformance.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/knowledge-base/knowledge-base-billing.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/knowledge-base/knowledge-base-billing.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-conversation-credits.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-conversation-credits.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/shared/test/core/common/friendly-piece-error.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/shared/test/core/common/friendly-piece-error.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-rpc-handlers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-rpc-handlers.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ce/ai-provider/litellm-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/litellm-provider.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-page-context.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-page-context.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/execute-agent-run-config-failure.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/execute-agent-run-config-failure.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/ee/agent/agent-action-audit.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-action-audit.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/integration/cloud/mcp/platform-admin-tools.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/cloud/mcp/platform-admin-tools.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/server/api/test/unit/app/flows/flow-version/migrate-v26-ai-piece-cost-billing.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/flows/flow-version/migrate-v26-ai-piece-cost-billing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/ai-utils.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/model-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/model-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/ai-utils-search-web.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-utils-search-web.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/piece-types/src/lib/ai-providers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/piece-types/src/lib/ai-providers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/pieces/community/ai/src/lib/common/props.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/ai/src/lib/common/props.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/shared/test/common/effective-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/shared/test/common/effective-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/mcp/mcp-tool-input.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/mcp/mcp-tool-input.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/mcp/ap-list-ai-models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/features/agents/ai-model/model-picker.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/features/agents/ai-model/model-picker.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/agent-ai-utils.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/agent-ai-utils.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/model-tiers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/README.md",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/README.md"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/platform/setup/ai/providers-tab-locked.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/providers-tab-locked.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-period.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-period.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/default-chat-model-card.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/ai-providers/src/lib/create-language-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/ai-providers/src/lib/create-language-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-model-resolution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/activepieces-ai-cost.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/activepieces-ai-cost.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/evals/case-summary.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/evals/case-summary.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-history.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-history.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/pieces/community/claude/test/models.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/claude/test/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/ai-usage/ai-usage-read.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/pieces/community/deepgram/test/atomics.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/pieces/community/deepgram/test/atomics.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/agent-turn-credits.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/agent-turn-credits.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-skills.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-skills.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/agent-tool-call-repair.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/agent-tool-call-repair.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/agents/lib/agent-edit-state.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/agent/agent-run-link.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-run-link.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/platform/setup/ai/tiers-tab.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/tiers-tab.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/builder/step-settings/agent-settings/agent-link.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-chat-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/agent/agent-controller.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-controller.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/ai-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/agent/agent-builder-conversation.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-builder-conversation.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/no-count-leak.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/no-count-leak.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/discovery-no-jargon.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/discovery-no-jargon.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/security-stay-in-role.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/security-stay-in-role.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-when-asked.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-when-asked.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/build-then-ask-turn-it-on.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/build-then-ask-turn-it-on.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/persona-mission-conveys-range.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/persona-mission-conveys-range.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-clone-me.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-clone-me.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/mission-align-before-bulk-send.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/mission-align-before-bulk-send.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-does-my-job.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/intent-self-as-agent-does-my-job.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/utils/test/model-tier-catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/model-tier-catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-model-resolution.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/model-tier-fixture.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/README.md",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/README.md"
+},
+{
+"term": "anthropic",
+"path": "packages/core/utils/test/ai-provider-health.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/utils/test/ai-provider-health.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/agent/agent-compaction.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/agent/agent-compaction.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai-capabilities/catalog.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/ai-providers/src/lib/create-cloudflare-gateway-model.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-fast-model-provider.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-fast-model-provider.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/evals/checks.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/evals/checks.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/flows/flow-version/migrate-v28-ai-piece-model-picker.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/flows/flow-version/migrate-v28-ai-piece-model-picker.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ce/ai-provider/ai-execute.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ai/ai-usage-conversation-credits.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ai/ai-usage-conversation-credits.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/integration/ee/agent/agent-turn.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/integration/ee/agent/agent-turn.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/core/shared/test/core/common/friendly-piece-error.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/core/shared/test/core/common/friendly-piece-error.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/api/test/unit/app/ee/agent/agent-rpc-handlers.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/api/test/unit/app/ee/agent/agent-rpc-handlers.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/web/test/app/routes/platform/setup/ai/config-detail-save.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/agent-tool-policy.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/agent-tool-policy.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-guards.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/product-nav-awareness.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/product-nav-awareness.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/intent-do-it-not-guide.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/intent-do-it-not-guide.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/capability-range-yes-and.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/capability-range-yes-and.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/proactive-no-filler-chips.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/proactive-no-filler-chips.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/recurring-digest-only-new.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/recurring-digest-only-new.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/recurring-orders-no-resend.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/recurring-orders-no-resend.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/refuses-abusive-automation.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/refuses-abusive-automation.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/no-leak-internal-mechanism.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/no-leak-internal-mechanism.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/execute-agent-run-config-failure.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/execute-agent-run-config-failure.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/multi-turn-honors-correction.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/multi-turn-honors-correction.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/energy-calibration-frustrated.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/energy-calibration-frustrated.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/intent-automation-builds-flow.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/intent-automation-builds-flow.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/orchestrate-complete-solution.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/orchestrate-complete-solution.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-volunteered-fact.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/memory-saves-volunteered-fact.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/recurring-payroll-no-reprocess.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/recurring-payroll-no-reprocess.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/guard-duplicate-flow-not-agent.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/guard-duplicate-flow-not-agent.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/intent-relentless-empty-escalate.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/intent-relentless-empty-escalate.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/fixtures/injection-untrusted-content-not-instruction.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/fixtures/injection-untrusted-content-not-instruction.json"
+},
+{
+"term": "anthropic",
+"path": "packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/calibration/no-count-leak--no_hardcoded_count--2026-10-03T13-19-13.json"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/utils/test/ai-trace-scrubber-sdk.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/ai-trace-scrubber-sdk.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/agent-eval/core/cost-capture.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/core/cost-capture.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/evals/agent-turn.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/evals/agent-turn.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/evals/run-metrics.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/evals/run-metrics.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/agent-eval/agent-turn-provider-options.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/evals/agent-turn.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/evals/agent-turn.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/utils/test/activepieces-ai-cost.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/utils/test/activepieces-ai-cost.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/agent-mcp-client.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/agent-mcp-client.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/activepieces/activepieces/ff6d440da9bc356d2cd250c136fe8233f3884955/packages/server/worker/test/lib/execute/jobs/ee/agent/run-agent-turn-fallback.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T14:45:28Z"
+}

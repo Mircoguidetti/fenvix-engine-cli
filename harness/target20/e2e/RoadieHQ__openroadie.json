@@ -1,0 +1,18 @@
+{
+ "repo": "RoadieHQ/openroadie",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/e2e.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/.github/workflows/e2e.yaml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

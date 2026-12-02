@@ -1,0 +1,88 @@
+{
+ "workflow_file": "dictaphone-backend.yml",
+ "workflow_path": ".github/workflows/dictaphone-backend.yml",
+ "test_workflow_file": ".github/workflows/dictaphone-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-back"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-back",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/suitenumerique/dictaphone/d81870215c9a22e438315a13c122a557ed04dc13/.github/workflows/dictaphone-backend.yml#L39 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/suitenumerique/dictaphone/d81870215c9a22e438315a13c122a557ed04dc13/.github/workflows/dictaphone-backend.yml#L164 step: uv run pytest -n 2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 2",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 2` in src/backend",
+   "step_env": {},
+   "env": {
+    "DJANGO_CONFIGURATION": "Test",
+    "DJANGO_SETTINGS_MODULE": "dictaphone.settings",
+    "DJANGO_SECRET_KEY": "ThisIsAnExampleKeyForTestPurposeOnly",
+    "SIMPLE_JWT_SIGNING_KEY": "ThisIsAnExampleKeyForTestPurposeOnly",
+    "OIDC_OP_JWKS_ENDPOINT": "/endpoint-for-test-purpose-only",
+    "DB_HOST": "localhost",
+    "DB_NAME": "dictaphone",
+    "DB_USER": "dinum",
+    "DB_PASSWORD": "pass",
+    "DB_PORT": "5432",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "STORAGES_STATICFILES_BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    "S3_DEFAULT_ACCESS_KEY_ID": "dictaphone-default",
+    "S3_DEFAULT_SECRET_ACCESS_KEY": "password-default",
+    "S3_DEFAULT_BUCKET_NAME": "dictaphone-media-storage",
+    "S3_ALPHA_ACCESS_KEY_ID": "dictaphone-alpha",
+    "S3_ALPHA_SECRET_ACCESS_KEY": "password-alpha",
+    "S3_ALPHA_BUCKET_NAME": "dictaphone-media-alpha",
+    "S3_BETA_ACCESS_KEY_ID": "dictaphone-beta",
+    "S3_BETA_SECRET_ACCESS_KEY": "password-beta",
+    "S3_BETA_BUCKET_NAME": "dictaphone-media-beta",
+    "S3_ENDPOINT_URL": "http://localhost:9000",
+    "S3_BUCKET_CONFIGURATIONS": "{\"default\":{\"bucket_name_env\":\"S3_DEFAULT_BUCKET_NAME\",\"access_key_id_env\":\"S3_DEFAULT_ACCESS_KEY_ID\",\"secret_access_key_env\":\"S3_DEFAULT_SECRET_ACCESS_KEY\",\"endpoint_url_env\":\"S3_ENDPOINT_URL\",\"region_name\":\"local\",\"signature_version\":\"s3v4\"},\"alpha\":{\"bucket_name_env\":\"S3_ALPHA_BUCKET_NAME\",\"access_key_id_env\":\"S3_ALPHA_ACCESS_KEY_ID\",\"secret_access_key_env\":\"S3_ALPHA_SECRET_ACCESS_KEY\",\"endpoint_url_env\":\"S3_ENDPOINT_URL\",\"region_name\":\"local\",\"signature_version\":\"s3v4\"},\"beta\":{\"bucket_name_env\":\"S3_BETA_BUCKET_NAME\",\"access_key_id_env\":\"S3_BETA_ACCESS_KEY_ID\",\"secret_access_key_env\":\"S3_BETA_SECRET_ACCESS_KEY\",\"endpoint_url_env\":\"S3_ENDPOINT_URL\",\"region_name\":\"local\",\"signature_version\":\"s3v4\"}}",
+    "DATA_POLICY_CONFIGURATIONS": "{\"default\":{\"default\":True,\"bucket\":\"default\"},\"alpha\":{\"domains\":[\"alpha.example\"],\"bucket\":\"alpha\",\"file_auto_hard_delete_after_days\":14,\"original_file_data_delete_after_days\":7},\"beta\":{\"domains\":[\"beta.example\"],\"bucket\":\"beta\",\"file_auto_hard_delete_after_days\":30,\"original_file_data_delete_after_days\":14}}",
+    "OIDC_RS_CLIENT_ID": "dictaphone",
+    "OIDC_RS_CLIENT_SECRET": "ThisIsAnExampleKeyForDevPurposeOnly",
+    "OIDC_OP_INTROSPECTION_ENDPOINT": "https://oidc.example.com/introspect",
+    "OIDC_OP_URL": "https://oidc.example.com",
+    "MEDIA_BASE_URL": "http://localhost:8083"
+   },
+   "regex": "test\\-back",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 2 https://raw.githubusercontent.com/suitenumerique/dictaphone/d81870215c9a22e438315a13c122a557ed04dc13/.github/workflows/dictaphone-backend.yml#L164",
+  "",
+  ""
+ ]
+}

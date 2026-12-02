@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ version\\ and\\ event"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": "Validate version and event",
+   "postgres": "https://raw.githubusercontent.com/genyleap/genycaster/0f47410410c789b1e6a857c9e341acf5e91a4cdf/.github/workflows/ci.yml#L82 services.notification-db.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/genyleap/genycaster/0f47410410c789b1e6a857c9e341acf5e91a4cdf/.github/workflows/ci.yml#L151 step: node --test services/test/deployment_config.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test services/test/deployment_config.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test services/test/deployment_config.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "GENYCASTER_MANUAL_RELEASE": "${{ github.event_name == 'workflow_dispatch' && inputs.publish_public_beta }}",
+    "GENYCASTER_REFRESH_EXISTING_RELEASE": "${{ github.event_name == 'workflow_dispatch' && inputs.refresh_existing_release }}",
+    "GENYCASTER_DISPATCH_PLATFORM": "${{ inputs.platform }}",
+    "GENYCASTER_DISPATCH_ARCH": "${{ inputs.target_arch }}",
+    "GENYCASTER_FULL_MATRIX_CONFIRMED": "${{ inputs.confirm_full_matrix }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "REPAIR_PLATFORM": "${{ inputs.platform }}",
+    "REPAIR_ARCH": "${{ inputs.target_arch }}",
+    "REPAIR_VERSION": "${{ steps.release.outputs.version }}",
+    "REPAIR_PUBLISH": "${{ inputs.publish_public_beta }}",
+    "REPAIR_REFRESH": "${{ inputs.refresh_existing_release }}",
+    "PREFLIGHT_PLATFORM": "${{ inputs.platform || 'all' }}",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "${{ job.services.notification-db.ports[5432] }}",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "fixture_admin_only",
+    "PGDATABASE": "genycaster_qa",
+    "ANDROID_KEYSTORE_BASE64": "${{ secrets.ANDROID_KEYSTORE_BASE64 }}",
+    "ANDROID_KEYSTORE_PASSWORD": "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}",
+    "ANDROID_KEY_ALIAS": "${{ secrets.ANDROID_KEY_ALIAS }}",
+    "ANDROID_KEY_PASSWORD": "${{ secrets.ANDROID_KEY_PASSWORD }}",
+    "REQUIRE_MACOS_RELEASE_SIGNING": "true",
+    "MACOS_DEVELOPER_ID_P12_BASE64": "${{ secrets.MACOS_DEVELOPER_ID_P12_BASE64 }}",
+    "MACOS_DEVELOPER_ID_P12_PASSWORD": "${{ secrets.MACOS_DEVELOPER_ID_P12_PASSWORD }}",
+    "MACOS_NOTARY_KEY_P8_BASE64": "${{ secrets.MACOS_NOTARY_KEY_P8_BASE64 }}",
+    "MACOS_NOTARY_KEY_ID": "${{ secrets.MACOS_NOTARY_KEY_ID }}",
+    "MACOS_NOTARY_ISSUER_ID": "${{ secrets.MACOS_NOTARY_ISSUER_ID }}",
+    "MACOS_SELF_SIGNED_P12_BASE64": "${{ secrets.MACOS_SELF_SIGNED_P12_BASE64 }}",
+    "MACOS_SELF_SIGNED_P12_PASSWORD": "${{ secrets.MACOS_SELF_SIGNED_P12_PASSWORD }}",
+    "MACOS_SELF_SIGNED_CERT_SHA1": "${{ vars.MACOS_SELF_SIGNED_CERT_SHA1 }}"
+   },
+   "regex": "Validate\\ version\\ and\\ event",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/genyleap/genycaster/0f47410410c789b1e6a857c9e341acf5e91a4cdf/.github/workflows/ci.yml#L151",
+  "",
+  ""
+ ]
+}

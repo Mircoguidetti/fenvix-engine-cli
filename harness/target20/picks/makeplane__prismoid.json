@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/makeplane/prismoid/5e0cdec74b337f0801397e0c4b34b2e5cd873dee/.github/workflows/ci.yml#L88 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/makeplane/prismoid/5e0cdec74b337f0801397e0c4b34b2e5cd873dee/.github/workflows/ci.yml#L125 step: uv run pytest tests/unit tests/laws --cov --cov-report= --cov-fail-under=0"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/unit tests/laws --cov --cov-report= --cov-fail-under=0",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/unit tests/laws --cov --cov-report= --cov-fail-under=0` in backend",
+   "step_env": {},
+   "env": {
+    "PRISMOID_WORKER_DATABASE_URL": "postgresql://prismoid:prismoid@localhost:5433/prismoid",
+    "PRISMOID_API_DATABASE_URL": "postgresql+asyncpg://prismoid:prismoid@localhost:5433/prismoid",
+    "PRISMOID_WORKER_S3_ENDPOINT": "http://localhost:9000",
+    "PRISMOID_S3_PUBLIC_ENDPOINT": "http://localhost:9000",
+    "PRISMOID_WORKER_ANTHROPIC_API_KEY": "sk-ant-ci-not-a-key",
+    "PRISMOID_WORKER_OPENAI_API_KEY": "sk-ci-not-a-key",
+    "PRISMOID_WORKER_GOOGLE_API_KEY": "ci-not-a-key",
+    "PRISMOID_TEST_FRESH_DB": "1"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/makeplane/prismoid/5e0cdec74b337f0801397e0c4b34b2e5cd873dee/.github/workflows/ci.yml#L125",
+  "https://raw.githubusercontent.com/makeplane/prismoid/5e0cdec74b337f0801397e0c4b34b2e5cd873dee/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

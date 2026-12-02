@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "SDK\\ unit\\ tests \\(oss, .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "legacy-lancedb"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sdk_tests",
+   "name": "SDK unit tests",
+   "postgres": "https://raw.githubusercontent.com/EmbeddedLLM/JamAIBase/66adc8893ab1102c9facd010fb55417ac2fefef3/.github/workflows/ci.yml#L161 compose step: docker compose -p jm -f docker/compose.ci.yml up (postgres image in docker/compose.base.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EmbeddedLLM/JamAIBase/66adc8893ab1102c9facd010fb55417ac2fefef3/.github/workflows/ci.yml#L230 step: coverage run --data-file=coverage/.coverage.${{ matrix.test-group }} --rcfile=pyproject.toml -m    pytest      --timeout 300      --no-flaky-report      --junit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/EmbeddedLLM/JamAIBase/66adc8893ab1102c9facd010fb55417ac2fefef3/.github/workflows/ci.yml#L278 step `Test Stripe integration (Cloud only)`: nohup ./stripe listen \\",
+   "cmd": "coverage run --data-file=coverage/.coverage.${{ matrix.test-group }} --rcfile=pyproject.toml -m    pytest      --timeout 300      --no-flaky-report      --junitxml=pytest_regular.xml      -m \"not (${{ matrix.jamai-mode == 'cloud' && 'oss' || 'cloud' }} or stripe)\"      \"${DIRS[@]}\"",
+   "library": "job `sdk_tests` names a library/SDK/client package",
+   "app_test": "test target: `coverage run --data-file=coverage/.coverage.${{ matrix.test-group }} --rcfile=pyproject.toml -m    pytest      --timeout 300      --no-flaky-report      --junit` in .; library target (job `sdk_tests` names a library/SDK/client package) counts: the job starts the app backend",
+   "step_env": {
+    "OWL_DB_PATH": "postgresql+psycopg://owlpguser:owlpgpassword@localhost:5432/jamaibase_owl",
+    "OWL_CLICKHOUSE_HOST": "localhost",
+    "OWL_REDIS_HOST": "localhost"
+   },
+   "env": {
+    "OWL_ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}",
+    "OWL_BEDROCK_API_KEY": "${{ secrets.BEDROCK_API_KEY }}",
+    "OWL_COHERE_API_KEY": "${{ secrets.COHERE_API_KEY }}",
+    "OWL_DEEPSEEK_API_KEY": "${{ secrets.DEEPSEEK_API_KEY }}",
+    "OWL_ELLM_API_KEY": "${{ secrets.CUSTOM_API_KEY }}",
+    "OWL_GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}",
+    "OWL_HYPERBOLIC_API_KEY": "${{ secrets.HYPERBOLIC_API_KEY }}",
+    "OWL_JINA_AI_API_KEY": "${{ secrets.JINA_AI_API_KEY }}",
+    "OWL_OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "OWL_TOGETHER_AI_API_KEY": "${{ secrets.TOGETHER_AI_API_KEY }}",
+    "OWL_STRIPE_WEBHOOK_SECRET_TEST": "${{ secrets.OWL_STRIPE_WEBHOOK_SECRET_TEST }}",
+    "OWL_STRIPE_PUBLISHABLE_KEY_TEST": "${{ secrets.OWL_STRIPE_PUBLISHABLE_KEY_TEST }}",
+    "COMPOSE_DOCKER_CLI_BUILD": "1",
+    "DOCKER_BUILDKIT": "1",
+    "COMPOSE_HTTP_TIMEOUT": "30",
+    "DOCKER_CLIENT_TIMEOUT": "30",
+    "OWL_DB_PATH": "postgresql+psycopg://owlpguser:owlpgpassword@localhost:5432/jamaibase_owl",
+    "OWL_CLICKHOUSE_HOST": "localhost",
+    "OWL_REDIS_HOST": "localhost",
+    "STRIPE_API_KEY": "${{ secrets.OWL_STRIPE_API_KEY }}",
+    "OWL_STRIPE_API_KEY": "${{ secrets.OWL_STRIPE_API_KEY }}"
+   },
+   "regex": "SDK\\ unit\\ tests \\(oss, .+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "test-group"
+    ],
+    "first_entry": {
+     "jamai-mode": "oss"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (test-group) https://raw.githubusercontent.com/EmbeddedLLM/JamAIBase/66adc8893ab1102c9facd010fb55417ac2fefef3/.github/workflows/ci.yml#L230",
+  "",
+  ""
+ ]
+}

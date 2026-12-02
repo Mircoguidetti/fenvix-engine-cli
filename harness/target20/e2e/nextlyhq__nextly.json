@@ -1,0 +1,66 @@
+{
+ "repo": "nextlyhq/nextly",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Browser tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextlyhq/nextly/3cddb8e1989eeb799e060e7ba95f7caca8ee5a3a/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-postgres",
+   "name": "Browser tests (PostgreSQL)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextlyhq/nextly/3cddb8e1989eeb799e060e7ba95f7caca8ee5a3a/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(PostgreSQL\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-mysql",
+   "name": "Browser tests (MySQL)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextlyhq/nextly/3cddb8e1989eeb799e060e7ba95f7caca8ee5a3a/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(MySQL\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-cache-components-off",
+   "name": "Browser tests (Cache Components off)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextlyhq/nextly/3cddb8e1989eeb799e060e7ba95f7caca8ee5a3a/.github/workflows/ci.yml",
+   "regex": "Browser\\ tests\\ \\(Cache\\ Components\\ off\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-production",
+   "name": "Production browser tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextlyhq/nextly/3cddb8e1989eeb799e060e7ba95f7caca8ee5a3a/.github/workflows/ci.yml",
+   "regex": "Production\\ browser\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\-integration\\-backup"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-integration-backup",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ExtendDB/extenddb/aff626e999da9fc4f6614e30ee35184928d0f6da/.github/workflows/integration.yml#L112 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ExtendDB/extenddb/aff626e999da9fc4f6614e30ee35184928d0f6da/.github/workflows/integration.yml#L342 step: python3 -m pytest tests/test_backup_store_config.py tests/test_backup_job.py -v -rP -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/ExtendDB/extenddb/aff626e999da9fc4f6614e30ee35184928d0f6da/.github/workflows/integration.yml#L330 step `Start S3 mock`: nohup \"$RUNNER_TEMP/moto/bin/moto_server\" -p 9000 > moto.log 2>&1 &",
+   "cmd": "python3 -m pytest tests/test_backup_store_config.py tests/test_backup_job.py -v -rP -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `python3 -m pytest tests/test_backup_store_config.py tests/test_backup_job.py -v -rP -p no:cacheprovider` in .",
+   "step_env": {
+    "EXTENDDB_TEST_PG_CONNECTION_STRING": "postgresql://postgres:devpass@127.0.0.1:5432",
+    "EXTENDDB_TEST_PG_ADMIN_CONNECTION_STRING": "postgresql://postgres:devpass@127.0.0.1:5432",
+    "EXTENDDB_TEST_S3_ENDPOINT": "http://127.0.0.1:9000"
+   },
+   "env": {
+    "EXTENDDB_TEST_PG_CONNECTION_STRING": "postgresql://postgres:devpass@127.0.0.1:5432",
+    "EXTENDDB_TEST_PG_ADMIN_CONNECTION_STRING": "postgresql://postgres:devpass@127.0.0.1:5432",
+    "EXTENDDB_TEST_S3_ENDPOINT": "http://127.0.0.1:9000"
+   },
+   "regex": "run\\-integration\\-backup",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ExtendDB/extenddb/aff626e999da9fc4f6614e30ee35184928d0f6da/.github/workflows/integration.yml#L342",
+  "https://raw.githubusercontent.com/ExtendDB/extenddb/aff626e999da9fc4f6614e30ee35184928d0f6da/pytest.ini",
+  "config without -n"
+ ]
+}

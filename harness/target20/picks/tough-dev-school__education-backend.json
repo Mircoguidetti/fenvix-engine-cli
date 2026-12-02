@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tough-dev-school/education-backend/266f1123903c34c38911422c7145a4e673bb1a17/.github/workflows/ci.yml#L41 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tough-dev-school/education-backend/266f1123903c34c38911422c7145a4e673bb1a17/.github/workflows/ci.yml#L76 step: make test -e SIMULTANEOUS_TEST_JOBS=${{ steps.cpu-cores.outputs.count }}",
+     "https://raw.githubusercontent.com/tough-dev-school/education-backend/266f1123903c34c38911422c7145a4e673bb1a17/Makefile#L52 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test -e SIMULTANEOUS_TEST_JOBS=${{ steps.cpu-cores.outputs.count }}",
+   "library": null,
+   "app_test": "test target: `make test -e SIMULTANEOUS_TEST_JOBS=${{ steps.cpu-cores.outputs.count }}` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:secret@localhost:5432/postgres",
+    "REDISCLOUD_URL": "redis://localhost:6379/5"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:secret@localhost:5432/postgres",
+    "REDISCLOUD_URL": "redis://localhost:6379/5"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/tough-dev-school/education-backend/266f1123903c34c38911422c7145a4e673bb1a17/Makefile#L52",
+  "https://raw.githubusercontent.com/tough-dev-school/education-backend/266f1123903c34c38911422c7145a4e673bb1a17/pyproject.toml",
+  "config without -n"
+ ]
+}

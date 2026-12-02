@@ -1,0 +1,121 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Python\\ \\(stardag\\-api\\ on\\ Postgres,\\ 3\\.11\\)",
+  "Integration\\ Tests",
+  "Integration\\ Tests\\ \\(Browser\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-python-pg",
+   "name": "Test Python (stardag-api on Postgres, ${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L87 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L66 step: pip install tox",
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/tox.ini#L30 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install tox",
+   "library": null,
+   "app_test": "test target: `pip install tox` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "stardag",
+    "STARDAG_API_TEST_DATABASE_URL": "postgresql+asyncpg://stardag_admin:stardag_admin@localhost:5432/stardag_test",
+    "PYTHON_VERSION": "${{ matrix.python-version }}"
+   },
+   "regex": "Test\\ Python\\ \\(stardag\\-api\\ on\\ Postgres,\\ 3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L246 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L66 step: pip install tox",
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/tox.ini#L30 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install tox",
+   "library": null,
+   "app_test": "test target: `pip install tox` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests-browser",
+   "name": "Integration Tests (Browser)",
+   "postgres": "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L246 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/.github/workflows/ci.yml#L66 step: pip install tox",
+     "https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/tox.ini#L30 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install tox",
+   "library": null,
+   "app_test": "test target: `pip install tox` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ Tests\\ \\(Browser\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/stardag-dev/stardag/0d1f0765d2a83f80c9a9c4ea52afb465d576e3b1/tox.ini#L30",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "repo": "AletheiaFact/aletheia",
+ "jobs": [
+  {
+   "job_id": "cypress-run",
+   "name": "cypress-run",
+   "file": ".github/workflows/nodejs.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/.github/workflows/nodejs.yml",
+   "regex": "cypress\\-run( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cypress-run-component",
+   "name": "cypress-run-component",
+   "file": ".github/workflows/nodejs.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/.github/workflows/nodejs.yml",
+   "regex": "cypress\\-run\\-component( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cypress-run-ferretdb",
+   "name": "cypress-run-ferretdb",
+   "file": ".github/workflows/nodejs.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/.github/workflows/nodejs.yml",
+   "regex": "cypress\\-run\\-ferretdb( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

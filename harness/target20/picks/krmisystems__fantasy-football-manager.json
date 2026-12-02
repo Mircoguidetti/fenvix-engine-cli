@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / postgres"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/krmisystems/fantasy-football-manager/0c8bcf741936328af5bd655c42a3ed4426312ee4/.github/workflows/ci.yml#L83 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/krmisystems/fantasy-football-manager/0c8bcf741936328af5bd655c42a3ed4426312ee4/.github/workflows/ci.yml#L104 step: uv run pytest -q tests/test_archive.py tests/test_archive_incremental.py tests/test_archive_compaction.py tests/test_backup_restore.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/test_archive.py tests/test_archive_incremental.py tests/test_archive_compaction.py tests/test_backup_restore.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/test_archive.py tests/test_archive_incremental.py tests/test_archive_compaction.py tests/test_backup_restore.py` in .",
+   "step_env": {
+    "FFM_ARCHIVE_TEST_DSN": "host=127.0.0.1 port=5432 dbname=ffm_test user=ffm_test password=fixture-only-password"
+   },
+   "env": {
+    "FFM_ARCHIVE_TEST_DSN": "host=127.0.0.1 port=5432 dbname=ffm_test user=ffm_test password=fixture-only-password"
+   },
+   "regex": "verify / postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "weekly-readiness.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/krmisystems/fantasy-football-manager/0c8bcf741936328af5bd655c42a3ed4426312ee4/.github/workflows/ci.yml#L104",
+  "https://raw.githubusercontent.com/krmisystems/fantasy-football-manager/0c8bcf741936328af5bd655c42a3ed4426312ee4/pyproject.toml",
+  "config without -n"
+ ]
+}

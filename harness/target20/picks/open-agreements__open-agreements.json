@@ -1,0 +1,58 @@
+{
+ "workflow_file": "apap-interoperability.yml",
+ "workflow_path": ".github/workflows/apap-interoperability.yml",
+ "test_workflow_file": ".github/workflows/apap-interoperability.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "current\\-reference\\-server"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "current-reference-server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-agreements/open-agreements/23577f5d674eb706d1b9514ff624f8c56daca49d/.github/workflows/apap-interoperability.yml#L22 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-agreements/open-agreements/23577f5d674eb706d1b9514ff624f8c56daca49d/.github/workflows/apap-interoperability.yml#L75 step: npx vitest run integration-tests/apap-server-roundtrip.test.ts --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/open-agreements/open-agreements/23577f5d674eb706d1b9514ff624f8c56daca49d/.github/workflows/apap-interoperability.yml#L64 step `Start APAP server`: npm start > /tmp/apap-server.log 2>&1 &",
+   "cmd": "npx vitest run integration-tests/apap-server-roundtrip.test.ts --reporter=verbose",
+   "library": null,
+   "app_test": "test target: `npx vitest run integration-tests/apap-server-roundtrip.test.ts --reporter=verbose` in .",
+   "step_env": {
+    "APAP_BASE_URL": "http://localhost:9000"
+   },
+   "env": {
+    "POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "APAP_BASE_URL": "http://localhost:9000"
+   },
+   "regex": "current\\-reference\\-server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/open-agreements/open-agreements/23577f5d674eb706d1b9514ff624f8c56daca49d/.github/workflows/apap-interoperability.yml#L75",
+  "https://raw.githubusercontent.com/open-agreements/open-agreements/23577f5d674eb706d1b9514ff624f8c56daca49d/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest \\(3\\.11, 5\\.2, test, highest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/voiio/django-citext/d88d88c29e95b3bdd9c1779cb8e969deb13b3af1/.github/workflows/ci.yml#L67 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/voiio/django-citext/d88d88c29e95b3bdd9c1779cb8e969deb13b3af1/.github/workflows/ci.yml#L93 step: uv run --no-project python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-project python -m pytest",
+   "library": null,
+   "app_test": "test target: `uv run --no-project python -m pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest \\(3\\.11, 5\\.2, test, highest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11",
+     "django-version": "5.2",
+     "extras": "test",
+     "resolution": "highest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/voiio/django-citext/d88d88c29e95b3bdd9c1779cb8e969deb13b3af1/.github/workflows/ci.yml#L93",
+  "https://raw.githubusercontent.com/voiio/django-citext/d88d88c29e95b3bdd9c1779cb8e969deb13b3af1/pyproject.toml",
+  "config without -n"
+ ]
+}

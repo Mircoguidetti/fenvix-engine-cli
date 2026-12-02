@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/regtest-mint.yml",
+ "caller_job": "regtest-mint",
+ "test_job_names": [
+  "regtest\\-mint / regtest\\-mint"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "regtest-mint",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cashubtc/nutshell/c62f24cc781a2e48d19d6c13c6b4abc14bd1828a/.github/workflows/regtest-mint.yml#L40 step: docker run -d --name postgres -e POSTGRES_USER=cashu -e POSTGRES_PASSWORD=cashu -e POSTGRES_DB=cashu -p 5432:5432 postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cashubtc/nutshell/c62f24cc781a2e48d19d6c13c6b4abc14bd1828a/.github/workflows/regtest-mint.yml#L67 step: make test-spark-backend-regtest",
+     "https://raw.githubusercontent.com/cashubtc/nutshell/c62f24cc781a2e48d19d6c13c6b4abc14bd1828a/Makefile#L72 make test-spark-backend-regtest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-spark-backend-regtest",
+   "library": null,
+   "app_test": "test target: `make test-spark-backend-regtest` in .",
+   "step_env": {},
+   "env": {
+    "CASHU_REGTEST_DIR": "${{ github.workspace }}/regtest",
+    "BACKEND": "${{ inputs.backend-wallet-class }}",
+    "WALLET_NAME": "test_wallet",
+    "MINT_HOST": "localhost",
+    "MINT_PORT": "3337",
+    "MINT_TEST_DATABASE": "${{ inputs.mint-database }}",
+    "TOR": "False",
+    "MINT_BACKEND_BOLT11_SAT": "${{ inputs.backend-wallet-class }}",
+    "MINT_LND_REST_ENDPOINT": "https://localhost:8081/",
+    "MINT_LND_REST_CERT": "./regtest/data/lnd-3/tls.cert",
+    "MINT_LND_REST_MACAROON": "./regtest/data/lnd-3/data/chain/bitcoin/regtest/admin.macaroon",
+    "MINT_LND_RPC_ENDPOINT": "localhost:10009",
+    "MINT_LND_RPC_CERT": "./regtest/data/lnd-3/tls.cert",
+    "MINT_LND_RPC_MACAROON": "./regtest/data/lnd-3/data/chain/bitcoin/regtest/admin.macaroon",
+    "MINT_CLNREST_URL": "https://localhost:3010",
+    "MINT_CLNREST_RUNE": "./regtest/data/clightning-2/rune",
+    "MINT_CLNREST_CERT": "./regtest/data/clightning-2/regtest/ca.pem",
+    "COMPOSE_PROJECT_NAME": "cashu"
+   },
+   "regex": "regtest\\-mint / regtest\\-mint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/regtest-wallet.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/tests.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/tests_keycloak_auth.yml"
+  ],
+  [
+   "ci.yml",
+   ".github/workflows/tests_redis_cache.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cashubtc/nutshell/c62f24cc781a2e48d19d6c13c6b4abc14bd1828a/Makefile#L72",
+  "https://raw.githubusercontent.com/cashubtc/nutshell/c62f24cc781a2e48d19d6c13c6b4abc14bd1828a/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Coprexist/Copree/756e7f820a373d754207b9914139d10dc335cf87/.github/workflows/test.yml#L26 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Coprexist/Copree/756e7f820a373d754207b9914139d10dc335cf87/.github/workflows/test.yml#L52 step: pip install pytest pytest-asyncio pytest-timeout pytest-cov diff-cover"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio pytest-timeout pytest-cov diff-cover",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio pytest-timeout pytest-cov diff-cover` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://ai_chat:test-pass@localhost:5432/ai_group_chat_test",
+    "TEST_DATABASE_URL_SYNC": "postgresql://ai_chat:test-pass@localhost:5432/ai_group_chat_test"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Coprexist/Copree/756e7f820a373d754207b9914139d10dc335cf87/.github/workflows/test.yml#L52",
+  "",
+  ""
+ ]
+}

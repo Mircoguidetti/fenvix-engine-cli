@@ -1,0 +1,30 @@
+{
+ "repo": "awc-ui/core",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E tests (shard ${{ matrix.shard }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "puppeteer",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/awc-ui/core/de249d29ae9d9ea1325a250532c2fe64bebffb30/.github/workflows/ci.yml",
+   "regex": "E2E\\ tests\\ \\(shard\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "test-ct",
+   "name": "Component Tests (Playwright CT + coverage)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/awc-ui/core/de249d29ae9d9ea1325a250532c2fe64bebffb30/.github/workflows/ci.yml",
+   "regex": "Component\\ Tests\\ \\(Playwright\\ CT\\ \\+\\ coverage\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

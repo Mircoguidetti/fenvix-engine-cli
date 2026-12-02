@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ \\(panel,\\ .+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "backend (panel, ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/icecompany-tech/iceslab/5db461a9bb486d67992abec21a69ee7e04ab7950/.github/workflows/ci.yml#L180 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/icecompany-tech/iceslab/5db461a9bb486d67992abec21a69ee7e04ab7950/.github/workflows/ci.yml step: pnpm exec vitest run --passWithNoTests --shard=${{ matrix.shard }}/4 --reporter=default --reporter=github-actions --reporter=json --outputFile=/tmp/backend-vite"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --passWithNoTests --shard=${{ matrix.shard }}/4 --reporter=default --reporter=github-actions --reporter=json --outputFile=/tmp/backend-vitest-${{ matrix.shard }}.json",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --passWithNoTests --shard=${{ matrix.shard }}/4 --reporter=default --reporter=github-actions --reporter=json --outputFile=/tmp/backend-vite` in apps/panel-backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://ice:ice@localhost:5432/iceslab_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET": "ci-jwt-secret-must-be-at-least-32-chars-long",
+    "PUBLIC_URL": "https://panel.ci.test",
+    "NODE_ENV": "test",
+    "GH_TOKEN": "${{ github.token }}",
+    "TAG": "${{ steps.geo.outputs.tag }}"
+   },
+   "regex": "backend\\ \\(panel,\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/icecompany-tech/iceslab/5db461a9bb486d67992abec21a69ee7e04ab7950/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

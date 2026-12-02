@@ -1,0 +1,149 @@
+{
+ "workflow_file": "runbook-validation.yml",
+ "workflow_path": ".github/workflows/runbook-validation.yml",
+ "test_workflow_file": ".github/workflows/runbook-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Authenticated\\ HTTP\\ idle\\-fleet\\ capacity",
+  "Real\\ HTTPS\\ Agent\\ enrollment\\ and\\ deployment\\ candidate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "authenticated-http-capacity",
+   "name": "Authenticated HTTP idle-fleet capacity",
+   "postgres": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/runbook-validation.yml#L81 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/runbook-validation.yml#L258 step: npx vitest run -c vitest.int.config.ts --no-file-parallelism --maxWorkers=1 tests/integration/runbook-authenticated-http-capacity.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run -c vitest.int.config.ts --no-file-parallelism --maxWorkers=1 tests/integration/runbook-authenticated-http-capacity.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run -c vitest.int.config.ts --no-file-parallelism --maxWorkers=1 tests/integration/runbook-authenticated-http-capacity.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://opsknight:test_password@localhost:5432/rbe_http_test",
+    "DIRECT_URL": "postgresql://opsknight:test_password@localhost:5432/rbe_http_test",
+    "ENCRYPTION_KEY": "68112f544b2c8b0f84436ea34293f733c33e49b41e657b9db0275f5edf09c7ba",
+    "VITEST_USE_REAL_DB": "1",
+    "RUNBOOK_HTTP_CAPACITY": "true",
+    "HUSKY": "0"
+   },
+   "regex": "Authenticated\\ HTTP\\ idle\\-fleet\\ capacity",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "deployment-candidate",
+   "name": "Real HTTPS Agent enrollment and deployment candidate",
+   "postgres": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/runbook-validation.yml#L81 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/runbook-validation.yml#L219 step: npx vitest run --no-file-parallelism --maxWorkers=1 tests/integration/runbook-live-compose.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --no-file-parallelism --maxWorkers=1 tests/integration/runbook-live-compose.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --no-file-parallelism --maxWorkers=1 tests/integration/runbook-live-compose.test.ts` in .",
+   "step_env": {
+    "RUNBOOK_LIVE_DEPLOYMENT": "true",
+    "RUNBOOK_FLEET_SMOKE": "true",
+    "RUNBOOK_FLEET_HOST": "172.17.0.1",
+    "VITEST_USE_REAL_DB": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://opsknight:test_password@localhost:5432/rbe_engine_test",
+    "DIRECT_URL": "postgresql://opsknight:test_password@localhost:5432/rbe_engine_test",
+    "ENCRYPTION_KEY": "68112f544b2c8b0f84436ea34293f733c33e49b41e657b9db0275f5edf09c7ba",
+    "OPSKNIGHT_PROCESS_ROLE": "web",
+    "HUSKY": "0",
+    "NODE_OPTIONS": "--max-old-space-size=8192",
+    "RUNBOOK_LIVE_DEPLOYMENT": "true",
+    "RUNBOOK_FLEET_SMOKE": "true",
+    "RUNBOOK_FLEET_HOST": "172.17.0.1",
+    "VITEST_USE_REAL_DB": "1",
+    "RUNBOOK_SCALE_SIMULATION": "true"
+   },
+   "regex": "Real\\ HTTPS\\ Agent\\ enrollment\\ and\\ deployment\\ candidate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "automation-validation.yml",
+   ".github/workflows/automation-validation.yml"
+  ],
+  [
+   "docker-image.yml",
+   ".github/workflows/docker-image.yml"
+  ],
+  [
+   "docker-image.yml",
+   ".github/workflows/integration-certification.yml"
+  ],
+  [
+   "enterprise-sso-certification.yml",
+   ".github/workflows/enterprise-sso-certification.yml"
+  ],
+  [
+   "intelligence-performance.yml",
+   ".github/workflows/intelligence-performance.yml"
+  ],
+  [
+   "mcp-certification.yml",
+   ".github/workflows/mcp-certification.yml"
+  ],
+  [
+   "microsoft-teams-e2e.yml",
+   ".github/workflows/microsoft-teams-e2e.yml"
+  ],
+  [
+   "scim-certification.yml",
+   ".github/workflows/scim-certification.yml"
+  ],
+  [
+   "tests.yml",
+   ".github/workflows/tests.yml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/runbook-validation.yml job execution-safety: test command targets tests/lib/client-navigation-guard.test.ts; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/runbook-validation.yml#L258",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python",
+  "node"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/.github/workflows/checks.yml#L37 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/.github/workflows/checks.yml#L65 step: uv venv --python \"$PYTHON\" .venv && uv pip install --python .venv/bin/python pytest pytest-xdist 'pytest-asyncio>=1.1' pydantic 'protobuf>=7.36.2' mypy pyright "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv venv --python \"$PYTHON\" .venv && uv pip install --python .venv/bin/python pytest pytest-xdist 'pytest-asyncio>=1.1' pydantic 'protobuf>=7.36.2' mypy pyright maturin",
+   "library": null,
+   "app_test": "test target: `uv venv --python \"$PYTHON\" .venv && uv pip install --python .venv/bin/python pytest pytest-xdist 'pytest-asyncio>=1.1' pydantic 'protobuf>=7.36.2' mypy pyright ` in .",
+   "step_env": {},
+   "env": {
+    "ORM_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost/orm_test",
+    "ORM_DOCS_DATABASE_URL": "postgres://postgres:postgres@localhost/orm_docs",
+    "PYTHON": "python3.14"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "node",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/.github/workflows/checks.yml#L37 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/.github/workflows/checks.yml#L167 step: npm test && npm run test:bun && npm run typecheck",
+     "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/languages/js/package.json#L171 test: npm run build && node --expose-gc --test --test-concurrency=1 \"dist/test/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test && npm run test:bun && npm run typecheck",
+   "library": null,
+   "app_test": "test target: `npm test && npm run test:bun && npm run typecheck` in languages/js",
+   "step_env": {},
+   "env": {
+    "ORM_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost/orm_test",
+    "ORM_DOCS_DATABASE_URL": "postgres://postgres:postgres@localhost/orm_docs",
+    "PYTHON": "python3.14"
+   },
+   "regex": "node",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/.github/workflows/checks.yml#L65",
+  "https://raw.githubusercontent.com/UniForgeStack/monorm/c133f7baa4c7810988082adfcbdb2432a2e828e1/pyproject.toml",
+  "config without -n"
+ ]
+}

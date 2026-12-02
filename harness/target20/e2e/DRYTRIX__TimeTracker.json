@@ -1,0 +1,18 @@
+{
+ "repo": "DRYTRIX/TimeTracker",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "docker",
+   "name": "Docker & E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.mjs workers: 1",
+   "evidence": "https://raw.githubusercontent.com/DRYTRIX/TimeTracker/a042f3609061da4ac32f60ce77338687556038b0/playwright.config.mjs",
+   "regex": "Docker\\ \\&\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

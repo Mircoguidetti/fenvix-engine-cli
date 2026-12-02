@@ -1,0 +1,66 @@
+{
+ "workflow_file": "lint-and-test.yml",
+ "workflow_path": ".github/workflows/lint-and-test.yml",
+ "test_workflow_file": ".github/workflows/lint-and-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(on\\ Python\\ 3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (on Python ${{ matrix.py_version }})",
+   "postgres": "https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/.github/workflows/lint-and-test.yml#L58 services.postgres.image postgres:12.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/.github/workflows/lint-and-test.yml#L41 step: make test",
+     "https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/Makefile#L11 make test",
+     "https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/Makefile#L45 make test-core"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test",
+   "library": null,
+   "app_test": "test target: `make test` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "tbtest",
+    "PGDB": "tbtest",
+    "PGPASSWORD": "tbtest"
+   },
+   "regex": "Test\\ \\(on\\ Python\\ 3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "py_version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/Makefile#L45",
+  "https://raw.githubusercontent.com/SeitaBV/timely-beliefs/6904d928225d6287ee881a258f7ad74f13a5a6c3/pyproject.toml",
+  "config without -n"
+ ]
+}

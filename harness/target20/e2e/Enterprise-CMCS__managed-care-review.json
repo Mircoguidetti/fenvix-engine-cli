@@ -1,0 +1,31 @@
+{
+ "repo": "Enterprise-CMCS/managed-care-review",
+ "jobs": [
+  {
+   "job_id": "cypress",
+   "name": "cypress-cdk-run",
+   "file": ".github/workflows/deploy-cdk.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/Enterprise-CMCS/managed-care-review/03b86006f365ef79b0855aa0c9863538e21ce40c/.github/workflows/deploy-cdk.yml",
+   "regex": "cypress\\-cdk\\-run( \\(.*\\))?",
+   "matrix_jobs": 8
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "cypress-prod",
+   "name": "cypress-prod-smoke-test",
+   "file": ".github/workflows/promote-cdk.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/Enterprise-CMCS/managed-care-review/03b86006f365ef79b0855aa0c9863538e21ce40c/.github/workflows/promote-cdk.yml",
+   "regex": "cypress\\-prod\\-smoke\\-test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

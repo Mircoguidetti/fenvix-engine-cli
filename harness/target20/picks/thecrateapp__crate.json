@@ -1,0 +1,85 @@
+{
+ "workflow_file": "test-backend.yml",
+ "workflow_path": ".github/workflows/test-backend.yml",
+ "test_workflow_file": ".github/workflows/test-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(shard\\ .+?/8\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests (shard ${{ matrix.shard }}/8)",
+   "postgres": "https://raw.githubusercontent.com/thecrateapp/crate/c7821d08953957e0f9d8b8147cf60c8154cdd81c/.github/workflows/test-backend.yml#L155 services.postgres.image pgvector/pgvector:pg15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/thecrateapp/crate/c7821d08953957e0f9d8b8147cf60c8154cdd81c/.github/workflows/test-backend.yml step: python -m pytest tests/ -q    --ignore=tests/test_stats_integration.py    --ignore=tests/test_user_stats_aggregates.py    --tb=short    --splits 8    --group ${"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/ -q    --ignore=tests/test_stats_integration.py    --ignore=tests/test_user_stats_aggregates.py    --tb=short    --splits 8    --group ${{ matrix.shard }}    --splitting-algorithm least_duration    --durations-path=${{ github.workspace }}/app/tests/.test_durations    --cov=crate    --cov-report=",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/ -q    --ignore=tests/test_stats_integration.py    --ignore=tests/test_user_stats_aggregates.py    --tb=short    --splits 8    --group ${` in app",
+   "step_env": {
+    "CRATE_TEST_RADIO_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "CRATE_POSTGRES_USER": "crate",
+    "CRATE_POSTGRES_PASSWORD": "crate",
+    "CRATE_POSTGRES_HOST": "localhost",
+    "CRATE_POSTGRES_PORT": "5432",
+    "CRATE_POSTGRES_DB": "crate_test",
+    "POSTGRES_SUPERUSER_USER": "crate",
+    "POSTGRES_SUPERUSER_PASSWORD": "crate",
+    "POSTGRES_SUPERUSER_DB": "crate_test",
+    "COVERAGE_FILE": ".coverage.${{ matrix.shard }}"
+   },
+   "env": {
+    "CRATE_TEST_RADIO_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "CRATE_POSTGRES_USER": "crate",
+    "CRATE_POSTGRES_PASSWORD": "crate",
+    "CRATE_POSTGRES_HOST": "localhost",
+    "CRATE_POSTGRES_PORT": "5432",
+    "CRATE_POSTGRES_DB": "crate_test",
+    "POSTGRES_SUPERUSER_USER": "crate",
+    "POSTGRES_SUPERUSER_PASSWORD": "crate",
+    "POSTGRES_SUPERUSER_DB": "crate_test",
+    "COVERAGE_FILE": ".coverage.${{ matrix.shard }}"
+   },
+   "regex": "tests\\ \\(shard\\ .+?/8\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test-backups-engine.yml",
+   ".github/workflows/test-backups-engine.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/thecrateapp/crate/c7821d08953957e0f9d8b8147cf60c8154cdd81c/.github/workflows/test-backend.yml",
+  "",
+  ""
+ ]
+}

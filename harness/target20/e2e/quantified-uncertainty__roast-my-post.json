@@ -1,0 +1,18 @@
+{
+ "repo": "quantified-uncertainty/roast-my-post",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "run-integration-tests",
+   "name": "Run Integration + Playwright Tests",
+   "file": ".github/workflows/integration-on-merge.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=2",
+   "evidence": "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/integration-on-merge.yml",
+   "regex": "Run\\ Integration\\ \\+\\ Playwright\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

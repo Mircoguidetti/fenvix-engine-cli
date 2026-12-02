@@ -1,0 +1,96 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Worker\\ Tests",
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "prod"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "worker-tests",
+   "name": "Worker Tests",
+   "postgres": "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/test.yml#L80 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/test.yml#L193 step: pnpm --filter @roast/ai exec vitest run src/analysis-plugins/plugins/agentic/orchestrator.vtest.ts"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY",
+    "OPENROUTER_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm --filter @roast/ai exec vitest run src/analysis-plugins/plugins/agentic/orchestrator.vtest.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @roast/ai exec vitest run src/analysis-plugins/plugins/agentic/orchestrator.vtest.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/roast_my_post_test",
+    "ANTHROPIC_API_KEY": "",
+    "OPENROUTER_API_KEY": ""
+   },
+   "regex": "Worker\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/test.yml#L80 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/test.yml#L251 step: pnpm turbo run test:ci-integration --filter='@roast/web'",
+     "https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/apps/web/package.json#L23 test:ci-integration: vitest run --config vitest.integration.config.mjs src/app/tools/__tests__/tool-examples.integration.vtest.ts src/app/api/tools/perplexity-research/route.integra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test:ci-integration --filter='@roast/web'",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test:ci-integration --filter='@roast/web'` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/roast_my_post_test"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/quantified-uncertainty/roast-my-post/0b3db5a9c59d6aaabc1575def52b2596b060a44b/.github/workflows/test.yml#L193",
+  "",
+  ""
+ ]
+}

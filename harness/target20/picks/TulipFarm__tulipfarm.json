@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "behind\\-workspace\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "behind-workspace",
+   "name": "behind-workspace (${{ matrix.group }})",
+   "postgres": "https://raw.githubusercontent.com/TulipFarm/tulipfarm/9f02a5cea993ffc5499922e2fb90d1b065c3fe2a/.github/workflows/ci.yml#L178 services.postgres.image pgvector/pgvector:0.8.2-pg18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TulipFarm/tulipfarm/9f02a5cea993ffc5499922e2fb90d1b065c3fe2a/.github/workflows/ci.yml#L318 step: pnpm --filter @tulipfarm/access exec node --test --test-concurrency=1 test/authorization-lock.integration.mjs"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm --filter @tulipfarm/access exec node --test --test-concurrency=1 test/authorization-lock.integration.mjs",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @tulipfarm/access exec node --test --test-concurrency=1 test/authorization-lock.integration.mjs` in .",
+   "step_env": {
+    "XAI_API_KEY": "synthetic-not-secret",
+    "ANTHROPIC_API_KEY": "synthetic-not-secret"
+   },
+   "env": {
+    "TEST_ADMIN_DATABASE_URL": "postgres://postgres:local-postgres@127.0.0.1:5432/postgres",
+    "XAI_API_KEY": "synthetic-not-secret",
+    "ANTHROPIC_API_KEY": "synthetic-not-secret"
+   },
+   "regex": "behind\\-workspace\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/TulipFarm/tulipfarm/9f02a5cea993ffc5499922e2fb90d1b065c3fe2a/.github/workflows/ci.yml#L318",
+  "",
+  ""
+ ]
+}

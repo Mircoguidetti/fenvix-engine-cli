@@ -1,0 +1,66 @@
+{
+ "workflow_file": "acs-configdb-tests.yaml",
+ "workflow_path": ".github/workflows/acs-configdb-tests.yaml",
+ "test_workflow_file": ".github/workflows/acs-configdb-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main",
+    "feature/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AMRC-FactoryPlus/amrc-connectivity-stack/0935e3591c00ba3234f696c940b193867b096668/.github/workflows/acs-configdb-tests.yaml#L25 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AMRC-FactoryPlus/amrc-connectivity-stack/0935e3591c00ba3234f696c940b193867b096668/.github/workflows/acs-configdb-tests.yaml#L70 step: node --test 'test/*.test.js'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test 'test/*.test.js'",
+   "library": null,
+   "app_test": "test target: `node --test 'test/*.test.js'` in acs-configdb",
+   "step_env": {
+    "PGDATABASE": "configdb"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "pw",
+    "SRV_DATABASE": "configdb",
+    "SRV_USER": "configdb",
+    "PGDATABASE": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/AMRC-FactoryPlus/amrc-connectivity-stack/0935e3591c00ba3234f696c940b193867b096668/.github/workflows/acs-configdb-tests.yaml#L70",
+  "",
+  ""
+ ]
+}

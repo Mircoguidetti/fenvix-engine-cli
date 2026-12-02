@@ -1,0 +1,59 @@
+{
+ "workflow_file": "deploy-main.yml",
+ "workflow_path": ".github/workflows/deploy-main.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": "backend-ci",
+ "test_job_names": [
+  "backend\\-ci / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/.github/workflows/backend-ci.yml#L26 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/.github/workflows/backend-ci.yml#L46 step: make test-backend",
+     "https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/Makefile#L48 make test-backend"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-backend",
+   "library": null,
+   "app_test": "test target: `make test-backend` in .",
+   "step_env": {},
+   "env": {
+    "PYTHONPATH": "${{ github.workspace }}"
+   },
+   "regex": "backend\\-ci / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "required-checks.yml",
+   ".github/workflows/backend-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/i-dot-ai/consult/d0a4afad68e7ce47f988f924a27994677f347258/Makefile#L48",
+  "",
+  ""
+ ]
+}

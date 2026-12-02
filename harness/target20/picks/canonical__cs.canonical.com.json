@@ -1,0 +1,62 @@
+{
+ "workflow_file": "CI.yml",
+ "workflow_path": ".github/workflows/CI.yml",
+ "test_workflow_file": ".github/workflows/CI.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feature-**",
+    "feature/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-python",
+   "name": "Test Python",
+   "postgres": "https://raw.githubusercontent.com/canonical/cs.canonical.com/1aa301717a5bf680cc780a9b4086afac0a146330/.github/workflows/CI.yml#L67 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/canonical/cs.canonical.com/1aa301717a5bf680cc780a9b4086afac0a146330/.github/workflows/CI.yml#L91 step: pip install pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest",
+   "library": null,
+   "app_test": "test target: `pip install pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Test\\ Python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/canonical/cs.canonical.com/1aa301717a5bf680cc780a9b4086afac0a146330/.github/workflows/CI.yml#L91",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mergepay/mergepay-api/b227c97d704ebe365e723462b8d61baa15d4c09f/.github/workflows/ci.yml#L164 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mergepay/mergepay-api/b227c97d704ebe365e723462b8d61baa15d4c09f/.github/workflows/ci.yml#L201 step: npm run test:integration",
+     "https://raw.githubusercontent.com/mergepay/mergepay-api/b227c97d704ebe365e723462b8d61baa15d4c09f/package.json#L15 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mergepay_test",
+    "DATABASE_URL_TEST": "postgresql://postgres:postgres@localhost:5432/mergepay_test"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mergepay/mergepay-api/b227c97d704ebe365e723462b8d61baa15d4c09f/package.json#L15",
+  "https://raw.githubusercontent.com/mergepay/mergepay-api/b227c97d704ebe365e723462b8d61baa15d4c09f/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

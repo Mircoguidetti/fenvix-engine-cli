@@ -1,0 +1,82 @@
+{
+ "workflow_file": "examples.yml",
+ "workflow_path": ".github/workflows/examples.yml",
+ "test_workflow_file": ".github/workflows/examples.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "AgGrid",
+  "SQL\\ explorer"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ag-grid",
+   "name": "AgGrid",
+   "postgres": "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/.github/workflows/examples.yml#L99 step: docker run -d --name ag-grid-test-postgres -p 127.0.0.1:55433:5432 -e POSTGRES_PASSWORD=\"$password\" postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/.github/workflows/examples.yml#L73 step: npm test",
+     "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/docs/examples/ag-grid/package.json#L10 test: node --test && .venv/bin/python -m pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in docs/examples/ag-grid",
+   "step_env": {},
+   "env": {},
+   "regex": "AgGrid",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sql-explorer",
+   "name": "SQL explorer",
+   "postgres": "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/.github/workflows/examples.yml#L134 step: docker run -d --name explorer-test-postgres -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=\"$password\" postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/.github/workflows/examples.yml#L73 step: npm test",
+     "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/docs/examples/sql-explorer/package.json#L10 test: node --test && .venv/bin/python -m pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in docs/examples/sql-explorer",
+   "step_env": {},
+   "env": {},
+   "regex": "SQL\\ explorer",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/docs/examples/ag-grid/package.json#L10",
+  "",
+  ""
+ ]
+}

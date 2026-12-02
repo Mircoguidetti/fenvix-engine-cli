@@ -1,0 +1,64 @@
+{
+ "workflow_file": "pr-main.yml",
+ "workflow_path": ".github/workflows/pr-main.yml",
+ "test_workflow_file": ".github/workflows/pr-main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Test,\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint, Test, Build",
+   "postgres": "https://raw.githubusercontent.com/liveloveapp/hashbrown/201344360ab8fb5f211e1e503760b6e69cbc7f0e/.github/workflows/pr-main.yml#L102 step: docker run --detach --rm --name hashbrown-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/liveloveapp/hashbrown/201344360ab8fb5f211e1e503760b6e69cbc7f0e/.github/workflows/pr-main.yml#L52 step: node --test scripts/nuget-release.spec.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/nuget-release.spec.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/nuget-release.spec.mjs` in .",
+   "step_env": {},
+   "affected": "https://raw.githubusercontent.com/liveloveapp/hashbrown/201344360ab8fb5f211e1e503760b6e69cbc7f0e/.github/workflows/pr-main.yml#L59",
+   "env": {
+    "NX_CLOUD_ACCESS_TOKEN": "${{ github.ref == 'refs/heads/main' && github.ref_protected && github.event_name != 'pull_request' && secrets.NX_CLOUD_ACCESS_TOKEN || '' }}",
+    "DOTNET_TEST_POSTGRES": "Host=127.0.0.1;Port=5432;Username=postgres;Password=fixture-only;Database=postgres",
+    "DOTNET_INSTALL_DIR": "${{ runner.temp }}/hashbrown-dotnet-sdk",
+    "NX_VERBOSE_LOGGING": "true"
+   },
+   "regex": "Lint,\\ Test,\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/liveloveapp/hashbrown/201344360ab8fb5f211e1e503760b6e69cbc7f0e/.github/workflows/pr-main.yml#L52",
+  "",
+  ""
+ ]
+}

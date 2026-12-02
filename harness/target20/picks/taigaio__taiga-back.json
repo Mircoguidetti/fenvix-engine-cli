@@ -1,0 +1,60 @@
+{
+ "workflow_file": "tests-and-coverall.yml",
+ "workflow_path": ".github/workflows/tests-and-coverall.yml",
+ "test_workflow_file": ".github/workflows/tests-and-coverall.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ on\\ Python\\ 3\\.10"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test on Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/taigaio/taiga-back/ac6755fa83cbeab3e713d4bccaa2530d3fe7e4f3/.github/workflows/tests-and-coverall.yml#L22 services.postgres.image postgres:13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taigaio/taiga-back/ac6755fa83cbeab3e713d4bccaa2530d3fe7e4f3/.github/workflows/tests-and-coverall.yml#L63 step: coverage run --source=taiga --omit='*tests*,*commands*,*migrations*,*admin*,*.jinja,*dashboard*,*settings*,*wsgi*,*questions*,*documents*' -m pytest -v --tb=nat"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run --source=taiga --omit='*tests*,*commands*,*migrations*,*admin*,*.jinja,*dashboard*,*settings*,*wsgi*,*questions*,*documents*' -m pytest -v --tb=native --pythonwarnings=default",
+   "library": null,
+   "app_test": "test target: `coverage run --source=taiga --omit='*tests*,*commands*,*migrations*,*admin*,*.jinja,*dashboard*,*settings*,*wsgi*,*questions*,*documents*' -m pytest -v --tb=nat` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Test\\ on\\ Python\\ 3\\.10",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/taigaio/taiga-back/ac6755fa83cbeab3e713d4bccaa2530d3fe7e4f3/.github/workflows/tests-and-coverall.yml#L63",
+  "https://raw.githubusercontent.com/taigaio/taiga-back/ac6755fa83cbeab3e713d4bccaa2530d3fe7e4f3/pytest.ini",
+  "config without -n"
+ ]
+}

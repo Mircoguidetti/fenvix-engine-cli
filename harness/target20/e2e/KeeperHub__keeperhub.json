@@ -1,0 +1,42 @@
+{
+ "repo": "KeeperHub/keeperhub",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "resolve-e2e-image",
+   "name": "resolve-e2e-image",
+   "file": ".github/workflows/ci-pipeline.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/.github/workflows/ci-pipeline.yml",
+   "regex": "resolve\\-e2e\\-image( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-vitest-remote",
+   "name": "e2e-vitest-remote",
+   "file": ".github/workflows/deploy-pr-environment.yaml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/.github/workflows/deploy-pr-environment.yaml",
+   "regex": "e2e\\-vitest\\-remote( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-playwright-remote",
+   "name": "e2e-playwright-remote",
+   "file": ".github/workflows/deploy-pr-environment.yaml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/playwright.config.ts",
+   "regex": "e2e\\-playwright\\-remote( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

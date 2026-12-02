@@ -1,0 +1,30 @@
+{
+ "repo": "tournesol-app/tournesol",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-browser-extension",
+   "name": "e2e-browser-extension",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/tournesol-app/tournesol/e9a8285bdd0c494fb70df90f4cd272e76288903b/.github/workflows/e2e.yml",
+   "regex": "e2e\\-browser\\-extension( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-frontend",
+   "name": "e2e-frontend",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "cypress",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "cypress runs spec files one at a time",
+   "evidence": "https://raw.githubusercontent.com/tournesol-app/tournesol/e9a8285bdd0c494fb70df90f4cd272e76288903b/.github/workflows/e2e.yml",
+   "regex": "e2e\\-frontend( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "repo": "opsknight-labs/OpsKnight",
+ "jobs": [
+  {
+   "job_id": "runbook-ui",
+   "name": "Runbook authoring and browser matrix",
+   "file": ".github/workflows/runbook-validation.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/playwright.config.ts",
+   "regex": "Runbook\\ authoring\\ and\\ browser\\ matrix( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "automation",
+   "name": "automation",
+   "file": ".github/workflows/automation-validation.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/playwright.config.ts",
+   "regex": "automation( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "auth-e2e",
+   "name": "Auth browser E2E (L3)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/playwright.config.ts",
+   "regex": "Auth\\ browser\\ E2E\\ \\(L3\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mobile-e2e",
+   "name": "Mobile & PWA browser E2E (L3)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/playwright.config.ts",
+   "regex": "Mobile\\ \\&\\ PWA\\ browser\\ E2E\\ \\(L3\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-summary",
+   "name": "Browser E2E summary",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/.github/workflows/e2e.yml",
+   "regex": "Browser\\ E2E\\ summary( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "certify",
+   "name": "certify",
+   "file": ".github/workflows/scim-certification.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/opsknight-labs/OpsKnight/f18f491f2d76ace614c6dcc877b2ecec5140deab/playwright.config.ts",
+   "regex": "certify( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

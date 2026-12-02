@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MuckRock/muckrock/b28893c163fd2fb5c49d5ffdcd8172bb9f97afd0/.github/workflows/test.yml#L70 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MuckRock/muckrock/b28893c163fd2fb5c49d5ffdcd8172bb9f97afd0/.github/workflows/test.yml#L105 step: npm test",
+     "https://raw.githubusercontent.com/MuckRock/muckrock/b28893c163fd2fb5c49d5ffdcd8172bb9f97afd0/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:postgres@localhost:5432/muckrock"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MuckRock/muckrock/b28893c163fd2fb5c49d5ffdcd8172bb9f97afd0/package.json#L12",
+  "https://raw.githubusercontent.com/MuckRock/muckrock/b28893c163fd2fb5c49d5ffdcd8172bb9f97afd0/vite.config.js",
+  "config without a serial key"
+ ]
+}

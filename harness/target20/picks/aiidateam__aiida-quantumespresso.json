@@ -1,0 +1,69 @@
+{
+ "workflow_file": "nightly.yml",
+ "workflow_path": ".github/workflows/nightly.yml",
+ "test_workflow_file": ".github/workflows/nightly.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/aiidateam/aiida-quantumespresso/4d306a1075a25208c20ff3ce09506e2d0fdd503a/.github/workflows/nightly.yml#L30 services.postgres.image postgres:12",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aiidateam/aiida-quantumespresso/4d306a1075a25208c20ff3ce09506e2d0fdd503a/.github/workflows/nightly.yml#L54 step: pytest -sv tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -sv tests",
+   "library": null,
+   "app_test": "test target: `pytest -sv tests` in .",
+   "step_env": {
+    "AIIDA_WARN_v3": "1"
+   },
+   "env": {
+    "AIIDA_WARN_v3": "1",
+    "SLACK_WEBHOOK": "${{ secrets.SLACK_WEBHOOK }}",
+    "SLACK_ICON": "https://www.materialscloud.org/discover/images/0ba0a17d.aiida-logo-128.png",
+    "SLACK_USERNAME": "aiida-quantumespresso",
+    "SLACK_CHANNEL": "dev-aiida-qe",
+    "SLACK_COLOR": "b60205",
+    "SLACK_TITLE": "Nightly build against `aiida-core/main` failed",
+    "SLACK_MESSAGE": "The tests fail with the current version of `aiida-core/main`."
+   },
+   "regex": "tests \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/aiidateam/aiida-quantumespresso/4d306a1075a25208c20ff3ce09506e2d0fdd503a/.github/workflows/nightly.yml#L54",
+  "",
+  ""
+ ]
+}

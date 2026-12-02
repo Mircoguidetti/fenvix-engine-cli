@@ -1,0 +1,97 @@
+{
+ "workflow_file": "battle-baseline.yml",
+ "workflow_path": ".github/workflows/battle-baseline.yml",
+ "test_workflow_file": ".github/workflows/battle-baseline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "native\\-server\\-entry",
+  "server\\-cli\\-lifecycle"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "native-server-entry",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/.github/workflows/battle-baseline.yml#L104 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/.github/workflows/battle-baseline.yml#L124 step: pnpm --filter @arcadia-eternity/pack-loader exec vitest run test/native-loader.test.ts --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @arcadia-eternity/pack-loader exec vitest run test/native-loader.test.ts --maxWorkers=1",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @arcadia-eternity/pack-loader exec vitest run test/native-loader.test.ts --maxWorkers=1` in .",
+   "step_env": {},
+   "env": {
+    "CI": "True",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "TEST_DATABASE_URL": "postgres://arcadia_test:arcadia_test@localhost:5432/arcadia_test",
+    "TEST_BACKUP_DATABASE_URL": "postgres://arcadia_test:arcadia_test@localhost:5432/arcadia_test"
+   },
+   "regex": "native\\-server\\-entry",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "server-cli-lifecycle",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/.github/workflows/battle-baseline.yml#L104 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/.github/workflows/battle-baseline.yml#L154 step: pnpm test:cli-native",
+     "https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/package.json#L39 test:cli-native: pnpm exec vitest run bin/__tests__/native-local-battle.test.ts bin/__tests__/native-pack.test.ts --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:cli-native",
+   "library": null,
+   "app_test": "test target: `pnpm test:cli-native` in .",
+   "step_env": {},
+   "env": {
+    "CI": "True",
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "TEST_DATABASE_URL": "postgres://arcadia_test:arcadia_test@localhost:5432/arcadia_test",
+    "TEST_BACKUP_DATABASE_URL": "postgres://arcadia_test:arcadia_test@localhost:5432/arcadia_test",
+    "ARCADIA_DESKTOP_REAL_HOST": "1"
+   },
+   "regex": "server\\-cli\\-lifecycle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/arcadia-eternity/arcadia-eternity/2f7a0117227ca0adee5a960baff6fc1712e2da50/.github/workflows/battle-baseline.yml#L124",
+  "",
+  ""
+ ]
+}

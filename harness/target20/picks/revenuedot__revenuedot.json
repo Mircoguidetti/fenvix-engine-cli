@@ -1,0 +1,57 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / test\\-postgres\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "test-postgres (${{ matrix.shard }}/3)",
+   "postgres": "https://raw.githubusercontent.com/revenuedot/revenuedot/05a4fabfb85c2d931926622e1bdc90df8b4c59c3/.github/workflows/ci.yml#L145 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/revenuedot/revenuedot/05a4fabfb85c2d931926622e1bdc90df8b4c59c3/.github/workflows/ci.yml#L160 step: pnpm vitest run apps/server/test packages/contract/test packages/db/test packages/importer/test ee/test --shard=${{ matrix.shard }}/3 --maxWorkers=4 --minWorker"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run apps/server/test packages/contract/test packages/db/test packages/importer/test ee/test --shard=${{ matrix.shard }}/3 --maxWorkers=4 --minWorkers=1",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run apps/server/test packages/contract/test packages/db/test packages/importer/test ee/test --shard=${{ matrix.shard }}/3 --maxWorkers=4 --minWorker` in .",
+   "step_env": {
+    "REVENUEDOT_TEST_PG_URL": "postgres://postgres:ci@localhost:5432/postgres"
+   },
+   "env": {
+    "REVENUEDOT_TEST_PG_URL": "postgres://postgres:ci@localhost:5432/postgres"
+   },
+   "regex": "ci / test\\-postgres\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/revenuedot/revenuedot/05a4fabfb85c2d931926622e1bdc90df8b4c59c3/.github/workflows/ci.yml#L160",
+  "",
+  ""
+ ]
+}

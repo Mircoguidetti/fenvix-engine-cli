@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/talivia-group/talivia/31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a/.github/workflows/ci.yml#L15 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/talivia-group/talivia/31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a/.github/workflows/ci.yml#L42 step: pnpm test",
+     "https://raw.githubusercontent.com/talivia-group/talivia/31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a/package.json#L39 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://talivia:talivia@localhost:5432/talivia_ci",
+    "APP_SECRET": "ci-only-secret-not-for-production"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/talivia-group/talivia/31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a/package.json#L39",
+  "https://raw.githubusercontent.com/talivia-group/talivia/31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-integration",
+   "name": "Database integration",
+   "postgres": "https://raw.githubusercontent.com/datenoio/undatum/156cb0bb21ce4ef245df98f0fa2f055c4a3d2f0a/.github/workflows/ci.yml#L225 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/datenoio/undatum/156cb0bb21ce4ef245df98f0fa2f055c4a3d2f0a/.github/workflows/ci.yml#L303 step: pytest -q -m integration tests/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -m integration tests/integration",
+   "library": null,
+   "app_test": "test target: `pytest -q -m integration tests/integration` in .",
+   "step_env": {},
+   "env": {
+    "UNDATUM_TEST_POSTGRES_URI": "postgresql://postgres:postgres@localhost:5432/undatum",
+    "UNDATUM_TEST_MYSQL_URI": "mysql://root:root@127.0.0.1:3306/undatum",
+    "UNDATUM_TEST_MONGO_URI": "mongodb://localhost:27017",
+    "UNDATUM_TEST_ELASTIC_URI": "http://localhost:9200",
+    "UNDATUM_TEST_CLICKHOUSE_URI": "clickhouse://undatum:undatum@localhost:8123/undatum",
+    "UNDATUM_TEST_MSSQL_URI": "mssql://sa:Undatum_Pass1@localhost:1433/master?TrustServerCertificate=yes"
+   },
+   "regex": "Database\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/datenoio/undatum/156cb0bb21ce4ef245df98f0fa2f055c4a3d2f0a/.github/workflows/ci.yml#L303",
+  "https://raw.githubusercontent.com/datenoio/undatum/156cb0bb21ce4ef245df98f0fa2f055c4a3d2f0a/pyproject.toml",
+  "config without -n"
+ ]
+}

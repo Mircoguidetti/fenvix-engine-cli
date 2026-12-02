@@ -1,0 +1,925 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Celery\\ \\+\\ RAG",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Teams\\ \\+\\ Billing",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Teams\\ \\+\\ Billing\\ \\+\\ Credits",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ LangChain",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ LangGraph",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Deep\\ Research",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Taskiq",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ DeepAgents",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ PydanticDeep",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Agent\\ Tools\\ \\(web\\-search,\\ charts,\\ code\\-execution,\\ skills,\\ websockets\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Slack\\ \\+\\ Telegram",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ RAG\\ \\(pgvector\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ RAG\\ \\+\\ Google\\ Drive\\ \\+\\ S3",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Email\\ \\+\\ OAuth\\ Google",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Delegated\\ Auth\\ \\(JWKS\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Delegated\\ Auth\\ \\(shared\\ secret\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Rate\\ Limiting \\(test_rl_teams, \\-\\-teams\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Agent\\ Memory\\ \\(teams,\\ deep\\ research,\\ Slack\\)",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ ARQ\\ \\+\\ Sentry\\ \\+\\ Prometheus\\ \\+\\ Caching",
+  "Template\\ \\-\\ PostgreSQL\\ \\+\\ Credits\\ \\+\\ Usage\\ Dashboard\\ \\+\\ Anomaly\\ Detection",
+  "Template\\ \\-\\ Marketing\\ Site\\ \\+\\ Newsletter"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "generate-postgresql",
+   "name": "Template - PostgreSQL + Celery + RAG",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Celery\\ \\+\\ RAG",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-billing",
+   "name": "Template - PostgreSQL + Teams + Billing",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg_billing/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Teams\\ \\+\\ Billing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-billing-credits",
+   "name": "Template - PostgreSQL + Teams + Billing + Credits",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg_credits/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Teams\\ \\+\\ Billing\\ \\+\\ Credits",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-langchain",
+   "name": "Template - PostgreSQL + LangChain",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg_langchain/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ LangChain",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-langgraph",
+   "name": "Template - PostgreSQL + LangGraph",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg_langgraph/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ LangGraph",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-deep-research",
+   "name": "Template - PostgreSQL + Deep Research",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_deep_research/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Deep\\ Research",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-taskiq",
+   "name": "Template - PostgreSQL + Taskiq",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pg_taskiq/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Taskiq",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-deepagents",
+   "name": "Template - PostgreSQL + DeepAgents",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_deepagents/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ DeepAgents",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-pydantic-deep",
+   "name": "Template - PostgreSQL + PydanticDeep",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_pydantic_deep/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ PydanticDeep",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-agent-tools",
+   "name": "Template - PostgreSQL + Agent Tools (web-search, charts, code-execution, skills, websockets)",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_agent_tools/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Agent\\ Tools\\ \\(web\\-search,\\ charts,\\ code\\-execution,\\ skills,\\ websockets\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-channels",
+   "name": "Template - PostgreSQL + Slack + Telegram",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_channels/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Slack\\ \\+\\ Telegram",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-rag-pgvector",
+   "name": "Template - PostgreSQL + RAG (pgvector)",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_rag_pgvector/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ RAG\\ \\(pgvector\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-rag-connectors",
+   "name": "Template - PostgreSQL + RAG + Google Drive + S3",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_rag_connectors/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ RAG\\ \\+\\ Google\\ Drive\\ \\+\\ S3",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-email-oauth",
+   "name": "Template - PostgreSQL + Email + OAuth Google",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_email_oauth/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Email\\ \\+\\ OAuth\\ Google",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-delegated-auth-jwks",
+   "name": "Template - PostgreSQL + Delegated Auth (JWKS)",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_delegated_jwks/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Delegated\\ Auth\\ \\(JWKS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-delegated-auth-shared-secret",
+   "name": "Template - PostgreSQL + Delegated Auth (shared secret)",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_delegated_hs256/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Delegated\\ Auth\\ \\(shared\\ secret\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-rate-limiting",
+   "name": "Template - PostgreSQL + Rate Limiting",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/${{ matrix.name }}/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Rate\\ Limiting \\(test_rl_teams, \\-\\-teams\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "test_rl_teams",
+     "extra": "--teams"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-memory",
+   "name": "Template - PostgreSQL + Agent Memory (teams, deep research, Slack)",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_memory/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Agent\\ Memory\\ \\(teams,\\ deep\\ research,\\ Slack\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-monitoring",
+   "name": "Template - PostgreSQL + ARQ + Sentry + Prometheus + Caching",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_monitoring/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ ARQ\\ \\+\\ Sentry\\ \\+\\ Prometheus\\ \\+\\ Caching",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-pg-usage-chain",
+   "name": "Template - PostgreSQL + Credits + Usage Dashboard + Anomaly Detection",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_usage_chain/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ PostgreSQL\\ \\+\\ Credits\\ \\+\\ Usage\\ Dashboard\\ \\+\\ Anomaly\\ Detection",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "generate-marketing",
+   "name": "Template - Marketing Site + Newsletter",
+   "postgres": "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L178 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in /tmp/projects/test_marketing/backend",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "test_db",
+    "SECRET_KEY": "test-secret-key-for-ci-that-is-long-enough"
+   },
+   "regex": "Template\\ \\-\\ Marketing\\ Site\\ \\+\\ Newsletter",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci.yml job generate-pg-mcp-client: job `Template - PostgreSQL + MCP Client` names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/vstorm-co/full-stack-ai-agent-template/d8db8207a8dd1f7e4ff018948f1f252781865349/.github/workflows/ci.yml#L170",
+  "",
+  ""
+ ]
+}

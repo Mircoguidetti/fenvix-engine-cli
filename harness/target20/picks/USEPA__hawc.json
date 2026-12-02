@@ -1,0 +1,107 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend",
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "backend",
+   "postgres": "https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/.github/workflows/main.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/.github/workflows/main.yml#L69 step: coverage run -m pytest -v --block-network --allowed-hosts=127.0.0.1,::1 --record-mode=none"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run -m pytest -v --block-network --allowed-hosts=127.0.0.1,::1 --record-mode=none",
+   "library": null,
+   "app_test": "test target: `coverage run -m pytest -v --block-network --allowed-hosts=127.0.0.1,::1 --record-mode=none` in .",
+   "step_env": {
+    "DJANGO_DB_NAME": "hawc",
+    "DJANGO_DB_USER": "hawc",
+    "DJANGO_DB_PW": "password",
+    "DJANGO_DB_HOST": "localhost",
+    "DJANGO_CACHE_LOCATION": "redis://localhost:6379/0",
+    "PUBMED_API_KEY": "${{ secrets.PUBMED_API_KEY }}"
+   },
+   "env": {
+    "DJANGO_DB_NAME": "hawc",
+    "DJANGO_DB_USER": "hawc",
+    "DJANGO_DB_PW": "password",
+    "DJANGO_DB_HOST": "localhost",
+    "DJANGO_CACHE_LOCATION": "redis://localhost:6379/0",
+    "PUBMED_API_KEY": "${{ secrets.PUBMED_API_KEY }}"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "integration",
+   "postgres": "https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/.github/workflows/main.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/.github/workflows/main.yml#L165 step: uv run py.test -v --block-network --allowed-hosts=127.0.0.1,::1 tests/integration/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run py.test -v --block-network --allowed-hosts=127.0.0.1,::1 tests/integration/",
+   "library": null,
+   "app_test": "test target: `uv run py.test -v --block-network --allowed-hosts=127.0.0.1,::1 tests/integration/` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_DB_HOST": "localhost",
+    "DJANGO_DB_NAME": "hawc",
+    "DJANGO_DB_PW": "password",
+    "DJANGO_DB_USER": "hawc",
+    "INTEGRATION_TESTS": "1",
+    "NO_VITE_DEV": "1",
+    "LIVESERVER_HOST": "localhost",
+    "LIVESERVER_PORT": "8000",
+    "PUBMED_API_KEY": "${{ secrets.PUBMED_API_KEY }}"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/.github/workflows/main.yml#L69",
+  "https://raw.githubusercontent.com/USEPA/hawc/d055a7d641eab632a05b2ec1a14428dc6b081a24/pyproject.toml",
+  "config without -n"
+ ]
+}

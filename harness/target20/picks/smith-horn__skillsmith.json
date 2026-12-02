@@ -1,0 +1,58 @@
+{
+ "workflow_file": "grant-reactivate-concurrency.yml",
+ "workflow_path": ".github/workflows/grant-reactivate-concurrency.yml",
+ "test_workflow_file": ".github/workflows/grant-reactivate-concurrency.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Concurrency\\ test\\ \\(local\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "concurrency-test",
+   "name": "Concurrency test (local Supabase)",
+   "postgres": "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/grant-reactivate-concurrency.yml#L14 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/grant-reactivate-concurrency.yml#L140 step: npx vitest run tests/integration/grant-reactivate-concurrency.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/integration/grant-reactivate-concurrency.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/integration/grant-reactivate-concurrency.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "GIT_CRYPT_KEY": "${{ inputs.git-crypt-key }}"
+   },
+   "regex": "Concurrency\\ test\\ \\(local\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/.github/workflows/grant-reactivate-concurrency.yml#L140",
+  "https://raw.githubusercontent.com/smith-horn/skillsmith/b6c2de1cc5c68731eef390b9eeef3f95563bfc08/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

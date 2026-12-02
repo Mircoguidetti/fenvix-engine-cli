@@ -1,0 +1,62 @@
+{
+ "workflow_file": "validate-migrations.yml",
+ "workflow_path": ".github/workflows/validate-migrations.yml",
+ "test_workflow_file": ".github/workflows/validate-migrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ fresh\\ install\\ and\\ existing\\-data\\ upgrade"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate_local_database",
+   "name": "Verify fresh install and existing-data upgrade",
+   "postgres": "https://raw.githubusercontent.com/puppyone-ai/puppyone-cloud/691daa92c2f1d9306da9f13ede0933c07791c6ee/.github/workflows/validate-migrations.yml#L200 step: supabase start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/puppyone-ai/puppyone-cloud/691daa92c2f1d9306da9f13ede0933c07791c6ee/.github/workflows/validate-migrations.yml#L245 step: uv run pytest tests/infra/data_migrations/test_legacy_credentials_postgres.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/infra/data_migrations/test_legacy_credentials_postgres.py -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/infra/data_migrations/test_legacy_credentials_postgres.py -q` in backend",
+   "step_env": {
+    "TEST_LEGACY_MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
+    "DATA_MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres",
+    "TEST_LEGACY_MIGRATION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "regex": "Verify\\ fresh\\ install\\ and\\ existing\\-data\\ upgrade",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/puppyone-ai/puppyone-cloud/691daa92c2f1d9306da9f13ede0933c07791c6ee/.github/workflows/validate-migrations.yml#L245",
+  "https://raw.githubusercontent.com/puppyone-ai/puppyone-cloud/691daa92c2f1d9306da9f13ede0933c07791c6ee/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

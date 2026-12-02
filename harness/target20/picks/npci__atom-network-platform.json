@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "backend tests",
+   "postgres": "https://raw.githubusercontent.com/npci/atom-network-platform/ad860d1205dc0a532f7541f83800cfceae9b2f18/.github/workflows/ci.yml#L84 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/npci/atom-network-platform/ad860d1205dc0a532f7541f83800cfceae9b2f18/.github/workflows/ci.yml step: docker run --rm --network host    -e SECRET_KEY=ci-secret-key-at-least-32-characters    -e DATABASE_URL=postgresql://atom_user:ci_password@localhost:5432/atom_c"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --network host    -e SECRET_KEY=ci-secret-key-at-least-32-characters    -e DATABASE_URL=postgresql://atom_user:ci_password@localhost:5432/atom_cm_db    -e REDIS_URL=redis://localhost:6379/0    atom-backend:ci python -m pytest tests -q --no-header",
+   "library": null,
+   "app_test": "test target: `docker run --rm --network host    -e SECRET_KEY=ci-secret-key-at-least-32-characters    -e DATABASE_URL=postgresql://atom_user:ci_password@localhost:5432/atom_c` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/npci/atom-network-platform/ad860d1205dc0a532f7541f83800cfceae9b2f18/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

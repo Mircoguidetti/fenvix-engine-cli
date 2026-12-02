@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/SGIARK/arkos/9ac7f7a2ab0f97c929db98f02503ae3584ad3392/.github/workflows/ci.yml#L60 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SGIARK/arkos/9ac7f7a2ab0f97c929db98f02503ae3584ad3392/.github/workflows/ci.yml#L108 step: pytest tests/ -q --timeout=120 -m \"not integration\""
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pytest tests/ -q --timeout=120 -m \"not integration\"",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -q --timeout=120 -m \"not integration\"` in .",
+   "step_env": {
+    "DB_URL": "postgresql://postgres:postgres@localhost:5432/arkos_test",
+    "OPENAI_API_KEY": "sk-test-dummy-key",
+    "PYTHONPATH": "${{ github.workspace }}"
+   },
+   "env": {
+    "DB_URL": "postgresql://postgres:postgres@localhost:5432/arkos_test",
+    "PYTHONPATH": "${{ github.workspace }}",
+    "OPENAI_API_KEY": "sk-test-dummy-key"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SGIARK/arkos/9ac7f7a2ab0f97c929db98f02503ae3584ad3392/.github/workflows/ci.yml#L108",
+  "https://raw.githubusercontent.com/SGIARK/arkos/9ac7f7a2ab0f97c929db98f02503ae3584ad3392/pyproject.toml",
+  "config without -n"
+ ]
+}

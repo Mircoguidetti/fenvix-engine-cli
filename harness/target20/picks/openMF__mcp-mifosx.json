@@ -1,0 +1,64 @@
+{
+ "workflow_file": "sandbox-los-ci.yml",
+ "workflow_path": ".github/workflows/sandbox-los-ci.yml",
+ "test_workflow_file": ".github/workflows/sandbox-los-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openMF/mcp-mifosx/af9efcbeee9889a976b365d350a2332bdec8ae18/.github/workflows/sandbox-los-ci.yml#L28 services.postgres.image postgres:18.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openMF/mcp-mifosx/af9efcbeee9889a976b365d350a2332bdec8ae18/.github/workflows/sandbox-los-ci.yml#L67 step: pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v",
+   "library": null,
+   "app_test": "test target: `pytest -v` in agentic-mifos-sandbox/los",
+   "step_env": {},
+   "env": {
+    "LOS_DB_HOST": "localhost",
+    "LOS_DB_PORT": "5432",
+    "LOS_DB_NAME": "los_test",
+    "LOS_DB_USER": "los",
+    "LOS_DB_PASSWORD": "los"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/openMF/mcp-mifosx/af9efcbeee9889a976b365d350a2332bdec8ae18/.github/workflows/sandbox-los-ci.yml#L67",
+  "https://raw.githubusercontent.com/openMF/mcp-mifosx/af9efcbeee9889a976b365d350a2332bdec8ae18/agentic-mifos-sandbox/los/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "django.yml",
+ "workflow_path": ".github/workflows/django.yml",
+ "test_workflow_file": ".github/workflows/django.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "django\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "release/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "django-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/recommandations-collaboratives/5f71d9d967e646423922292f087e0a58ee860470/.github/workflows/django.yml#L56 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/recommandations-collaboratives/5f71d9d967e646423922292f087e0a58ee860470/.github/workflows/django.yml#L106 step: uv run pytest --create-db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --create-db",
+   "library": null,
+   "app_test": "test target: `uv run pytest --create-db` in .",
+   "step_env": {
+    "SENDINBLUE_API_KEY": "this-is-a-fake-api-key",
+    "DJANGO_DB_HOST": "localhost",
+    "DJANGO_DB_USER": "postgres",
+    "DJANGO_DB_PASSWORD": "postgres",
+    "DJANGO_DB_NAME": "uv_ci",
+    "DJANGO_DB_PORT": "5432",
+    "DJANGO_DB_ENGINE": "django.db.backends.postgresql"
+   },
+   "env": {
+    "SENDINBLUE_API_KEY": "this-is-a-fake-api-key",
+    "DJANGO_DB_HOST": "localhost",
+    "DJANGO_DB_USER": "postgres",
+    "DJANGO_DB_PASSWORD": "postgres",
+    "DJANGO_DB_NAME": "uv_ci",
+    "DJANGO_DB_PORT": "5432",
+    "DJANGO_DB_ENGINE": "django.db.backends.postgresql"
+   },
+   "regex": "django\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts --numprocesses auto https://raw.githubusercontent.com/betagouv/recommandations-collaboratives/5f71d9d967e646423922292f087e0a58ee860470/pyproject.toml#L132",
+  "https://raw.githubusercontent.com/betagouv/recommandations-collaboratives/5f71d9d967e646423922292f087e0a58ee860470/pyproject.toml#L132",
+  ""
+ ]
+}

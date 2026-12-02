@@ -1,0 +1,190 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ .+?",
+  "Process\\ tests",
+  "Integration\\ validation",
+  "Browser\\ shard\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shard",
+   "name": "Test shard ${{ matrix.group }}",
+   "postgres": "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L89 step: timeout 630 pytest tests/ default_modules/*/tests/ -n auto -q --tb=short --no-cov -m \"not browser and not embedded_pg and not process and not integration and no"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout 630 pytest tests/ default_modules/*/tests/ -n auto -q --tb=short --no-cov -m \"not browser and not embedded_pg and not process and not integration and not real_packs\" --splits 44 --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path tests/.test_durations --ignore=tests/test_visual.py --ignore=tests/test_browser",
+   "library": null,
+   "app_test": "test target: `timeout 630 pytest tests/ default_modules/*/tests/ -n auto -q --tb=short --no-cov -m \"not browser and not embedded_pg and not process and not integration and no` in .",
+   "step_env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_LOCK_RANK_DIR": "lockgraph",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_LOCK_RANK_DIR": "lockgraph",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "regex": "Test\\ shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "process",
+   "name": "Process tests",
+   "postgres": "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L197 step: timeout 600 pytest tests/ default_modules/*/tests/ -m \"process and not integration and not real_packs\" -n auto -q --tb=short --no-cov --ignore=tests/test_visual"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout 600 pytest tests/ default_modules/*/tests/ -m \"process and not integration and not real_packs\" -n auto -q --tb=short --no-cov --ignore=tests/test_visual.py --ignore=tests/test_browser",
+   "library": null,
+   "app_test": "test target: `timeout 600 pytest tests/ default_modules/*/tests/ -m \"process and not integration and not real_packs\" -n auto -q --tb=short --no-cov --ignore=tests/test_visual` in .",
+   "step_env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_LOCK_RANK_DIR": "lockgraph",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_LOCK_RANK_DIR": "lockgraph",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "regex": "Process\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "Integration validation",
+   "postgres": "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L292 step: timeout 900 pytest tests/test_integration_validation.py -m integration -o addopts=\"\" -q --tb=short --timeout=600"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout 900 pytest tests/test_integration_validation.py -m integration -o addopts=\"\" -q --tb=short --timeout=600",
+   "library": null,
+   "app_test": "test target: `timeout 900 pytest tests/test_integration_validation.py -m integration -o addopts=\"\" -q --tb=short --timeout=600` in .",
+   "step_env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test"
+   },
+   "env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test"
+   },
+   "regex": "Integration\\ validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "browser",
+   "name": "Browser shard ${{ matrix.group }}",
+   "postgres": "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml step: timeout 1100 pytest tests/test_browser -m browser -o addopts=\"\" --timeout=120 --timeout-method=thread --no-cov --tb=short -p no:cacheprovider --splits 7 --group"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout 1100 pytest tests/test_browser -m browser -o addopts=\"\" --timeout=120 --timeout-method=thread --no-cov --tb=short -p no:cacheprovider --splits 7 --group ${{ matrix.group }} --splitting-algorithm least_duration --durations-path tests/.test_durations",
+   "library": null,
+   "app_test": "test target: `timeout 1100 pytest tests/test_browser -m browser -o addopts=\"\" --timeout=120 --timeout-method=thread --no-cov --tb=short -p no:cacheprovider --splits 7 --group` in .",
+   "step_env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "env": {
+    "ALLOW_INSECURE_JWT": "true",
+    "CELERP_TEST_DATABASE_URL": "postgresql+asyncpg://celerp:celerp@localhost:5432/celerp_test",
+    "CELERP_MUTATION_CENSUS": "${{ runner.temp }}/mutation-census"
+   },
+   "regex": "Browser\\ shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/l10n-golden.yml"
+  ],
+  [
+   "publish.yml",
+   ".github/workflows/l10n-golden.yml"
+  ],
+  [
+   "build.yml",
+   ".github/workflows/l10n-golden.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/celerp/celerp/dae0db7fce8c5b420efe4475c3a9fbd45a8dc54d/.github/workflows/ci.yml#L89",
+  "",
+  ""
+ ]
+}

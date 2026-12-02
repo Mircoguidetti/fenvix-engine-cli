@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "oracle\\ collation\\ icu"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "collation",
+   "name": "oracle collation ${{ matrix.collation }}",
+   "postgres": "https://raw.githubusercontent.com/embeddable-hq/mason-data/14de2e8c4de345b17caf405a174122d415c6d0eb/.github/workflows/ci.yml#L330 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/embeddable-hq/mason-data/14de2e8c4de345b17caf405a174122d415c6d0eb/.github/workflows/ci.yml#L424 step: node --test --test-timeout=1500000 --test-force-exit tests/integration/duck-oracle.itest.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-timeout=1500000 --test-force-exit tests/integration/duck-oracle.itest.ts",
+   "library": null,
+   "app_test": "test target: `node --test --test-timeout=1500000 --test-force-exit tests/integration/duck-oracle.itest.ts` in .",
+   "step_env": {
+    "IT_ORACLE_COLLATION": "${{ matrix.collation }}",
+    "IT_ORACLE_ONLY": "^collation: |^the table colls(_case)?,|^gap case: (collation-unknown|hypothetical-set)$",
+    "TMPDIR": "${{ runner.temp }}/collation"
+   },
+   "env": {
+    "IT_POSTGRES_URL": "postgres://postgres:it@127.0.0.1:5432/postgres",
+    "IT_ORACLE_COLLATION": "${{ matrix.collation }}",
+    "IT_ORACLE_ONLY": "^collation: |^the table colls(_case)?,|^gap case: (collation-unknown|hypothetical-set)$",
+    "TMPDIR": "${{ runner.temp }}/collation"
+   },
+   "regex": "oracle\\ collation\\ icu",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "collation": "icu"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/embeddable-hq/mason-data/14de2e8c4de345b17caf405a174122d415c6d0eb/.github/workflows/ci.yml#L424",
+  "",
+  ""
+ ]
+}

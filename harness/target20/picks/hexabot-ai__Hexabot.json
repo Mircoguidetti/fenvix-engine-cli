@@ -1,0 +1,60 @@
+{
+ "workflow_file": "main-ci.yml",
+ "workflow_path": ".github/workflows/main-ci.yml",
+ "test_workflow_file": ".github/workflows/main-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ typecheck/lint/test/build\\ for\\ all\\ packages"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality-checks",
+   "name": "Run typecheck/lint/test/build for all packages",
+   "postgres": "https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/.github/workflows/main-ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/.github/workflows/main-ci.yml#L59 step: pnpm test",
+     "https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/package.json#L15 test: turbo run test",
+     "https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/packages/agentic/package.json#L26 test: jest --config jest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DB_TYPE": "postgres",
+    "TEST_POSTGRES_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/hexabot_test"
+   },
+   "regex": "Run\\ typecheck/lint/test/build\\ for\\ all\\ packages",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/packages/agentic/package.json#L26",
+  "https://raw.githubusercontent.com/hexabot-ai/Hexabot/c02376152a05b967321401e43c2573bd1b2847e8/packages/agentic/jest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Chat\\ PostgreSQL\\ runtime"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "chat-runtime",
+   "name": "Chat PostgreSQL runtime",
+   "postgres": "https://raw.githubusercontent.com/TanStack/tanstack.com/668a8e53b45157ff476aed8ae8ddc31f7847b243/.github/workflows/pr.yml#L15 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TanStack/tanstack.com/668a8e53b45157ff476aed8ae8ddc31f7847b243/.github/workflows/pr.yml#L77 step: pnpm test:chat-runtime",
+     "https://raw.githubusercontent.com/TanStack/tanstack.com/668a8e53b45157ff476aed8ae8ddc31f7847b243/package.json#L56 test:chat-runtime: vitest run --config vitest.chat-runtime.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:chat-runtime",
+   "library": null,
+   "app_test": "test target: `pnpm test:chat-runtime` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://tanchat_test:tanchat_test@127.0.0.1:5432/tanchat_test_ci"
+   },
+   "regex": "Chat\\ PostgreSQL\\ runtime",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/TanStack/tanstack.com/668a8e53b45157ff476aed8ae8ddc31f7847b243/vitest.chat-runtime.config.ts#L8",
+  "https://raw.githubusercontent.com/TanStack/tanstack.com/668a8e53b45157ff476aed8ae8ddc31f7847b243/vitest.chat-runtime.config.ts#L8",
+  ""
+ ]
+}

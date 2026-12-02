@@ -1,0 +1,62 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "NC_Py_API\\ \u2022\\ PgSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "nc-py-api-pgsql",
+   "name": "NC_Py_API \u2022 PgSQL",
+   "postgres": "https://raw.githubusercontent.com/nextcloud/app_api/6f5990aa1e56bd0dacaf5b6dc5fce5c03e4becca/.github/workflows/tests.yml#L36 services.postgres.image ghcr.io/nextcloud/continuous-integration-postgres-14:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nextcloud/app_api/6f5990aa1e56bd0dacaf5b6dc5fce5c03e4becca/.github/workflows/tests.yml#L150 step: python3 -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/nextcloud/app_api/6f5990aa1e56bd0dacaf5b6dc5fce5c03e4becca/.github/workflows/tests.yml#L124 step `Run Nextcloud`: PHP_CLI_SERVER_WORKERS=2 php -S 127.0.0.1:8080 &",
+   "cmd": "python3 -m pytest",
+   "library": null,
+   "app_test": "test target: `python3 -m pytest` in nc_py_api",
+   "step_env": {},
+   "env": {
+    "DATABASE_PGSQL": "1",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "DB_PORT": "4444"
+   },
+   "regex": "NC_Py_API\\ \u2022\\ PgSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nextcloud/app_api/6f5990aa1e56bd0dacaf5b6dc5fce5c03e4becca/.github/workflows/tests.yml#L150",
+  "",
+  ""
+ ]
+}

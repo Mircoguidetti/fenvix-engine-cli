@@ -1,0 +1,51 @@
+{
+ "workflow_file": "pytest.yml",
+ "workflow_path": ".github/workflows/pytest.yml",
+ "test_workflow_file": ".github/workflows/pytest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "uv-example",
+   "name": "python",
+   "postgres": "https://raw.githubusercontent.com/clowder-framework/clowder2/e2e693569fb43749fa79f5fc112bb0fd6aa6861a/.github/workflows/pytest.yml#L27 compose step: docker compose -f ../docker-compose.dev.yml up (postgres image in docker-compose.dev.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/clowder-framework/clowder2/e2e693569fb43749fa79f5fc112bb0fd6aa6861a/.github/workflows/pytest.yml#L35 step: uv run pytest app/tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest app/tests/",
+   "library": null,
+   "app_test": "test target: `uv run pytest app/tests/` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/clowder-framework/clowder2/e2e693569fb43749fa79f5fc112bb0fd6aa6861a/.github/workflows/pytest.yml#L35",
+  "",
+  ""
+ ]
+}

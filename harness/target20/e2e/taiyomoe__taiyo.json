@@ -1,0 +1,18 @@
+{
+ "repo": "taiyomoe/taiyo",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "Playwright (e2e)",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/taiyomoe/taiyo/4314842ce5e968aba9373cb8ae196e6cc30a228f/.github/workflows/ci-e2e.yml",
+   "regex": "Playwright\\ \\(e2e\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(Postgres\\ \\+\\ SeaweedFS\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (Postgres + SeaweedFS)",
+   "postgres": "https://raw.githubusercontent.com/bitwize-music-studio/claude-ai-music-skills/8e0e19c0fe7072830ba2918e351102c3c0be9dc4/.github/workflows/integration.yml#L39 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bitwize-music-studio/claude-ai-music-skills/8e0e19c0fe7072830ba2918e351102c3c0be9dc4/.github/workflows/integration.yml#L113 step: python -m pytest tests/integration/test_postgres_db_tools.py tests/integration/test_s3_upload_seaweedfs.py -m integration -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/integration/test_postgres_db_tools.py tests/integration/test_s3_upload_seaweedfs.py -m integration -v --tb=short",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/integration/test_postgres_db_tools.py tests/integration/test_s3_upload_seaweedfs.py -m integration -v --tb=short` in .",
+   "step_env": {},
+   "env": {
+    "BITWIZE_INTEGRATION": "1",
+    "PYTHONUTF8": "1",
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "bitwize_test",
+    "PGUSER": "bitwize",
+    "PGPASSWORD": "bitwize",
+    "S3_ENDPOINT_URL": "http://localhost:8333",
+    "S3_ACCESS_KEY_ID": "bitwizekey",
+    "S3_SECRET_ACCESS_KEY": "bitwizesecret",
+    "S3_BUCKET": "bitwize-integration",
+    "S3_REGION": "us-east-1"
+   },
+   "regex": "Integration\\ \\(Postgres\\ \\+\\ SeaweedFS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bitwize-music-studio/claude-ai-music-skills/8e0e19c0fe7072830ba2918e351102c3c0be9dc4/.github/workflows/integration.yml#L113",
+  "https://raw.githubusercontent.com/bitwize-music-studio/claude-ai-music-skills/8e0e19c0fe7072830ba2918e351102c3c0be9dc4/pyproject.toml",
+  "config without -n"
+ ]
+}

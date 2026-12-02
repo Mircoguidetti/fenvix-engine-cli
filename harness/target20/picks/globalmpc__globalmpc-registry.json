@@ -1,0 +1,61 @@
+{
+ "workflow_file": "public-quality.yml",
+ "workflow_path": ".github/workflows/public-quality.yml",
+ "test_workflow_file": ".github/workflows/public-quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Build and coverage",
+   "postgres": "https://raw.githubusercontent.com/globalmpc/globalmpc-registry/45050039b3c9243d8606be89b6a7a4496ecfd631/.github/workflows/public-quality.yml#L24 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/globalmpc/globalmpc-registry/45050039b3c9243d8606be89b6a7a4496ecfd631/.github/workflows/public-quality.yml#L59 step: pnpm test:coverage --reporter=default --reporter=json --outputFile=coverage/app/tests.json",
+     "https://raw.githubusercontent.com/globalmpc/globalmpc-registry/45050039b3c9243d8606be89b6a7a4496ecfd631/package.json#L22 test:coverage: node --test scripts/coverage-temp.test.mjs && node --import ./scripts/coverage-temp.mjs ./node_modules/vitest/vitest.mjs run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage --reporter=default --reporter=json --outputFile=coverage/app/tests.json",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage --reporter=default --reporter=json --outputFile=coverage/app/tests.json` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/mpc_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/mpc_test"
+   },
+   "regex": "Build\\ and\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/globalmpc/globalmpc-registry/45050039b3c9243d8606be89b6a7a4496ecfd631/package.json#L22",
+  "",
+  ""
+ ]
+}

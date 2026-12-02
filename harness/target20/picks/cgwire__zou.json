@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Python\\ .+?\\ /\\ PG\\ .+?\\ \ud83d\udc0d"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Python ${{ matrix.python-version }} / PG ${{ matrix.pg-version }} \ud83d\udc0d",
+   "postgres": "https://raw.githubusercontent.com/cgwire/zou/f0e356332cb21201554f22bb135bc7c5ebd318bf/.github/workflows/ci.yml#L77 services.postgres.image postgres:${{ matrix.pg-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cgwire/zou/f0e356332cb21201554f22bb135bc7c5ebd318bf/.github/workflows/ci.yml#L159 step: py.test -n logical --dist loadscope -m \"not integration\" --durations=25 | tee \"$RUNNER_TEMP/parallel.log\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "py.test -n logical --dist loadscope -m \"not integration\" --durations=25 | tee \"$RUNNER_TEMP/parallel.log\"",
+   "library": null,
+   "app_test": "test target: `py.test -n logical --dist loadscope -m \"not integration\" --durations=25 | tee \"$RUNNER_TEMP/parallel.log\"` in .",
+   "step_env": {
+    "DEBUG": "1",
+    "MAIL_DEBUG_BODY": "1",
+    "MAIL_ENABLED": "False"
+   },
+   "env": {
+    "DEBUG": "1",
+    "MAIL_DEBUG_BODY": "1",
+    "MAIL_ENABLED": "False",
+    "INDEXER_KEY": "${{ env.MEILI_MASTER_KEY }}"
+   },
+   "regex": "Test\\ Python\\ .+?\\ /\\ PG\\ .+?\\ \ud83d\udc0d",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n logical https://raw.githubusercontent.com/cgwire/zou/f0e356332cb21201554f22bb135bc7c5ebd318bf/.github/workflows/ci.yml#L159",
+  "",
+  ""
+ ]
+}

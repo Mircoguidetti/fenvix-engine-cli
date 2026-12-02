@@ -1,0 +1,56 @@
+{
+ "workflow_file": "pull_request.yml",
+ "workflow_path": ".github/workflows/pull_request.yml",
+ "test_workflow_file": ".github/workflows/pull_request.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "CI",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/successible/cleanslate/55c8b63f09441ce1c328cbb92f66f64ce4811ece/.github/workflows/pull_request.yml#L23 services.postgres.image postgres:15.19",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/successible/cleanslate/55c8b63f09441ce1c328cbb92f66f64ce4811ece/.github/workflows/pull_request.yml#L70 step: npm run test",
+     "https://raw.githubusercontent.com/successible/cleanslate/55c8b63f09441ce1c328cbb92f66f64ce4811ece/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/successible/cleanslate/55c8b63f09441ce1c328cbb92f66f64ce4811ece/package.json#L12",
+  "https://raw.githubusercontent.com/successible/cleanslate/55c8b63f09441ce1c328cbb92f66f64ce4811ece/jest.config.js",
+  "config without a serial key"
+ ]
+}

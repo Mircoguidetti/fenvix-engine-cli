@@ -1,0 +1,68 @@
+{
+ "workflow_file": "people.yml",
+ "workflow_path": ".github/workflows/people.yml",
+ "test_workflow_file": ".github/workflows/people.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-back"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-back",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/suitenumerique/people/377bb6e53d9a2e8c593f281069ec23091de80ef2/.github/workflows/people.yml#L231 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/suitenumerique/people/377bb6e53d9a2e8c593f281069ec23091de80ef2/.github/workflows/people.yml#L285 step: uv run pytest -n 2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 2",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 2` in src/backend",
+   "step_env": {},
+   "env": {
+    "DJANGO_CONFIGURATION": "Test",
+    "DJANGO_SETTINGS_MODULE": "people.settings",
+    "DJANGO_SECRET_KEY": "ThisIsAnExampleKeyForTestPurposeOnly",
+    "OIDC_OP_JWKS_ENDPOINT": "/endpoint-for-test-purpose-only",
+    "DB_HOST": "localhost",
+    "DB_NAME": "people",
+    "DB_USER": "dinum",
+    "DB_PASSWORD": "pass",
+    "DB_PORT": "5432"
+   },
+   "regex": "test\\-back",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 2 https://raw.githubusercontent.com/suitenumerique/people/377bb6e53d9a2e8c593f281069ec23091de80ef2/.github/workflows/people.yml#L285",
+  "",
+  ""
+ ]
+}

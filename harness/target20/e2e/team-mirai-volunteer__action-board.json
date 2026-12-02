@@ -1,0 +1,18 @@
+{
+ "repo": "team-mirai-volunteer/action-board",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "test",
+   "name": "E2E Tests",
+   "file": ".github/workflows/e2e_test.yaml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/team-mirai-volunteer/action-board/3c70ef2e42a14e1f06b200c54fe66fb6dbff8d33/playwright.config.ts",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-db"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/.github/workflows/pr-checks.yml#L17 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/.github/workflows/pr-checks.yml#L419 step: pnpm test:db",
+     "https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/package.json#L54 test:db: vitest run tests/db --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/keeperhub_test"
+   },
+   "regex": "test\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/KeeperHub/keeperhub/4a2fa9b56058f571049ba78ef80b29e4a5803a97/package.json#L54",
+  "",
+  ""
+ ]
+}

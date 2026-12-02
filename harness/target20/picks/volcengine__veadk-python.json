@@ -1,0 +1,64 @@
+{
+ "workflow_file": "unit-tests.yaml",
+ "workflow_path": ".github/workflows/unit-tests.yaml",
+ "test_workflow_file": ".github/workflows/unit-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "codex\\-smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "codex-smoke",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/volcengine/veadk-python/3a27410b3e032dcdebed00e1bddb1f4ffb54ec05/.github/workflows/unit-tests.yaml#L102 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/volcengine/veadk-python/3a27410b3e032dcdebed00e1bddb1f4ffb54ec05/.github/workflows/unit-tests.yaml#L153 step: pytest tests/runtime/codex -m codex_smoke -p no:xdist -rs --junitxml=codex-smoke.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/runtime/codex -m codex_smoke -p no:xdist -rs --junitxml=codex-smoke.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/runtime/codex -m codex_smoke -p no:xdist -rs --junitxml=codex-smoke.xml` in .",
+   "step_env": {
+    "CODEX_RUN_SMOKE": "1",
+    "VEADK_TEST_MYSQL_URL": "mysql+aiomysql://veadk_test:veadk_test@127.0.0.1:3306/veadk_test",
+    "VEADK_TEST_POSTGRES_URL": "postgresql+asyncpg://veadk_test:veadk_test@127.0.0.1:5432/veadk_test"
+   },
+   "env": {
+    "CODEX_RUN_SMOKE": "1",
+    "VEADK_TEST_MYSQL_URL": "mysql+aiomysql://veadk_test:veadk_test@127.0.0.1:3306/veadk_test",
+    "VEADK_TEST_POSTGRES_URL": "postgresql+asyncpg://veadk_test:veadk_test@127.0.0.1:5432/veadk_test"
+   },
+   "regex": "codex\\-smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/volcengine/veadk-python/3a27410b3e032dcdebed00e1bddb1f4ffb54ec05/.github/workflows/unit-tests.yaml#L153",
+  "https://raw.githubusercontent.com/volcengine/veadk-python/3a27410b3e032dcdebed00e1bddb1f4ffb54ec05/pytest.ini",
+  "config without -n"
+ ]
+}

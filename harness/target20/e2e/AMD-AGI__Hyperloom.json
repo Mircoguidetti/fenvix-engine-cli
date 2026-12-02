@@ -1,0 +1,30 @@
+{
+ "repo": "AMD-AGI/Hyperloom",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ needs.resolve.outputs.runner_label }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/AMD-AGI/Hyperloom/1a00b4b70cac89f3fec4714f157c01477de253b2/.github/workflows/ci-e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/forge-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ vars.FORGE_E2E_RUNNER_LABEL || 'Hyperloom-e2e-ci' }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/AMD-AGI/Hyperloom/1a00b4b70cac89f3fec4714f157c01477de253b2/.github/workflows/forge-e2e.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

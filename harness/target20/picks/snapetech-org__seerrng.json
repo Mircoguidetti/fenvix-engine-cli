@@ -1,0 +1,66 @@
+{
+ "workflow_file": "security-regression.yml",
+ "workflow_path": ".github/workflows/security-regression.yml",
+ "test_workflow_file": ".github/workflows/security-regression.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server\\-browser"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-browser",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/snapetech-org/seerrng/6d13015163f2624e300ea8a2221b59660a7ada6c/.github/workflows/security-regression.yml#L20 services.postgres.image postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/snapetech-org/seerrng/6d13015163f2624e300ea8a2221b59660a7ada6c/.github/workflows/security-regression.yml step: pnpm exec vitest run --maxWorkers=2 server/test/auditRemediation.vitest.test.ts server/routes/clientApiKeys.test.ts server/lib/mediaAccess.test.ts server/routes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --maxWorkers=2 server/test/auditRemediation.vitest.test.ts server/routes/clientApiKeys.test.ts server/lib/mediaAccess.test.ts server/routes/person.test.ts server/routes/search.test.ts server/routes/index.test.ts server/middleware/streamAuthorization.test.ts server/lib/follow/index.test.ts server/lib/resolve/admission.test.ts server/utils/securityBoundaries.test.ts server/migration/clientApiKeys.test.ts server/lib/typeormSessionStore.test.ts server/migration/bookServiceLinkIndexes.test.ts server/lib/editionCompare",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --maxWorkers=2 server/test/auditRemediation.vitest.test.ts server/routes/clientApiKeys.test.ts server/lib/mediaAccess.test.ts server/routes` in .",
+   "step_env": {
+    "SEERR_TEST_POSTGRES_URL": "postgresql://postgres:ci-only-migration@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/seerrng_migration_test"
+   },
+   "env": {
+    "CYPRESS_INSTALL_BINARY": "0",
+    "SEERR_TEST_POSTGRES_URL": "postgresql://postgres:ci-only-migration@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/seerrng_migration_test",
+    "E2E_OFFLINE": "True",
+    "LUMEN_TEST_OUTPUT": "${{ runner.temp }}/lumen-coming-soon-evidence",
+    "SEERR_REQUEST_SLIDER_BASELINE": "false"
+   },
+   "regex": "server\\-browser",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/snapetech-org/seerrng/6d13015163f2624e300ea8a2221b59660a7ada6c/.github/workflows/security-regression.yml",
+  "",
+  ""
+ ]
+}

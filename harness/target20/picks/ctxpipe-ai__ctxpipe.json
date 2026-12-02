@@ -1,0 +1,103 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ \\(fresh\\ schema\\)",
+  "Upgrade\\ from\\ the\\ previous\\ release"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrate",
+   "name": "Migrations (fresh schema)",
+   "postgres": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/.github/workflows/ci.yaml#L257 services.postgres.image pgvector/pgvector:0.8.7-pg17-bookworm@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/.github/workflows/ci.yaml#L1571 step: DATABASE_URL=postgresql://ctxpipe_app:ctxpipe@localhost:5432/ctxpipe_migrate_fresh    pnpm exec vitest run src/db/rls-isolation.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "DATABASE_URL=postgresql://ctxpipe_app:ctxpipe@localhost:5432/ctxpipe_migrate_fresh    pnpm exec vitest run src/db/rls-isolation.test.ts",
+   "library": null,
+   "app_test": "test target: `DATABASE_URL=postgresql://ctxpipe_app:ctxpipe@localhost:5432/ctxpipe_migrate_fresh    pnpm exec vitest run src/db/rls-isolation.test.ts` in apps/backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://ctxpipe:ctxpipe@localhost:5432/ctxpipe_migrate_fresh",
+    "DATABASE_APP_PASSWORD": "ctxpipe"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ctxpipe:ctxpipe@localhost:5432/ctxpipe_migrate_fresh",
+    "DATABASE_APP_PASSWORD": "ctxpipe"
+   },
+   "regex": "Migrations\\ \\(fresh\\ schema\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "upgrade-from-previous-release",
+   "name": "Upgrade from the previous release",
+   "postgres": "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/.github/workflows/ci.yaml#L257 services.postgres.image pgvector/pgvector:0.8.7-pg17-bookworm@sha256:7d0a41464797aeb9862dfdc0bbf1526b82cfd324cdd8036df19e3545f4a9ccb8",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/.github/workflows/ci.yaml#L1666 step: jq -r '.checks[] | select(.family == \"vitest\" and .lane == \"upgrade\") | .id')\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "jq -r '.checks[] | select(.family == \"vitest\" and .lane == \"upgrade\") | .id')\"",
+   "library": null,
+   "app_test": "test target: `jq -r '.checks[] | select(.family == \"vitest\" and .lane == \"upgrade\") | .id')\"` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://ctxpipe:ctxpipe@localhost:5432/postgres",
+    "DATABASE_APP_PASSWORD": "ctxpipe",
+    "AUTH_SECRET": "ci-auth-secret-must-be-at-least-32-chars",
+    "EVENT": "${{ github.event_name }}"
+   },
+   "env": {
+    "PREFIX": "${{ runner.temp }}/ctxpipe-git",
+    "DATABASE_URL": "postgresql://ctxpipe:ctxpipe@localhost:5432/postgres",
+    "DATABASE_APP_PASSWORD": "ctxpipe",
+    "AUTH_SECRET": "ci-auth-secret-must-be-at-least-32-chars",
+    "EVENT": "${{ github.event_name }}",
+    "RELEASE_TREE": "${{ runner.temp }}/previous-release"
+   },
+   "regex": "Upgrade\\ from\\ the\\ previous\\ release",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/vitest.config.ts#L30",
+  "https://raw.githubusercontent.com/ctxpipe-ai/ctxpipe/1f607b00c17c3ef4220ce0d734bf0dfdee18e199/apps/backend/vitest.config.ts#L30",
+  ""
+ ]
+}

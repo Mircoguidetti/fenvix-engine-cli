@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-compose"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-compose",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MinBZK/amt/5623ff116ff55b009dbcad43235a70eea049f5f5/.github/workflows/ci.yml#L93 compose step: docker compose up (postgres image in compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MinBZK/amt/5623ff116ff55b009dbcad43235a70eea049f5f5/.github/workflows/ci.yml#L95 step: docker compose run amt-test npm run test",
+     "https://raw.githubusercontent.com/MinBZK/amt/5623ff116ff55b009dbcad43235a70eea049f5f5/package.json#L7 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run amt-test npm run test",
+   "library": null,
+   "app_test": "test target: `docker compose run amt-test npm run test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-compose",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/MinBZK/amt/5623ff116ff55b009dbcad43235a70eea049f5f5/package.json#L7",
+  "https://raw.githubusercontent.com/MinBZK/amt/5623ff116ff55b009dbcad43235a70eea049f5f5/jest.config.ts",
+  "config without a serial key"
+ ]
+}

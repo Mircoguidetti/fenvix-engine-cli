@@ -1,0 +1,56 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "non_knapsack_jest_karma"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "non_knapsack_jest_karma",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openfoodfoundation/openfoodnetwork/483568d16ea9e6a4fe63845cf25c6c0d91024c2d/.github/workflows/build.yml#L46 services.postgres.image postgres:14",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openfoodfoundation/openfoodnetwork/483568d16ea9e6a4fe63845cf25c6c0d91024c2d/.github/workflows/build.yml#L416 step: yarn jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn jest",
+   "library": null,
+   "app_test": "test target: `yarn jest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "non_knapsack_jest_karma",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/openfoodfoundation/openfoodnetwork/483568d16ea9e6a4fe63845cf25c6c0d91024c2d/.github/workflows/build.yml#L416",
+  "https://raw.githubusercontent.com/openfoodfoundation/openfoodnetwork/483568d16ea9e6a4fe63845cf25c6c0d91024c2d/jest.config.js",
+  "config without a serial key"
+ ]
+}

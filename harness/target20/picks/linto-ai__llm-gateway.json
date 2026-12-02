@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "next"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/linto-ai/llm-gateway/bf155926ecd8b8ade48ace5bbf7288aaaea2eab5/.github/workflows/ci.yml#L34 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linto-ai/llm-gateway/bf155926ecd8b8ade48ace5bbf7288aaaea2eab5/.github/workflows/ci.yml step: pytest tests/ -v --tb=short    --ignore=tests/test_prompts.py    --ignore=tests/test_service_types.py    --ignore=tests/test_services.py    --ignore=tests/test_"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --tb=short    --ignore=tests/test_prompts.py    --ignore=tests/test_service_types.py    --ignore=tests/test_services.py    --ignore=tests/test_service_flavors.py    --ignore=tests/test_integration.py    --ignore=tests/test_prompt_types.py    --ignore=tests/test_providers.py    --ignore=tests/test_validation.py    --ignore=tests/test_database_constraints.py    --ignore=tests/test_edge_cases.py    --ignore=tests/test_encryption.py    --ignore=tests/test_health.py    --ignore=tests/test_models.py",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --tb=short    --ignore=tests/test_prompts.py    --ignore=tests/test_service_types.py    --ignore=tests/test_services.py    --ignore=tests/test_` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql+asyncpg://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ENCRYPTION_KEY": "test-key-for-ci-only-32-chars!!",
+    "PYTHONPATH": "${{ github.workspace }}",
+    "TEMPLATES_DIR": "/tmp/templates"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://test:test@localhost:5432/test",
+    "REDIS_URL": "redis://localhost:6379",
+    "ENCRYPTION_KEY": "test-key-for-ci-only-32-chars!!",
+    "PYTHONPATH": "${{ github.workspace }}",
+    "TEMPLATES_DIR": "/tmp/templates"
+   },
+   "regex": "Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/linto-ai/llm-gateway/bf155926ecd8b8ade48ace5bbf7288aaaea2eab5/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/linto-ai/llm-gateway/bf155926ecd8b8ade48ace5bbf7288aaaea2eab5/pytest.ini",
+  "config without -n"
+ ]
+}

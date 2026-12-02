@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-contracting/kingfisher-collect/865bbb20ff4e6495bd2aba08bef5f2a0a1a648f6/.github/workflows/ci.yml#L31 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-contracting/kingfisher-collect/865bbb20ff4e6495bd2aba08bef5f2a0a1a648f6/.github/workflows/ci.yml#L24 step: coverage run --source=kingfisher_scrapy -m pytest -W error -W \"ignore:codecs.open:DeprecationWarning\" -W ignore::ResourceWarning -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run --source=kingfisher_scrapy -m pytest -W error -W \"ignore:codecs.open:DeprecationWarning\" -W ignore::ResourceWarning -rs",
+   "library": null,
+   "app_test": "test target: `coverage run --source=kingfisher_scrapy -m pytest -W error -W \"ignore:codecs.open:DeprecationWarning\" -W ignore::ResourceWarning -rs` in .",
+   "step_env": {
+    "KINGFISHER_COLLECT_DATABASE_URL": "postgresql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "RABBIT_URL": "amqp://127.0.0.1:${{ job.services.rabbitmq.ports[5672] }}",
+    "KINGFISHER_API2_TEST_URL": "http://localhost:${{ job.services.httpbin.ports[8080] }}/anything/"
+   },
+   "env": {
+    "KINGFISHER_COLLECT_DATABASE_URL": "postgresql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/postgres",
+    "RABBIT_URL": "amqp://127.0.0.1:${{ job.services.rabbitmq.ports[5672] }}",
+    "KINGFISHER_API2_TEST_URL": "http://localhost:${{ job.services.httpbin.ports[8080] }}/anything/"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/open-contracting/kingfisher-collect/865bbb20ff4e6495bd2aba08bef5f2a0a1a648f6/.github/workflows/ci.yml#L24",
+  "https://raw.githubusercontent.com/open-contracting/kingfisher-collect/865bbb20ff4e6495bd2aba08bef5f2a0a1a648f6/pyproject.toml",
+  "config without -n"
+ ]
+}

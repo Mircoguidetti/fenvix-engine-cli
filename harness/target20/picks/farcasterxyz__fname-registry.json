@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/farcasterxyz/fname-registry/146ae43fd612577d10206597414b39edf6ad1a69/.github/workflows/ci.yml#L68 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/farcasterxyz/fname-registry/146ae43fd612577d10206597414b39edf6ad1a69/.github/workflows/ci.yml#L95 step: yarn test",
+     "https://raw.githubusercontent.com/farcasterxyz/fname-registry/146ae43fd612577d10206597414b39edf6ad1a69/package.json#L12 test: NODE_OPTIONS='--no-warnings --experimental-vm-modules' ENVIRONMENT=test jest --detectOpenHandles --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "OP_ALCHEMY_SECRET": "dummy",
+    "MAINNET_ALCHEMY_SECRET": "dummy",
+    "INFURA_PROJECT_ID": "dummy",
+    "INFURA_PROJECT_SECRET": "dummy",
+    "ETHERSCAN_API_SECRET": "dummy",
+    "WARPCAST_ADDRESS": "dummy",
+    "CCIP_ADDRESS": "0x4ea0be853219be8c9ce27200bdeee36881612ff2"
+   },
+   "env": {
+    "OP_ALCHEMY_SECRET": "dummy",
+    "MAINNET_ALCHEMY_SECRET": "dummy",
+    "INFURA_PROJECT_ID": "dummy",
+    "INFURA_PROJECT_SECRET": "dummy",
+    "ETHERSCAN_API_SECRET": "dummy",
+    "WARPCAST_ADDRESS": "dummy",
+    "CCIP_ADDRESS": "0x4ea0be853219be8c9ce27200bdeee36881612ff2"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/farcasterxyz/fname-registry/146ae43fd612577d10206597414b39edf6ad1a69/package.json#L12",
+  "https://raw.githubusercontent.com/farcasterxyz/fname-registry/146ae43fd612577d10206597414b39edf6ad1a69/jest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "integration"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/cisagov/XFD/be7e23d4b99ccc644c450568173a27676bf3ff65/.github/workflows/backend.yml#L51 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/cisagov/XFD/be7e23d4b99ccc644c450568173a27676bf3ff65/.github/workflows/backend.yml#L66 step: make pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make pytest",
+   "library": null,
+   "app_test": "test target: `make pytest` in .",
+   "step_env": {},
+   "env": {
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY }}",
+    "SLS_DEBUG": "*"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/cisagov/XFD/be7e23d4b99ccc644c450568173a27676bf3ff65/.github/workflows/backend.yml#L66",
+  "",
+  ""
+ ]
+}

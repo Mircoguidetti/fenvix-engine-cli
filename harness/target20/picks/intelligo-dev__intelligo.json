@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ and\\ database\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "release/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "Migrations and database integration tests",
+   "postgres": "https://raw.githubusercontent.com/intelligo-dev/intelligo/097779bbc9c85c9cbdb4273b0cd5e03cf4045143/.github/workflows/ci.yml#L241 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/intelligo-dev/intelligo/097779bbc9c85c9cbdb4273b0cd5e03cf4045143/.github/workflows/ci.yml step: pnpm vitest run --no-file-parallelism    packages/core/src/db/__tests__    packages/audit/src/__tests__    packages/executions/src/__tests__    packages/jobs/sr"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --no-file-parallelism    packages/core/src/db/__tests__    packages/audit/src/__tests__    packages/executions/src/__tests__    packages/jobs/src/__tests__    packages/billing/src/__tests__    packages/admin/src/__tests__    packages/auth/src/raw-organization-paths.int.test.ts    packages/auth/src/rate-limit.int.test.ts    packages/auth/src/account-deletion.int.test.ts    packages/core/src/attachments/sweep.integration.test.ts    packages/cli/src/commands/migrate.int.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --no-file-parallelism    packages/core/src/db/__tests__    packages/audit/src/__tests__    packages/executions/src/__tests__    packages/jobs/sr` in .",
+   "step_env": {
+    "TEST_PG_URL": "postgresql://ci:ci@localhost:5432/migration_replay",
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/migration_replay"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/migration_replay",
+    "TEST_PG_URL": "postgresql://ci:ci@localhost:5432/migration_replay",
+    "RESEND_API_KEY": "",
+    "EMAIL_PROVIDER": ""
+   },
+   "regex": "Migrations\\ and\\ database\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/intelligo-dev/intelligo/097779bbc9c85c9cbdb4273b0cd5e03cf4045143/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

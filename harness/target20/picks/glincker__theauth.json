@@ -1,0 +1,68 @@
+{
+ "workflow_file": "db-matrix.yml",
+ "workflow_path": ".github/workflows/db-matrix.yml",
+ "test_workflow_file": ".github/workflows/db-matrix.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contract\\ \\(postgres\\-17\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract",
+   "name": "contract (${{ matrix.db }})",
+   "postgres": "https://raw.githubusercontent.com/glincker/theauth/d63c78b4de7723e497cb0cbe1fed4a9d28fed664/.github/workflows/db-matrix.yml#L57 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/glincker/theauth/d63c78b4de7723e497cb0cbe1fed4a9d28fed664/.github/workflows/db-matrix.yml#L100 step: pnpm --filter @glinr/theauth exec vitest run tests/dialect tests/store-contract/store-contract.test.ts tests/claim.test.ts tests/database-mysql-gate.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @glinr/theauth exec vitest run tests/dialect tests/store-contract/store-contract.test.ts tests/claim.test.ts tests/database-mysql-gate.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @glinr/theauth exec vitest run tests/dialect tests/store-contract/store-contract.test.ts tests/claim.test.ts tests/database-mysql-gate.test.ts` in .",
+   "step_env": {
+    "THEAUTH_TEST_PG_URL": "${{ matrix.url_var == 'THEAUTH_TEST_PG_URL' && matrix.url || '' }}",
+    "THEAUTH_TEST_MYSQL_URL": "${{ matrix.url_var == 'THEAUTH_TEST_MYSQL_URL' && matrix.url || '' }}"
+   },
+   "env": {
+    "THEAUTH_TEST_PG_URL": "${{ matrix.url_var == 'THEAUTH_TEST_PG_URL' && matrix.url || '' }}",
+    "THEAUTH_TEST_MYSQL_URL": "${{ matrix.url_var == 'THEAUTH_TEST_MYSQL_URL' && matrix.url || '' }}"
+   },
+   "regex": "contract\\ \\(postgres\\-17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "postgres-17",
+     "url_var": "THEAUTH_TEST_PG_URL",
+     "url": "postgres://postgres:postgres@127.0.0.1:5432/theauth_test"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/glincker/theauth/d63c78b4de7723e497cb0cbe1fed4a9d28fed664/.github/workflows/db-matrix.yml#L100",
+  "",
+  ""
+ ]
+}

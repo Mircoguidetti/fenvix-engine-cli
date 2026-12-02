@@ -1,0 +1,18 @@
+{
+ "repo": "revenuedot/revenuedot",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/revenuedot/revenuedot/05a4fabfb85c2d931926622e1bdc90df8b4c59c3/.github/workflows/ci.yml",
+   "regex": "ci / e2e\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  }
+ ],
+ "other_workflows": []
+}

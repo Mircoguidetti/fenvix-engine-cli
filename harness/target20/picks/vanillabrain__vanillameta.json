@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vanillabrain/vanillameta/c5ad6a079ef663901d1f9e5df02f308a8986ea20/.github/workflows/ci.yml#L47 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vanillabrain/vanillameta/c5ad6a079ef663901d1f9e5df02f308a8986ea20/.github/workflows/ci.yml#L73 step: npm test -- --runInBand migrate-prod.postgres.spec.ts",
+     "https://raw.githubusercontent.com/vanillabrain/vanillameta/c5ad6a079ef663901d1f9e5df02f308a8986ea20/backend-api/package.json#L18 test: jest --config package.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand migrate-prod.postgres.spec.ts",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand migrate-prod.postgres.spec.ts` in backend-api",
+   "step_env": {
+    "METADATA_DB_TYPE": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_HOST": "127.0.0.1",
+    "VM_MIGRATE_PROD_POSTGRES_PORT": "5432",
+    "VM_MIGRATE_PROD_POSTGRES_USER": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_PASSWORD": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_DB": "postgres"
+   },
+   "env": {
+    "METADATA_DB_TYPE": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_HOST": "127.0.0.1",
+    "VM_MIGRATE_PROD_POSTGRES_PORT": "5432",
+    "VM_MIGRATE_PROD_POSTGRES_USER": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_PASSWORD": "postgres",
+    "VM_MIGRATE_PROD_POSTGRES_DB": "postgres"
+   },
+   "regex": "postgres\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/vanillabrain/vanillameta/c5ad6a079ef663901d1f9e5df02f308a8986ea20/backend-api/package.json#L18",
+  "",
+  ""
+ ]
+}

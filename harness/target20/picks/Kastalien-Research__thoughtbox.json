@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test Suite",
+   "postgres": "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/.github/workflows/ci.yml#L101 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/.github/workflows/ci.yml#L104 step: pnpm test",
+     "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/package.json#L51 test: pnpm build:local && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Test\\ Suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/Kastalien-Research/thoughtbox/85a623048c4286ce2eed5d6fe9208e6426425ca5/vitest.config.ts#L13",
+  ""
+ ]
+}

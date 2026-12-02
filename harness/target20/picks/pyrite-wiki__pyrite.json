@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "arch/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pyrite-wiki/pyrite/67ea1c78f5ca018a20424f6027cdd7133c3de420/.github/workflows/ci.yml#L303 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pyrite-wiki/pyrite/67ea1c78f5ca018a20424f6027cdd7133c3de420/.github/workflows/ci.yml#L1342 step: pytest tests/backends/ -n auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/backends/ -n auto",
+   "library": null,
+   "app_test": "test target: `pytest tests/backends/ -n auto` in .",
+   "step_env": {
+    "PYRITE_TEST_PG_URL": "postgresql://postgres:postgres@localhost:5432/pyrite_test",
+    "HF_HUB_OFFLINE": "1"
+   },
+   "env": {
+    "PYRITE_TEST_PG_URL": "postgresql://postgres:postgres@localhost:5432/pyrite_test",
+    "HF_HUB_OFFLINE": "1"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/pyrite-wiki/pyrite/67ea1c78f5ca018a20424f6027cdd7133c3de420/.github/workflows/ci.yml#L1342",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "console"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "console",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/ci.yml#L47 services.postgres.image timescale/timescaledb:latest-pg17@sha256:b56a3f51991df1f79d0c1a0841cad5c5fa8058fdd6a3ee6886394a6d4c174538",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/ci.yml#L76 step: npm test",
+     "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/web/console/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in web/console",
+   "step_env": {},
+   "env": {
+    "OHS_E2E_DATABASE_URL": "postgres://ohs:ohs@localhost:5432/ohs?sslmode=disable"
+   },
+   "regex": "console",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/web/console/package.json#L15",
+  "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/web/console/vite.config.ts",
+  "config without a serial key"
+ ]
+}

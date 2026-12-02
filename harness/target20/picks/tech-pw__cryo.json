@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ .+?/4"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-shard",
+   "name": "Test shard ${{ matrix.shard }}/4",
+   "postgres": "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/.github/workflows/ci.yml#L225 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/.github/workflows/ci.yml#L282 step: pytest $(cat /tmp/shard-files) -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest $(cat /tmp/shard-files) -v --tb=short",
+   "library": null,
+   "app_test": "test target: `pytest $(cat /tmp/shard-files) -v --tb=short` in .",
+   "step_env": {
+    "CRYO_DATABASE_URL": "postgresql+psycopg://cryo:cryo@localhost:5432/cryo_test",
+    "CRYO_REDIS_URL": "redis://localhost:6379/0",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "CRYO_DATABASE_URL": "postgresql+psycopg://cryo:cryo@localhost:5432/cryo_test",
+    "CRYO_REDIS_URL": "redis://localhost:6379/0",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "Test\\ shard\\ .+?/4",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/.github/workflows/ci.yml#L282",
+  "",
+  ""
+ ]
+}

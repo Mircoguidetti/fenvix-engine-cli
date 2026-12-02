@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/waitlist.yml",
+ "caller_job": "waitlist-checks",
+ "test_job_names": [
+  "Waitlist\\ checks / Waitlist\\ security,\\ persistence,\\ and\\ deployment"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Waitlist security, persistence, and deployment",
+   "postgres": "https://raw.githubusercontent.com/awc-ui/core/de249d29ae9d9ea1325a250532c2fe64bebffb30/.github/workflows/waitlist.yml#L32 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/awc-ui/core/de249d29ae9d9ea1325a250532c2fe64bebffb30/.github/workflows/waitlist.yml#L79 step: node --test apps/docs/waitlist/*.test.mjs scripts/check-waitlist-release.test.mjs scripts/stage-waitlist-migrations.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test apps/docs/waitlist/*.test.mjs scripts/check-waitlist-release.test.mjs scripts/stage-waitlist-migrations.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/docs/waitlist/*.test.mjs scripts/check-waitlist-release.test.mjs scripts/stage-waitlist-migrations.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/waitlist_test",
+    "PUBLIC_WAITLIST_ENABLED": "false",
+    "WAITLIST_ENABLED": "false",
+    "PUBLIC_META_MEASUREMENT_ENABLED": "false",
+    "PUBLIC_LINKEDIN_MEASUREMENT_ENABLED": "false",
+    "META_CAPI_ENABLED": "false",
+    "EXPECTED_SHA": "${{ inputs.ref || github.sha }}"
+   },
+   "regex": "Waitlist\\ checks / Waitlist\\ security,\\ persistence,\\ and\\ deployment",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/awc-ui/core/de249d29ae9d9ea1325a250532c2fe64bebffb30/.github/workflows/waitlist.yml#L79",
+  "",
+  ""
+ ]
+}

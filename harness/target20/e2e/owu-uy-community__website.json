@@ -1,0 +1,18 @@
+{
+ "repo": "owu-uy-community/website",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Build and e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: isCI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/playwright.config.ts",
+   "regex": "Build\\ and\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

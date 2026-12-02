@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(macos\\-latest, 3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/artigraph/artigraph/6e13457805e7f9a0bbd88c8e21c6f5fa61e4483f/.github/workflows/ci.yaml#L75 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/artigraph/artigraph/6e13457805e7f9a0bbd88c8e21c6f5fa61e4483f/.github/workflows/ci.yaml#L52 step: export SKIP=no-commit-to-branch,pytest # This workflow runs on commits to main; pytest runs next."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "export SKIP=no-commit-to-branch,pytest # This workflow runs on commits to main; pytest runs next.",
+   "library": null,
+   "app_test": "test target: `export SKIP=no-commit-to-branch,pytest # This workflow runs on commits to main; pytest runs next.` in .",
+   "step_env": {},
+   "env": {
+    "OS": "${{ matrix.os }}",
+    "PRE_COMMIT_HOME": "/tmp/pre-commit-cache",
+    "PYTHON_VERSION": "${{ matrix.python-version }}",
+    "UV_CACHE_DIR": "/tmp/uv-cache",
+    "UV_PYTHON": "${{ matrix.python-version }}"
+   },
+   "regex": "test \\(macos\\-latest, 3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "macos-latest",
+     "python-version": "3.13"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/artigraph/artigraph/6e13457805e7f9a0bbd88c8e21c6f5fa61e4483f/.github/workflows/ci.yaml#L52",
+  "",
+  ""
+ ]
+}

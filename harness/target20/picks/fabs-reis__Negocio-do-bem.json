@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ tipos\\ e\\ testes"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar",
+   "name": "Lint, tipos e testes",
+   "postgres": "https://raw.githubusercontent.com/fabs-reis/Negocio-do-bem/578c5b6c7e5b23fcaf3d6372fd75c7364c4fca75/.github/workflows/ci.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fabs-reis/Negocio-do-bem/578c5b6c7e5b23fcaf3d6372fd75c7364c4fca75/.github/workflows/ci.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/fabs-reis/Negocio-do-bem/578c5b6c7e5b23fcaf3d6372fd75c7364c4fca75/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/negocio_do_bem_teste?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/negocio_do_bem_teste"
+   },
+   "regex": "Lint,\\ tipos\\ e\\ testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/fabs-reis/Negocio-do-bem/578c5b6c7e5b23fcaf3d6372fd75c7364c4fca75/vitest.config.mts#L18",
+  "https://raw.githubusercontent.com/fabs-reis/Negocio-do-bem/578c5b6c7e5b23fcaf3d6372fd75c7364c4fca75/vitest.config.mts#L18",
+  ""
+ ]
+}

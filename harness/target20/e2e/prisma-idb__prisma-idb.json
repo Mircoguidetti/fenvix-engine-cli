@@ -1,0 +1,30 @@
+{
+ "repo": "prisma-idb/prisma-idb",
+ "jobs": [
+  {
+   "job_id": "test-prisma-idb-e2e",
+   "name": "test-prisma-idb-e2e (${{ matrix.project }} ${{ matrix.shard }})",
+   "file": ".github/workflows/build.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/.github/workflows/build.yml",
+   "regex": "test\\-prisma\\-idb\\-e2e\\ \\(.*?\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "test-prisma-idb-kanban-e2e",
+   "name": "test-prisma-idb-kanban-e2e",
+   "file": ".github/workflows/build.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/prisma-idb/prisma-idb/266010fb1bc3150c3a63c80fece018b42b3f055f/.github/workflows/build.yml",
+   "regex": "test\\-prisma\\-idb\\-kanban\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

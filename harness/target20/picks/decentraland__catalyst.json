@@ -1,0 +1,57 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-content"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-content",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/catalyst/f3c37586d47dd72b477a9fa1ca1e90c1e7f67603/.github/workflows/build.yml#L30 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/catalyst/f3c37586d47dd72b477a9fa1ca1e90c1e7f67603/.github/workflows/build.yml#L54 step: yarn test",
+     "https://raw.githubusercontent.com/decentraland/catalyst/f3c37586d47dd72b477a9fa1ca1e90c1e7f67603/package.json#L27 test: jest --runInBand --detectOpenHandles --forceExit --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-content",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/decentraland/catalyst/f3c37586d47dd72b477a9fa1ca1e90c1e7f67603/package.json#L27",
+  "",
+  ""
+ ]
+}

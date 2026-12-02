@@ -1,0 +1,72 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Type\\ Check\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Lint, Type Check & Test",
+   "postgres": "https://raw.githubusercontent.com/kafein-technology/KAI-Flow/1f136caa40f0981296ab835f5bac5b8df5730da0/.github/workflows/backend-ci.yml#L20 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kafein-technology/KAI-Flow/1f136caa40f0981296ab835f5bac5b8df5730da0/.github/workflows/backend-ci.yml#L75 step: pytest tests/ -v --cov=app --cov-report=xml --cov-report=term-missing || echo \"::warning::Tests completed with failures\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --cov=app --cov-report=xml --cov-report=term-missing || echo \"::warning::Tests completed with failures\"",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --cov=app --cov-report=xml --cov-report=term-missing || echo \"::warning::Tests completed with failures\"` in .",
+   "step_env": {
+    "SECRET_KEY": "test-secret-key-for-ci-minimum-32-chars",
+    "CREDENTIAL_MASTER_KEY": "${{ secrets.CREDENTIAL_MASTER_KEY || 'dGVzdC1jcmVkZW50aWFsLW1hc3Rlci1rZXktZm9yLWNp' }}",
+    "DATABASE_URL": "postgresql://kai:kai@localhost:5432/kai_test",
+    "ASYNC_DATABASE_URL": "postgresql+asyncpg://kai:kai@localhost:5432/kai_test",
+    "ENVIRONMENT": "testing",
+    "DEBUG": "true",
+    "DISABLE_DATABASE": "false"
+   },
+   "env": {
+    "SECRET_KEY": "test-secret-key-for-ci-minimum-32-chars",
+    "CREDENTIAL_MASTER_KEY": "${{ secrets.CREDENTIAL_MASTER_KEY || 'dGVzdC1jcmVkZW50aWFsLW1hc3Rlci1rZXktZm9yLWNp' }}",
+    "DATABASE_URL": "postgresql://kai:kai@localhost:5432/kai_test",
+    "ASYNC_DATABASE_URL": "postgresql+asyncpg://kai:kai@localhost:5432/kai_test",
+    "ENVIRONMENT": "testing",
+    "DEBUG": "true",
+    "DISABLE_DATABASE": "false"
+   },
+   "regex": "Lint,\\ Type\\ Check\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kafein-technology/KAI-Flow/1f136caa40f0981296ab835f5bac5b8df5730da0/.github/workflows/backend-ci.yml#L75",
+  "",
+  ""
+ ]
+}

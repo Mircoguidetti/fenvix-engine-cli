@@ -1,0 +1,59 @@
+{
+ "workflow_file": "build-lint-test.yml",
+ "workflow_path": ".github/workflows/build-lint-test.yml",
+ "test_workflow_file": ".github/workflows/build-lint-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ubuntu\\-latest:\\ Build,\\ lint,\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "${{ matrix.os }}: Build, lint, test",
+   "postgres": "https://raw.githubusercontent.com/upleveled/preflight/9c737022e2cb4eb86b267d002e10e151fe251e57/.github/workflows/build-lint-test.yml#L48 step: pg_ctl",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/upleveled/preflight/9c737022e2cb4eb86b267d002e10e151fe251e57/.github/workflows/build-lint-test.yml#L89 step: pnpm test",
+     "https://raw.githubusercontent.com/upleveled/preflight/9c737022e2cb4eb86b267d002e10e151fe251e57/package.json#L26 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGDATABASE": "preflight_test_project_next_js_passing",
+    "PGUSERNAME": "preflight_test_project_next_js_passing",
+    "PGPASSWORD": "preflight_test_project_next_js_passing"
+   },
+   "regex": "ubuntu\\-latest:\\ Build,\\ lint,\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/upleveled/preflight/9c737022e2cb4eb86b267d002e10e151fe251e57/package.json#L26",
+  "",
+  ""
+ ]
+}

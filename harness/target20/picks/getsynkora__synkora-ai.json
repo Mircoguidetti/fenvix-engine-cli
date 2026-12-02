@@ -1,0 +1,62 @@
+{
+ "workflow_file": "main-ci.yml",
+ "workflow_path": ".github/workflows/main-ci.yml",
+ "test_workflow_file": ".github/workflows/api-tests.yml",
+ "caller_job": "api-tests",
+ "test_job_names": [
+  "API\\ Tests / API\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "API Tests",
+   "postgres": "https://raw.githubusercontent.com/getsynkora/synkora-ai/d47a033d358fd719b1b51ed4b8846914adf2b11b/.github/workflows/api-tests.yml#L21 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getsynkora/synkora-ai/d47a033d358fd719b1b51ed4b8846914adf2b11b/.github/workflows/api-tests.yml#L85 step: uv run pytest tests/unit/ -v --color=yes --cov=src --cov-report=xml --cov-report=term --cov-report=html"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/unit/ -v --color=yes --cov=src --cov-report=xml --cov-report=term --cov-report=html",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/unit/ -v --color=yes --cov=src --cov-report=xml --cov-report=term --cov-report=html` in api",
+   "step_env": {
+    "TESTING": "true"
+   },
+   "env": {
+    "TESTING": "true"
+   },
+   "regex": "API\\ Tests / API\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/getsynkora/synkora-ai/d47a033d358fd719b1b51ed4b8846914adf2b11b/.github/workflows/api-tests.yml#L85",
+  "https://raw.githubusercontent.com/getsynkora/synkora-ai/d47a033d358fd719b1b51ed4b8846914adf2b11b/api/pyproject.toml",
+  "config without -n"
+ ]
+}

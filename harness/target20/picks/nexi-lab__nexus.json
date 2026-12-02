@@ -1,0 +1,61 @@
+{
+ "workflow_file": "zone-v1.yml",
+ "workflow_path": ".github/workflows/zone-v1.yml",
+ "test_workflow_file": ".github/workflows/zone-v1.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\-contract\\-and\\-service"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-contract-and-service",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nexi-lab/nexus/0c3058064346e501376e716161476cda020a4df1/.github/workflows/zone-v1.yml#L53 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nexi-lab/nexus/0c3058064346e501376e716161476cda020a4df1/.github/workflows/zone-v1.yml#L79 step: uv run pytest -n 0 tests/contracts tests/migrations/test_zone_v1_storage.py tests/unit/services/test_zone_service.py tests/unit/server/test_zone_v2_api.py tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -n 0 tests/contracts tests/migrations/test_zone_v1_storage.py tests/unit/services/test_zone_service.py tests/unit/server/test_zone_v2_api.py tests/unit/remote/test_zone_runtime_client.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -n 0 tests/contracts tests/migrations/test_zone_v1_storage.py tests/unit/services/test_zone_service.py tests/unit/server/test_zone_v2_api.py tests` in .",
+   "step_env": {
+    "NEXUS_E2E_DATABASE_URL": "postgresql+psycopg2://postgres:nexus@127.0.0.1:5432/nexus_zone_test"
+   },
+   "env": {
+    "NEXUS_E2E_DATABASE_URL": "postgresql+psycopg2://postgres:nexus@127.0.0.1:5432/nexus_zone_test",
+    "NEXUS_KERNEL_BINARY": "${{ runner.temp }}/nexus-vfs/target/debug/nexusd-cluster"
+   },
+   "regex": "python\\-contract\\-and\\-service",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest -n 0 https://raw.githubusercontent.com/nexi-lab/nexus/0c3058064346e501376e716161476cda020a4df1/.github/workflows/zone-v1.yml#L79",
+  "",
+  ""
+ ]
+}

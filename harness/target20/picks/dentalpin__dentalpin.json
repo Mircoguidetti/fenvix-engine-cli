@@ -1,0 +1,131 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test\\-shards \\(.+?\\)",
+  "backend\\-test\\-migrations",
+  "backend\\-test\\-east\\-of\\-utc"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test-shards",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml#L67 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml step: python -m pytest -p ci_shard -v --tb=short    --ci-shard-count=2 --ci-shard-index=${{ matrix.shard }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -p ci_shard -v --tb=short    --ci-shard-count=2 --ci-shard-index=${{ matrix.shard }}",
+   "library": null,
+   "app_test": "test target: `python -m pytest -p ci_shard -v --tb=short    --ci-shard-count=2 --ci-shard-index=${{ matrix.shard }}` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://dental:testpass@localhost:5432/dental_clinic_test",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "ENVIRONMENT": "test",
+    "TESTING": "true"
+   },
+   "regex": "backend\\-test\\-shards \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-test-migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml#L67 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml#L144 step: python -m pytest -v -m alembic_roundtrip --tb=short"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v -m alembic_roundtrip --tb=short",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v -m alembic_roundtrip --tb=short` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://dental:testpass@localhost:5432/dental_clinic_test",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "ENVIRONMENT": "test",
+    "TESTING": "true"
+   },
+   "regex": "backend\\-test\\-migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-test-east-of-utc",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml#L67 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml#L220 step: xargs python -m pytest -v --tb=short < /tmp/clock-tests.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "xargs python -m pytest -v --tb=short < /tmp/clock-tests.txt",
+   "library": null,
+   "app_test": "test target: `xargs python -m pytest -v --tb=short < /tmp/clock-tests.txt` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://dental:testpass@localhost:5432/dental_clinic_test",
+    "SECRET_KEY": "test-secret-key-for-ci",
+    "ENVIRONMENT": "test",
+    "TESTING": "true",
+    "TZ": "Pacific/Kiritimati"
+   },
+   "regex": "backend\\-test\\-east\\-of\\-utc",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/dentalpin/dentalpin/6db5f3eb3b3c7d37609500bb783127248c859e4a/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

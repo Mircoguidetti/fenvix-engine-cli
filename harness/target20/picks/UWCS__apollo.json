@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests\\ with\\ Pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests with Pytest",
+   "postgres": "https://raw.githubusercontent.com/UWCS/apollo/40461bd0af7faa43bfcc8cdad2c93161548fb68c/.github/workflows/ci.yaml#L60 services.postgres.image postgres:14.7",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UWCS/apollo/40461bd0af7faa43bfcc8cdad2c93161548fb68c/.github/workflows/ci.yaml#L86 step: pipenv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pipenv run pytest -v",
+   "library": null,
+   "app_test": "test target: `pipenv run pytest -v` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ Tests\\ with\\ Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UWCS/apollo/40461bd0af7faa43bfcc8cdad2c93161548fb68c/.github/workflows/ci.yaml#L86",
+  "https://raw.githubusercontent.com/UWCS/apollo/40461bd0af7faa43bfcc8cdad2c93161548fb68c/pyproject.toml",
+  "config without -n"
+ ]
+}

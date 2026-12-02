@@ -1,0 +1,18 @@
+{
+ "repo": "finos-labs/finos-workspace",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "Playwright against the compose stack",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/finos-labs/finos-workspace/688a52df34373667332c49eaec304811200412f9/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ against\\ the\\ compose\\ stack( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

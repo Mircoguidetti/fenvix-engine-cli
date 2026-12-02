@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-python\\-3\\.12"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "*.x",
+    "a11y"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-python",
+   "name": "test-python-${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/indico/indico/deaa7bb01df5bcca8efb195ff3353d88b2c90bbf/.github/workflows/ci.yml#L172 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/indico/indico/deaa7bb01df5bcca8efb195ff3353d88b2c90bbf/.github/workflows/ci.yml#L217 step: pytest --color=yes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --color=yes",
+   "library": null,
+   "app_test": "test target: `pytest --color=yes` in .",
+   "step_env": {
+    "PGPORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "env": {
+    "PGPORT": "${{ job.services.postgres.ports[5432] }}"
+   },
+   "regex": "test\\-python\\-3\\.12",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "3.12",
+     "python": "3.12",
+     "python_version_var": "PYTHON_VERSION_312"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/indico/indico/deaa7bb01df5bcca8efb195ff3353d88b2c90bbf/.github/workflows/ci.yml#L217",
+  "https://raw.githubusercontent.com/indico/indico/deaa7bb01df5bcca8efb195ff3353d88b2c90bbf/pytest.ini",
+  "config without -n"
+ ]
+}

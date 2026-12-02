@@ -1,0 +1,84 @@
+{
+ "workflow_file": "release-image.yml",
+ "workflow_path": ".github/workflows/release-image.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / Enterprise\\ integration\\ flows",
+  "validate / PostgreSQL\\ 16\\ migration\\ chain"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Enterprise integration flows",
+   "postgres": "https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml#L256 services.postgres.image postgres:16-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml step: RUN_CANDIDATE_DELETION_INTEGRATION=1 RUN_MAILBOX_INTEGRATION=1 RUN_RBAC_INTEGRATION=1 RUN_PIPELINE_LOAD_INTEGRATION=1 RUN_RATE_LIMIT_INTEGRATION=1 pnpm --filter"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "RUN_CANDIDATE_DELETION_INTEGRATION=1 RUN_MAILBOX_INTEGRATION=1 RUN_RBAC_INTEGRATION=1 RUN_PIPELINE_LOAD_INTEGRATION=1 RUN_RATE_LIMIT_INTEGRATION=1 pnpm --filter web exec vitest run src/features/candidates/candidate-deletion.integration.test.ts src/features/mailbox/mailbox-isolation.integration.test.ts src/features/workspaces/permissions-rbac.integration.test.ts src/features/pipeline/pipeline-large-load.integration.test.ts src/server/api/ratelimit.database.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `RUN_CANDIDATE_DELETION_INTEGRATION=1 RUN_MAILBOX_INTEGRATION=1 RUN_RBAC_INTEGRATION=1 RUN_PIPELINE_LOAD_INTEGRATION=1 RUN_RATE_LIMIT_INTEGRATION=1 pnpm --filter` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://harly:harly@localhost:5432/harly",
+    "BETTER_AUTH_SECRET": "ci-test-secret-do-not-use-in-production",
+    "AI_ENCRYPTION_KEY": "ci-only-ai-key-Hn3Zc6Yd1Fs5Jb0Xu8Pa",
+    "STORAGE_UPLOAD_SECRET": "ci-only-upload-Tg4Ke7Ow2Mi9Rv5Cn1Ly",
+    "CRON_SECRET": "ci-only-cron-secret-Bp6Qa3Xe8Uz1Wk4Dj7"
+   },
+   "regex": "validate / Enterprise\\ integration\\ flows",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migrations",
+   "name": "PostgreSQL 16 migration chain",
+   "postgres": "https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml#L256 services.postgres.image postgres:16-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml#L476 step: RUN_SETUP_INTEGRATION=1 pnpm --filter @harly/auth exec vitest run src/setup.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "RUN_SETUP_INTEGRATION=1 pnpm --filter @harly/auth exec vitest run src/setup.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `RUN_SETUP_INTEGRATION=1 pnpm --filter @harly/auth exec vitest run src/setup.integration.test.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "validate / PostgreSQL\\ 16\\ migration\\ chain",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

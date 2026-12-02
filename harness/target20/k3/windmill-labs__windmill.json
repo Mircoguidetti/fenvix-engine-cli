@@ -1,0 +1,575 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+filename%3Aai-agent-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 205,
+"n_paths": 205,
+"test_paths": [
+"frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts",
+"frontend/src/lib/components/copilot/chat/openai-responses.test.ts",
+"backend/tests/ai_decision.rs",
+"ai_evals/core/models.test.ts",
+"frontend/src/lib/aiStore.test.ts",
+"ai_evals/modes/frontendCommon.test.ts",
+"frontend/src/lib/components/copilot/lib.test.ts",
+"integration_tests/ai_agent_tests/test_websearch.py",
+"integration_tests/ai_agent_tests/conftest.py",
+"integration_tests/ai_agent_tests/test_image_output.py",
+"frontend/src/lib/components/deployDependencies.test.ts",
+"frontend/src/lib/components/copilot/modelConfig.test.ts",
+"frontend/src/lib/components/copilot/modelPricing.test.ts",
+"backend/windmill-api-integration-tests/tests/ai_routes.rs",
+"frontend/src/lib/components/copilot/chat/anthropic.test.ts",
+"cli/test/settings_unit.test.ts",
+"frontend/src/lib/components/flows/linkedAgentDrafts.test.ts",
+"frontend/src/lib/components/flows/agentResourceUtils.test.ts",
+"frontend/src/lib/components/copilot/chatModelSettings.test.ts",
+"frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts",
+"integration_tests/ai_agent_tests/test_tool_calling.py",
+"ai_evals/adapters/cli/runtime.test.ts",
+"frontend/src/lib/components/copilot/chat/flow/providerKind.test.ts",
+"frontend/src/lib/components/copilot/reasoningRegistry.test.ts",
+"frontend/src/lib/components/copilot/chat/toolCallArguments.test.ts",
+"frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts",
+"frontend/src/lib/components/copilot/chat/flow/editableFlowJson.test.ts",
+"backend/tests/workspace_export.rs",
+"frontend/src/lib/components/copilot/chat/chatLoop.test.ts",
+"frontend/src/lib/components/flows/agentFormFields.test.ts",
+"integration_tests/ai_agent_tests/test_completion_params.py",
+"frontend/src/lib/components/flows/agentToolTree.test.ts",
+"backend/windmill-api-integration-tests/tests/workspaces.rs",
+"frontend/src/lib/components/copilot/chat/imageUtils.test.ts",
+"cli/test/elements_to_map_branch_specific_unit.test.ts",
+"frontend/src/lib/components/workspaceSettings/projectBundle.test.ts",
+"frontend/src/lib/components/copilot/chat/global/core.test.ts",
+"frontend/src/lib/components/copilot/chat/AIChatManager.test.ts",
+"frontend/src/lib/components/copilot/chat/HistoryManager.test.ts",
+"windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mcp.yaml",
+"windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-basic.yaml",
+"windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mixed.yaml",
+"windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-parallel.yaml",
+"frontend/src/lib/components/agentTrace.test.ts",
+"backend/parsers/windmill-parser-py-imports/tests/fixtures/base.sql",
+"frontend/src/lib/components/copilot/lib.toolCalls.test.ts",
+"frontend/src/lib/components/copilot/chat/tokenUsage.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+openai&per_page=100&page=3"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 137,
+"n_paths": 137,
+"test_paths": [
+"backend/tests/scripts/test_volume_with_claude.ts",
+"frontend/src/lib/components/copilot/chat/anthropic.test.ts",
+"frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts",
+"ai_evals/core/models.test.ts",
+"frontend/src/lib/aiStore.test.ts",
+"ai_evals/adapters/cli/runtime.test.ts",
+"ai_evals/modes/frontendCommon.test.ts",
+"integration_tests/ai_agent_tests/test_websearch.py",
+"integration_tests/ai_agent_tests/conftest.py",
+"frontend/src/lib/components/copilot/loadCopilot.test.ts",
+"frontend/src/lib/components/copilot/CronGen.dom.test.ts",
+"frontend/src/lib/components/copilot/modelConfig.test.ts",
+"frontend/src/lib/components/copilot/modelPricing.test.ts",
+"frontend/src/lib/components/resourceTypeMatchRank.test.ts",
+"frontend/src/lib/components/copilot/chat/tokenUsage.test.ts",
+"frontend/src/lib/components/copilot/lib.test.ts",
+"ai_evals/adapters/frontend/core/shared/providerConfig.test.ts",
+"frontend/src/lib/components/copilot/scriptGenModel.dom.test.ts",
+"integration_tests/ai_agent_tests/test_tool_calling.py",
+"frontend/src/lib/components/copilot/reasoningRegistry.test.ts",
+"frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts",
+"frontend/src/lib/components/copilot/chat/AIChatModelSettings.dom.test.ts",
+"frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts",
+"frontend/src/lib/components/copilot/chatModelSettings.test.ts",
+"integration_tests/ai_agent_tests/test_output_schema.py",
+"frontend/src/lib/components/copilot/chat/chatLoop.test.ts",
+"frontend/src/lib/components/sessions/SessionWrapper.dom.test.ts",
+"backend/tests/untrusted_interpolation.rs",
+"frontend/src/lib/components/deploymentRequest/aiReview.test.ts",
+"frontend/src/lib/components/copilot/lib.toolCalls.test.ts",
+"backend/windmill-api-integration-tests/tests/workspaces.rs",
+"frontend/src/lib/components/workspaceSettings/projectBundle.test.ts",
+"frontend/src/lib/components/copilot/chat/AIChatManager.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [
+"backend/tests/bun_jobs.rs"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 10,
+"n_paths": 10,
+"test_paths": [
+"chat-sdk/test/ai-sdk-chat.test.ts",
+"chat-sdk/test/ai-sdk.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Awindmill-labs%2Fwindmill+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/openai-responses.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/openai-responses.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/tests/ai_decision.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/tests/ai_decision.rs"
+},
+{
+"term": "openai",
+"path": "ai_evals/core/models.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/core/models.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/aiStore.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/aiStore.test.ts"
+},
+{
+"term": "openai",
+"path": "ai_evals/modes/frontendCommon.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/modes/frontendCommon.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/lib.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.test.ts"
+},
+{
+"term": "openai",
+"path": "integration_tests/ai_agent_tests/test_websearch.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_websearch.py"
+},
+{
+"term": "openai",
+"path": "integration_tests/ai_agent_tests/conftest.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "integration_tests/ai_agent_tests/test_image_output.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_image_output.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/deployDependencies.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/deployDependencies.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/modelConfig.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/modelConfig.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/modelPricing.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/modelPricing.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/windmill-api-integration-tests/tests/ai_routes.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/windmill-api-integration-tests/tests/ai_routes.rs"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/anthropic.test.ts"
+},
+{
+"term": "openai",
+"path": "cli/test/settings_unit.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/cli/test/settings_unit.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/flows/linkedAgentDrafts.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/linkedAgentDrafts.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/flows/agentResourceUtils.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/agentResourceUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chatModelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chatModelSettings.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts"
+},
+{
+"term": "openai",
+"path": "integration_tests/ai_agent_tests/test_tool_calling.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_tool_calling.py"
+},
+{
+"term": "openai",
+"path": "ai_evals/adapters/cli/runtime.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/adapters/cli/runtime.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/flow/providerKind.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/flow/providerKind.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/reasoningRegistry.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/reasoningRegistry.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/toolCallArguments.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/toolCallArguments.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/flow/editableFlowJson.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/flow/editableFlowJson.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/tests/workspace_export.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/tests/workspace_export.rs"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/chatLoop.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/chatLoop.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/flows/agentFormFields.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/agentFormFields.test.ts"
+},
+{
+"term": "openai",
+"path": "integration_tests/ai_agent_tests/test_completion_params.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_completion_params.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/flows/agentToolTree.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/agentToolTree.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/windmill-api-integration-tests/tests/workspaces.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/windmill-api-integration-tests/tests/workspaces.rs"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/imageUtils.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/imageUtils.test.ts"
+},
+{
+"term": "openai",
+"path": "cli/test/elements_to_map_branch_specific_unit.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/cli/test/elements_to_map_branch_specific_unit.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/workspaceSettings/projectBundle.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/workspaceSettings/projectBundle.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/global/core.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/global/core.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/AIChatManager.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/AIChatManager.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/HistoryManager.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/HistoryManager.test.ts"
+},
+{
+"term": "openai",
+"path": "windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mcp.yaml",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mcp.yaml"
+},
+{
+"term": "openai",
+"path": "windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-basic.yaml",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-basic.yaml"
+},
+{
+"term": "openai",
+"path": "windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mixed.yaml",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-mixed.yaml"
+},
+{
+"term": "openai",
+"path": "windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-parallel.yaml",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/windmill-yaml-validator/src/validation/__tests__/test-samples/valid-aiagent-parallel.yaml"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/agentTrace.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/agentTrace.test.ts"
+},
+{
+"term": "openai",
+"path": "backend/parsers/windmill-parser-py-imports/tests/fixtures/base.sql",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/parsers/windmill-parser-py-imports/tests/fixtures/base.sql"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/lib.toolCalls.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.toolCalls.test.ts"
+},
+{
+"term": "openai",
+"path": "frontend/src/lib/components/copilot/chat/tokenUsage.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/tokenUsage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/scripts/test_volume_with_claude.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/tests/scripts/test_volume_with_claude.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/anthropic.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/anthropic.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.anthropicRouting.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ai_evals/core/models.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/core/models.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/aiStore.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/aiStore.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ai_evals/adapters/cli/runtime.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/adapters/cli/runtime.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ai_evals/modes/frontendCommon.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/modes/frontendCommon.test.ts"
+},
+{
+"term": "anthropic",
+"path": "integration_tests/ai_agent_tests/test_websearch.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_websearch.py"
+},
+{
+"term": "anthropic",
+"path": "integration_tests/ai_agent_tests/conftest.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/loadCopilot.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/loadCopilot.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/CronGen.dom.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/CronGen.dom.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/modelConfig.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/modelConfig.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/modelPricing.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/modelPricing.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/resourceTypeMatchRank.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/resourceTypeMatchRank.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/tokenUsage.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/tokenUsage.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/lib.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.test.ts"
+},
+{
+"term": "anthropic",
+"path": "ai_evals/adapters/frontend/core/shared/providerConfig.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/ai_evals/adapters/frontend/core/shared/providerConfig.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/scriptGenModel.dom.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/scriptGenModel.dom.test.ts"
+},
+{
+"term": "anthropic",
+"path": "integration_tests/ai_agent_tests/test_tool_calling.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_tool_calling.py"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/reasoningRegistry.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/reasoningRegistry.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/flow/aiAgentProviders.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/AIChatModelSettings.dom.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/AIChatModelSettings.dom.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/flows/conversations/agentChatInputs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chatModelSettings.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chatModelSettings.test.ts"
+},
+{
+"term": "anthropic",
+"path": "integration_tests/ai_agent_tests/test_output_schema.py",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/integration_tests/ai_agent_tests/test_output_schema.py"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/chatLoop.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/chatLoop.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/sessions/SessionWrapper.dom.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/sessions/SessionWrapper.dom.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/tests/untrusted_interpolation.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/tests/untrusted_interpolation.rs"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/deploymentRequest/aiReview.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/deploymentRequest/aiReview.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/lib.toolCalls.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/lib.toolCalls.test.ts"
+},
+{
+"term": "anthropic",
+"path": "backend/windmill-api-integration-tests/tests/workspaces.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/windmill-api-integration-tests/tests/workspaces.rs"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/workspaceSettings/projectBundle.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/workspaceSettings/projectBundle.test.ts"
+},
+{
+"term": "anthropic",
+"path": "frontend/src/lib/components/copilot/chat/AIChatManager.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/frontend/src/lib/components/copilot/chat/AIChatManager.test.ts"
+},
+{
+"term": "langchain",
+"path": "backend/tests/bun_jobs.rs",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/backend/tests/bun_jobs.rs"
+},
+{
+"term": "ai-sdk",
+"path": "chat-sdk/test/ai-sdk-chat.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/chat-sdk/test/ai-sdk-chat.test.ts"
+},
+{
+"term": "ai-sdk",
+"path": "chat-sdk/test/ai-sdk.test.ts",
+"url": "https://raw.githubusercontent.com/windmill-labs/windmill/d38d97bc103723972898c5ecd47eb918debd7560/chat-sdk/test/ai-sdk.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T14:48:43Z"
+}

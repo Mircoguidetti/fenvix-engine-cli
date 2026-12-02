@@ -1,0 +1,66 @@
+{
+ "repo": "zoonk/zoonk",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "suite",
+   "name": "e2e (api)",
+   "file": ".github/workflows/e2e-api.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/zoonk/zoonk/dd77dc0af7b5497e5804719af34644cec0bf071b/.github/workflows/e2e-api.yml",
+   "regex": "e2e\\ \\(api\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-api",
+   "name": "e2e-api",
+   "file": ".github/workflows/e2e-api.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/zoonk/zoonk/dd77dc0af7b5497e5804719af34644cec0bf071b/.github/workflows/e2e-api.yml",
+   "regex": "e2e\\-api( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "build",
+   "name": "e2e (build)",
+   "file": ".github/workflows/e2e-main.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/zoonk/zoonk/dd77dc0af7b5497e5804719af34644cec0bf071b/.github/workflows/e2e-main.yml",
+   "regex": "e2e\\ \\(build\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "suites",
+   "name": "e2e (${{ matrix.suite }})",
+   "file": ".github/workflows/e2e-main.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 7 jobs",
+   "evidence": "https://raw.githubusercontent.com/zoonk/zoonk/dd77dc0af7b5497e5804719af34644cec0bf071b/.github/workflows/e2e-main.yml",
+   "regex": "e2e\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 7
+  },
+  {
+   "job_id": "e2e-main",
+   "name": "e2e-main",
+   "file": ".github/workflows/e2e-main.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/zoonk/zoonk/dd77dc0af7b5497e5804719af34644cec0bf071b/.github/workflows/e2e-main.yml",
+   "regex": "e2e\\-main( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

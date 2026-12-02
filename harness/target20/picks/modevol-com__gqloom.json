@@ -1,0 +1,58 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Run\\ default\\ CI\\ of\\ repository / Run\\ Uint\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Uint test",
+   "postgres": "https://raw.githubusercontent.com/modevol-com/gqloom/19357fd303ca69f6306e16d083b25e99223e0ce4/.github/workflows/test.yml#L47 compose step: docker compose -f docker-compose.yml up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/modevol-com/gqloom/19357fd303ca69f6306e16d083b25e99223e0ce4/.github/workflows/test.yml#L58 step: pnpm test",
+     "https://raw.githubusercontent.com/modevol-com/gqloom/19357fd303ca69f6306e16d083b25e99223e0ce4/package.json#L7 test: vitest run --typecheck"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "MYSQL_URL": "mysql://root@localhost:3306/mysql",
+    "POSTGRESQL_URL": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "MYSQL_URL": "mysql://root@localhost:3306/mysql",
+    "POSTGRESQL_URL": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "regex": "Run\\ default\\ CI\\ of\\ repository / Run\\ Uint\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/modevol-com/gqloom/19357fd303ca69f6306e16d083b25e99223e0ce4/package.json#L7",
+  "https://raw.githubusercontent.com/modevol-com/gqloom/19357fd303ca69f6306e16d083b25e99223e0ce4/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "API integration tests",
+   "postgres": "https://raw.githubusercontent.com/Peon-sh/Peon/30de509f5cb03f42b2593411277ad3a6a4643ac4/.github/workflows/ci.yml#L75 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Peon-sh/Peon/30de509f5cb03f42b2593411277ad3a6a4643ac4/.github/workflows/ci.yml#L124 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/Peon-sh/Peon/30de509f5cb03f42b2593411277ad3a6a4643ac4/package.json#L21 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "PEON_TEST_SKIP_BUILD": "1"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "PEON_E2E": "1",
+    "PEON_TEST_PORT": "3100",
+    "PEON_TEST_BASE_URL": "http://127.0.0.1:3100",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/peon_test?schema=public",
+    "DATABASE_URL_TEST": "postgresql://postgres:postgres@localhost:5432/peon_test?schema=public",
+    "JWT_SECRET": "test-jwt-secret-at-least-32-chars!!",
+    "JWT_KEY": "peon-auth-token",
+    "ENCRYPTION_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+    "APP_URL": "http://127.0.0.1:3100",
+    "NEXT_PUBLIC_APP_URL": "http://127.0.0.1:3100",
+    "EMAIL_DRIVER": "test",
+    "INSTANCE_OWNER_EMAIL": "owner@peon.test",
+    "SQS_DEPLOYMENT_QUEUE_URL": "http://localhost:9324/000000000000/peon-deployments",
+    "SQS_TASKS_QUEUE_URL": "http://localhost:9324/000000000000/peon-tasks",
+    "S3_BUCKET": "peon-test-bucket",
+    "GITHUB_APP_ID": "12345",
+    "GITHUB_APP_SLUG": "peon-test",
+    "GITHUB_APP_WEBHOOK_SECRET": "whsec-test",
+    "GITHUB_APP_PRIVATE_KEY": "-----BEGIN RSA PRIVATE KEY-----\nMIIBOgIBAAJBAKtest\n-----END RSA PRIVATE KEY-----\n",
+    "PEON_TEST_SKIP_BUILD": "1"
+   },
+   "regex": "API\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Peon-sh/Peon/30de509f5cb03f42b2593411277ad3a6a4643ac4/vitest.integration.config.ts#L14",
+  "https://raw.githubusercontent.com/Peon-sh/Peon/30de509f5cb03f42b2593411277ad3a6a4643ac4/vitest.integration.config.ts#L14",
+  ""
+ ]
+}

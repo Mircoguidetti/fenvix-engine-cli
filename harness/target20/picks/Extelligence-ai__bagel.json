@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/database-tests.yaml",
+ "caller_job": "database-tests",
+ "test_job_names": [
+  "database\\-tests / live\\-databases"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "live-databases",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/.github/workflows/database-tests.yaml#L16 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/.github/workflows/database-tests.yaml#L44 step: uv run --no-sync pytest test/source/test_postgres.py test/source/test_influxdb.py --junitxml=junit-databases.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest test/source/test_postgres.py test/source/test_influxdb.py --junitxml=junit-databases.xml",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest test/source/test_postgres.py test/source/test_influxdb.py --junitxml=junit-databases.xml` in .",
+   "step_env": {
+    "BAGEL_POSTGRES_TEST_URL": "postgres://postgres:bagel-ci-test@localhost:5432/postgres",
+    "BAGEL_INFLUXDB_TEST_URL": "influxdb://localhost:8181/telemetry",
+    "BAGEL_REQUIRE_NO_SKIPS": "1"
+   },
+   "env": {
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "BAGEL_POSTGRES_TEST_URL": "postgres://postgres:bagel-ci-test@localhost:5432/postgres",
+    "BAGEL_INFLUXDB_TEST_URL": "influxdb://localhost:8181/telemetry",
+    "BAGEL_REQUIRE_NO_SKIPS": "1"
+   },
+   "regex": "database\\-tests / live\\-databases",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/.github/workflows/database-tests.yaml#L44",
+  "https://raw.githubusercontent.com/Extelligence-ai/bagel/a4c4520c0915792bf64f09a3d5fe6f4b398bef0f/pyproject.toml",
+  "config without -n"
+ ]
+}

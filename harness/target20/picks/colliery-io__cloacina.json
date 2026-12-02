@@ -1,0 +1,56 @@
+{
+ "workflow_file": "unified_release.yml",
+ "workflow_path": ".github/workflows/unified_release.yml",
+ "test_workflow_file": ".github/workflows/nightly.yml",
+ "caller_job": "nightly-suite",
+ "test_job_names": [
+  "Release\\ Validation\\ \\(Nightly\\ Suite\\) / SDK\\ skew\\ \\(last\\ release's\\ clients,\\ head's\\ server\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sdk-skew",
+   "name": "SDK skew (last release's clients, head's server)",
+   "postgres": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/nightly.yml#L150 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/nightly.yml#L577 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/nightly.yml#L547 step `Start the head's server`: nohup ./target/debug/cloacina-server \\",
+   "cmd": "uv run pytest -q",
+   "library": "job `sdk-skew` names a library/SDK/client package",
+   "app_test": "test target: `uv run pytest -q` in previous/clients/python; library target (job `sdk-skew` names a library/SDK/client package) counts: the job starts the app backend",
+   "step_env": {},
+   "env": {
+    "CLOACINA_SERVER_URL": "http://127.0.0.1:18085",
+    "CLOACINA_API_KEY": "sdk-skew-bootstrap-key",
+    "CLOACINA_SECRET_KEK": "c2RrLWNvbnRyYWN0LWtlay1hYmNkZWZnaGlqMTIzNCE=",
+    "PREVIOUS_TAG": "${{ steps.tag.outputs.tag }}"
+   },
+   "regex": "Release\\ Validation\\ \\(Nightly\\ Suite\\) / SDK\\ skew\\ \\(last\\ release's\\ clients,\\ head's\\ server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/nightly.yml#L577",
+  "",
+  ""
+ ]
+}

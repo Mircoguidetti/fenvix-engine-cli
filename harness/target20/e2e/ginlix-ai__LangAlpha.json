@@ -1,0 +1,18 @@
+{
+ "repo": "ginlix-ai/LangAlpha",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "frontend-e2e",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "web/playwright.config.js workers: PERF ? 1 : CI ? 4 : undefined",
+   "evidence": "https://raw.githubusercontent.com/ginlix-ai/LangAlpha/29630842617d6b5b8528617bd05a544081f64a4c/web/playwright.config.js",
+   "regex": "frontend\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

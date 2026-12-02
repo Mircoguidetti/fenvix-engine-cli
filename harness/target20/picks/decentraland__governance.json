@@ -1,0 +1,60 @@
+{
+ "workflow_file": "pull_request_build.yml",
+ "workflow_path": ".github/workflows/pull_request_build.yml",
+ "test_workflow_file": ".github/workflows/pull_request_build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/decentraland/governance/6d11827659465f8fd86ebf13738d2fba21a458dd/.github/workflows/pull_request_build.yml#L54 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/decentraland/governance/6d11827659465f8fd86ebf13738d2fba21a458dd/.github/workflows/pull_request_build.yml#L94 step: npm run test:integration",
+     "https://raw.githubusercontent.com/decentraland/governance/6d11827659465f8fd86ebf13738d2fba21a458dd/package.json#L11 test:integration: jest --config jest.integration.config.js --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "CONNECTION_STRING": "postgres://postgres:postgres@localhost:5432/governance_test",
+    "DB_ENCRYPTION_KEY": "integration-test-key"
+   },
+   "regex": "integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/decentraland/governance/6d11827659465f8fd86ebf13738d2fba21a458dd/package.json#L11",
+  "",
+  ""
+ ]
+}

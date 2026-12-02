@@ -1,0 +1,59 @@
+{
+ "workflow_file": "auto_tests.yml",
+ "workflow_path": ".github/workflows/auto_tests.yml",
+ "test_workflow_file": ".github/workflows/auto_tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(server, \\-v\\ \\-n\\ auto\\ \\-\\-cov=mergin\\ \\-\\-cov\\-report=lcov\\ mergin/tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MerginMaps/server/9c598cfbbb0a69e5ea243e078168a11658187d18/.github/workflows/auto_tests.yml#L26 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MerginMaps/server/9c598cfbbb0a69e5ea243e078168a11658187d18/.github/workflows/auto_tests.yml#L61 step: pipenv run pytest ${{ matrix.pytest_args }}"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pipenv run pytest ${{ matrix.pytest_args }}",
+   "library": null,
+   "app_test": "test target: `pipenv run pytest ${{ matrix.pytest_args }}` in .",
+   "step_env": {},
+   "env": {
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5435"
+   },
+   "regex": "tests \\(server, \\-v\\ \\-n\\ auto\\ \\-\\-cov=mergin\\ \\-\\-cov\\-report=lcov\\ mergin/tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "server",
+     "pytest_args": "-v -n auto --cov=mergin --cov-report=lcov mergin/tests"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MerginMaps/server/9c598cfbbb0a69e5ea243e078168a11658187d18/.github/workflows/auto_tests.yml#L61",
+  "",
+  ""
+ ]
+}

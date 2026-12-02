@@ -1,0 +1,58 @@
+{
+ "workflow_file": "hma-ci.yaml",
+ "workflow_path": ".github/workflows/hma-ci.yaml",
+ "test_workflow_file": ".github/workflows/hma-ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Pytest",
+   "postgres": "https://raw.githubusercontent.com/meta/ThreatExchange/9f627fb1d6d2a4a26c9b5ee1d6ca5e5ccc8e06a2/.github/workflows/hma-ci.yaml#L58 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/meta/ThreatExchange/9f627fb1d6d2a4a26c9b5ee1d6ca5e5ccc8e06a2/.github/workflows/hma-ci.yaml#L81 step: pytest\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest\"",
+   "library": null,
+   "app_test": "test target: `pytest\"` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/meta/ThreatExchange/9f627fb1d6d2a4a26c9b5ee1d6ca5e5ccc8e06a2/.github/workflows/hma-ci.yaml#L81",
+  "",
+  ""
+ ]
+}

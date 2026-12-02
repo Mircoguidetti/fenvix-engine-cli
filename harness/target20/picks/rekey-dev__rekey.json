@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test",
+  "API\\ tests\\ \\(.+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/.github/workflows/ci.yml#L255 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/.github/workflows/ci.yml step: pnpm exec turbo run test --concurrency=1 --filter=\"./packages/*\" --filter=@rekey.dev/panel --filter=@rekey.dev/portal",
+     "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/apps/api/package.json#L13 test: pnpm run test:prepare && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test --concurrency=1 --filter=\"./packages/*\" --filter=@rekey.dev/panel --filter=@rekey.dev/portal",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --concurrency=1 --filter=\"./packages/*\" --filter=@rekey.dev/panel --filter=@rekey.dev/portal` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public",
+    "SUPER_ADMIN_KEY": "test-admin-key-test-admin-key-test-admin-key",
+    "JWT_SECRET": "test-jwt-secret-test-jwt-secret-test-jwt-secret"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public",
+    "SUPER_ADMIN_KEY": "test-admin-key-test-admin-key-test-admin-key",
+    "JWT_SECRET": "test-jwt-secret-test-jwt-secret-test-jwt-secret"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api-test",
+   "name": "API tests (${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/.github/workflows/ci.yml#L255 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/.github/workflows/ci.yml step: pnpm run test:prepare && pnpm exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }} $COVERAGE_ARGS --reporter=default --reporter=blob"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:prepare && pnpm exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }} $COVERAGE_ARGS --reporter=default --reporter=blob",
+   "library": null,
+   "app_test": "test target: `pnpm run test:prepare && pnpm exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }} $COVERAGE_ARGS --reporter=default --reporter=blob` in apps/api",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "SUPER_ADMIN_KEY": "test-admin-key-test-admin-key-test-admin-key",
+    "JWT_SECRET": "test-jwt-secret-test-jwt-secret-test-jwt-secret",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "COVERAGE_ARGS": "${{ (github.event_name != 'pull_request' || needs.changes.outputs.full == 'true') && '--coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0' || '' }}"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://rekey:rekey@localhost:5432/rekey_test?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "SUPER_ADMIN_KEY": "test-admin-key-test-admin-key-test-admin-key",
+    "JWT_SECRET": "test-jwt-secret-test-jwt-secret-test-jwt-secret",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "COVERAGE_ARGS": "${{ (github.event_name != 'pull_request' || needs.changes.outputs.full == 'true') && '--coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0' || '' }}"
+   },
+   "regex": "API\\ tests\\ \\(.+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/apps/api/vitest.config.ts#L11",
+  "https://raw.githubusercontent.com/rekey-dev/rekey/7e6f856148c568a9de8cbf56adc3532c179f7afc/apps/api/vitest.config.ts#L11",
+  ""
+ ]
+}

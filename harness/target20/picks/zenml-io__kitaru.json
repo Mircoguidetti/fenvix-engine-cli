@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-typescript-bridge.yml",
+ "workflow_path": ".github/workflows/ci-typescript-bridge.yml",
+ "test_workflow_file": ".github/workflows/ci-typescript-bridge.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typescript\\-cross\\-language"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "typescript-cross-language",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/zenml-io/kitaru/f5eff944a4f0ce5e25afaf2f21138da97f4df3b1/.github/workflows/ci-typescript-bridge.yml#L53 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/zenml-io/kitaru/f5eff944a4f0ce5e25afaf2f21138da97f4df3b1/.github/workflows/ci-typescript-bridge.yml#L80 step: uv run pytest -q tests/typescript"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/typescript",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/typescript` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "typescript\\-cross\\-language",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "release-typescript.yml",
+   ".github/workflows/release-typescript.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/zenml-io/kitaru/f5eff944a4f0ce5e25afaf2f21138da97f4df3b1/.github/workflows/ci-typescript-bridge.yml#L80",
+  "https://raw.githubusercontent.com/zenml-io/kitaru/f5eff944a4f0ce5e25afaf2f21138da97f4df3b1/pyproject.toml",
+  "config without -n"
+ ]
+}

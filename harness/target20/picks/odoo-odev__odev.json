@@ -1,0 +1,64 @@
+{
+ "workflow_file": "odev.yml",
+ "workflow_path": ".github/workflows/odev.yml",
+ "test_workflow_file": ".github/workflows/odev.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests\\-ubuntu\\-22\\.04\\-python3\\.10"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": "unit-tests-${{ matrix.os }}-python${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/odoo-odev/odev/7216758513f88cea4de13b1c203d99fac51e0f45/.github/workflows/odev.yml#L116 step: service postgresql start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/odoo-odev/odev/7216758513f88cea4de13b1c203d99fac51e0f45/.github/workflows/odev.yml#L146 step: coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `coverage run -m pytest` in .",
+   "step_env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "PYTHONPATH": "${{ github.workspace }}"
+   },
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "PYTHONPATH": "${{ github.workspace }}"
+   },
+   "regex": "unit\\-tests\\-ubuntu\\-22\\.04\\-python3\\.10",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-22.04",
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/odoo-odev/odev/7216758513f88cea4de13b1c203d99fac51e0f45/.github/workflows/odev.yml#L146",
+  "https://raw.githubusercontent.com/odoo-odev/odev/7216758513f88cea4de13b1c203d99fac51e0f45/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "repo": "okou-ai/okou",
+ "jobs": [
+  {
+   "job_id": "cli-e2e-02-browser",
+   "name": "cli-e2e-02-browser",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-02\\-browser( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-02-playwright",
+   "name": "cli-e2e-02-playwright",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-02\\-playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-02-playwright-finalize",
+   "name": "cli-e2e-02-playwright-finalize",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-02\\-playwright\\-finalize( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-01-serial",
+   "name": "cli-e2e-01-serial",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-01\\-serial( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-03-runner-prepare",
+   "name": "cli-e2e-03-runner-prepare",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-03\\-runner\\-prepare( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-03-runner-bootstrap",
+   "name": "cli-e2e-03-runner-bootstrap",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-03\\-runner\\-bootstrap( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e-03-runner",
+   "name": "cli-e2e-03-runner",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-03\\-runner( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "cli-e2e-03-runner-cleanup",
+   "name": "cli-e2e-03-runner-cleanup",
+   "file": ".github/workflows/turbo.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/okou-ai/okou/995273eedce4956d32242cddbf65b6de23f3b4ed/.github/workflows/turbo.yml",
+   "regex": "deploy\\-and\\-test / cli\\-e2e\\-03\\-runner\\-cleanup( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

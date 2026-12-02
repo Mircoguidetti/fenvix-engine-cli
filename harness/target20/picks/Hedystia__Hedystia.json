@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "testing"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testing",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/.github/workflows/ci.yml#L47 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/.github/workflows/ci.yml#L90 step: bun run test",
+     "https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/package.json#L35 test: turbo run test --filter tests",
+     "https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/Tests/package.json#L5 test: vitest run --reporter=default --reporter=json --outputFile.json=../test-results.json && tsc --project tsconfig.contracts.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test",
+   "library": null,
+   "app_test": "test target: `bun run test` in .",
+   "step_env": {},
+   "env": {
+    "CI": "True",
+    "MYSQL_HOST": "127.0.0.1",
+    "MYSQL_PORT": "3306",
+    "MYSQL_DATABASE": "hedystia_test",
+    "MYSQL_USER": "hedystia",
+    "MYSQL_PASSWORD": "hedystia",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DATABASE": "hedystia_test",
+    "POSTGRES_USER": "hedystia",
+    "POSTGRES_PASSWORD": "hedystia",
+    "S3_URL": "http://127.0.0.1:9090",
+    "S3_KEY_ID": "admin",
+    "S3_ACCESS_KEY": "password"
+   },
+   "regex": "testing",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/Tests/package.json#L5",
+  "https://raw.githubusercontent.com/Hedystia/Hedystia/377771880d86d178c06020e3195c86f2edda507d/Tests/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

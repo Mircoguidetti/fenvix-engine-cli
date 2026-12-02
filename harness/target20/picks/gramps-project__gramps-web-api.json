@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-base\\-image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-base-image",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gramps-project/gramps-web-api/587edd5c2760f64d3bc018700487075ce9773e1a/.github/workflows/test.yml#L77 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gramps-project/gramps-web-api/587edd5c2760f64d3bc018700487075ce9773e1a/.github/workflows/test.yml#L95 step: GRAMPSWEB_TEST_ADDONS_DIR=/root/gramps/gramps$GRAMPS_VERSION/plugins pytest -n auto --dist loadfile"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "GRAMPSWEB_TEST_ADDONS_DIR=/root/gramps/gramps$GRAMPS_VERSION/plugins pytest -n auto --dist loadfile",
+   "library": null,
+   "app_test": "test target: `GRAMPSWEB_TEST_ADDONS_DIR=/root/gramps/gramps$GRAMPS_VERSION/plugins pytest -n auto --dist loadfile` in .",
+   "step_env": {
+    "GRAMPSWEB_TEST_POSTGRES_URL": "postgresql://gramps:gramps@postgres:5432/gramps"
+   },
+   "env": {
+    "GRAMPSWEB_TEST_POSTGRES_URL": "postgresql://gramps:gramps@postgres:5432/gramps"
+   },
+   "regex": "test\\-base\\-image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "base-image-pr.yml",
+   ".github/workflows/base-image-pr.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/gramps-project/gramps-web-api/587edd5c2760f64d3bc018700487075ce9773e1a/.github/workflows/test.yml#L95",
+  "",
+  ""
+ ]
+}

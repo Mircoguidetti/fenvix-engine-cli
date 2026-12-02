@@ -1,0 +1,54 @@
+{
+ "repo": "tech-pw/cryo",
+ "jobs": [
+  {
+   "job_id": "native-e2e-go",
+   "name": "native-e2e-go (REST + MinIO)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/.github/workflows/ci.yml",
+   "regex": "native\\-e2e\\-go\\ \\(REST\\ \\+\\ MinIO\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "native-compaction-e2e-go",
+   "name": "native-compaction-e2e-go (REST + MinIO)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/.github/workflows/ci.yml",
+   "regex": "native\\-compaction\\-e2e\\-go\\ \\(REST\\ \\+\\ MinIO\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-e2e",
+   "name": "Web E2E (critical path + axe-core WCAG gate)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "web/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/web/playwright.config.ts",
+   "regex": "Web\\ E2E\\ \\(critical\\ path\\ \\+\\ axe\\-core\\ WCAG\\ gate\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-visual",
+   "name": "Web visual regression (Playwright snapshots)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "web/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/tech-pw/cryo/5a18bba394f4ec96f5d1a81ffa5ebee055cf19fa/web/playwright.config.ts",
+   "regex": "Web\\ visual\\ regression\\ \\(Playwright\\ snapshots\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

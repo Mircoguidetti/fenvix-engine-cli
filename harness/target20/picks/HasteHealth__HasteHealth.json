@@ -1,0 +1,74 @@
+{
+ "workflow_file": "test_e2e.yml",
+ "workflow_path": ".github/workflows/test_e2e.yml",
+ "test_workflow_file": ".github/workflows/test_e2e_g10.yml",
+ "caller_job": "g10",
+ "test_job_names": [
+  "g10 / g10"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "g10",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HasteHealth/HasteHealth/bb8d49a71e2e071c8de49c7db2e48a5eb556e7a7/.github/workflows/test_e2e_g10.yml#L39 services.postgres.image mirror.gcr.io/library/postgres:18.1",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HasteHealth/HasteHealth/bb8d49a71e2e071c8de49c7db2e48a5eb556e7a7/.github/workflows/test_e2e_g10.yml#L162 step: node --test --test-reporter=spec .github/scripts/smart_backend_services.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/HasteHealth/HasteHealth/bb8d49a71e2e071c8de49c7db2e48a5eb556e7a7/.github/workflows/test_e2e_g10.yml#L75 step `Start server and worker`: ./target/debug/haste-health server start > server.log 2>&1 &",
+   "cmd": "node --test --test-reporter=spec .github/scripts/smart_backend_services.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test --test-reporter=spec .github/scripts/smart_backend_services.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "HASTE_CERTIFICATION_DIR": "certifications",
+    "HASTE_ADMIN_APP_REDIRECT_URI": "http://*.localhost:3001",
+    "HASTE_API_URI": "http://localhost:3000",
+    "HASTE_REPO.backend": "postgres",
+    "HASTE_REPO.database_url": "postgresql://postgres:postgres@localhost:5432/haste_health",
+    "HASTE_SEARCH.backend": "postgres",
+    "HASTE_SEARCH.database_url": "postgresql://postgres:postgres@localhost:5432/haste_health_search",
+    "HASTE_SEARCH.max_connections": "20",
+    "RUST_LOG": "info",
+    "SCENARIOS": "testscripts/g10"
+   },
+   "regex": "g10 / g10",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "test_e2e.yml",
+   ".github/workflows/test_e2e_mcp.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/HasteHealth/HasteHealth/bb8d49a71e2e071c8de49c7db2e48a5eb556e7a7/.github/workflows/test_e2e_g10.yml#L162",
+  "",
+  ""
+ ]
+}

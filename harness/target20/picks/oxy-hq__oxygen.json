@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Custom\\-app\\ canary\\ \\(checkpoint\\ 1\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "custom-app-canary",
+   "name": "Custom-app canary (checkpoint 1)",
+   "postgres": "https://raw.githubusercontent.com/oxy-hq/oxygen/fe8729be3152b9619aa7756ca35b681445455b78/.github/workflows/ci.yaml#L1911 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oxy-hq/oxygen/fe8729be3152b9619aa7756ca35b681445455b78/.github/workflows/ci.yaml step: node --test scripts/ci/platform-canary-checkpoint.test.mjs scripts/ci/platform-canary-sandbox-loop.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/oxy-hq/oxygen/fe8729be3152b9619aa7756ca35b681445455b78/.github/workflows/ci.yaml#L2442 step `Start Airhouse (background)`: nohup bash -c 'docker compose -f docker-compose.airhouse.yml up -d \\",
+   "cmd": "node --test scripts/ci/platform-canary-checkpoint.test.mjs scripts/ci/platform-canary-sandbox-loop.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/ci/platform-canary-checkpoint.test.mjs scripts/ci/platform-canary-sandbox-loop.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "OXY_DATABASE_URL": "postgresql://admin:password@localhost:5432/default",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_DEV_STRIP": "symbols",
+    "OXY_GLOBAL_ADMINS": "canary-staff@oxy.test",
+    "OXY_DEV_LOGIN_EMAILS": "canary-staff@oxy.test,canary@oxygen-hq.com",
+    "MAGIC_LINK_LOCAL_TEST": "true",
+    "OXY_APP_EMAIL_LOCAL_TEST": "1",
+    "OXY_OLTP_PROVIDER": "local",
+    "OXY_OLTP_ADMIN_URL": "postgresql://postgres:postgres@localhost:15433/postgres",
+    "AIRHOUSE_BASE_URL": "http://localhost:8080",
+    "AIRHOUSE_ADMIN_TOKEN": "airhouse-local-token",
+    "AIRHOUSE_WIRE_HOST": "localhost",
+    "AIRHOUSE_WIRE_PORT": "5445",
+    "OXY_AIRHOUSE_OBS_INSECURE": "true",
+    "GH_APP_TOKEN": "${{ steps.app-token.outputs.token }}",
+    "NODE_OPTIONS": "--max-old-space-size=8192"
+   },
+   "regex": "Custom\\-app\\ canary\\ \\(checkpoint\\ 1\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/oxy-hq/oxygen/fe8729be3152b9619aa7756ca35b681445455b78/.github/workflows/ci.yaml",
+  "",
+  ""
+ ]
+}

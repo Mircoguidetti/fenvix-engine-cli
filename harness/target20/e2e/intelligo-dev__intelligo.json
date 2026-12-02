@@ -1,0 +1,18 @@
+{
+ "repo": "intelligo-dev/intelligo",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser journey (reference app)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/intelligo-dev/intelligo/097779bbc9c85c9cbdb4273b0cd5e03cf4045143/playwright.config.ts",
+   "regex": "Browser\\ journey\\ \\(reference\\ app\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

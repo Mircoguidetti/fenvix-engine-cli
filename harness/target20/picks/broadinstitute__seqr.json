@@ -1,0 +1,56 @@
+{
+ "workflow_file": "vlm-unit-tests.yaml",
+ "workflow_path": ".github/workflows/vlm-unit-tests.yaml",
+ "test_workflow_file": ".github/workflows/vlm-unit-tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "vlm_clickhouse"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "vlm_clickhouse",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/broadinstitute/seqr/8ea54e310340f6ef50d11b48544e6eca189dcd1e/.github/workflows/vlm-unit-tests.yaml#L48 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/broadinstitute/seqr/8ea54e310340f6ef50d11b48544e6eca189dcd1e/.github/workflows/vlm-unit-tests.yaml#L116 step: python3 -m pytest --setup-only --create-db --reuse-db --ds=settings vlm"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/broadinstitute/seqr/8ea54e310340f6ef50d11b48544e6eca189dcd1e/.github/workflows/vlm-unit-tests.yaml#L99 step `Wait for service restart`: until curl --fail http://localhost:8123/ping; do",
+   "cmd": "python3 -m pytest --setup-only --create-db --reuse-db --ds=settings vlm",
+   "library": null,
+   "app_test": "test target: `python3 -m pytest --setup-only --create-db --reuse-db --ds=settings vlm` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "vlm_clickhouse",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/broadinstitute/seqr/8ea54e310340f6ef50d11b48544e6eca189dcd1e/.github/workflows/vlm-unit-tests.yaml#L116",
+  "",
+  ""
+ ]
+}

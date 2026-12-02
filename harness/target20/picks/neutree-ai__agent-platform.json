@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "admin\\ stats\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "admin-stats",
+   "name": "admin stats (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/neutree-ai/agent-platform/769b66258477b124f4dd4ee1c0f1ff9a38b9d638/.github/workflows/ci.yml#L163 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neutree-ai/agent-platform/769b66258477b124f4dd4ee1c0f1ff9a38b9d638/.github/workflows/ci.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/neutree-ai/agent-platform/769b66258477b124f4dd4ee1c0f1ff9a38b9d638/scheduler/package.json#L10 test: tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in scheduler",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "admin\\ stats\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/neutree-ai/agent-platform/769b66258477b124f4dd4ee1c0f1ff9a38b9d638/scheduler/package.json#L10",
+  "",
+  ""
+ ]
+}

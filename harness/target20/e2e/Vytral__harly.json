@@ -1,0 +1,18 @@
+{
+ "repo": "Vytral/harly",
+ "jobs": [
+  {
+   "job_id": "hiring-e2e",
+   "name": "Browser hiring and signing flows",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Vytral/harly/b1b747c753414871b9f769faf489645557e96840/.github/workflows/ci.yml",
+   "regex": "validate / Browser\\ hiring\\ and\\ signing\\ flows( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

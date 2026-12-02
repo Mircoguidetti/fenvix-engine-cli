@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test-integration.yml",
+ "workflow_path": ".github/workflows/test-integration.yml",
+ "test_workflow_file": ".github/workflows/test-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "pytest integration",
+   "postgres": "https://raw.githubusercontent.com/chirpz-ai/pandaprobe/2082720fd03250b02958587f2ed6f0a67d955271/.github/workflows/test-integration.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/chirpz-ai/pandaprobe/2082720fd03250b02958587f2ed6f0a67d955271/.github/workflows/test-integration.yml#L65 step: uv run --group test pytest tests/integration/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --group test pytest tests/integration/ -v",
+   "library": null,
+   "app_test": "test target: `uv run --group test pytest tests/integration/ -v` in backend",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PORT": "5433",
+    "POSTGRES_DB": "pandaprobe_test_db",
+    "REDIS_PORT": "6380"
+   },
+   "regex": "pytest\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/chirpz-ai/pandaprobe/2082720fd03250b02958587f2ed6f0a67d955271/.github/workflows/test-integration.yml#L65",
+  "https://raw.githubusercontent.com/chirpz-ai/pandaprobe/2082720fd03250b02958587f2ed6f0a67d955271/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

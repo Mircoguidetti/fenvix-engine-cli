@@ -1,0 +1,67 @@
+{
+ "repo": "colliery-io/cloacina",
+ "jobs": [
+  {
+   "job_id": "ui-e2e",
+   "name": "UI Acceptance E2E",
+   "file": ".github/workflows/nightly.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/nightly.yml",
+   "regex": "Release\\ Validation\\ \\(Nightly\\ Suite\\) / UI\\ Acceptance\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "helm-chart-e2e",
+   "name": "Helm chart e2e (kind)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/ci.yml",
+   "regex": "Helm\\ chart\\ e2e\\ \\(kind\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "cli-e2e",
+   "name": "CLI E2E",
+   "file": ".github/workflows/cli-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/cli-e2e.yml",
+   "regex": "CLI\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "fleet-e2e",
+   "name": "Fleet E2E",
+   "file": ".github/workflows/fleet-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/fleet-e2e.yml",
+   "regex": "Fleet\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "signing-e2e",
+   "name": "Signing E2E",
+   "file": ".github/workflows/signing-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/colliery-io/cloacina/07a988f60e735f20bb02ef607489f4ab5a214df3/.github/workflows/signing-e2e.yml",
+   "regex": "Signing\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

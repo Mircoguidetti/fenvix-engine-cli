@@ -1,0 +1,72 @@
+{
+ "workflow_file": "nodejs.yml",
+ "workflow_path": ".github/workflows/nodejs.yml",
+ "test_workflow_file": ".github/workflows/nodejs.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "vitest\\-postgres\\-real"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "stage",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "vitest-postgres-real",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/.github/workflows/nodejs.yml#L165 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/.github/workflows/nodejs.yml#L159 step: yarn test:unit",
+     "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/package.json#L15 test:unit: env-cmd --silent vitest run --project unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:unit",
+   "library": null,
+   "app_test": "test target: `yarn test:unit` in .",
+   "step_env": {
+    "DB_TYPE": "postgres",
+    "CI_EXPECT_DB_TYPE": "postgres",
+    "TEST_POSTGRES_URL": "postgres://aletheia:aletheia@localhost:5432/aletheia",
+    "NODE_OPTIONS": "--max_old_space_size=4096"
+   },
+   "env": {
+    "CYPRESS_INSTALL_BINARY": "${{ inputs.cypress-binary != 'true' && '0' || '' }}",
+    "POSTGRES_URL": "postgres://aletheia:aletheia@localhost:5432/aletheia",
+    "DB_TYPE": "postgres",
+    "CI_EXPECT_DB_TYPE": "postgres",
+    "TEST_POSTGRES_URL": "postgres://aletheia:aletheia@localhost:5432/aletheia",
+    "NODE_OPTIONS": "--max_old_space_size=4096"
+   },
+   "regex": "vitest\\-postgres\\-real",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/package.json#L15",
+  "https://raw.githubusercontent.com/AletheiaFact/aletheia/a300df8a003f5be8b00effc53067a228b585c015/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

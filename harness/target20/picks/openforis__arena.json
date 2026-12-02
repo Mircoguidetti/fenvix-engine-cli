@@ -1,0 +1,71 @@
+{
+ "workflow_file": "test.js.yml",
+ "workflow_path": ".github/workflows/test.js.yml",
+ "test_workflow_file": ".github/workflows/test.js.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(e2e\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-server",
+   "name": "Test (${{ matrix.suite }})",
+   "postgres": "https://raw.githubusercontent.com/openforis/arena/08688b48587abeb3e478f43365feaed13c3d0dd9/.github/workflows/test.js.yml#L69 services.postgres.image postgis/postgis:17-3.7",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openforis/arena/08688b48587abeb3e478f43365feaed13c3d0dd9/.github/workflows/test.js.yml#L221 step: yarn test:load:unit",
+     "https://raw.githubusercontent.com/openforis/arena/08688b48587abeb3e478f43365feaed13c3d0dd9/package.json#L35 test:load:unit: node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/load/**/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/openforis/arena/08688b48587abeb3e478f43365feaed13c3d0dd9/.github/workflows/test.js.yml#L211 step `Run server`: exec pm2-runtime server.js &",
+   "cmd": "yarn test:load:unit",
+   "library": null,
+   "app_test": "test target: `yarn test:load:unit` in .",
+   "step_env": {},
+   "env": {
+    "ADMIN_PASSWORD": "${{ secrets.ADMIN_PASSWORD }}",
+    "SENDGRID_API_KEY": "${{ secrets.SENDGRID_API_KEY }}",
+    "YARN_ENABLE_SCRIPTS": "False",
+    "AI_FEATURES_ENABLED": "True",
+    "AI_MOCK_PROVIDER_ENABLED": "True",
+    "AI_DEFAULT_PROVIDER": "mock",
+    "AI_DEFAULT_MODEL": "mock",
+    "AI_DEFAULT_DAILY_CALL_LIMIT": "0",
+    "AI_DEFAULT_DAILY_CHAR_LIMIT": "0",
+    "AI_RATE_LIMIT_PER_MINUTE": "0",
+    "AI_PROVIDER_MAX_IN_FLIGHT_PER_USER": "0",
+    "E2E_AI_MOCK": "True"
+   },
+   "regex": "Test\\ \\(e2e\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "suite": "e2e",
+     "test-command": "yarn test:e2e",
+     "playwright": true
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/openforis/arena/08688b48587abeb3e478f43365feaed13c3d0dd9/package.json#L35",
+  "",
+  ""
+ ]
+}

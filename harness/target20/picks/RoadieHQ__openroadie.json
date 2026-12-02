@@ -1,0 +1,65 @@
+{
+ "workflow_file": "validate.yaml",
+ "workflow_path": ".github/workflows/validate.yaml",
+ "test_workflow_file": ".github/workflows/validate.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit Tests",
+   "postgres": "https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/.github/workflows/validate.yaml#L65 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/.github/workflows/validate.yaml#L107 step: yarn test:ci",
+     "https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/package.json#L20 test:ci: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:ci",
+   "library": null,
+   "app_test": "test target: `yarn test:ci` in .",
+   "step_env": {
+    "SEED_REPLAY_REQUIRED": "${{ vars.SEED_REPLAY_ROLE_ARN != '' && !github.event.pull_request.head.repo.fork && 'true' || '' }}"
+   },
+   "env": {
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "TEST_POSTGRES_HOST": "127.0.0.1",
+    "TEST_POSTGRES_PORT": "5432",
+    "TEST_POSTGRES_USER": "postgres",
+    "TEST_POSTGRES_DATABASE": "postgres",
+    "SEED_REPLAY_REQUIRED": "${{ vars.SEED_REPLAY_ROLE_ARN != '' && !github.event.pull_request.head.repo.fork && 'true' || '' }}"
+   },
+   "regex": "Unit\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/package.json#L20",
+  "https://raw.githubusercontent.com/RoadieHQ/openroadie/4bf8ee9f29ad4d4d55062ca42134022dea5348ad/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

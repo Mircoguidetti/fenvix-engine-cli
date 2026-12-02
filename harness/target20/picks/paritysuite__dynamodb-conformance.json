@@ -1,0 +1,68 @@
+{
+ "workflow_file": "conformance.yml",
+ "workflow_path": ".github/workflows/conformance.yml",
+ "test_workflow_file": ".github/workflows/conformance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ExtendDB"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-extenddb",
+   "name": "ExtendDB",
+   "postgres": "https://raw.githubusercontent.com/paritysuite/dynamodb-conformance/590888b1bd772abae116373b0ae7ec7ef7bae909/.github/workflows/conformance.yml#L1448 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/paritysuite/dynamodb-conformance/590888b1bd772abae116373b0ae7ec7ef7bae909/.github/workflows/conformance.yml#L710 step: npm test",
+     "https://raw.githubusercontent.com/paritysuite/dynamodb-conformance/590888b1bd772abae116373b0ae7ec7ef7bae909/package.json#L31 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "CONFORMANCE_TARGET": "extenddb"
+   },
+   "env": {
+    "GH_TOKEN": "${{ github.token }}",
+    "REQUESTED_REF": "${{ github.event.inputs.extenddb_ref }}",
+    "EXTENDDB_DIR": "${{ github.workspace }}/extenddb",
+    "PGHOST": "127.0.0.1",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "CONFORMANCE_TARGET": "extenddb",
+    "EXTENDDB_REF": "${{ steps.ref.outputs.ref }}"
+   },
+   "regex": "ExtendDB",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/paritysuite/dynamodb-conformance/590888b1bd772abae116373b0ae7ec7ef7bae909/vitest.config.ts#L44",
+  "https://raw.githubusercontent.com/paritysuite/dynamodb-conformance/590888b1bd772abae116373b0ae7ec7ef7bae909/vitest.config.ts#L44",
+  ""
+ ]
+}

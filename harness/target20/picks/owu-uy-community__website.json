@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/.github/workflows/ci.yml#L82 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/.github/workflows/ci.yml#L106 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/package.json#L47 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/owu_test"
+   },
+   "regex": "Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/vitest.integration.config.ts#L49",
+  "https://raw.githubusercontent.com/owu-uy-community/website/a0b5ef9fcadcbf1e565f4df5d37ac9621480af38/vitest.integration.config.ts#L49",
+  ""
+ ]
+}

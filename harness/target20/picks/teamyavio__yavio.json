@@ -1,0 +1,138 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-db",
+  "test\\-ingest",
+  "test\\-dashboard"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L133 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L174 step: pnpm --filter @yavio/db exec vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @yavio/db exec vitest run --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @yavio/db exec vitest run --coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "DATABASE_APP_URL": "postgres://yavio_app:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test",
+    "CLICKHOUSE_CONFIG_URL": "http://localhost:8125"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "DATABASE_APP_URL": "postgres://yavio_app:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test",
+    "CLICKHOUSE_CONFIG_URL": "http://localhost:8125"
+   },
+   "regex": "test\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-ingest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L133 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L223 step: pnpm --filter @yavio/ingest exec vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @yavio/ingest exec vitest run --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @yavio/ingest exec vitest run --coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test"
+   },
+   "regex": "test\\-ingest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-dashboard",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L133 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L269 step: pnpm --filter @yavio/dashboard exec vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @yavio/dashboard exec vitest run --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @yavio/dashboard exec vitest run --coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://yavio_service:test@localhost:5432/yavio_test",
+    "CLICKHOUSE_URL": "http://localhost:8123",
+    "CLICKHOUSE_PASSWORD": "test"
+   },
+   "regex": "test\\-dashboard",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/.github/workflows/ci.yml#L174",
+  "https://raw.githubusercontent.com/teamyavio/yavio/d36061288690fba0862768e2cc251f230fe8493b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

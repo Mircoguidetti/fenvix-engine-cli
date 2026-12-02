@@ -1,0 +1,55 @@
+{
+ "repo": "soma-intelligence/open-health-sync",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/bridge.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/bridge.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "ios-e2e",
+   "name": "ios-e2e",
+   "file": ".github/workflows/examples.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "macos-15",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/examples.yml",
+   "regex": "ios\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/sdks.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/soma-intelligence/open-health-sync/65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf/.github/workflows/sdks.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}
