@@ -1,0 +1,77 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+filename%3Arun-unit-tests.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [
+"tests/unit_tests/mcp/test_mcp.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Avirge-io%2Fshopvirge-backend+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "anthropic",
+"path": "tests/unit_tests/mcp/test_mcp.py",
+"url": "https://raw.githubusercontent.com/virge-io/shopvirge-backend/31cc9cd99c9a3dc0b7cfa6a1edafc80fc9bf12d1/tests/unit_tests/mcp/test_mcp.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:43:10Z"
+}

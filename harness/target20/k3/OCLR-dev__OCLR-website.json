@@ -1,0 +1,84 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"tests/integration/liru-chat.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [
+"tests/unit/liru-chat-history.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AOCLR-dev%2FOCLR-website+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/integration/liru-chat.test.ts",
+"url": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/tests/integration/liru-chat.test.ts"
+},
+{
+"term": "\"from \\\"ai\\\"\"",
+"path": "tests/unit/liru-chat-history.test.ts",
+"url": "https://raw.githubusercontent.com/OCLR-dev/OCLR-website/c4e9b4037fd7f14a6b5a53b9bb81c8f1add4cd2f/tests/unit/liru-chat-history.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:17:49Z"
+}

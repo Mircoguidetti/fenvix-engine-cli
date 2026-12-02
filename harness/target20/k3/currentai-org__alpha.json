@@ -1,0 +1,786 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 312,
+"n_paths": 312,
+"test_paths": [
+"web/src/lib/chat/server/endpoints/openai/providerPin.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/fitHistory.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/flattenForApertus.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/apertusStrictLane.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/servedModelPeek.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/gatewayDeployments.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/endpointOai.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/toolLoopDeadline.spec.ts",
+"web/src/lib/chat/server/openaiClient.spec.ts",
+"web/src/lib/chat/server/openaiWire.live.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/calculateTool.spec.ts",
+"web/src/routes/chat/api/transcribe/openaiApi.spec.ts",
+"web/src/lib/chat/server/rag/env.spec.ts",
+"web/src/lib/chat/server/mcp/router.spec.ts",
+"web/src/lib/chat/server/chatRequest.spec.ts",
+"web/src/routes/folkways-adapter/flag.spec.ts",
+"web/src/lib/chat/server/env/validate.spec.ts",
+"web/src/lib/chat/server/rag/evidence.spec.ts",
+"web/src/lib/chat/server/env/manifest.spec.ts",
+"web/src/lib/chat/server/replayBypass.spec.ts",
+"web/src/lib/chat/server/sourceGuard.spec.ts",
+"web/src/lib/chat/server/modelProfiles.spec.ts",
+"web/src/lib/chat/server/upstreamFetch.spec.ts",
+"web/src/lib/chat/server/dictationMode.spec.ts",
+"web/src/lib/chat/server/mistralVersions.spec.ts",
+"web/src/lib/chat/server/models.lateGates.spec.ts",
+"web/src/lib/chat/server/config.roleModels.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/thinkFilter.spec.ts",
+"web/src/lib/chat/server/citationLabelGuard.spec.ts",
+"web/src/lib/chat/server/env/operatorModels.spec.ts",
+"web/src/lib/chat/server/sideCallRoles.live.spec.ts",
+"web/src/lib/chat/server/search/replayWiring.spec.ts",
+"web/src/routes/folkways-adapter/routes.gate.spec.ts",
+"web/src/lib/chat/server/models.registryKeys.spec.ts",
+"web/src/lib/chat/server/rag/entityScopeGuard.spec.ts",
+"web/src/lib/chat/server/modelUnderTestEndpoint.spec.ts",
+"web/src/lib/chat/server/modelsCatalog.spec.ts",
+"web/src/lib/chat/server/textGeneration/chatTooLong.spec.ts",
+"web/src/lib/chat/server/textGeneration/failureCause.spec.ts",
+"web/src/routes/chat/api/v2/debug/config/debug-config.spec.ts",
+"web/src/lib/chat/server/loop/kitTools.spec.ts",
+"web/src/lib/chat/server/rag/entityScopeGuard.selfHost.spec.ts",
+"web/src/lib/chat/server/rag/syftRouter.spec.ts",
+"web/src/lib/chat/server/textGeneration/reasoningBudget.spec.ts",
+"web/src/lib/chat/server/search/searchDecision.localLane.spec.ts",
+"web/src/routes/chat/admin/tuning/mini-eval/miniEvalModel.spec.ts",
+"web/e2e/owui-migrate.spec.ts",
+"web/src/lib/chat/server/models.publish.spec.ts",
+"web/src/lib/chat/server/endpoints/openai/openAIChatToTextGenerationStream.spec.ts",
+"web/src/lib/chat/server/localEndpointFetch.spec.ts",
+"web/src/lib/chat/server/localModels.spec.ts",
+"web/src/lib/chat/server/rag/embed.live.spec.ts",
+"web/e2e/scenarios/answer-language-named.spec.ts",
+"web/e2e/scenarios/google-drive-connect.spec.ts",
+"web/src/lib/chat/server/clefClassify.spec.ts",
+"web/src/lib/chat/server/textGeneration/nativeProvenance.turn.spec.ts",
+"web/src/routes/folkways-adapter/observeTrace.spec.ts",
+"web/src/lib/chat/server/mcp/sandboxServer.spec.ts",
+"web/src/lib/chat/server/turnBurnRate.spec.ts",
+"web/src/lib/chat/server/harnessProfiles.spec.ts",
+"web/src/lib/chat/server/mcp/index.spec.ts",
+"web/src/lib/chat/server/search/openSearch.spec.ts",
+"web/src/lib/chat/server/mcp/readAloudSpeech.baseUrl.spec.ts",
+"web/src/routes/chat/api/search/classify/classify.spec.ts",
+"web/src/lib/chat/server/search/rerankTei.live.spec.ts",
+"web/src/lib/chat/server/textGeneration/replyLanguageGate.spec.ts",
+"web/src/routes/folkways-adapter/mistral.route.spec.ts",
+"web/src/lib/chat/server/generateFromDefaultEndpoint.spec.ts",
+"web/src/lib/chat/server/textGeneration/honestyStream.spec.ts",
+"web/src/lib/chat/server/textGeneration/persona.spec.ts",
+"web/src/lib/chat/server/textGeneration/turnRequest.characterization.spec.ts",
+"web/src/routes/chat/api/second-opinion/replay.spec.ts",
+"web/src/lib/chat/server/mcp/schema.spec.ts",
+"agent-service/api/test_kilo_self_approval.py",
+"web/src/lib/chat/server/api/__tests__/modelPublicFields.spec.ts",
+"web/src/lib/chat/server/env/openWebUiAliases.spec.ts",
+"web/src/lib/chat/server/search/searchDecision.spec.ts",
+"web/src/routes/chat/admin/tuning/try/tryModel.spec.ts",
+"web/e2e/scenarios/document-attachments-self-host.spec.ts",
+"web/src/lib/chat/server/textGeneration/upstreamBusy.spec.ts",
+"web/src/lib/chat/server/search/searchDecision.billTo.spec.ts",
+"web/src/lib/chat/server/search/rerank.spec.ts",
+"web/e2e/scenarios/mcp-confirm-binds-arguments.spec.ts",
+"web/src/lib/chat/server/textGeneration/backupLaneModelList.spec.ts",
+"web/src/lib/chat/provenanceLine.spec.ts",
+"web/src/lib/chat/server/models.boot.spec.ts",
+"web/src/lib/chat/server/warm.spec.ts",
+"web/src/lib/chat/server/models.sideCall.spec.ts",
+"web/src/lib/chat/servingProvenance.spec.ts",
+"web/src/lib/chat/server/flagsSelfHost.spec.ts",
+"web/src/lib/chat/server/textGeneration/largeThreeProvenance.spec.ts",
+"web/src/lib/chat/server/exportFormat.spec.ts",
+"web/src/lib/chat/server/textGeneration/generate.spec.ts",
+"web/src/lib/chat/components/stack/reveal.spec.ts",
+"web/src/lib/chat/server/chat/streamUpdate.spec.ts",
+"web/src/lib/chat/server/endpoints/failover.spec.ts",
+"web/src/lib/chat/server/search/runSearch.spec.ts",
+"web/src/lib/chat/server/mcp/readAloudLanguage.spec.ts",
+"web/src/lib/chat/server/textGeneration/nativeTools.spec.ts",
+"web/src/lib/chat/server/taskModelClient.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 21,
+"n_paths": 21,
+"test_paths": [
+"web/scripts/lib/prReview.spec.ts",
+"web/src/lib/chat/server/rag/entityScopeGuard.failure.spec.ts",
+"web/e2e/scenarios/persona-chaos-monkey.spec.ts",
+"web/src/lib/chat/server/search/openSearch.spec.ts",
+"web/src/lib/chat/server/rag/entityScopeGuard.spec.ts",
+"web/e2e/__tests__/personaDriver.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Acurrentai-org%2Falpha+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/providerPin.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/providerPin.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/fitHistory.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/fitHistory.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/flattenForApertus.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/flattenForApertus.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/apertusStrictLane.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/apertusStrictLane.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/servedModelPeek.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/servedModelPeek.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/gatewayDeployments.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/gatewayDeployments.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/endpointOai.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/endpointOai.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/toolLoopDeadline.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/toolLoopDeadline.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/openaiClient.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/openaiClient.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/openaiWire.live.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/openaiWire.live.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/calculateTool.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/calculateTool.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/api/transcribe/openaiApi.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/api/transcribe/openaiApi.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/env.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/env.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/router.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/router.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/chatRequest.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/chatRequest.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/folkways-adapter/flag.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/folkways-adapter/flag.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/env/validate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/env/validate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/evidence.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/evidence.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/env/manifest.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/env/manifest.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/replayBypass.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/replayBypass.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/sourceGuard.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/sourceGuard.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/modelProfiles.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/modelProfiles.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/upstreamFetch.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/upstreamFetch.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/dictationMode.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/dictationMode.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mistralVersions.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mistralVersions.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/models.lateGates.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/models.lateGates.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/config.roleModels.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/config.roleModels.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/thinkFilter.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/thinkFilter.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/citationLabelGuard.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/citationLabelGuard.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/env/operatorModels.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/env/operatorModels.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/sideCallRoles.live.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/sideCallRoles.live.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/replayWiring.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/replayWiring.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/folkways-adapter/routes.gate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/folkways-adapter/routes.gate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/models.registryKeys.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/models.registryKeys.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/entityScopeGuard.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/entityScopeGuard.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/modelUnderTestEndpoint.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/modelUnderTestEndpoint.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/modelsCatalog.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/modelsCatalog.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/chatTooLong.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/chatTooLong.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/failureCause.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/failureCause.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/api/v2/debug/config/debug-config.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/api/v2/debug/config/debug-config.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/loop/kitTools.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/loop/kitTools.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/entityScopeGuard.selfHost.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/entityScopeGuard.selfHost.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/syftRouter.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/syftRouter.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/reasoningBudget.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/reasoningBudget.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/searchDecision.localLane.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/searchDecision.localLane.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/admin/tuning/mini-eval/miniEvalModel.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/admin/tuning/mini-eval/miniEvalModel.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/e2e/owui-migrate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/owui-migrate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/models.publish.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/models.publish.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/openai/openAIChatToTextGenerationStream.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/openai/openAIChatToTextGenerationStream.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/localEndpointFetch.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/localEndpointFetch.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/localModels.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/localModels.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/rag/embed.live.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/embed.live.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/e2e/scenarios/answer-language-named.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/scenarios/answer-language-named.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/e2e/scenarios/google-drive-connect.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/scenarios/google-drive-connect.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/clefClassify.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/clefClassify.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/nativeProvenance.turn.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/nativeProvenance.turn.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/folkways-adapter/observeTrace.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/folkways-adapter/observeTrace.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/sandboxServer.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/sandboxServer.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/turnBurnRate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/turnBurnRate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/harnessProfiles.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/harnessProfiles.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/index.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/index.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/openSearch.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/openSearch.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/readAloudSpeech.baseUrl.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/readAloudSpeech.baseUrl.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/api/search/classify/classify.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/api/search/classify/classify.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/rerankTei.live.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/rerankTei.live.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/replyLanguageGate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/replyLanguageGate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/folkways-adapter/mistral.route.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/folkways-adapter/mistral.route.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/generateFromDefaultEndpoint.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/generateFromDefaultEndpoint.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/honestyStream.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/honestyStream.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/persona.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/persona.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/turnRequest.characterization.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/turnRequest.characterization.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/api/second-opinion/replay.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/api/second-opinion/replay.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/schema.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/schema.spec.ts"
+},
+{
+"term": "openai",
+"path": "agent-service/api/test_kilo_self_approval.py",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/agent-service/api/test_kilo_self_approval.py"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/api/__tests__/modelPublicFields.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/api/__tests__/modelPublicFields.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/env/openWebUiAliases.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/env/openWebUiAliases.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/searchDecision.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/searchDecision.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/routes/chat/admin/tuning/try/tryModel.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/routes/chat/admin/tuning/try/tryModel.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/e2e/scenarios/document-attachments-self-host.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/scenarios/document-attachments-self-host.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/upstreamBusy.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/upstreamBusy.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/searchDecision.billTo.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/searchDecision.billTo.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/rerank.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/rerank.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/e2e/scenarios/mcp-confirm-binds-arguments.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/scenarios/mcp-confirm-binds-arguments.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/backupLaneModelList.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/backupLaneModelList.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/provenanceLine.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/provenanceLine.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/models.boot.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/models.boot.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/warm.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/warm.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/models.sideCall.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/models.sideCall.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/servingProvenance.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/servingProvenance.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/flagsSelfHost.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/flagsSelfHost.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/largeThreeProvenance.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/largeThreeProvenance.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/exportFormat.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/exportFormat.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/generate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/generate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/components/stack/reveal.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/components/stack/reveal.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/chat/streamUpdate.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/chat/streamUpdate.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/endpoints/failover.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/endpoints/failover.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/search/runSearch.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/runSearch.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/readAloudLanguage.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/readAloudLanguage.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/nativeTools.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/nativeTools.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/taskModelClient.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/taskModelClient.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/serverTools.pins.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/serverTools.pins.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/serversKit.confirmWait.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/serversKit.confirmWait.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/mcp/serversKit.turnBudget.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/mcp/serversKit.turnBudget.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/textGeneration/mathRouting.planRequest.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/textGeneration/mathRouting.planRequest.spec.ts"
+},
+{
+"term": "openai",
+"path": "agent-service/api/test_openwebui_env.py",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/agent-service/api/test_openwebui_env.py"
+},
+{
+"term": "openai",
+"path": "web/e2e/__tests__/personaDriver.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/__tests__/personaDriver.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/conformance/fakeModel.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/conformance/fakeModel.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/conformance/loopAdapter.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/conformance/loopAdapter.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/inferenceConfig.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/inferenceConfig.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/inferenceTopology.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/inferenceTopology.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/api/__tests__/localInferenceEndpoints.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/api/__tests__/localInferenceEndpoints.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/conformance/requestPath.conformance.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/conformance/requestPath.conformance.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/__tests__/autoSkipsDownModel.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/__tests__/autoSkipsDownModel.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/loop/piStreamFn.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/loop/piStreamFn.spec.ts"
+},
+{
+"term": "openai",
+"path": "web/src/lib/chat/server/detectors/shieldstral.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/detectors/shieldstral.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/scripts/lib/prReview.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/scripts/lib/prReview.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/chat/server/rag/entityScopeGuard.failure.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/entityScopeGuard.failure.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/e2e/scenarios/persona-chaos-monkey.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/scenarios/persona-chaos-monkey.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/chat/server/search/openSearch.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/search/openSearch.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/src/lib/chat/server/rag/entityScopeGuard.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/src/lib/chat/server/rag/entityScopeGuard.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "web/e2e/__tests__/personaDriver.spec.ts",
+"url": "https://raw.githubusercontent.com/currentai-org/alpha/f04e03f0c44479428d479b55defa5ee4344578d4/web/e2e/__tests__/personaDriver.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:07:12Z"
+}

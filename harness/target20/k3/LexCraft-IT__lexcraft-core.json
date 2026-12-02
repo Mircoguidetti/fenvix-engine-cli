@@ -1,0 +1,96 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 6,
+"n_paths": 6,
+"test_paths": [
+"services/merlt/tests/unit/test_default_models_zero_retention.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 26,
+"n_paths": 26,
+"test_paths": [
+"services/merlt/tests/unit/test_default_models_zero_retention.py",
+"services/merlt/tests/unit/test_llm_no_data_collection.py",
+"apps/server/tests/integration/merlt/merltKeyRefused.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ALexCraft-IT%2Flexcraft-core+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "services/merlt/tests/unit/test_default_models_zero_retention.py",
+"url": "https://raw.githubusercontent.com/LexCraft-IT/lexcraft-core/103ca863f365abac807d6cb8ba4be313a5f04ebf/services/merlt/tests/unit/test_default_models_zero_retention.py"
+},
+{
+"term": "anthropic",
+"path": "services/merlt/tests/unit/test_default_models_zero_retention.py",
+"url": "https://raw.githubusercontent.com/LexCraft-IT/lexcraft-core/103ca863f365abac807d6cb8ba4be313a5f04ebf/services/merlt/tests/unit/test_default_models_zero_retention.py"
+},
+{
+"term": "anthropic",
+"path": "services/merlt/tests/unit/test_llm_no_data_collection.py",
+"url": "https://raw.githubusercontent.com/LexCraft-IT/lexcraft-core/103ca863f365abac807d6cb8ba4be313a5f04ebf/services/merlt/tests/unit/test_llm_no_data_collection.py"
+},
+{
+"term": "anthropic",
+"path": "apps/server/tests/integration/merlt/merltKeyRefused.test.ts",
+"url": "https://raw.githubusercontent.com/LexCraft-IT/lexcraft-core/103ca863f365abac807d6cb8ba4be313a5f04ebf/apps/server/tests/integration/merlt/merltKeyRefused.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T01:53:46Z"
+}

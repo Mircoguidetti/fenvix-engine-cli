@@ -1,0 +1,536 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 111,
+"n_paths": 111,
+"test_paths": [
+"packages/syn-shared/tests/test_openai_published_rates.py",
+"scripts/tests/test_op_env_export.py",
+"packages/syn-shared/tests/test_codex_auth_file.py",
+"packages/syn-shared/tests/test_codex_auth_status.py",
+"packages/syn-shared/tests/test_codex_credentials.py",
+"apps/syn-api/tests/test_1971_codex_api_key_health.py",
+"packages/syn-shared/tests/test_cache_write_1h_pricing.py",
+"packages/syn-ui/skyline-core/src/patterns/harness.test.ts",
+"packages/syn-shared/tests/test_codex_auth_normalisation.py",
+"packages/syn-shared/tests/test_log_credential_redaction.py",
+"ci/fitness/infrastructure/test_codex_credential_forwarding.py",
+"packages/syn-shared/tests/test_current_generation_rates.py",
+"packages/syn-shared/src/syn_shared/pricing/test_pricing_codex.py",
+"packages/syn-adapters/tests/test_session_store_adapter.py",
+"packages/syn-shared/tests/test_model_alias_coverage.py",
+"apps/syn-api/tests/test_wiring_command_builder.py",
+"apps/syn-api/tests/test_unpriced_cost_surfacing.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_codex_auth.py",
+"ci/fitness/code_quality/test_harness_format_boundary.py",
+"packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py",
+"packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py",
+"packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_calculator.py",
+"packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_model_resolution.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py",
+"packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/list_sessions/test_list_sessions.py",
+"packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_query_service.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execution_cost/test_phase_cost_reconciles.py",
+"packages/syn-adapters/tests/fixtures/live_store_metadata.json",
+"packages/syn-domain/tests/fixtures/delegation/codex_rollout_usage.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 197,
+"n_paths": 197,
+"test_paths": [
+"packages/syn-adapters/src/syn_adapters/feedback_screening/test_anthropic_screener.py",
+"apps/syn-api/tests/test_api_config.py",
+"packages/syn-tokens/tests/test_models.py",
+"packages/syn-tokens/tests/test_vending.py",
+"packages/syn-shared/tests/test_settings.py",
+"packages/syn-shared/tests/test_retired_claude_models.py",
+"packages/syn-shared/tests/test_cache_write_1h_pricing.py",
+"ci/fitness/infrastructure/test_proxy_hostname_agreement.py",
+"apps/syn-api/tests/test_1948_a_claude_run_needs_a_credential.py",
+"scripts/e2e_agent_in_container_test.py",
+"packages/syn-domain/tests/integration/test_session_tracking_roundtrip.py",
+"scripts/tests/test_eval_suite.py",
+"infra/scripts/tests/test_env_manager.py",
+"docker/token-injector/tests/test_token_injector.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/tokens/test_token_adapters.py",
+"apps/syn-api/tests/test_tool_vocabulary_matches_the_cli.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_workspace_service.py",
+"apps/syn-api/tests/test_api_conversations.py",
+"packages/syn-shared/tests/test_log_credential_redaction.py",
+"packages/syn-shared/tests/test_workspace_settings.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_env_redaction_policy.py",
+"packages/syn-shared/tests/test_current_generation_rates.py",
+"scripts/tests/test_1769_rehearse_upgrade_refuses_unsafe.py",
+"ci/fitness/code_quality/test_harness_format_boundary.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/memory/test_memory_adapter.py",
+"packages/syn-domain/tests/contexts/workflows/execute_workflow/test_container_execution.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_workspace_aggregate.py",
+"packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_event_stream_processor.py",
+"packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_secrets.py",
+"packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py",
+"apps/syn-api/tests/integration/test_1310_v6_an_api_restart_leaves_a_running_execution_alone.py",
+"packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/token_metrics/test_token_metrics.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_handlers.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_busy_upstream.py",
+"scripts/tests/test_feedback_screening_bench.py",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1914_no_credentials_leaks_nothing.py",
+"apps/syn-cli-node/tests/packages/skill-ref.test.ts",
+"apps/syn-cli-node/tests/packages/skill-preflight.test.ts",
+"apps/syn-dashboard-ui/src/utils/__tests__/skillRefs.test.ts",
+"apps/syn-cli-node/tests/packages/resolver-definition.test.ts",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_1344_raw_stream_activity_stops_a_retry.py",
+"apps/syn-cli-node/tests/commands/skill.test.ts",
+"apps/syn-cli-node/tests/commands/workflow/install-upload.test.ts",
+"apps/syn-cli-node/tests/packages/starter-plugin-example.test.ts",
+"packages/syn-ui/skyline-core/src/patterns/patterns.test.ts",
+"packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_skill_ref.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Asyntropic137%2Fsyntropic137+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_openai_published_rates.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_openai_published_rates.py"
+},
+{
+"term": "openai",
+"path": "scripts/tests/test_op_env_export.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/scripts/tests/test_op_env_export.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_codex_auth_file.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_codex_auth_file.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_codex_auth_status.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_codex_auth_status.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_codex_credentials.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_codex_credentials.py"
+},
+{
+"term": "openai",
+"path": "apps/syn-api/tests/test_1971_codex_api_key_health.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_1971_codex_api_key_health.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_cache_write_1h_pricing.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_cache_write_1h_pricing.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-ui/skyline-core/src/patterns/harness.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-ui/skyline-core/src/patterns/harness.test.ts"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_codex_auth_normalisation.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_codex_auth_normalisation.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_log_credential_redaction.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_log_credential_redaction.py"
+},
+{
+"term": "openai",
+"path": "ci/fitness/infrastructure/test_codex_credential_forwarding.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/ci/fitness/infrastructure/test_codex_credential_forwarding.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_current_generation_rates.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_current_generation_rates.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/src/syn_shared/pricing/test_pricing_codex.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/src/syn_shared/pricing/test_pricing_codex.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-adapters/tests/test_session_store_adapter.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/test_session_store_adapter.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-shared/tests/test_model_alias_coverage.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_model_alias_coverage.py"
+},
+{
+"term": "openai",
+"path": "apps/syn-api/tests/test_wiring_command_builder.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_wiring_command_builder.py"
+},
+{
+"term": "openai",
+"path": "apps/syn-api/tests/test_unpriced_cost_surfacing.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_unpriced_cost_surfacing.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_codex_auth.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_codex_auth.py"
+},
+{
+"term": "openai",
+"path": "ci/fitness/code_quality/test_harness_format_boundary.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/ci/fitness/code_quality/test_harness_format_boundary.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_calculator.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_calculator.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_model_resolution.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_cost_model_resolution.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/list_sessions/test_list_sessions.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/list_sessions/test_list_sessions.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_query_service.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/session_cost/test_query_service.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execution_cost/test_phase_cost_reconciles.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execution_cost/test_phase_cost_reconciles.py"
+},
+{
+"term": "openai",
+"path": "packages/syn-adapters/tests/fixtures/live_store_metadata.json",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/fixtures/live_store_metadata.json"
+},
+{
+"term": "openai",
+"path": "packages/syn-domain/tests/fixtures/delegation/codex_rollout_usage.json",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/tests/fixtures/delegation/codex_rollout_usage.json"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/feedback_screening/test_anthropic_screener.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/feedback_screening/test_anthropic_screener.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-api/tests/test_api_config.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_api_config.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-tokens/tests/test_models.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-tokens/tests/test_models.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-tokens/tests/test_vending.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-tokens/tests/test_vending.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_settings.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_settings.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_retired_claude_models.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_retired_claude_models.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_cache_write_1h_pricing.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_cache_write_1h_pricing.py"
+},
+{
+"term": "anthropic",
+"path": "ci/fitness/infrastructure/test_proxy_hostname_agreement.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/ci/fitness/infrastructure/test_proxy_hostname_agreement.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-api/tests/test_1948_a_claude_run_needs_a_credential.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_1948_a_claude_run_needs_a_credential.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/e2e_agent_in_container_test.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/scripts/e2e_agent_in_container_test.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/tests/integration/test_session_tracking_roundtrip.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/tests/integration/test_session_tracking_roundtrip.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/tests/test_eval_suite.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/scripts/tests/test_eval_suite.py"
+},
+{
+"term": "anthropic",
+"path": "infra/scripts/tests/test_env_manager.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/infra/scripts/tests/test_env_manager.py"
+},
+{
+"term": "anthropic",
+"path": "docker/token-injector/tests/test_token_injector.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/docker/token-injector/tests/test_token_injector.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/tokens/test_token_adapters.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/tokens/test_token_adapters.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-api/tests/test_tool_vocabulary_matches_the_cli.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_tool_vocabulary_matches_the_cli.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_workspace_service.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_workspace_service.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-api/tests/test_api_conversations.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/test_api_conversations.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_log_credential_redaction.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_log_credential_redaction.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_workspace_settings.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_workspace_settings.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_env_redaction_policy.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_env_redaction_policy.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-shared/tests/test_current_generation_rates.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-shared/tests/test_current_generation_rates.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/tests/test_1769_rehearse_upgrade_refuses_unsafe.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/scripts/tests/test_1769_rehearse_upgrade_refuses_unsafe.py"
+},
+{
+"term": "anthropic",
+"path": "ci/fitness/code_quality/test_harness_format_boundary.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/ci/fitness/code_quality/test_harness_format_boundary.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/memory/test_memory_adapter.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/memory/test_memory_adapter.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/tests/contexts/workflows/execute_workflow/test_container_execution.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/tests/contexts/workflows/execute_workflow/test_container_execution.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_workspace_aggregate.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_workspace_aggregate.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/workspace_backends/agentic/test_1927_scrubber_encodings_and_sinks.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_event_stream_processor.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_event_stream_processor.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_secrets.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/src/syn_adapters/workspace_backends/service/test_setup_phase_secrets.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-adapters/tests/workspace_backends/agentic/test_1927_canary_never_reaches_a_sink.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1971_codex_credentials_never_reach_the_agent_env.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-api/tests/integration/test_1310_v6_an_api_restart_leaves_a_running_execution_alone.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-api/tests/integration/test_1310_v6_an_api_restart_leaves_a_running_execution_alone.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/token_metrics/test_token_metrics.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/agent_sessions/slices/token_metrics/test_token_metrics.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_handlers.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_handlers.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_busy_upstream.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_busy_upstream.py"
+},
+{
+"term": "anthropic",
+"path": "scripts/tests/test_feedback_screening_bench.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/scripts/tests/test_feedback_screening_bench.py"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1914_no_credentials_leaks_nothing.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/handlers/test_1914_no_credentials_leaks_nothing.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/packages/skill-ref.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/packages/skill-ref.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/packages/skill-preflight.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/packages/skill-preflight.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-dashboard-ui/src/utils/__tests__/skillRefs.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-dashboard-ui/src/utils/__tests__/skillRefs.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/packages/resolver-definition.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/packages/resolver-definition.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_1344_raw_stream_activity_stops_a_retry.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/slices/execute_workflow/test_1344_raw_stream_activity_stops_a_retry.py"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/commands/skill.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/commands/skill.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/commands/workflow/install-upload.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/commands/workflow/install-upload.test.ts"
+},
+{
+"term": "anthropic",
+"path": "apps/syn-cli-node/tests/packages/starter-plugin-example.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/apps/syn-cli-node/tests/packages/starter-plugin-example.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-ui/skyline-core/src/patterns/patterns.test.ts",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-ui/skyline-core/src/patterns/patterns.test.ts"
+},
+{
+"term": "anthropic",
+"path": "packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_skill_ref.py",
+"url": "https://raw.githubusercontent.com/syntropic137/syntropic137/348b0ac08708ca0063d055e8563ec573d18ee6f9/packages/syn-domain/src/syn_domain/contexts/orchestration/_shared/test_skill_ref.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T02:01:34Z"
+}
