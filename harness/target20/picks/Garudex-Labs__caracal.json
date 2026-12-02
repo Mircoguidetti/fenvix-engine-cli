@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL migrations",
+   "postgres": "https://raw.githubusercontent.com/Garudex-Labs/caracal/57bceefdc44d78590eb641c23da699e2e0fb89d7/.github/workflows/test.yml#L399 services.postgres.image postgres:18@sha256:8ff36f3c66371cba71d20ceedccfc3de9669a68737607888c4ef0af93abe8e39",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Garudex-Labs/caracal/57bceefdc44d78590eb641c23da699e2e0fb89d7/.github/workflows/test.yml#L465 step: pnpm exec vitest run tests/typescript/integration"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run tests/typescript/integration",
+   "step_env": {
+    "CARACAL_TEST_DATABASE_URL": "postgres://caracal:caracal@localhost:5432/caracal"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "caracal",
+    "PGDATABASE": "caracal",
+    "PGPASSWORD": "caracal",
+    "MIGRATIONS_DIR": "${{ github.workspace }}/infra/postgres/migrations",
+    "CARACAL_TEST_DATABASE_URL": "postgres://caracal:caracal@localhost:5432/caracal"
+   },
+   "regex": "PostgreSQL\\ migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Garudex-Labs/caracal/57bceefdc44d78590eb641c23da699e2e0fb89d7/.github/workflows/test.yml#L465",
+  "https://raw.githubusercontent.com/Garudex-Labs/caracal/57bceefdc44d78590eb641c23da699e2e0fb89d7/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

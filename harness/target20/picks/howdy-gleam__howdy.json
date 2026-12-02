@@ -1,0 +1,56 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "auth \\(sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "auth",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/howdy-gleam/howdy/a62d7c10ecb41f6781c8c8198e822cf1b5f31447/.github/workflows/test.yml#L159 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/howdy-gleam/howdy/a62d7c10ecb41f6781c8c8198e822cf1b5f31447/.github/workflows/test.yml#L655 step: node --test test/pages_client_test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test test/pages_client_test.mjs",
+   "step_env": {},
+   "env": {
+    "HOWDY_AUTH_TEST_BACKEND": "${{ matrix.backend }}"
+   },
+   "regex": "auth \\(sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "backend": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/howdy-gleam/howdy/a62d7c10ecb41f6781c8c8198e822cf1b5f31447/.github/workflows/test.yml#L655",
+  "",
+  ""
+ ]
+}

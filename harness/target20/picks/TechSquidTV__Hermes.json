@@ -1,0 +1,57 @@
+{
+ "workflow_file": "postgresql.yml",
+ "workflow_path": ".github/workflows/postgresql.yml",
+ "test_workflow_file": ".github/workflows/postgresql.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgresql"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TechSquidTV/Hermes/db42e5c12756a61fa02c1c0f9ccf86c900bbab82/.github/workflows/postgresql.yml#L24 services.postgres.image postgres:17-alpine@sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TechSquidTV/Hermes/db42e5c12756a61fa02c1c0f9ccf86c900bbab82/.github/workflows/postgresql.yml#L48 step: uv run --locked pytest tests/test_db --no-cov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --locked pytest tests/test_db --no-cov",
+   "step_env": {
+    "HERMES_TEST_POSTGRES_URL": "postgresql+asyncpg://hermes:hermes-test@localhost:5432/hermes_test"
+   },
+   "env": {
+    "HERMES_TEST_POSTGRES_URL": "postgresql+asyncpg://hermes:hermes-test@localhost:5432/hermes_test",
+    "HERMES_TEST_DATABASE_URL": "postgresql+asyncpg://hermes:hermes-test@localhost:5432/hermes_test"
+   },
+   "regex": "postgresql",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/TechSquidTV/Hermes/db42e5c12756a61fa02c1c0f9ccf86c900bbab82/.github/workflows/postgresql.yml#L48",
+  "https://raw.githubusercontent.com/TechSquidTV/Hermes/db42e5c12756a61fa02c1c0f9ccf86c900bbab82/packages/hermes-api/pyproject.toml",
+  "config without -n"
+ ]
+}

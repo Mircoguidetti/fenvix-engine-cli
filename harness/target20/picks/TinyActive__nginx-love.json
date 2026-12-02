@@ -1,0 +1,85 @@
+{
+ "workflow_file": "api-test.yml",
+ "workflow_path": ".github/workflows/api-test.yml",
+ "test_workflow_file": ".github/workflows/api-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ API\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "beta_developer"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run API Tests",
+   "postgres": "https://raw.githubusercontent.com/TinyActive/nginx-love/207fb619191819d093c1aa9d966b796749c97a40/.github/workflows/api-test.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TinyActive/nginx-love/207fb619191819d093c1aa9d966b796749c97a40/.github/workflows/api-test.yml#L80 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/TinyActive/nginx-love/207fb619191819d093c1aa9d966b796749c97a40/apps/api/package.json#L14 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:coverage",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nginx_waf?schema=public",
+    "NODE_ENV": "test",
+    "JWT_ACCESS_SECRET": "test-access-secret-key-12345",
+    "JWT_REFRESH_SECRET": "test-refresh-secret-key-12345",
+    "JWT_ACCESS_EXPIRES_IN": "15m",
+    "JWT_REFRESH_EXPIRES_IN": "7d",
+    "SESSION_SECRET": "test-session-secret-12345",
+    "CORS_ORIGIN": "http://localhost:5173,http://localhost:3000",
+    "BCRYPT_ROUNDS": "4",
+    "TWO_FACTOR_APP_NAME": "Nginx WAF Admin Test",
+    "BACKUP_DIR": "./test-backups",
+    "SSL_DIR": "./test-ssl",
+    "PORT": "3001"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/nginx_waf?schema=public",
+    "NODE_ENV": "test",
+    "JWT_ACCESS_SECRET": "test-access-secret-key-12345",
+    "JWT_REFRESH_SECRET": "test-refresh-secret-key-12345",
+    "JWT_ACCESS_EXPIRES_IN": "15m",
+    "JWT_REFRESH_EXPIRES_IN": "7d",
+    "SESSION_SECRET": "test-session-secret-12345",
+    "CORS_ORIGIN": "http://localhost:5173,http://localhost:3000",
+    "BCRYPT_ROUNDS": "4",
+    "TWO_FACTOR_APP_NAME": "Nginx WAF Admin Test",
+    "BACKUP_DIR": "./test-backups",
+    "SSL_DIR": "./test-ssl",
+    "PORT": "3001"
+   },
+   "regex": "Run\\ API\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/TinyActive/nginx-love/207fb619191819d093c1aa9d966b796749c97a40/apps/api/package.json#L14",
+  "https://raw.githubusercontent.com/TinyActive/nginx-love/207fb619191819d093c1aa9d966b796749c97a40/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

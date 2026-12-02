@@ -1,0 +1,68 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Vitest\\ \\(shard\\ .+?/6\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-prairielearn-vitest",
+   "name": "Vitest (shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})",
+   "postgres": "https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/.github/workflows/test.yml#L119 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/.github/workflows/test.yml#L164 step: pnpm test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}",
+     "https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/package.json#L23 test: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}",
+   "step_env": {
+    "SHARDED_TESTS": "True"
+   },
+   "env": {
+    "CAN_LOGIN_TO_DOCKERHUB": "${{ secrets.DOCKERHUB_USERNAME != '' }}",
+    "PGHOST": "localhost",
+    "REDIS_HOST": "localhost",
+    "UV_LOCKED": "1",
+    "SHARDED_TESTS": "True"
+   },
+   "regex": "Vitest\\ \\(shard\\ .+?/6\\)",
+   "matrix": {
+    "shard_axes": [
+     "shardIndex"
+    ],
+    "first_entry": {
+     "shardTotal": 6
+    },
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shardIndex) https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/package.json#L23",
+  "",
+  ""
+ ]
+}

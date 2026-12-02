@@ -1,0 +1,57 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-unit"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/graasp/graasp-api/92f5d824e76635d274e20438bf794770766b146f/.github/workflows/test.yml#L25 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/graasp/graasp-api/92f5d824e76635d274e20438bf794770766b146f/.github/workflows/test.yml#L112 step: mise run vitest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "mise run vitest",
+   "step_env": {},
+   "env": {
+    "ADMIN_DIR": "tmp/admin"
+   },
+   "regex": "build\\-unit",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/graasp/graasp-api/92f5d824e76635d274e20438bf794770766b146f/.github/workflows/test.yml#L112",
+  "https://raw.githubusercontent.com/graasp/graasp-api/92f5d824e76635d274e20438bf794770766b146f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / test\\-teil \\(.+?\\)",
+  "checks / sollbestand\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-teil",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml#L120 services.postgres.image postgres:19",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml#L146 step: bun run test --shard=${{ matrix.teil }}/4",
+     "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/package.json#L22 test: bun --bun vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun run test --shard=${{ matrix.teil }}/4",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://haben:haben@localhost:5432/haben_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://haben:haben@localhost:5432/haben_test"
+   },
+   "regex": "checks / test\\-teil \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "teil"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "sollbestand-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml#L158 services.postgres.image postgres:19.0",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml#L176 step: bun --bun vitest run apps/web/src/server/db/trigger-inventory.pruefsumme.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "bun --bun vitest run apps/web/src/server/db/trigger-inventory.pruefsumme.test.ts",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://haben:haben@localhost:5432/haben_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://haben:haben@localhost:5432/haben_test"
+   },
+   "regex": "checks / sollbestand\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (teil) https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/package.json#L22",
+  "",
+  ""
+ ]
+}

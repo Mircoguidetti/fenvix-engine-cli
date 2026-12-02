@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verificar\\ Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Verificar Backend",
+   "postgres": "https://raw.githubusercontent.com/Squad-21-Residencia-em-Software-III/Residencia3/ded58d62bb98ea81d2e1b9eb6eebb112e8d8d7aa/.github/workflows/ci-cd.yml#L67 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Squad-21-Residencia-em-Software-III/Residencia3/ded58d62bb98ea81d2e1b9eb6eebb112e8d8d7aa/.github/workflows/ci-cd.yml#L52 step: node --test ../../scripts/audit-ci.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test ../../scripts/audit-ci.test.cjs",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "fsph_scrum166_teste",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "ci-test-only",
+    "POSTGRES_SSL": "false",
+    "SCRUM226_POSTGRES_TESTS": "1",
+    "EXPIRACAO_POSTGRES_TESTS": "1",
+    "NOTIFICACOES_POSTGRES_TESTS": "1",
+    "SCRUM208_POSTGRES_TESTS": "1",
+    "SCRUM233_POSTGRES_TESTS": "1",
+    "SCRUM229_POSTGRES_TESTS": "1",
+    "SCRUM230_POSTGRES_TESTS": "1",
+    "SCRUM237_POSTGRES_TESTS": "1",
+    "SCRUM231_POSTGRES_TESTS": "1",
+    "SCRUM235_POSTGRES_TESTS": "1",
+    "SCRUM234_POSTGRES_TESTS": "1",
+    "SCRUM241_POSTGRES_TESTS": "1",
+    "JWT_SECRET": "ci-test-only-secret-not-for-production",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}",
+    "POSTGRES_SVO_TEST_PORT": "5432",
+    "SCRUM166_POSTGRES_TESTS": "1",
+    "SCRUM196_BL31_POSTGRES_TESTS": "1",
+    "BL31_POSTGRES_TESTS": "1"
+   },
+   "regex": "Verificar\\ Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Squad-21-Residencia-em-Software-III/Residencia3/ded58d62bb98ea81d2e1b9eb6eebb112e8d8d7aa/.github/workflows/ci-cd.yml#L52",
+  "",
+  ""
+ ]
+}

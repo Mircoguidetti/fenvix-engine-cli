@@ -1,0 +1,18 @@
+{
+ "repo": "FindAny/ghfind",
+ "jobs": [
+  {
+   "job_id": "feed-e2e",
+   "name": "Complete local Feed E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/FindAny/ghfind/3883093f59ae63951966e70105224d5d40b4d651/.github/workflows/ci.yml",
+   "regex": "Complete\\ local\\ Feed\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

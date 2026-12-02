@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "run\\-pytest\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run-pytest-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/idea-idsia/ant-ai/ee8963c61044ad2dc53caaeaf6bb3d07bf8e7e9c/.github/workflows/ci.yml#L113 services.postgres.image postgres:18.1",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/idea-idsia/ant-ai/ee8963c61044ad2dc53caaeaf6bb3d07bf8e7e9c/.github/workflows/ci.yml#L137 step: uv run pytest -m \"postgres\" --cov=src --cov-report=term --junitxml=report-postgres.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m \"postgres\" --cov=src --cov-report=term --junitxml=report-postgres.xml",
+   "step_env": {
+    "POSTGRES_TEST_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/tasks"
+   },
+   "env": {
+    "POSTGRES_TEST_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/tasks"
+   },
+   "regex": "run\\-pytest\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/idea-idsia/ant-ai/ee8963c61044ad2dc53caaeaf6bb3d07bf8e7e9c/.github/workflows/ci.yml#L137",
+  "",
+  ""
+ ]
+}

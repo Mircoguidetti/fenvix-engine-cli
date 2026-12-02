@@ -1,0 +1,51 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lightning-bot/Lightning/288874de2ab097c05f93808b9a54b68c98fdccf2/.github/workflows/tests.yml#L13 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lightning-bot/Lightning/288874de2ab097c05f93808b9a54b68c98fdccf2/.github/workflows/tests.yml#L41 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "GHA_POSTGRES_HOST": "123"
+   },
+   "env": {
+    "GHA_POSTGRES_HOST": "123"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lightning-bot/Lightning/288874de2ab097c05f93808b9a54b68c98fdccf2/.github/workflows/tests.yml#L41",
+  "",
+  ""
+ ]
+}

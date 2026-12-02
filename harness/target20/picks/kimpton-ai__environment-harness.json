@@ -1,0 +1,54 @@
+{
+ "workflow_file": "coverage.yml",
+ "workflow_path": ".github/workflows/coverage.yml",
+ "test_workflow_file": ".github/workflows/coverage.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Publish\\ Python\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "upload",
+   "name": "Publish Python coverage",
+   "postgres": "https://raw.githubusercontent.com/kimpton-ai/environment-harness/dc63d134e2cae7625e90625884f9e139833c2047/.github/workflows/coverage.yml#L17 services.postgres.image postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kimpton-ai/environment-harness/dc63d134e2cae7625e90625884f9e139833c2047/.github/workflows/coverage.yml#L43 step: uv run --no-sync pytest --cov --cov-branch --cov-report=json --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest --cov --cov-branch --cov-report=json --cov-report=xml",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT_HARNESS_POSTGRES_URL": "postgresql://harness:synthetic-local-only@127.0.0.1:5432/harness"
+   },
+   "regex": "Publish\\ Python\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kimpton-ai/environment-harness/dc63d134e2cae7625e90625884f9e139833c2047/.github/workflows/coverage.yml#L43",
+  "https://raw.githubusercontent.com/kimpton-ai/environment-harness/dc63d134e2cae7625e90625884f9e139833c2047/pyproject.toml",
+  "config without -n"
+ ]
+}

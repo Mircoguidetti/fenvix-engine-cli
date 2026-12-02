@@ -1,0 +1,60 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bimdata/platform-back/01562ed0db84493ea288a8ff307c90e6329dab85/.github/workflows/main.yml#L23 services.postgres.image docker-registry.bimdata.io/dockerhub/library/postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bimdata/platform-back/01562ed0db84493ea288a8ff307c90e6329dab85/.github/workflows/main.yml#L60 step: poetry run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run pytest",
+   "step_env": {
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_NAME": "platform-back",
+    "TEST_DB_USER": "bimdata",
+    "TEST_DB_PASSWORD": "bimdata"
+   },
+   "env": {
+    "POETRY_HOME": "${{ github.workspace }}/.${{ env.PYTHON_VERSION }}-poetry",
+    "TEST_DB_HOST": "localhost",
+    "TEST_DB_PORT": "5432",
+    "TEST_DB_NAME": "platform-back",
+    "TEST_DB_USER": "bimdata",
+    "TEST_DB_PASSWORD": "bimdata"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bimdata/platform-back/01562ed0db84493ea288a8ff307c90e6329dab85/.github/workflows/main.yml#L60",
+  "https://raw.githubusercontent.com/bimdata/platform-back/01562ed0db84493ea288a8ff307c90e6329dab85/pytest.ini",
+  "config without -n"
+ ]
+}

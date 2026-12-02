@@ -1,0 +1,106 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck\\ \\&\\ build",
+  "Buzrr\\-AI\\ \\(lint,\\ types,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Lint, typecheck & build",
+   "postgres": "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/.github/workflows/ci.yml#L28 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/.github/workflows/ci.yml#L98 step: yarn workspace server test",
+     "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/apps/server/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn workspace server test",
+   "step_env": {
+    "REDIS_TEST_URL": "redis://localhost:6379"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://buzrr:buzrr@localhost:5432/buzrr",
+    "DIRECT_URL": "postgresql://buzrr:buzrr@localhost:5432/buzrr",
+    "REDIS_URL": "redis://localhost:6379",
+    "BETTER_AUTH_SECRET": "ci-build-secret-not-used-in-production",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "TRUSTED_ORIGINS": "http://localhost:3000,http://localhost:3001",
+    "GOOGLE_CLIENT_ID": "ci-dummy-client-id",
+    "GOOGLE_CLIENT_SECRET": "ci-dummy-client-secret",
+    "NEXT_PUBLIC_SOCKET_URL": "http://localhost:3001",
+    "NEXT_PUBLIC_API_URL": "http://localhost:3001",
+    "RATELIMIT": "OFF",
+    "NEXT_PUBLIC_AI_API_URL": "http://localhost:3002",
+    "REDIS_TEST_URL": "redis://localhost:6379"
+   },
+   "regex": "Lint,\\ typecheck\\ \\&\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "python-ai",
+   "name": "Buzrr-AI (lint, types, tests)",
+   "postgres": "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/.github/workflows/ci.yml#L28 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/.github/workflows/ci.yml#L266 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [
+    "GEMINI_API_KEY"
+   ],
+   "cmd": "python -m pytest -q",
+   "step_env": {},
+   "env": {
+    "AI_DATABASE_URL": "postgresql://buzrr:buzrr@localhost:5432/buzrr",
+    "AI_TEST_DATABASE_URL": "postgresql://buzrr:buzrr@localhost:5432/buzrr",
+    "REDIS_URL": "redis://localhost:6379",
+    "BETTER_AUTH_SECRET": "ci-build-secret-not-used-in-production",
+    "GEMINI_API_KEY": "ci-dummy-key",
+    "AI_WEB_ORIGIN": "http://localhost:3000",
+    "AI_BUZRR_API_URL": "http://localhost:3001",
+    "AI_TMP_DIR": "/tmp/buzrr-ai-ci"
+   },
+   "regex": "Buzrr\\-AI\\ \\(lint,\\ types,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/apps/server/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/buzrr/buzrr/a4ad8a2dfd18acd1977144f312eef28ac7aec11f/apps/server/vitest.config.ts#L8",
+  ""
+ ]
+}

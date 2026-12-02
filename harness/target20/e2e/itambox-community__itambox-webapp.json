@@ -1,0 +1,42 @@
+{
+ "repo": "itambox-community/itambox-webapp",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "detect-e2e-scope",
+   "name": "E2E / Detect scope",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/e2e.yml",
+   "regex": "E2E\\ /\\ Detect\\ scope( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-selected",
+   "name": "E2E / Selected or Full",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/e2e.yml",
+   "regex": "E2E\\ /\\ Selected\\ or\\ Full( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-gate",
+   "name": "E2E / Gate",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/e2e.yml",
+   "regex": "E2E\\ /\\ Gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

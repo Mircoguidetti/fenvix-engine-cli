@@ -1,0 +1,64 @@
+{
+ "workflow_file": "frontend tests.yml",
+ "workflow_path": ".github/workflows/frontend tests.yml",
+ "test_workflow_file": ".github/workflows/frontend tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Frontend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Frontend Tests",
+   "postgres": "https://raw.githubusercontent.com/ClimateWatch-Vizzuality/climate-watch/6d0ebde8b6348f651ac56ea7555da64d137d7483/.github/workflows/frontend%20tests.yml#L15 services.postgres.image postgres:13.3-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ClimateWatch-Vizzuality/climate-watch/6d0ebde8b6348f651ac56ea7555da64d137d7483/.github/workflows/frontend%20tests.yml#L69 step: yarn test",
+     "https://raw.githubusercontent.com/ClimateWatch-Vizzuality/climate-watch/6d0ebde8b6348f651ac56ea7555da64d137d7483/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test",
+   "step_env": {
+    "RAILS_ENV": "test",
+    "PGHOST": "localhost",
+    "PGUSER": "${{ env.POSTGRES_USER }}",
+    "PGPASSWORD": "${{ env.POSTGRES_PASSWORD }}",
+    "GFW_API": "https://staging-api.globalforestwatch.org",
+    "DEV_USER_ID": "DEV_USER_ID_PLACEHOLDER",
+    "DEV_USER_TOKEN": "DEV_USER_TOKEN_PLACEHOLDER"
+   },
+   "env": {
+    "RAILS_ENV": "test",
+    "PGHOST": "localhost",
+    "PGUSER": "${{ env.POSTGRES_USER }}",
+    "PGPASSWORD": "${{ env.POSTGRES_PASSWORD }}",
+    "GFW_API": "https://staging-api.globalforestwatch.org",
+    "DEV_USER_ID": "DEV_USER_ID_PLACEHOLDER",
+    "DEV_USER_TOKEN": "DEV_USER_TOKEN_PLACEHOLDER"
+   },
+   "regex": "Frontend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/ClimateWatch-Vizzuality/climate-watch/6d0ebde8b6348f651ac56ea7555da64d137d7483/package.json#L12",
+  "https://raw.githubusercontent.com/ClimateWatch-Vizzuality/climate-watch/6d0ebde8b6348f651ac56ea7555da64d137d7483/jest.config.js",
+  "config without a serial key"
+ ]
+}

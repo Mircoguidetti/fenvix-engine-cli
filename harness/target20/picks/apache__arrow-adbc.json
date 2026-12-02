@@ -1,0 +1,61 @@
+{
+ "workflow_file": "native-unix.yml",
+ "workflow_path": ".github/workflows/native-unix.yml",
+ "test_workflow_file": ".github/workflows/native-unix.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Documentation\\ 3\\.14\\ \\(Conda/ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-docs",
+   "name": "Documentation ${{ matrix.python }} (Conda/${{ matrix.os }})",
+   "postgres": "https://raw.githubusercontent.com/apache/arrow-adbc/81d7e0170468e9a16d28416b12846728b64aecce/.github/workflows/native-unix.yml#L251 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/apache/arrow-adbc/81d7e0170468e9a16d28416b12846728b64aecce/.github/workflows/native-unix.yml#L771 step: pytest -vvs docs/source/tests/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -vvs docs/source/tests/",
+   "step_env": {},
+   "env": {
+    "BUILD_ALL": "1",
+    "ADBC_USE_ASAN": "0",
+    "ADBC_USE_UBSAN": "0"
+   },
+   "regex": "Documentation\\ 3\\.14\\ \\(Conda/ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "python": "3.14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/apache/arrow-adbc/81d7e0170468e9a16d28416b12846728b64aecce/.github/workflows/native-unix.yml#L771",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci-test.yml",
+ "workflow_path": ".github/workflows/ci-test.yml",
+ "test_workflow_file": ".github/workflows/ci-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "authorization\\-dialects \\(22\\.17\\.1, postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "authorization-dialects",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lotivo/sequelize-guard/9a2e58773ca5bf135fc75948a1bd045e4ca145a7/.github/workflows/ci-test.yml#L93 services.postgres.image ${{ matrix.dialect == 'postgres' && 'postgres:17' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lotivo/sequelize-guard/9a2e58773ca5bf135fc75948a1bd045e4ca145a7/.github/workflows/ci-test.yml#L125 step: ./node_modules/.bin/vitest run --config packages/sequelize-guard/vitest.dialects.config.mts authorization-dialects.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "./node_modules/.bin/vitest run --config packages/sequelize-guard/vitest.dialects.config.mts authorization-dialects.integration.ts",
+   "step_env": {
+    "SEQUELIZE_GUARD_TEST_DATABASE_URL": "${{ matrix.dialect == 'postgres'\n    && format('postgresql://postgres:guard-test@127.0.0.1:{0}/guard_test', job.services.postgres.ports['5432'])\n    || format('mysql://root:guard-test@127.0.0.1:{0}/guard_test', job.services.mysql.ports['3306']) }}"
+   },
+   "env": {
+    "SEQUELIZE_GUARD_TEST_DATABASE_URL": "${{ matrix.dialect == 'postgres'\n    && format('postgresql://postgres:guard-test@127.0.0.1:{0}/guard_test', job.services.postgres.ports['5432'])\n    || format('mysql://root:guard-test@127.0.0.1:{0}/guard_test', job.services.mysql.ports['3306']) }}"
+   },
+   "regex": "authorization\\-dialects \\(22\\.17\\.1, postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "22.17.1",
+     "dialect": "postgres"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lotivo/sequelize-guard/9a2e58773ca5bf135fc75948a1bd045e4ca145a7/.github/workflows/ci-test.yml#L125",
+  "https://raw.githubusercontent.com/lotivo/sequelize-guard/9a2e58773ca5bf135fc75948a1bd045e4ca145a7/packages/sequelize-guard/vitest.dialects.config.mts",
+  "config without a serial key"
+ ]
+}

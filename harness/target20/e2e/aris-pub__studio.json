@@ -1,0 +1,42 @@
+{
+ "repo": "aris-pub/studio",
+ "jobs": [
+  {
+   "job_id": "e2e-site",
+   "name": "e2e-site",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml",
+   "regex": "e2e\\-site( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e-frontend",
+   "name": "e2e-frontend",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml",
+   "regex": "e2e\\-frontend( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "e2e-collab",
+   "name": "e2e-collab",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml",
+   "regex": "e2e\\-collab( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

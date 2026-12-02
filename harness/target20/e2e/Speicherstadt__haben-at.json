@@ -1,0 +1,30 @@
+{
+ "repo": "Speicherstadt/haben-at",
+ "jobs": [
+  {
+   "job_id": "e2e-teil",
+   "name": "e2e-teil",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml",
+   "regex": "checks / e2e\\-teil( \\(.*\\))?",
+   "matrix_jobs": 8
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/.github/workflows/ci.yml",
+   "regex": "checks / e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

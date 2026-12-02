@@ -1,0 +1,56 @@
+{
+ "workflow_file": "sdk-go-mongodb-v2-release.yml",
+ "workflow_path": ".github/workflows/sdk-go-mongodb-v2-release.yml",
+ "test_workflow_file": ".github/workflows/analysis-go.yml",
+ "caller_job": "gates",
+ "test_job_names": [
+  "gates / Test\\ \\&\\ Lint"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test & Lint",
+   "postgres": "https://raw.githubusercontent.com/ops-ai/Toggly.FeatureManagement/2dd288b5b0dbf13d0efeabca9240bd9337ad6252/.github/workflows/analysis-go.yml#L36 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ops-ai/Toggly.FeatureManagement/2dd288b5b0dbf13d0efeabca9240bd9337ad6252/.github/workflows/analysis-go.yml#L81 step: node --test .github/workflows/analysis-go.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test .github/workflows/analysis-go.test.mjs",
+   "step_env": {},
+   "env": {
+    "POSTGRES_TEST_URL": "postgres://toggly:${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/toggly_test?sslmode=disable",
+    "MONGO_TEST_URI": "mongodb://127.0.0.1:27017",
+    "REDIS_TEST_ADDR": "127.0.0.1:6379"
+   },
+   "regex": "gates / Test\\ \\&\\ Lint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "sdk-go-release.yml",
+   ".github/workflows/analysis-go.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ops-ai/Toggly.FeatureManagement/2dd288b5b0dbf13d0efeabca9240bd9337ad6252/.github/workflows/analysis-go.yml#L81",
+  "",
+  ""
+ ]
+}

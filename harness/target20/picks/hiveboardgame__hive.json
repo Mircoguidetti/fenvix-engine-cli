@@ -1,0 +1,63 @@
+{
+ "workflow_file": "e2e.yml",
+ "workflow_path": ".github/workflows/e2e.yml",
+ "test_workflow_file": ".github/workflows/e2e.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Browser\\ suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "browser_tests",
+   "name": "Browser suite",
+   "postgres": "https://raw.githubusercontent.com/hiveboardgame/hive/b1ccefade8aec3742190937dd84de508af054bdc/.github/workflows/e2e.yml#L103 step: systemctl start postgresql",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hiveboardgame/hive/b1ccefade8aec3742190937dd84de508af054bdc/.github/workflows/e2e.yml#L153 step: npm run test:runner",
+     "https://raw.githubusercontent.com/hiveboardgame/hive/b1ccefade8aec3742190937dd84de508af054bdc/apis/end2end/package.json#L10 test:runner: node --test run.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:runner",
+   "step_env": {},
+   "env": {
+    "CARGO_LEPTOS_VERSION": "0.3.7",
+    "CARGO_TARGET_DIR": "${{ github.workspace }}/.cargo/target",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "PLAYWRIGHT_SITE_ROOT": "target/e2e-site",
+    "TEST_DATABASE_URL": "postgres://hive-e2e:hive-e2e@127.0.0.1/hive-e2e-test-control",
+    "PLAYWRIGHT_FULL_MATRIX": "${{ inputs.full_matrix && '1' || '0' }}"
+   },
+   "regex": "Browser\\ suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hiveboardgame/hive/b1ccefade8aec3742190937dd84de508af054bdc/apis/end2end/package.json#L10",
+  "",
+  ""
+ ]
+}

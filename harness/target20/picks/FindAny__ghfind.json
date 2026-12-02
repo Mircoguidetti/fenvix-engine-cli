@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Feed\\ storage\\ contracts"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "feed-contracts",
+   "name": "Feed storage contracts",
+   "postgres": "https://raw.githubusercontent.com/FindAny/ghfind/3883093f59ae63951966e70105224d5d40b4d651/.github/workflows/ci.yml#L190 services.postgres.image pgvector/pgvector:0.8.1-pg17-trixie@sha256:137f044b0efe3d57f39b972b9b53641b1f2045b99d879e298bbf514a25787dcf",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FindAny/ghfind/3883093f59ae63951966e70105224d5d40b4d651/.github/workflows/ci.yml#L256 step: node --import tsx --test scripts/feed-production-compatibility.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --import tsx --test scripts/feed-production-compatibility.test.mjs",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "FEED_TEST_DATABASE_URL": "postgres://feed:feed-ci-only@127.0.0.1:5432/ghfind_feed_contract_test?sslmode=disable",
+    "FEED_REQUIRE_POSTGRES_TESTS": "1",
+    "FEED_REQUIRE_S3_TESTS": "1",
+    "FEED_TEST_S3_ENDPOINT": "http://127.0.0.1:59001",
+    "FEED_TEST_S3_ACCESS_KEY_ID": "feed-local",
+    "FEED_TEST_S3_SECRET_ACCESS_KEY": "feed-local-only-password",
+    "COMPOSE_TOKEN": "${{ steps.token.outputs.token }}",
+    "ASSEMBLE_CHANNEL": "${{ inputs.channel }}",
+    "ASSEMBLE_REQUIRE": "${{ inputs.require-manifest }}",
+    "ASSEMBLE_ARGS": "${{ inputs.args }}",
+    "IS_FORK_PR": "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}"
+   },
+   "regex": "Feed\\ storage\\ contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FindAny/ghfind/3883093f59ae63951966e70105224d5d40b4d651/.github/workflows/ci.yml#L256",
+  "",
+  ""
+ ]
+}

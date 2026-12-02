@@ -1,0 +1,18 @@
+{
+ "repo": "WFP-VAM/prism-app",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frontend_end_to_end_tests",
+   "name": "Frontend e2e tests",
+   "file": ".github/workflows/frontend.yml",
+   "tool": "cypress",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/WFP-VAM/prism-app/2b80d2dae9176491c90c79ace9a562ce953134be/.github/workflows/frontend.yml",
+   "regex": "Frontend\\ e2e\\ tests( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

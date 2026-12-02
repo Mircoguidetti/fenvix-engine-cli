@@ -1,0 +1,64 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop",
+    "test"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint & Test",
+   "postgres": "https://raw.githubusercontent.com/GoogleCloudPlatform/gcc-creative-studio/523ff6eb9dde991fc3c2eaaf4ea263d498c1cc94/.github/workflows/backend-tests.yml#L33 services.postgres.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GoogleCloudPlatform/gcc-creative-studio/523ff6eb9dde991fc3c2eaaf4ea263d498c1cc94/.github/workflows/backend-tests.yml#L96 step: uv run pytest tests -v --cov=src --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests -v --cov=src --cov-fail-under=80",
+   "step_env": {},
+   "env": {
+    "PROJECT_ID": "dummy-project-id",
+    "ENVIRONMENT": "local",
+    "DATABASE_URL": "postgresql+asyncpg://studio_user:studio_password@localhost:5432/creative_studio",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "studio_user",
+    "DB_PASS": "studio_password",
+    "DB_NAME": "creative_studio",
+    "USE_CLOUD_SQL_AUTH_PROXY": "false",
+    "isLocal": "True"
+   },
+   "regex": "Lint\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GoogleCloudPlatform/gcc-creative-studio/523ff6eb9dde991fc3c2eaaf4ea263d498c1cc94/.github/workflows/backend-tests.yml#L96",
+  "",
+  ""
+ ]
+}

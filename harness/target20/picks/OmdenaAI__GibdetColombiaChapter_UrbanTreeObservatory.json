@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OmdenaAI/GibdetColombiaChapter_UrbanTreeObservatory/00cab3cb2bb2e6a6c1b294fcdf2cdb827daf2ce7/.github/workflows/ci.yml#L57 services.postgres.image postgis/postgis:15-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OmdenaAI/GibdetColombiaChapter_UrbanTreeObservatory/00cab3cb2bb2e6a6c1b294fcdf2cdb827daf2ce7/.github/workflows/ci.yml#L112 step: python -m pytest --cov=apps --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest --cov=apps --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.dev",
+    "SECRET_KEY": "github-actions-test-key",
+    "DATABASE_URL": "postgis://postgres:postgres@localhost:5432/urban_tree_db"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OmdenaAI/GibdetColombiaChapter_UrbanTreeObservatory/00cab3cb2bb2e6a6c1b294fcdf2cdb827daf2ce7/.github/workflows/ci.yml#L112",
+  "https://raw.githubusercontent.com/OmdenaAI/GibdetColombiaChapter_UrbanTreeObservatory/00cab3cb2bb2e6a6c1b294fcdf2cdb827daf2ce7/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

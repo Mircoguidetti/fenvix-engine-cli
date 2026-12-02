@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mycelium-labs/mycelium/7575308a08e68f5b486ae56e899505acd40ff3a5/.github/workflows/ci.yml#L373 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mycelium-labs/mycelium/7575308a08e68f5b486ae56e899505acd40ff3a5/.github/workflows/ci.yml step: pytest tests/ -q --ignore=tests/test_architecture_provenance.py --ignore=tests/test_doc_commands.py --ignore=tests/test_package_reproducibility.py --cov=myceliu"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/ -q --ignore=tests/test_architecture_provenance.py --ignore=tests/test_doc_commands.py --ignore=tests/test_package_reproducibility.py --cov=mycelium --cov-report=term-missing",
+   "step_env": {},
+   "env": {
+    "MYCELIUM_TEST_REDIS_URL": "redis://127.0.0.1:6379/15",
+    "MYCELIUM_TEST_POSTGRES_DSN": "postgresql://mycelium:mycelium@127.0.0.1:5432/mycelium_test",
+    "MYCELIUM_CI_REQUIRE_REDIS": "1",
+    "MYCELIUM_CI_REQUIRE_POSTGRES": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "composite-recovery.yml",
+   ".github/workflows/composite-recovery.yml"
+  ],
+  [
+   "pr.yml",
+   ".github/workflows/pr.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mycelium-labs/mycelium/7575308a08e68f5b486ae56e899505acd40ff3a5/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/mycelium-labs/mycelium/7575308a08e68f5b486ae56e899505acd40ff3a5/sdk/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/dotabod/frontend/2f1bf2192a6aa58329f95367b03eebfe0429d75e/.github/workflows/ci.yml#L21 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dotabod/frontend/2f1bf2192a6aa58329f95367b03eebfe0429d75e/.github/workflows/ci.yml#L47 step: pnpm exec vitest run src/__tests__/pages/api/stripe/utils/idempotency.postgres.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run src/__tests__/pages/api/stripe/utils/idempotency.postgres.test.ts",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/dotabod_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@127.0.0.1:5432/dotabod_test",
+    "RUN_STRIPE_WEBHOOK_POSTGRES_TESTS": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/dotabod_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@127.0.0.1:5432/dotabod_test",
+    "RUN_STRIPE_WEBHOOK_POSTGRES_TESTS": "true",
+    "RUN_NOWPAYMENTS_POSTGRES_TESTS": "true",
+    "IS_IN_MAINTENANCE_MODE": "false",
+    "MONGO_URL": "mongodb://127.0.0.1:27017/dotabod",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXTAUTH_SECRET": "github-actions-build-secret",
+    "NEXTAUTH_URL": "http://127.0.0.1:3000",
+    "OPENNODE_API_KEY": "dummy-opennode-key",
+    "STRIPE_SECRET_KEY": "sk_test_dummy",
+    "TWITCH_CLIENT_ID": "dummy-client-id",
+    "TWITCH_CLIENT_SECRET": "dummy-client-secret",
+    "VERCEL": "1",
+    "VERCEL_ENV": "production",
+    "CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE": "postgresql://postgres:postgres@127.0.0.1:5432/dotabod_test",
+    "NOWPAYMENTS_IPN_SECRET": "ci-nowpayments-ipn-secret",
+    "NOWPAYMENTS_TEST_WEBHOOK_ORIGIN": "http://127.0.0.1:8787"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/dotabod/frontend/2f1bf2192a6aa58329f95367b03eebfe0429d75e/.github/workflows/ci.yml#L47",
+  "https://raw.githubusercontent.com/dotabod/frontend/2f1bf2192a6aa58329f95367b03eebfe0429d75e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

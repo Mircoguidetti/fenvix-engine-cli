@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/clqn-org/clqn/5e78fe7ea8807658a6466a27349b3f98017a7d3a/.github/workflows/ci.yml#L19 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/clqn-org/clqn/5e78fe7ea8807658a6466a27349b3f98017a7d3a/.github/workflows/ci.yml#L52 step: npm run test:package",
+     "https://raw.githubusercontent.com/clqn-org/clqn/5e78fe7ea8807658a6466a27349b3f98017a7d3a/package.json#L26 test:package: node --import tsx --test scripts/package.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:package",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:clqn-test@127.0.0.1:5432/clqn_test"
+   },
+   "regex": "check \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/clqn-org/clqn/5e78fe7ea8807658a6466a27349b3f98017a7d3a/package.json#L26",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "build-ui.yml",
+ "workflow_path": ".github/workflows/build-ui.yml",
+ "test_workflow_file": ".github/workflows/build-ui.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/opensanctions/opensanctions/f3359d23f57e2f3a7ae4c2df99b53a4a926d1e3e/.github/workflows/build-ui.yml#L20 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opensanctions/opensanctions/f3359d23f57e2f3a7ae4c2df99b53a4a926d1e3e/.github/workflows/build-ui.yml#L45 step: npm test",
+     "https://raw.githubusercontent.com/opensanctions/opensanctions/f3359d23f57e2f3a7ae4c2df99b53a4a926d1e3e/ui/package.json#L11 test: jest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "build.yml",
+   ".github/workflows/build.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/opensanctions/opensanctions/f3359d23f57e2f3a7ae4c2df99b53a4a926d1e3e/ui/package.json#L11",
+  "https://raw.githubusercontent.com/opensanctions/opensanctions/f3359d23f57e2f3a7ae4c2df99b53a4a926d1e3e/ui/jest.config.js",
+  "config without a serial key"
+ ]
+}

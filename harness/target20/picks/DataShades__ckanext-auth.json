@@ -1,0 +1,56 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Test / .*?\\ CKAN\\ 2\\.12"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "${{ matrix.experimental && '**Fail_Ignored** ' || '' }} CKAN ${{ matrix.ckan-version }}",
+   "postgres": "https://raw.githubusercontent.com/DataShades/ckanext-auth/2646a31013d07d620c3975f7aeb0e42357638d3b/.github/workflows/test.yml#L46 services.postgres.image ckan/ckan-postgres-dev:${{ matrix.ckan-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataShades/ckanext-auth/2646a31013d07d620c3975f7aeb0e42357638d3b/.github/workflows/test.yml#L87 step: pytest --ckan-ini=test.ini --cov=ckanext.auth --disable-warnings ckanext/auth/tests --junit-xml=/tmp/artifacts/junit/results.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --ckan-ini=test.ini --cov=ckanext.auth --disable-warnings ckanext/auth/tests --junit-xml=/tmp/artifacts/junit/results.xml",
+   "step_env": {},
+   "env": {
+    "CKAN_SQLALCHEMY_URL": "postgresql://ckan_default:pass@postgres/ckan_test",
+    "CKAN_DATASTORE_WRITE_URL": "postgresql://datastore_write:pass@postgres/datastore_test",
+    "CKAN_DATASTORE_READ_URL": "postgresql://datastore_read:pass@postgres/datastore_test",
+    "CKAN_SOLR_URL": "http://solr:8983/solr/ckan",
+    "CKAN_REDIS_URL": "redis://redis:6379/1"
+   },
+   "regex": "Test / .*?\\ CKAN\\ 2\\.12",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ckan-version": "2.12",
+     "experimental": false
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DataShades/ckanext-auth/2646a31013d07d620c3975f7aeb0e42357638d3b/.github/workflows/test.yml#L87",
+  "https://raw.githubusercontent.com/DataShades/ckanext-auth/2646a31013d07d620c3975f7aeb0e42357638d3b/pyproject.toml",
+  "config without -n"
+ ]
+}

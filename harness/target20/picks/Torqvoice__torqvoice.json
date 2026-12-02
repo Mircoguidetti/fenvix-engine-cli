@@ -1,0 +1,55 @@
+{
+ "workflow_file": "restore-tenancy.yml",
+ "workflow_path": ".github/workflows/restore-tenancy.yml",
+ "test_workflow_file": ".github/workflows/restore-tenancy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Restore\\ never\\ touches\\ another\\ workshop"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "restore-tenancy",
+   "name": "Restore never touches another workshop",
+   "postgres": "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/.github/workflows/restore-tenancy.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/.github/workflows/restore-tenancy.yml#L77 step: npm run test:db",
+     "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/package.json#L18 test:db: vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:db",
+   "step_env": {},
+   "env": {
+    "E2E_DATABASE_URL": "postgresql://torqvoice:torqvoice@127.0.0.1:5432/torqvoice_restore_test",
+    "DATABASE_URL": "${{ env.E2E_DATABASE_URL }}"
+   },
+   "regex": "Restore\\ never\\ touches\\ another\\ workshop",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/vitest.db.config.ts#L16",
+  "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/vitest.db.config.ts#L16",
+  ""
+ ]
+}

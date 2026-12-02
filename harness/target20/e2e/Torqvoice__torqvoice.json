@@ -1,0 +1,30 @@
+{
+ "repo": "Torqvoice/torqvoice",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright (${{ matrix.name }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 9 jobs",
+   "evidence": "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/.github/workflows/e2e.yml",
+   "regex": "Playwright\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 9
+  },
+  {
+   "job_id": "report",
+   "name": "Playwright",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Torqvoice/torqvoice/e61d739ad3446d6bdf12bb06aa1168d7bbc6c135/playwright.config.ts",
+   "regex": "Playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

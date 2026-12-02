@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "engine\\-test",
+  "knowledge\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "engine-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/.github/workflows/ci.yml#L183 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/.github/workflows/ci.yml#L229 step: uv run pytest -m \"engine and not slow\" -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -m \"engine and not slow\" -q",
+   "step_env": {},
+   "env": {
+    "STARGRAPH_TEST_PG_DSN": "postgres://stargraph:stargraph@localhost:5432/stargraph",
+    "STARGRAPH_TEST_PGBOUNCER_DSN": "postgres://stargraph:stargraph@localhost:6432/stargraph"
+   },
+   "regex": "engine\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "knowledge-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/.github/workflows/ci.yml#L183 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/.github/workflows/ci.yml#L275 step: uv run pytest tests/ -m \"knowledge\" --cov=stargraph -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/ -m \"knowledge\" --cov=stargraph -q",
+   "step_env": {},
+   "env": {
+    "STARGRAPH_TEST_PG_DSN": "postgres://stargraph:stargraph@localhost:5432/stargraph",
+    "UV_TORCH_BACKEND": "cpu"
+   },
+   "regex": "knowledge\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/.github/workflows/ci.yml#L229",
+  "https://raw.githubusercontent.com/KrakenNet/stargraph/4a4af49d256486d6df678f43a1e14a8d3491f3ad/pyproject.toml",
+  "config without -n"
+ ]
+}

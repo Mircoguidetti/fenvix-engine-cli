@@ -1,0 +1,66 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gyrinx-app/gyrinx/264c44e1c19bd35b0ee70ba00f79fce146442623/.github/workflows/test.yaml#L52 services.postgres.image postgres:16.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gyrinx-app/gyrinx/264c44e1c19bd35b0ee70ba00f79fce146442623/.github/workflows/test.yaml#L102 step: listing=$(pytest -m core --collect-only -q -n 0) || status=$?"
+    ]
+   },
+   "key_env": [],
+   "cmd": "listing=$(pytest -m core --collect-only -q -n 0) || status=$?",
+   "step_env": {},
+   "env": {
+    "DB_NAME": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_CONFIG": "{\"user\":\"postgres\",\"password\":\"postgres\"}",
+    "CORE_SUITE_MIN": "300",
+    "CORE_SUITE_MAX": "1450",
+    "CORE_SUITE_HEADROOM": "50",
+    "PG_CONTAINER_ID": "${{ job.services.postgres.id }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "EXPECTED_HEAD_SHA": "${{ github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "unknown",
+  "pytest -n 0) https://raw.githubusercontent.com/gyrinx-app/gyrinx/264c44e1c19bd35b0ee70ba00f79fce146442623/.github/workflows/test.yaml#L102",
+  "",
+  "command-line -n value not literal"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "kingsoftcloud/ksadk-python",
+ "jobs": [
+  {
+   "job_id": "test-plugin-e2e",
+   "name": "DSH/Codex plugin E2E (real toolchain + upstream plugin)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/kingsoftcloud/ksadk-python/0277e1d81f9345736fc793a8be247406d8f7d620/.github/workflows/ci.yml",
+   "regex": "DSH/Codex\\ plugin\\ E2E\\ \\(real\\ toolchain\\ \\+\\ upstream\\ plugin\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

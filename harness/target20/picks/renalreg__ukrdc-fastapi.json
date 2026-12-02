@@ -1,0 +1,55 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**:**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/renalreg/ukrdc-fastapi/7cdf8bd2ee418e359a178cf66e6aa22d43d2f3ee/.github/workflows/main.yml#L30 services.postgres.image postgres:13",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/renalreg/ukrdc-fastapi/7cdf8bd2ee418e359a178cf66e6aa22d43d2f3ee/.github/workflows/main.yml#L72 step: poetry run tox",
+     "https://raw.githubusercontent.com/renalreg/ukrdc-fastapi/7cdf8bd2ee418e359a178cf66e6aa22d43d2f3ee/tox.ini#L3 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "poetry run tox",
+   "step_env": {},
+   "env": {},
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/renalreg/ukrdc-fastapi/7cdf8bd2ee418e359a178cf66e6aa22d43d2f3ee/tox.ini#L3",
+  "https://raw.githubusercontent.com/renalreg/ukrdc-fastapi/7cdf8bd2ee418e359a178cf66e6aa22d43d2f3ee/pyproject.toml",
+  "config without -n"
+ ]
+}

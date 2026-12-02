@@ -1,0 +1,60 @@
+{
+ "workflow_file": "on-pull-request-backend.yml",
+ "workflow_path": ".github/workflows/on-pull-request-backend.yml",
+ "test_workflow_file": ".github/workflows/on-pull-request-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "codex/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/getdruks/druks/1da5cc40690911ff1816fcf89aea7614c82abbac/.github/workflows/on-pull-request-backend.yml#L38 services.postgres.image ${{ matrix.postgres-image || 'postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777' }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getdruks/druks/1da5cc40690911ff1816fcf89aea7614c82abbac/.github/workflows/on-pull-request-backend.yml#L81 step: uv run pytest backend/"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest backend/",
+   "step_env": {},
+   "env": {
+    "DRUKS_DATA_DIR": "${{ runner.temp }}/druks",
+    "DRUKS_DATABASE_URL": "postgresql+psycopg://druks:druks@localhost:5432/druks_migrate",
+    "DRUKS_SECRETS_KEY": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=",
+    "CHAT_TEST_SDK": "${{ runner.temp }}/chat-sdk/node_modules/@agentclientprotocol/sdk/dist/acp.js"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "backend",
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/getdruks/druks/1da5cc40690911ff1816fcf89aea7614c82abbac/.github/workflows/on-pull-request-backend.yml#L81",
+  "https://raw.githubusercontent.com/getdruks/druks/1da5cc40690911ff1816fcf89aea7614c82abbac/pyproject.toml",
+  "config without -n"
+ ]
+}

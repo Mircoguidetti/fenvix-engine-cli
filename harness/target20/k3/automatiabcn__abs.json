@@ -1,0 +1,789 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+filename%3Aci-postgres.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 110,
+"n_paths": 110,
+"test_paths": [
+"core/backend/tests/test_providers.py",
+"core/backend/tests/test_cost_table.py",
+"core/backend/tests/test_smart_link.py",
+"core/backend/tests/test_smart_link_mcp.py",
+"core/backend/tests/test_mock_providers.py",
+"core/backend/tests/test_smart_link_e2e.py",
+"core/backend/tests/test_compound_tools.py",
+"core/backend/tests/test_smart_link_vault.py",
+"core/backend/tests/test_upper_tier_tools.py",
+"core/backend/tests/test_news_digest_tool.py",
+"core/landing/__tests__/ConnectPanel.test.tsx",
+"core/backend/tests/test_pipelines_quality.py",
+"core/backend/tests/test_connected_services.py",
+"core/backend/tests/test_editor_chat_streams.py",
+"core/backend/tests/test_smart_link_validators.py",
+"core/backend/tests/test_provider_test.py",
+"core/backend/tests/test_smart_link_api_key_prod.py",
+"core/backend/tests/test_a_cut_off_answer_says_so.py",
+"core/backend/tests/test_dashboard_cache_sanitize.py",
+"core/backend/tests/test_groq_after_the_retirement.py",
+"core/backend/tests/test_vault_disaster_scenarios.py",
+"core/backend/tests/test_cascade_model_per_provider.py",
+"core/backend/tests/test_catalog_watch_retired_models.py",
+"core/backend/tests/test_composer_asks_for_a_capable_model.py",
+"core/backend/tests/test_rejected_tool_call_is_the_answer.py",
+"core/backend/tests/test_qual_code_verifies_without_ollama.py",
+"core/backend/tests/test_generation_failure_is_not_a_dead_provider.py",
+"core/backend/tests/test_smart_link_api_key_requires_admin.py",
+"core/backend/tests/test_transcribe_groq_service.py",
+"core/backend/tests/test_multitenant_provider_key_api.py",
+"core/backend/tests/test_workflow_pipeline_integration.py",
+"core/backend/tests/test_setup_wizard.py",
+"core/backend/tests/test_cascade_malformed_json_failover.py",
+"core/backend/tests/test_composer_survives_strict_json.py",
+"core/backend/tests/test_byok_reaches_every_path.py",
+"core/backend/tests/test_sweep4_smart_link_beta.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 214,
+"n_paths": 214,
+"test_paths": [
+"core/backend/tests/test_mcp_shell.py",
+"core/backend/tests/test_chat.py",
+"core/backend/tests/test_cost_table.py",
+"core/backend/tests/test_i18n_basic.py",
+"core/backend/tests/test_smart_link.py",
+"core/backend/tests/test_vault_audit.py",
+"core/backend/tests/test_vault_runner.py",
+"core/backend/tests/test_cascade_race.py",
+"core/backend/tests/test_setup_wizard.py",
+"core/backend/tests/test_health_monitor.py",
+"core/backend/tests/test_cost_estimator.py",
+"core/backend/tests/test_chat_threading.py",
+"core/backend/tests/test_mock_providers.py",
+"core/backend/tests/test_smart_link_e2e.py",
+"core/backend/tests/test_breaker_persist.py",
+"core/backend/tests/test_vault_migration.py",
+"core/backend/tests/test_skip_paid_honor.py",
+"core/backend/tests/test_quota_discipline.py",
+"core/backend/tests/test_provider_configs.py",
+"core/backend/tests/test_setup_wizard_e2e.py",
+"core/backend/tests/test_news_digest_tool.py",
+"core/backend/tests/test_setup_lang_picker.py",
+"core/landing/__tests__/ConnectPanel.test.tsx",
+"core/backend/tests/test_demo_admin_reset.py",
+"core/backend/tests/test_provider_contracts.py",
+"core/backend/tests/test_workflow_free_tier.py",
+"core/backend/tests/test_chat_cascade_wiring.py",
+"core/backend/tests/test_setup_provider_ping.py",
+"core/backend/tests/test_cascade_live_wiring.py",
+"core/backend/tests/test_winrate_consensus_v2.py",
+"core/backend/tests/test_cascade_ollama_first.py",
+"core/backend/tests/test_setup_free_first_i18n.py",
+"core/backend/tests/test_smart_link_validators.py",
+"core/backend/tests/test_final_acceptance.py",
+"core/backend/tests/test_admin_providers_status.py",
+"core/backend/tests/test_rag_integration.py",
+"core/backend/tests/test_setup_wizard_full_sweep.py",
+"core/backend/tests/test_a_cut_off_answer_says_so.py",
+"core/backend/tests/test_chat_rag_augmented_prompt.py",
+"core/backend/tests/test_byok_key_actually_answers.py",
+"core/backend/tests/test_smart_link_vault.py",
+"core/backend/tests/test_where_to_get_a_key.py",
+"core/backend/tests/test_local_models_are_reachable.py",
+"core/backend/tests/test_provider_degradation_matrix.py",
+"core/backend/tests/test_promise_v3_audit_optin_quota.py",
+"core/backend/tests/test_discord_webhook.py",
+"core/backend/tests/test_second_opinion_uses_your_keys.py",
+"core/backend/tests/test_hypothesis_10k.py",
+"core/backend/tests/test_routing_prefers_never_requires.py",
+"core/backend/tests/test_promise_v6_latency_cost_cascade.py",
+"core/backend/tests/test_chat_quality.py",
+"core/backend/tests/test_fuzz.py",
+"core/backend/tests/test_promise_v2_workflow_usd_estimate.py",
+"core/backend/tests/test_cascade_stress_deep.py",
+"core/backend/tests/test_paid_providers_run_on_the_callers_key.py",
+"core/backend/tests/test_first_run_middleware.py",
+"core/backend/tests/test_panel_widgets.py",
+"core/backend/tests/test_a_pasted_key_is_the_model_you_paid_for.py",
+"core/backend/tests/test_engine_panel_tools.py",
+"core/landing/__tests__/CosmosGraph.test.tsx",
+"core/landing/__tests__/scenarios/auth.setup.ts",
+"core/backend/tests/test_hypothesis_deep.py",
+"core/backend/tests/test_multi_turn_chat.py",
+"core/backend/tests/test_usage_counts_every_answer_not_just_api_traffic.py",
+"core/backend/tests/test_install_page_key_urls_match.py",
+"core/backend/tests/test_a_health_check_that_cannot_go_red.py",
+"core/backend/tests/test_budget_gate_protects_the_wallet_without_dropping_the_user.py",
+"core/backend/tests/agentic/test_agent_f2_files.py",
+"core/backend/tests/test_mcp_transport_live.py",
+"core/backend/tests/test_cascade_survives_a_broken_provider.py",
+"core/backend/tests/test_a_stranger_cannot_read_the_operators_server.py",
+"core/backend/tests/test_fresh_deploy_drill.py",
+"core/backend/tests/test_spend_cap.py",
+"core/backend/tests/conftest.py",
+"core/backend/tests/test_provider_save.py",
+"core/backend/tests/test_vault_disaster_scenarios.py",
+"core/backend/tests/test_promise_v4_winrate_harness.py",
+"core/backend/tests/test_promise_v1_admin_usage.py",
+"core/backend/tests/test_magic_link_e2e.py",
+"core/backend/tests/test_marketplace_hardening.py",
+"core/backend/tests/test_marketplace_installed_tenant_scope.py",
+"core/backend/tests/fixtures/golden_qa_50.json",
+"core/backend/tests/fixtures/cascade_degradation_matrix.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+anthropic&per_page=100&page=3"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aautomatiabcn%2Fabs+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "core/backend/tests/test_providers.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_providers.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_cost_table.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cost_table.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_mcp.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_mcp.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_mock_providers.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_mock_providers.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_e2e.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_e2e.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_compound_tools.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_compound_tools.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_vault.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_vault.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_upper_tier_tools.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_upper_tier_tools.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_news_digest_tool.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_news_digest_tool.py"
+},
+{
+"term": "openai",
+"path": "core/landing/__tests__/ConnectPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/landing/__tests__/ConnectPanel.test.tsx"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_pipelines_quality.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_pipelines_quality.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_connected_services.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_connected_services.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_editor_chat_streams.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_editor_chat_streams.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_validators.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_validators.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_provider_test.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_provider_test.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_api_key_prod.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_api_key_prod.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_a_cut_off_answer_says_so.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_a_cut_off_answer_says_so.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_dashboard_cache_sanitize.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_dashboard_cache_sanitize.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_groq_after_the_retirement.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_groq_after_the_retirement.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_vault_disaster_scenarios.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_vault_disaster_scenarios.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_cascade_model_per_provider.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_model_per_provider.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_catalog_watch_retired_models.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_catalog_watch_retired_models.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_composer_asks_for_a_capable_model.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_composer_asks_for_a_capable_model.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_rejected_tool_call_is_the_answer.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_rejected_tool_call_is_the_answer.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_qual_code_verifies_without_ollama.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_qual_code_verifies_without_ollama.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_generation_failure_is_not_a_dead_provider.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_generation_failure_is_not_a_dead_provider.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_smart_link_api_key_requires_admin.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_api_key_requires_admin.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_transcribe_groq_service.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_transcribe_groq_service.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_multitenant_provider_key_api.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_multitenant_provider_key_api.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_workflow_pipeline_integration.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_workflow_pipeline_integration.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_setup_wizard.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_wizard.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_cascade_malformed_json_failover.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_malformed_json_failover.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_composer_survives_strict_json.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_composer_survives_strict_json.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_byok_reaches_every_path.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_byok_reaches_every_path.py"
+},
+{
+"term": "openai",
+"path": "core/backend/tests/test_sweep4_smart_link_beta.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_sweep4_smart_link_beta.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_mcp_shell.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_mcp_shell.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_chat.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_chat.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cost_table.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cost_table.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_i18n_basic.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_i18n_basic.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_smart_link.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_vault_audit.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_vault_audit.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_vault_runner.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_vault_runner.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cascade_race.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_race.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_wizard.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_wizard.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_health_monitor.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_health_monitor.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cost_estimator.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cost_estimator.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_chat_threading.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_chat_threading.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_mock_providers.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_mock_providers.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_smart_link_e2e.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_breaker_persist.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_breaker_persist.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_vault_migration.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_vault_migration.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_skip_paid_honor.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_skip_paid_honor.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_quota_discipline.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_quota_discipline.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_provider_configs.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_provider_configs.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_wizard_e2e.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_wizard_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_news_digest_tool.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_news_digest_tool.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_lang_picker.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_lang_picker.py"
+},
+{
+"term": "anthropic",
+"path": "core/landing/__tests__/ConnectPanel.test.tsx",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/landing/__tests__/ConnectPanel.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_demo_admin_reset.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_demo_admin_reset.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_provider_contracts.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_provider_contracts.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_workflow_free_tier.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_workflow_free_tier.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_chat_cascade_wiring.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_chat_cascade_wiring.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_provider_ping.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_provider_ping.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cascade_live_wiring.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_live_wiring.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_winrate_consensus_v2.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_winrate_consensus_v2.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cascade_ollama_first.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_ollama_first.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_free_first_i18n.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_free_first_i18n.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_smart_link_validators.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_validators.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_final_acceptance.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_final_acceptance.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_admin_providers_status.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_admin_providers_status.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_rag_integration.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_rag_integration.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_setup_wizard_full_sweep.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_setup_wizard_full_sweep.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_a_cut_off_answer_says_so.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_a_cut_off_answer_says_so.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_chat_rag_augmented_prompt.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_chat_rag_augmented_prompt.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_byok_key_actually_answers.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_byok_key_actually_answers.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_smart_link_vault.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_smart_link_vault.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_where_to_get_a_key.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_where_to_get_a_key.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_local_models_are_reachable.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_local_models_are_reachable.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_provider_degradation_matrix.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_provider_degradation_matrix.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_promise_v3_audit_optin_quota.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_promise_v3_audit_optin_quota.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_discord_webhook.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_discord_webhook.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_second_opinion_uses_your_keys.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_second_opinion_uses_your_keys.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_hypothesis_10k.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_hypothesis_10k.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_routing_prefers_never_requires.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_routing_prefers_never_requires.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_promise_v6_latency_cost_cascade.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_promise_v6_latency_cost_cascade.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_chat_quality.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_chat_quality.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_fuzz.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_fuzz.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_promise_v2_workflow_usd_estimate.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_promise_v2_workflow_usd_estimate.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cascade_stress_deep.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_stress_deep.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_paid_providers_run_on_the_callers_key.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_paid_providers_run_on_the_callers_key.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_first_run_middleware.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_first_run_middleware.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_panel_widgets.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_panel_widgets.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_a_pasted_key_is_the_model_you_paid_for.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_a_pasted_key_is_the_model_you_paid_for.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_engine_panel_tools.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_engine_panel_tools.py"
+},
+{
+"term": "anthropic",
+"path": "core/landing/__tests__/CosmosGraph.test.tsx",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/landing/__tests__/CosmosGraph.test.tsx"
+},
+{
+"term": "anthropic",
+"path": "core/landing/__tests__/scenarios/auth.setup.ts",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/landing/__tests__/scenarios/auth.setup.ts"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_hypothesis_deep.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_hypothesis_deep.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_multi_turn_chat.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_multi_turn_chat.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_usage_counts_every_answer_not_just_api_traffic.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_usage_counts_every_answer_not_just_api_traffic.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_install_page_key_urls_match.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_install_page_key_urls_match.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_a_health_check_that_cannot_go_red.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_a_health_check_that_cannot_go_red.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_budget_gate_protects_the_wallet_without_dropping_the_user.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_budget_gate_protects_the_wallet_without_dropping_the_user.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/agentic/test_agent_f2_files.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/agentic/test_agent_f2_files.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_mcp_transport_live.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_mcp_transport_live.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_cascade_survives_a_broken_provider.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_cascade_survives_a_broken_provider.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_a_stranger_cannot_read_the_operators_server.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_a_stranger_cannot_read_the_operators_server.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_fresh_deploy_drill.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_fresh_deploy_drill.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_spend_cap.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_spend_cap.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_provider_save.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_provider_save.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_vault_disaster_scenarios.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_vault_disaster_scenarios.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_promise_v4_winrate_harness.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_promise_v4_winrate_harness.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_promise_v1_admin_usage.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_promise_v1_admin_usage.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_magic_link_e2e.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_magic_link_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_marketplace_hardening.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_marketplace_hardening.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/test_marketplace_installed_tenant_scope.py",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/test_marketplace_installed_tenant_scope.py"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/fixtures/golden_qa_50.json",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/fixtures/golden_qa_50.json"
+},
+{
+"term": "anthropic",
+"path": "core/backend/tests/fixtures/cascade_degradation_matrix.json",
+"url": "https://raw.githubusercontent.com/automatiabcn/abs/a84198a59e10eb9e9e74f4492aabee48fddac0c6/core/backend/tests/fixtures/cascade_degradation_matrix.json"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T03:30:05Z"
+}

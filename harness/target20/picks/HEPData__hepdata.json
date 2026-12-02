@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(16, 3\\.9\\.0, 3\\.14, func\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HEPData/hepdata/e23b2e9da5ca7e9dbf09466490673066e81f97c2/.github/workflows/ci.yml#L68 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HEPData/hepdata/e23b2e9da5ca7e9dbf09466490673066e81f97c2/.github/workflows/ci.yml#L157 step: pytest -v tests/*_test.py tests/test_*.py -m \"not strict_endpoints_test\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest -v tests/*_test.py tests/test_*.py -m \"not strict_endpoints_test\"",
+   "step_env": {
+    "COVERAGE_FILE": ".coverage_func",
+    "SQLALCHEMY_WARN_20": "1"
+   },
+   "env": {
+    "node-version": "18",
+    "SAUCE_USERNAME": "${{ secrets.SAUCE_USERNAME }}",
+    "SAUCE_ACCESS_KEY": "${{ secrets.SAUCE_ACCESS_KEY }}",
+    "cache-name": "cache-node-modules",
+    "SQLALCHEMY_WARN_20": "1",
+    "COVERAGE_FILE": ".coverage_e2e"
+   },
+   "regex": "test \\(16, 3\\.9\\.0, 3\\.14, func\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres-version": 16,
+     "os-version": "3.9.0",
+     "python-version": "3.14",
+     "test-mode": "func"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HEPData/hepdata/e23b2e9da5ca7e9dbf09466490673066e81f97c2/.github/workflows/ci.yml#L157",
+  "https://raw.githubusercontent.com/HEPData/hepdata/e23b2e9da5ca7e9dbf09466490673066e81f97c2/pytest.ini",
+  "config without -n"
+ ]
+}

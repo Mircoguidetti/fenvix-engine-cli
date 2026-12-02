@@ -1,0 +1,57 @@
+{
+ "workflow_file": "django.yml",
+ "workflow_path": ".github/workflows/django.yml",
+ "test_workflow_file": ".github/workflows/django.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/betagouv/seves/9e9d154ae91f2c89b2b5e28855e894e42a53f872/.github/workflows/django.yml#L73 services.postgres.image postgis/postgis:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/betagouv/seves/9e9d154ae91f2c89b2b5e28855e894e42a53f872/.github/workflows/django.yml step: pytest --numprocesses 3 --disable-warnings --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --reruns 1 --reruns-delay 5 --only-rerun E2ETestNetwor"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest --numprocesses 3 --disable-warnings --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --reruns 1 --reruns-delay 5 --only-rerun E2ETestNetworkError --junitxml=junit/test-results-${{ matrix.group }}.xml",
+   "step_env": {
+    "SECRET_KEY": "NOT_A_REAL_SECRET",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost/github_actions",
+    "DJANGO_ADMIN_URL": "mon_url_secrete_admin"
+   },
+   "env": {
+    "SECRET_KEY": "NOT_A_REAL_SECRET",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost/github_actions",
+    "DJANGO_ADMIN_URL": "mon_url_secrete_admin"
+   },
+   "regex": "test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/betagouv/seves/9e9d154ae91f2c89b2b5e28855e894e42a53f872/.github/workflows/django.yml",
+  "",
+  ""
+ ]
+}

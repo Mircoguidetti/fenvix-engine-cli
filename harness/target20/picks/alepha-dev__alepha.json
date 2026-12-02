@@ -1,0 +1,49 @@
+{
+ "workflow_file": "nightly.yml",
+ "workflow_path": ".github/workflows/nightly.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / framework\\-test \\(.+?\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "framework-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml#L109 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml#L264 step: yarn test:bun",
+     "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/framework/package.json#L28 test:bun: bun test ./packages/**/*.bun.spec.ts",
+     "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/framework/package.json#L22 test: yarn vitest run"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn test:bun",
+   "step_env": {},
+   "env": {
+    "YARN_ENABLE_IMMUTABLE_INSTALLS": "false"
+   },
+   "regex": "verify / framework\\-test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/framework/package.json#L22",
+  "",
+  ""
+ ]
+}

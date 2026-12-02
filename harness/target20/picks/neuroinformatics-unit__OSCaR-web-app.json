@@ -1,0 +1,54 @@
+{
+ "workflow_file": "test_and_lint.yml",
+ "workflow_path": ".github/workflows/test_and_lint.yml",
+ "test_workflow_file": ".github/workflows/test_and_lint.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-and\\-mypy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-and-mypy",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/neuroinformatics-unit/OSCaR-web-app/4be47b95a985c59a63fdb83fcc323e5cf3469191/.github/workflows/test_and_lint.yml#L63 compose step: docker compose -f docker-compose.local.yml -f docker-compose.no-celery.yml run (postgres image in docker-compose.local.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neuroinformatics-unit/OSCaR-web-app/4be47b95a985c59a63fdb83fcc323e5cf3469191/.github/workflows/test_and_lint.yml#L63 step: docker compose -f docker-compose.local.yml -f docker-compose.no-celery.yml run django pytest --cov --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker compose -f docker-compose.local.yml -f docker-compose.no-celery.yml run django pytest --cov --cov-report=xml",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-and\\-mypy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/neuroinformatics-unit/OSCaR-web-app/4be47b95a985c59a63fdb83fcc323e5cf3469191/.github/workflows/test_and_lint.yml#L63",
+  "",
+  ""
+ ]
+}

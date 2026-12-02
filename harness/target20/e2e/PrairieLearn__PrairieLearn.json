@@ -1,0 +1,18 @@
+{
+ "repo": "PrairieLearn/PrairieLearn",
+ "jobs": [
+  {
+   "job_id": "test-prairielearn-playwright",
+   "name": "Playwright (shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})",
+   "file": ".github/workflows/test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/.github/workflows/test.yml",
+   "regex": "Playwright\\ \\(shard\\ .*?/.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

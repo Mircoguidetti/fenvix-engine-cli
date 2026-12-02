@@ -1,0 +1,53 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/papermerge/papermerge-core/831c2e355cf5c841c4587fea19d89e9b46a92b79/.github/workflows/tests.yml#L22 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/papermerge/papermerge-core/831c2e355cf5c841c4587fea19d89e9b46a92b79/.github/workflows/tests.yml#L46 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest",
+   "step_env": {
+    "PM_DB_URL": "postgresql://pm:pm@localhost:5432/pmdb",
+    "PM_API_PREFIX": ""
+   },
+   "env": {
+    "PM_DB_URL": "postgresql://pm:pm@localhost:5432/pmdb",
+    "PM_API_PREFIX": ""
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/papermerge/papermerge-core/831c2e355cf5c841c4587fea19d89e9b46a92b79/.github/workflows/tests.yml#L46",
+  "https://raw.githubusercontent.com/papermerge/papermerge-core/831c2e355cf5c841c4587fea19d89e9b46a92b79/pyproject.toml",
+  "config without -n"
+ ]
+}

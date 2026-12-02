@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": "run_test",
+ "test_job_names": [
+  "run_test / run_test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run_test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mozilla/remote-settings/921d82610db4d153af8560ae48c6ed7566df1265/.github/workflows/test.yaml#L16 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mozilla/remote-settings/921d82610db4d153af8560ae48c6ed7566df1265/.github/workflows/test.yaml#L42 step: make test",
+     "https://raw.githubusercontent.com/mozilla/remote-settings/921d82610db4d153af8560ae48c6ed7566df1265/Makefile#L59 make test"
+    ]
+   },
+   "key_env": [],
+   "cmd": "make test",
+   "step_env": {},
+   "env": {},
+   "regex": "run_test / run_test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "publish.yaml",
+   ".github/workflows/test.yaml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/mozilla/remote-settings/921d82610db4d153af8560ae48c6ed7566df1265/pyproject.toml#L94",
+  "https://raw.githubusercontent.com/mozilla/remote-settings/921d82610db4d153af8560ae48c6ed7566df1265/pyproject.toml#L94",
+  ""
+ ]
+}

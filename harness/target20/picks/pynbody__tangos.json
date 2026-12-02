@@ -1,0 +1,62 @@
+{
+ "workflow_file": "build-test.yaml",
+ "workflow_path": ".github/workflows/build-test.yaml",
+ "test_workflow_file": ".github/workflows/build-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(ubuntu\\-latest, 3\\.11, 2\\.0, 2\\.0\\.2, sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pynbody/tangos/e70a5ca583cf5e6fd002151263c335079e3d739e/.github/workflows/build-test.yaml#L28 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pynbody/tangos/e70a5ca583cf5e6fd002151263c335079e3d739e/.github/workflows/build-test.yaml#L85 step: python -m pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pytest -v",
+   "step_env": {},
+   "env": {
+    "TANGOS_TESTING_DB_USER": "root",
+    "TANGOS_TESTING_DB_PASSWORD": "root",
+    "TANGOS_TESTING_DB_BACKEND": "${{ matrix.TANGOS_TESTING_DB_BACKEND }}"
+   },
+   "regex": "build \\(ubuntu\\-latest, 3\\.11, 2\\.0, 2\\.0\\.2, sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest",
+     "python-version": "3.11",
+     "sqlalchemy-version": "2.0",
+     "numpy-version": "2.0.2",
+     "TANGOS_TESTING_DB_BACKEND": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/pynbody/tangos/e70a5ca583cf5e6fd002151263c335079e3d739e/.github/workflows/build-test.yaml#L85",
+  "",
+  ""
+ ]
+}

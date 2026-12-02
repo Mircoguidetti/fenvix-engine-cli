@@ -1,0 +1,78 @@
+{
+ "workflow_file": "consumer-smoke.yml",
+ "workflow_path": ".github/workflows/consumer-smoke.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "call-tests",
+ "test_job_names": [
+  "Invoke\\ tests\\.yml\\ as\\ a\\ consumer\\ \\(default\\) / .*?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "${{ inputs.test_shards > 1 && format('Test ({0}) {1}/{2}', inputs.language, matrix.shard, inputs.test_shards) || format('Test ({0})', inputs.language) }}",
+   "postgres": "https://raw.githubusercontent.com/NeuralTrust/workflows/f5abde540a58b567a0875f5055ed3935ce9f7447/.github/workflows/tests.yml#L754 step: docker run -d --name postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NeuralTrust/workflows/f5abde540a58b567a0875f5055ed3935ce9f7447/.github/workflows/tests.yml#L1099 step: uv run pytest -v --cov --cov-report=xml:coverage.xml"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v --cov --cov-report=xml:coverage.xml",
+   "step_env": {},
+   "env": {
+    "GOEXPERIMENT": "${{ inputs.go_experiment }}",
+    "TEST_SHARD_INDEX": "${{ matrix.shard }}",
+    "TEST_SHARD_TOTAL": "${{ inputs.test_shards }}",
+    "LANGUAGE": "${{ inputs.language }}",
+    "LANGUAGE_VERSION": "${{ inputs.language_version }}",
+    "LANGUAGE_VERSION_FILE": "${{ inputs.language_version_file }}",
+    "NODE_PACKAGE_MANAGER": "${{ inputs.node_package_manager }}",
+    "TOKEN": "${{ secrets.GH_TOKEN }}",
+    "COVERAGE_ENABLED": "${{ inputs.coverage_enabled }}",
+    "TEST_REPORT_PATH": "${{ inputs.test_report_path }}",
+    "TEST_COMMAND": "${{ inputs.test_command }}",
+    "WORKING_DIRECTORY": "${{ inputs.working_directory }}",
+    "GO_EXPERIMENT": "${{ inputs.go_experiment }}",
+    "EXTRA_KEY": "${{ inputs.go_race_cache_key }}",
+    "HAS_WIF": "${{ secrets.WIF_PROVIDER != '' && secrets.WIF_SERVICE_ACCOUNT != '' }}",
+    "UV_INDEX_INTERNAL_USERNAME": "${{ steps.auth.outputs.access_token && 'oauth2accesstoken' || '' }}",
+    "UV_INDEX_INTERNAL_PASSWORD": "${{ steps.auth.outputs.access_token }}",
+    "PACKAGE_MANAGER": "${{ inputs.node_package_manager }}",
+    "SECRETS_PAYLOAD": "${{ secrets.TEST_SECRETS }}",
+    "SUMMARY_GOEXPERIMENT": "${{ inputs.go_experiment != '' && inputs.go_experiment || '\u2014' }}",
+    "SUMMARY_LANGUAGE": "${{ inputs.language }}",
+    "SUMMARY_LANGUAGE_VERSION": "${{ inputs.language_version != '' && inputs.language_version || format('from {0}', inputs.language_version_file) }}",
+    "SUMMARY_NODE_PACKAGE_MANAGER": "${{ inputs.language == 'node' && format(' ({0})', inputs.node_package_manager) || '' }}"
+   },
+   "regex": "Invoke\\ tests\\.yml\\ as\\ a\\ consumer\\ \\(default\\) / .*?",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/NeuralTrust/workflows/f5abde540a58b567a0875f5055ed3935ce9f7447/.github/workflows/tests.yml#L1099",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\ \\(postgres,\\ app\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "database (${{ matrix.dialect }}, ${{ matrix.suite }})",
+   "postgres": "https://raw.githubusercontent.com/nocobase/NocoReach/555d6e4076b71e52ded2243342bfe1186849b15b/.github/workflows/ci.yml#L117 services.postgres.image ${{ matrix.dialect == 'postgres' && 'postgres:16' || '' }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nocobase/NocoReach/555d6e4076b71e52ded2243342bfe1186849b15b/.github/workflows/ci.yml step: pnpm exec vitest run tests/logic tests/nocoreach/database-dialects.test.ts tests/nocoreach/database-queries.test.ts tests/nocoreach/legacy-date-filters.test.ts "
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run tests/logic tests/nocoreach/database-dialects.test.ts tests/nocoreach/database-queries.test.ts tests/nocoreach/legacy-date-filters.test.ts tests/nocoreach/schedule-timezone-app.test.ts tests/nocoreach/manual-tasks-app.test.ts tests/nocoreach/project-access-app.test.ts --maxWorkers=2 --testTimeout=120000 --hookTimeout=120000",
+   "step_env": {},
+   "env": {
+    "NOCOBASE_TEST_DB_DIALECT": "${{ matrix.dialect }}",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "nocoreach-test",
+    "PGDATABASE": "postgres",
+    "MYSQL_HOST": "127.0.0.1",
+    "MYSQL_PORT": "3306",
+    "MYSQL_ADMIN_USER": "root",
+    "MYSQL_ADMIN_PASSWORD": "nocoreach-test",
+    "PM375_POSTGRES_HOST": "127.0.0.1",
+    "PM375_POSTGRES_PORT": "5432",
+    "PM375_POSTGRES_USER": "postgres",
+    "NOCOREACH_TEST_DIST": "1"
+   },
+   "regex": "database\\ \\(postgres,\\ app\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "dialect": "postgres",
+     "suite": "app"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/nocobase/NocoReach/555d6e4076b71e52ded2243342bfe1186849b15b/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

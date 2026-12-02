@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ \\(postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-postgres",
+   "name": "Database (postgres)",
+   "postgres": "https://raw.githubusercontent.com/gombit-dev/gombit/c729ca9e47d9c987649b8bd2d02f9787b05db166/.github/workflows/ci.yml#L443 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gombit-dev/gombit/c729ca9e47d9c987649b8bd2d02f9787b05db166/.github/workflows/ci.yml#L157 step: npm test",
+     "https://raw.githubusercontent.com/gombit-dev/gombit/c729ca9e47d9c987649b8bd2d02f9787b05db166/benchmarks/apps/nestjs/package.json#L12 test: jest --config ./test/jest-e2e.json --runInBand"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm test",
+   "step_env": {
+    "DATABASE_URL": "postgres://gombit:gombit@127.0.0.1:5432/gombit_bench_nestjs_test?sslmode=disable"
+   },
+   "env": {
+    "GOMBIT_DATABASE_DRIVER": "postgres",
+    "GOMBIT_DATABASE_DSN": "postgres://gombit:gombit@127.0.0.1:5432/gombit_bench_gombit?sslmode=disable",
+    "DATABASE_URL": "postgres://gombit:gombit@127.0.0.1:5432/gombit_bench_nestjs_test?sslmode=disable",
+    "RAILS_ENV": "test",
+    "DB_CONNECTION": "pgsql"
+   },
+   "regex": "Database\\ \\(postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/gombit-dev/gombit/c729ca9e47d9c987649b8bd2d02f9787b05db166/benchmarks/apps/nestjs/package.json#L12",
+  "",
+  ""
+ ]
+}

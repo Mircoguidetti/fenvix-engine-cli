@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Lore-Hex/quill-router/b579e6f26e3e40823dfbad1d40a6da7fef77226d/.github/workflows/ci.yml#L518 services.postgres.image mirror.gcr.io/library/postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lore-Hex/quill-router/b579e6f26e3e40823dfbad1d40a6da7fef77226d/.github/workflows/ci.yml step: uv run pytest -q -n 4 --dist loadgroup -m \"not provider_health and not proof_oracle\" ${HEAVY_IGNORE} --splits ${{ env.TEST_SHARDS }} --group ${{ matrix.shard }}"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -q -n 4 --dist loadgroup -m \"not provider_health and not proof_oracle\" ${HEAVY_IGNORE} --splits ${{ env.TEST_SHARDS }} --group ${{ matrix.shard }} --splitting-algorithm least_duration --store-durations --durations-path=durations-${{ matrix.shard }}.json --clean-durations --cov=trusted_router --cov-report=",
+   "step_env": {},
+   "env": {
+    "TEST_SHARDS": "8",
+    "TR_CONFORMANCE_POSTGRES_DSN": "postgresql://postgres:tr@localhost:5432/postgres",
+    "TR_TEST_POSTGRES_SUPERUSER_DSN": "postgresql://postgres:tr@localhost:5432/postgres",
+    "TR_CONFORMANCE_SPANNER_PG_DSN": "postgresql://localhost:5434/tr-conformance"
+   },
+   "regex": "test \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Lore-Hex/quill-router/b579e6f26e3e40823dfbad1d40a6da7fef77226d/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

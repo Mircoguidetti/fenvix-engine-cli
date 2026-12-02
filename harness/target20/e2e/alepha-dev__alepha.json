@@ -1,0 +1,66 @@
+{
+ "repo": "alepha-dev/alepha",
+ "jobs": [
+  {
+   "job_id": "framework-e2e-apps",
+   "name": "framework-e2e-apps",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml",
+   "regex": "verify / framework\\-e2e\\-apps( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "framework-e2e-a11y",
+   "name": "framework-e2e-a11y",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml",
+   "regex": "verify / framework\\-e2e\\-a11y( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "framework-e2e-cli",
+   "name": "framework-e2e-cli (${{ matrix.leg }})",
+   "file": ".github/workflows/verify.yml",
+   "tool": "other",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml",
+   "regex": "verify / framework\\-e2e\\-cli\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "lore-e2e",
+   "name": "lore-e2e",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-26.04",
+   "why": "matrix of 6 jobs",
+   "evidence": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml",
+   "regex": "verify / lore\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 6
+  },
+  {
+   "job_id": "lore-e2e-cli",
+   "name": "lore-e2e-cli",
+   "file": ".github/workflows/verify.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-26.04",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/alepha-dev/alepha/ec1d5e949bf6ac965580e183860495e58881a7e6/.github/workflows/verify.yml",
+   "regex": "verify / lore\\-e2e\\-cli( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

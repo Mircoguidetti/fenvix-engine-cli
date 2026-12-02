@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ Python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-python",
+   "name": "Test Python",
+   "postgres": "https://raw.githubusercontent.com/Kitware/batai/e783bcd5a0838121dd1adbc556756c381246b2bb/.github/workflows/ci.yml#L32 services.postgres.image postgis/postgis:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kitware/batai/e783bcd5a0838121dd1adbc556756c381246b2bb/.github/workflows/ci.yml#L70 step: uv run --locked tox",
+     "https://raw.githubusercontent.com/Kitware/batai/e783bcd5a0838121dd1adbc556756c381246b2bb/tox.ini#L46 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --locked tox",
+   "step_env": {
+    "DJANGO_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/django",
+    "DJANGO_CELERY_BROKER_URL": "amqp://localhost:5672/",
+    "DJANGO_MINIO_STORAGE_URL": "http://minioAccessKey:minioSecretKey@localhost:9000/django-storage",
+    "DJANGO_BATAI_WEB_URL": "http://localhost:8080/"
+   },
+   "env": {
+    "DJANGO_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/django",
+    "DJANGO_CELERY_BROKER_URL": "amqp://localhost:5672/",
+    "DJANGO_MINIO_STORAGE_URL": "http://minioAccessKey:minioSecretKey@localhost:9000/django-storage",
+    "DJANGO_BATAI_WEB_URL": "http://localhost:8080/"
+   },
+   "regex": "Test\\ Python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Kitware/batai/e783bcd5a0838121dd1adbc556756c381246b2bb/tox.ini#L46",
+  "https://raw.githubusercontent.com/Kitware/batai/e783bcd5a0838121dd1adbc556756c381246b2bb/pyproject.toml",
+  "config without -n"
+ ]
+}

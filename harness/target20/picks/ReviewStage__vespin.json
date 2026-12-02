@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ migrations\\ and\\ store"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres migrations and store",
+   "postgres": "https://raw.githubusercontent.com/ReviewStage/vespin/88e0da4eeaf80ff37ceef83a9ea00c7a74781cd0/.github/workflows/ci.yml#L136 step: docker run --detach --name postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ReviewStage/vespin/88e0da4eeaf80ff37ceef83a9ea00c7a74781cd0/.github/workflows/ci.yml#L167 step: pnpm exec vitest run apps/web/tests/storage-schema.test.ts apps/web/tests/drizzle-schema.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm exec vitest run apps/web/tests/storage-schema.test.ts apps/web/tests/drizzle-schema.test.ts",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_UNPOOLED": "postgresql://vespin:vespin@localhost:5432/vespin",
+    "APP_STORE_TEST_DATABASE_URL": "postgresql://vespin:vespin@localhost:5432/vespin",
+    "SEGMENT_DOWNLOAD_TIMEOUT_MINS": "1"
+   },
+   "regex": "Postgres\\ migrations\\ and\\ store",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ReviewStage/vespin/88e0da4eeaf80ff37ceef83a9ea00c7a74781cd0/.github/workflows/ci.yml#L167",
+  "https://raw.githubusercontent.com/ReviewStage/vespin/88e0da4eeaf80ff37ceef83a9ea00c7a74781cd0/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

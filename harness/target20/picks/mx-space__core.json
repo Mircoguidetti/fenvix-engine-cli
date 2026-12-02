@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(shard\\ .+?/.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (shard ${{ matrix.shard }}/${{ strategy.job-total }})",
+   "postgres": "https://raw.githubusercontent.com/mx-space/core/9c77ef65e3d6927ae043ecd94a199cd80016912e/.github/workflows/ci.yml#L94 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mx-space/core/9c77ef65e3d6927ae043ecd94a199cd80016912e/.github/workflows/ci.yml#L224 step: pnpm -C apps/core exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm -C apps/core exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}",
+   "step_env": {
+    "NODE_ENV": "development",
+    "CI": "True",
+    "REDIS_BINARY_PATH": "/usr/bin/redis-server",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "SNOWFLAKE_WORKER_ID": "1",
+    "PG_VERIFY_URL": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_URL": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_CONNECTION_STRING": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_HOST": "127.0.0.1",
+    "PG_PORT": "5432",
+    "PG_USER": "mx",
+    "PG_PASSWORD": "mx",
+    "PG_DATABASE": "mx_core_test"
+   },
+   "env": {
+    "REDISMS_DISABLE_POSTINSTALL": "1",
+    "NODE_ENV": "development",
+    "CI": "True",
+    "REDIS_BINARY_PATH": "/usr/bin/redis-server",
+    "REDISMS_SYSTEM_BINARY": "/usr/bin/redis-server",
+    "SNOWFLAKE_WORKER_ID": "1",
+    "PG_VERIFY_URL": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_URL": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_CONNECTION_STRING": "postgres://mx:mx@127.0.0.1:5432/mx_core_test",
+    "PG_HOST": "127.0.0.1",
+    "PG_PORT": "5432",
+    "PG_USER": "mx",
+    "PG_PASSWORD": "mx",
+    "PG_DATABASE": "mx_core_test"
+   },
+   "regex": "Test\\ \\(shard\\ .+?/.*?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/mx-space/core/9c77ef65e3d6927ae043ecd94a199cd80016912e/.github/workflows/ci.yml#L224",
+  "",
+  ""
+ ]
+}

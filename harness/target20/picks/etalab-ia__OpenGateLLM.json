@@ -1,0 +1,52 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/_run_tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "Tests / Integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration tests",
+   "postgres": "https://raw.githubusercontent.com/etalab-ia/OpenGateLLM/9df6df7f86d64477752b9ee2a07c21d169d779ea/.github/workflows/_run_tests.yml#L64 compose step: docker compose --file compose.example.yml up (postgres image in compose.example.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/etalab-ia/OpenGateLLM/9df6df7f86d64477752b9ee2a07c21d169d779ea/.github/workflows/_run_tests.yml#L69 step: pytest api/tests/integration --config-file=pyproject.toml -n 4 --cov=./api --cov-report="
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest api/tests/integration --config-file=pyproject.toml -n 4 --cov=./api --cov-report=",
+   "step_env": {},
+   "env": {},
+   "regex": "Tests / Integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "pull_request.yml",
+   ".github/workflows/_run_tests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/etalab-ia/OpenGateLLM/9df6df7f86d64477752b9ee2a07c21d169d779ea/.github/workflows/_run_tests.yml#L69",
+  "",
+  ""
+ ]
+}

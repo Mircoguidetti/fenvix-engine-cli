@@ -1,0 +1,78 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/withObsrvr/stellarbeat/0ef5774cdeea7c72eda99fb28049d67359d25273/.github/workflows/ci-cd.yml#L20 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/withObsrvr/stellarbeat/0ef5774cdeea7c72eda99fb28049d67359d25273/.github/workflows/ci-cd.yml#L102 step: pnpm test:unit",
+     "https://raw.githubusercontent.com/withObsrvr/stellarbeat/0ef5774cdeea7c72eda99fb28049d67359d25273/package.json#L12 test:unit: jest --testPathIgnorePatterns '\\.integration\\.test' --maxWorkers=50%"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test:unit",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_DATABASE": "radar_test",
+    "NODE_ENV": "test",
+    "DATABASE_TEST_URL": "postgres://postgres:postgres@localhost:5432/radar_test",
+    "IPSTACK_ACCESS_KEY": "test-key",
+    "HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "NETWORK_LEDGER_VERSION": "25",
+    "NETWORK_OVERLAY_VERSION": "40",
+    "NETWORK_OVERLAY_MIN_VERSION": "35",
+    "NETWORK_STELLAR_CORE_VERSION": "25.0.0",
+    "NETWORK_QUORUM_SET": "[\"GCGB2S2KGYARPVIA37HYZXVRM2YZUEXA6S33ZU5BUDC6THSB62LZSTYH\"]",
+    "NETWORK_KNOWN_PEERS": "[[\"localhost\", 11625]]",
+    "NETWORK_ID": "testnet",
+    "NETWORK_PASSPHRASE": "Test SDF Network ; September 2015",
+    "NETWORK_NAME": "Stellar Testnet",
+    "AWS_ACCESS_KEY": "test-access-key",
+    "AWS_SECRET_ACCESS_KEY": "test-secret-key",
+    "AWS_BUCKET_NAME": "test-bucket",
+    "AWS_REGION": "us-east-1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=50% https://raw.githubusercontent.com/withObsrvr/stellarbeat/0ef5774cdeea7c72eda99fb28049d67359d25273/package.json#L12",
+  "",
+  ""
+ ]
+}

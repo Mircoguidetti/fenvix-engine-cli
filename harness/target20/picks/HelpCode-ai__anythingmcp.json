@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint,\\ typecheck,\\ test,\\ build\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint, typecheck, test, build)",
+   "postgres": "https://raw.githubusercontent.com/HelpCode-ai/anythingmcp/8dfd8b84546100a1155fedde61f1c8f1e73cc30a/.github/workflows/ci.yml#L54 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HelpCode-ai/anythingmcp/8dfd8b84546100a1155fedde61f1c8f1e73cc30a/.github/workflows/ci.yml#L91 step: node --test scripts/validate-adapters.test.mjs scripts/adapter-new.test.mjs scripts/generate-llms-txt.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "node --test scripts/validate-adapters.test.mjs scripts/adapter-new.test.mjs scripts/generate-llms-txt.test.mjs",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://amcp:testpassword@localhost:5432/anythingmcp_test",
+    "AUDIT_TEST_DATABASE_URL": "postgresql://amcp:testpassword@localhost:5432/anythingmcp_test",
+    "TOOL_RATE_LIMIT_TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "JWT_SECRET": "ci-test-jwt-secret-at-least-32-chars-aaaaaa",
+    "ENCRYPTION_KEY": "ci-test-encryption-key-32-chars-aaaaaaaa",
+    "NODE_ENV": "production",
+    "DEPLOYMENT_MODE": "cloud",
+    "MCP_AUTH_MODE": "oauth2",
+    "PORT": "4100",
+    "CORS_ORIGIN": "http://localhost:3000",
+    "SERVER_URL": "http://localhost:4100",
+    "FRONTEND_URL": "http://localhost:3000",
+    "FILES_WORKER_HOST": "127.0.0.1",
+    "FILES_WORKER_PORT": "8891",
+    "FILES_WORKER_TOKEN": "ci-files-worker-token-aaaaaaaa"
+   },
+   "regex": "Backend\\ \\(lint,\\ typecheck,\\ test,\\ build\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/HelpCode-ai/anythingmcp/8dfd8b84546100a1155fedde61f1c8f1e73cc30a/.github/workflows/ci.yml#L91",
+  "",
+  ""
+ ]
+}

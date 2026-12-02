@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CWNU-Open-Source-Community/NovaJudge/c1695654cc7caa8ae5608003d2bb258fe72abf35/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CWNU-Open-Source-Community/NovaJudge/c1695654cc7caa8ae5608003d2bb258fe72abf35/.github/workflows/ci.yml#L72 step: npm run test:database-upgrade",
+     "https://raw.githubusercontent.com/CWNU-Open-Source-Community/NovaJudge/c1695654cc7caa8ae5608003d2bb258fe72abf35/package.json#L50 test:database-upgrade: node --test scripts/database-upgrade.integration.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run test:database-upgrade",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://novajudge:ci-${{ github.run_id }}-${{ github.run_attempt }}@127.0.0.1:5432/novajudge_ci?schema=public",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "JWT_SECRET": "ci-${{ github.sha }}",
+    "GO_JUDGE_API": "http://127.0.0.1:5050",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/CWNU-Open-Source-Community/NovaJudge/c1695654cc7caa8ae5608003d2bb258fe72abf35/package.json#L50",
+  "",
+  ""
+ ]
+}

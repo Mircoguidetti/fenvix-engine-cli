@@ -1,0 +1,102 @@
+{
+ "workflow_file": "ci.backend-api.yml",
+ "workflow_path": ".github/workflows/ci.backend-api.yml",
+ "test_workflow_file": ".github/workflows/ci.backend-api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(pytest\\)",
+  "Pytest",
+  "Pytest\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Integration Tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L111 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L155 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ Tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test",
+   "name": "Pytest",
+   "postgres": "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L111 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L196 step: uv run pytest tests/ -q"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/ -q",
+   "step_env": {},
+   "env": {},
+   "regex": "Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "coverage",
+   "name": "Pytest coverage",
+   "postgres": "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L111 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml step: uv run pytest tests/    --cov=app    --cov-report=term-missing    --cov-report=xml:coverage.xml    --cov-report=html:htmlcov"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/    --cov=app    --cov-report=term-missing    --cov-report=xml:coverage.xml    --cov-report=html:htmlcov",
+   "step_env": {},
+   "env": {},
+   "regex": "Pytest\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/.github/workflows/ci.backend-api.yml#L155",
+  "https://raw.githubusercontent.com/Hardhat-Enterprises/AutoAudit/7ef3433058f41407fac18d9128376a9043e80dca/backend-api/pyproject.toml",
+  "config without -n"
+ ]
+}

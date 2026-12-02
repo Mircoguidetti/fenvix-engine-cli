@@ -1,0 +1,62 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scheduler"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scheduler",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/simple-post/core/1c037291781ef92fdab4fae2cd3e598e126b7fa9/.github/workflows/check.yml#L209 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/simple-post/core/1c037291781ef92fdab4fae2cd3e598e126b7fa9/.github/workflows/check.yml#L176 step: yarn workspace @simple-post/scheduler test:i18n",
+     "https://raw.githubusercontent.com/simple-post/core/1c037291781ef92fdab4fae2cd3e598e126b7fa9/scheduler/package.json#L26 test:i18n: node --test lib/i18n/check-catalogs.mjs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "yarn workspace @simple-post/scheduler test:i18n",
+   "step_env": {},
+   "env": {
+    "NODE_OPTIONS": "--max_old_space_size=4096",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/simplepost_review",
+    "INTEGRATION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/simplepost_review",
+    "BETTER_AUTH_SECRET": "local-review-better-auth-secret-at-least-32",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "SELF_HOSTED": "false",
+    "GOOGLE_CLIENT_ID": "local-review-google",
+    "GOOGLE_CLIENT_SECRET": "local-review-google-secret",
+    "RESEND_API_KEY": "re_local_review",
+    "HOMEPAGE_EXPERIMENT_SECRET": "local-review-experiment-secret-at-least-32",
+    "ENABLE_OPENAI_TEST_LOGIN": "true"
+   },
+   "regex": "scheduler",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/simple-post/core/1c037291781ef92fdab4fae2cd3e598e126b7fa9/scheduler/package.json#L26",
+  "",
+  ""
+ ]
+}

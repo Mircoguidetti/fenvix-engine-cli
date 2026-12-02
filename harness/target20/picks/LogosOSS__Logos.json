@@ -1,0 +1,83 @@
+{
+ "workflow_file": "logos_test.yml",
+ "workflow_path": ".github/workflows/logos_test.yml",
+ "test_workflow_file": ".github/workflows/logos_test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test",
+  "Test\\ Agent"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/.github/workflows/logos_test.yml#L33 services.postgres.image postgres:17.11-trixie@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/.github/workflows/logos_test.yml#L95 step: coverage run --source=src,../scripts -m pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "coverage run --source=src,../scripts -m pytest",
+   "step_env": {},
+   "env": {
+    "NIGHTLY_TEST_DB_URL": "postgresql://postgres@127.0.0.1:15432/postgres"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-agent",
+   "name": "Test Agent",
+   "postgres": "https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/.github/workflows/logos_test.yml#L33 services.security-postgres.image postgres:17.11",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/.github/workflows/logos_test.yml#L230 step: .venv/bin/python -m coverage run --source=app,workspace -m pytest -q --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": ".venv/bin/python -m coverage run --source=app,workspace -m pytest -q --tb=short",
+   "step_env": {},
+   "env": {
+    "SECURITY_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:test-password@localhost:5432/security_tests"
+   },
+   "regex": "Test\\ Agent",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/.github/workflows/logos_test.yml#L95",
+  "https://raw.githubusercontent.com/LogosOSS/Logos/fc31b42ccce12935007c58f4bff5799e35cdd7f1/logos-orchestrator/pyproject.toml",
+  "config without -n"
+ ]
+}

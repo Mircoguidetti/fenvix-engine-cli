@@ -1,0 +1,57 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / smoke\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "smoke",
+   "name": "smoke (${{ matrix.group }})",
+   "postgres": "https://raw.githubusercontent.com/corten-run/corten/7f97aac2b807821d60ce9ba6bdd5a2790afb1be2/.github/workflows/ci.yml#L440 step: docker run -d --name feeds-pg --network feeds -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=feeds postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/corten-run/corten/7f97aac2b807821d60ce9ba6bdd5a2790afb1be2/.github/workflows/ci.yml#L201 step: npm run check",
+     "https://raw.githubusercontent.com/corten-run/corten/7f97aac2b807821d60ce9ba6bdd5a2790afb1be2/package.json#L9 check: npm run check:types && node scripts/build-js.mjs --check && node scripts/wire.mjs && node scripts/events.mjs && node scripts/openapi.mjs && node scripts/format."
+    ]
+   },
+   "key_env": [],
+   "cmd": "npm run check",
+   "step_env": {},
+   "env": {
+    "PARTS": " ${{ matrix.parts }} ",
+    "PUSH_BEFORE": "${{ github.event.before }}",
+    "DISPATCH_BASE": "${{ inputs.base }}",
+    "GITHUB_TOKEN": "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.token || '' }}"
+   },
+   "regex": "checks / smoke\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "group"
+    ],
+    "first_entry": {
+     "parts": "npm-check"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (group) https://raw.githubusercontent.com/corten-run/corten/7f97aac2b807821d60ce9ba6bdd5a2790afb1be2/package.json#L9",
+  "",
+  ""
+ ]
+}

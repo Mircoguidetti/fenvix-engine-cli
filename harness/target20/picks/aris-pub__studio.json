@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml#L67 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml#L128 step: uv run pytest -n4 --dist=loadscope --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -n4 --dist=loadscope --tb=short",
+   "step_env": {},
+   "env": {
+    "JWT_SECRET_KEY": "test_secret_key_for_ci_environment_32_chars_minimum",
+    "INTERNAL_SHARED_SECRET": "test_internal_shared_secret_for_ci_32_chars_minimum"
+   },
+   "regex": "unit\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/aris-pub/studio/ed55502ab1eb4d065906b363d09e4a99d3eb2ab0/.github/workflows/ci.yml#L128",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "go-ci.yml",
+ "workflow_path": ".github/workflows/go-ci.yml",
+ "test_workflow_file": ".github/workflows/go-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Vet,\\ lint,\\ vuln,\\ Specter\\ gate\\ and\\ race\\ tests\\ \\(all\\ but\\ internal/server\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Vet, lint, vuln, Specter gate and race tests (all but internal/server)",
+   "postgres": "https://raw.githubusercontent.com/Hanalyx/OpenWatch/027aae34121d1c4bdf547c08a884038f15db4b4e/.github/workflows/go-ci.yml#L171 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hanalyx/OpenWatch/027aae34121d1c4bdf547c08a884038f15db4b4e/.github/workflows/go-ci.yml#L422 step: npx vitest run --reporter=junit --outputFile=/tmp/vitest-junit.xml --reporter=default"
+    ]
+   },
+   "key_env": [],
+   "cmd": "npx vitest run --reporter=junit --outputFile=/tmp/vitest-junit.xml --reporter=default",
+   "step_env": {},
+   "env": {
+    "OPENWATCH_TEST_DSN": "postgres://openwatch:openwatch_ci@127.0.0.1:5432/openwatch_go_test?sslmode=disable",
+    "GOFLAGS": "",
+    "OPENWATCH_TEST_DSN_ALLOW_NONTEST": "no",
+    "OPENWATCH_PACKAGING_BUILD": "1",
+    "OPENWATCH_SSH_CONTAINER_TESTS": "1"
+   },
+   "regex": "Vet,\\ lint,\\ vuln,\\ Specter\\ gate\\ and\\ race\\ tests\\ \\(all\\ but\\ internal/server\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Hanalyx/OpenWatch/027aae34121d1c4bdf547c08a884038f15db4b4e/.github/workflows/go-ci.yml#L422",
+  "https://raw.githubusercontent.com/Hanalyx/OpenWatch/027aae34121d1c4bdf547c08a884038f15db4b4e/frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

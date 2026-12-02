@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Social\\-service\\ integration\\ specs\\ \\(PostgreSQL\\)",
+  "Chat\\-delivery\\-service\\ integration\\ specs\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-social-integration",
+   "name": "Social-service integration specs (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/.github/workflows/ci.yml#L293 services.postgres.image postgres:18-alpine@sha256:1018733457011bf88d81db98cf43aac6d5150afc18787dbe204771fedf80ff95",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/.github/workflows/ci.yml#L623 step: echo \"on disk: $on_disk spec(s); jest ran $suites suite(s), $tests test(s), $skipped skipped\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "echo \"on disk: $on_disk spec(s); jest ran $suites suite(s), $tests test(s), $skipped skipped\"",
+   "step_env": {},
+   "env": {
+    "SOCIAL_IT_DATABASE_URL": "postgres://canari:it-probe@localhost:5432/social_it",
+    "SOCIAL_IT_REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "Social\\-service\\ integration\\ specs\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-chat-delivery-integration",
+   "name": "Chat-delivery-service integration specs (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/.github/workflows/ci.yml#L293 services.postgres.image postgres:18-alpine@sha256:1018733457011bf88d81db98cf43aac6d5150afc18787dbe204771fedf80ff95",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/.github/workflows/ci.yml#L623 step: echo \"on disk: $on_disk spec(s); jest ran $suites suite(s), $tests test(s), $skipped skipped\""
+    ]
+   },
+   "key_env": [],
+   "cmd": "echo \"on disk: $on_disk spec(s); jest ran $suites suite(s), $tests test(s), $skipped skipped\"",
+   "step_env": {},
+   "env": {
+    "CHAT_DELIVERY_IT_DATABASE_URL": "postgres://canari:it-probe@localhost:5432/chat_it"
+   },
+   "regex": "Chat\\-delivery\\-service\\ integration\\ specs\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/.github/workflows/ci.yml#L623",
+  "https://raw.githubusercontent.com/emse-students/canari/4ccd9c1a5856ebcd362c0623bb32f7a23ae70e8d/apps/social-service/package.json",
+  "config without a serial key"
+ ]
+}

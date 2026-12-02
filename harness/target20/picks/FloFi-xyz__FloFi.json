@@ -1,0 +1,67 @@
+{
+ "workflow_file": "contracts.yml",
+ "workflow_path": ".github/workflows/contracts.yml",
+ "test_workflow_file": ".github/workflows/contracts.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Contracts,\\ reference\\ app,\\ dependencies\\ and\\ SBOM"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contracts",
+   "name": "Contracts, reference app, dependencies and SBOM",
+   "postgres": "https://raw.githubusercontent.com/FloFi-xyz/FloFi/eda7f5c0c1ab3b0b5ba1a2eec3c0f4b7b47c0b8a/.github/workflows/contracts.yml#L35 services.postgres.image postgres:18.6-bookworm@sha256:3725f4e2499eef5134592b3b4ab79a543ed7f8e533b05b5b637af926630f6650",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FloFi-xyz/FloFi/eda7f5c0c1ab3b0b5ba1a2eec3c0f4b7b47c0b8a/.github/workflows/contracts.yml#L213 step: pnpm test --reporter=default --reporter=json --outputFile=\"$RUNNER_TEMP/flofi-agent-unit.json\"",
+     "https://raw.githubusercontent.com/FloFi-xyz/FloFi/eda7f5c0c1ab3b0b5ba1a2eec3c0f4b7b47c0b8a/package.json#L13 test: vitest run packages apps/reference-dapp/src apps/reference-dapp/backend --exclude '**/*.fork.test.ts' --exclude '**/*.pg.test.ts' --exclude '**/*.live.test.ts' "
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm test --reporter=default --reporter=json --outputFile=\"$RUNNER_TEMP/flofi-agent-unit.json\"",
+   "step_env": {},
+   "env": {
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "DO_NOT_TRACK": "1",
+    "COREPACK_ENABLE_AUTO_PIN": "0",
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "FLOFI_E2E_APP_PORT": "3100",
+    "GH_TOKEN": "${{ github.token }}",
+    "REVISION": "${{ github.sha }}",
+    "REPOSITORY": "${{ github.repository }}",
+    "SERVER": "${{ github.server_url }}",
+    "FLOFI_ARCHIVE_CACHE_HIT": "${{ steps.archives.outputs.cache-hit }}"
+   },
+   "regex": "Contracts,\\ reference\\ app,\\ dependencies\\ and\\ SBOM",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/FloFi-xyz/FloFi/eda7f5c0c1ab3b0b5ba1a2eec3c0f4b7b47c0b8a/package.json#L13",
+  "https://raw.githubusercontent.com/FloFi-xyz/FloFi/eda7f5c0c1ab3b0b5ba1a2eec3c0f4b7b47c0b8a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

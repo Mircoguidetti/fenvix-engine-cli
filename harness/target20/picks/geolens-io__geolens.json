@@ -1,0 +1,194 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CLI\\ Tests",
+  "Backend\\ Tests\\ \\(.+?/4\\)",
+  "SQL\\ Server\\ Import",
+  "AI\\ Evals\\ \\(live\\ provider\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cli-test",
+   "name": "CLI Tests",
+   "postgres": "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml#L1372 step: docker run -d --name cli-test-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml step: uv run --project ../backend pytest -v    tests/test_manifest_schema.py    tests/test_manifest_validate.py    tests/test_manifest_apply.py    tests/test_manifest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --project ../backend pytest -v    tests/test_manifest_schema.py    tests/test_manifest_validate.py    tests/test_manifest_apply.py    tests/test_manifest_examples.py    tests/test_manifest_cli_offline.py",
+   "step_env": {},
+   "env": {
+    "JWT_SECRET_KEY": "cli-test-padding-key-32characters-here",
+    "POSTGRES_USER": "geolens",
+    "POSTGRES_PASSWORD": "geolens_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "postgres",
+    "GEOLENS_ADMIN_USERNAME": "admin",
+    "GEOLENS_ADMIN_PASSWORD": "geolens-ci-admin-password",
+    "PYTHONPATH": "backend"
+   },
+   "regex": "CLI\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml#L1602 step: docker run -d --name test-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml step: uv run pytest -v    tests/test_manifest_apply_api.py    tests/test_manifest_apply_service.py    tests/test_manifest_apply_vrt.py    tests/test_manifest_apply_ro"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest -v    tests/test_manifest_apply_api.py    tests/test_manifest_apply_service.py    tests/test_manifest_apply_vrt.py    tests/test_manifest_apply_roundtrip.py    tests/test_layering.py",
+   "step_env": {},
+   "env": {
+    "SHARD_COUNT": "4",
+    "POSTGRES_USER": "geolens",
+    "POSTGRES_PASSWORD": "geolens_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "postgres",
+    "JWT_SECRET_KEY": "test-secret-key-for-ci-padding-32chars",
+    "GEOLENS_ADMIN_USERNAME": "admin",
+    "GEOLENS_ADMIN_PASSWORD": "geolens-ci-admin-password",
+    "PYTHONPATH": ".",
+    "COVERAGE_CORE": "sysmon",
+    "COVERAGE_FILE": "coverage.shard-${{ matrix.shard }}",
+    "GEOLENS_REQUIRE_TS_SDK": "1",
+    "NPM_CONFIG_FETCH_TIMEOUT": "30000",
+    "NPM_CONFIG_FETCH_RETRIES": "2"
+   },
+   "regex": "Backend\\ Tests\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "database-import-mssql",
+   "name": "SQL Server Import",
+   "postgres": "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml#L1602 step: docker run -d --name test-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml step: docker run --rm --network geolens-mssql    -e POSTGRES_HOST -e POSTGRES_PORT -e POSTGRES_USER -e POSTGRES_PASSWORD    -e POSTGRES_DB -e JWT_SECRET_KEY -e GEOLEN"
+    ]
+   },
+   "key_env": [],
+   "cmd": "docker run --rm --network geolens-mssql    -e POSTGRES_HOST -e POSTGRES_PORT -e POSTGRES_USER -e POSTGRES_PASSWORD    -e POSTGRES_DB -e JWT_SECRET_KEY -e GEOLENS_ADMIN_USERNAME    -e GEOLENS_ADMIN_PASSWORD -e GEOLENS_TEST_MSSQL_HOST    -e GEOLENS_TEST_MSSQL_PORT -e GEOLENS_TEST_MSSQL_DATABASE    -e GEOLENS_TEST_MSSQL_USER -e GEOLENS_TEST_MSSQL_PASSWORD    -e GEOLENS_TEST_MSSQL_ADMIN_USER -e GEOLENS_TEST_MSSQL_ADMIN_PASSWORD    -e PYTHONPATH=/repo/backend -e UV_PROJECT_ENVIRONMENT=/tmp/venv    -e UV_CACHE_DIR=/tmp/uv-cache -v \"$PWD:/repo:ro\" -w /repo/backend    --entrypoint sh geolens-api:mssql-ci -c    'uv sync --locked --dev --no-install-project && /tmp/venv/bin/python -m pytest -p no:cacheprovider -v -rs tests/test_database_import_mssql.py'    | tee /tmp/mssql-tests.log",
+   "step_env": {
+    "POSTGRES_HOST": "test-postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "geolens",
+    "POSTGRES_DB": "postgres",
+    "GEOLENS_ADMIN_USERNAME": "admin",
+    "GEOLENS_TEST_MSSQL_HOST": "mssql",
+    "GEOLENS_TEST_MSSQL_PORT": "1433",
+    "GEOLENS_TEST_MSSQL_DATABASE": "GeoLensTest",
+    "GEOLENS_TEST_MSSQL_USER": "geolens_reader",
+    "GEOLENS_TEST_MSSQL_ADMIN_USER": "sa"
+   },
+   "env": {
+    "SQLCMD": "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b",
+    "POSTGRES_HOST": "test-postgres",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "geolens",
+    "POSTGRES_DB": "postgres",
+    "GEOLENS_ADMIN_USERNAME": "admin",
+    "GEOLENS_TEST_MSSQL_HOST": "mssql",
+    "GEOLENS_TEST_MSSQL_PORT": "1433",
+    "GEOLENS_TEST_MSSQL_DATABASE": "GeoLensTest",
+    "GEOLENS_TEST_MSSQL_USER": "geolens_reader",
+    "GEOLENS_TEST_MSSQL_ADMIN_USER": "sa"
+   },
+   "regex": "SQL\\ Server\\ Import",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "ai-evals",
+   "name": "AI Evals (live provider)",
+   "postgres": "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml#L1602 step: docker run -d --name test-postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml#L3046 step: uv run pytest tests/evals/ -v --tb=short"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "cmd": "uv run pytest tests/evals/ -v --tb=short",
+   "step_env": {},
+   "env": {
+    "POSTGRES_USER": "geolens",
+    "POSTGRES_PASSWORD": "geolens_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "postgres",
+    "JWT_SECRET_KEY": "test-secret-key-for-ci-padding-32chars",
+    "GEOLENS_ADMIN_USERNAME": "admin",
+    "GEOLENS_ADMIN_PASSWORD": "geolens-ci-admin-password",
+    "PYTHONPATH": ".",
+    "RUN_AI_EVALS": "1",
+    "ANTHROPIC_API_KEY": "${{ secrets.ANTHROPIC_API_KEY }}"
+   },
+   "regex": "AI\\ Evals\\ \\(live\\ provider\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/cli/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/boardsesh/boardsesh/2f9a74415fe46352f9c30b63e28495729c73f38d/.github/workflows/ci.yml#L1181 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/boardsesh/boardsesh/2f9a74415fe46352f9c30b63e28495729c73f38d/.github/workflows/ci.yml step: vp exec tsx --test --test-concurrency=1 scripts/bootstrap-sync-deletions-cutoff.integration.test.ts scripts/teardown-sync-deletions-cutoff.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "cmd": "vp exec tsx --test --test-concurrency=1 scripts/bootstrap-sync-deletions-cutoff.integration.test.ts scripts/teardown-sync-deletions-cutoff.integration.test.ts",
+   "step_env": {
+    "SYNC_CUTOFF_TEST_ADMIN_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "BASE_REF": "${{ github.base_ref || 'main' }}",
+    "MIGRATION_JOURNAL_DB_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "SYNC_CUTOFF_TEST_ADMIN_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "MIGRATION_REPLAY_DB_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "PGHOST": "localhost",
+    "PGPORT": "5434",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "user_reference_catalog",
+    "DRIZZLE_MIGRATIONS_DIR": "packages/db/drizzle",
+    "SYNC_CUTOFF_ADMIN_DATABASE_URL": "postgres://postgres:postgres@localhost:5434/user_reference_catalog",
+    "SYNC_CUTOFF_DEVELOPMENT_BOOTSTRAP": "true",
+    "USER_REFERENCE_CATALOG_DATABASE_URL": "postgres://postgres:postgres@localhost:5434/user_reference_catalog",
+    "SERIAL_PLAN_DB_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "SERIAL_PLAN_PG_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "db\\-migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/boardsesh/boardsesh/2f9a74415fe46352f9c30b63e28495729c73f38d/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

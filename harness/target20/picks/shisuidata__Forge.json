@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "compatibility"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "compatibility",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/shisuidata/Forge/570e83909d90337126f1f9a441837ff619febceb/.github/workflows/ci.yml#L72 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/shisuidata/Forge/570e83909d90337126f1f9a441837ff619febceb/.github/workflows/ci.yml#L109 step: pytest tests/test_database_compatibility.py -v --tb=short"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pytest tests/test_database_compatibility.py -v --tb=short",
+   "step_env": {},
+   "env": {
+    "FORGE_SMOKE_DATABASE_URL": "mysql+pymysql://forge:forge@127.0.0.1:3306/forge"
+   },
+   "regex": "compatibility",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/shisuidata/Forge/570e83909d90337126f1f9a441837ff619febceb/.github/workflows/ci.yml#L109",
+  "https://raw.githubusercontent.com/shisuidata/Forge/570e83909d90337126f1f9a441837ff619febceb/pyproject.toml",
+  "config without -n"
+ ]
+}
