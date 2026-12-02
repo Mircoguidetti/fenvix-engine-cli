@@ -1,0 +1,1338 @@
+{
+"mode": "B",
+"route": "search",
+"entries": [
+{
+"repo": "bbvch-ai/aihub-core",
+"sha": "a58c1b1eb3249850356acf94689196808ad467e2",
+"default_branch": "main",
+"workflow_file": "analyze-test-pr.yml",
+"test_workflow_file": ".github/workflows/analyze-test-pr.yml",
+"caller_job": null,
+"test_job_names": [
+"Test\\ .+?.*?"
+],
+"events": [
+{
+"event": "push",
+"fork_ok": null
+},
+{
+"event": "pull_request",
+"fork_ok": true
+}
+],
+"base_category": "K2",
+"run_for": [
+"K1",
+"K2",
+"K3"
+],
+"e2e_job_names": [],
+"k3": {
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+filename%3Aanalyze-test-pr.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 374,
+"n_paths": 374,
+"test_paths": [
+"packages/api/playground/testing/tests/openai/test_openai_audio_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_output_limit_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_stream_format_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_usage_limits.py",
+"packages/api/playground/testing/tests/openai/test_resolve_final_content.py",
+"packages/api/playground/testing/tests/suite/test_suite_service_unit_tests.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py",
+"packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_gateway_cause_extraction.py",
+"packages/bot/playground/testing/tests/test_UserEmailResolution.py",
+"packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_model_gateway_error_handler.py",
+"infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_patched_open_aillm_guardrails.py",
+"packages/agent/swiss_ai_hub/agent/mcp/tests/test_mcp_resource_schemas.py",
+"packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_customer_service.py",
+"packages/api/playground/testing/tests/model/test_model_service_unit_tests.py",
+"packages/pipeline/swiss_ai_hub/pipeline/ops/document/tests/test_classify_document.py",
+"packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_stored_readings.py",
+"packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/integration/test_text_generation_models.py",
+"packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_signed_headers.py",
+"packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_sandbox_files.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py",
+"packages/api/playground/testing/tests/openai/test_openai_structured_output.py",
+"packages/api/playground/testing/tests/openai/test_openai_error_handler_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_access_control_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_chat_disclaimer.py",
+"packages/api/playground/testing/tests/openai/test_openai_streaming_client_lifetime_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_model_gateway_error_handler_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_history_reconstruction.py",
+"e2e/tests/chat-navigation.spec.ts",
+"packages/api/playground/testing/tests/audio/test_audio_chunking.py",
+"e2e/tests/content-security-policy.spec.ts",
+"packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_upstream_cause_rewriting.py",
+"packages/api/playground/testing/tests/runners/test_default_role_access.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_descriptions.py",
+"packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py",
+"packages/sysadmin-api/tests/tenant_admin/test_tenant_disclaimer.py",
+"packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_writing.py",
+"packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_merging.py",
+"packages/api/playground/testing/tests/runners/test_default_role_seeding.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py",
+"packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_function_ids.py",
+"packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_service.py",
+"packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_answer_meta_question.py",
+"packages/api/playground/testing/tests/access/test_access_capability_service_unit_tests.py",
+"packages/core/swiss_ai_hub/core/events/agent/user/tests/unit/test_response_schema.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py",
+"packages/api/playground/testing/tests/threads/test_thread_service_history_unit_tests.py",
+"packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py",
+"packages/agent/swiss_ai_hub/agent/agents/namespace_selection_agent/tests/test_namespace_selection_agent.py",
+"packages/core/swiss_ai_hub/core/generative_ai/knowledge_documents/tests/unit/test_knowledge_semantic_search.py",
+"packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_input_too_large_guard.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_add_scoping.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_filters.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_ownership.py",
+"packages/api/playground/testing/tests/openai/test_openai_api.py",
+"packages/api/playground/testing/tests/openai/test_openai_with_assistants.py",
+"packages/api/playground/testing/tests/openai/test_openai_multi_agent_routing.py",
+"packages/api/playground/testing/tests/openai/test_openai_embeddings_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_model_identity_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_openai_thread_check_before_storing.py",
+"packages/api/playground/testing/tests/openai/test_openai_structured_request_unit_tests.py",
+"packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py",
+"infra/deployment/tests/pii_guardrail/echo_llm.py",
+"packages/api/playground/testing/tests/audio/test_transcription_gateway_contract.py",
+"packages/core/swiss_ai_hub/core/auth/access/tests/unit/test_model_access.py",
+"packages/agent/swiss_ai_hub/agent/imap/tests/test_mail_language_detector.py",
+"packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_proxy_settings.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py",
+"packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_detect_meta_question.py",
+"packages/core/swiss_ai_hub/core/infrastructure/langfuse/tests/unit/test_langfuse_provisioner.py",
+"packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/integration/test_structured_extraction_live.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like_guardrails.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+openai&per_page=100&page=4"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 9,
+"n_paths": 9,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/unit/bge_m3_provider_counts.json"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 357,
+"n_paths": 357,
+"test_paths": [
+"packages/api/playground/testing/tests/openai/test_resolve_final_content.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py",
+"packages/agent/playground/minimal_workflow/simple_workflow/tests/test_simple_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_event_sizes.py",
+"packages/agent/app/rag_agent/tests/test_rag_templates.py",
+"packages/pipeline/swiss_ai_hub/pipeline/io/tests/test_ingestion_marking.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrievers/tests/unit/test_knowledge_retriever.py",
+"packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_agent_description_guard.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_finalize_rag_stop.py",
+"packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history.py",
+"packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_format_chat_history.py",
+"packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_image_budget.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_image_admission.py",
+"infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py",
+"packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_meta_question_gate.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_retrieve_nodes.py",
+"packages/agent/swiss_ai_hub/agent/imap/tests/test_attachment_text_extractor.py",
+"ee/swiss_ai_hub/ee/agents/universal_agent/tests/test_universal_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/tests/test_task_llm_call_sites.py",
+"packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history_drops_empty_turns.py",
+"packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_parent_summary_post_processor.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_memory_capability.py",
+"packages/core/swiss_ai_hub/core/generative_ai/processors/tests/unit/test_min_max_score_normalizer.py",
+"packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_web_fetch.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_condense_rejects_empty_output.py",
+"packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_existing_milvus_vector_stores.py",
+"packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/integration/test_rewrite_document_metadata.py",
+"packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_extend_nodes_with_summary_nodes.py",
+"packages/agent/playground/minimal_workflow/mcp_react_workflow/tests/test_mcp_react_agent.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_capability_tools.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_loop_capability.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/integration/test_exact_budgets_against_litellm.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_web_search_capability.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_classification_filters.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_context_sufficient_guard.py",
+"packages/core/swiss_ai_hub/core/distributor/tests/unit/test_external_agent_event_distributor.py",
+"packages/agent/swiss_ai_hub/agent/agents/expert_rag_agent/tests/test_expert_rag_agent_decline_metadata.py",
+"packages/agent/playground/minimal_workflow/user_memory_workflow/tests/test_user_memory_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py",
+"ee/swiss_ai_hub/ee/agents/email_classification_agent/tests/test_email_classification_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_memory_blocks_respect_token_budget.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_markdown_parser.py",
+"packages/agent/swiss_ai_hub/agent/conversation_metadata/tests/test_conversation_metadata_step_functions.py",
+"packages/agent/playground/minimal_workflow/agent_in_the_loop_workflow/tests/test_agent_in_the_loop_agent.py",
+"packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py",
+"packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_milvus_vector_store_factory.py",
+"packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_knowledge_extraction_agent.py",
+"packages/agent/playground/minimal_workflow/llama_index_workflow/tests/test_llama_index_agent.py",
+"packages/core/swiss_ai_hub/core/generative_ai/rerank/tests/unit/test_rerank_nodes.py",
+"packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_few_shot_guard.py",
+"packages/core/swiss_ai_hub/core/events/tests/unit/test_nested_chat_message_serialization.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/types/tests/unit/test_ingested_node.py",
+"packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_terminal_recovery.py",
+"packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_context_sufficient_guard.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_combine_nodes_in_order.py",
+"packages/core/swiss_ai_hub/core/routes/chat/test_chat_service_drain.py",
+"packages/agent/swiss_ai_hub/agent/agents/web_fetch_agent/tests/test_web_fetch_agent.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_structured_answer.py",
+"packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_anonymisation.py",
+"packages/pipeline/swiss_ai_hub/pipeline/types/tests/test_ref_doc_document.py",
+"packages/agent/playground/minimal_workflow/bounded_loop/tests/test_bounded_loop_agent.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_stored_image_signer.py",
+"packages/api/playground/testing/tests/agent/test_agent_api.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_customer_attribution.py",
+"packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_sensitive_info_guard.py",
+"packages/api/playground/testing/tests/memory/test_memory_api.py",
+"packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_followup_affirmation.py",
+"packages/core/swiss_ai_hub/core/events/agent/memory/tests/unit/test_memory_request_events.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/evaluation/classification_evaluation.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_token_counting_usage_fallback.py",
+"packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_vector_prev_next_post_processor.py",
+"packages/core/swiss_ai_hub/core/events/agent/web_search/tests/unit/test_web_search_events.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_retrieved_context_reserve.py",
+"packages/agent/swiss_ai_hub/agent/dispatchers/tests/test_run_anonymisation.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_start_event.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_agent.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_calls_end_to_end.py",
+"packages/agent/swiss_ai_hub/agent/agents/mcp_react_agent/tests/test_mcp_react_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_llm_override.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_empty_condensation_refusal.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_file_ranking.py",
+"packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_files_capability.py",
+"packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_notes_agent.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/extraction/tests/unit/test_document_extractor.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py",
+"packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/integration/test_classification_evaluation_live.py",
+"packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py",
+"packages/agent/playground/minimal_workflow/multi_locale_workflow/tests/test_multi_locale_agent.py",
+"packages/core/swiss_ai_hub/core/events/agent/common/tests/unit/test_condenser_event_reads_historical_blanks.py",
+"packages/core/swiss_ai_hub/core/displayers/tests/unit/test_event_displayer.py",
+"packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_unpriced_models.py",
+"packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_metadata_filters.py",
+"packages/core/swiss_ai_hub/core/events/agent/web_fetch/tests/unit/test_web_fetch_events.py",
+"packages/agent/swiss_ai_hub/agent/agents/retrieval_agent/tests/test_retrieval_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent.py",
+"packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_async_memory_decoupling.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+llama_index&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+llama_index&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+llama_index&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+llama_index&per_page=100&page=4"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abbvch-ai%2Faihub-core+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_audio_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_audio_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_output_limit_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_output_limit_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_stream_format_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_stream_format_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_usage_limits.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_usage_limits.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_resolve_final_content.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_resolve_final_content.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/suite/test_suite_service_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/suite/test_suite_service_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_gateway_cause_extraction.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_gateway_cause_extraction.py"
+},
+{
+"term": "openai",
+"path": "packages/bot/playground/testing/tests/test_UserEmailResolution.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/bot/playground/testing/tests/test_UserEmailResolution.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_model_gateway_error_handler.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_model_gateway_error_handler.py"
+},
+{
+"term": "openai",
+"path": "infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_patched_open_aillm_guardrails.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_patched_open_aillm_guardrails.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/mcp/tests/test_mcp_resource_schemas.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/mcp/tests/test_mcp_resource_schemas.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_customer_service.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_customer_service.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/model/test_model_service_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/model/test_model_service_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/ops/document/tests/test_classify_document.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/ops/document/tests/test_classify_document.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_stored_readings.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_stored_readings.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/integration/test_text_generation_models.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/integration/test_text_generation_models.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_signed_headers.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_signed_headers.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_sandbox_files.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_pipe_sandbox_files.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_structured_output.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_structured_output.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_error_handler_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_error_handler_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_access_control_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_access_control_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_chat_disclaimer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_chat_disclaimer.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_streaming_client_lifetime_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_streaming_client_lifetime_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_model_gateway_error_handler_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_model_gateway_error_handler_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_history_reconstruction.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_history_reconstruction.py"
+},
+{
+"term": "openai",
+"path": "e2e/tests/chat-navigation.spec.ts",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/e2e/tests/chat-navigation.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/audio/test_audio_chunking.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/audio/test_audio_chunking.py"
+},
+{
+"term": "openai",
+"path": "e2e/tests/content-security-policy.spec.ts",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/e2e/tests/content-security-policy.spec.ts"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_upstream_cause_rewriting.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/exceptions/tests/unit/test_upstream_cause_rewriting.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/runners/test_default_role_access.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/runners/test_default_role_access.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_descriptions.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_descriptions.py"
+},
+{
+"term": "openai",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py"
+},
+{
+"term": "openai",
+"path": "packages/sysadmin-api/tests/tenant_admin/test_tenant_disclaimer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/sysadmin-api/tests/tenant_admin/test_tenant_disclaimer.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_writing.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_writing.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_merging.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_note_merging.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/runners/test_default_role_seeding.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/runners/test_default_role_seeding.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_function_ids.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/openwebui/tests/unit/test_function_ids.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_service.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_service.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_answer_meta_question.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_answer_meta_question.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/access/test_access_capability_service_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/access/test_access_capability_service_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/events/agent/user/tests/unit/test_response_schema.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/agent/user/tests/unit/test_response_schema.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/threads/test_thread_service_history_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/threads/test_thread_service_history_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/namespace_selection_agent/tests/test_namespace_selection_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/namespace_selection_agent/tests/test_namespace_selection_agent.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/knowledge_documents/tests/unit/test_knowledge_semantic_search.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/knowledge_documents/tests/unit/test_knowledge_semantic_search.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_input_too_large_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_input_too_large_guard.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_add_scoping.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_add_scoping.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_filters.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_filters.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_ownership.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_ownership.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_api.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_api.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_with_assistants.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_with_assistants.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_multi_agent_routing.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_multi_agent_routing.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_embeddings_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_embeddings_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_model_identity_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_model_identity_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_thread_check_before_storing.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_thread_check_before_storing.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_openai_structured_request_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_structured_request_unit_tests.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py"
+},
+{
+"term": "openai",
+"path": "infra/deployment/tests/pii_guardrail/echo_llm.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/infra/deployment/tests/pii_guardrail/echo_llm.py"
+},
+{
+"term": "openai",
+"path": "packages/api/playground/testing/tests/audio/test_transcription_gateway_contract.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/audio/test_transcription_gateway_contract.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/auth/access/tests/unit/test_model_access.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/auth/access/tests/unit/test_model_access.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/imap/tests/test_mail_language_detector.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/imap/tests/test_mail_language_detector.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_proxy_settings.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/litellm/tests/unit/test_lite_llm_proxy_settings.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py"
+},
+{
+"term": "openai",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_detect_meta_question.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_detect_meta_question.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/langfuse/tests/unit/test_langfuse_provisioner.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/langfuse/tests/unit/test_langfuse_provisioner.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/integration/test_structured_extraction_live.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/integration/test_structured_extraction_live.py"
+},
+{
+"term": "openai",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like_guardrails.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like_guardrails.py"
+},
+{
+"term": "langchain",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/unit/bge_m3_provider_counts.json",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/unit/bge_m3_provider_counts.json"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/openai/test_resolve_final_content.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_resolve_final_content.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_context_figures.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/simple_workflow/tests/test_simple_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/simple_workflow/tests/test_simple_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_event_sizes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_event_sizes.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/app/rag_agent/tests/test_rag_templates.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/app/rag_agent/tests/test_rag_templates.py"
+},
+{
+"term": "llama_index",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/io/tests/test_ingestion_marking.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/io/tests/test_ingestion_marking.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrievers/tests/unit/test_knowledge_retriever.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrievers/tests/unit/test_knowledge_retriever.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_agent_description_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_agent_description_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_finalize_rag_stop.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_finalize_rag_stop.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_format_chat_history.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_format_chat_history.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_image_budget.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_image_budget.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_image_admission.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_image_admission.py"
+},
+{
+"term": "llama_index",
+"path": "infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/infra/deployment/tests/pii_guardrail/test_pii_guardrail_e2e.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_client_lifecycle.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_meta_question_gate.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_meta_question_gate.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_retrieve_nodes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_retrieve_nodes.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/imap/tests/test_attachment_text_extractor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/imap/tests/test_attachment_text_extractor.py"
+},
+{
+"term": "llama_index",
+"path": "ee/swiss_ai_hub/ee/agents/universal_agent/tests/test_universal_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/ee/swiss_ai_hub/ee/agents/universal_agent/tests/test_universal_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/tests/test_task_llm_call_sites.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/tests/test_task_llm_call_sites.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history_drops_empty_turns.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/chat_history/tests/unit/test_limit_chat_history_drops_empty_turns.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_parent_summary_post_processor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_parent_summary_post_processor.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_memory_capability.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_memory_capability.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/processors/tests/unit/test_min_max_score_normalizer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/processors/tests/unit/test_min_max_score_normalizer.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_web_fetch.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_web_fetch.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_condense_rejects_empty_output.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_condense_rejects_empty_output.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_existing_milvus_vector_stores.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_existing_milvus_vector_stores.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/integration/test_rewrite_document_metadata.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/integration/test_rewrite_document_metadata.py"
+},
+{
+"term": "llama_index",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_extend_nodes_with_summary_nodes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_extend_nodes_with_summary_nodes.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/mcp_react_workflow/tests/test_mcp_react_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/mcp_react_workflow/tests/test_mcp_react_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_capability_tools.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_capability_tools.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_loop_capability.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_tool_loop_capability.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/integration/test_exact_budgets_against_litellm.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/tokenizers/tests/integration/test_exact_budgets_against_litellm.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_web_search_capability.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_web_search_capability.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_classification_filters.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_classification_filters.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_context_sufficient_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_do_context_sufficient_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/distributor/tests/unit/test_external_agent_event_distributor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/distributor/tests/unit/test_external_agent_event_distributor.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/expert_rag_agent/tests/test_expert_rag_agent_decline_metadata.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/expert_rag_agent/tests/test_expert_rag_agent_decline_metadata.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/user_memory_workflow/tests/test_user_memory_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/user_memory_workflow/tests/test_user_memory_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent_guard_reject_metadata.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_llm_config.py"
+},
+{
+"term": "llama_index",
+"path": "ee/swiss_ai_hub/ee/agents/email_classification_agent/tests/test_email_classification_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/ee/swiss_ai_hub/ee/agents/email_classification_agent/tests/test_email_classification_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_memory_blocks_respect_token_budget.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_memory_blocks_respect_token_budget.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_markdown_parser.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_markdown_parser.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/conversation_metadata/tests/test_conversation_metadata_step_functions.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/conversation_metadata/tests/test_conversation_metadata_step_functions.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/agent_in_the_loop_workflow/tests/test_agent_in_the_loop_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/agent_in_the_loop_workflow/tests/test_agent_in_the_loop_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/infrastructure/mem0/tests/unit/test_mem0_service_search_query_clamping.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_milvus_vector_store_factory.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_milvus_vector_store_factory.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_knowledge_extraction_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_knowledge_extraction_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/llama_index_workflow/tests/test_llama_index_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/llama_index_workflow/tests/test_llama_index_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/rerank/tests/unit/test_rerank_nodes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/rerank/tests/unit/test_rerank_nodes.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_few_shot_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_few_shot_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/events/tests/unit/test_nested_chat_message_serialization.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/tests/unit/test_nested_chat_message_serialization.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/types/tests/unit/test_ingested_node.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/types/tests/unit/test_ingested_node.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_terminal_recovery.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_terminal_recovery.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_context_sufficient_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_context_sufficient_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_combine_nodes_in_order.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/unit/test_combine_nodes_in_order.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/routes/chat/test_chat_service_drain.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/routes/chat/test_chat_service_drain.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/web_fetch_agent/tests/test_web_fetch_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/web_fetch_agent/tests/test_web_fetch_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_structured_answer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_structured_answer.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_anonymisation.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_anonymisation.py"
+},
+{
+"term": "llama_index",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/types/tests/test_ref_doc_document.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/types/tests/test_ref_doc_document.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/bounded_loop/tests/test_bounded_loop_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/bounded_loop/tests/test_bounded_loop_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_stored_image_signer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_stored_image_signer.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/agent/test_agent_api.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/agent/test_agent_api.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_customer_attribution.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_customer_attribution.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_sensitive_info_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/guards/tests/unit/test_sensitive_info_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/memory/test_memory_api.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/memory/test_memory_api.py"
+},
+{
+"term": "llama_index",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/ops/nodes/tests/test_embed_nodes.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_reasoning_free_chat.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_followup_affirmation.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_followup_affirmation.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/events/agent/memory/tests/unit/test_memory_request_events.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/agent/memory/tests/unit/test_memory_request_events.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/evaluation/classification_evaluation.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/evaluation/classification_evaluation.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_token_counting_usage_fallback.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_token_counting_usage_fallback.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_vector_prev_next_post_processor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/processors/tests/integration/test_vector_prev_next_post_processor.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/events/agent/web_search/tests/unit/test_web_search_events.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/agent/web_search/tests/unit/test_web_search_events.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_retrieved_context_reserve.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_retrieved_context_reserve.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/dispatchers/tests/test_run_anonymisation.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/dispatchers/tests/test_run_anonymisation.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_start_event.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_start_event.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/test_rag_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_calls_end_to_end.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_calls_end_to_end.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/mcp_react_agent/tests/test_mcp_react_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/mcp_react_agent/tests/test_mcp_react_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_llm_override.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/memory_writer_agent/tests/unit/test_store_step_llm_override.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_empty_condensation_refusal.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_empty_condensation_refusal.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_file_ranking.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_file_ranking.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_files_capability.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_attached_files_capability.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_notes_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/release_notes_agent/tests/test_release_notes_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/extraction/tests/unit/test_document_extractor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/extraction/tests/unit/test_document_extractor.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_recursive_summary_parser.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/integration/test_classification_evaluation_live.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/classification/tests/integration/test_classification_evaluation_live.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_chat_completion_inline_files.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/multi_locale_workflow/tests/test_multi_locale_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/multi_locale_workflow/tests/test_multi_locale_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/events/agent/common/tests/unit/test_condenser_event_reads_historical_blanks.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/agent/common/tests/unit/test_condenser_event_reads_historical_blanks.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/displayers/tests/unit/test_event_displayer.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/displayers/tests/unit/test_event_displayer.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_unpriced_models.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_unpriced_models.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_metadata_filters.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/retrieval/tests/integration/test_retrieve_nodes_metadata_filters.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/events/agent/web_fetch/tests/unit/test_web_fetch_events.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/events/agent/web_fetch/tests/unit/test_web_fetch_events.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/retrieval_agent/tests/test_retrieval_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/retrieval_agent/tests/test_retrieval_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_async_memory_decoupling.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_async_memory_decoupling.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_answer_meta_question.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_answer_meta_question.py"
+},
+{
+"term": "llama_index",
+"path": "ee/swiss_ai_hub/ee/agents/universal_agent/tests/test_extraction_form_end_to_end.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/ee/swiss_ai_hub/ee/agents/universal_agent/tests/test_extraction_form_end_to_end.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_answer_prompt.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_answer_prompt.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/translation/test_translation_service_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/translation/test_translation_service_unit_tests.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_system_message_ordering.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_system_message_ordering.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/expert_rag_agent/tests/test_expert_rag_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/expert_rag_agent/tests/test_expert_rag_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_rag_agent_meta_routing.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_rag_agent_meta_routing.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_conversation_steps.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_conversation_steps.py"
+},
+{
+"term": "llama_index",
+"path": "packages/pipeline/swiss_ai_hub/pipeline/ops/document/tests/test_apply_markdown_frontmatter.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/pipeline/swiss_ai_hub/pipeline/ops/document/tests/test_apply_markdown_frontmatter.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_web_fetch_capability.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_web_fetch_capability.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_detect_meta_question.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/self_awareness/tests/test_do_detect_meta_question.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_hitl_dispatch.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_hitl_dispatch.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_embedding_query_clamp.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_embedding_query_clamp.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like_guardrails.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/resources/models/llm/tests/unit/test_resilient_open_ai_like_guardrails.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/openai/test_openai_history_reconstruction.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/openai/test_openai_history_reconstruction.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_markdown_parser_exact_ceiling.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_markdown_parser_exact_ceiling.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_input_too_large_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/rag_agent/tests/unit/test_input_too_large_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_extracted_tables.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/routes/chat/tests/unit/test_chat_service_extracted_tables.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/utils/tests/unit/test_condense_standalone_question.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/utils/tests/unit/test_condense_standalone_question.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/memory/tests/integration/test_agent_memory.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/memory/tests/integration/test_agent_memory.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/capabilities/tests/test_record_extraction_end_to_end.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/capabilities/tests/test_record_extraction_end_to_end.py"
+},
+{
+"term": "llama_index",
+"path": "packages/api/playground/testing/tests/threads/test_thread_service_history_unit_tests.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/api/playground/testing/tests/threads/test_thread_service_history_unit_tests.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/processors/tests/unit/test_namespace_filter_propagation.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/processors/tests/unit/test_namespace_filter_propagation.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_input_too_large_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/few_shot_agent/tests/test_few_shot_input_too_large_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_system_message_ordering.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_system_message_ordering.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_exact_text_chunk_size_limiter.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/parsers/tests/unit/test_exact_text_chunk_size_limiter.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/document/loaders/tests/unit/test_mark_it_down_loader.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/document/loaders/tests/unit/test_mark_it_down_loader.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_request_form_end_to_end.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_request_form_end_to_end.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_request_reading_periods.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/knowledge_extraction_agent/tests/test_request_reading_periods.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/unit/test_record_extractor.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/unit/test_record_extractor.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_partition_aware_milvus_vector_store.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/persistence/rag/vectors/stores/tests/unit/test_partition_aware_milvus_vector_store.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_input_too_large_guard.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/swiss_ai_hub/agent/agents/llm_wrapping_agent/tests/test_llm_wrapping_input_too_large_guard.py"
+},
+{
+"term": "llama_index",
+"path": "packages/agent/playground/minimal_workflow/organization_memory_workflow/tests/test_organization_memory_agent.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/agent/playground/minimal_workflow/organization_memory_workflow/tests/test_organization_memory_agent.py"
+},
+{
+"term": "llama_index",
+"path": "packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/integration/test_structured_extraction_live.py",
+"url": "https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/packages/core/swiss_ai_hub/core/generative_ai/structured_extraction/tests/integration/test_structured_extraction_live.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T09:53:36Z"
+}
+}
+]
+}

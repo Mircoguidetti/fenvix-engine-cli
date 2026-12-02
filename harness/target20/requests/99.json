@@ -1,0 +1,244 @@
+{
+"mode": "E",
+"entries": [
+{
+"repo": "backenly/backenly",
+"default_branch": "main",
+"workflows": [
+{
+"file": "ci.yml",
+"job_names": [
+"self\\-host\\ one\\ command( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+},
+{
+"repo": "langwatch/langwatch",
+"default_branch": "main",
+"workflows": [
+{
+"file": "clickhouse-serverless-chart.yml",
+"job_names": [
+"kind\\ e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "clickhouse-serverless.yml",
+"job_names": [
+"docker\\ e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "e2e-ci.yml",
+"job_names": [
+"e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "langwatch-chart.yml",
+"job_names": [
+"e2e:\\ .*?( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "sdk-javascript-ci.yml",
+"job_names": [
+"e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+},
+{
+"repo": "xcagi/XCMAX",
+"default_branch": "main",
+"workflows": [
+{
+"file": "desktop-macos-smoke.yml",
+"job_names": [
+"Electron\\ build\\ \\+\\ launch\\ \\(macOS\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "fhd-browser-runtime.yml",
+"job_names": [
+"Browser\\ runtime\\ \\(real\\ Chromium\\ required\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "fhd-performance-smoke.yml",
+"job_names": [
+"smoke( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "frontend-interaction-performance.yml",
+"job_names": [
+"browser( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "modstore-market-e2e.yml",
+"job_names": [
+"e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "ui-visual-regression.yml",
+"job_names": [
+"Visual\\ regression\\ \\(.*?\\)( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+},
+{
+"file": "fhd-ci-cd.yml",
+"job_names": [
+"frontend\\-e2e( \\(.*\\))?"
+],
+"events": [
+{
+"event": "push"
+},
+{
+"event": "merge_group"
+},
+{
+"event": "pull_request"
+}
+]
+}
+]
+}
+]
+}
