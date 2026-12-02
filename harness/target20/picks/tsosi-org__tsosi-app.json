@@ -1,0 +1,60 @@
+{
+ "workflow_file": "backend-test.yaml",
+ "workflow_path": ".github/workflows/backend-test.yaml",
+ "test_workflow_file": ".github/workflows/backend-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tsosi-org/tsosi-app/11f43b7fa8b05d85a5e9b8b255a3b789c4fc11d4/.github/workflows/backend-test.yaml#L43 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tsosi-org/tsosi-app/11f43b7fa8b05d85a5e9b8b255a3b789c4fc11d4/.github/workflows/backend-test.yaml step: poetry run pytest --ds=backend_site.settings_test_postgres --cov=tsosi --cov-report term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest --ds=backend_site.settings_test_postgres --cov=tsosi --cov-report term",
+   "library": null,
+   "app_test": "test target: `poetry run pytest --ds=backend_site.settings_test_postgres --cov=tsosi --cov-report term` in ./backend",
+   "step_env": {},
+   "env": {
+    "TSOSI_TEST_DB_HOST": "localhost"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/tsosi-org/tsosi-app/11f43b7fa8b05d85a5e9b8b255a3b789c4fc11d4/.github/workflows/backend-test.yaml",
+  "https://raw.githubusercontent.com/tsosi-org/tsosi-app/11f43b7fa8b05d85a5e9b8b255a3b789c4fc11d4/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

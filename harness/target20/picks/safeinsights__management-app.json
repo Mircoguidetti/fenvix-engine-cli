@@ -1,0 +1,70 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/safeinsights/management-app/ee322f983a772c940a19c2b8fae2140fcd9276b6/.github/workflows/checks.yml#L134 services.db.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/safeinsights/management-app/ee322f983a772c940a19c2b8fae2140fcd9276b6/.github/workflows/checks.yml#L184 step: pnpm exec vitest run --shard=\"${{ matrix.shard }}/3\" --maxWorkers=\"$VITEST_MAX_WORKERS\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --shard=\"${{ matrix.shard }}/3\" --maxWorkers=\"$VITEST_MAX_WORKERS\"",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --shard=\"${{ matrix.shard }}/3\" --maxWorkers=\"$VITEST_MAX_WORKERS\"` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://si:si@localhost:5432/si_test",
+    "SIMULATE_CODE_BUILD": "t",
+    "E2E_FAKE_CLERK": "1",
+    "NEXT_PUBLIC_CI": "true",
+    "S3_ENDPOINT": "http://127.0.0.1:8333",
+    "S3_BROWSER_ENDPOINT": "http://127.0.0.1:8333",
+    "AWS_ACCESS_KEY_ID": "si-local-s3",
+    "AWS_SECRET_ACCESS_KEY": "si-local-s3",
+    "BUCKET_NAME": "mgmt-app-local",
+    "AWS_REGION": "us-east-1",
+    "VITEST_MAX_WORKERS": "4"
+   },
+   "regex": "unit \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/safeinsights/management-app/ee322f983a772c940a19c2b8fae2140fcd9276b6/.github/workflows/checks.yml#L184",
+  "",
+  ""
+ ]
+}

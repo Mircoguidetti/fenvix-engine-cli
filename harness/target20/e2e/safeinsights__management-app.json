@@ -1,0 +1,18 @@
+{
+ "repo": "safeinsights/management-app",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.PLAYWRIGHT_WORKERS ? Number(process.env.PLAYWRIGHT_WORKERS) : '100%'",
+   "evidence": "https://raw.githubusercontent.com/safeinsights/management-app/ee322f983a772c940a19c2b8fae2140fcd9276b6/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

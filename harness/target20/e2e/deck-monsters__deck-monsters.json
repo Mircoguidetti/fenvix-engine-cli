@@ -1,0 +1,18 @@
+{
+ "repo": "deck-monsters/deck-monsters",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser (feed lab)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/deck-monsters/deck-monsters/81a6c45acc6c5201765ae442451653b0b89a76d6/.github/workflows/ci.yml",
+   "regex": "Browser\\ \\(feed\\ lab\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

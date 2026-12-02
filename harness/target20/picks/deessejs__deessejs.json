@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Integration\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Test (Integration)",
+   "postgres": "https://raw.githubusercontent.com/deessejs/deessejs/5d4f8f3c941da6644c632a0829a2e2237a653f0f/.github/workflows/ci.yml#L217 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/deessejs/deessejs/5d4f8f3c941da6644c632a0829a2e2237a653f0f/.github/workflows/ci.yml#L347 step: pnpm --filter @workspace/api exec vitest run tests/unit/template-image-lifecycle.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/deessejs/deessejs/5d4f8f3c941da6644c632a0829a2e2237a653f0f/.github/workflows/ci.yml#L307 step `Start MinIO and require readiness`: minio server \"$RUNNER_TEMP/minio-data\" --address :9000 > \"$RUNNER_TEMP/minio.log\" 2>&1 &",
+   "cmd": "pnpm --filter @workspace/api exec vitest run tests/unit/template-image-lifecycle.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @workspace/api exec vitest run tests/unit/template-image-lifecycle.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "BETTER_AUTH_SECRET": "ci-test-secret-which-is-long-enough-to-pass-the-32-char-validation",
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "R2_ACCOUNT_ID": "minio",
+    "R2_ACCESS_KEY_ID": "minio-test",
+    "R2_SECRET_ACCESS_KEY": "minio-test-password",
+    "R2_AVATARS_BUCKET": "avatar-e2e",
+    "R2_ENDPOINT": "http://localhost:9000",
+    "R2_REGION": "us-east-1",
+    "MINIO_ROOT_USER": "minio-test",
+    "MINIO_ROOT_PASSWORD": "minio-test-password",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "GOBIN": "${{ runner.temp }}/minio-bin"
+   },
+   "regex": "Test\\ \\(Integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/deessejs/deessejs/5d4f8f3c941da6644c632a0829a2e2237a653f0f/.github/workflows/ci.yml#L347",
+  "",
+  ""
+ ]
+}

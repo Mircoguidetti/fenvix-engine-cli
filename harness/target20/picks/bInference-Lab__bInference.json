@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\ store"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Postgres store",
+   "postgres": "https://raw.githubusercontent.com/bInference-Lab/bInference/322f018da0b9d868a9ee567bf73676aa0e099d41/.github/workflows/ci.yml#L274 services.postgres.image docker.io/library/postgres:17.11@sha256:653186fe15006c099d2fb3bc1d8461c1dee9d036c43f2e5fdaf4f22e5e601876",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bInference-Lab/bInference/322f018da0b9d868a9ee567bf73676aa0e099d41/.github/workflows/ci.yml#L305 step: pnpm vitest run --project postgres --maxWorkers=50%"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --project postgres --maxWorkers=50%",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --project postgres --maxWorkers=50%` in .",
+   "step_env": {
+    "BINFERENCE_TEST_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "BINFERENCE_TEST_POSTGRES_URL": "postgres://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "Postgres\\ store",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=50% https://raw.githubusercontent.com/bInference-Lab/bInference/322f018da0b9d868a9ee567bf73676aa0e099d41/.github/workflows/ci.yml#L305",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-races"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-races",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/centralcity-ai-hq/central-city-code/2415d8926bcb04f915625ecbd038096ff10b5aa9/.github/workflows/check.yml#L290 services.postgres.image mirror.gcr.io/library/postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/centralcity-ai-hq/central-city-code/2415d8926bcb04f915625ecbd038096ff10b5aa9/.github/workflows/check.yml#L317 step: pnpm test:files tests/invite-join-concurrency.test.ts tests/checkpoint-postgres-race.test.ts tests/base-fleet-admit.test.ts tests/base-payment-receive-postgres.",
+     "https://raw.githubusercontent.com/centralcity-ai-hq/central-city-code/2415d8926bcb04f915625ecbd038096ff10b5aa9/package.json#L22 test:files: tsx --test --test-concurrency=1 --no-wasm-code-gc"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:files tests/invite-join-concurrency.test.ts tests/checkpoint-postgres-race.test.ts tests/base-fleet-admit.test.ts tests/base-payment-receive-postgres.test.ts tests/base-chain-rebroadcast-race.test.ts tests/oauth-registration-race.test.ts tests/room-invitations-race.test.ts tests/base-domain-file-snapshot-race.test.ts tests/paid-calls-count.test.ts tests/base-chain-ledger-race.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm test:files tests/invite-join-concurrency.test.ts tests/checkpoint-postgres-race.test.ts tests/base-fleet-admit.test.ts tests/base-payment-receive-postgres.` in .",
+   "step_env": {
+    "CITY_TEST_POSTGRES_URL": "postgres://city:city-ci-only@127.0.0.1:5432/city",
+    "CI": ""
+   },
+   "env": {
+    "CITY_TEST_POSTGRES_URL": "postgres://city:city-ci-only@127.0.0.1:5432/city",
+    "CI": "",
+    "CITY_WALLET_POSTGRES_RACES": "1"
+   },
+   "regex": "postgres\\-races",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/centralcity-ai-hq/central-city-code/2415d8926bcb04f915625ecbd038096ff10b5aa9/package.json#L22",
+  "",
+  ""
+ ]
+}

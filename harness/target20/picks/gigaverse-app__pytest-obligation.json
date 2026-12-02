@@ -1,0 +1,165 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "django",
+  "django\\-psycopg2",
+  "demos",
+  "due"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "django",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L217 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L235 step: uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGPORT": "5432",
+    "PGDATABASE": "pytest_obligation"
+   },
+   "regex": "django",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "django-psycopg2",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L217 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L235 step: uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest package/tests/django examples/adopter/tests_django --ds=tests.django.settings -n 4` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGPORT": "5432",
+    "PGDATABASE": "due_work_harness_psycopg2"
+   },
+   "regex": "django\\-psycopg2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "demos",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L217 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L441 step: uv run --no-sync pytest demos/procrastinate_demo_django --ds=demos.procrastinate_demo_django.settings -rxX --durations=15 --due-work-check-fixtures --due-work-r"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest demos/procrastinate_demo_django --ds=demos.procrastinate_demo_django.settings -rxX --durations=15 --due-work-check-fixtures --due-work-require-assessed --due-work-profile-report=profiles-procrastinate.json --junitxml=adopters-procrastinate.xml",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest demos/procrastinate_demo_django --ds=demos.procrastinate_demo_django.settings -rxX --durations=15 --due-work-check-fixtures --due-work-r` in .",
+   "step_env": {
+    "PGDATABASE": "procrastinate_demo"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGPORT": "5432",
+    "PGDATABASE": "wagtail_tasks",
+    "VERSION": "${{ inputs.version }}",
+    "PACKAGE": "${{ inputs.package }}",
+    "BASE": "${{ inputs.base-ref }}",
+    "SPEC": "${{ steps.spec.outputs.spec }}",
+    "PYTHON": "${{ inputs.python-version }}"
+   },
+   "regex": "demos",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "due",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L751 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L787 step: .venv/bin/python -m pytest -n 4 --dist worksteal -c package/pyproject.toml package/tests --due-work-check-fixtures --due-work-profile-report=library-profiles.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/python -m pytest -n 4 --dist worksteal -c package/pyproject.toml package/tests --due-work-check-fixtures --due-work-profile-report=library-profiles.json --durations=20",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pytest -n 4 --dist worksteal -c package/pyproject.toml package/tests --due-work-check-fixtures --due-work-profile-report=library-profiles.js` in .upstream/due",
+   "step_env": {},
+   "env": {
+    "DUE_DATABASE_URL": "postgresql://due:due@localhost:5432/due",
+    "DUE_BROKER_URL": "redis://localhost:6379/0"
+   },
+   "regex": "due",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/gigaverse-app/pytest-obligation/7678e2fde9dd0a27bb12fce9bb204f8bbb98515f/.github/workflows/ci.yml#L235",
+  "",
+  ""
+ ]
+}

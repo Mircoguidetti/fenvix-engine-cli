@@ -1,0 +1,89 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks \\(3\\.12, 6\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DalgoT4D/dalgo/d064fae76ad53b1fbaee7bb440c11a5ba4a04fc2/.github/workflows/backend.yml#L23 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DalgoT4D/dalgo/d064fae76ad53b1fbaee7bb440c11a5ba4a04fc2/.github/workflows/backend.yml#L94 step: uv run coverage run -m pytest --ignore=ddpui/tests/integration_tests --durations=20"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest --ignore=ddpui/tests/integration_tests --durations=20",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest --ignore=ddpui/tests/integration_tests --durations=20` in .",
+   "step_env": {
+    "AIRBYTE_SERVER_HOST": "localhost",
+    "AIRBYTE_SERVER_PORT": "8001",
+    "AIRBYTE_SERVER_APIVER": "v1",
+    "AIRBYTE_API_TOKEN": "some-token",
+    "DBHOST": "localhost",
+    "DBPORT": "5432",
+    "DBNAME": "dalgo",
+    "DBUSER": "ddp",
+    "DBPASSWORD": "password",
+    "PREFECT_PROXY_API_URL": "http://localhost:8080",
+    "DEV_SECRETS_DIR": "/tmp/",
+    "CLIENTDBT_ROOT": "/tmp",
+    "DJANGOSECRET": "some-secret-key"
+   },
+   "env": {
+    "DBHOST": "localhost",
+    "DBPORT": "5432",
+    "DBNAME": "dalgo",
+    "DBUSER": "ddp",
+    "DBPASSWORD": "password",
+    "DJANGOSECRET": "some-secret-key",
+    "AIRBYTE_SERVER_HOST": "localhost",
+    "AIRBYTE_SERVER_PORT": "8001",
+    "AIRBYTE_SERVER_APIVER": "v1",
+    "AIRBYTE_API_TOKEN": "some-token",
+    "PREFECT_PROXY_API_URL": "http://localhost:8080",
+    "DEV_SECRETS_DIR": "/tmp/",
+    "CLIENTDBT_ROOT": "/tmp"
+   },
+   "regex": "checks \\(3\\.12, 6\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12",
+     "redis-version": 6
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DalgoT4D/dalgo/d064fae76ad53b1fbaee7bb440c11a5ba4a04fc2/.github/workflows/backend.yml#L94",
+  "https://raw.githubusercontent.com/DalgoT4D/dalgo/d064fae76ad53b1fbaee7bb440c11a5ba4a04fc2/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "workflow_file": "e2e-tests.yml",
+ "workflow_path": ".github/workflows/e2e-tests.yml",
+ "test_workflow_file": ".github/workflows/e2e-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "authenticated\\-critical"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "authenticated-critical",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Graceful-Tools/astrid-web/5bd9a39f066e08816b2c9a0c7e9a7744b14a7579/.github/workflows/e2e-tests.yml#L27 services.postgres.image postgres:15@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Graceful-Tools/astrid-web/5bd9a39f066e08816b2c9a0c7e9a7744b14a7579/.github/workflows/e2e-tests.yml#L68 step: npm run test:integration:postgres",
+     "https://raw.githubusercontent.com/Graceful-Tools/astrid-web/5bd9a39f066e08816b2c9a0c7e9a7744b14a7579/package.json#L97 test:integration:postgres: vitest run --config vitest.postgres.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:postgres` in .",
+   "step_env": {
+    "TZ": "America/Los_Angeles"
+   },
+   "env": {
+    "CI": "True",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/astrid_test",
+    "DATABASE_URL_DIRECT": "postgresql://postgres:postgres@localhost:5432/astrid_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/astrid_test",
+    "NEXTAUTH_SECRET": "test-secret-at-least-32-characters-long-for-ci",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "NEXT_AUTH_PUBLIC_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_BASE_URL": "http://localhost:3000",
+    "PLAYWRIGHT_AUTHENTICATED": "1",
+    "TZ": "America/Los_Angeles"
+   },
+   "regex": "authenticated\\-critical",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Graceful-Tools/astrid-web/5bd9a39f066e08816b2c9a0c7e9a7744b14a7579/vitest.postgres.config.ts#L35",
+  "https://raw.githubusercontent.com/Graceful-Tools/astrid-web/5bd9a39f066e08816b2c9a0c7e9a7744b14a7579/vitest.postgres.config.ts#L35",
+  ""
+ ]
+}

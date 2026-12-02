@@ -1,0 +1,18 @@
+{
+ "repo": "Agri-fund/agri-fi",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "build-and-test",
+   "name": "build-and-test",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/frontend/playwright.config.ts",
+   "regex": "build\\-and\\-test( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "workflow_file": "postgres.yml",
+ "workflow_path": ".github/workflows/postgres.yml",
+ "test_workflow_file": ".github/workflows/postgres.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Suite\\ on\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "suite",
+   "name": "Suite on Postgres",
+   "postgres": "https://raw.githubusercontent.com/fells-code/seamless-auth-api/12fde6844521f4dc49cfd12384290bd94d96a48d/.github/workflows/postgres.yml#L66 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fells-code/seamless-auth-api/12fde6844521f4dc49cfd12384290bd94d96a48d/.github/workflows/postgres.yml#L98 step: npm run test:run",
+     "https://raw.githubusercontent.com/fells-code/seamless-auth-api/12fde6844521f4dc49cfd12384290bd94d96a48d/package.json#L20 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:run",
+   "library": null,
+   "app_test": "test target: `npm run test:run` in .",
+   "step_env": {},
+   "env": {
+    "DB_NAME": "seamless_test",
+    "TEST_DB": "postgres"
+   },
+   "regex": "Suite\\ on\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/fells-code/seamless-auth-api/12fde6844521f4dc49cfd12384290bd94d96a48d/vitest.config.ts#L47",
+  "https://raw.githubusercontent.com/fells-code/seamless-auth-api/12fde6844521f4dc49cfd12384290bd94d96a48d/vitest.config.ts#L47",
+  ""
+ ]
+}

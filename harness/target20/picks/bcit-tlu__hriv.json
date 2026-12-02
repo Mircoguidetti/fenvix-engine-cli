@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bcit-tlu/hriv/7d3cb87d01ed73ae2ff7c820f8ec8145e7c5530e/.github/workflows/ci.yaml#L113 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bcit-tlu/hriv/7d3cb87d01ed73ae2ff7c820f8ec8145e7c5530e/.github/workflows/ci.yaml#L168 step: poetry run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest",
+   "library": null,
+   "app_test": "test target: `poetry run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "REORDER_FIXTURE_DATABASE_URL": "postgresql+asyncpg://hriv:hriv@localhost:5432/hriv_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://hriv:hriv@localhost:5432/hriv_test"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bcit-tlu/hriv/7d3cb87d01ed73ae2ff7c820f8ec8145e7c5530e/.github/workflows/ci.yaml#L168",
+  "https://raw.githubusercontent.com/bcit-tlu/hriv/7d3cb87d01ed73ae2ff7c820f8ec8145e7c5530e/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

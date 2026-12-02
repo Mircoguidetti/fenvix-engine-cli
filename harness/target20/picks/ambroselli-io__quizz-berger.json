@@ -1,0 +1,55 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\+\\ type\\-check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests + type-check",
+   "postgres": "https://raw.githubusercontent.com/ambroselli-io/quizz-berger/6d83cbcd2f6c5cad9e41838ca5f72103f5d56cba/.github/workflows/deploy.yml#L24 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ambroselli-io/quizz-berger/6d83cbcd2f6c5cad9e41838ca5f72103f5d56cba/.github/workflows/deploy.yml#L71 step: npm test",
+     "https://raw.githubusercontent.com/ambroselli-io/quizz-berger/6d83cbcd2f6c5cad9e41838ca5f72103f5d56cba/app-tanstack/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in app-tanstack",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres@localhost:5432/quizz_du_berger_test",
+    "TEST_DATABASE_URL": "postgresql://postgres@localhost:5432/quizz_du_berger_test"
+   },
+   "regex": "Tests\\ \\+\\ type\\-check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/ambroselli-io/quizz-berger/6d83cbcd2f6c5cad9e41838ca5f72103f5d56cba/app-tanstack/package.json#L17",
+  "https://raw.githubusercontent.com/ambroselli-io/quizz-berger/6d83cbcd2f6c5cad9e41838ca5f72103f5d56cba/app-tanstack/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

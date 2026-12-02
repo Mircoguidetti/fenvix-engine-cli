@@ -1,0 +1,30 @@
+{
+ "repo": "Cylo-Traders/Agrocylo-Global",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright (${{ github.event.inputs.browser || 'chromium' }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "client/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/client/playwright.config.ts",
+   "regex": "Playwright\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E \u00b7 invest flow",
+   "file": ".github/workflows/server-e2e.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/.github/workflows/server-e2e.yml",
+   "regex": "E2E\\ \u00b7\\ invest\\ flow( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

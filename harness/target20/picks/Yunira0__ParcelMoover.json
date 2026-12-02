@@ -1,0 +1,62 @@
+{
+ "workflow_file": "deployment.yml",
+ "workflow_path": ".github/workflows/deployment.yml",
+ "test_workflow_file": ".github/workflows/deployment.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Yunira0/ParcelMoover/cab7639343d1367a7e8dc6f61f0fca37341fcea7/.github/workflows/deployment.yml#L21 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Yunira0/ParcelMoover/cab7639343d1367a7e8dc6f61f0fca37341fcea7/.github/workflows/deployment.yml#L71 step: npm test",
+     "https://raw.githubusercontent.com/Yunira0/ParcelMoover/cab7639343d1367a7e8dc6f61f0fca37341fcea7/server/package.json#L7 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {
+    "DATABASE_URL": "postgresql://parcelmoover:parcelmoover@localhost:5432/parcelmoover_test",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "ci-only-secret"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://parcelmoover:parcelmoover@localhost:5432/parcelmoover_test",
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379",
+    "JWT_SECRET": "ci-only-secret"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Yunira0/ParcelMoover/cab7639343d1367a7e8dc6f61f0fca37341fcea7/server/package.json#L7",
+  "https://raw.githubusercontent.com/Yunira0/ParcelMoover/cab7639343d1367a7e8dc6f61f0fca37341fcea7/server/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

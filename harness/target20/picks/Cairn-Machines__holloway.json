@@ -1,0 +1,55 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Cairn-Machines/holloway/c12e4adcf75e7c3ac07cf2c34f46164ed515afeb/.github/workflows/deploy.yml#L98 compose step: docker compose -f docker-compose.yml build webhook-worker invitation-sweep-worker stale-blocker-sweep-worker stale-run (postgres image in docker-compose.dev.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cairn-Machines/holloway/c12e4adcf75e7c3ac07cf2c34f46164ed515afeb/.github/workflows/deploy.yml#L72 step: pnpm test",
+     "https://raw.githubusercontent.com/Cairn-Machines/holloway/c12e4adcf75e7c3ac07cf2c34f46164ed515afeb/package.json#L20 test: npm run test:ci",
+     "https://raw.githubusercontent.com/Cairn-Machines/holloway/c12e4adcf75e7c3ac07cf2c34f46164ed515afeb/package.json#L21 test:ci: node --import tsx --test --test-concurrency=1 'src/lib/**/*.test.ts' 'src/lib/**/*.test.tsx'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PNPM_VERSION": "11.7.0"
+   },
+   "regex": "lint\\-and\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Cairn-Machines/holloway/c12e4adcf75e7c3ac07cf2c34f46164ed515afeb/package.json#L21",
+  "",
+  ""
+ ]
+}

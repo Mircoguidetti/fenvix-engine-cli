@@ -1,0 +1,58 @@
+{
+ "workflow_file": "report-review.yml",
+ "workflow_path": ".github/workflows/report-review.yml",
+ "test_workflow_file": ".github/workflows/report-review.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ real\\ \u2014\\ perfis\\ profissionais"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "developers-postgres",
+   "name": "PostgreSQL real \u2014 perfis profissionais",
+   "postgres": "https://raw.githubusercontent.com/Galaticos-API/API-4/d5670e9142ef1402d554ee7559739c2ea42b50d8/.github/workflows/report-review.yml#L14 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Galaticos-API/API-4/d5670e9142ef1402d554ee7559739c2ea42b50d8/.github/workflows/report-review.yml#L46 step: npm run test:integration:developers 2>&1 | tee developers-postgres.log",
+     "https://raw.githubusercontent.com/Galaticos-API/API-4/d5670e9142ef1402d554ee7559739c2ea42b50d8/backend/package.json#L18 test:integration:developers: node --import tsx --test src/modules/developers/developers.migration.db.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration:developers 2>&1 | tee developers-postgres.log",
+   "library": null,
+   "app_test": "test target: `npm run test:integration:developers 2>&1 | tee developers-postgres.log` in backend",
+   "step_env": {},
+   "env": {
+    "TEAM_TEST_DATABASE_URL": "postgres://sinapse_test:sinapse_test_only@localhost:5432/sinapse_test"
+   },
+   "regex": "PostgreSQL\\ real\\ \u2014\\ perfis\\ profissionais",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Galaticos-API/API-4/d5670e9142ef1402d554ee7559739c2ea42b50d8/backend/package.json#L18",
+  "",
+  ""
+ ]
+}

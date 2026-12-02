@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / validate\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "validate and test",
+   "postgres": "https://raw.githubusercontent.com/Tietokilta/rekisteri/6a120fed2ff5d26661a2f266908e19e5bde06227/.github/workflows/checks.yml#L50 services.postgres.image postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tietokilta/rekisteri/6a120fed2ff5d26661a2f266908e19e5bde06227/.github/workflows/checks.yml#L152 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/Tietokilta/rekisteri/6a120fed2ff5d26661a2f266908e19e5bde06227/package.json#L19 test:integration: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://root:mysecretpassword@localhost:5432/local"
+   },
+   "regex": "checks / validate\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Tietokilta/rekisteri/6a120fed2ff5d26661a2f266908e19e5bde06227/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/Tietokilta/rekisteri/6a120fed2ff5d26661a2f266908e19e5bde06227/vitest.config.ts#L12",
+  ""
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Agro\\-Production\\ Server",
+  "Server\\ \u00b7\\ Prisma\\ schema/migration\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "agro-production-server",
+   "name": "Agro-Production Server",
+   "postgres": "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/.github/workflows/ci.yml#L334 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/.github/workflows/ci.yml#L252 step: npm test",
+     "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/agro-production/server/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in agro-production/server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test_user:test_password@localhost:5432/agrocylo_test"
+   },
+   "regex": "Agro\\-Production\\ Server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "server-integration",
+   "name": "Server \u00b7 Prisma schema/migration integration",
+   "postgres": "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/.github/workflows/ci.yml#L334 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/.github/workflows/ci.yml#L423 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/server/package.json#L16 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://agrocylo:agrocylo123@localhost:5432/agrocylo_test"
+   },
+   "regex": "Server\\ \u00b7\\ Prisma\\ schema/migration\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "server-ci.yml",
+   ".github/workflows/server-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/agro-production/server/package.json#L12",
+  "https://raw.githubusercontent.com/Cylo-Traders/Agrocylo-Global/b7c7ebd02db4cb208667ceeb4035256809f96c03/agro-production/server/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

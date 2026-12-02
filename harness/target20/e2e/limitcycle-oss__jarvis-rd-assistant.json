@@ -1,0 +1,18 @@
+{
+ "repo": "limitcycle-oss/jarvis-rd-assistant",
+ "jobs": [
+  {
+   "job_id": "e2e-mocked",
+   "name": "E2E mocked smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "--workers=2",
+   "evidence": "https://raw.githubusercontent.com/limitcycle-oss/jarvis-rd-assistant/282b2b5672e3baf4a0b696b34396e74649435e3e/.github/workflows/ci.yml",
+   "regex": "E2E\\ mocked\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

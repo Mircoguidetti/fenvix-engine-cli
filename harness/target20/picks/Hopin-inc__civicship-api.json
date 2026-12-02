@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(unit, src/__tests__/unit\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hopin-inc/civicship-api/4e0edec0f3ccee39b23d30d369201bba0fcd2f18/.github/workflows/ci.yml#L186 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hopin-inc/civicship-api/4e0edec0f3ccee39b23d30d369201bba0fcd2f18/.github/workflows/ci.yml#L709 step: pnpm test -- --coverage --coverageDirectory=coverage-${{ matrix.name }} \"${{ matrix.path }}\"",
+     "https://raw.githubusercontent.com/Hopin-inc/civicship-api/4e0edec0f3ccee39b23d30d369201bba0fcd2f18/package.json#L19 test: jest --runInBand"
+    ]
+   },
+   "key_env": [
+    "ANTHROPIC_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test -- --coverage --coverageDirectory=coverage-${{ matrix.name }} \"${{ matrix.path }}\"",
+   "library": null,
+   "app_test": "test target: `pnpm test -- --coverage --coverageDirectory=coverage-${{ matrix.name }} \"${{ matrix.path }}\"` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ inputs.database-url }}",
+    "ANTHROPIC_API_KEY": "dummy-for-testing",
+    "FIREBASE_PROJECT_ID": "test-project-id",
+    "FIREBASE_CLIENT_EMAIL": "test@test-project.iam.gserviceaccount.com",
+    "FIREBASE_TOKEN_API_KEY": "dummy-for-testing",
+    "IDENTUS_API_URL": "http://ci-dummy.invalid",
+    "IDENTUS_API_KEY": "dummy-for-testing"
+   },
+   "regex": "test \\(unit, src/__tests__/unit\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "unit",
+     "path": "src/__tests__/unit"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Hopin-inc/civicship-api/4e0edec0f3ccee39b23d30d369201bba0fcd2f18/package.json#L19",
+  "",
+  ""
+ ]
+}

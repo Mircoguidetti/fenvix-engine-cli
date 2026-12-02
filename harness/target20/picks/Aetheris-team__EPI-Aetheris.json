@@ -1,0 +1,66 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Aetheris-team/EPI-Aetheris/b8e092ffca9c33a9b0b6734f3d02c032707ee542/.github/workflows/backend-tests.yml#L25 services.db.image postgres:15-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Aetheris-team/EPI-Aetheris/b8e092ffca9c33a9b0b6734f3d02c032707ee542/.github/workflows/backend-tests.yml#L70 step: python -m pytest api/tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest api/tests/ -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest api/tests/ -v` in backend",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "aetheris_user",
+    "POSTGRES_PASSWORD": "aetheris_ci_password",
+    "POSTGRES_DB": "epi_aetheris",
+    "PGPASSWORD": "aetheris_ci_password"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Aetheris-team/EPI-Aetheris/b8e092ffca9c33a9b0b6734f3d02c032707ee542/.github/workflows/backend-tests.yml#L70",
+  "",
+  ""
+ ]
+}

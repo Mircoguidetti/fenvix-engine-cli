@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/Vatix-Protocol/vatix-backend/9a97843726c867dd3b959bf926d917ca66e4c70e/.github/workflows/ci.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Vatix-Protocol/vatix-backend/9a97843726c867dd3b959bf926d917ca66e4c70e/.github/workflows/ci.yml#L152 step: pnpm exec vitest run --exclude 'tests/integration/**' --exclude '**/*.integration.test.ts' --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --exclude 'tests/integration/**' --exclude '**/*.integration.test.ts' --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --exclude 'tests/integration/**' --exclude '**/*.integration.test.ts' --coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vatix",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "ADMIN_TOKEN": "test-admin-token",
+    "MATCHING_LEASE_ENFORCED": "false"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vatix",
+    "SHADOW_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vatix_shadow",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "ADMIN_TOKEN": "test-admin-token",
+    "MATCHING_LEASE_ENFORCED": "true"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Vatix-Protocol/vatix-backend/9a97843726c867dd3b959bf926d917ca66e4c70e/vitest.config.ts#L27",
+  "https://raw.githubusercontent.com/Vatix-Protocol/vatix-backend/9a97843726c867dd3b959bf926d917ca66e4c70e/vitest.config.ts#L27",
+  ""
+ ]
+}

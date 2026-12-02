@@ -1,0 +1,69 @@
+{
+ "workflow_file": "sonarcloud.yml",
+ "workflow_path": ".github/workflows/sonarcloud.yml",
+ "test_workflow_file": ".github/workflows/sonarcloud.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "scan"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "scan",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mapManagerToWeb/predicador-app/7c5c52bc15d13fb1d8cf255d8413e2eb6e4cb905/.github/workflows/sonarcloud.yml#L27 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mapManagerToWeb/predicador-app/7c5c52bc15d13fb1d8cf255d8413e2eb6e4cb905/.github/workflows/sonarcloud.yml#L66 step: pnpm test -- --run --coverage",
+     "https://raw.githubusercontent.com/mapManagerToWeb/predicador-app/7c5c52bc15d13fb1d8cf255d8413e2eb6e4cb905/territory-frontend/package.json#L9 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test -- --run --coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test -- --run --coverage` in territory-frontend",
+   "step_env": {},
+   "env": {
+    "DB_URL": "jdbc:postgresql://localhost:5432/predicador_test",
+    "DB_USERNAME": "predicador",
+    "DB_PASSWORD": "test",
+    "TESTCONTAINERS_RYUK_DISABLED": "true",
+    "DOCKER_HOST": "unix:///var/run/docker.sock",
+    "TERRITORY_IT_DB_URL": "jdbc:postgresql://localhost:5432/predicador_test",
+    "TERRITORY_IT_DB_USERNAME": "predicador",
+    "TERRITORY_IT_DB_PASSWORD": "test",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "scan",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mapManagerToWeb/predicador-app/7c5c52bc15d13fb1d8cf255d8413e2eb6e4cb905/territory-frontend/package.json#L9",
+  "https://raw.githubusercontent.com/mapManagerToWeb/predicador-app/7c5c52bc15d13fb1d8cf255d8413e2eb6e4cb905/territory-frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

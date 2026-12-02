@@ -1,0 +1,171 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "gate",
+  "minimum\\-runtime\\-security",
+  "postgres\\-lane",
+  "template\\-acceptance \\(default\\-blank, \\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L29 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L64 step: uv run coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest` in .",
+   "step_env": {
+    "TERP_REQUIRE_DOCKER_ENGINE": "1"
+   },
+   "env": {
+    "UV_PYTHON": "3.15",
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres:terp@localhost:5432/postgres",
+    "TERP_REQUIRE_DOCKER_ENGINE": "1"
+   },
+   "regex": "gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "minimum-runtime-security",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L29 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml step: uv run --no-sync pytest tests/architecture/test_persistence_isolation.py tests/architecture/test_worker_transactions.py tests/architecture/test_sync.py tests/ar"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest tests/architecture/test_persistence_isolation.py tests/architecture/test_worker_transactions.py tests/architecture/test_sync.py tests/architecture/test_sync_transactions.py tests/architecture/test_sync_custody.py tests/architecture/test_refresh_concurrency_postgres.py tests/architecture/test_object_authz.py tests/architecture/test_session_write_guard.py tests/architecture/test_reference_scope.py tests/architecture/test_egress.py tests/architecture/test_egress_limits.py tests/architecture/test_file_binding.py tests/architecture/test_files.py tests/architecture/test_mail.py tests/architecture/test_webhooks.py tests/architecture/test_oidc.py tests/architecture/test_service_principals.py tests/architecture/test_structured_logs.py tests/architecture/test_permission_floors.py tests/architecture/test_permission_projection.py tests/architecture/test_request_authorization.py tests/architecture/test_realtime_revocation.py tests/architecture/test_idempotency.py apps/example/tests/test_idempotency_authorization.py apps/example/tests/test_authentication_snapshots.py apps/example/tests/test_refresh_tokens.py apps/example/tests/test_session_revocation_api.py",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest tests/architecture/test_persistence_isolation.py tests/architecture/test_worker_transactions.py tests/architecture/test_sync.py tests/ar` in .",
+   "step_env": {},
+   "env": {
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres:terp@localhost:5432/postgres"
+   },
+   "regex": "minimum\\-runtime\\-security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-lane",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L29 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml step: uv run pytest -q tests/architecture/test_migrations_conformance.py tests/architecture/test_audit_activity.py tests/architecture/test_aggregation.py tests/archit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/architecture/test_migrations_conformance.py tests/architecture/test_audit_activity.py tests/architecture/test_aggregation.py tests/architecture/test_core_table_reads.py tests/architecture/test_personal_data.py tests/architecture/test_refused_delete.py tests/architecture/test_declared_archive.py tests/architecture/test_declared_calculations.py tests/architecture/test_declared_rounding.py tests/architecture/test_rules_surface_review.py tests/architecture/test_rule_data.py tests/architecture/test_declared_invariants.py tests/architecture/test_declared_transitions.py tests/architecture/test_transition_permissions.py tests/architecture/test_quote_persistence.py tests/architecture/test_write_report.py tests/architecture/test_utc_datetime.py tests/architecture/test_readiness_postgres.py tests/architecture/test_schema_window.py tests/architecture/test_seed_checksum.py tests/architecture/test_refresh_concurrency_postgres.py tests/architecture/test_sync_custody.py tests/architecture/test_cli_reseal_json.py tests/architecture/test_cli_reseal_batches.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/architecture/test_migrations_conformance.py tests/architecture/test_audit_activity.py tests/architecture/test_aggregation.py tests/archit` in .",
+   "step_env": {
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres:terp@localhost:5432/postgres",
+    "TERP_REQUIRE_POSTGRES_LANE": "1"
+   },
+   "env": {
+    "UV_PYTHON": "3.15",
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres:terp@localhost:5432/postgres",
+    "TERP_REQUIRE_POSTGRES_LANE": "1"
+   },
+   "regex": "postgres\\-lane",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "template-acceptance",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L29 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L559 step: uv run pytest --terp-validate-writes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --terp-validate-writes",
+   "library": null,
+   "app_test": "test target: `uv run pytest --terp-validate-writes` in /tmp/acceptance-app",
+   "step_env": {
+    "UV_FIND_LINKS": "/tmp/terp-wheels",
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres@localhost:${{ job.services.postgres.ports['5432'] }}/postgres"
+   },
+   "env": {
+    "UV_FIND_LINKS": "/tmp/terp-wheels",
+    "TERP_TEST_POSTGRES_URL": "postgresql+psycopg://postgres@localhost:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "BOOT_DATABASE_URL": "postgresql+psycopg://postgres@localhost:${{ job.services.postgres.ports['5432'] }}/postgres",
+    "GH_TOKEN": "${{ github.token }}",
+    "DATABASE_URL": "sqlite:///./acceptance.db"
+   },
+   "regex": "template\\-acceptance \\(default\\-blank, \\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "variant": "default-blank",
+     "copier-args": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/ci.yml#L64",
+  "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/pyproject.toml",
+  "config without -n"
+ ]
+}

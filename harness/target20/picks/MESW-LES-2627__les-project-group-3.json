@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Quality\\ Gate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-qa",
+   "name": "Backend Quality Gate",
+   "postgres": "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-3/14adeab42ff3dc30206ae4ab06bdf562a1331fee/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-3/14adeab42ff3dc30206ae4ab06bdf562a1331fee/.github/workflows/ci.yml#L66 step: uv run pytest -v tests/unit --cov --junitxml=junit-unit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v tests/unit --cov --junitxml=junit-unit.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v tests/unit --cov --junitxml=junit-unit.xml` in ./patas-backend",
+   "step_env": {
+    "PATAS_DATABASE_URL": "postgresql+asyncpg://patas_admin:securepassword@localhost:5432/patas_db",
+    "DATABASE_URL": "postgresql+asyncpg://patas_admin:securepassword@localhost:5432/patas_db",
+    "JWT_SECRET": "dev-insecure-secret-key-change-in-prod"
+   },
+   "env": {
+    "PATAS_DATABASE_URL": "postgresql+asyncpg://patas_admin:securepassword@localhost:5432/patas_db",
+    "DATABASE_URL": "postgresql+asyncpg://patas_admin:securepassword@localhost:5432/patas_db",
+    "JWT_SECRET": "dev-insecure-secret-key-change-in-prod"
+   },
+   "regex": "Backend\\ Quality\\ Gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-3/14adeab42ff3dc30206ae4ab06bdf562a1331fee/.github/workflows/ci.yml#L66",
+  "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-3/14adeab42ff3dc30206ae4ab06bdf562a1331fee/patas-backend/pyproject.toml",
+  "config without -n"
+ ]
+}

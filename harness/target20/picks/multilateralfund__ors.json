@@ -1,0 +1,62 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "suite",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/multilateralfund/ors/9c310243dc2c71668a25e1acf153bd6598e70ea6/.github/workflows/tests.yml#L40 compose step: docker compose run (postgres image in docker-compose.tests.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/multilateralfund/ors/9c310243dc2c71668a25e1acf153bd6598e70ea6/.github/workflows/tests.yml step: docker compose run --rm --no-deps app    sh -c 'python manage.py makemigrations --check && pytest -vv'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose run --rm --no-deps app    sh -c 'python manage.py makemigrations --check && pytest -vv'",
+   "library": null,
+   "app_test": "test target: `docker compose run --rm --no-deps app    sh -c 'python manage.py makemigrations --check && pytest -vv'` in .",
+   "step_env": {},
+   "env": {
+    "COMPOSE_FILE": "docker-compose.tests.yml"
+   },
+   "regex": "suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/multilateralfund/ors/9c310243dc2c71668a25e1acf153bd6598e70ea6/.github/workflows/tests.yml",
+  "https://raw.githubusercontent.com/multilateralfund/ors/9c310243dc2c71668a25e1acf153bd6598e70ea6/pytest.ini",
+  "config without -n"
+ ]
+}

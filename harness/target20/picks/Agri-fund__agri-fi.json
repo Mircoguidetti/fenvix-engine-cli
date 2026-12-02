@@ -1,0 +1,87 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ lint,\\ build,\\ test\\ \\(Node\\.js\\ 20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 lint, build, test (Node.js ${{ matrix.node-version }})",
+   "postgres": "https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/.github/workflows/backend-ci.yml#L21 services.postgres.image postgres:${{ matrix.postgres-version }}",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/.github/workflows/backend-ci.yml#L216 step: npm test -- --forceExit --passWithNoTests --coverage --detectOpenHandles",
+     "https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/backend/package.json#L6 test: jest --config jest.config.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --forceExit --passWithNoTests --coverage --detectOpenHandles",
+   "library": null,
+   "app_test": "test target: `npm test -- --forceExit --passWithNoTests --coverage --detectOpenHandles` in backend",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgres://agri:agri@localhost:5432/agri_test",
+    "JWT_SECRET": "ci-test-secret",
+    "STELLAR_NETWORK": "testnet",
+    "STELLAR_HORIZON_URL": "https://horizon-testnet.stellar.org",
+    "STELLAR_PLATFORM_SECRET": "${{ secrets.STELLAR_PLATFORM_SECRET_TESTNET }}",
+    "STELLAR_INTEGRATION_TESTS": "${{ secrets.STELLAR_PLATFORM_SECRET_TESTNET != '' && 'true' || 'false' }}",
+    "SONAR_HOST_URL": "${{ env.SONAR_HOST_URL }}",
+    "SONAR_TOKEN": "${{ env.SONAR_TOKEN }}",
+    "ENCRYPTION_KEY": "ci-test-encryption-key-32chars!!",
+    "RABBITMQ_URL": "amqp://localhost:5672",
+    "REDIS_URL": "redis://localhost:6379",
+    "NOTIFICATIONS_ENABLED": "false",
+    "NO_COLOR": "1"
+   },
+   "regex": "Backend\\ \u2014\\ lint,\\ build,\\ test\\ \\(Node\\.js\\ 20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20,
+     "postgres-version": 16
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ],
+  [
+   "pr-review-bot.yml",
+   ".github/workflows/pr-review-bot.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/backend/package.json#L6",
+  "https://raw.githubusercontent.com/Agri-fund/agri-fi/2a4eebfe70f7fbf80605940bf74fa84b198efb4e/backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

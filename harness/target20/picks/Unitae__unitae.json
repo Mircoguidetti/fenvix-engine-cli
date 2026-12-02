@@ -1,0 +1,63 @@
+{
+ "workflow_file": "continuous-integration.yml",
+ "workflow_path": ".github/workflows/continuous-integration.yml",
+ "test_workflow_file": ".github/workflows/continuous-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/.github/workflows/continuous-integration.yml#L145 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/.github/workflows/continuous-integration.yml#L204 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/package.json#L37 test:integration: react-router typegen && vitest run --config app/tests/vitest.config.integration.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DB_URL": "postgresql://unitae:unitae@localhost:5432/unitae_test",
+    "DB_RUNTIME_URL": "postgresql://unitae_app:unitae_app@localhost:5432/unitae_test",
+    "UNITAE_SESSION_SECRET": "ci-test-secret-at-least-32-characters-long",
+    "RESEND_API_KEY": "re_test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/app/tests/vitest.config.integration.ts#L23",
+  "https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/app/tests/vitest.config.integration.ts#L23",
+  ""
+ ]
+}

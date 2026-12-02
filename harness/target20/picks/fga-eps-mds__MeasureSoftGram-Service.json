@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fga-eps-mds/MeasureSoftGram-Service/0db448a4df95164480dfb453f89f325ea17676b7/.github/workflows/test.yml#L44 services.db.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fga-eps-mds/MeasureSoftGram-Service/0db448a4df95164480dfb453f89f325ea17676b7/.github/workflows/test.yml#L89 step: uv run --locked coverage run -m pytest src -vv --junitxml=./junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked coverage run -m pytest src -vv --junitxml=./junit.xml",
+   "library": null,
+   "app_test": "test target: `uv run --locked coverage run -m pytest src -vv --junitxml=./junit.xml` in .",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN_ENCRYPTION_KEYS": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fga-eps-mds/MeasureSoftGram-Service/0db448a4df95164480dfb453f89f325ea17676b7/.github/workflows/test.yml#L89",
+  "https://raw.githubusercontent.com/fga-eps-mds/MeasureSoftGram-Service/0db448a4df95164480dfb453f89f325ea17676b7/pyproject.toml",
+  "config without -n"
+ ]
+}

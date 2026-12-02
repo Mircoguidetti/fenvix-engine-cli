@@ -1,0 +1,54 @@
+{
+ "workflow_file": "build.yml",
+ "workflow_path": ".github/workflows/build.yml",
+ "test_workflow_file": ".github/workflows/build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/incubateur-ademe/ecopass/1c6790d9b21cc6f48daff402752e845868b5dc61/.github/workflows/build.yml#L13 services.postgres.image postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/incubateur-ademe/ecopass/1c6790d9b21cc6f48daff402752e845868b5dc61/.github/workflows/build.yml#L70 step: pnpm jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/incubateur-ademe/ecopass/1c6790d9b21cc6f48daff402752e845868b5dc61/.github/workflows/build.yml#L76 step `Start server`: pnpm start > server.txt &",
+   "cmd": "pnpm jest --runInBand",
+   "library": null,
+   "app_test": "test target: `pnpm jest --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "LIGHTHOUSE_LOGIN_EMAIL": "ecopass-e2e@yopmail.com",
+    "LIGHTHOUSE_LOGIN_PASSWORD": "ecopasscestsupercool"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/incubateur-ademe/ecopass/1c6790d9b21cc6f48daff402752e845868b5dc61/.github/workflows/build.yml#L70",
+  "",
+  ""
+ ]
+}

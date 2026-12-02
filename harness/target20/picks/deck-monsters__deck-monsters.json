@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/deck-monsters/deck-monsters/81a6c45acc6c5201765ae442451653b0b89a76d6/.github/workflows/ci.yml#L56 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/deck-monsters/deck-monsters/81a6c45acc6c5201765ae442451653b0b89a76d6/.github/workflows/ci.yml#L81 step: pnpm test:docs",
+     "https://raw.githubusercontent.com/deck-monsters/deck-monsters/81a6c45acc6c5201765ae442451653b0b89a76d6/package.json#L34 test:docs: node --test scripts/check-docs.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:docs",
+   "library": null,
+   "app_test": "test target: `pnpm test:docs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/deck_monsters_test",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/deck-monsters/deck-monsters/81a6c45acc6c5201765ae442451653b0b89a76d6/package.json#L34",
+  "",
+  ""
+ ]
+}

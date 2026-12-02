@@ -1,0 +1,18 @@
+{
+ "repo": "rocket-chat/rocket-chat",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E ${{ matrix.store }} ${{ matrix.shard }}/4",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 8 jobs",
+   "evidence": "https://raw.githubusercontent.com/rocket-chat/rocket-chat/f95650d990552dceb71c17ab5378ef03a30903ed/.github/workflows/ci.yml",
+   "regex": "E2E\\ .*?\\ .*?/4( \\(.*\\))?",
+   "matrix_jobs": 8
+  }
+ ],
+ "other_workflows": []
+}

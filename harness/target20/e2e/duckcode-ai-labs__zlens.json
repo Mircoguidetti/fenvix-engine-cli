@@ -1,0 +1,18 @@
+{
+ "repo": "duckcode-ai-labs/zlens",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "playwright e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/duckcode-ai-labs/zlens/9c8dedd3a85910002496042534b110ffcd51ae40/.github/workflows/ci.yml",
+   "regex": "playwright\\ e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

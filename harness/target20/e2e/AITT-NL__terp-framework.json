@@ -1,0 +1,42 @@
+{
+ "repo": "AITT-NL/terp-framework",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/conformance.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/conformance.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "workbench-a11y",
+   "name": "workbench-a11y",
+   "file": ".github/workflows/frontend.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/frontend.yml",
+   "regex": "workbench\\-a11y( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "workbench-visual",
+   "name": "workbench-visual",
+   "file": ".github/workflows/frontend.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/AITT-NL/terp-framework/3de37d611b6f2bdd8274245d074c09e3f01cd3b4/.github/workflows/frontend.yml",
+   "regex": "workbench\\-visual( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

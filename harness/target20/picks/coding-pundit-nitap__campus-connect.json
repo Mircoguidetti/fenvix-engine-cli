@@ -1,0 +1,59 @@
+{
+ "workflow_file": "docker-image.yml",
+ "workflow_path": ".github/workflows/docker-image.yml",
+ "test_workflow_file": ".github/workflows/docker-image.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/coding-pundit-nitap/campus-connect/402935c8ede80685a1519bd37837cfcd0656e321/.github/workflows/docker-image.yml#L41 services.postgres.image postgres:18.2-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/coding-pundit-nitap/campus-connect/402935c8ede80685a1519bd37837cfcd0656e321/.github/workflows/docker-image.yml#L68 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/coding-pundit-nitap/campus-connect/402935c8ede80685a1519bd37837cfcd0656e321/package.json#L27 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/coding-pundit-nitap/campus-connect/402935c8ede80685a1519bd37837cfcd0656e321/vitest.config.ts#L31",
+  "https://raw.githubusercontent.com/coding-pundit-nitap/campus-connect/402935c8ede80685a1519bd37837cfcd0656e321/vitest.config.ts#L31",
+  "config not literal"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/koda-ai-studio/grc-lake/4a21625306ff15f82e75b3055b80a2f2e19735d2/.github/workflows/ci.yml#L419 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/koda-ai-studio/grc-lake/4a21625306ff15f82e75b3055b80a2f2e19735d2/.github/workflows/ci.yml#L449 step: uv run pytest -q tests/test_migration_portability.py tests/test_agent_decision_authority.py tests/test_access_review_authority_state.py tests/test_authority_mig"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/test_migration_portability.py tests/test_agent_decision_authority.py tests/test_access_review_authority_state.py tests/test_authority_migration_data.py tests/test_operation_worker_fairness.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/test_migration_portability.py tests/test_agent_decision_authority.py tests/test_access_review_authority_state.py tests/test_authority_mig` in .",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://postgres:ci-disposable%40pass%25word@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql+psycopg://postgres:ci-disposable%40pass%25word@localhost:5432/postgres"
+   },
+   "regex": "postgres\\-migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/koda-ai-studio/grc-lake/4a21625306ff15f82e75b3055b80a2f2e19735d2/.github/workflows/ci.yml#L449",
+  "https://raw.githubusercontent.com/koda-ai-studio/grc-lake/4a21625306ff15f82e75b3055b80a2f2e19735d2/pyproject.toml",
+  "config without -n"
+ ]
+}

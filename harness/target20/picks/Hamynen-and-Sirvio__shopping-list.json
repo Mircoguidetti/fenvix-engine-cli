@@ -1,0 +1,72 @@
+{
+ "workflow_file": "backend-ci-pipeline.yml",
+ "workflow_path": ".github/workflows/backend-ci-pipeline.yml",
+ "test_workflow_file": ".github/workflows/backend-ci-pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "preparation_pipeline"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "preparation_pipeline",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hamynen-and-Sirvio/shopping-list/3b606ceabf70988a5d3e0de2b08fe84acb29be88/.github/workflows/backend-ci-pipeline.yml#L14 services.test-database.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hamynen-and-Sirvio/shopping-list/3b606ceabf70988a5d3e0de2b08fe84acb29be88/.github/workflows/backend-ci-pipeline.yml#L76 step: npm test && TESTS_RESULT=success || TESTS_RESULT=failure",
+     "https://raw.githubusercontent.com/Hamynen-and-Sirvio/shopping-list/3b606ceabf70988a5d3e0de2b08fe84acb29be88/backend/package.json#L8 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test && TESTS_RESULT=success || TESTS_RESULT=failure",
+   "library": null,
+   "app_test": "test target: `npm test && TESTS_RESULT=success || TESTS_RESULT=failure` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost",
+    "LIMITER_DB_URL": "mongodb://localhost",
+    "LIMITER_DB_NAME": "test-limiter-db",
+    "PORT": "3000",
+    "HOST": "127.0.0.1",
+    "PASSWORD_HASH": "2b84ed4184c0fd093b62ef952b4e9025:3481b4599bdf5135a574714bd09bcc11765d6b65896939159ca0e42e615cf8cb5c6cad7f40ed274fa6a6efa0bd8eb1aa404316e623808aebb0af17910b80414b",
+    "SECRET": "0123456789abcdef0123456789abcdef",
+    "RATE_LIMITER": "False",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "${{ secrets.DATABASE_URL }}",
+    "LIMITER_DB_URL": "mongodb://localhost",
+    "LIMITER_DB_NAME": "test-limiter-db",
+    "PORT": "3000",
+    "HOST": "127.0.0.1",
+    "PASSWORD_HASH": "2b84ed4184c0fd093b62ef952b4e9025:3481b4599bdf5135a574714bd09bcc11765d6b65896939159ca0e42e615cf8cb5c6cad7f40ed274fa6a6efa0bd8eb1aa404316e623808aebb0af17910b80414b",
+    "SECRET": "0123456789abcdef0123456789abcdef",
+    "RATE_LIMITER": "False",
+    "NODE_ENV": "test"
+   },
+   "regex": "preparation_pipeline",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Hamynen-and-Sirvio/shopping-list/3b606ceabf70988a5d3e0de2b08fe84acb29be88/backend/package.json#L8",
+  "https://raw.githubusercontent.com/Hamynen-and-Sirvio/shopping-list/3b606ceabf70988a5d3e0de2b08fe84acb29be88/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

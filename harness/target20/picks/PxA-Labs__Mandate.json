@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PxA-Labs/Mandate/2ec7a8ccde19b6e12c1f3c7e25dc2152e0821943/.github/workflows/ci.yml#L23 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PxA-Labs/Mandate/2ec7a8ccde19b6e12c1f3c7e25dc2152e0821943/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/PxA-Labs/Mandate/2ec7a8ccde19b6e12c1f3c7e25dc2152e0821943/package.json#L16 test: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://mandate:mandate@localhost:5432/mandate_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PxA-Labs/Mandate/2ec7a8ccde19b6e12c1f3c7e25dc2152e0821943/package.json#L16",
+  "https://raw.githubusercontent.com/PxA-Labs/Mandate/2ec7a8ccde19b6e12c1f3c7e25dc2152e0821943/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

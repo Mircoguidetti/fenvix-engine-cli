@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/r3x-dev/engine/7942a7850bd5eee54f348a8363327a6ebdb3bebc/.github/workflows/ci.yml#L128 services.postgres.image postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/r3x-dev/engine/7942a7850bd5eee54f348a8363327a6ebdb3bebc/.github/workflows/ci.yml#L160 step: node --test test/javascript/*_test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/javascript/*_test.js",
+   "library": null,
+   "app_test": "test target: `node --test test/javascript/*_test.js` in .",
+   "step_env": {},
+   "env": {
+    "RAILS_ENV": "test",
+    "R3X_TEST_DATABASE_URL": "postgresql://r3x:r3x@127.0.0.1:5432/r3x_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/r3x-dev/engine/7942a7850bd5eee54f348a8363327a6ebdb3bebc/.github/workflows/ci.yml#L160",
+  "",
+  ""
+ ]
+}

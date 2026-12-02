@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HocheggerLab/omero-screen/c0d249022f036e50d571b4bf38bd3e7c4b499c91/.github/workflows/ci.yml#L31 services.database.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HocheggerLab/omero-screen/c0d249022f036e50d571b4bf38bd3e7c4b499c91/.github/workflows/ci.yml#L122 step: uv run pytest tests/ -v --ignore=tests/e2e_tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v --ignore=tests/e2e_tests/",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v --ignore=tests/e2e_tests/` in .",
+   "step_env": {},
+   "env": {
+    "UV_PYTHON": "${{ matrix.python-version }}",
+    "QT_QPA_PLATFORM": "offscreen"
+   },
+   "regex": "quality \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HocheggerLab/omero-screen/c0d249022f036e50d571b4bf38bd3e7c4b499c91/.github/workflows/ci.yml#L122",
+  "https://raw.githubusercontent.com/HocheggerLab/omero-screen/c0d249022f036e50d571b4bf38bd3e7c4b499c91/pyproject.toml",
+  "config without -n"
+ ]
+}

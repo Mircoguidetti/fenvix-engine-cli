@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/disnetlab/maver/80a58392df06c901367bfc26a9c13625d7fb7c68/.github/workflows/ci.yml#L64 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/disnetlab/maver/80a58392df06c901367bfc26a9c13625d7fb7c68/.github/workflows/ci.yml#L87 step: make test-postgres",
+     "https://raw.githubusercontent.com/disnetlab/maver/80a58392df06c901367bfc26a9c13625d7fb7c68/Makefile#L41 make test-postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-postgres",
+   "library": null,
+   "app_test": "test target: `make test-postgres` in .",
+   "step_env": {
+    "POSTGRES_TEST_DSN": "postgresql://maver:maver@localhost:5432/maver"
+   },
+   "env": {
+    "POSTGRES_TEST_DSN": "postgresql://maver:maver@localhost:5432/maver"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/disnetlab/maver/80a58392df06c901367bfc26a9c13625d7fb7c68/Makefile#L41",
+  "https://raw.githubusercontent.com/disnetlab/maver/80a58392df06c901367bfc26a9c13625d7fb7c68/pyproject.toml",
+  "config without -n"
+ ]
+}

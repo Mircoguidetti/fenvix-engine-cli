@@ -1,0 +1,57 @@
+{
+ "workflow_file": "images.yaml",
+ "workflow_path": ".github/workflows/images.yaml",
+ "test_workflow_file": ".github/workflows/images.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/codemowers/lolcatz/646ba649bbfd132eead8f95ce11d9ad598610285/.github/workflows/images.yaml#L21 services.postgres.image postgis/postgis:18-3.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/codemowers/lolcatz/646ba649bbfd132eead8f95ce11d9ad598610285/.github/workflows/images.yaml#L53 step: npm test",
+     "https://raw.githubusercontent.com/codemowers/lolcatz/646ba649bbfd132eead8f95ce11d9ad598610285/services/frontend/package.json#L9 test: tsx --test test/*.test.ts test/*.test.tsx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in services/frontend",
+   "step_env": {},
+   "env": {
+    "S3_BUCKET": "test",
+    "S3_ENDPOINT": "storage.example.test",
+    "S3_USE_SSL": "true",
+    "TEST_DATABASE_URL": "postgres://lolcatz:lolcatz@localhost:5432/lolcatz?sslmode=disable"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/codemowers/lolcatz/646ba649bbfd132eead8f95ce11d9ad598610285/services/frontend/package.json#L9",
+  "",
+  ""
+ ]
+}

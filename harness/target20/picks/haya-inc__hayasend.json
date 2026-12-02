@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-substrate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-substrate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/haya-inc/hayasend/1efb046efe6e2096cb728d9c378046fdea20fea8/.github/workflows/ci.yml#L357 services.postgres.image postgres:18-alpine@sha256:9a8afca54e7861fd90fab5fdf4c42477a6b1cb7d293595148e674e0a3181de15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/haya-inc/hayasend/1efb046efe6e2096cb728d9c378046fdea20fea8/.github/workflows/ci.yml#L382 step: npm run test:postgres",
+     "https://raw.githubusercontent.com/haya-inc/hayasend/1efb046efe6e2096cb728d9c378046fdea20fea8/package.json#L91 test:postgres: vitest run tests/postgres --pool=threads --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:postgres",
+   "library": null,
+   "app_test": "test target: `npm run test:postgres` in .",
+   "step_env": {
+    "HAYASEND_POSTGRES_TEST_URL": "postgres://hayasend:hayasend-test@127.0.0.1:5432/hayasend_test"
+   },
+   "env": {
+    "HAYASEND_POSTGRES_TEST_URL": "postgres://hayasend:hayasend-test@127.0.0.1:5432/hayasend_test"
+   },
+   "regex": "postgres\\-substrate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/haya-inc/hayasend/1efb046efe6e2096cb728d9c378046fdea20fea8/package.json#L91",
+  "",
+  ""
+ ]
+}

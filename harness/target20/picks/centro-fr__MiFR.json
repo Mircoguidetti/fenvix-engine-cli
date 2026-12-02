@@ -1,0 +1,59 @@
+{
+ "workflow_file": "back.yml",
+ "workflow_path": ".github/workflows/back.yml",
+ "test_workflow_file": ".github/workflows/back.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verificar"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verificar",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/centro-fr/MiFR/647109fd8bbd1be8a544c150966372f0639e5d07/.github/workflows/back.yml#L30 services.db-test.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/centro-fr/MiFR/647109fd8bbd1be8a544c150966372f0639e5d07/.github/workflows/back.yml#L70 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/centro-fr/MiFR/647109fd8bbd1be8a544c150966372f0639e5d07/back/package.json#L15 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in back",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://user:password@localhost:55433/mifr_test?schema=public"
+   },
+   "regex": "verificar",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/centro-fr/MiFR/647109fd8bbd1be8a544c150966372f0639e5d07/back/package.json#L15",
+  "https://raw.githubusercontent.com/centro-fr/MiFR/647109fd8bbd1be8a544c150966372f0639e5d07/back/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

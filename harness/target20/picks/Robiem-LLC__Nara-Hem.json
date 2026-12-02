@@ -1,0 +1,64 @@
+{
+ "workflow_file": "container.yaml",
+ "workflow_path": ".github/workflows/container.yaml",
+ "test_workflow_file": ".github/workflows/container.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Robiem-LLC/Nara-Hem/e8a95445648a50e078ae1f79b320224bef781497/.github/workflows/container.yaml#L48 services.postgres.image postgres:17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Robiem-LLC/Nara-Hem/e8a95445648a50e078ae1f79b320224bef781497/.github/workflows/container.yaml#L86 step: node --test 'deploy/cloudflare/tests/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test 'deploy/cloudflare/tests/*.test.mjs'",
+   "library": null,
+   "app_test": "test target: `node --test 'deploy/cloudflare/tests/*.test.mjs'` in .",
+   "step_env": {},
+   "env": {
+    "NARAHEM_TEST_DATABASE_URL": "postgresql+psycopg://narahem_test:synthetic-ci-password@${{ runner.environment == 'github-hosted' && 'localhost' || 'docker' }}:5432/narahem_test",
+    "NARAHEM_PUBLIC_URL": "http://127.0.0.1:18186",
+    "NARAHEM_DB_PASSWORD": "synthetic-compose-only-password",
+    "NARAHEM_IMAGE": "local/narahem",
+    "NARAHEM_ALLOW_HTTP": "1",
+    "NARAHEM_PORT": "18186",
+    "NARAHEM_TAG": "ci-test"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Robiem-LLC/Nara-Hem/e8a95445648a50e078ae1f79b320224bef781497/.github/workflows/container.yaml#L86",
+  "",
+  ""
+ ]
+}

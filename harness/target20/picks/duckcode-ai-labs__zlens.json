@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lake\\ catalogs\\ \\(Iceberg\\ REST,\\ Unity,\\ DuckLake\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lake-catalogs",
+   "name": "lake catalogs (Iceberg REST, Unity, DuckLake)",
+   "postgres": "https://raw.githubusercontent.com/duckcode-ai-labs/zlens/9c8dedd3a85910002496042534b110ffcd51ae40/.github/workflows/ci.yml#L182 step: systemctl start postgresql",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/duckcode-ai-labs/zlens/9c8dedd3a85910002496042534b110ffcd51ae40/.github/workflows/ci.yml#L247 step: npx vitest run src/drivers/lake-catalogs.test.ts --reporter=verbose | tee \"$RUNNER_TEMP/lake-catalogs.log\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/duckcode-ai-labs/zlens/9c8dedd3a85910002496042534b110ffcd51ae40/.github/workflows/ci.yml#L191 step `Start an S3 API (moto) with the warehouse bucket`: nohup \"$RUNNER_TEMP/moto/bin/moto_server\" -H 127.0.0.1 -p 9020 > \"$RUNNER_TEMP/moto.log\" 2>&1 &",
+   "cmd": "npx vitest run src/drivers/lake-catalogs.test.ts --reporter=verbose | tee \"$RUNNER_TEMP/lake-catalogs.log\"",
+   "library": null,
+   "app_test": "test target: `npx vitest run src/drivers/lake-catalogs.test.ts --reporter=verbose | tee \"$RUNNER_TEMP/lake-catalogs.log\"` in packages/dql-connectors",
+   "step_env": {
+    "ZLENS_APP_DATASETS_DUCKDB_CONNECTOR_ROOT": "${{ runner.temp }}/duckdb-connector",
+    "ZLENS_TEST_ICEBERG_REST_ENDPOINT": "http://127.0.0.1:8181/catalog",
+    "ZLENS_TEST_ICEBERG_REST_WAREHOUSE": "ci",
+    "ZLENS_TEST_S3_ENDPOINT": "http://127.0.0.1:9020",
+    "ZLENS_TEST_S3_KEY_ID": "testing",
+    "ZLENS_TEST_S3_SECRET": "testing",
+    "ZLENS_TEST_UNITY_ENDPOINT": "http://127.0.0.1:8080",
+    "ZLENS_TEST_DUCKLAKE_POSTGRES": "dbname=ducklake host=127.0.0.1 port=5432 user=zlens",
+    "ZLENS_TEST_DUCKLAKE_PASSWORD": "ci-pg-secret-41"
+   },
+   "env": {
+    "LAKEKEEPER_VERSION": "v0.14.2",
+    "LAKEKEEPER_SHA256": "e1eb2de75f95c1124f91ed32bfd14bcbddf906f91651bbd446ad9a0af99251b8",
+    "COURSIER_VERSION": "v2.1.24",
+    "COURSIER_SHA256": "d2c0572a17fb6146ea65349b59dd216b38beff60ae22bce6e549867c6ed2eda6",
+    "UNITY_CATALOG_VERSION": "0.3.0",
+    "AWS_ACCESS_KEY_ID": "testing",
+    "AWS_SECRET_ACCESS_KEY": "testing",
+    "AWS_DEFAULT_REGION": "us-east-1",
+    "LAKEKEEPER__PG_DATABASE_URL_READ": "postgres://zlens:ci-pg-secret-41@127.0.0.1:5432/lakekeeper",
+    "LAKEKEEPER__PG_DATABASE_URL_WRITE": "postgres://zlens:ci-pg-secret-41@127.0.0.1:5432/lakekeeper",
+    "LAKEKEEPER__PG_ENCRYPTION_KEY": "ci-only-not-a-secret-0123456789abcdef",
+    "LAKEKEEPER__LISTEN_PORT": "8181",
+    "LAKEKEEPER__BASE_URI": "http://127.0.0.1:8181",
+    "CONNECTOR_ROOT": "${{ runner.temp }}/duckdb-connector",
+    "ZLENS_APP_DATASETS_DUCKDB_CONNECTOR_ROOT": "${{ runner.temp }}/duckdb-connector",
+    "ZLENS_TEST_ICEBERG_REST_ENDPOINT": "http://127.0.0.1:8181/catalog",
+    "ZLENS_TEST_ICEBERG_REST_WAREHOUSE": "ci",
+    "ZLENS_TEST_S3_ENDPOINT": "http://127.0.0.1:9020",
+    "ZLENS_TEST_S3_KEY_ID": "testing",
+    "ZLENS_TEST_S3_SECRET": "testing",
+    "ZLENS_TEST_UNITY_ENDPOINT": "http://127.0.0.1:8080",
+    "ZLENS_TEST_DUCKLAKE_POSTGRES": "dbname=ducklake host=127.0.0.1 port=5432 user=zlens",
+    "ZLENS_TEST_DUCKLAKE_PASSWORD": "ci-pg-secret-41"
+   },
+   "regex": "lake\\ catalogs\\ \\(Iceberg\\ REST,\\ Unity,\\ DuckLake\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/duckcode-ai-labs/zlens/9c8dedd3a85910002496042534b110ffcd51ae40/.github/workflows/ci.yml#L247",
+  "",
+  ""
+ ]
+}

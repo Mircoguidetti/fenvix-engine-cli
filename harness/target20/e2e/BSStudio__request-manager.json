@@ -1,0 +1,18 @@
+{
+ "repo": "BSStudio/request-manager",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "run-tests",
+   "name": "E2E tests",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/BSStudio/request-manager/ad8dbf1f2f765301b34a6d4374d3818ccf1e84d7/.github/workflows/e2e.yml",
+   "regex": "E2E\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

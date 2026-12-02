@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Ledger\\ durability\\ \\(restore\\ round\\-trip\\ \\+\\ benchmarks\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "durability",
+   "name": "Ledger durability (restore round-trip + benchmarks)",
+   "postgres": "https://raw.githubusercontent.com/lab255/OpenBook/2df210a9db0fb2dda36ef0f18e71047b5f140c15/.github/workflows/ci.yml#L127 services.postgres.image postgres:16.9-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lab255/OpenBook/2df210a9db0fb2dda36ef0f18e71047b5f140c15/.github/workflows/ci.yml#L175 step: pnpm --filter @book.dev/server exec vitest run src/ledgerRestore.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @book.dev/server exec vitest run src/ledgerRestore.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @book.dev/server exec vitest run src/ledgerRestore.test.ts` in .",
+   "step_env": {
+    "OPENBOOK_RESTORE_FIXTURE": "parity"
+   },
+   "env": {
+    "OPENBOOK_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "OPENBOOK_REQUIRE_LEDGER_PG": "1",
+    "OPENBOOK_RESTORE_FIXTURE": "parity"
+   },
+   "regex": "Ledger\\ durability\\ \\(restore\\ round\\-trip\\ \\+\\ benchmarks\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lab255/OpenBook/2df210a9db0fb2dda36ef0f18e71047b5f140c15/.github/workflows/ci.yml#L175",
+  "",
+  ""
+ ]
+}

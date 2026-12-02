@@ -1,0 +1,55 @@
+{
+ "workflow_file": "python_actions.yml",
+ "workflow_path": ".github/workflows/python_actions.yml",
+ "test_workflow_file": ".github/workflows/python_actions.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/adsabs/resolver_service/67d61530d27b6b3e7553a30b9e0ba44931b9e785/.github/workflows/python_actions.yml#L18 services.postgres.image postgres:9.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/adsabs/resolver_service/67d61530d27b6b3e7553a30b9e0ba44931b9e785/.github/workflows/python_actions.yml#L53 step: py.test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "py.test",
+   "library": null,
+   "app_test": "test target: `py.test` in .",
+   "step_env": {},
+   "env": {
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/adsabs/resolver_service/67d61530d27b6b3e7553a30b9e0ba44931b9e785/.github/workflows/python_actions.yml#L53",
+  "https://raw.githubusercontent.com/adsabs/resolver_service/67d61530d27b6b3e7553a30b9e0ba44931b9e785/pytest.ini",
+  "config without -n"
+ ]
+}

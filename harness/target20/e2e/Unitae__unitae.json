@@ -1,0 +1,18 @@
+{
+ "repo": "Unitae/unitae",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E Tests",
+   "file": ".github/workflows/continuous-integration.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Unitae/unitae/e610c9606ca6edfbe87a44c5f6bcda6fb9c7f467/.github/workflows/continuous-integration.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

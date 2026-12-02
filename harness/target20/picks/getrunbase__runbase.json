@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-shard",
+   "name": "Test shard (${{ matrix.shard }})",
+   "postgres": "https://raw.githubusercontent.com/getrunbase/runbase/0a5d68e53b37dc3c2660310104896bc34489068f/.github/workflows/ci.yml#L106 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getrunbase/runbase/0a5d68e53b37dc3c2660310104896bc34489068f/.github/workflows/ci.yml#L161 step: pnpm test:licenses",
+     "https://raw.githubusercontent.com/getrunbase/runbase/0a5d68e53b37dc3c2660310104896bc34489068f/package.json#L25 test:licenses: node --test scripts/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:licenses",
+   "library": null,
+   "app_test": "test target: `pnpm test:licenses` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://runbase:ci-only-password@localhost:5432/runbase",
+    "QUERY_DB_PASSWORD": "ci-only-query-password",
+    "QUERY_DATABASE_URL": "postgres://runbase_query:ci-only-query-password@localhost:5432/runbase",
+    "REDIS_URL": "redis://localhost:6379",
+    "BETTER_AUTH_SECRET": "ci-only-better-auth-secret-32-chars",
+    "BETTER_AUTH_URL": "http://localhost:7100",
+    "SECRETS_MASTER_KEY": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "SANDBOX_TOKEN": "ci-only-sandbox-token",
+    "TEST_SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "Test\\ shard\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/getrunbase/runbase/0a5d68e53b37dc3c2660310104896bc34489068f/package.json#L25",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Web\\ quality",
+  "Backend\\ quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Web quality",
+   "postgres": "https://raw.githubusercontent.com/getyak/capir/204497596661b3caaf92a731b10339f229535b40/.github/workflows/ci.yml#L234 services.get350-postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getyak/capir/204497596661b3caaf92a731b10339f229535b40/.github/workflows/ci.yml#L310 step: pnpm --filter @talent-signal/agent exec vitest run src/claudeHarnessToolContext.offline.test.ts --maxWorkers=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @talent-signal/agent exec vitest run src/claudeHarnessToolContext.offline.test.ts --maxWorkers=1",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @talent-signal/agent exec vitest run src/claudeHarnessToolContext.offline.test.ts --maxWorkers=1` in .",
+   "step_env": {
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_TEST": "true",
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_ARTIFACT_DIR": "${{ runner.temp }}/claude-tool-context-evidence"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/get452_directory_ci",
+    "GET350_NEXT_PROTOCOL": "1",
+    "GET350_NEXT_PROTOCOL_ARTIFACT_DIR": "${{ runner.temp }}/get350-next-protocol-evidence",
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_TEST": "true",
+    "TALENT_SIGNAL_CLAUDE_OFFLINE_ARTIFACT_DIR": "${{ runner.temp }}/claude-tool-context-evidence",
+    "AUTH_SECRET": "ci-build-only-not-a-deployment-secret",
+    "GET452_NEXT_PROTOCOL": "1",
+    "GET452_NEXT_PROTOCOL_ARTIFACT_DIR": "${{ runner.temp }}/get452-directory-next-evidence"
+   },
+   "regex": "Web\\ quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend",
+   "name": "Backend quality",
+   "postgres": "https://raw.githubusercontent.com/getyak/capir/204497596661b3caaf92a731b10339f229535b40/.github/workflows/ci.yml#L234 services.lab-postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/getyak/capir/204497596661b3caaf92a731b10339f229535b40/.github/workflows/ci.yml#L453 step: node --test scripts/ai-workspace-entry.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/ai-workspace-entry.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/ai-workspace-entry.test.mjs` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "CONTACT_AGENT_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "AGENT_SESSION_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "MEETING_DRAFT_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "TIME_WORKSPACE_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "CHAT_MEDIA_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "GET_457_STAGE_HTTP_ACK_TEST_REQUIRED": "1",
+    "ACCOUNT_EVALUATION_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof",
+    "ACCOUNT_SETTINGS_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof",
+    "ACCOUNT_IDENTITY_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/account_proof",
+    "PERSISTENT_SESSION_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/capri_persistent_test_ci",
+    "DESKTOP_PERSISTENT_SESSION_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/capri_persistent_test_ci",
+    "PERSISTENT_SESSION_TEST_ARTIFACT_DIR": "${{ runner.temp }}/persistent-session-proof",
+    "CAPIR_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/capir_test_ci",
+    "CAPIR_AUTH_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/capir_test_ci",
+    "CAPIR_TEST_MEDIA_DIRECTORY": "${{ github.workspace }}/build/capir-test-media",
+    "GET_298_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/talent_signal_get298_ci",
+    "GET_451_MEMORY_LITERAL_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/talent_signal_get451_literal_ci",
+    "GET_451_MEMORY_LITERAL_SQL_REQUIRED": "1",
+    "LAB_REGRESSION_EVALUATION_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "LAB_CI_EVALUATION_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "LAB_REGRESSION_PROOF_OUTPUT_DIR": "${{ github.workspace }}/build/lab-regression-inputs",
+    "PRODUCT_RUN_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "FEEDBACK_TEST_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "LAB_WORKSPACE_EVALUATION_DATABASE_URL": "postgresql://postgres:lab-ci-only@127.0.0.1:5432/lab_regression_ci",
+    "LAB_CASE_ID": "${{ inputs.regression_case_id }}",
+    "LAB_RUN_ID": "${{ inputs.regression_run_id }}",
+    "LAB_BACKEND_ORIGIN": "${{ vars.LAB_BACKEND_ORIGIN }}",
+    "TS_LAB_EVALUATION_TOKEN": "${{ secrets.LAB_EVALUATION_SESSION_TOKEN }}"
+   },
+   "regex": "Backend\\ quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/getyak/capir/204497596661b3caaf92a731b10339f229535b40/.github/workflows/ci.yml#L310",
+  "",
+  ""
+ ]
+}
