@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest robothor/autonomy/tests/ robothor/engine/tests/test_browser_resources.py -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-integration",
@@ -83,7 +85,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/ robothor/ -m \"integration and not llm\" -v` in .",
+   "backend_start": null
   },
   {
    "job_id": "bench-turn",
@@ -124,7 +128,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest bench/turn/tests -q` in .",
+   "backend_start": "https://raw.githubusercontent.com/Ironsail-llc/genus-os/a86070d41e9e0099549bffd54e86b57f90b524a1/.github/workflows/ci.yml#L461 step `Start the mock model server`: > \"$RUNNER_TEMP/mock.log\" 2>&1 &"
   }
  ],
  "runner": "pytest",

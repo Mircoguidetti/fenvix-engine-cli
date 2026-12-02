@@ -37,7 +37,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --pull ${{ inputs.push && 'always' || 'never' }} --network=host --entrypoint poetry --env DJANGO_SETTINGS_MODULE=config.settings.test --env DISABLE_S` in ./backoffice",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -64,5 +66,6 @@
   "pytest without -n https://raw.githubusercontent.com/inspirehep/inspirehep/8970d05b2021c1481869268156748c48028fa0e9/.github/workflows/test-backoffice.yml",
   "https://raw.githubusercontent.com/inspirehep/inspirehep/8970d05b2021c1481869268156748c48028fa0e9/backoffice/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

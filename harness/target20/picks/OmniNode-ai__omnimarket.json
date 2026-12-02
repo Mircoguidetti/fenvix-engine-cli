@@ -65,7 +65,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest $paths    --splits ${{ needs.detect-changes.outputs.split_count }}    --group ${{ matrix.split }}    --cov=src --cov-report=    -v --tb=short -m \"` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-guard",
@@ -95,7 +97,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"integration and not kafka\"    -rs -v --tb=short    --junitxml=integration-guard.xml` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -110,5 +114,6 @@
   "sharding (split) https://raw.githubusercontent.com/OmniNode-ai/omnimarket/a4f862fa0504f1e8769a4b27f8c088ca04c57a5c/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

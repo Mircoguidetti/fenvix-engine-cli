@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/test_migrations.py -v -rs --junitxml=\"$RUNNER_TEMP/migrations.xml\"` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -51,5 +53,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/qubit-mindless/clouddesk/08616cf65c6366df783555bd633ded01af679a67/.github/workflows/ci.yml#L132"
- ]
+ ],
+ "library_skipped": []
 }

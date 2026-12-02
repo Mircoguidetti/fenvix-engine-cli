@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `bun run test --run --shard=${{ matrix.shard }}/4 --reporter=dot --reporter=github-actions` in .",
+   "backend_start": null
   },
   {
    "job_id": "live-api",
@@ -71,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `if ! (cd apps/web && bunx vitest run --config vitest.config.ts    src/lib/server/domains/api/__tests__/api-integration.test.ts); then` in .",
+   "backend_start": "https://raw.githubusercontent.com/crazy-staff/crazy-hub/537d3c7fdc52414456d73cb0ff45ace4419a2a0a/.github/workflows/ci.yml#L161 step `Start application and run live API assertions`: > /tmp/quackback-live-api.log 2>&1 &"
   }
  ],
  "runner": "vitest",
@@ -81,5 +85,6 @@
   "sharding (shard) https://raw.githubusercontent.com/crazy-staff/crazy-hub/537d3c7fdc52414456d73cb0ff45ace4419a2a0a/package.json#L40",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

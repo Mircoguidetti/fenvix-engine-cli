@@ -51,7 +51,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm test` in web",
+   "backend_start": null
   },
   {
    "job_id": "arm64",
@@ -79,7 +81,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm -w /app \"$IMG\" node --test test.js` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",

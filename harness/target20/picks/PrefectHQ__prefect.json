@@ -44,7 +44,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --group integration pytest -m integration --verbose` in src/integrations/prefect-dbt",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -63,5 +65,8 @@
   "pytest without -n https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/.github/workflows/integration-package-tests.yaml",
   "https://raw.githubusercontent.com/PrefectHQ/prefect/b12f0a0e080af7f869d07e6e3605dff426785ca3/src/integrations/prefect-dbt/pyproject.toml",
   "config without -n"
+ ],
+ "library_skipped": [
+  ".github/workflows/integration-tests.yaml job prefect-client-compatibility-tests: job `Prefect Client Compatibility Tests` names a library/SDK/client package; no step starts the app backend"
  ]
 }

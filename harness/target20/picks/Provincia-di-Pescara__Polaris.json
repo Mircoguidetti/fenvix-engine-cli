@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test \"src/**/*.test.ts\"` in backend-node",
+   "backend_start": null
   },
   {
    "job_id": "frontend-backoffice",
@@ -78,7 +80,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test` in frontend-backoffice",
+   "backend_start": null
   },
   {
    "job_id": "frontend-pubblico",
@@ -109,7 +113,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test` in frontend-pubblico",
+   "backend_start": null
   }
  ],
  "runner": "node:test",
@@ -119,5 +125,6 @@
   "node:test default concurrency https://raw.githubusercontent.com/Provincia-di-Pescara/Polaris/46964e2b4c9a35ef64c79db8434b1428adab8ef3/.github/workflows/ci.yml#L114",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

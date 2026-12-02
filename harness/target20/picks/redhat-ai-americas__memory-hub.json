@@ -57,7 +57,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd memoryhub-ui/backend && pytest tests/ -v --tb=short` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -94,7 +96,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/integration/ -v --tb=short` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -102,5 +106,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/redhat-ai-americas/memory-hub/9ccb97bc0ea3f7da515ab47a73d0d1e51fa50614/.github/workflows/test.yml#L241"
- ]
+ ],
+ "library_skipped": []
 }

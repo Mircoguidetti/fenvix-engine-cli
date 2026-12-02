@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm -v \"$PWD:/repo:ro\" -v \"$PWD/.ci-check-tools:/checks:ro\" -w /repo -e PYTHONPATH=/checks -e RELEASE_LOCK_PROFILE=postgres -e RELEASE_LOCK_EXCLUDE_` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -50,5 +52,6 @@
   "pytest without -n https://raw.githubusercontent.com/patois-labs/localization-os/b5631c7fa2e4278270fd2e6fd17722682283cae9/.github/workflows/ci.yml#L322",
   "https://raw.githubusercontent.com/patois-labs/localization-os/b5631c7fa2e4278270fd2e6fd17722682283cae9/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

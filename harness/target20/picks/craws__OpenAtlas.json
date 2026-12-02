@@ -34,7 +34,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker exec -i openatlas-openatlas-1 /bin/bash -c \"cd /var/www/openatlas/tests && python3 -m pytest\" ||  (echo \"Retry with direct pytest command\"; docker exec -` in .",
+   "backend_start": null
   },
   {
    "job_id": "test_openatlas_gunicorn",
@@ -62,7 +64,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker exec -i openatlas-openatlas-gunicorn-1 /bin/bash -c \"cd /var/www/openatlas/tests && python3 -m pytest\" ||  (echo \"Retry with direct pytest command\"; dock` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -72,5 +76,6 @@
   "pytest without -n https://raw.githubusercontent.com/craws/OpenAtlas/933d11f1ab86074d3f40ad3d8e2a0a34f7086c55/.github/workflows/starter.yaml#L205",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

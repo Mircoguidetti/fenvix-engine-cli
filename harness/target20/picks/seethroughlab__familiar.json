@@ -51,7 +51,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/test_contract_error_shapes.py tests/test_contract_auth_matrix.py tests/test_contract_envelope_parity.py tests/test_contract_happy_path.py te` in backend",
+   "backend_start": null
   },
   {
    "job_id": "backend-test-core",
@@ -82,7 +84,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest --ignore=tests/test_contract_error_shapes.py --ignore=tests/test_contract_auth_matrix.py --ignore=tests/test_contract_envelope_parity.py --ignore=` in backend",
+   "backend_start": null
   },
   {
    "job_id": "backend-test-no-redis",
@@ -111,7 +115,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest --ignore=tests/test_contract_error_shapes.py --ignore=tests/test_contract_auth_matrix.py --ignore=tests/test_contract_envelope_parity.py --ignore=` in backend",
+   "backend_start": null
   },
   {
    "job_id": "backend-test-integration",
@@ -142,7 +148,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -k \"integration\" -v --tb=short --reruns 2 --reruns-delay 1 --cov=app --cov-report=term-missing --cov-fail-under=5 --junit-xml=results-integration.` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -152,5 +160,6 @@
   "pytest without -n https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/.github/workflows/ci.yml#L458",
   "https://raw.githubusercontent.com/seethroughlab/familiar/6e22a63ceb38deead29bb68af1f3520a6fdb0b82/backend/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

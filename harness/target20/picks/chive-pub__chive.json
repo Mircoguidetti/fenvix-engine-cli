@@ -63,7 +63,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:integration` in .",
+   "backend_start": null
   },
   {
    "job_id": "compliance-tests",
@@ -105,7 +107,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:compliance` in .",
+   "backend_start": null
   },
   {
    "job_id": "pre-deployment-tests",
@@ -147,7 +151,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:pre-deployment` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -155,5 +161,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/chive-pub/chive/5bbfc0434e15b2d875410b115b59b10183baeec4/package.json#L40"
- ]
+ ],
+ "library_skipped": []
 }

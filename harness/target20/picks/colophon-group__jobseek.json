@@ -55,7 +55,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest -q tests/test_ordinary_ownership.py tests/test_ordinary_go_cutover.py` in apps/crawler",
+   "backend_start": null
   },
   {
    "job_id": "test-company-reference",
@@ -84,7 +86,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test scripts/company-reference-rehearsal.test.mjs` in .",
+   "backend_start": null
   },
   {
    "job_id": "migration-drift",
@@ -114,7 +118,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @jobseek/web exec vitest run src/db/__tests__/mcp-feedback-migration.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-web-postgresql-retirement",
@@ -141,7 +147,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --experimental-strip-types --test scripts/test-narrowed-worker-role.mjs` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -151,5 +159,6 @@
   "pytest without -n https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/.github/workflows/ci.yml#L566",
   "https://raw.githubusercontent.com/colophon-group/jobseek/73a86b1410e7a91f35f1acb58336a4d8386d81c3/apps/crawler/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

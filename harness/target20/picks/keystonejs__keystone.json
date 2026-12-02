@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm vitest run tests/api-tests --shard=${{ matrix.index }}/4 --exclude=tests/api-tests/fields/crud.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "field_crud_tests_postgresql",
@@ -75,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm vitest run tests/api-tests/fields/crud.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "node_postgresql",
@@ -104,7 +108,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:node` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -114,5 +120,6 @@
   "sharding (index) https://raw.githubusercontent.com/keystonejs/keystone/9363b37cdaf7b9437c2d992481d9d309be268559/.github/workflows/tests_ci.yml#L100",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

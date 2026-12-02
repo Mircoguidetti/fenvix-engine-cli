@@ -56,7 +56,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=json --outputFile=\"build/ci-suite-$SHARD${SHARD_PART:-}.json\" \"${files[@]}\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "alone",
@@ -88,7 +90,9 @@
     },
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --reporter=default --reporter=json --outputFile=build/ci-alone.json \"$FILE\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "sqlite",
@@ -119,7 +123,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest list --config test/vitest.sqlite.config.ts --filesOnly --json=build/sqlite-files.json` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -129,5 +135,6 @@
   "vitest config https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/vitest.config.ts#L400",
   "https://raw.githubusercontent.com/trafficflowhq/ohmail/0ff17d361739e2f3c0efb6097396a9a1f4086a27/vitest.config.ts#L400",
   ""
- ]
+ ],
+ "library_skipped": []
 }

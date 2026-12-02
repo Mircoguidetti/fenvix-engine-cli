@@ -54,7 +54,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -rs --junitxml=junit.xml --cov-report=json` in ${{ matrix.path }}",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -64,5 +66,6 @@
   "pytest without -n https://raw.githubusercontent.com/ncsa/lumen/1238c6d3466890b237455ba89dd08fbed13940e9/.github/workflows/test.yml#L139",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

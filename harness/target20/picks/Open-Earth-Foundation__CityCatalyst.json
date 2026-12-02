@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --directory service pytest tests/test_openrouter_key_smoke.py         --junit-xml=test-results-openrouter-smoke.xml         -v --tb=short --color=yes` in climate-advisor",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -83,5 +85,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/Open-Earth-Foundation/CityCatalyst/20692c8e32fe3f84e16a9209de153ca7f4201a5a/.github/workflows/climate-advisor-develop.yml#L99"
- ]
+ ],
+ "library_skipped": []
 }

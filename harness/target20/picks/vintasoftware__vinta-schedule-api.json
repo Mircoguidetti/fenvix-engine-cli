@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -vs --no-header -n auto    --splits ${{ strategy.job-total }} --group ${{ matrix.shard }}    --splitting-algorithm least_duration    --cov=. --cov` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -48,5 +50,6 @@
   "sharding (shard) https://raw.githubusercontent.com/vintasoftware/vinta-schedule-api/f1ea0218a82564d0e7ac74218e9260e8b7cb5aed/.github/workflows/main.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

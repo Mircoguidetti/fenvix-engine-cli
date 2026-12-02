@@ -56,7 +56,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest --cov=hera_mc --cov-config=.coveragerc --cov-report xml:./coverage.xml --junitxml=test-reports/xunit.xml` in .",
+   "backend_start": null
   },
   {
    "job_id": "min_deps",
@@ -90,7 +92,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml` in .",
+   "backend_start": null
   },
   {
    "job_id": "min_versions",
@@ -124,7 +128,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --pyargs hera_mc --cov=hera_mc --cov-config=../.coveragerc --cov-report xml:../coverage.xml --junitxml=../test-reports/xunit.xml` in .",
+   "backend_start": null
   },
   {
    "job_id": "warning_tests",
@@ -158,7 +164,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -W error` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

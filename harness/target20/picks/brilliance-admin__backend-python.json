@@ -33,7 +33,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker compose -f .configs/docker/docker-compose.yml run --rm backend sh -c 'git config --global --add safe.directory /app && uv sync --all-groups --all-extras ` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -43,5 +45,6 @@
   "pytest without -n https://raw.githubusercontent.com/brilliance-admin/backend-python/cd0e02eff2eaeedc46229940be89e2727cf42d3a/.github/workflows/deploy.yml#L20",
   "https://raw.githubusercontent.com/brilliance-admin/backend-python/cd0e02eff2eaeedc46229940be89e2727cf42d3a/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

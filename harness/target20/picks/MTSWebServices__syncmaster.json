@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker compose -f ./docker-compose.test.yml --profile clickhouse exec -T worker coverage run -m pytest -vvv -s ./tests/test_integration/test_run_transfer -m cli` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

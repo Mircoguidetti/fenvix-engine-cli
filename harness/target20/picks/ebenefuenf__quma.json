@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uvx --with tox-uv tox run -e ${{ matrix.tox }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -63,5 +65,6 @@
   "pytest without -n https://raw.githubusercontent.com/ebenefuenf/quma/07ba3b1c2fd9b3c387ef03a6253dee75964983e1/tox.ini#L27",
   "https://raw.githubusercontent.com/ebenefuenf/quma/07ba3b1c2fd9b3c387ef03a6253dee75964983e1/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -65,7 +65,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --python ${{ matrix.python-version }} --no-sync python -m pytest -p pytest_asyncio.plugin -p pytest_timeout -p kestrel_sovereign.testing.fixtures tests/u` in .",
+   "backend_start": null
   },
   {
    "job_id": "minimum-python-custody",
@@ -132,7 +134,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --python 3.11 --no-sync python -m pytest -p pytest_asyncio.plugin -p pytest_timeout -p kestrel_sovereign.testing.fixtures tests/integration/test_wait_res` in .",
+   "backend_start": null
   },
   {
    "job_id": "unit-tests",
@@ -165,7 +169,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen --extra cloud pytest tests/unit/ -p tests.utils.unit_sharding --unit-shard=${{ matrix.shard }} --unit-shard-count=2 --unit-shard-manifests=unit-` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -224,7 +230,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration/ -v --tb=short -x --timeout=120 --session-timeout=2700 -m \"not native_postgres and not docker_mcp and not mcp_integration and no` in .",
+   "backend_start": null
   },
   {
    "job_id": "native-postgres-tests",
@@ -293,7 +301,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration/ -p pytest_asyncio.plugin -p pytest_timeout -p xdist.plugin -n 2 --dist=loadfile -o addopts='' -v --tb=short -x --timeout=120 --` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

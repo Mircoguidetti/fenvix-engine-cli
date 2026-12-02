@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest --runTestsByPath \"${SUITES[@]}\" --ci --maxWorkers=1 --workerIdleMemoryLimit=1GB    --verbose --forceExit --json --outputFile=jest-integration.json` in .",
+   "backend_start": null
   },
   {
    "job_id": "probes",
@@ -80,7 +82,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest tests/probes --ci --runInBand --verbose --forceExit` in .",
+   "backend_start": null
   },
   {
    "job_id": "baseline",
@@ -110,7 +114,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest --runTestsByPath \"$f\" --ci --runInBand --forceExit      --json --outputFile=\".jest-baseline/$i.json\" || true` in .",
+   "backend_start": null
   },
   {
    "job_id": "autonomy",
@@ -141,7 +147,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest tests/core __tests__/autonomy --ci --runInBand --verbose --forceExit` in .",
+   "backend_start": null
   }
  ],
  "runner": "jest",
@@ -149,5 +157,6 @@
  "ci_parallel": [
   "no",
   "--maxWorkers=1 https://raw.githubusercontent.com/backenly/backenly/6dd8ac86465746fdba3580e3a9270a1401c65657/.github/workflows/ci.yml#L645"
- ]
+ ],
+ "library_skipped": []
 }

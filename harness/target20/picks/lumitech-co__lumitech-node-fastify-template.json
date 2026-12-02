@@ -59,7 +59,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:unit:ci -- --changed \"$BASE_REF\"      --exclude 'test/unit/architecture/**'      ${COVERAGE_ARGS:+--coverage $COVERAGE_ARGS}` in .",
+   "backend_start": "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/.github/workflows/node-ci.yml#L72 step `Prefetch test images in the background`: nohup docker compose -f docker-compose.test.yml pull -q \\"
   }
  ],
  "runner": "vitest",
@@ -69,5 +71,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/package.json#L36",
   "https://raw.githubusercontent.com/lumitech-co/lumitech-node-fastify-template/82e59ab0c80fdad22082c35cae96315fcec0b610/vitest-unit.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

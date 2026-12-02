@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `if ! poetry run pytest --version >/dev/null 2>&1; then` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-parallel",
@@ -68,7 +70,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `if ! poetry run pytest --version >/dev/null 2>&1; then` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -83,5 +87,6 @@
   "pytest addopts -n 1 https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/pytest.ini#L27",
   "https://raw.githubusercontent.com/cds-snc/notification-api/57da3857fe04b4d6ddd5c9bc225355f15ff242e7/pytest.ini#L27",
   ""
- ]
+ ],
+ "library_skipped": []
 }

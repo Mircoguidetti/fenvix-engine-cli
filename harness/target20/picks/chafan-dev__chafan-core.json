@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\\$PWD pytest --cov=chafan_core/app --cov-report=xml:coverage-unit.xml -v      chafan_core/tests/app/      --ignore=chafan_core/tests/app/api      --i` in .",
+   "backend_start": null
   },
   {
    "job_id": "crud-tests-1",
@@ -64,7 +66,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\\$PWD pytest --cov=chafan_core/app --cov-report=xml:coverage-crud-1.xml -v chafan_core/tests/app/crud/a/` in .",
+   "backend_start": null
   },
   {
    "job_id": "crud-tests-2",
@@ -87,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\\$PWD pytest --cov=chafan_core/app --cov-report=xml:coverage-crud-2.xml -v chafan_core/tests/app/crud/b/` in .",
+   "backend_start": null
   },
   {
    "job_id": "api-tests",
@@ -110,7 +116,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\\$PWD pytest --cov=chafan_core/app --cov-report=xml:coverage-api.xml chafan_core/tests/app/api/ -v` in .",
+   "backend_start": null
   },
   {
    "job_id": "email-tests",
@@ -133,7 +141,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\\$PWD pytest --cov=chafan_core/app --cov-report=xml:coverage-email.xml chafan_core/tests/app/email/ -v` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -143,5 +153,6 @@
   "pytest without -n https://raw.githubusercontent.com/chafan-dev/chafan-core/d923462485528be5545031bd096f04dd28810d3e/.github/workflows/main-test.yml#L70",
   "https://raw.githubusercontent.com/chafan-dev/chafan-core/d923462485528be5545031bd096f04dd28810d3e/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

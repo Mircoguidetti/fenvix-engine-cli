@@ -44,7 +44,9 @@
     },
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest python/tests/integration -m \"server_integration and not artifact_smoke\" -n auto --dist loadfile -v` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -54,5 +56,6 @@
   "pytest -n auto https://raw.githubusercontent.com/dj-bolt/django-bolt/f42ed9e45250bf4de31aa117683aed0558c3991e/.github/workflows/CI.yml#L423",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -56,7 +56,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run python -O -m pytest kolibri --color=no` in .",
+   "backend_start": null
   },
   {
    "job_id": "postgres_ssl",
@@ -97,7 +99,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run python -O -m pytest kolibri/core/public/test/test_api.py -k SyncQueueViewSetDeletedUsersTestCase --color=no` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -112,5 +116,6 @@
   "pytest without -n https://raw.githubusercontent.com/learningequality/kolibri/2d3add27076c9407a737453ce15221357057d4f8/.github/workflows/tox.yml#L71",
   "https://raw.githubusercontent.com/learningequality/kolibri/2d3add27076c9407a737453ce15221357057d4f8/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

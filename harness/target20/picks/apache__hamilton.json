@@ -71,7 +71,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest tests/${{ matrix.testdir }} -vvvvv` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -86,5 +88,6 @@
   "pytest without -n https://raw.githubusercontent.com/apache/hamilton/b3992d3a6802961235568bba4d0d6d654923c6f1/.github/workflows/hamilton-ui-backend.yml#L91",
   "https://raw.githubusercontent.com/apache/hamilton/b3992d3a6802961235568bba4d0d6d654923c6f1/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

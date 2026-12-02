@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test scripts/tests/password-recovery-suite-contract.test.mjs` in .",
+   "backend_start": null
   },
   {
    "job_id": "registry-contract",
@@ -76,7 +78,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm test -- --run test/integration/clerumRegistryClient.test.ts` in workflow-recipes",
+   "backend_start": "https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L718 step `Boot evenfire-registry`: node dist/main.js &"
   }
  ],
  "runner": "node:test",
@@ -86,5 +90,6 @@
   "node:test default concurrency https://raw.githubusercontent.com/evenfire-ai/evenfire/d2f1c04156f904e27d28875b3f995ba13395e6ff/.github/workflows/ci-public.yml#L476",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

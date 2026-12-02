@@ -73,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest kala-db-tests-5-0 -- -q -rs -p no:cacheprovider` in platform/python-sidecar",
+   "backend_start": null
   },
   {
    "job_id": "k3-sealed-db-tests",
@@ -102,7 +104,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -B \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest k3-sealed-db-tests-all -- -q -rs -p no:cacheprovider --basetemp=\"$RUNNER_TEMP/k` in platform/python-sidecar",
+   "backend_start": null
   },
   {
    "job_id": "db-integration-tests",
@@ -187,7 +191,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest db-integration-tests-4-0 -- --reporter=verbose` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-replace-chain",
@@ -225,7 +231,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-replace-chain-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-slice-transitions",
@@ -257,7 +265,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-slice-transitions-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-teardown",
@@ -293,7 +303,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-teardown-round2",
@@ -325,7 +337,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round2-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-teardown-round3",
@@ -361,7 +375,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-teardown-round3-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-measuring-build",
@@ -395,7 +411,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-measuring-build-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-j5s-full-class-seal",
@@ -427,7 +445,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-j5s-full-class-seal -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-dispatch",
@@ -459,7 +479,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-dispatch-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-g12-mutations",
@@ -493,7 +515,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-g12-mutations-p06 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-final-rules",
@@ -529,7 +553,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-final-rules-p06 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-p06-legacy",
@@ -565,7 +591,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-p06-legacy-p06 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-round2-runner",
@@ -601,7 +629,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-round2-runner-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "gochara-a55-verifier-fixes",
@@ -641,7 +671,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest gochara-a55-verifier-fixes-1-9 -- -q --tb=short -rs -p no:cacheprovider` in platform",
+   "backend_start": null
   },
   {
    "job_id": "pratijna-v4-fixture-property-tests",
@@ -670,7 +702,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" pytest pratijna-v4-fixture-property-tests-5-0 -- -v --tb=short` in platform/python-sidecar",
+   "backend_start": null
   },
   {
    "job_id": "governance-tool-tests-shard",
@@ -707,7 +741,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pip install pyyaml pytest 'jsonschema>=4.22.0,<5'` in .",
+   "backend_start": null
   },
   {
    "job_id": "governance-readback-tests",
@@ -738,7 +774,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pip install pytest 'psycopg[binary]'` in .",
+   "backend_start": null
   },
   {
    "job_id": "unit-db-tests",
@@ -775,7 +813,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python \"$GITHUB_WORKSPACE/platform/scripts/governance/ci_discovery.py\" vitest unit-tests-protected-window -- --no-cache` in platform",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

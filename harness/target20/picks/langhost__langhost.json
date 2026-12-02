@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-build --no-sync pytest    libs/langgraph-runtime-pg/tests/test_interface.py    libs/langgraph-runtime-pg/tests/test_queue.py    libs/langhost/tests ` in .; library target (test command targets libs/langgraph-runtime-pg/tests/test_interface.py) counts: the job starts the app backend",
+   "backend_start": "https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/.github/workflows/ci.yml#L190 step `Start langgraph-api (edition=pg)`: ) > /tmp/langgraph-api.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -52,5 +54,6 @@
   "pytest without -n https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/langhost/langhost/4d451f6f9ae558442daae3b81917a78db0adb035/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

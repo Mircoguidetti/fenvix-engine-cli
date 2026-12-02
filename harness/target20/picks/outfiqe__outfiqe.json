@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @outfiqe/api exec vitest run --project integration --shard=${{ matrix.shard }}/4` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-other",
@@ -72,7 +74,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec turbo run test:integration --concurrency=1 --filter='!@outfiqe/api'` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -89,5 +93,6 @@
  "ci_parallel": [
   "yes",
   "sharding (shard) https://raw.githubusercontent.com/outfiqe/outfiqe/aeb244e1f2c24e88d83314c4264c0ed7bfd2dea0/.github/workflows/ci.yml#L211"
- ]
+ ],
+ "library_skipped": []
 }

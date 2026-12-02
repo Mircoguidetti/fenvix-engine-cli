@@ -71,7 +71,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `.venv/bin/python -m pytest -q -n \"$HARDCHARGER_TEST_XDIST_WORKERS\" -m \"not serial$only\" --durations=10` in server/tests",
+   "backend_start": null
   },
   {
    "job_id": "sanitize",
@@ -139,7 +141,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `.venv/bin/python -m pytest -v -n \"$HARDCHARGER_TEST_XDIST_WORKERS\" -m \"not serial\" --durations=10` in server/tests",
+   "backend_start": null
   },
   {
    "job_id": "tsan",
@@ -210,7 +214,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `.venv/bin/python -m pytest -q -n \"$HARDCHARGER_TEST_XDIST_WORKERS\" -m \"not serial\" --durations=10` in server/tests",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -229,5 +235,6 @@
   "pytest -n $HARDCHARGER_TEST_XDIST_WORKERS https://raw.githubusercontent.com/gizmodata/hardcharger/c4e7184ae56491a1493b0db42cd833a05a4fc776/.github/workflows/server.yml#L673",
   "",
   "command-line -n value not literal"
- ]
+ ],
+ "library_skipped": []
 }

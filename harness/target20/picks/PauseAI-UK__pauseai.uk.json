@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `npx vitest run --coverage --shard=${{ matrix.shard }}/3 --coverage.reporter=json --coverage.thresholds.100=false --coverage.thresholds.perFile=false` in .",
+   "backend_start": null
   },
   {
    "job_id": "backup",
@@ -75,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm test` in backup",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -85,5 +89,6 @@
   "sharding (shard) https://raw.githubusercontent.com/PauseAI-UK/pauseai.uk/9d95bb0e5d456221e2a447f85cc356c1d8a826cb/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

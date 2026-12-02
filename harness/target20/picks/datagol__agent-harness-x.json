@@ -39,7 +39,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest tests/test_postgres_runtime.py tests/test_temporal_runtime.py -q` in .",
+   "backend_start": "https://raw.githubusercontent.com/datagol/agent-harness-x/bd93d209ad2bd17150291ad02723159b8d976669/.github/workflows/tests.yml#L133 step `Start Temporal`: temporal server start-dev --headless > /tmp/temporal.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -49,5 +51,6 @@
   "pytest without -n https://raw.githubusercontent.com/datagol/agent-harness-x/bd93d209ad2bd17150291ad02723159b8d976669/.github/workflows/tests.yml#L140",
   "https://raw.githubusercontent.com/datagol/agent-harness-x/bd93d209ad2bd17150291ad02723159b8d976669/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -60,7 +60,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy` in .",
+   "backend_start": null
   },
   {
    "job_id": "migrationstests",
@@ -89,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv pip install pytest pytest-django pytest-cov pytest-xdist factory-boy` in .",
+   "backend_start": "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L985 step `Migrationen mit den Betriebs-Settings und Testdatenbank-Vorlage`: (cd mandari && python manage.py migrate --noinput) > \"$RUNNER_TEMP/migrate-betrieb.log\" 2>&1 &"
   },
   {
    "job_id": "events-pgbouncer",
@@ -120,7 +124,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv pip install pytest pytest-django factory-boy` in .",
+   "backend_start": null
   },
   {
    "job_id": "ingestor-tests",
@@ -147,7 +153,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd ingestor && uv run pytest -q` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -162,5 +170,6 @@
   "pytest without -n https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/.github/workflows/pr-check.yml#L840",
   "https://raw.githubusercontent.com/mandariOSS/mandari/c8dcd25cabebfa6c127b5ea1157788789db4bdf8/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

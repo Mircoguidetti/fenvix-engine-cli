@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m integration -n auto -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "determinism",
@@ -65,7 +67,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"unit or integration\" -n auto -p randomly --randomly-seed=${{ matrix.seed }} -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "coverage",
@@ -90,7 +94,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"unit or integration\" -n auto -q --cov --cov-report=term:skip-covered` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -100,5 +106,6 @@
   "pytest -n auto https://raw.githubusercontent.com/kestrel-security/kestrel/d230d149799ae1ddca03a65b5104db3c38764483/.github/workflows/ci.yaml#L157",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

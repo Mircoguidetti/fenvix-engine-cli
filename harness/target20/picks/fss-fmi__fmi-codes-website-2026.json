@@ -35,7 +35,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `[ \"$rc\" -eq 1 ] || { echo \"expected pytest to exit 1, got $rc\" >&2; exit 1; }` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -45,5 +47,6 @@
   "pytest without -n https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/.github/workflows/ci.yaml#L111",
   "https://raw.githubusercontent.com/fss-fmi/fmi-codes-website-2026/a49fd114b6ed65d18719091a4f4b0e40266dbffb/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -54,7 +54,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `args=(uv run pytest ${{ inputs.paths }})` in .",
+   "backend_start": null
   },
   {
    "job_id": "admin-ui-tests",
@@ -79,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `args=(uv run pytest ${{ inputs.paths }})` in .",
+   "backend_start": null
   },
   {
    "job_id": "bdd-tests-shard",
@@ -109,7 +113,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `args=(uv run pytest ${{ inputs.paths }})` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -119,5 +125,6 @@
   "sharding (group) https://raw.githubusercontent.com/prebid/salesagent/a1625cc7929bc05a8f098bdcc59c4d84a452dbc8/.github/actions/_pytest/action.yml#L34",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

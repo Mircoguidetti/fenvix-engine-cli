@@ -46,7 +46,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --durations=10 tests/integration/tests/migrations/test_alembic_main.py tests/integration/tests/migrations/test_alembic_tenants.py` in ./backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -73,5 +75,8 @@
   "pytest without -n https://raw.githubusercontent.com/onyx-dot-app/onyx-foss/9022d937ff3ab590e34a1a03f2cdd6bcfc3c140e/.github/workflows/pr-database-tests.yml",
   "https://raw.githubusercontent.com/onyx-dot-app/onyx-foss/9022d937ff3ab590e34a1a03f2cdd6bcfc3c140e/backend/pytest.ini",
   "config without -n"
+ ],
+ "library_skipped": [
+  ".github/workflows/mcp-compatibility.yml job native-clients: job `native-clients` names a library/SDK/client package; no step starts the app backend"
  ]
 }

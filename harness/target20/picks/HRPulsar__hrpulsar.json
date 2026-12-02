@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest $(find tests -name 'test_*.py' | sort    | awk -v n=${{ strategy.job-total }} -v k=${{ strategy.job-index }} 'NR % n == k')    -v --tb=short` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

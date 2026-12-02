@@ -83,7 +83,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -m integration -n \"$PYTEST_WORKERS\" --dist loadgroup -v --tb=long --durations=25` in backend",
+   "backend_start": "https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/ci.yml#L439 step `Run integration tests`: python -m tests.runner_speed &"
   },
   {
    "job_id": "migrations",
@@ -115,7 +117,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest tests/test_fresh_install.py -v --tb=long` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -134,5 +138,6 @@
   "sharding (shard) https://raw.githubusercontent.com/XTM-One-Platform/xtm-one/953bc2e88151eb5452ac4da45557817d50c05877/.github/workflows/ci.yml#L951",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -51,7 +51,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest -n 0 ${MANUAL_FILTER} -m \"not slow and not integration and not performance\"      -o faulthandler_timeout=5 -o faulthandler_exit_on_timeout=true      --no` in .",
+   "backend_start": "https://raw.githubusercontent.com/brunel-opensim/homepot-client/a94d2e5bf012a3f35f9216a50638e19928d996bd/.github/workflows/ci-cd.yml#L325 step `Run unit tests`: > pytest-output.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -61,5 +63,6 @@
   "sharding (shard) https://raw.githubusercontent.com/brunel-opensim/homepot-client/a94d2e5bf012a3f35f9216a50638e19928d996bd/.github/workflows/ci-cd.yml#L319",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

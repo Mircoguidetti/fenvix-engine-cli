@@ -60,7 +60,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec turbo run test --continue=dependencies-successful    \"${excluded[@]}\" || status=1` in .",
+   "backend_start": null
   },
   {
    "job_id": "test",
@@ -99,7 +101,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec turbo run test      --filter=\"...[$DIFF_BASE_SHA]\"      \"${SHARD_FILTERS[@]}\" \"${PART_ARGS[@]}\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -109,5 +113,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/package.json#L16",
   "https://raw.githubusercontent.com/complexdatacollective/network-canvas-monorepo/6be1e753bb173924c854792b7826e7ab5c24441e/apps/architect-classic/vitest.config.mjs",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

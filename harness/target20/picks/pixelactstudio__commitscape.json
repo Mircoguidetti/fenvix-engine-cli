@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run src/server/engine-service.test.ts` in apps/site",
+   "backend_start": null
   },
   {
    "job_id": "coverage",
@@ -73,7 +75,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" exec vitest run --coverage --coverage.reporter=lcov --coverage.reportsDirectory=coverage` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -83,5 +87,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/.github/workflows/ci.yml#L144",
   "https://raw.githubusercontent.com/pixelactstudio/commitscape/8d58716b6e907bdebcbad7992757eb761ebaa172/apps/site/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

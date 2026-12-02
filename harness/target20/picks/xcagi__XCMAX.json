@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest    tests/test_db/test_agent_schema_concurrency.py    tests/test_application/test_tool_cross_node_effects.py    tests/test_application/te` in FHD",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -91,5 +93,8 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/xcagi/XCMAX/ca5ced929be614d03e900a34f6df993e15f8eb0a/.github/workflows/fhd-ci-cd.yml"
+ ],
+ "library_skipped": [
+  ".github/workflows/retort-engine.yml job retort_engine: test command targets ./FHD/packages/xcagi_langgraph_sdk; no step starts the app backend"
  ]
 }

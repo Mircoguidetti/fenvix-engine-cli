@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd backend && ./node_modules/.bin/vitest run --maxWorkers=2` in .",
+   "backend_start": null
   },
   {
    "job_id": "queue-integration",
@@ -89,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd backend && ./node_modules/.bin/vitest run --no-file-parallelism modules/documents/queue/__tests__ modules/webhooks/queue/__tests__` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -97,5 +101,6 @@
  "ci_parallel": [
   "yes",
   "--maxWorkers=2 https://raw.githubusercontent.com/invoicerr-app/invoicerr/fdde8945c4e5789c56b64f2554578464e34c76ca/.github/workflows/cypress.yml#L214"
- ]
+ ],
+ "library_skipped": []
 }

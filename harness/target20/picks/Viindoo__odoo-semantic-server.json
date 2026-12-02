@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/ -v -rs -m \"(neo4j or postgres) and not smoke and not browser\" --tb=short` in .",
+   "backend_start": null
   },
   {
    "job_id": "smoke-tests",
@@ -78,7 +80,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/test_smoke_index_core.py tests/test_smoke_pattern_wow.py tests/test_smoke_product_wow.py -v -rs -m smoke --tb=short` in .",
+   "backend_start": null
   },
   {
    "job_id": "browser-tests-admin",
@@ -104,7 +108,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/browser/admin/ -v -rs -m \"browser and postgres\" --tb=short` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -114,5 +120,6 @@
   "pytest without -n https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/.github/workflows/ci.yml#L113",
   "https://raw.githubusercontent.com/Viindoo/odoo-semantic-server/ec1ec2e9b4131a315eb0a46b930cae5095795a7c/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

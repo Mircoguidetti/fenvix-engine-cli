@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest -q --junitxml=pytest-report.xml || [ $? -eq 5 ]` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -62,5 +64,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/No-Country-simulation/G10-BRASIL-TEAM-21/be62fcd26b776e2007b95e7147a114c982244236/.github/workflows/ci.yml#L167"
- ]
+ ],
+ "library_skipped": []
 }

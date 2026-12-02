@@ -56,7 +56,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --project ../backend pytest -v    tests/test_manifest_schema.py    tests/test_manifest_validate.py    tests/test_manifest_apply.py    tests/test_manifest` in cli",
+   "backend_start": null
   },
   {
    "job_id": "backend-test",
@@ -97,7 +99,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -v    tests/test_manifest_apply_api.py    tests/test_manifest_apply_service.py    tests/test_manifest_apply_vrt.py    tests/test_manifest_apply_ro` in backend",
+   "backend_start": null
   },
   {
    "job_id": "database-import-mssql",
@@ -143,7 +147,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm --network geolens-mssql    -e POSTGRES_HOST -e POSTGRES_PORT -e POSTGRES_USER -e POSTGRES_PASSWORD    -e POSTGRES_DB -e JWT_SECRET_KEY -e GEOLEN` in .",
+   "backend_start": null
   },
   {
    "job_id": "ai-evals",
@@ -180,7 +186,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/evals/ -v --tb=short` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -190,5 +198,6 @@
   "pytest without -n https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/geolens-io/geolens/bc7cab05ea4f10715a83ec51f83b0ce04d5375ae/cli/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration -q -m postgres --ignore=tests/integration/test_postgres_elementary.py` in packages/dex-core",
+   "backend_start": null
   },
   {
    "job_id": "cube",
@@ -65,7 +67,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration -q -m cube` in packages/dex-core",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -75,5 +79,6 @@
   "pytest without -n https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/.github/workflows/integration.yml",
   "https://raw.githubusercontent.com/exmergo/dex/984452bee30cb4e7b4b33e014ae36d7ebdc7b558/packages/dex-core/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

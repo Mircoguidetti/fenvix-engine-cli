@@ -56,7 +56,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-group docs $TEST_GROUPS pytest --cov=procrastinate --cov-branch` in .",
+   "backend_start": null
   },
   {
    "job_id": "benchmark",
@@ -87,7 +89,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"benchmark\" --benchmark-json output.json` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -97,5 +101,6 @@
   "pytest without -n https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/.github/workflows/ci.yml#L74",
   "https://raw.githubusercontent.com/procrastinate-org/procrastinate/de0a2c0d270a0005d03161094267216fb41600fd/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

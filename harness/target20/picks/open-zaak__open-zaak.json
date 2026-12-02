@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `bencher run --adapter python_pytest              --project open-zaak-ed2ce35-z71n5gf8t4f40              --key '${{ secrets.BENCHER_API_TOKEN }}'              --` in .",
+   "backend_start": "https://raw.githubusercontent.com/open-zaak/open-zaak/78e8177bcfb550535cfea5a4a9ca2abc6830b768/.github/workflows/ci.yml#L176 step `Set up uWSGI and generate data`: SCRIPTPATH=bin UWSGI_PROCESSES=4 UWSGI_THREADS=4 bin/docker_start.sh &"
   }
  ],
  "runner": "pytest",
@@ -58,5 +60,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/open-zaak/open-zaak/78e8177bcfb550535cfea5a4a9ca2abc6830b768/.github/workflows/ci.yml"
- ]
+ ],
+ "library_skipped": []
 }

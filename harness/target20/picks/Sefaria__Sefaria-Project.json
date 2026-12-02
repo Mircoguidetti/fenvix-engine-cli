@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -q --reuse-db -m \"not deep and not failing and not needs_mongo and not needs_linker and not needs_corpus\" ./sefaria ./sso ./reader ./powered_by` in .",
+   "backend_start": null
   },
   {
    "job_id": "pytest-job",
@@ -79,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -q --reuse-db -m \"not deep and not failing and needs_mongo and not needs_linker and not needs_corpus\" ./sefaria ./sso ./reader ./powered_by` in .",
+   "backend_start": null
   },
   {
    "job_id": "pytest-linker-job",
@@ -108,7 +112,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -q --reuse-db -m \"not deep and not failing and needs_linker and not needs_corpus\" ./sefaria ./sso ./reader ./powered_by` in .",
+   "backend_start": null
   },
   {
    "job_id": "pytest-corpus-job",
@@ -136,7 +142,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -q --reuse-db -m \"needs_corpus and not deep and not failing\" ./sefaria ./sso ./reader ./powered_by` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -144,5 +152,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/Sefaria/Sefaria-Project/9f05fbbcf685b98dbc06d8a7c0b9676f26d50466/.github/workflows/continuous.yaml"
- ]
+ ],
+ "library_skipped": []
 }

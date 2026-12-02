@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest    -n auto    --splits ${{ strategy.job-total }}    --group ${{ matrix.shard }}    --cov=src    --cov-report=    --cov-branch    -m \"not integrati` in .",
+   "backend_start": null
   },
   {
    "job_id": "einvoice-conformance",
@@ -78,7 +80,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m einvoice_conformance src/events/tests/test_einvoice/test_conformance.py` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -88,5 +92,6 @@
   "sharding (shard) https://raw.githubusercontent.com/letsrevel/revel-backend/191fe5fd624189c691d718063a9f06787128a382/.github/workflows/test.yaml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

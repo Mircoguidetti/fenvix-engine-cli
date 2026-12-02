@@ -54,7 +54,9 @@
     },
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -64,5 +66,6 @@
   "sharding (shardIndex) https://raw.githubusercontent.com/PrairieLearn/PrairieLearn/3ae8822eea5efc7fbdb3826013342719fd4e9be7/package.json#L23",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

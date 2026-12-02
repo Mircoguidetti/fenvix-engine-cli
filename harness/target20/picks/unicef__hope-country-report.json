@@ -53,7 +53,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm    --network host    -e PYTHONPATH=/app/src    -e DATABASE_URL=${DATABASE_URL}    -e CELERY_BROKER_URL=redis://localhost:6379/1    -e CACHE_URL=` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -63,5 +65,6 @@
   "pytest without -n https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/tox.ini#L37",
   "https://raw.githubusercontent.com/unicef/hope-country-report/ee92e3176841373591527c330307321214efc9b6/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

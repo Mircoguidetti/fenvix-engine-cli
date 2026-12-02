@@ -61,7 +61,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run coverage run --source=$SOURCE_FOLDER -m pytest -W ignore::DeprecationWarning -rxXs --reruns 3 --reruns-delay 10 -m \"${{ matrix.pytest-markers }}\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -71,5 +73,6 @@
   "pytest without -n https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/.github/workflows/python.yml#L96",
   "https://raw.githubusercontent.com/safe-global/safe-eth-py/19129996f8b2a3f629ff1d760ee8453b987aa98e/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

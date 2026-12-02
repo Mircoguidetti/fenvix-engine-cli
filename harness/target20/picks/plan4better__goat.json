@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/ -n 4` in apps/core",
+   "backend_start": null
   },
   {
    "job_id": "alembic",
@@ -86,7 +88,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/test_db_grants.py -v -p no:cacheprovider` in apps/assistant",
+   "backend_start": null
   },
   {
    "job_id": "goatlib",
@@ -116,7 +120,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/unit tests/utils tests/io tests/test_compute_rollup.py tests/test_credit_reset.py tests/test_traffic_rollup.py -n 4` in packages/python/goatlib",
+   "backend_start": null
   },
   {
    "job_id": "workflow-chains",
@@ -150,7 +156,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/integration/tools/chains tests/integration/tools/test_geometry_only_chain.py -v --durations=10` in packages/python/goatlib",
+   "backend_start": null
   },
   {
    "job_id": "assistant",
@@ -182,7 +190,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/ -n 4` in apps/assistant",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -197,5 +207,6 @@
   "pytest -n 4 https://raw.githubusercontent.com/plan4better/goat/bd64bc40dee8a527913a7eb625b12dff4da70885/.github/workflows/test.yml#L198",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -48,7 +48,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync python -m pytest -p scripts.pytest_shard --test-shard-index=${{ matrix.shard }} --test-shard-count=8 -q -x --tb=short --durations=20` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

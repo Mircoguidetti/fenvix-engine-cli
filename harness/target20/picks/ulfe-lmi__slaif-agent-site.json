@@ -47,7 +47,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest services/backend/tests/integration/test_foundation_postgres.py` in .",
+   "backend_start": null
   },
   {
    "job_id": "foundation-pg-group-b",
@@ -78,7 +80,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest services/backend/tests/integration/test_agent_mutations.py -k component` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -88,5 +92,6 @@
   "pytest without -n https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/ulfe-lmi/slaif-agent-site/42e808c9d57ae5776656edef95ce45ba3447403b/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -39,7 +39,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run tox --installpkg \"$(find dist/ -name '*.whl')\" --discover \"$(uv python find 3.9)\" -e postgres` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -49,5 +51,6 @@
   "pytest without -n https://raw.githubusercontent.com/learningequality/morango/6dc68d54f4bf92985bbcba85544c1c9073a1f28e/tox.ini#L22",
   "https://raw.githubusercontent.com/learningequality/morango/6dc68d54f4bf92985bbcba85544c1c9073a1f28e/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

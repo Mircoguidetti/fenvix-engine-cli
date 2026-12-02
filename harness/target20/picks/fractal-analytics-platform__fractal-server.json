@@ -54,7 +54,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"not (container or oauth or basic_auth)\" tests/v2/test_03_api --dura` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_tasks",
@@ -85,7 +87,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth or basic_` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_other",
@@ -116,7 +120,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest --ignore=tests/v2/test_06_tasks_lifecycle/ -vv -m \"not (container or oauth ` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_containers_ssh",
@@ -145,7 +151,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and ssh\" --durations 0` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_containers_non_ssh",
@@ -174,7 +182,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"container and not ssh\" --durations 0` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_auth",
@@ -235,7 +245,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --concurrency=thread,greenlet,multiprocessing -m pytest -vv -m \"oauth\" --durations 0` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -245,5 +257,6 @@
   "pytest without -n https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/.github/workflows/ci.yml#L49",
   "https://raw.githubusercontent.com/fractal-analytics-platform/fractal-server/3a033000fa5cc01b6fd9113745eb02bf9453361f/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

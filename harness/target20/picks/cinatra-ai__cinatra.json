@@ -53,7 +53,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run src/lib/__tests__/integration/demote-optional-extension-anchors.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "agents-integration-db",
@@ -79,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run --config vitest.integration.config.ts --no-coverage --no-file-parallelism --exclude '**/extension-handler.integration.test.ts' --exclude '*` in packages/agents",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -92,5 +96,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/cinatra-ai/cinatra/e3960f44e0949c325b4a3716bab9d614d2bab53b/.github/workflows/build-image.yml#L718"
- ]
+ ],
+ "library_skipped": []
 }

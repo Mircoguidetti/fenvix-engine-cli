@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm vitest run ${{ github.event_name == 'pull_request' && '--exclude \"src/performance-testing/**\"' || '' }}` in packages/memory/integration-tests",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -53,5 +55,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mastra-ai/mastra/ce57a88dc89425480135d7e4fb97fb4dd8969889/.github/workflows/prebuild.yml#L498",
   "https://raw.githubusercontent.com/mastra-ai/mastra/ce57a88dc89425480135d7e4fb97fb4dd8969889/packages/memory/integration-tests/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

@@ -56,7 +56,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest ${{ matrix.paths }} ${{ matrix.options }}    --junitxml=reports/integration-${{ matrix.suite }}.xml    -q --tb=short --durations=10` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -66,5 +68,6 @@
   "pytest without -n https://raw.githubusercontent.com/uniffy-io/uniffy/5023605fa79d14997c081defe2c76d133d9ea408/.github/workflows/test.yml",
   "https://raw.githubusercontent.com/uniffy-io/uniffy/5023605fa79d14997c081defe2c76d133d9ea408/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

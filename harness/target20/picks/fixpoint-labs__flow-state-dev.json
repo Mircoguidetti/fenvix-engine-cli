@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm turbo run test --concurrency=1 $(node scripts/test-shards.mjs ${{ matrix.shard }})` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -57,5 +59,6 @@
   "sharding (shard) https://raw.githubusercontent.com/fixpoint-labs/flow-state-dev/40f6a44abab2b337adca3cec20a382c432ee5e00/apps/kitchen-sink/package.json#L16",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

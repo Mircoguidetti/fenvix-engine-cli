@@ -77,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `make test-unit` in sdks/python; library target (workflow file sdk-python-ci.yml names a library/SDK/client package) counts: the job starts the app backend",
+   "backend_start": "https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/.github/workflows/sdk-python-ci.yml#L262 step `Start LangWatch server and worker`: API_PORT=5560 NODE_ENV=production pnpm --filter @langwatch/platform-api start > /tmp/langwatch-server.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -90,5 +92,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/langwatch/langwatch/68899439176ffabcb291b789efed6ccd2930c8bc/sdks/python/Makefile#L3"
- ]
+ ],
+ "library_skipped": []
 }

@@ -59,7 +59,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @sentry/junior exec vitest run --project \"$SUITE\" --maxWorkers=\"$MAX_WORKERS\" --testTimeout=\"$TEST_TIMEOUT\" --coverage` in .",
+   "backend_start": null
   },
   {
    "job_id": "workspace-snapshot-lifecycle",
@@ -88,7 +90,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @sentry/junior exec vitest run tests/integration/workspace-snapshot-lifecycle.test.ts tests/integration/sandbox-egress-trace-headers.test.ts` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -103,5 +107,6 @@
   "--maxWorkers=$MAX_WORKERS https://raw.githubusercontent.com/getsentry/junior/6a81de46a48422b52233c1e66ca1fb6d3a149786/.github/workflows/ci.yml#L295",
   "",
   "command-line --maxWorkers value not literal"
- ]
+ ],
+ "library_skipped": []
 }

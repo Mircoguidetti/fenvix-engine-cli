@@ -81,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd orchestrator && python -m pytest tests/ -x -q    --cov=. --cov-report=lcov:\"$GITHUB_WORKSPACE/coverage-orchestrator.lcov\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -91,5 +93,6 @@
   "pytest without -n https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/lumogis/lumogis/640d5c50a794eee2f3ab76bb2d4fb724885523b7/orchestrator/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

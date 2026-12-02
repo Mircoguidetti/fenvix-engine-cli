@@ -57,7 +57,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `yarn nx run @strapi/tests-api:test --skip-nx-cache` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests_next_cli",
@@ -98,7 +100,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `yarn nx run @strapi/tests-cli:test --skip-nx-cache` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -106,5 +110,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/strapi/strapi/cde86ea8b690429a74e996fdad7df967c090816d/tests-next/api/package.json#L7"
- ]
+ ],
+ "library_skipped": []
 }

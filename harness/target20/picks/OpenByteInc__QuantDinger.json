@@ -57,7 +57,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest \"${selected[@]}\"    -m \"not integration and not stress\"    --cov=.    --cov-branch    --cov-report=\"xml:coverage-${{ matrix.shard_index }}.xml\"` in ./backend_api_python",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -67,5 +69,6 @@
   "sharding (shard_index) https://raw.githubusercontent.com/OpenByteInc/QuantDinger/3c8c5b22db620d78afd9fea5f97ac237cdd9894d/.github/workflows/basic-ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

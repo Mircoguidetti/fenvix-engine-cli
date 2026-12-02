@@ -44,7 +44,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/ -v --cov=panoptis --cov-report=xml --cov-report=html --cov-report=json --cov-report=term-missing --cov-fail-under=70` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -73,7 +75,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/integration/ -v` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -83,5 +87,6 @@
   "pytest without -n https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/.github/workflows/ci.yml#L89",
   "https://raw.githubusercontent.com/Shinraya-Tech-Labs/AgentWatch/f899bbbd014962848248cfb678d6d692723a1ef2/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -60,7 +60,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/live_db/ -q --junitxml=junit-live-db.xml` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -68,5 +70,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/input-output-hk/TransactionMonitoringSystem/6919bb3da842fc1aaaf41a35e003a709ce9fe380/.github/workflows/ci.yml#L214"
- ]
+ ],
+ "library_skipped": []
 }

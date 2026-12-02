@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest -n auto -m \"not slow\"` in apps/api",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -179,5 +181,6 @@
  "ci_parallel": [
   "yes",
   "pytest -n https://raw.githubusercontent.com/The-AI-Republic/pi-dash/1045917fd5e54db23122947fbbd5282dda129f28/.github/workflows/pull-request-test-api.yml#L114"
- ]
+ ],
+ "library_skipped": []
 }

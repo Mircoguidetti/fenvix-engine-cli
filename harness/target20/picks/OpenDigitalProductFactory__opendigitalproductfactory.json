@@ -52,7 +52,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm --filter web exec vitest run --shard=${{ matrix.shard }}/4` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-packages",
@@ -81,7 +83,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test packages/db/scripts/workroom-activity-migration-recovery.test.mjs packages/db/scripts/workroom-activity-ingestion-recovery.postgres.test.mjs package` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -91,5 +95,6 @@
   "sharding (shard) https://raw.githubusercontent.com/OpenDigitalProductFactory/opendigitalproductfactory/14e80765ad328a10c9d7a962496d4ca72e37419c/.github/workflows/ci.yml#L640",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

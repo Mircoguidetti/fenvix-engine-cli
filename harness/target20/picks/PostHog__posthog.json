@@ -93,7 +93,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `bin/turbo run test --filter=@posthog/nodejs` in .",
+   "backend_start": "https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.github/workflows/ci-nodejs.yml#L682 step `Start Django test database setup in the background`: nohup bash -c 'python manage.py setup_test_environment; echo $? > \"$RUNNER_TEMP/django-db-setup.exit\"' > \"$RUNNER_TEMP/django-db-setup.log\" 2>&1 &"
   }
  ],
  "runner": "jest",
@@ -106,5 +108,6 @@
  "ci_parallel": [
   "yes",
   "sharding (shard) https://raw.githubusercontent.com/PostHog/posthog/726f8d3b0868890a9974b159f7dfa1a2ba4b83c3/.depot/actions/paths-filter/package.json#L24"
- ]
+ ],
+ "library_skipped": []
 }

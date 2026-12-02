@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `cd backend && uv run pytest tests/unit tests/matching tests/test_config.py tests/architecture tests/integration --cov=app --cov-report=xml` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -52,5 +54,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/civictechdc/votecatcher/e820229ac944d5f0169fdaddf3a86ab338b89ad4/.github/workflows/ci.yml#L158"
- ]
+ ],
+ "library_skipped": []
 }

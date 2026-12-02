@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -v` in backend-api",
+   "backend_start": null
   },
   {
    "job_id": "test",
@@ -65,7 +67,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/ -q` in backend-api",
+   "backend_start": null
   },
   {
    "job_id": "coverage",
@@ -88,7 +92,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/    --cov=app    --cov-report=term-missing    --cov-report=xml:coverage.xml    --cov-report=html:htmlcov` in backend-api",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

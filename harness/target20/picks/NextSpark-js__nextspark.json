@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PATH=\"$PATH:/usr/lib/postgresql/16/bin\" NEXTSPARK_PACKED_PROJECT=\"$PROJECT/app\" pnpm exec tsx --test packages/cli/tests/worker-packaged-project.test.ts` in ${{ runner.temp }}/project/app",
+   "backend_start": "https://raw.githubusercontent.com/NextSpark-js/nextspark/70bfc1df1d1c8d25d25b2578a1f0a0934b3fecf1/.github/actions/build-project/action.yml#L72 step `Serve the project and request a page of the template`: PORT=3100 pnpm start > \"$PROJECT/start.log\" 2>&1 &"
   }
  ],
  "runner": "node:test",
@@ -59,5 +61,6 @@
  ],
  "n1_repick": {
   "before": "none"
- }
+ },
+ "library_skipped": []
 }

@@ -49,7 +49,9 @@
     },
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -n auto --cov --cov-report=term --cov-report=xml` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -57,5 +59,6 @@
  "ci_parallel": [
   "yes",
   "pytest -n https://raw.githubusercontent.com/kodexlabsio/konstruct/deacfd3c6f14cbaa4f4b37c0cc3ac550270a15c2/.github/workflows/build-and-test.yml#L573"
- ]
+ ],
+ "library_skipped": []
 }

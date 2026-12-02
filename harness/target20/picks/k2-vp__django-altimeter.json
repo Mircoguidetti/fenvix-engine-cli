@@ -52,7 +52,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "reference-images",
@@ -77,7 +79,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker compose -p altimeter-ci-${{ matrix.profile }}-${{ github.run_id }} -f reference/compose.yaml --profile ${{ matrix.profile }} run --build --rm verify-${{ ` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -85,5 +89,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/k2-vp/django-altimeter/7b457d78a1ee5904af7d73fcf3eb1d1934638a80/.github/workflows/ci.yml#L94"
- ]
+ ],
+ "library_skipped": []
 }

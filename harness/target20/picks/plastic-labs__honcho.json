@@ -106,7 +106,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -x --fuzz --cov=src --cov-report=term:skip-covered --cov-report=markdown:coverage.md` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-alembic",
@@ -137,7 +139,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/alembic -n 0` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -147,5 +151,6 @@
   "pytest addopts -n auto https://raw.githubusercontent.com/plastic-labs/honcho/5a824da423e23e625a67f3e34b3f583f5dbde943/pyproject.toml#L125",
   "https://raw.githubusercontent.com/plastic-labs/honcho/5a824da423e23e625a67f3e34b3f583f5dbde943/pyproject.toml#L125",
   ""
- ]
+ ],
+ "library_skipped": []
 }

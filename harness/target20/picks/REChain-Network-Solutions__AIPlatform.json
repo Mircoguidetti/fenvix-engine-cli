@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `if [ -f pyproject.toml ]; then pip install -r requirements.txt && pytest || true; fi` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -49,5 +51,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/REChain-Network-Solutions/AIPlatform/f299b9e55b97699b351e297b722526d7ea7c1b64/.github/workflows/ci.yml#L62"
- ]
+ ],
+ "library_skipped": []
 }

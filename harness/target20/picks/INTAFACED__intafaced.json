@@ -58,7 +58,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test --continue --concurrency=3 --summarize \"${filters[@]}\" \"${piece[@]}\" 2>&1 | tee \"$RUNNER_TEMP/test-output.log\"` in .",
+   "backend_start": "https://raw.githubusercontent.com/INTAFACED/intafaced/3910be3ba326b83431004a34fbe1e2d6f36f6fa6/.github/actions/test-infra/action.yml#L163 step `Local NATS with JetStream (\u00a710 event bus)`: nohup \"$RUNNER_TEMP/nats-server\" -p 4222 --jetstream --store_dir \"$RUNNER_TEMP/nats-js\" --http_port=8222 \\"
   }
  ],
  "runner": "vitest",

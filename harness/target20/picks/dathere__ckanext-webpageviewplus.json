@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --ckan-ini=test.ini --cov=ckanext.webpageviewplus --cov-report=xml --disable-warnings ckanext/webpageviewplus` in .",
+   "backend_start": null
   },
   {
    "job_id": "gotenberg",
@@ -79,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --ckan-ini=test.ini --disable-warnings -p no:cacheprovider ckanext/webpageviewplus/tests/test_gotenberg_live.py` in .",
+   "backend_start": null
   },
   {
    "job_id": "browser",
@@ -117,7 +121,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest -p no:cacheprovider browser_tests` in .",
+   "backend_start": "https://raw.githubusercontent.com/dathere/ckanext-webpageviewplus/0133947e24b00eaa2c64a6d8d741bf362abcf8eb/.github/workflows/test.yml#L212 step `Start CKAN with seeded data`: nohup setsid ckan -c \"$CKAN_INI\" run -H 0.0.0.0 -p 5000 -r -t > /tmp/ckan.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -127,5 +133,6 @@
   "pytest without -n https://raw.githubusercontent.com/dathere/ckanext-webpageviewplus/0133947e24b00eaa2c64a6d8d741bf362abcf8eb/.github/workflows/test.yml#L54",
   "https://raw.githubusercontent.com/dathere/ckanext-webpageviewplus/0133947e24b00eaa2c64a6d8d741bf362abcf8eb/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

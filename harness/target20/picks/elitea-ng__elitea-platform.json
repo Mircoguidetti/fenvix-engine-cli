@@ -61,7 +61,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `output=\"$(node --test --test-reporter=tap ../../scripts/ci/check-worker-ignored-tests.test.mjs 2>&1)\" || status=$?` in services/elitea-worker-rust",
+   "backend_start": "https://raw.githubusercontent.com/elitea-ng/elitea-platform/5f9f4fa61937960a7d02be2c72e7d42f5a36931a/.github/workflows/ci-rust.yml#L213 step `Start the secured NATS test server`: nohup go run ./libs/go/natsconn/natstest/cmd/natstest-serve -out \"$env_file\" \\"
   }
  ],
  "runner": "node:test",
@@ -71,5 +73,6 @@
   "node:test default concurrency https://raw.githubusercontent.com/elitea-ng/elitea-platform/5f9f4fa61937960a7d02be2c72e7d42f5a36931a/.github/workflows/ci-rust.yml#L448",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

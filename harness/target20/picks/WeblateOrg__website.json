@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest --junitxml=junit.xml weblate_web` in .",
+   "backend_start": "https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/.github/workflows/test.yml#L61 step `Start validation service`: PORT=7070 java -jar /tmp/validator.jar > /tmp/validator.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -58,5 +60,6 @@
   "pytest without -n https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/.github/workflows/test.yml#L81",
   "https://raw.githubusercontent.com/WeblateOrg/website/945fea6f7aff676a760c23e9b17e6c352232c437/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

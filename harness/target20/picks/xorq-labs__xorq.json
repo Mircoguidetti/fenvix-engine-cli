@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest --import-mode=importlib --benchmark-json=benchmark-results.json --benchmark-warmup=on -m benchmark python/` in ${{ github.workspace }}",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -77,5 +79,6 @@
   "pytest without -n https://raw.githubusercontent.com/xorq-labs/xorq/9cad1e8b1e6b3f236fdef68697c1ad1d7715c2cb/.github/workflows/ci-benchmark.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

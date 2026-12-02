@@ -51,7 +51,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen coverage run --source=. -m pytest ${{ matrix.args }} -n 0 --durations=0` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -61,5 +63,6 @@
   "sharding (shard) https://raw.githubusercontent.com/rapiddweller/datamimic/53ada3d2b29c4c2922a05217ab44da3dea409c5a/.github/workflows/main.yml#L1282",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

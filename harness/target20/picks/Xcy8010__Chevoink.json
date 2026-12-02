@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --shard=${{ matrix.shard }}/${{ matrix.count }} --config=./scripts/ci-vitest.config.ts --reporter=default --reporter=blob --reporter=./scripts/ci` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -50,5 +52,6 @@
   "sharding (--shard) https://raw.githubusercontent.com/Xcy8010/Chevoink/2de62e63c1314b7c1148b7fe726434a419a26c0f/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

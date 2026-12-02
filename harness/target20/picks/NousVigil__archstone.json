@@ -46,7 +46,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test` in .",
+   "backend_start": "https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/.github/workflows/ci.yml#L85 step `Showcase manifest (apply, and verify against the synthetic API)`: PORT=18788 node examples/showcase/api/serve.mjs &"
   },
   {
    "job_id": "postgres-compat",
@@ -74,7 +76,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -87,5 +91,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NousVigil/archstone/fb31b32e5b102f2304c0e9a12ffaf33dcca69766/package.json#L18"
- ]
+ ],
+ "library_skipped": []
 }

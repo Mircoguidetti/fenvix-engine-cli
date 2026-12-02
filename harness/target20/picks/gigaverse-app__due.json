@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --directory \"$package_dir\" --extra selftest python -m pytest -n 4 --dist worksteal --due-work-check-fixtures` in .",
+   "backend_start": null
   },
   {
    "job_id": "tests",
@@ -72,7 +74,9 @@
     },
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `../.venv/bin/python -m pytest -n 4 --dist worksteal --due-work-check-fixtures --obligation-cost-baseline-complete --junitxml=../library-timings.xml -p due.djang` in package",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -82,5 +86,6 @@
   "pytest -n 4 https://raw.githubusercontent.com/gigaverse-app/due/121b70703985ab901412941e7bbee5941a3ca671/.github/workflows/ci.yml#L179",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

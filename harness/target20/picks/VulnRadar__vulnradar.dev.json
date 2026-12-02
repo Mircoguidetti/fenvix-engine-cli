@@ -49,7 +49,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --config tests/integration/vitest.config.ts --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/integration-results.json\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "selfhost",
@@ -79,7 +81,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run tests/selfscan --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/selfscan-results.json\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -89,5 +93,6 @@
   "vitest config https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/tests/integration/vitest.config.ts#L46",
   "https://raw.githubusercontent.com/VulnRadar/vulnradar.dev/befd6f229f12be4af000a65e79f17a01fc28eae1/tests/integration/vitest.config.ts#L46",
   ""
- ]
+ ],
+ "library_skipped": []
 }

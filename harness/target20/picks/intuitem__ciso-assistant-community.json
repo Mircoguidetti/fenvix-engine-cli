@@ -60,7 +60,9 @@
     },
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest \"$TEST_FILE\" --reuse-db --html=\"pytest-report-${JOB_INDEX}.html\" --self-contained-html` in ${{ env.BACKEND_DIR }}",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -77,5 +79,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/intuitem/ciso-assistant-community/d7e31341389f3bda5b168cf078308b9872ec3d6e/.github/workflows/backend-api-tests.yml#L221"
- ]
+ ],
+ "library_skipped": []
 }

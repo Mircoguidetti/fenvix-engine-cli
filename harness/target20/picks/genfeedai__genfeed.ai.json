@@ -5,7 +5,8 @@
  "caller_job": "core",
  "test_job_names": [
   "Core\\ Validation / Test\\ Workspaces\\ \\(workspaces\\-1/4\\)",
-  "Core\\ Validation / Test\\ API\\ \\(shard\\ .+?/8\\)"
+  "Core\\ Validation / Test\\ API\\ \\(shard\\ .+?/8\\)",
+  "Core\\ Validation / Cloud\\ Tenant\\ Guard\\ Sweep"
  ],
  "events": [
   {
@@ -33,7 +34,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "bunx turbo run test --continue --concurrency=1 ${WORKSPACE_FILTERS}",
+   "library": null,
+   "app_test": "test target: `bunx turbo run test --continue --concurrency=1 ${WORKSPACE_FILTERS}` in .",
    "step_env": {
     "CI_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base }}",
     "FORCE_FULL": "${{ fromJSON(steps.start.outputs.plan).force_full }}",
@@ -80,7 +84,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "cd apps/server/api && bunx vitest run --config vitest.config.ts    --maxWorkers=2 \"${SELECTION[@]}\"    --reporter=default    --reporter=github-actions    --reporter=\"$GITHUB_WORKSPACE/scripts/ci/api-test-timings-reporter.mjs\"",
+   "library": null,
+   "app_test": "test target: `cd apps/server/api && bunx vitest run --config vitest.config.ts    --maxWorkers=2 \"${SELECTION[@]}\"    --reporter=default    --reporter=github-actions    --repo` in .",
    "step_env": {
     "API_TEST_TIMINGS_OUTPUT": "${{ runner.temp }}/api-test-timings/shard-${{ matrix.shard }}.json",
     "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET || 'test-better-auth-secret' }}",
@@ -133,12 +140,59 @@
     "dynamic": false,
     "cmd_shard": false
    }
+  },
+  {
+   "job_id": "cloud-tenant-guard",
+   "name": "Cloud Tenant Guard Sweep",
+   "postgres": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L810 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L1183 step: node --test scripts/ci/cloud-tenant-guard-sweep/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/.github/workflows/_ci-validation.yml#L1210 step `Start restricted verification transport`: node scripts/ci/cloud-tenant-guard-sweep/local-mail-stub.mjs > \"$CLOUD_SWEEP_RUN_DIR/mail.log\" 2>&1 &",
+   "cmd": "node --test scripts/ci/cloud-tenant-guard-sweep/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/ci/cloud-tenant-guard-sweep/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "EVENT_NAME": "${{ github.event_name }}",
+    "MERGE_GROUP_BASE_SHA": "${{ github.event.merge_group.base_sha }}",
+    "LEG_KIND": "${{ inputs.kind }}",
+    "LEG_SLOT": "${{ inputs.slot }}",
+    "HEAVY_HINT": "${{ github.event_name == 'merge_group' || inputs.run-heavy == 'true' || contains(github.event.pull_request.labels.*.name, 'full-suite') || steps.trust.outputs.external == 'true' }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "CLOUD_SWEEP_BASE_SHA": "${{ fromJSON(steps.start.outputs.plan).base || github.sha }}",
+    "CLOUD_SWEEP_API_BOOT_OUTCOME": "${{ steps.cloud-api.outcome }}"
+   },
+   "regex": "Core\\ Validation / Cloud\\ Tenant\\ Guard\\ Sweep",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
   }
  ],
  "runner": "vitest",
  "alternatives": [],
+ "library_skipped": [],
  "ci_parallel": [
   "yes",
-  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/docs/package.json#L32"
- ]
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/docs/package.json#L32",
+  "https://raw.githubusercontent.com/genfeedai/genfeed.ai/2fccf4699e36c06b4fb89327f7b9116a0aa6a00d/apps/docs/vitest.config.ts",
+  "config without a serial key"
+ ],
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ci.yml",
+   [
+    "Core\\ Validation / Test\\ Workspaces\\ \\(workspaces\\-1/4\\)",
+    "Core\\ Validation / Test\\ API\\ \\(shard\\ .+?/8\\)"
+   ]
+  ]
+ }
 }

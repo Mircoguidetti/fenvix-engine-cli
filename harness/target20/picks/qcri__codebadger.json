@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm --network host -v \"$PWD:/workspace\" -v /var/run/docker.sock:/var/run/docker.sock -w /workspace -e CODEBADGER_LIVE_JOERN=1 -e DATABASE_URL=postgr` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -48,5 +50,6 @@
   "pytest without -n https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/.github/workflows/mcp-contract.yml",
   "https://raw.githubusercontent.com/qcri/codebadger/b727fccbceadb28c689278ff54da64876600038e/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

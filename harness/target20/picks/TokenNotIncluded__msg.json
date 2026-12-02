@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest conformance --junitxml=artifacts/conformance.xml` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -146,5 +148,8 @@
   "sharding (shard) https://raw.githubusercontent.com/TokenNotIncluded/msg/35952527e58f5b2c5b540944bdcc7e92dfb7c5dd/.github/workflows/ci.yml#L159",
   "",
   ""
+ ],
+ "library_skipped": [
+  ".github/workflows/client-part-bytes.yml job regression: workflow file client-part-bytes.yml names a library/SDK/client package; no step starts the app backend"
  ]
 }

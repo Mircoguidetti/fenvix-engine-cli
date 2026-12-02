@@ -49,7 +49,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest $files` in .",
+   "backend_start": null
   },
   {
    "job_id": "coverage",
@@ -75,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest --cov=revisionist.core --cov-report=term-missing` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -85,5 +89,6 @@
   "sharding (shard) https://raw.githubusercontent.com/kedartech/revisionist/b7cc52a7d0612ac52dd82130141845bb3d70bc31/.github/workflows/ci.yml#L132",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

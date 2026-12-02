@@ -50,7 +50,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pip install    \"dbt-core==${{ matrix.dbt-core }}\"    \"dbt-postgres==${{ matrix.dbt-postgres }}\"    pytest` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -65,5 +67,6 @@
   "pytest without -n https://raw.githubusercontent.com/lakesoul-io/LakeSoul/11975a23f27e5920267b99a771b58973757867a7/.github/workflows/dbt-lakesoul-ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

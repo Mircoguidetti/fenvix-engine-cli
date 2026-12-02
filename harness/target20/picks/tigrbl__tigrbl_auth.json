@@ -45,7 +45,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --locked --only-group dev --python 3.11 tox run -e ${{ matrix.toxenv }} --override \"testenv.base_python=$TOX_TARGET_PYTHON\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "certification-lanes",
@@ -77,7 +79,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --locked --only-group dev --python 3.11 tox run -e ${{ matrix.toxenv }} --override \"testenv.base_python=$TOX_TARGET_PYTHON\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "migration-portability",
@@ -103,7 +107,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --locked --only-group dev --python 3.11 tox run -e py311-migration-portability` in .",
+   "backend_start": null
   },
   {
    "job_id": "final-certification",
@@ -132,7 +138,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --locked --only-group dev --python 3.11 tox run -e py311-final-certification` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -163,5 +171,6 @@
   "pytest without -n https://raw.githubusercontent.com/tigrbl/tigrbl_auth/d38fe4685da5f9900999098c7b29fe5a36b6046e/tox.ini#L139",
   "https://raw.githubusercontent.com/tigrbl/tigrbl_auth/d38fe4685da5f9900999098c7b29fe5a36b6046e/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

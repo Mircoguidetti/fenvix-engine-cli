@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run --rm --network host -e DATABASE_URL=postgresql://test:test@localhost/test -e JWT_SECRET_KEY=test-key-for-ci -e ENCRYPTION_KEY=test-encryption-key-for` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -50,5 +52,6 @@
   "pytest without -n https://raw.githubusercontent.com/Rootly-AI-Labs/on-call-health/b0a38a3c203acecf3ccbf7f235bea8d16b9d91d5/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

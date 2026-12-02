@@ -54,7 +54,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --locked --no-sync pytest --collect-only -q    -o addopts=\"--tb=short -p no:warnings\" 2>/dev/null    | awk -F'::' 'NF >= 2 { sub(/\\.py$/, \"\", $1); gsub(/` in ./itambox",
+   "backend_start": null
   },
   {
    "job_id": "migration-qualification",
@@ -88,7 +90,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=. uv run --locked --no-sync python -m pytest ../scripts/qualification/migrations/ -q    --cov=. --cov-fail-under=0 --cov-config=../pyproject.toml    ` in ./itambox",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -98,5 +102,6 @@
   "pytest without -n https://raw.githubusercontent.com/itambox-community/itambox-webapp/8cf7af738f1aaea78f086a701a0375305128578a/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

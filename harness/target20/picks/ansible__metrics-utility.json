@@ -68,7 +68,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -s -v --cov=. --cov-branch --cov-report=xml` in .",
+   "backend_start": "https://raw.githubusercontent.com/ansible/metrics-utility/09acd8ef63ed717cb2fa52df8e663afd25bd2203/.github/workflows/pytest.yml#L72 step `Start SeaweedFS`: weed mini -dir=/tmp/seaweedfs-data &"
   },
   {
    "job_id": "pytest-service",
@@ -117,7 +119,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -s -v` in metrics-service-checkout",
+   "backend_start": "https://raw.githubusercontent.com/ansible/metrics-utility/09acd8ef63ed717cb2fa52df8e663afd25bd2203/.github/workflows/pytest.yml#L91 step `Start mock segment server`: /tmp/mock-segment-server &"
   }
  ],
  "runner": "pytest",
@@ -127,5 +131,6 @@
   "pytest without -n https://raw.githubusercontent.com/ansible/metrics-utility/09acd8ef63ed717cb2fa52df8e663afd25bd2203/.github/workflows/pytest.yml#L110",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -52,7 +52,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run tox -e migrate` in .",
+   "backend_start": null
   },
   {
    "job_id": "tox",
@@ -90,7 +92,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run tox -e ${{ matrix.toxenv }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -100,5 +104,6 @@
   "pytest without -n https://raw.githubusercontent.com/PyGotham/awards/fdf79f8dc274c4a58f5389a716216785f44e2743/tox.ini#L58",
   "https://raw.githubusercontent.com/PyGotham/awards/fdf79f8dc274c4a58f5389a716216785f44e2743/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

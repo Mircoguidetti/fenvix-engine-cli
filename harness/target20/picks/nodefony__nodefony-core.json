@@ -67,7 +67,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node scripts/ci/run-watched.mjs npm run test:integration` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-decors",
@@ -111,7 +113,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run -c vitest.decors.config.ts` in src/packages/@nodefony/http",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -124,5 +128,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nodefony/nodefony-core/4c5edb57cbbb95ae91ac9d026c9659b1ec7cae30/src/packages/%40nodefony/http/package.json#L29"
- ]
+ ],
+ "library_skipped": []
 }

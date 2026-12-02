@@ -49,7 +49,9 @@
     },
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm --filter emdash exec vitest run --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -59,5 +61,6 @@
   "sharding (shardIndex) https://raw.githubusercontent.com/emdash-cms/emdash/0d1f63c3e021ff86506fddc911ca7c183549a093/.github/workflows/ci.yml#L165",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

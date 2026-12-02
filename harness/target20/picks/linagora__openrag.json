@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pip install pytest httpx pytest-timeout` in .",
+   "backend_start": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L323 step `Build and start services`: if ! timeout 60 bash -c 'until curl -sf http://localhost:8000/health 2>/dev/null; do sleep 2; done'; then"
   },
   {
    "job_id": "api-tests-postgres-fences",
@@ -71,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pip install pytest httpx pytest-timeout` in .",
+   "backend_start": "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L323 step `Build and start services`: if ! timeout 60 bash -c 'until curl -sf http://localhost:8000/health 2>/dev/null; do sleep 2; done'; then"
   },
   {
    "job_id": "postgres-ray-integration",
@@ -98,7 +102,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration/repos/test_workspace_repo.py tests/integration/repos/test_workspace_deletion.py tests/integration/repos/test_document_repo.py -v` in .",
+   "backend_start": null
   },
   {
    "job_id": "milvus-integration",
@@ -129,7 +135,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration/repos/ -v --tb=short -rs --junitxml=integration-results.xml` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -139,5 +147,6 @@
   "pytest without -n https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/.github/workflows/ci.yml#L311",
   "https://raw.githubusercontent.com/linagora/openrag/0ba4c6b924e58eec9c88fa869f3ad059ce7dddab/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -q    --cov --cov-report=term-missing:skip-covered    --cov-report=xml:coverage.xml    --cov-fail-under=80` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration",
@@ -74,7 +76,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --with 'testcontainers[postgres,redis]==4.15.0' pytest -m integration -q` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

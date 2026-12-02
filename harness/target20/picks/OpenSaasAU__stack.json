@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `turbo run test --filter=./examples/starter --filter=./examples/starter-auth --filter=./examples/custom-field --filter=./examples/composable-dashboard --filter=.` in .",
+   "backend_start": null
   },
   {
    "job_id": "example-gates",
@@ -87,7 +89,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `turbo run test --filter=./examples/blog` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -95,5 +99,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/OpenSaasAU/stack/b98a06d9abf0a4f6eb7f68f24442a4c182365cdb/examples/composable-dashboard/package.json#L15"
- ]
+ ],
+ "library_skipped": []
 }

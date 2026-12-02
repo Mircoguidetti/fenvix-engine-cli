@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `bun run test --shard=${{ matrix.teil }}/4` in .",
+   "backend_start": null
   },
   {
    "job_id": "sollbestand-postgres",
@@ -68,7 +70,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `bun --bun vitest run apps/web/src/server/db/trigger-inventory.pruefsumme.test.ts` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -78,5 +82,6 @@
   "sharding (teil) https://raw.githubusercontent.com/Speicherstadt/haben-at/5ee0dc4db5f98d6ddf9ddd5a4645d6452489b9ba/package.json#L22",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

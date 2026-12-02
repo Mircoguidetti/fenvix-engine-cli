@@ -4,6 +4,7 @@
  "test_workflow_file": ".github/workflows/ci-safety-gates.yml",
  "caller_job": null,
  "test_job_names": [
+  "upgrade\\-order",
   "hot\\-path\\-budget"
  ],
  "events": [
@@ -20,6 +21,43 @@
  ],
  "jobs": [
   {
+   "job_id": "upgrade-order",
+   "name": "upgrade-order",
+   "postgres": "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L129 services.postgres.image ${{ needs.images.outputs.pgvector }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L166 step: node --test scripts/tests/n1-schema.test.mjs scripts/tests/smoke-failure.test.mjs scripts/tests/resolve-upgrade-base.test.mjs scripts/tests/upgrade-schema-sourc"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/tests/n1-schema.test.mjs scripts/tests/smoke-failure.test.mjs scripts/tests/resolve-upgrade-base.test.mjs scripts/tests/upgrade-schema-source.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/tests/n1-schema.test.mjs scripts/tests/smoke-failure.test.mjs scripts/tests/resolve-upgrade-base.test.mjs scripts/tests/upgrade-schema-sourc` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER_ADMIN": "postgres",
+    "DB_PASSWORD_ADMIN": "test_password",
+    "DB_USER_SERVER": "app_user",
+    "DB_PASSWORD_SERVER": "test_password",
+    "APP_ENV": "test",
+    "NODE_ENV": "test",
+    "REQUIRE_DB": "1",
+    "GH_TOKEN": "${{ github.token }}"
+   },
+   "regex": "upgrade\\-order",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
    "job_id": "hot-path-budget",
    "name": "hot-path-budget",
    "postgres": "https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L129 services.postgres.image ${{ needs.images.outputs.pgvector }}",
@@ -32,7 +70,10 @@
     ]
    },
    "key_env": [],
+   "backend_start": null,
    "cmd": "npm run budget:hot-path",
+   "library": null,
+   "app_test": "test target: `npm run budget:hot-path` in .",
    "step_env": {},
    "env": {
     "DB_HOST": "localhost",
@@ -58,10 +99,30 @@
    }
   }
  ],
- "runner": "vitest",
- "alternatives": [],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "production-regression.yml",
+   ".github/workflows/e2e-fresh-install-tests.yaml"
+  ],
+  [
+   "production-regression.yml",
+   ".github/workflows/integration-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
  "ci_parallel": [
   "yes",
-  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/package.json#L41"
- ]
+  "node:test default concurrency https://raw.githubusercontent.com/Nine-Minds/alga-psa/82cd4ac011574e6ba707bbc6b53410f3e0fdb20a/.github/workflows/ci-safety-gates.yml#L166",
+  "",
+  ""
+ ],
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ci-safety-gates.yml",
+   [
+    "hot\\-path\\-budget"
+   ]
+  ]
+ }
 }

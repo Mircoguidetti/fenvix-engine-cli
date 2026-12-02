@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter \"@openmaic/storage\" exec    vitest run --reporter=default --reporter=json    --outputFile.json=\"$STORAGE_VITEST_RESULTS\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -57,5 +59,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/THU-MAIC/OpenMAIC/e583e163eb58fbd00ecab5f375ef945586bb379c/.github/workflows/publish-packages.yml"
- ]
+ ],
+ "library_skipped": []
 }

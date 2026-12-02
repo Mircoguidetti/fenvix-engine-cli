@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run vitest` in .",
+   "backend_start": "https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml#L55 step `Install app + api deps in parallel`: (cd app-local-first-react-router && npm ci && npx prisma generate) &"
   }
  ],
  "runner": "vitest",
@@ -49,5 +51,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/betagouv/zacharie/ec12294fd0d9fb7cb3a7bc29ea6da890b5107c49/.github/workflows/tests.yml#L88"
- ]
+ ],
+ "library_skipped": []
 }

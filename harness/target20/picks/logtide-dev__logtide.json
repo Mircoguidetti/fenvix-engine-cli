@@ -79,7 +79,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --shard=${{ matrix.shard }}/6 --coverage --coverage.thresholds.lines=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 --cover` in packages/backend",
+   "backend_start": null
   },
   {
    "job_id": "reservoir-test",
@@ -114,7 +116,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run --coverage --coverage.reporter=text --coverage.reporter=lcov --coverage.reporter=json --reporter=verbose` in packages/reservoir",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -122,5 +126,6 @@
  "ci_parallel": [
   "yes",
   "sharding (shard) https://raw.githubusercontent.com/logtide-dev/logtide/4c1e310d78149675c2649952c25fa6be59f6468d/.github/workflows/ci.yml"
- ]
+ ],
+ "library_skipped": []
 }

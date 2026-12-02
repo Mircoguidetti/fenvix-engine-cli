@@ -37,7 +37,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=${{ runner.temp }}/panel-pg.json src/db/__tests__/pg-migrate.test.ts src/db/` in packages/panel",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -47,5 +49,6 @@
   "--maxWorkers=1 https://raw.githubusercontent.com/actana/control/a8cacf2ee1858d2252c7160e9d67e74ed9718b1a/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

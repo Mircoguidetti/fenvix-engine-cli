@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest \"${lock_tests[@]}\" -m \"not live_secret\" -ra -o faulthandler_timeout=300` in .",
+   "backend_start": "https://raw.githubusercontent.com/TracecatHQ/tracecat/5fc8fbc55eb766aaa807894cc86c61757dd4ba24/.github/workflows/test-python.yml#L125 step `Start core Docker services and install dependencies`: uv sync --frozen &"
   }
  ],
  "runner": "pytest",
@@ -60,5 +62,6 @@
   "sharding (test_group) https://raw.githubusercontent.com/TracecatHQ/tracecat/5fc8fbc55eb766aaa807894cc86c61757dd4ba24/.github/workflows/test-python.yml#L272",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

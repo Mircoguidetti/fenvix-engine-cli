@@ -61,7 +61,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"$PYTEST_MARKERS\" --cov=.                   --timeout=\"${PYTEST_TIMEOUT_SECONDS}\"                   \"${report_args[@]}\"                   --jun` in ${{ inputs.working_directory }}",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -76,5 +78,6 @@
   "pytest without -n https://raw.githubusercontent.com/bbvch-ai/aihub-core/a58c1b1eb3249850356acf94689196808ad467e2/.github/actions/test_backend/action.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

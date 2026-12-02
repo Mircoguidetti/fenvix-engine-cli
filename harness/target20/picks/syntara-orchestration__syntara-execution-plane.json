@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `make test-coverage TEST_ARGS='tests/integration/postgres -v'` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-integration-postgres-kind",
@@ -76,7 +78,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `make test-coverage TEST_ARGS='tests/integration/kind -m integration -v --timeout=600'` in .",
+   "backend_start": "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/.github/workflows/ci.yml#L193 step `Start EP API`: uv run execution-plane-api > integration-test-logs/api.log 2>&1 &"
   }
  ],
  "runner": "pytest",
@@ -86,5 +90,6 @@
   "pytest without -n https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/Makefile#L14",
   "https://raw.githubusercontent.com/syntara-orchestration/syntara-execution-plane/4129b77518b178e39c92b5d8bd0ebe13674a1983/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

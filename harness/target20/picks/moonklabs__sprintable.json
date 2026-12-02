@@ -52,7 +52,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `WRAPPER_SCRIPT=\"${{ github.workspace }}/scripts/run-with-stall-detection.sh\"  STALL_TIMEOUT_MIN=\"$STALL_TIMEOUT_MIN\"  STALL_EVIDENCE_DIR=\"$stall_evidence_dir\"  ` in backend",
+   "backend_start": null
   },
   {
    "job_id": "backend-test-shard-plan",
@@ -81,7 +83,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `{ echo \"## Backend pytest shard plan (story #4731)\"; echo '```'; cat /tmp/shard_split.log; echo '```'; } >> \"$GITHUB_STEP_SUMMARY\"` in backend",
+   "backend_start": null
   },
   {
    "job_id": "backend-test-work",
@@ -112,7 +116,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `uv run pytest -q -m \"not destructive_schema\" --durations=20 \"${files[@]}\" 2>&1 | tee /tmp/pytest_output.log` in backend",
+   "backend_start": null
   },
   {
    "job_id": "gateway-test",
@@ -137,7 +143,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -q --durations=20 2>&1 | tee /tmp/gateway_pytest_output.log` in support-gateway",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -147,5 +155,6 @@
   "sharding (shard) https://raw.githubusercontent.com/moonklabs/sprintable/155161b9077769657798515692b020fa02928eb4/.github/workflows/ci.yml#L1445",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

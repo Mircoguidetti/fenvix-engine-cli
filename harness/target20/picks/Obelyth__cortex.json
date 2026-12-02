@@ -39,7 +39,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm exec -- vitest run \"${files[@]}\" --reporter=default --reporter=json --outputFile.json=\"$RUNNER_TEMP/cortex-native-report.json\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -47,5 +49,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Obelyth/cortex/65d449a3275eee51efd6ce0c275572806ee9d553/.github/workflows/ci.yml#L92"
- ]
+ ],
+ "library_skipped": []
 }

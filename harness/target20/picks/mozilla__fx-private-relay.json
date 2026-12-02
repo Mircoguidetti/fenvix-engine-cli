@@ -41,7 +41,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker run    --rm    --entrypoint \"/bin/bash\"    --volumes-from test-results-volume    --add-host=host.docker.internal:${HOST_IP}    -e DATABASE_URL=postgresql` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -56,5 +58,6 @@
   "pytest without -n https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/mozilla/fx-private-relay/ff8ef0cfb2acb459be112ba125a08701557e62b4/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

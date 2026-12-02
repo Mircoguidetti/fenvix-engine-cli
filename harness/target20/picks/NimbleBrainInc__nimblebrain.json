@@ -1,57 +1,12 @@
 {
- "workflow_file": "release-server-sdk-py.yml",
- "workflow_path": ".github/workflows/release-server-sdk-py.yml",
- "test_workflow_file": ".github/workflows/release-server-sdk-py.yml",
- "caller_job": null,
- "test_job_names": [
-  "Test\\ the\\ built\\ wheel\\ \\(Python\\ 3\\.13\\)"
- ],
- "events": [
-  {
-   "event": "push"
-  }
- ],
- "jobs": [
-  {
-   "job_id": "test-dist",
-   "name": "Test the built wheel (Python ${{ matrix.python }})",
-   "postgres": "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/.github/workflows/release-server-sdk-py.yml#L130 services.postgres.image postgres:16-alpine",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/.github/workflows/release-server-sdk-py.yml#L162 step: uv pip install --python .venv-dist \"${WHEEL}[db,observability,outbox]\"    pytest pytest-asyncio httpx2 fastapi httpx"
-    ]
-   },
-   "key_env": [],
-   "cmd": "uv pip install --python .venv-dist \"${WHEEL}[db,observability,outbox]\"    pytest pytest-asyncio httpx2 fastapi httpx",
-   "step_env": {},
-   "env": {
-    "PYTHON": "${{ matrix.python }}",
-    "DB_TEST_URL": "postgresql+asyncpg://postgres@localhost:5432/postgres"
-   },
-   "regex": "Test\\ the\\ built\\ wheel\\ \\(Python\\ 3\\.13\\)",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {
-     "python": "3.13"
-    },
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  }
- ],
- "runner": "pytest",
- "alternatives": [
-  [
-   "server-sdk-py.yml",
-   ".github/workflows/server-sdk-py.yml"
+ "none": true,
+ "library_only": "only a library job: .github/workflows/release-server-sdk-py.yml job test-dist: workflow file release-server-sdk-py.yml names a library/SDK/client package; no step starts the app backend; .github/workflows/server-sdk-py.yml job verify: workflow file server-sdk-py.yml names a library/SDK/client package; no step starts the app backend",
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/release-server-sdk-py.yml",
+   [
+    "Test\\ the\\ built\\ wheel\\ \\(Python\\ 3\\.13\\)"
+   ]
   ]
- ],
- "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/.github/workflows/release-server-sdk-py.yml#L162",
-  "https://raw.githubusercontent.com/NimbleBrainInc/nimblebrain/7cf218d65cb477a1b6bb154b8a801e4a7e399dfd/packages/server-sdk-py/pyproject.toml",
-  "config without -n"
- ]
+ }
 }

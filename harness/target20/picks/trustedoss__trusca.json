@@ -51,7 +51,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --cov=. --cov-report= --cov-fail-under=0    --timeout=300 --timeout-method=thread --durations=15    --shard \"$SHARD/$SHARDS\" --shard-report shard-report.` in apps/backend",
+   "backend_start": null
   },
   {
    "job_id": "test-integration-shards",
@@ -86,7 +88,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --cov=. --cov-report= --cov-fail-under=0    --timeout=300 --timeout-method=thread --durations=15    --shard \"$SHARD/$SHARDS\" --shard-report shard-report.` in apps/backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -96,5 +100,6 @@
   "sharding (shard) https://raw.githubusercontent.com/trustedoss/trusca/386e74f64f1d31b37832497d6a1f15c7c54f5588/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -48,7 +48,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest -n auto --dist loadfile    --splits 4 --group ${{ matrix.group }} --splitting-algorithm duration_based_chunks    --cov=app --cov-report=` in backend",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -58,5 +60,6 @@
   "sharding (group) https://raw.githubusercontent.com/securo-finance/securo/c2a23bd533a67ff9c7d57718fd10ff9d4c5a0045/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

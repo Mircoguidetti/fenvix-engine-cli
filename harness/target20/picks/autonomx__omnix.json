@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest src/tests/scripts/test_architecture_metrics.py src/tests/scripts/test_architecture_runtime_metrics.py -q --tb=short` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-postgres",
@@ -74,7 +76,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -m \"postgres or multiprocess\" -n 2 --dist loadgroup` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -117,5 +121,6 @@
   "pytest without -n https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/.github/workflows/ci.yml#L104",
   "https://raw.githubusercontent.com/autonomx/omnix/bdc5850d062ede8f001e30a764e5bc4eb77b3c93/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

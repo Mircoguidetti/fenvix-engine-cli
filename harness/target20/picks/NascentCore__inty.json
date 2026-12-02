@@ -50,7 +50,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -m \"not noci\" -v -s \"${PYTEST_TARGETS[@]}\" --capture=fd --show-capture=no` in .",
+   "backend_start": "https://raw.githubusercontent.com/NascentCore/inty/5e4b6cbd2c4ba1369ee168b5751e644cec0d8fe8/.github/workflows/ci_backend.yaml#L160 step `Run python tests`: ./backend/inty/start.sh --test 2>&1 | tee inty_backend.log &"
   }
  ],
  "runner": "pytest",
@@ -58,5 +60,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/NascentCore/inty/5e4b6cbd2c4ba1369ee168b5751e644cec0d8fe8/.github/workflows/ci_backend.yaml#L193"
- ]
+ ],
+ "library_skipped": []
 }

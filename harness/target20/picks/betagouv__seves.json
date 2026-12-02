@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest --numprocesses 3 --disable-warnings --splits ${{ strategy.job-total }} --group ${{ matrix.group }} --reruns 1 --reruns-delay 5 --only-rerun E2ETestNetwor` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -53,5 +55,6 @@
   "sharding (group) https://raw.githubusercontent.com/betagouv/seves/9e9d154ae91f2c89b2b5e28855e894e42a53f872/.github/workflows/django.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

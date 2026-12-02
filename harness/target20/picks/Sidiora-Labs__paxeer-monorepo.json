@@ -150,7 +150,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python3 scripts/prepare-test-environment.py -- pnpm exec vitest run --exclude src/widgets/coin/coin-layout.browser.test.ts` in apps/launchpad/web",
+   "backend_start": "https://raw.githubusercontent.com/Sidiora-Labs/paxeer-monorepo/dbaa9397360dd4d832fb212928bc6db01ad40482/.github/workflows/launchpad-test.yml#L259 step `Start object storage fixture`: --address :9000 --console-address 127.0.0.1:9001 > \"$RUNNER_TEMP/launchpad-minio.log\" 2>&1 &"
   }
  ],
  "runner": "vitest",
@@ -158,5 +160,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Sidiora-Labs/paxeer-monorepo/dbaa9397360dd4d832fb212928bc6db01ad40482/.github/workflows/launchpad-test.yml#L295"
- ]
+ ],
+ "library_skipped": []
 }

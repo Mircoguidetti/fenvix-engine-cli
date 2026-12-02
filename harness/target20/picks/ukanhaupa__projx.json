@@ -35,7 +35,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest` in fastapi",
+   "backend_start": null
   },
   {
    "job_id": "fastify",
@@ -62,7 +64,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run --coverage` in fastify",
+   "backend_start": null
   },
   {
    "job_id": "express",
@@ -89,7 +93,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run --coverage` in express",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -97,5 +103,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/ukanhaupa/projx/45c09afee5456d3dc89d483c4e30f5441b454281/.github/workflows/ci.yml#L159"
- ]
+ ],
+ "library_skipped": []
 }

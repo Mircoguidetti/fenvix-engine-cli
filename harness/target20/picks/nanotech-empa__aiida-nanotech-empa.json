@@ -45,7 +45,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/ --cov-report=xml --cov=aiida_nanotech_empa` in .",
+   "backend_start": null
   },
   {
    "job_id": "examples",
@@ -74,7 +76,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest examples/ -k \"$EXAMPLE_FILTER\" --durations=15 --cov-report=xml --cov=aiida_nanotech_empa` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -84,5 +88,6 @@
   "pytest without -n https://raw.githubusercontent.com/nanotech-empa/aiida-nanotech-empa/9e7399f3c43defb81b710bf754d71b25327e10d1/.github/workflows/ci.yml#L51",
   "https://raw.githubusercontent.com/nanotech-empa/aiida-nanotech-empa/9e7399f3c43defb81b710bf754d71b25327e10d1/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

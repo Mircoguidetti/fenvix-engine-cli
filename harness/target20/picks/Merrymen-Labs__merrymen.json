@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `MERRYMEN_TEST_PG_URL=\"$url\" MERRYMEN_TEST_POSTGRES_URL=\"$url\"      npx tsx --test --test-force-exit --test-reporter=spec \"$f\" 2>&1 | tee \"$out\" || status=$?` in .",
+   "backend_start": null
   }
  ],
  "runner": "node:test",

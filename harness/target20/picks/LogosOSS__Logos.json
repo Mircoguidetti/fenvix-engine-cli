@@ -44,7 +44,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `coverage run --source=src,../scripts -m pytest` in logos-orchestrator",
+   "backend_start": null
   },
   {
    "job_id": "test-agent",
@@ -69,7 +71,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `.venv/bin/python -m coverage run --source=app,workspace -m pytest -q --tb=short` in logos-agent",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

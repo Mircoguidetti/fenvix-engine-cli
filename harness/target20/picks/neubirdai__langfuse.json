@@ -70,7 +70,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx dotenv -e ../.env.test -e ../.env -- vitest run --project server --project server-isolated --project server-shared-source --project server-unit --project se` in web",
+   "backend_start": "https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/.github/workflows/pipeline.yml#L885 step `Install golang-migrate for Clickhouse migrations in background`: ) > /tmp/migrate-install.log 2>&1 &"
   },
   {
    "job_id": "tests-worker",
@@ -111,7 +113,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter=worker run test:exclude-llm-connections` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-worker-llm-connections",
@@ -161,7 +165,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter=worker run test:llm-connections-only` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -169,5 +175,6 @@
  "ci_parallel": [
   "yes",
   "--maxWorkers=${VITEST_MAX_WORKERS:-8} https://raw.githubusercontent.com/neubirdai/langfuse/4dd7f2ac20929ce3f43abf11d19ea1b6ebb1a77e/.github/workflows/pipeline.yml#L1023"
- ]
+ ],
+ "library_skipped": []
 }

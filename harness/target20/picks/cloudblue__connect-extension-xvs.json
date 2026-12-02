@@ -45,7 +45,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `DATABASE_URL=postgresql+psycopg2://postgres:${{ matrix.database-password }}@localhost:5432/${{ matrix.database-name }} CBC_EXTENSION_DATABASE_URL=postgresql+psy` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -55,5 +57,6 @@
   "pytest without -n https://raw.githubusercontent.com/cloudblue/connect-extension-xvs/8eeef0e557634e7a81030edd0502e590fe13b9e2/.github/workflows/test.yml#L68",
   "https://raw.githubusercontent.com/cloudblue/connect-extension-xvs/8eeef0e557634e7a81030edd0502e590fe13b9e2/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

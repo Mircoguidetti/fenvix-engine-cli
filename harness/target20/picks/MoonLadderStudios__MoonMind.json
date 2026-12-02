@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": true,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `effective_command=\"python -m pytest tests/unit -m unit_fast -v --tb=short -n auto --dist loadfile --durations=25 --timeout 60 -o faulthandler_timeout=45 --maxfa` in .",
+   "backend_start": null
   },
   {
    "job_id": "omnigent-exact-artifact",
@@ -73,7 +75,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter web exec vitest run src/shell/AppShell.test.tsx` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -96,5 +100,6 @@
   "pytest -n auto https://raw.githubusercontent.com/MoonLadderStudios/MoonMind/729d562a3b8d71fb983f3b4943886ecf7ebc9981/.github/workflows/pytest-unit-tests.yml#L736",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

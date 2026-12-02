@@ -55,7 +55,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm run test:unit --shard=${{ matrix.shard }}/4 --reporter=default --reporter=json --outputFile=.proof/server-shards/unit-shard-${{ matrix.shard }}.json` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",

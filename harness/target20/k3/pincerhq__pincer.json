@@ -1,0 +1,854 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 102,
+"n_paths": 102,
+"test_paths": [
+"tests/test_openai_caching.py",
+"tests/openai_wire.py",
+"tests/test_openai_responses_paths.py",
+"tests/test_openai_responses_stream.py",
+"tests/test_openai_responses.py",
+"tests/test_openai_compatible_provider.py",
+"tests/test_openai_server_compaction.py",
+"tests/test_pricing.py",
+"tests/test_model_params.py",
+"tests/suites.py",
+"tests/test_request_model.py",
+"tests/test_replay_sharing.py",
+"tests/test_tool_selection.py",
+"tests/test_config.py",
+"tests/test_provider_ollama.py",
+"tests/test_slack_formatters.py",
+"tests/test_smoke_llm_targets.py",
+"tests/test_output_truncation.py",
+"tests/test_signal_integration.py",
+"tests/test_telegram_formatters.py",
+"tests/test_reasoning_responses.py",
+"tests/db/test_costs.py",
+"tests/test_pricing_entry_points.py",
+"tests/test_endpoint_capabilities.py",
+"tests/test_stable_system_prompt.py",
+"tests/test_llm_router_voice_target.py",
+"tests/test_endpoint_fallback.py",
+"tests/test_router.py",
+"tests/test_smoke_llm_checks.py",
+"tests/test_api_voice.py",
+"tests/test_pricing_check.py",
+"tests/test_session.py",
+"tests/test_compaction.py",
+"tests/test_voice_stream_agent.py",
+"tests/test_agent.py",
+"tests/test_cli_memory_cost.py",
+"tests/test_hard_cut.py",
+"tests/test_doctor.py",
+"tests/test_context_length_recovery.py",
+"tests/test_signal_channel.py",
+"tests/test_server_compaction.py",
+"tests/test_reasoning_none_override.py",
+"tests/test_integration.py",
+"tests/db/test_session_messages.py",
+"tests/conftest.py",
+"tests/test_whatsapp.py",
+"tests/test_db_migrations.py",
+"tests/test_thinking_blocks.py",
+"tests/test_anthropic_compatible_provider.py",
+"tests/test_whatsapp_routing.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 130,
+"n_paths": 130,
+"test_paths": [
+"tests/anthropic_sse.py",
+"tests/test_anthropic_caching.py",
+"tests/test_anthropic_compatible_provider.py",
+"tests/test_photos_stay.py",
+"tests/test_mcp_sandbox.py",
+"tests/test_model_params.py",
+"tests/suites.py",
+"tests/test_request_model.py",
+"tests/test_mcp_sampling.py",
+"tests/test_replay_sharing.py",
+"tests/test_config.py",
+"tests/test_pricing.py",
+"tests/test_smoke_llm_targets.py",
+"tests/test_integration.py",
+"tests/test_cost_tracker_image.py",
+"tests/test_reasoning_responses.py",
+"tests/test_structured_call_pins.py",
+"tests/test_pricing_entry_points.py",
+"tests/test_web_chat_one_request.py",
+"tests/test_endpoint_capabilities.py",
+"tests/test_stable_system_prompt.py",
+"tests/test_interrupted_tool_calls.py",
+"tests/test_llm_router_voice_target.py",
+"tests/test_reasoning_none_override.py",
+"tests/test_session.py",
+"tests/test_thinking_across_turns.py",
+"tests/test_cli_memory_cost.py",
+"tests/test_hard_cut.py",
+"tests/test_endpoint_fallback.py",
+"tests/test_router.py",
+"tests/test_output_truncation.py",
+"tests/test_message_raw_output.py",
+"tests/test_smoke_llm_checks.py",
+"tests/test_api_voice.py",
+"tests/test_pricing_check.py",
+"tests/test_openai_caching.py",
+"tests/test_cli_chat_extra.py",
+"tests/test_voice_postcall.py",
+"tests/db/test_costs.py",
+"tests/test_compaction.py",
+"tests/test_thinking_blocks.py",
+"tests/test_server_compaction.py",
+"tests/test_mcp_security.py",
+"tests/test_cli.py",
+"tests/test_provider_ollama.py",
+"tests/test_voice_stream_agent.py",
+"tests/test_tools.py",
+"tests/test_agent.py",
+"tests/test_cache_token_recording.py",
+"tests/daemon_support.py",
+"tests/test_doctor.py",
+"tests/test_context_length_recovery.py",
+"tests/conftest.py",
+"tests/test_public_demo_call.py",
+"tests/test_api.py",
+"tests/test_api_ops.py",
+"tests/test_openai_compatible_provider.py",
+"tests/test_voice_approvals.py",
+"tests/test_api_chat.py",
+"tests/test_openai_server_compaction.py",
+"tests/test_mcp_client.py",
+"tests/test_tool_selection.py",
+"tests/test_budget_gate.py",
+"tests/test_api_approvals.py",
+"tests/test_skills_api.py",
+"tests/test_openai_responses.py",
+"tests/test_api_auth_guard.py",
+"tests/test_cli_daemon.py",
+"tests/test_mcp_agent_integration.py",
+"tests/test_receptionist_unit.py",
+"tests/test_conversations_api.py",
+"tests/test_onboarding.py",
+"tests/test_voice_scheduled_calls.py",
+"tests/test_db_migrations.py",
+"tests/test_integrations_api.py",
+"tests/db/test_session_images.py",
+"tests/test_voice_scheduling_e2e.py",
+"tests/test_openai_responses_paths.py",
+"tests/db/test_session_messages.py",
+"tests/integrations/google/test_calendar_agent_e2e.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+anthropic&per_page=100&page=2"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apincerhq%2Fpincer+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/test_openai_caching.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_caching.py"
+},
+{
+"term": "openai",
+"path": "tests/openai_wire.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/openai_wire.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_responses_paths.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_responses_paths.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_responses_stream.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_responses_stream.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_responses.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_responses.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_compatible_provider.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_compatible_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/test_openai_server_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_server_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pricing.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing.py"
+},
+{
+"term": "openai",
+"path": "tests/test_model_params.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_model_params.py"
+},
+{
+"term": "openai",
+"path": "tests/suites.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/suites.py"
+},
+{
+"term": "openai",
+"path": "tests/test_request_model.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_request_model.py"
+},
+{
+"term": "openai",
+"path": "tests/test_replay_sharing.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_replay_sharing.py"
+},
+{
+"term": "openai",
+"path": "tests/test_tool_selection.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_tool_selection.py"
+},
+{
+"term": "openai",
+"path": "tests/test_config.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_config.py"
+},
+{
+"term": "openai",
+"path": "tests/test_provider_ollama.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_provider_ollama.py"
+},
+{
+"term": "openai",
+"path": "tests/test_slack_formatters.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_slack_formatters.py"
+},
+{
+"term": "openai",
+"path": "tests/test_smoke_llm_targets.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_smoke_llm_targets.py"
+},
+{
+"term": "openai",
+"path": "tests/test_output_truncation.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_output_truncation.py"
+},
+{
+"term": "openai",
+"path": "tests/test_signal_integration.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_signal_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/test_telegram_formatters.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_telegram_formatters.py"
+},
+{
+"term": "openai",
+"path": "tests/test_reasoning_responses.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_reasoning_responses.py"
+},
+{
+"term": "openai",
+"path": "tests/db/test_costs.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/db/test_costs.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pricing_entry_points.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing_entry_points.py"
+},
+{
+"term": "openai",
+"path": "tests/test_endpoint_capabilities.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_endpoint_capabilities.py"
+},
+{
+"term": "openai",
+"path": "tests/test_stable_system_prompt.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_stable_system_prompt.py"
+},
+{
+"term": "openai",
+"path": "tests/test_llm_router_voice_target.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_llm_router_voice_target.py"
+},
+{
+"term": "openai",
+"path": "tests/test_endpoint_fallback.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_endpoint_fallback.py"
+},
+{
+"term": "openai",
+"path": "tests/test_router.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_router.py"
+},
+{
+"term": "openai",
+"path": "tests/test_smoke_llm_checks.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_smoke_llm_checks.py"
+},
+{
+"term": "openai",
+"path": "tests/test_api_voice.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_voice.py"
+},
+{
+"term": "openai",
+"path": "tests/test_pricing_check.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing_check.py"
+},
+{
+"term": "openai",
+"path": "tests/test_session.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_session.py"
+},
+{
+"term": "openai",
+"path": "tests/test_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/test_voice_stream_agent.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_stream_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/test_agent.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_agent.py"
+},
+{
+"term": "openai",
+"path": "tests/test_cli_memory_cost.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cli_memory_cost.py"
+},
+{
+"term": "openai",
+"path": "tests/test_hard_cut.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_hard_cut.py"
+},
+{
+"term": "openai",
+"path": "tests/test_doctor.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_doctor.py"
+},
+{
+"term": "openai",
+"path": "tests/test_context_length_recovery.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_context_length_recovery.py"
+},
+{
+"term": "openai",
+"path": "tests/test_signal_channel.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_signal_channel.py"
+},
+{
+"term": "openai",
+"path": "tests/test_server_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_server_compaction.py"
+},
+{
+"term": "openai",
+"path": "tests/test_reasoning_none_override.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_reasoning_none_override.py"
+},
+{
+"term": "openai",
+"path": "tests/test_integration.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_integration.py"
+},
+{
+"term": "openai",
+"path": "tests/db/test_session_messages.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/db/test_session_messages.py"
+},
+{
+"term": "openai",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "tests/test_whatsapp.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_whatsapp.py"
+},
+{
+"term": "openai",
+"path": "tests/test_db_migrations.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_db_migrations.py"
+},
+{
+"term": "openai",
+"path": "tests/test_thinking_blocks.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_thinking_blocks.py"
+},
+{
+"term": "openai",
+"path": "tests/test_anthropic_compatible_provider.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_anthropic_compatible_provider.py"
+},
+{
+"term": "openai",
+"path": "tests/test_whatsapp_routing.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_whatsapp_routing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/anthropic_sse.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/anthropic_sse.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_anthropic_caching.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_anthropic_caching.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_anthropic_compatible_provider.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_anthropic_compatible_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_photos_stay.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_photos_stay.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_mcp_sandbox.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_mcp_sandbox.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_model_params.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_model_params.py"
+},
+{
+"term": "anthropic",
+"path": "tests/suites.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/suites.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_request_model.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_request_model.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_mcp_sampling.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_mcp_sampling.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_replay_sharing.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_replay_sharing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_config.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_config.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_pricing.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_smoke_llm_targets.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_smoke_llm_targets.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_integration.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_integration.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cost_tracker_image.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cost_tracker_image.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_reasoning_responses.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_reasoning_responses.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_structured_call_pins.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_structured_call_pins.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_pricing_entry_points.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing_entry_points.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_web_chat_one_request.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_web_chat_one_request.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_endpoint_capabilities.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_endpoint_capabilities.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_stable_system_prompt.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_stable_system_prompt.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_interrupted_tool_calls.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_interrupted_tool_calls.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_llm_router_voice_target.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_llm_router_voice_target.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_reasoning_none_override.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_reasoning_none_override.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_session.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_session.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_thinking_across_turns.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_thinking_across_turns.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cli_memory_cost.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cli_memory_cost.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_hard_cut.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_hard_cut.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_endpoint_fallback.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_endpoint_fallback.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_router.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_router.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_output_truncation.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_output_truncation.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_message_raw_output.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_message_raw_output.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_smoke_llm_checks.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_smoke_llm_checks.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api_voice.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_voice.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_pricing_check.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_pricing_check.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_caching.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_caching.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cli_chat_extra.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cli_chat_extra.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_voice_postcall.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_postcall.py"
+},
+{
+"term": "anthropic",
+"path": "tests/db/test_costs.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/db/test_costs.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_thinking_blocks.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_thinking_blocks.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_server_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_server_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_mcp_security.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_mcp_security.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cli.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cli.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_provider_ollama.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_provider_ollama.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_voice_stream_agent.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_stream_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_tools.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_tools.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_agent.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_agent.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cache_token_recording.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cache_token_recording.py"
+},
+{
+"term": "anthropic",
+"path": "tests/daemon_support.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/daemon_support.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_doctor.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_doctor.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_context_length_recovery.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_context_length_recovery.py"
+},
+{
+"term": "anthropic",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/conftest.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_public_demo_call.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_public_demo_call.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api_ops.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_ops.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_compatible_provider.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_compatible_provider.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_voice_approvals.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_approvals.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api_chat.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_chat.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_server_compaction.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_server_compaction.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_mcp_client.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_mcp_client.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_tool_selection.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_tool_selection.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_budget_gate.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_budget_gate.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api_approvals.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_approvals.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_skills_api.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_skills_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_responses.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_responses.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_api_auth_guard.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_api_auth_guard.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_cli_daemon.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_cli_daemon.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_mcp_agent_integration.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_mcp_agent_integration.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_receptionist_unit.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_receptionist_unit.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_conversations_api.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_conversations_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_onboarding.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_onboarding.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_voice_scheduled_calls.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_scheduled_calls.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_db_migrations.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_db_migrations.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_integrations_api.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_integrations_api.py"
+},
+{
+"term": "anthropic",
+"path": "tests/db/test_session_images.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/db/test_session_images.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_voice_scheduling_e2e.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_voice_scheduling_e2e.py"
+},
+{
+"term": "anthropic",
+"path": "tests/test_openai_responses_paths.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/test_openai_responses_paths.py"
+},
+{
+"term": "anthropic",
+"path": "tests/db/test_session_messages.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/db/test_session_messages.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integrations/google/test_calendar_agent_e2e.py",
+"url": "https://raw.githubusercontent.com/pincerhq/pincer/517b2b2a7ec84460427dbb7bc28d38c9f7409718/tests/integrations/google/test_calendar_agent_e2e.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T09:34:19Z"
+}

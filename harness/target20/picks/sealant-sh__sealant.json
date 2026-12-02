@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node --test tooling/verify/*.test.mjs` in .",
+   "backend_start": null
   },
   {
    "job_id": "runtime-proofs",
@@ -76,7 +78,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @sealant/api exec vitest run daemon.test --reporter=verbose` in .",
+   "backend_start": null
   }
  ],
  "runner": "node:test",
@@ -86,5 +90,6 @@
   "node:test default concurrency https://raw.githubusercontent.com/sealant-sh/sealant/e3e49f02fd6d8e7edee51078e3e2dde1ae04d6b0/.github/workflows/ci.yml#L177",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

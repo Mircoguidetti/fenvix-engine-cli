@@ -1,55 +1,12 @@
 {
- "workflow_file": "ci.yml",
- "workflow_path": ".github/workflows/ci.yml",
- "test_workflow_file": ".github/workflows/ci.yml",
- "caller_job": null,
- "test_job_names": [
-  "Python\\ Client\\ Tests"
- ],
- "events": [
-  {
-   "event": "push"
-  },
-  {
-   "event": "pull_request",
-   "fork_ok": true,
-   "branches": [
-    "main"
+ "none": true,
+ "library_only": "only a library job: .github/workflows/ci.yml job python-client-test: job `Python Client Tests` names a library/SDK/client package; no step starts the app backend",
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ci.yml",
+   [
+    "Python\\ Client\\ Tests"
    ]
-  }
- ],
- "jobs": [
-  {
-   "job_id": "python-client-test",
-   "name": "Python Client Tests",
-   "postgres": "https://raw.githubusercontent.com/getsentry/taskbroker/645852778312faa3a281afbe268884eeb9820794/.github/workflows/ci.yml#L164 step: devservices up",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/getsentry/taskbroker/645852778312faa3a281afbe268884eeb9820794/.github/workflows/ci.yml#L168 step: make python-test",
-     "https://raw.githubusercontent.com/getsentry/taskbroker/645852778312faa3a281afbe268884eeb9820794/Makefile#L46 make python-test"
-    ]
-   },
-   "key_env": [],
-   "cmd": "make python-test",
-   "step_env": {},
-   "env": {},
-   "regex": "Python\\ Client\\ Tests",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  }
- ],
- "runner": "pytest",
- "alternatives": [],
- "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/getsentry/taskbroker/645852778312faa3a281afbe268884eeb9820794/Makefile#L46",
-  "",
-  ""
- ]
+  ]
+ }
 }

@@ -53,7 +53,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `SECRET_KEY=ASD123kljaAddS python -m pytest -m database --full --slow=True --tb=line --quiet` in .",
+   "backend_start": null
   },
   {
    "job_id": "cache-isolation",
@@ -90,7 +92,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pytest -m cache --tb=line --quiet` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -98,5 +102,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/cacao-accounting/cacao-accounting/579301fe8bccab67a7efdad5f0fe449d368276dd/.github/workflows/databases.yml#L37"
- ]
+ ],
+ "library_skipped": []
 }

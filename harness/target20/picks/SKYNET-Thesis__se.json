@@ -72,7 +72,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx jest --runInBand --testPathPatterns '(db|int)\\.spec' --json --outputFile=\"$RUNNER_TEMP/db-tests.json\"` in services/education-api",
+   "backend_start": null
   }
  ],
  "runner": "jest",
@@ -80,5 +82,6 @@
  "ci_parallel": [
   "no",
   "--runInBand / no file parallelism https://raw.githubusercontent.com/SKYNET-Thesis/se/cd73462dd8ef89a4649dc1bd2a803116ed87c096/.github/workflows/database-bootstrap.yml#L197"
- ]
+ ],
+ "library_skipped": []
 }

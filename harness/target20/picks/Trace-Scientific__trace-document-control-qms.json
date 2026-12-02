@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run src/lib/documents/demo-fixture-postgres.integration.test.ts` in .",
+   "backend_start": null
   },
   {
    "job_id": "verify",
@@ -70,7 +72,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `TRACE_QMS_INTEGRATION_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/trace_qms_integration_test    node --test scripts/trace-qms-proposal-postgres.i` in .",
+   "backend_start": "https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L167 step `Run production smoke checks on the restored database`: npm run start -- --hostname 127.0.0.1 > /tmp/qms-next.log 2>&1 &"
   }
  ],
  "runner": "vitest",
@@ -83,5 +87,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Trace-Scientific/trace-document-control-qms/d8fb4ed1e652603a05d0ea4bd657064c8300ce6c/.github/workflows/ci.yml#L36"
- ]
+ ],
+ "library_skipped": []
 }

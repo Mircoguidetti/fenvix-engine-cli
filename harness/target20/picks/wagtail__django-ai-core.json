@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run tox -f postgres` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-integration-pgvector",
@@ -78,7 +80,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run tox -f pgvector` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -88,5 +92,6 @@
   "pytest without -n https://raw.githubusercontent.com/wagtail/django-ai-core/6d410f4b74e2b9349dd65d3518e32083d0e72b37/tox.ini#L24",
   "https://raw.githubusercontent.com/wagtail/django-ai-core/6d410f4b74e2b9349dd65d3518e32083d0e72b37/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

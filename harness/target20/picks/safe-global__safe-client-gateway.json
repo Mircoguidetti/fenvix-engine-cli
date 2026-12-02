@@ -49,7 +49,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `yarn run test:unit:cov` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -89,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `yarn run test:integration:cov --shard=${{ matrix.shard }}/3` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -108,5 +112,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/package.json#L24",
   "https://raw.githubusercontent.com/safe-global/safe-client-gateway/b99695c492fcef17e9441f5029486e4842913239/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

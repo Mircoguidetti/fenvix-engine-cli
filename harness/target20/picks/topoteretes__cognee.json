@@ -49,7 +49,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -v cognee/tests/integration/test_pgvector_hnsw_live.py cognee/tests/integration/test_belongs_to_set_pgvector.py cognee/tests/integration/test_pgve` in .",
+   "backend_start": null
   },
   {
    "job_id": "performance-test-postgres-pgvector",
@@ -113,7 +115,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest cognee/tests/test_performance_analysis.py -v` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -134,5 +138,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/topoteretes/cognee/f63e43e4bc7df671ed3ca32a3dc4cdec616fb805/.github/workflows/e2e_tests.yml"
- ]
+ ],
+ "library_skipped": []
 }

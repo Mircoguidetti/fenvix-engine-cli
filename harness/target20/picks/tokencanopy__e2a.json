@@ -40,7 +40,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:contract --workspace @e2a/sdk` in .; library target (job `TypeScript SDK contract tests` names a library/SDK/client package) counts: the job starts the app backend",
+   "backend_start": "https://raw.githubusercontent.com/tokencanopy/e2a/5ff4b69341ef97b42ef98330f09ad771bd008e8f/.github/workflows/test.yml#L342 step `Run contract tests against shared test server`: /tmp/e2a-contract-server -env-file \"$envfile\" >\"$logfile\" 2>&1 &"
   },
   {
    "job_id": "python-contract",
@@ -63,7 +65,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/test_contract.py -v -o addopts=` in sdks/python; library target (job `Python SDK contract tests` names a library/SDK/client package) counts: the job starts the app backend",
+   "backend_start": "https://raw.githubusercontent.com/tokencanopy/e2a/5ff4b69341ef97b42ef98330f09ad771bd008e8f/.github/workflows/test.yml#L342 step `Run contract tests against shared test server`: /tmp/e2a-contract-server -env-file \"$envfile\" >\"$logfile\" 2>&1 &"
   }
  ],
  "runner": "vitest",
@@ -73,5 +77,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/tokencanopy/e2a/5ff4b69341ef97b42ef98330f09ad771bd008e8f/sdks/typescript/package.json#L28",
   "https://raw.githubusercontent.com/tokencanopy/e2a/5ff4b69341ef97b42ef98330f09ad771bd008e8f/sdks/typescript/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

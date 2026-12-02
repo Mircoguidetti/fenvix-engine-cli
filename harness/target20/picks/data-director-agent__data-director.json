@@ -48,7 +48,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest --test-shard \"$SHARD\" --durations=20 --json-report --json-report-file=.report-${{ matrix.shard }}.json --cov --cov-report= --cov-fail-under=0` in .",
+   "backend_start": null
   },
   {
    "job_id": "llm-gateway",
@@ -75,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -n0 -m gateway scripts/tests/test_backup.py` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -85,5 +89,6 @@
   "sharding (shard) https://raw.githubusercontent.com/data-director-agent/data-director/e2b4f13e581fea6a360a1d6878329ff657911e1d/.github/workflows/ci.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

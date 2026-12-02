@@ -51,7 +51,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest ${{ matrix.extra-pytest-options }} ${{ matrix.test-path }} -n auto --dist=loadfile ${{ inputs.coverage && '--cov=hub --cov=kobo --cov=kpi' || '' }} -ra` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -70,5 +72,6 @@
   "pytest -n auto https://raw.githubusercontent.com/kobotoolbox/kpi/a1ed1ae525c0c41b3a98288b82826138a7fc9a1b/.github/workflows/pytest.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

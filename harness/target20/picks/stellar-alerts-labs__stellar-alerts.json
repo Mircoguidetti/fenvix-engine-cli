@@ -53,7 +53,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:scripts` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration",
@@ -89,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:fixtures` in apps/api",
+   "backend_start": null
   },
   {
    "job_id": "chaos",
@@ -121,7 +125,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npx vitest run src/__tests__/chaos.test.ts` in apps/api",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -131,5 +137,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/package.json#L30",
   "https://raw.githubusercontent.com/stellar-alerts-labs/stellar-alerts/05e495874c1a73340ae6bf3270acfb4874bec483/scripts/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

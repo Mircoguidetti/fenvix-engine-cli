@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test --shard=${{ matrix.part }}/6` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -55,5 +57,6 @@
  "ci_parallel": [
   "yes",
   "sharding (part) https://raw.githubusercontent.com/unfoldingWord/uw-platform/135b292e6cd73d1821f29200cf4fa719fcaeb96b/package.json#L28"
- ]
+ ],
+ "library_skipped": []
 }

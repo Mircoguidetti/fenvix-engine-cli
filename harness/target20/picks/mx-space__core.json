@@ -69,7 +69,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm -C apps/core exec vitest run --shard=${{ matrix.shard }}/${{ strategy.job-total }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -79,5 +81,6 @@
   "sharding (shard) https://raw.githubusercontent.com/mx-space/core/9c77ef65e3d6927ae043ecd94a199cd80016912e/.github/workflows/ci.yml#L224",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

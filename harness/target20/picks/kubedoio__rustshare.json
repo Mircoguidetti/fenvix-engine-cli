@@ -73,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `(all(.packages[]; .name != \"vitest\"))'    /tmp/rustshare-pilot-evidence/frontend-production.spdx.json >/dev/null` in frontend",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -81,5 +83,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kubedoio/rustshare/647ffc7b922c3c58719e4259b2861ba8cf0b3b06/.github/workflows/pilot-release.yml"
- ]
+ ],
+ "library_skipped": []
 }

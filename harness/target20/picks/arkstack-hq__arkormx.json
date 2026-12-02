@@ -45,7 +45,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:postgres` in .",
+   "backend_start": null
   },
   {
    "job_id": "upload-coverage",
@@ -71,7 +73,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -84,5 +88,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/arkstack-hq/arkormx/2995ea481fb88b437614bf1727d27c1d27d17235/package.json#L57"
- ]
+ ],
+ "library_skipped": []
 }

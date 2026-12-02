@@ -59,7 +59,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm exec vitest run src/routers/mcp/tools/token-budget.test.ts` in packages/api",
+   "backend_start": "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L466 step `Start API server for smoke tests`: node apps/api/dist/index.js > \"$RUNNER_TEMP/api.log\" 2>&1 &"
   },
   {
    "job_id": "targeted-tests",
@@ -95,7 +97,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `(cd \"$dir\" && npx vitest run $rel) || failed=\"$failed $dir\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -105,5 +109,6 @@
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/.github/workflows/ci.yml#L434",
   "https://raw.githubusercontent.com/Synap-core/backend/ff4524f2ede1876404148b92d7f5bb29982b5a46/packages/api/vitest.config.ts",
   "config without a serial key"
- ]
+ ],
+ "library_skipped": []
 }

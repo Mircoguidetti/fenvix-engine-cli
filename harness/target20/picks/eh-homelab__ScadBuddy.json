@@ -53,7 +53,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test` in agent",
+   "backend_start": null
   },
   {
    "job_id": "agent-durable",
@@ -80,7 +82,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --frozen pytest -v` in agent-durable",
+   "backend_start": null
   },
   {
    "job_id": "backend-pytest",
@@ -107,7 +111,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `line=$(docker run --rm -v \"$PWD/results:/results\"    -v \"$PWD/test-fixtures:/app/test-fixtures:ro\"    -w /app/backend scadbuddy:ci-test uv run --frozen --no-syn` in .",
+   "backend_start": "https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/.github/workflows/ci.yml#L771 step `pytest`: ) &"
   }
  ],
  "runner": "vitest",
@@ -115,5 +121,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/eh-homelab/ScadBuddy/97643164bec19754142e3484d8865f1da126fe6d/agent/package.json#L18"
- ]
+ ],
+ "library_skipped": []
 }

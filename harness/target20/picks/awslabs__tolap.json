@@ -1,55 +1,12 @@
 {
- "workflow_file": "publish.yml",
- "workflow_path": ".github/workflows/publish.yml",
- "test_workflow_file": ".github/workflows/ci.yml",
- "caller_job": "test",
- "test_job_names": [
-  "Full\\ suite\\ at\\ the\\ release\\ commit / All\\ SDKs\\ \\+\\ cross\\-SDK\\ conformance"
- ],
- "events": [
-  {
-   "event": "push"
-  }
- ],
- "jobs": [
-  {
-   "job_id": "test",
-   "name": "All SDKs + cross-SDK conformance",
-   "postgres": "https://raw.githubusercontent.com/awslabs/tolap/348f5d1489e7a3b4134a0b1c8d917fa6c6cdd817/.github/workflows/ci.yml#L34 services.postgres.image postgres:16",
-   "runner": "pytest",
-   "e2e": false,
-   "evidence": {
-    "runner": [
-     "https://raw.githubusercontent.com/awslabs/tolap/348f5d1489e7a3b4134a0b1c8d917fa6c6cdd817/.github/workflows/ci.yml#L120 step: pip install pytest httpx \"psycopg[binary]\" PyMySQL jsonschema"
-    ]
-   },
-   "key_env": [],
-   "cmd": "pip install pytest httpx \"psycopg[binary]\" PyMySQL jsonschema",
-   "step_env": {},
-   "env": {
-    "TOLAP_TEST_DB_DSN_DOTNET": "Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=tolap_integration_test;Include Error Detail=true",
-    "TOLAP_TEST_DB_DSN": "${{ env.TOLAP_TEST_DB_DSN }}",
-    "TOLAP_TEST_MYSQL_HOST": "127.0.0.1",
-    "TOLAP_TEST_MYSQL_PORT": "3306",
-    "TOLAP_TEST_MYSQL_USER": "root",
-    "TOLAP_TEST_MYSQL_PASSWORD": "mysql",
-    "TOLAP_TEST_MYSQL_DB": "tolap_integration_test"
-   },
-   "regex": "Full\\ suite\\ at\\ the\\ release\\ commit / All\\ SDKs\\ \\+\\ cross\\-SDK\\ conformance",
-   "matrix": {
-    "shard_axes": [],
-    "first_entry": {},
-    "dynamic": false,
-    "cmd_shard": false
-   }
-  }
- ],
- "runner": "pytest",
- "alternatives": [],
- "ci_parallel": [
-  "no",
-  "pytest without -n https://raw.githubusercontent.com/awslabs/tolap/348f5d1489e7a3b4134a0b1c8d917fa6c6cdd817/.github/workflows/ci.yml#L120",
-  "",
-  ""
- ]
+ "none": true,
+ "library_only": "only a library job: .github/workflows/ci.yml job test: job `All SDKs + cross-SDK conformance` names a library/SDK/client package; no step starts the app backend",
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/publish.yml",
+   [
+    "Full\\ suite\\ at\\ the\\ release\\ commit / All\\ SDKs\\ \\+\\ cross\\-SDK\\ conformance"
+   ]
+  ]
+ }
 }

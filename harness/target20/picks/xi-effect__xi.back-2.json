@@ -39,7 +39,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests -p no:cacheprovider --cov=app ${{ !inputs.check_coverage && '--cov-fail-under=0' || ''}}` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -54,5 +56,6 @@
   "pytest without -n https://raw.githubusercontent.com/xi-effect/xi.back-2/439d78b7cea5d80464ab2982157ece38e5d6632e/.github/workflows/main.yml#L124",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

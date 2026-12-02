@@ -52,7 +52,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest    tests/kernel/test_orphan_sessions.py    tests/kernel/test_scheduler_metadata_postgres.py    tests/kernel/test_postgres_store.py    te` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-adk-matrix",
@@ -88,7 +90,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --no-sync pytest tests/ -q -m \"not local_process_heavy\" -n auto` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -98,5 +102,6 @@
   "pytest without -n https://raw.githubusercontent.com/kingsoftcloud/ksadk-python/0277e1d81f9345736fc793a8be247406d8f7d620/.github/workflows/ci.yml",
   "https://raw.githubusercontent.com/kingsoftcloud/ksadk-python/0277e1d81f9345736fc793a8be247406d8f7d620/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `pnpm exec tsx --test --test-shard=${{ matrix.shard }}/4 \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"` in apps/api",
+   "backend_start": null
   }
  ],
  "runner": "node:test",
@@ -53,5 +55,6 @@
  ],
  "n1_repick": {
   "before": "none"
- }
+ },
+ "library_skipped": []
 }

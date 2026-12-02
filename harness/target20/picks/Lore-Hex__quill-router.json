@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -q -n 4 --dist loadgroup -m \"not provider_health and not proof_oracle\" ${HEAVY_IGNORE} --splits ${{ env.TEST_SHARDS }} --group ${{ matrix.shard }}` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

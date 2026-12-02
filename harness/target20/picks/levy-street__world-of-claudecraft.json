@@ -48,7 +48,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `npm test -- --shard=${{ matrix.shard }}/8 --maxWorkers=\"$(node -p 'Math.max(1, Math.floor(require(\"node:os\").availableParallelism() / 2))')\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -58,5 +60,6 @@
   "sharding (shard) https://raw.githubusercontent.com/levy-street/world-of-claudecraft/d2b91e0884cb269422c28d0b42d2a30a01de130a/package.json#L51",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

@@ -60,7 +60,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run pytest tests/integration/a2a_server/    tests/integration/routers/internal/test_agent_a2a_fields.py    -v    --tb=short    --cov=backend    --cov-rep` in .",
+   "backend_start": null
   },
   {
    "job_id": "middleware-integration-tests",
@@ -101,7 +103,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run pytest    tests/integration/routers/internal/test_middlewares.py    tests/integration/routers/internal/test_middleware_relations.py    tests/integrat` in .",
+   "backend_start": null
   },
   {
    "job_id": "chat-integration-tests",
@@ -142,7 +146,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run pytest    tests/integration/internal_chat/    tests/integration/routers/internal/test_app_chat_code_interpreter_switch.py    tests/integration/router` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-tests",
@@ -181,7 +187,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `poetry run pytest tests/integration/    -v    --tb=short    --cov=backend    --cov-report=term-missing    --cov-report=xml:coverage-integration.xml    --no-cov-` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -191,5 +199,6 @@
   "pytest without -n https://raw.githubusercontent.com/lksnext-ai-lab/ai-core-tools/cdf1a115f12797a5e16153b0f0b7b3d8978b9056/.github/workflows/test.yml",
   "https://raw.githubusercontent.com/lksnext-ai-lab/ai-core-tools/cdf1a115f12797a5e16153b0f0b7b3d8978b9056/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

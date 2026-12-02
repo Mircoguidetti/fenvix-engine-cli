@@ -54,7 +54,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:pg -- --shard=\"$SHARD/3\"` in .",
+   "backend_start": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/start-postgres/action.yml#L21 step `Start Postgres in the background`: nohup docker run -d --name ci-postgres -p 5432:5432 \\"
   },
   {
    "job_id": "tool-pg",
@@ -84,7 +86,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `npm run test:tools` in .",
+   "backend_start": "https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/.github/actions/start-postgres/action.yml#L21 step `Start Postgres in the background`: nohup docker run -d --name ci-postgres -p 5432:5432 \\"
   }
  ],
  "runner": "vitest",
@@ -99,5 +103,6 @@
   "sharding (shard) https://raw.githubusercontent.com/erp-mafia/accounted/94d9edcd6c682dd90c1634bda83910bebad6e783/package.json#L36",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

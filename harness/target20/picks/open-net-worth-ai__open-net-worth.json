@@ -43,7 +43,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": true
-   }
+   },
+   "app_test": "test target: `python -m pytest tests/db tests/test_market_data_stores.py -q -p no:randomly --shard=${{ matrix.shard }}/3` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -53,5 +55,6 @@
   "sharding (shard) https://raw.githubusercontent.com/open-net-worth-ai/open-net-worth/7655c2e20e916cb032dc7bc351e2357151fbf00e/.github/workflows/ci.yml#L343",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

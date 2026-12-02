@@ -50,7 +50,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uvx --with tox-uv tox -e \"${{ matrix.env }}\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "examples",
@@ -77,7 +79,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker compose run --rm --build app pytest` in examples/${{ matrix.example }}",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -85,5 +89,6 @@
  "ci_parallel": [
   "no",
   "pytest without -n https://raw.githubusercontent.com/lincolnloop/django-absurd/97aa802377b7844552b70eee9707cf2ac538c381/tox.ini#L26"
- ]
+ ],
+ "library_skipped": []
 }

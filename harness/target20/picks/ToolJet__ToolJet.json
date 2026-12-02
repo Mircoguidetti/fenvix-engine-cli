@@ -1,12 +1,15 @@
 {
- "workflow_file": "ai-tests.yml",
- "workflow_path": ".github/workflows/ai-tests.yml",
- "test_workflow_file": ".github/workflows/ai-tests.yml",
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
  "caller_job": null,
  "test_job_names": [
-  "Authentication\\ security"
+  "Migration\\ timing"
  ],
  "events": [
+  {
+   "event": "push"
+  },
   {
    "event": "pull_request",
    "fork_ok": true,
@@ -15,24 +18,47 @@
  ],
  "jobs": [
   {
-   "job_id": "authentication-security",
-   "name": "Authentication security",
-   "postgres": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ai-tests.yml#L30 services.postgres.image postgres:16",
-   "runner": "jest",
+   "job_id": "migration-timing",
+   "name": "Migration timing",
+   "postgres": "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ci.yml#L426 services.postgres.image postgres:16",
+   "runner": "node:test",
    "e2e": false,
    "evidence": {
     "runner": [
-     "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ai-tests.yml#L58 step: npm run test:mcp-oauth",
-     "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/server/package.json#L61 test:mcp-oauth: ts-node -r tsconfig-paths/register --transpile-only test/prepare-mcp-oauth-db.ts && jest --config test/mcp-oauth.jest.config.cjs --runInBand"
+     "https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ci.yml#L1120 step: node --test scripts/time-migrations.test.mjs"
     ]
    },
    "key_env": [],
-   "cmd": "npm run test:mcp-oauth",
+   "backend_start": null,
+   "cmd": "node --test scripts/time-migrations.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/time-migrations.test.mjs` in .",
    "step_env": {},
    "env": {
-    "MCP_OAUTH_TEST_DATABASE_URL": "postgresql://oauth_test:oauth_test@127.0.0.1:5432/tooljet_oauth_test_ci"
+    "LOCKBOX_MASTER_KEY": "${{ (startsWith(github.base_ref, 'lts') && secrets.MIGRATION_SNAPSHOT_LTS_LOCKBOX_MASTER_KEY) || secrets.MIGRATION_SNAPSHOT_LOCKBOX_MASTER_KEY || 'lockbox-master-key' }}",
+    "SECRET_KEY_BASE": "secret-key-base",
+    "REDIS_HOST": "redis",
+    "REDIS_PORT": "6379",
+    "PG_HOST": "postgres",
+    "PG_PORT": "5432",
+    "PG_USER": "postgres",
+    "PG_PASS": "postgres",
+    "PG_DB": "tooljet_migration_timing",
+    "TOOLJET_DB_USER": "postgres",
+    "TOOLJET_DB_PASS": "postgres",
+    "TOOLJET_DB_HOST": "postgres",
+    "TOOLJET_DB_PORT": "5432",
+    "TOOLJET_DB": "tooljet_db",
+    "PGRST_JWT_SECRET": "r9iMKoe5CRMgvJBBtp4HrqN7QiPpUToj",
+    "ENABLE_TOOLJET_DB": "true",
+    "PGHOST": "postgres",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "MIGRATION_TIME_LIMIT_SECONDS": "${{ secrets.MIGRATION_TIME_LIMIT_SECONDS || '30' }}",
+    "ORM_LOGGING": "all",
+    "BASE": "${{ github.base_ref }}"
    },
-   "regex": "Authentication\\ security",
+   "regex": "Migration\\ timing",
    "matrix": {
     "shard_axes": [],
     "first_entry": {},
@@ -41,10 +67,26 @@
    }
   }
  ],
- "runner": "jest",
- "alternatives": [],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "ai-tests.yml",
+   ".github/workflows/ai-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
  "ci_parallel": [
-  "no",
-  "--runInBand / no file parallelism https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/server/package.json#L61"
- ]
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ToolJet/ToolJet/a069028e86f3d8bac825839689e035362e05fd4b/.github/workflows/ci.yml#L1120",
+  "",
+  ""
+ ],
+ "w2a1_repick": {
+  "before": [
+   ".github/workflows/ai-tests.yml",
+   [
+    "Authentication\\ security"
+   ]
+  ]
+ }
 }

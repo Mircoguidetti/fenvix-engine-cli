@@ -42,7 +42,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -m \"engine and not slow\" -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "knowledge-test",
@@ -68,7 +70,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/ -m \"knowledge\" --cov=stargraph -q` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",

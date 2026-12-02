@@ -48,7 +48,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest -n 2` in src/backend",
+   "backend_start": "https://raw.githubusercontent.com/suitenumerique/conversations/4bb5ce46819c21c939eb01351a8c05ad81c3c33c/.github/workflows/conversations.yml#L219 step `Wait for RustFS to be ready`: timeout 30 sh -c 'until curl -fsS http://localhost:9000/health/ready; do sleep 1; done'"
   }
  ],
  "runner": "pytest",
@@ -58,5 +60,6 @@
   "pytest -n 2 https://raw.githubusercontent.com/suitenumerique/conversations/4bb5ce46819c21c939eb01351a8c05ad81c3c33c/.github/workflows/conversations.yml#L251",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

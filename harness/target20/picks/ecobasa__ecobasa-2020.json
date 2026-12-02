@@ -38,7 +38,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `docker compose run --rm django bash -c \"python manage.py compilemessages --ignore=node_modules --ignore=.venv && python -m pytest -q --create-db -m \\\"\\\"\"` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -48,5 +50,6 @@
   "pytest without -n https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/.github/workflows/ci.yml#L70",
   "https://raw.githubusercontent.com/ecobasa/ecobasa-2020/e74b0541344110b302e36a0a732a3dc9ffa80dab/pytest.ini",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -50,7 +50,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest --cov=src/pixano/ -m \"not slow and not hub\" tests/` in .",
+   "backend_start": null
   },
   {
    "job_id": "worker",
@@ -79,7 +81,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run --directory packages/pixano-worker pytest -v` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -89,5 +93,6 @@
   "pytest without -n https://raw.githubusercontent.com/pixano/pixano/15566e15fde3cd52b895b0b37226dd76c4422c9f/.github/workflows/backend.yml#L134",
   "https://raw.githubusercontent.com/pixano/pixano/15566e15fde3cd52b895b0b37226dd76c4422c9f/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

@@ -57,7 +57,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `coverage run -m pytest -vv --no-summary --record-mode=none` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration",
@@ -89,7 +91,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `py.test -sv tests/integration/` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -104,5 +108,6 @@
   "pytest without -n https://raw.githubusercontent.com/USEPA/BMDS-UI/55ee0bd25443e2447fb9fa5518d0cf1ff6d617b9/.github/workflows/dev.yml#L112",
   "https://raw.githubusercontent.com/USEPA/BMDS-UI/55ee0bd25443e2447fb9fa5518d0cf1ff6d617b9/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

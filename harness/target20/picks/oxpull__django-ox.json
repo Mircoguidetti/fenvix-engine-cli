@@ -49,7 +49,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `timeout -s ABRT 1500 python -m pytest -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-postgres-pooled",
@@ -75,7 +77,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `timeout -s ABRT 1500 python -m pytest -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-postgres-naive",
@@ -102,7 +106,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `timeout -s ABRT 1500 python -m pytest -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-postgres-psycopg2",
@@ -128,7 +134,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `python -m pip install -e . \"Django~=6.1.0\" pytest pytest-django psycopg2-binary prometheus-client \"celery>=5.6\"` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-backport-floor",
@@ -154,7 +162,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `timeout -s ABRT 1500 python -m pytest -q` in .",
+   "backend_start": null
   },
   {
    "job_id": "test-pool-floor",
@@ -180,7 +190,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `timeout -s ABRT 1500 python -m pytest -q` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -190,5 +202,6 @@
   "pytest without -n https://raw.githubusercontent.com/oxpull/django-ox/57bd374eda7be767efa0fab4f5a73abf2f0d8ef2/.github/workflows/ci.yml#L89",
   "https://raw.githubusercontent.com/oxpull/django-ox/57bd374eda7be767efa0fab4f5a73abf2f0d8ef2/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

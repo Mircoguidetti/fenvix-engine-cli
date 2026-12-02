@@ -53,7 +53,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `coverage run --data-file=.coverage.ci -m pytest` in nc_py_api",
+   "backend_start": "https://raw.githubusercontent.com/cloud-py-api/nc_py_api/e463b035328b4c3c9e46e9550dbff21e5be11b8f/.github/workflows/analysis-coverage.yml#L105 step `Set up & run Nextcloud`: PHP_CLI_SERVER_WORKERS=2 php -S localhost:8080 &"
   }
  ],
  "runner": "pytest",
@@ -63,5 +65,6 @@
   "pytest without -n https://raw.githubusercontent.com/cloud-py-api/nc_py_api/e463b035328b4c3c9e46e9550dbff21e5be11b8f/.github/workflows/analysis-coverage.yml#L141",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

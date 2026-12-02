@@ -51,7 +51,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `uv run pytest tests/integration/ tests/test_startup.py    -v --tb=short    --junitxml=test-results/integration-${{ matrix.vector_store }}.xml` in .",
+   "backend_start": "https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/.github/workflows/integration.yml#L145 step `Start stack and measure startup (NFR-004)`: until curl -so /dev/null http://localhost:8000/health 2>/dev/null; do"
   }
  ],
  "runner": "pytest",
@@ -61,5 +63,6 @@
   "pytest without -n https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/.github/workflows/integration.yml",
   "https://raw.githubusercontent.com/vektralabs/vektra-stack/c0b091c9816e9702c75c29966f0c77df3810bb8c/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }

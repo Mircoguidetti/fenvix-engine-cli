@@ -47,7 +47,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `PYTHONPATH=\"$(pwd)/..:${PYTHONPATH}\" pytest --config-file=pyproject.toml -rs --splits=6 --group=${{ matrix.group }} --durations-path=../.github/.test_durations ` in datachain_saas",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -62,5 +64,6 @@
   "sharding (group) https://raw.githubusercontent.com/datachain-ai/datachain/0e8f4366da2e54b9426ee714deb88459970c4103/.github/workflows/tests-studio.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

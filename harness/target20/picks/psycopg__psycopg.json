@@ -44,7 +44,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest -n 8 -q --dburi $URL --dropfirst --color=yes test/dialect/test_suite.py test/dialect/postgresql/ test/ext/asyncio` in sa_home/sa",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -63,5 +65,6 @@
   "pytest -n 8 https://raw.githubusercontent.com/psycopg/psycopg/dbceb9815f1e7ca6fe00e01276b33b69ac06dd38/.github/workflows/3rd-party-tests.yml",
   "",
   ""
- ]
+ ],
+ "library_skipped": []
 }

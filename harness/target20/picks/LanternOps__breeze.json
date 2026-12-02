@@ -47,7 +47,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter=@breeze/m365-communications-executor test:run` in .",
+   "backend_start": null
   },
   {
    "job_id": "check-migrations",
@@ -87,7 +89,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:release-lineage` in .",
+   "backend_start": null
   },
   {
    "job_id": "integration-test",
@@ -141,7 +145,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `node .github/scripts/retry-shard.mjs --runner vitest --label integration-${{ matrix.shard }} --budget-minutes 50 --stall-minutes 10 -- pnpm --filter=@breeze/api` in .",
+   "backend_start": "https://raw.githubusercontent.com/LanternOps/breeze/e167b17a5bd78bc5745b8ff3da235b791b566a84/.github/workflows/ci.yml#L4330 step `Boot API once to apply built-in extension migrations (ee)`: setsid bash -c 'echo $$ > /tmp/ee-boot.pgid; exec pnpm --filter=@breeze/api exec tsx src/index.ts' > /tmp/ee-workspace-boot.log 2>&1 &"
   }
  ],
  "runner": "vitest",

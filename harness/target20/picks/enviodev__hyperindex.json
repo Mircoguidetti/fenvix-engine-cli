@@ -48,7 +48,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm lint` in packages/envio-tests",
+   "backend_start": null
   },
   {
    "job_id": "scenarios-test",
@@ -74,7 +76,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm test:cli` in packages/e2e-tests",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -82,5 +86,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/enviodev/hyperindex/47936121dd69377eef4b7d76d60bff761a062041/packages/envio-tests/package.json#L10"
- ]
+ ],
+ "library_skipped": []
 }

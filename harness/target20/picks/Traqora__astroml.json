@@ -47,7 +47,9 @@
     },
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pytest tests/ -v --tb=short -p no:randomly --continue-on-collection-errors --cov=astroml --cov=api --cov-report=xml --junitxml=test-results/pytest-${{ matrix.py` in .",
+   "backend_start": null
   }
  ],
  "runner": "pytest",
@@ -57,5 +59,6 @@
   "pytest without -n https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/.github/workflows/ci.yml#L93",
   "https://raw.githubusercontent.com/Traqora/astroml/2f1c00bf74c3cb01d5ab16c8d4908a8e0e44c2ee/pyproject.toml",
   "config without -n"
- ]
+ ],
+ "library_skipped": []
 }
