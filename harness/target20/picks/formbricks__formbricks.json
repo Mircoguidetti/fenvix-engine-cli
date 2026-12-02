@@ -46,7 +46,9 @@
     "first_entry": {},
     "dynamic": false,
     "cmd_shard": false
-   }
+   },
+   "app_test": "test target: `pnpm --filter @formbricks/database exec vitest run src/scripts/online-upgrade.integration.test.ts src/scripts/migration-runner.integration.test.ts migration/202` in .",
+   "backend_start": null
   }
  ],
  "runner": "vitest",
@@ -54,5 +56,6 @@
  "ci_parallel": [
   "yes",
   "vitest default workers (no --runInBand) https://raw.githubusercontent.com/formbricks/formbricks/aa4a0a55b26fc7a9fcb745f4d453bca141c270b9/.github/workflows/integration-tests.yml"
- ]
+ ],
+ "library_skipped": []
 }
