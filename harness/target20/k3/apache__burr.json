@@ -1,0 +1,110 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Aapache%2Fburr+filename%3Apython-package.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 137,
+"n_paths": 137,
+"test_paths": [
+"examples/pytest/test_some_actions.py",
+"tests/integrations/test_burr_langfuse.py",
+"tests/integrations/test_burr_haystack.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+openai&per_page=100&page=2"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 13,
+"n_paths": 13,
+"test_paths": [
+"tests/integrations/test_bip0042_bedrock.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 49,
+"n_paths": 49,
+"test_paths": [
+"tests/integrations/serde/test_langchain.py",
+"tests/integration_tests/test_app.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 2,
+"n_paths": 2,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Aapache%2Fburr+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "examples/pytest/test_some_actions.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/examples/pytest/test_some_actions.py"
+},
+{
+"term": "openai",
+"path": "tests/integrations/test_burr_langfuse.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/tests/integrations/test_burr_langfuse.py"
+},
+{
+"term": "openai",
+"path": "tests/integrations/test_burr_haystack.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/tests/integrations/test_burr_haystack.py"
+},
+{
+"term": "anthropic",
+"path": "tests/integrations/test_bip0042_bedrock.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/tests/integrations/test_bip0042_bedrock.py"
+},
+{
+"term": "langchain",
+"path": "tests/integrations/serde/test_langchain.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/tests/integrations/serde/test_langchain.py"
+},
+{
+"term": "langchain",
+"path": "tests/integration_tests/test_app.py",
+"url": "https://raw.githubusercontent.com/apache/burr/6cfac8715ddeb0da27ff2e81bb35d629e5edfda0/tests/integration_tests/test_app.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T19:15:32Z"
+}

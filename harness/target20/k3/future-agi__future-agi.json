@@ -1,0 +1,1778 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+filename%3Abackend-ci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 897,
+"n_paths": 897,
+"test_paths": [
+"e2e/harness/decision-mock.spec.ts",
+"e2e/flows/gateway/provider-format.spec.ts",
+"e2e/flows/gateway/provider-path-prefix.spec.ts",
+"e2e/flows/evals/decision-model-connections.spec.ts",
+"e2e/flows/evals/eval-task.spec.ts",
+"e2e/flows/gateway/org-fail-open.spec.ts",
+"futureagi/tracer/tests/adapters/conftest.py",
+"frontend/src/sections/develop-detail/RunPrompt/__tests__/needsOpenAiKey.test.js",
+"frontend/src/components/traceDetail/__tests__/promptFromSpan.test.js",
+"frontend/src/sections/gateway/providers/hooks/useGatewayConfig.test.jsx",
+"futureagi/model_hub/tests/test_response_format_string_or_object.py",
+"futureagi/integrations/tests/test_langfuse_transformer.py",
+"futureagi/evaluations/engine/tests/test_jev_dispatch.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_error_handler.py",
+"futureagi/tracer/tests/test_voice_graph_call_count.py",
+"futureagi/tracer/tests/test_e2e_eval_lifecycle.py",
+"futureagi/simulate/tests/test_models.py",
+"frontend/src/sections/agent-playground/connected/detail/__tests__/definitionRows.test.js",
+"frontend/src/sections/gateway/logs/RequestDetailDrawer.test.jsx",
+"futureagi/model_hub/tests/test_run_prompt_api.py",
+"futureagi/model_hub/tests/test_jev_templates.py",
+"futureagi/tracer/tests/test_process_mapping.py",
+"futureagi/simulate/tests/test_harness_agent_changes.py",
+"futureagi/simulate/tests/test_harness_workers.py",
+"futureagi/ee/licensing/tests/test_activation_client.py",
+"frontend/src/components/ComplexFilter/__tests__/common.test.js",
+"futureagi/tracer/tests/test_pull_observability_bland_twilio.py",
+"frontend/src/sections/projects/LLMTracing/InstantEval/__tests__/useJevAvailability.test.js",
+"futureagi/simulate/tests/test_simulation_read_surfaces.py",
+"futureagi/agent_playground/tests/views/test_node_views.py",
+"frontend/src/sections/skills/contexts/j3-context-controls.test.jsx",
+"futureagi/agent_playground/tests/serializers/test_node_serializers.py",
+"futureagi/tracer/tests/test_derived_metric_lifecycle_safety.py",
+"futureagi/tracer/tests/test_openrouter_broadcast_list_rollups_ch25.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_live_all_providers.py",
+"frontend/src/api/simulate-environments/__tests__/runDetail.test.jsx",
+"futureagi/tracer/tests/fixtures/voice_baseline/README.md",
+"e2e/harness/typesafe-live.spec.ts",
+"e2e/flows/gateway/key-guardrail-policy.spec.ts",
+"futureagi/agentcc/tests/test_models.py",
+"futureagi/model_hub/tests/test_llm_providers.py",
+"futureagi/tracer/tests/test_user_code_example.py",
+"futureagi/agentcc/tests/test_azure_model_discovery.py",
+"futureagi/model_hub/tests/test_embeddings_contracts.py",
+"futureagi/agentcc/tests/test_provider_discovery_urls.py",
+"futureagi/agentcc/tests/test_provider_model_discovery.py",
+"futureagi/agentic_eval/core/llm/tests/test_provider_keys.py",
+"deploy/tests/test_standalone_first_run.py",
+"futureagi/ee/evals/llm/agent_evaluator/tests/test_managed_transport.py",
+"futureagi/simulate/tests/test_agent_reading.py",
+"frontend/src/sections/gateway/providers/AddProviderDialog.format.test.jsx",
+"deploy/tests/test_production_setup.py",
+"futureagi/integrations/tests/conftest.py",
+"frontend/src/components/filter-panel/__tests__/QueryInput.operator-label.test.jsx",
+"frontend/src/pages/dashboard/harness/requestMapper.test.js",
+"futureagi/tracer/tests/adapters/test_openinference_adapter.py",
+"futureagi/simulate/tests/test_harness_agent_creation.py",
+"futureagi/tfc/utils/tests/test_serializer_fields.py",
+"frontend/src/sections/gateway/logs/SessionExplorer.test.jsx",
+"futureagi/simulate/views/run_test.py",
+"futureagi/simulate/tests/test_provider_sync.py",
+"futureagi/tracer/tests/test_ch25_typed_json_roundtrip.py",
+"futureagi/tracer/tests/test_trajectory_hydration.py",
+"futureagi/ee/tests/test_deterministic_evaluator.py",
+"futureagi/tracer/tests/test_users_matching_walk.py",
+"futureagi/simulate/tests/test_chat_simulation.py",
+"frontend/src/sections/common/EvalPicker/serializeEvalConfig.test.js",
+"futureagi/model_hub/tests/skills_hub/test_v11_assist.py",
+"futureagi/simulate/tests/test_reading_charge_ledger.py",
+"futureagi/simulate/tests/test_hosted_harness_gateway.py",
+"futureagi/tracer/sql_workbench/tests/test_analytics_clickhouse.py",
+"futureagi/ee/agenthub/insights/tests/test_evidence.py",
+"frontend/src/sections/skills/contexts/ContextTestsPanel.unified.test.jsx",
+"frontend/src/sections/common/EvalsTasks/__tests__/TaskLogsView.test.jsx",
+"frontend/src/api/simulate-environments/__tests__/preflightPayload.test.js",
+"futureagi/tracer/tests/test_users_matching_walk_native_real_schema_ch25.py",
+"futureagi/agentcc/tests/test_contract_serializers.py",
+"frontend/src/sections/gateway/utils/orgConfig.test.js",
+"futureagi/agentic_eval/core/llm/tests/test_llm_gateway.py",
+"futureagi/ee/falcon_ai/tests/test_agent.py",
+"frontend/src/sections/gateway/keys/hooks/useApiKeys.test.js",
+"futureagi/agentcc/tests/test_gateway_provider_org_isolation.py",
+"frontend/src/sections/evals/utils/__tests__/decisionModels.test.js",
+"futureagi/tracer/tests/test_e2e_collector_to_django.py",
+"frontend/src/pages/dashboard/settings/__tests__/AIProviders.test.tsx",
+"futureagi/ee/jev/tests/test_errors.py",
+"frontend/src/sections/simulate/environments/__tests__/constants.test.js",
+"futureagi/tracer/tests/test_voice_call_content_json.py",
+"futureagi/simulate/tests/test_required_variable_names.py",
+"e2e/scripts/typesafe-live.test.mjs",
+"futureagi/tracer/tests/test_eval_mapping_path_resolution.py",
+"futureagi/tests/test_custom_prompt_truncation.py",
+"futureagi/simulate/tests/test_activities.py",
+"futureagi/simulate/tests/test_run_usage.py",
+"futureagi/tracer/tests/test_custom_model_cost_calculation.py",
+"futureagi/simulate/tests/test_agent_fix_api.py",
+"futureagi/simulate/tests/test_upload_fingerprint.py",
+"futureagi/agentcc/tests/test_guardrail_builtin_config_r3.py",
+"futureagi/model_hub/tests/test_eval_configuration_boundaries.py",
+"futureagi/model_hub/tests/skills_hub/r3_l04/test_context_plan.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=4",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=5",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=6",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=7",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=8",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+openai&per_page=100&page=9"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 344,
+"n_paths": 344,
+"test_paths": [
+"e2e/flows/gateway/provider-format.spec.ts",
+"e2e/flows/agents/connect-folder-preflight.spec.ts",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/README.md",
+"futureagi/ee/experiments/src/playground/test_rag.py",
+"futureagi/model_hub/tests/test_azure_endpoint_utils.py",
+"futureagi/agentcc/tests/test_provider_discovery_urls.py",
+"futureagi/agentic_eval/core/llm/tests/test_provider_keys.py",
+"futureagi/agentic_eval/core/llm/tests/test_bedrock_region.py",
+"futureagi/tracer/tests/test_semantic_conventions.py",
+"futureagi/agentcc/tests/test_gateway_provider_org_isolation.py",
+"futureagi/ee/falcon_ai/tests/test_llm_client_response_format.py",
+"futureagi/ee/evals/llm/agent_evaluator/tests/test_managed_transport.py",
+"futureagi/ee/experiments/src/playground/test_conversation.py",
+"frontend/src/sections/gateway/providers/AddProviderDialog.format.test.jsx",
+"deploy/tests/test_production_setup.py",
+"frontend/src/sections/develop-detail/RunPrompt/__tests__/needsOpenAiKey.test.js",
+"deploy/tests/test_standalone_first_run.py",
+"frontend/src/components/ComplexFilter/__tests__/common.test.js",
+"futureagi/ee/tests/test_localizer_claude_harness.py",
+"frontend/src/sections/agent-playground/connected/detail/__tests__/AgentReadingState.test.jsx",
+"futureagi/integrations/tests/test_langfuse_transformer.py",
+"frontend/src/sections/projects/LLMTracing/__tests__/applyQuickFilters.test.js",
+"futureagi/tracer/tests/test_trajectory_hydration.py",
+"frontend/src/sections/gateway/providers/hooks/useGatewayConfig.test.jsx",
+"futureagi/tracer/tests/test_ch25_typed_json_roundtrip.py",
+"futureagi/ee/agenthub/insights/tests/test_evidence.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_error_handler.py",
+"futureagi/simulate/tests/test_hosted_harness_gateway.py",
+"futureagi/tracer/sql_workbench/tests/test_analytics_clickhouse.py",
+"frontend/src/sections/agent-playground/connected/detail/__tests__/definitionRows.test.js",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_live_all_providers.py",
+"frontend/src/sections/simulate/environments/buildDrawer/__tests__/BuildEnvironmentDrawer.test.jsx",
+"futureagi/ee/tests/agentic_eval/test_scripts/utils.py",
+"futureagi/model_hub/tests/test_bedrock_custom_model.py",
+"futureagi/simulate/tests/test_agent_fix_model_budget.py",
+"futureagi/ee/tests/agentic_eval/tests/test_llm_fallback.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/conftest.py",
+"futureagi/agentic_eval/core/tests/test_audio_content_handling.py",
+"agentcc-gateway/scripts/e2e_real_test.py",
+"futureagi/ee/tests/agentic_eval/tests/test_model_configs.py",
+"futureagi/simulate/tests/test_harness_code_agents.py",
+"frontend/src/sections/gateway/providers/modelCompatibility.test.js",
+"futureagi/simulate/tests/test_harness_credential_probes.py",
+"futureagi/simulate/tests/test_agent_setup_service.py",
+"futureagi/agentcc/tests/test_shadow_experiments_api.py",
+"futureagi/model_hub/tests/test_vertex_sdk_gating.py",
+"futureagi/tracer/tests/adapters/test_base_utilities.py",
+"futureagi/tracer/tests/adapters/test_openllmetry_adapter.py",
+"futureagi/agentcc/tests/test_provider_credential_api.py",
+"futureagi/simulate/tests/test_harness_provider.py",
+"futureagi/simulate/tests/test_agent_compatibility.py",
+"futureagi/tracer/tests/test_insights_billing.py",
+"futureagi/simulate/tests/test_chat_provider_switching.py",
+"futureagi/agentcc/tests/test_gateway_admin_contracts.py",
+"frontend/src/sections/gateway/logs/RequestTable.test.jsx",
+"frontend/src/sections/skills/tests/TestInventoryReview.jsx",
+"futureagi/simulate/tests/test_agent_fix_services.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_run_prompt.py",
+"frontend/src/sections/gateway/providers/AddProviderDialog.test.jsx",
+"frontend/src/pages/dashboard/settings/__tests__/AIProviders.test.tsx",
+"futureagi/tracer/tests/test_instant_eval_insights_licensing.py",
+"frontend/src/api/contracts/__tests__/openapi-contract.test.js",
+"futureagi/agent_playground/tests/services/test_trace_to_graph.py",
+"futureagi/ee/falcon_ai/tests/integration/test_falcon_workflows.py",
+"futureagi/agentic_eval/core_evals/run_prompt/tests/test_model_pricing.py",
+"frontend/src/sections/agent-playground/connect/__tests__/ConnectAgentPage.test.jsx",
+"frontend/src/sections/agent-playground/AgentBuilder/NodeDrawer/forms/__tests__/usePromptNodeForm.test.js",
+"futureagi/agentic_eval/core_evals/run_prompt/runprompt_handlers/tests/test_handlers.py",
+"frontend/src/sections/simulate/environments/workspace/improvements/__tests__/FixFinishedView.test.jsx",
+"e2e/scripts/e2e-coverage.test.mjs",
+"futureagi/tracer/tests/test_feed_investigation_reel.py",
+".github/scripts/test_check_committed_files.py",
+"futureagi/tracer/tests/fixtures/openrouter_broadcast_r2_spans.json",
+"futureagi/tracer/tests/fixtures/trajectory_contract/payloads.jsonl",
+"futureagi/ee/falcon_ai/tests/test_llm_client.py",
+"futureagi/agentcc/tests/test_api.py",
+"frontend/src/sections/gateway/settings/OrgConfigSection.test.jsx",
+"futureagi/tracer/tests/test_monitor_metrics_execution_smoke.py",
+"futureagi/agentcc/tests/test_services.py",
+"futureagi/tracer/tests/adapters/test_langfuse_adapter.py",
+"futureagi/tracer/tests/integration/_seed.py",
+"futureagi/simulate/tests/test_harness_agent_versions.py",
+"futureagi/model_hub/tests/test_custom_models_api.py",
+"frontend/src/sections/simulate/environments/workspace/improvements/__tests__/fixRunView.test.js",
+"futureagi/ee/agenthub/trace_scanner/tests/test_evidence_gate.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+anthropic&per_page=100&page=1",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+anthropic&per_page=100&page=2",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+anthropic&per_page=100&page=3",
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+anthropic&per_page=100&page=4"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 53,
+"n_paths": 53,
+"test_paths": [
+"futureagi/tfc/tests/test_startup_import_graph.py",
+"deploy/tests/test_image_standards.py",
+"futureagi/ee/falcon_ai/tests/test_multiturn.py",
+"futureagi/simulate/tests/test_harness_readiness.py",
+"futureagi/simulate/tests/test_harness_workers.py",
+"futureagi/ee/agenthub/insights/tests/test_evidence.py",
+"futureagi/tracer/tests/test_ch25_typed_json_roundtrip.py",
+"frontend/src/components/traceDetail/__tests__/promptFromSpan.test.js",
+"frontend/src/sections/agent-playground/connected/detail/__tests__/definitionRows.test.js"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Afuture-agi%2Ffuture-agi+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "e2e/harness/decision-mock.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/harness/decision-mock.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/provider-format.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/provider-format.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/provider-path-prefix.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/provider-path-prefix.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/evals/decision-model-connections.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/evals/decision-model-connections.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/evals/eval-task.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/evals/eval-task.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/org-fail-open.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/org-fail-open.spec.ts"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/conftest.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/conftest.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/develop-detail/RunPrompt/__tests__/needsOpenAiKey.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/develop-detail/RunPrompt/__tests__/needsOpenAiKey.test.js"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/traceDetail/__tests__/promptFromSpan.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/traceDetail/__tests__/promptFromSpan.test.js"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/hooks/useGatewayConfig.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/hooks/useGatewayConfig.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_response_format_string_or_object.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_response_format_string_or_object.py"
+},
+{
+"term": "openai",
+"path": "futureagi/integrations/tests/test_langfuse_transformer.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/integrations/tests/test_langfuse_transformer.py"
+},
+{
+"term": "openai",
+"path": "futureagi/evaluations/engine/tests/test_jev_dispatch.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/evaluations/engine/tests/test_jev_dispatch.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_error_handler.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_error_handler.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_voice_graph_call_count.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_voice_graph_call_count.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_e2e_eval_lifecycle.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_e2e_eval_lifecycle.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_models.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_models.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/agent-playground/connected/detail/__tests__/definitionRows.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/agent-playground/connected/detail/__tests__/definitionRows.test.js"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/logs/RequestDetailDrawer.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/logs/RequestDetailDrawer.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_run_prompt_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_run_prompt_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_jev_templates.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_jev_templates.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_process_mapping.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_process_mapping.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_changes.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_changes.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_workers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_workers.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/licensing/tests/test_activation_client.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/licensing/tests/test_activation_client.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/ComplexFilter/__tests__/common.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/ComplexFilter/__tests__/common.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_pull_observability_bland_twilio.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_pull_observability_bland_twilio.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/projects/LLMTracing/InstantEval/__tests__/useJevAvailability.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/projects/LLMTracing/InstantEval/__tests__/useJevAvailability.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_simulation_read_surfaces.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_simulation_read_surfaces.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agent_playground/tests/views/test_node_views.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agent_playground/tests/views/test_node_views.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/skills/contexts/j3-context-controls.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/skills/contexts/j3-context-controls.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agent_playground/tests/serializers/test_node_serializers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agent_playground/tests/serializers/test_node_serializers.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_derived_metric_lifecycle_safety.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_derived_metric_lifecycle_safety.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_openrouter_broadcast_list_rollups_ch25.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_openrouter_broadcast_list_rollups_ch25.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_live_all_providers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_live_all_providers.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/api/simulate-environments/__tests__/runDetail.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/api/simulate-environments/__tests__/runDetail.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/voice_baseline/README.md",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/voice_baseline/README.md"
+},
+{
+"term": "openai",
+"path": "e2e/harness/typesafe-live.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/harness/typesafe-live.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/key-guardrail-policy.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/key-guardrail-policy.spec.ts"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_models.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_models.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_llm_providers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_llm_providers.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_user_code_example.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_user_code_example.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_azure_model_discovery.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_azure_model_discovery.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_embeddings_contracts.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_embeddings_contracts.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_provider_discovery_urls.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_provider_discovery_urls.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_provider_model_discovery.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_provider_model_discovery.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/llm/tests/test_provider_keys.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/llm/tests/test_provider_keys.py"
+},
+{
+"term": "openai",
+"path": "deploy/tests/test_standalone_first_run.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/deploy/tests/test_standalone_first_run.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/evals/llm/agent_evaluator/tests/test_managed_transport.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/evals/llm/agent_evaluator/tests/test_managed_transport.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_reading.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_reading.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/AddProviderDialog.format.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/AddProviderDialog.format.test.jsx"
+},
+{
+"term": "openai",
+"path": "deploy/tests/test_production_setup.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/deploy/tests/test_production_setup.py"
+},
+{
+"term": "openai",
+"path": "futureagi/integrations/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/integrations/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/filter-panel/__tests__/QueryInput.operator-label.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/filter-panel/__tests__/QueryInput.operator-label.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/pages/dashboard/harness/requestMapper.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/pages/dashboard/harness/requestMapper.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_openinference_adapter.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_openinference_adapter.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_creation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_creation.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tfc/utils/tests/test_serializer_fields.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tfc/utils/tests/test_serializer_fields.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/logs/SessionExplorer.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/logs/SessionExplorer.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/views/run_test.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/views/run_test.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_provider_sync.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_provider_sync.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_ch25_typed_json_roundtrip.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_ch25_typed_json_roundtrip.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_trajectory_hydration.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_trajectory_hydration.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/tests/test_deterministic_evaluator.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/tests/test_deterministic_evaluator.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_users_matching_walk.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_users_matching_walk.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_chat_simulation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_chat_simulation.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/common/EvalPicker/serializeEvalConfig.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/common/EvalPicker/serializeEvalConfig.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/skills_hub/test_v11_assist.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/skills_hub/test_v11_assist.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_reading_charge_ledger.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_reading_charge_ledger.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_hosted_harness_gateway.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_hosted_harness_gateway.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/sql_workbench/tests/test_analytics_clickhouse.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/sql_workbench/tests/test_analytics_clickhouse.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/agenthub/insights/tests/test_evidence.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/agenthub/insights/tests/test_evidence.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/skills/contexts/ContextTestsPanel.unified.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/skills/contexts/ContextTestsPanel.unified.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/common/EvalsTasks/__tests__/TaskLogsView.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/common/EvalsTasks/__tests__/TaskLogsView.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/api/simulate-environments/__tests__/preflightPayload.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/api/simulate-environments/__tests__/preflightPayload.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_users_matching_walk_native_real_schema_ch25.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_users_matching_walk_native_real_schema_ch25.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_contract_serializers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_contract_serializers.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/utils/orgConfig.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/utils/orgConfig.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/llm/tests/test_llm_gateway.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/llm/tests/test_llm_gateway.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/falcon_ai/tests/test_agent.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/falcon_ai/tests/test_agent.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/keys/hooks/useApiKeys.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/keys/hooks/useApiKeys.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_gateway_provider_org_isolation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_gateway_provider_org_isolation.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/utils/__tests__/decisionModels.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/utils/__tests__/decisionModels.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_e2e_collector_to_django.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_e2e_collector_to_django.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/pages/dashboard/settings/__tests__/AIProviders.test.tsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/pages/dashboard/settings/__tests__/AIProviders.test.tsx"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/jev/tests/test_errors.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/jev/tests/test_errors.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/__tests__/constants.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/__tests__/constants.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_voice_call_content_json.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_voice_call_content_json.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_required_variable_names.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_required_variable_names.py"
+},
+{
+"term": "openai",
+"path": "e2e/scripts/typesafe-live.test.mjs",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/scripts/typesafe-live.test.mjs"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_eval_mapping_path_resolution.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_eval_mapping_path_resolution.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tests/test_custom_prompt_truncation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tests/test_custom_prompt_truncation.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_activities.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_activities.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_run_usage.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_run_usage.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_custom_model_cost_calculation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_custom_model_cost_calculation.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_fix_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_fix_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_upload_fingerprint.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_upload_fingerprint.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_guardrail_builtin_config_r3.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_guardrail_builtin_config_r3.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_eval_configuration_boundaries.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_eval_configuration_boundaries.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/skills_hub/r3_l04/test_context_plan.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/skills_hub/r3_l04/test_context_plan.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tfc/tests/test_model_hub_api_contract_debt.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tfc/tests/test_model_hub_api_contract_debt.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_pair_validation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_pair_validation.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/custom-model-options/__tests__/toolHoverState.utils.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/custom-model-options/__tests__/toolHoverState.utils.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_session_comparison_chat_sim_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_session_comparison_chat_sim_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_cpe_semantic_validation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_cpe_semantic_validation.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/common/EvalPicker/EvalPickerConfigFull.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/common/EvalPicker/EvalPickerConfigFull.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/EvalDetailPage.jev.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/EvalDetailPage.jev.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/buildDrawer/__tests__/drawerParity.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/buildDrawer/__tests__/drawerParity.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/fixtures/gateway_org_config.full.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/fixtures/gateway_org_config.full.json"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/openrouter_broadcast_r2_spans.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/openrouter_broadcast_r2_spans.json"
+},
+{
+"term": "openai",
+"path": "e2e/harness/managed-mock.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/harness/managed-mock.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/scripts/mock-llm.test.mjs",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/scripts/mock-llm.test.mjs"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/decisions/tests/test_decisions.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/decisions/tests/test_decisions.py"
+},
+{
+"term": "openai",
+"path": "futureagi/integrations/tests/test_fi_sdk_e2e.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/integrations/tests/test_fi_sdk_e2e.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/README.md",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/README.md"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_compatibility.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_compatibility.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_azure_endpoint_utils.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_azure_endpoint_utils.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/skills_hub/test_v11_models.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/skills_hub/test_v11_models.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_openllmetry_adapter.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_openllmetry_adapter.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/falcon_ai/tests/test_llm_client_response_format.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/falcon_ai/tests/test_llm_client_response_format.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_otel_genai_adapter.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_otel_genai_adapter.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/traceDetail/__tests__/SmartPreview.output.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/traceDetail/__tests__/SmartPreview.output.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tfc/temporal/experiments/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tfc/temporal/experiments/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/ModelSelector.decisions.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/ModelSelector.decisions.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_credential_probes.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_credential_probes.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/skills/tests/TestInventoryReview.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/skills/tests/TestInventoryReview.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_futureagi_chat_service.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_futureagi_chat_service.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_external_eval_leak.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_external_eval_leak.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_replay_session_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_replay_session_api.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/agent-playground/utils/__tests__/fixtures.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/agent-playground/utils/__tests__/fixtures.js"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_custom_prompt_feedback.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_custom_prompt_feedback.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_replay_session_utils.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_replay_session_utils.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_source_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_source_api.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/DatasetTestMode.code.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/DatasetTestMode.code.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agent_playground/tests/services/test_node_crud.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agent_playground/tests/services/test_node_crud.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/services/clickhouse/tests/test_span_attribute_lookups.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/services/clickhouse/tests/test_span_attribute_lookups.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_llm_payloads_media_detection.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_llm_payloads_media_detection.py"
+},
+{
+"term": "openai",
+"path": "e2e/fixtures/skills-r3/support-application/tests/test_application.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/fixtures/skills-r3/support-application/tests/test_application.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/common/EvalPicker/EvalPickerCreateNew.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/common/EvalPicker/EvalPickerCreateNew.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/falcon_ai/tests/integration/test_falcon_workflows.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/falcon_ai/tests/integration/test_falcon_workflows.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/runprompt_handlers/tests/test_handlers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/runprompt_handlers/tests/test_handlers.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/workspace/runs/detail/__tests__/CallDrawer.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/workspace/runs/detail/__tests__/CallDrawer.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/workspace/improvements/__tests__/FixFinishedView.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/workspace/improvements/__tests__/FixFinishedView.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/voice_baseline/vapi_call.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/voice_baseline/vapi_call.json"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/voice_baseline/vapi_top_span.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/voice_baseline/vapi_top_span.json"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/request-log-tags.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/request-log-tags.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/evals/choice-catalog.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/evals/choice-catalog.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/scripts/test_managed_mock_background.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/scripts/test_managed_mock_background.py"
+},
+{
+"term": "openai",
+"path": "futureagi/integrations/tests/test_datadog_export.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/integrations/tests/test_datadog_export.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_semantic_conventions.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_semantic_conventions.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_base_utilities.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_base_utilities.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_receiver.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_receiver.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_gateway_admin_contracts.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_gateway_admin_contracts.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_prompt_preview_configuration.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_prompt_preview_configuration.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_prompt_configuration_boundaries.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_prompt_configuration_boundaries.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_vertex_sdk_gating.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_vertex_sdk_gating.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/agent-playground/utils/__tests__/promptVersionUtils.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/agent-playground/utils/__tests__/promptVersionUtils.test.js"
+},
+{
+"term": "openai",
+"path": "e2e/scripts/e2e-coverage.test.mjs",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/scripts/e2e-coverage.test.mjs"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_runs.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_runs.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_e2e_adapters.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_e2e_adapters.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_nudges.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_nudges.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/utils/Mixpanel/__tests__/posthog-events.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/utils/Mixpanel/__tests__/posthog-events.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/integration/test_voice_filter_expression_semantics.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/integration/test_voice_filter_expression_semantics.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_llm_generation_e2e.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_llm_generation_e2e.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/tests/agentic_eval/tests/test_model_configs.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/tests/agentic_eval/tests/test_model_configs.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_annotation_render_e2e.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_annotation_render_e2e.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/ModelSelector.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/ModelSelector.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/integration/_filter_matrix.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/integration/_filter_matrix.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_ai_filter_dataset.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_ai_filter_dataset.py"
+},
+{
+"term": "openai",
+"path": "deploy/tests/update_e2e/test_real_automatic_harness.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/deploy/tests/update_e2e/test_real_automatic_harness.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_provider.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_provider.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/AddProviderDialog.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/AddProviderDialog.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_readiness.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_readiness.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/projects/LLMTracing/GraphSection/__tests__/AgentGraph.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/projects/LLMTracing/GraphSection/__tests__/AgentGraph.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_fix_services.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_fix_services.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/settings/guardrailChecksR3.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/settings/guardrailChecksR3.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_trace_investigation_control.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_trace_investigation_control.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_versioning_rebuild.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_versioning_rebuild.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/fallbacks/FallbacksSection.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/fallbacks/FallbacksSection.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/agent-playground/connect/__tests__/ConnectAgentPage.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/agent-playground/connect/__tests__/ConnectAgentPage.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/runprompt_handlers/tests/test_stream_empty_choices.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/runprompt_handlers/tests/test_stream_empty_choices.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/workspace/improvements/__tests__/LaunchFixDialog.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/workspace/improvements/__tests__/LaunchFixDialog.test.jsx"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/unpriced-request-cost.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/unpriced-request-cost.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/provider-model-selection.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/provider-model-selection.spec.ts"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_cluster_rca_spans.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_cluster_rca_spans.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_trace_rollup_fallback.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_trace_rollup_fallback.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/tests/agentic_eval/test_scripts/utils.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/tests/agentic_eval/test_scripts/utils.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_fix_model_budget.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_fix_model_budget.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/tests/agentic_eval/tests/test_llm_fallback.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/tests/agentic_eval/tests/test_llm_fallback.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/llm/tests/test_llm_empty_choices.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/llm/tests/test_llm_empty_choices.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/tests/test_audio_content_handling.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/tests/test_audio_content_handling.py"
+},
+{
+"term": "openai",
+"path": "agentcc-gateway/scripts/e2e_real_test.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/agentcc-gateway/scripts/e2e_real_test.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_tools_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_tools_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_scenario_completeness.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_scenario_completeness.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_custom_prompt_row_context.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_custom_prompt_row_context.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/conftest.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/conftest.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/common/EvalPicker/EvalPickerConfig.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/common/EvalPicker/EvalPickerConfig.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_dataset.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_dataset.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_contracts.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_contracts.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/logs/RequestTable.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/logs/RequestTable.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_setup_service.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_setup_service.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_ch25_trace_detail_v2.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_ch25_trace_detail_v2.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_chat_simulation_functional.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_chat_simulation_functional.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/EvalCreatePage.jev.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/EvalCreatePage.jev.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/buildDrawer/__tests__/fixtures/buildTabRequests.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/buildDrawer/__tests__/fixtures/buildTabRequests.json"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/traceDetail/__tests__/message-text.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/traceDetail/__tests__/message-text.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/voice_baseline/vapi_detail.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/voice_baseline/vapi_detail.json"
+},
+{
+"term": "openai",
+"path": "e2e/flows/gateway/request-log-columns.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/request-log-columns.spec.ts"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/decisions/tests/test_playground.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/decisions/tests/test_playground.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_registry.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_registry.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/pages/dashboard/harness/dotenv.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/pages/dashboard/harness/dotenv.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_trace_rollup_fallback.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_trace_rollup_fallback.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_trace_investigation_contract.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_trace_investigation_contract.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/falcon_ai/tests/integration/test_non_streaming.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/falcon_ai/tests/integration/test_non_streaming.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_gateway_provider_circuit_status.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_gateway_provider_circuit_status.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/custom-model-dropdown/KeysHelper.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/custom-model-dropdown/KeysHelper.test.js"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/modelCompatibility.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/modelCompatibility.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_old_runs.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_old_runs.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/api/contracts/__tests__/run-prompt-contract.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/api/contracts/__tests__/run-prompt-contract.test.js"
+},
+{
+"term": "openai",
+"path": "e2e/stack/backend/test_skills_transport.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/stack/backend/test_skills_transport.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_image_generation.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_image_generation.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/EvalResultDisplay.jev.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/EvalResultDisplay.jev.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_provider_credential_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_provider_credential_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_model_reply_escapes.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_model_reply_escapes.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_serving/tests/test_offline_construction.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_serving/tests/test_offline_construction.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_normalize_span_attributes.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_normalize_span_attributes.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/skills/tests/tests.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/skills/tests/tests.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_model_pricing.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_model_pricing.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_serving_optional.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_serving_optional.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_optimisation_runner.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_optimisation_runner.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_observation_span.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_observation_span.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_conversation_evidence.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_conversation_evidence.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/workbench/createPrompt/Playground/ModelContainer.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/workbench/createPrompt/Playground/ModelContainer.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_eval_output.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_eval_output.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_run_prompt.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_run_prompt.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agent_playground/tests/services/test_trace_to_graph.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agent_playground/tests/services/test_trace_to_graph.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_eval_config_evaluator_key_repair.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_eval_config_evaluator_key_repair.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_exact_graph_anchor_partition.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_exact_graph_anchor_partition.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_annotation_queues_ch_sources.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_annotation_queues_ch_sources.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_readiness_fix_save.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_readiness_fix_save.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_users_matching_walk_liveness.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_users_matching_walk_liveness.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/TestPlayground.code.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/TestPlayground.code.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/evals/llm/agent_evaluator/tests/test_grading_errors.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/evals/llm/agent_evaluator/tests/test_grading_errors.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_cpe_spaced_field_binding.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_cpe_spaced_field_binding.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_derived_metric_mixed_live_liveness_clickhouse.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_derived_metric_mixed_live_liveness_clickhouse.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_ch25_annotation_collector_source_resolution.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_ch25_annotation_collector_source_resolution.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/fixtures/voice_baseline/vapi_list_row.json",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/fixtures/voice_baseline/vapi_list_row.json"
+},
+{
+"term": "openai",
+"path": "e2e/flows/observe/openrouter-usage.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/observe/openrouter-usage.spec.ts"
+},
+{
+"term": "openai",
+"path": "e2e/flows/evals/recalculate-task-result.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/evals/recalculate-task-result.spec.ts"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/tests/agentic_eval/test_scripts/utils.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/tests/agentic_eval/test_scripts/utils.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_gateway_decision_providers.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_gateway_decision_providers.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_test_evaluation_llm_config.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_test_evaluation_llm_config.py"
+},
+{
+"term": "openai",
+"path": "e2e/scripts/typesafe-live-guard.test.mjs",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/scripts/typesafe-live-guard.test.mjs"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/modelCompatibility.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/modelCompatibility.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_tts_script_boundary.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_tts_script_boundary.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/providers/ProviderConfigView.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/providers/ProviderConfigView.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/components/custom-model-dropdown/ShowModelDropdown.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/components/custom-model-dropdown/ShowModelDropdown.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_services.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_services.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tfc/tests/sentry_chat_fixture.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tfc/tests/sentry_chat_fixture.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/experiments/src/agent/test_metadata_generator_openrouter_key.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/experiments/src/agent/test_metadata_generator_openrouter_key.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/system_evals/tests/test_citation_quality_eval.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/system_evals/tests/test_citation_quality_eval.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_cpe_clamp.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_cpe_clamp.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/EvalResultDisplay.jev.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/EvalResultDisplay.jev.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_grpc_otlp.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_grpc_otlp.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_serving/tests/test_request_params.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_serving/tests/test_request_params.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/gateway/settings/OrgConfigSection.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/gateway/settings/OrgConfigSection.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_agent_values.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_agent_values.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/integration/_seed.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/integration/_seed.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_custom_models_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_custom_models_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_monitor_metrics_execution_smoke.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_monitor_metrics_execution_smoke.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/hooks/__tests__/prepareSourceForBuild.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/hooks/__tests__/prepareSourceForBuild.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/falcon_ai/tests/test_llm_client_streaming.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/falcon_ai/tests/test_llm_client_streaming.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_normalize_span_attributes.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_normalize_span_attributes.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_log_ingestion_org_per_entry.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_log_ingestion_org_per_entry.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/evals/components/__tests__/compositeRuntimeConfig.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/evals/components/__tests__/compositeRuntimeConfig.test.js"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_usage.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_usage.py"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/adapters/test_langfuse_adapter.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/adapters/test_langfuse_adapter.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/test_model_pricing.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/test_model_pricing.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_serving_optional.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_serving_optional.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentcc/tests/test_guardrail_endpoints_api.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentcc/tests/test_guardrail_endpoints_api.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_agent_versions.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_agent_versions.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_eval_output.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_eval_output.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/skills_hub/test_v11_jobs.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/skills_hub/test_v11_jobs.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/agenthub/insights/tests/test_insights_model_routing.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/agenthub/insights/tests/test_insights_model_routing.py"
+},
+{
+"term": "openai",
+"path": "futureagi/model_hub/tests/test_dataset_dynamic_columns.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_dataset_dynamic_columns.py"
+},
+{
+"term": "openai",
+"path": "futureagi/ee/agenthub/insights/tests/contract_broker_server.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/agenthub/insights/tests/contract_broker_server.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_alk_simulate_ingestion.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_alk_simulate_ingestion.py"
+},
+{
+"term": "openai",
+"path": "futureagi/simulate/tests/test_harness_readiness_fix_save.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/simulate/tests/test_harness_readiness_fix_save.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/agent-playground/AgentBuilder/NodeDrawer/forms/__tests__/usePromptNodeQueries.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/agent-playground/AgentBuilder/NodeDrawer/forms/__tests__/usePromptNodeQueries.test.jsx"
+},
+{
+"term": "openai",
+"path": "futureagi/tracer/tests/test_users_matching_walk_witness_choice_real_schema_ch25.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/tracer/tests/test_users_matching_walk_witness_choice_real_schema_ch25.py"
+},
+{
+"term": "openai",
+"path": "futureagi/agentic_eval/core/utils/tests/test_cpe_spaced_field_binding.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core/utils/tests/test_cpe_spaced_field_binding.py"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/__tests__/PanelHostedPlatform.test.jsx",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/__tests__/PanelHostedPlatform.test.jsx"
+},
+{
+"term": "openai",
+"path": "frontend/src/sections/simulate/environments/workspace/improvements/__tests__/fixRunView.test.js",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/frontend/src/sections/simulate/environments/workspace/improvements/__tests__/fixRunView.test.js"
+},
+{
+"term": "anthropic",
+"path": "e2e/flows/gateway/provider-format.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/gateway/provider-format.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "e2e/flows/agents/connect-folder-preflight.spec.ts",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/e2e/flows/agents/connect-folder-preflight.spec.ts"
+},
+{
+"term": "anthropic",
+"path": "futureagi/agentic_eval/core_evals/run_prompt/tests/README.md",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/agentic_eval/core_evals/run_prompt/tests/README.md"
+},
+{
+"term": "anthropic",
+"path": "futureagi/ee/experiments/src/playground/test_rag.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/ee/experiments/src/playground/test_rag.py"
+},
+{
+"term": "anthropic",
+"path": "futureagi/model_hub/tests/test_azure_endpoint_utils.py",
+"url": "https://raw.githubusercontent.com/future-agi/future-agi/6d454f0eae0e5a515fe8e5dc0ce4a6b37cb901bf/futureagi/model_hub/tests/test_azure_endpoint_utils.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T19:17:29Z"
+}
