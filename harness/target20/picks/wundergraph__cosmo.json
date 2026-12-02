@@ -1,0 +1,56 @@
+{
+ "workflow_file": "controlplane-ci.yaml",
+ "workflow_path": ".github/workflows/controlplane-ci.yaml",
+ "test_workflow_file": ".github/workflows/controlplane-ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test_shard \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test_shard",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/wundergraph/cosmo/b0ebe7ee759ca85c0f3ac15fe199960f8c4eb582/.github/workflows/controlplane-ci.yaml#L54 compose step: docker compose --project-name controlplane-ci --file .github/compose/controlplane-ci.yaml up (postgres image in docker-compose.full.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/wundergraph/cosmo/b0ebe7ee759ca85c0f3ac15fe199960f8c4eb582/.github/workflows/controlplane-ci.yaml#L95 step: pnpm --filter controlplane exec vitest run --reporter=default --reporter=hanging-process --coverage --shard=${{ matrix.shard }}/3"
+    ]
+   },
+   "key_env": [],
+   "cmd": "pnpm --filter controlplane exec vitest run --reporter=default --reporter=hanging-process --coverage --shard=${{ matrix.shard }}/3",
+   "step_env": {
+    "DB_URL": "postgresql://postgres:changeme@localhost:5432/controlplane"
+   },
+   "env": {
+    "DOCKER_CREDENTIALS_AVAILABLE": "${{ secrets.DOCKER_USERNAME != '' && secrets.DOCKER_PASSWORD != '' }}",
+    "DB_URL": "postgresql://postgres:changeme@localhost:5432/controlplane"
+   },
+   "regex": "test_shard \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/wundergraph/cosmo/b0ebe7ee759ca85c0f3ac15fe199960f8c4eb582/.github/workflows/controlplane-ci.yaml#L95",
+  "",
+  ""
+ ]
+}

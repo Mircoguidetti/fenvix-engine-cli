@@ -1,0 +1,176 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DOT\\ PostgreSQL\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+  "DOT\\ PostgreSQL\\ Primary/Replica\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+  "DOT\\ MySQL\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+  "DOT\\ MySQL\\ Primary/Replica\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+  "DOT\\ Oracle\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-standalone",
+   "name": "DOT PostgreSQL Standalone (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L363 compose step: docker compose -f docker-compose.postgres.yml up (postgres image in docker-compose.postgres-pr.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L38 step: python -m pip install --upgrade tox",
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox",
+   "step_env": {},
+   "env": {
+    "POSTGRES_BIND_PORT": "5432",
+    "POSTGRES_PORT": "5432"
+   },
+   "regex": "DOT\\ PostgreSQL\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres-pr",
+   "name": "DOT PostgreSQL Primary/Replica (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L402 compose step: docker compose -f docker-compose.postgres-pr.yml up (postgres image in docker-compose.postgres-pr.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L38 step: python -m pip install --upgrade tox",
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox",
+   "step_env": {},
+   "env": {
+    "POSTGRES_PRIMARY_BIND_PORT": "5432",
+    "POSTGRES_REPLICA_BIND_PORT": "5433",
+    "POSTGRES_PRIMARY_HOST": "127.0.0.1",
+    "POSTGRES_PRIMARY_PORT": "5432",
+    "POSTGRES_REPLICA_HOST": "127.0.0.1",
+    "POSTGRES_REPLICA_PORT": "5433"
+   },
+   "regex": "DOT\\ PostgreSQL\\ Primary/Replica\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "mysql-standalone",
+   "name": "DOT MySQL Standalone (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L456 compose step: docker compose -f docker-compose.mysql.yml up (postgres image in docker-compose.postgres-pr.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L38 step: python -m pip install --upgrade tox",
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox",
+   "step_env": {},
+   "env": {
+    "MYSQL_BIND_PORT": "3306",
+    "MYSQL_PORT": "3306"
+   },
+   "regex": "DOT\\ MySQL\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "mysql-pr",
+   "name": "DOT MySQL Primary/Replica (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L495 compose step: docker compose -f docker-compose.mysql-pr.yml up (postgres image in docker-compose.postgres-pr.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L38 step: python -m pip install --upgrade tox",
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox",
+   "step_env": {},
+   "env": {
+    "MYSQL_PRIMARY_BIND_PORT": "3306",
+    "MYSQL_REPLICA_BIND_PORT": "3307",
+    "MYSQL_PRIMARY_HOST": "127.0.0.1",
+    "MYSQL_PRIMARY_PORT": "3306",
+    "MYSQL_REPLICA_HOST": "127.0.0.1",
+    "MYSQL_REPLICA_PORT": "3307"
+   },
+   "regex": "DOT\\ MySQL\\ Primary/Replica\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "oracle-standalone",
+   "name": "DOT Oracle Standalone (Python ${{ matrix.python-version }}, Django ${{ matrix.django-version }})",
+   "postgres": "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L557 compose step: docker compose -f docker-compose.oracle.yml up (postgres image in docker-compose.postgres-pr.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/.github/workflows/test.yml#L38 step: python -m pip install --upgrade tox",
+     "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/tox.ini#L42 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "cmd": "python -m pip install --upgrade tox",
+   "step_env": {},
+   "env": {
+    "ORACLE_BIND_PORT": "1521",
+    "ORACLE_PORT": "1521"
+   },
+   "regex": "DOT\\ Oracle\\ Standalone\\ \\(Python\\ .+?,\\ Django\\ .+?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/pyproject.toml#L100",
+  "https://raw.githubusercontent.com/django-oauth/django-oauth-toolkit/4e61bb1cff090cbd9a881fa3a841f09952bbb20d/pyproject.toml#L100",
+  ""
+ ]
+}

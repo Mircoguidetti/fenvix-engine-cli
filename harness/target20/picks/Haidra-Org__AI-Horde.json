@@ -1,0 +1,58 @@
+{
+ "workflow_file": "maintests.yml",
+ "workflow_path": ".github/workflows/maintests.yml",
+ "test_workflow_file": ".github/workflows/maintests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "In\\-process\\ pytest\\ suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runner-job",
+   "name": "In-process pytest suite",
+   "postgres": "https://raw.githubusercontent.com/Haidra-Org/AI-Horde/572d56f6a172e2a07421e83db12f01afdb80a37b/.github/actions/start-test-stack/action.yml#L21 compose step: docker compose -f tests/docker-compose.yml up (postgres image in docker-compose.yaml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Haidra-Org/AI-Horde/572d56f6a172e2a07421e83db12f01afdb80a37b/.github/workflows/maintests.yml#L48 step: uv run pytest tests/unit tests/integration -q -rs"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run pytest tests/unit tests/integration -q -rs",
+   "step_env": {},
+   "env": {
+    "AI_HORDE_TEST_POSTGRES_PORT": "15432",
+    "AI_HORDE_TEST_REDIS_PORT": "16379",
+    "AI_HORDE_TEST_GARAGE_S3_PORT": "13900",
+    "AI_HORDE_TEST_GARAGE_ADMIN_PORT": "13903",
+    "AI_HORDE_TEST_GARAGE_RPC_PORT": "13901"
+   },
+   "regex": "In\\-process\\ pytest\\ suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "prtests.yml",
+   ".github/workflows/prtests.yml"
+  ]
+ ],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Haidra-Org/AI-Horde/572d56f6a172e2a07421e83db12f01afdb80a37b/.github/workflows/maintests.yml#L48",
+  "https://raw.githubusercontent.com/Haidra-Org/AI-Horde/572d56f6a172e2a07421e83db12f01afdb80a37b/pyproject.toml",
+  "config without -n"
+ ]
+}

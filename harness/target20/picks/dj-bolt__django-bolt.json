@@ -1,0 +1,58 @@
+{
+ "workflow_file": "CI.yml",
+ "workflow_path": ".github/workflows/CI.yml",
+ "test_workflow_file": ".github/workflows/CI.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ Integration\\ Linux\\ Python\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server_integration_linux",
+   "name": "Server Integration Linux Python ${{ matrix.python-version }}",
+   "postgres": "https://raw.githubusercontent.com/dj-bolt/django-bolt/f42ed9e45250bf4de31aa117683aed0558c3991e/.github/workflows/CI.yml#L367 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/dj-bolt/django-bolt/f42ed9e45250bf4de31aa117683aed0558c3991e/.github/workflows/CI.yml#L423 step: uv run --no-sync pytest python/tests/integration -m \"server_integration and not artifact_smoke\" -n auto --dist loadfile -v"
+    ]
+   },
+   "key_env": [],
+   "cmd": "uv run --no-sync pytest python/tests/integration -m \"server_integration and not artifact_smoke\" -n auto --dist loadfile -v",
+   "step_env": {},
+   "env": {
+    "DJANGO_BOLT_TEST_POSTGRES_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/postgres",
+    "DJANGO_BOLT_TEST_REDIS_URL": "redis://127.0.0.1:6379/0",
+    "WHEEL_PATTERN": "${{ inputs.wheel-pattern }}"
+   },
+   "regex": "Server\\ Integration\\ Linux\\ Python\\ .+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/dj-bolt/django-bolt/f42ed9e45250bf4de31aa117683aed0558c3991e/.github/workflows/CI.yml#L423",
+  "",
+  ""
+ ]
+}
