@@ -182,7 +182,10 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
         "FENVIX_HOME": os.path.join(WORK, "fenvix-home"),
     })
     open(env["GIT_CONFIG_GLOBAL"], "a").close()
-    env.update({k: str(v) for k, v in (spec.get("env") or {}).items()})
+    env["GITHUB_ENV"] = os.path.join(tmp, "github_env")  # written by steps, not read back (as light_measure)
+    env["GITHUB_PATH"] = os.path.join(tmp, "github_path")
+    # a spec value may name the run's temp directory as $RUNNER_TEMP
+    env.update({k: str(v).replace("$RUNNER_TEMP", tmp) for k, v in (spec.get("env") or {}).items()})
     return env
 
 
