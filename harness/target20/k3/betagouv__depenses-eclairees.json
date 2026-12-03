@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+filename%3Adjango.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"tests/docia/file_processing/llm/test_client.py",
+"tests/conftest.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Abetagouv%2Fdepenses-eclairees+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/docia/file_processing/llm/test_client.py",
+"url": "https://raw.githubusercontent.com/betagouv/depenses-eclairees/e939aea98251b3314a43f732f84bcd7480fdd87e/tests/docia/file_processing/llm/test_client.py"
+},
+{
+"term": "openai",
+"path": "tests/conftest.py",
+"url": "https://raw.githubusercontent.com/betagouv/depenses-eclairees/e939aea98251b3314a43f732f84bcd7480fdd87e/tests/conftest.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-02T23:44:57Z"
+}

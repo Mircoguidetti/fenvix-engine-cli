@@ -1,0 +1,101 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 52,
+"n_paths": 52,
+"test_paths": [
+"backend/tests/test_requirements_lock.py",
+"backend/tests/copilot/tasks/test_extract_profile_retry_policy.py",
+"backend/tests/test_copilot_llm_fallback.py",
+"backend/tests/test_copilot_router.py",
+"backend/tests/copilot/agent/test_adapter.py"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 10,
+"n_paths": 10,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 19,
+"n_paths": 19,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASciTrek%2Funi-volunteer-scheduler+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "backend/tests/test_requirements_lock.py",
+"url": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/backend/tests/test_requirements_lock.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/copilot/tasks/test_extract_profile_retry_policy.py",
+"url": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/backend/tests/copilot/tasks/test_extract_profile_retry_policy.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_copilot_llm_fallback.py",
+"url": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/backend/tests/test_copilot_llm_fallback.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/test_copilot_router.py",
+"url": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/backend/tests/test_copilot_router.py"
+},
+{
+"term": "openai",
+"path": "backend/tests/copilot/agent/test_adapter.py",
+"url": "https://raw.githubusercontent.com/SciTrek/uni-volunteer-scheduler/d88d86aaa18aac0dd5ceac57e1eb939effdf17bf/backend/tests/copilot/agent/test_adapter.py"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T00:56:41Z"
+}
