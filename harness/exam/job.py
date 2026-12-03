@@ -90,6 +90,14 @@ def mirror(spec: dict) -> str:
         tags = ["--tags"] if spec.get("fetch") == "full" else []
         subprocess.run(["git", "-C", d, "fetch", "-q", *depth, *tags, spec.get("url") or f"https://github.com/{spec['repo']}",
                         spec["sha"]], check=True)
+    if spec.get("fetch") == "full" and not subprocess.run(["git", "-C", d, "for-each-ref", "refs/upstream/"],
+                                                          capture_output=True, text=True).stdout:
+        # every upstream branch too: a test may fetch an older release by id from origin (backenly's
+        # selfhost-upgrade fetches 645679e2, which is on no ancestor of the pinned commit)
+        subprocess.run(["git", "-C", d, "fetch", "-q", "--tags", spec.get("url") or f"https://github.com/{spec['repo']}",
+                        "+refs/heads/*:refs/upstream/*"], check=True)
+    # GitHub serves any commit by id to `git fetch origin <sha>`; a local bare repository only when told to
+    subprocess.run(["git", "-C", d, "config", "uploadpack.allowAnySHA1InWant", "true"], check=True)
     # a ref, so `git clone` of the mirror carries the commit
     subprocess.run(["git", "-C", d, "update-ref", f"refs/heads/exam-{spec['sha'][:12]}", spec["sha"]], check=True)
     return d
@@ -184,7 +192,10 @@ def job_env(spec: dict, run_dir: str, checkout: str) -> dict:
         "FENVIX_CACHE_ROOT": os.path.join(run_dir, "cache", "fenvix"),
         "FENVIX_HOME": os.path.join(WORK, "fenvix-home"),
     })
-    open(env["GIT_CONFIG_GLOBAL"], "a").close()
+    with open(env["GIT_CONFIG_GLOBAL"], "a") as g:
+        # origin is the local mirror, owned by root; a test step run as test_user reads it (git refuses a repository
+        # owned by another user unless it is named here; on GitHub origin is https and the question does not arise)
+        g.write(f"[safe]\n\tdirectory = {os.path.join(WORK, 'mirrors', spec['repo'].replace('/', '__') + '.git')}\n")
     env["GITHUB_ENV"] = os.path.join(tmp, "github_env")  # written by steps, not read back (as light_measure)
     env["GITHUB_PATH"] = os.path.join(tmp, "github_path")
     # a spec value may name the run's temp directory as $RUNNER_TEMP
