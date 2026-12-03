@@ -1,0 +1,22 @@
+#!/bin/bash
+# pgcopy.sh CONTAINER IMAGE OUT : the lane database's source, after the job's setup steps (plan D1, probes J7/J8,
+# rule11-iso-probes/d1docker/j7_2_copy.sh and j7_3_image.sh): an online physical copy of the running service's data
+# directory (pg_basebackup inside the service container) at OUT/base, and the service image's root filesystem at
+# OUT/img (exported once per image). Prints one "pgcopy <step> <ms>" line per step.
+set -euo pipefail
+C=$1; IMG=$2; O=$3; mkdir -p $O
+ms(){ echo $(( ($(date +%s%N)-$1)/1000000 )); }
+U=$(docker exec $C sh -c 'echo $POSTGRES_USER')
+t=$(date +%s%N)
+docker exec $C rm -rf /tmp/fxbase
+docker exec -u postgres $C pg_basebackup -U "$U" -D /tmp/fxbase -X stream -c fast >/dev/null
+rm -rf $O/base; docker cp -q $C:/tmp/fxbase $O/base; docker exec $C rm -rf /tmp/fxbase
+PUID=$(docker exec $C id -u postgres); PGID=$(docker exec $C id -g postgres)
+chown -R $PUID:$PGID $O/base; chmod 700 $O/base; rm -f $O/base/postmaster.pid
+echo "pgcopy base $(ms $t)"
+if [ ! -f $O/img/.done ] || [ "$(cat $O/img/.done)" != "$IMG" ]; then
+  t=$(date +%s%N); rm -rf $O/img; mkdir -p $O/img
+  cid=$(docker create $IMG); docker export $cid | tar -C $O/img -xpf - --numeric-owner; docker rm $cid >/dev/null
+  echo "$IMG" > $O/img/.done; echo "pgcopy img $(ms $t)"
+fi
+echo "$PUID:$PGID" > $O/owner
