@@ -234,6 +234,14 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
   pulled it; serial-2's re-pull got Docker Hub "429 Too Many Requests" (anonymous rate limit) twice, and the driver
   stopped at "prepare fails twice". The step now pulls only when the image is not in the local Docker cache
   (`docker image inspect "$image" || docker pull`), the same once-per-boot rule as service images; serial-1 is kept.
+- Docker Hub rate limit (from 2026-12-03 ~13:57 UTC): rekey's first start failed before any run at its Postgres service,
+  "failed to resolve reference \"docker.io/library/postgres:16-alpine\" ... 429 Too Many Requests" (anonymous pull
+  limit; not a network-policy denial). From then on each app's Docker Hub images are pulled from Google's public
+  Docker Hub mirror (`mirror.gcr.io/library/<image>`, `mirror.gcr.io/<org>/<image>`) and tagged with the name the job
+  uses, before the driver starts; the harness's `docker run` then finds them locally. The mirror serves the same
+  content: `mirror.gcr.io/library/postgres:16-alpine` has digest sha256:f2f98726820d…, the image ID Docker Hub had
+  served for `postgres:16-alpine` earlier on this boot (SpeleoDB). Image pulls are not timed (images are pulled once
+  per boot, before the runs).
 
 ## 5. What could not be checked
 
