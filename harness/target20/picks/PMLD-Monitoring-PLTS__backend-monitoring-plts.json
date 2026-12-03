@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit Test",
+   "postgres": "https://raw.githubusercontent.com/PMLD-Monitoring-PLTS/backend-monitoring-plts/2b3d92d85e190c056840b7b02fa7d69b535cc1ce/.github/workflows/ci.yml#L25 services.postgres.image timescale/timescaledb:latest-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PMLD-Monitoring-PLTS/backend-monitoring-plts/2b3d92d85e190c056840b7b02fa7d69b535cc1ce/.github/workflows/ci.yml#L64 step: pip install pytest httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest httpx` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/plts_test_db",
+    "DEVICE_API_KEY": "ESP8266_PLTS_SECRET_KEY",
+    "SERVICE_API_KEY": "test-service-key",
+    "SUPERADMIN_EMAIL": "admin@plts.com",
+    "SUPERADMIN_PASSWORD": "Admin@PLTS2026!",
+    "JWT_SECRET_KEY": "test-secret-key-for-ci",
+    "JWT_ALGORITHM": "HS256",
+    "JWT_ACCESS_TOKEN_EXPIRE_MINUTES": "60",
+    "PYTHONPATH": "."
+   },
+   "regex": "Unit\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/PMLD-Monitoring-PLTS/backend-monitoring-plts/2b3d92d85e190c056840b7b02fa7d69b535cc1ce/.github/workflows/ci.yml#L64",
+  "",
+  ""
+ ]
+}

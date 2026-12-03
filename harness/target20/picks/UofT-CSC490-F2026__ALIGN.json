@@ -1,0 +1,60 @@
+{
+ "workflow_file": "coverage.yml",
+ "workflow_path": ".github/workflows/coverage.yml",
+ "test_workflow_file": ".github/workflows/coverage.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/UofT-CSC490-F2026/ALIGN/081f0ebc3c2477767d6628e009c52f399f11049c/.github/workflows/coverage.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/UofT-CSC490-F2026/ALIGN/081f0ebc3c2477767d6628e009c52f399f11049c/.github/workflows/coverage.yml#L66 step: python -m pytest \"${tests[@]}\" --cov -ra --cov-report=term-missing --cov-report=json:coverage.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest \"${tests[@]}\" --cov -ra --cov-report=term-missing --cov-report=json:coverage.json",
+   "library": null,
+   "app_test": "test target: `python -m pytest \"${tests[@]}\" --cov -ra --cov-report=term-missing --cov-report=json:coverage.json` in .",
+   "step_env": {},
+   "env": {
+    "ALIGN_TEST_DATABASE_URL": "postgresql://align:coverage_local_only@127.0.0.1:5432/align",
+    "ALIGN_TEST_DOCKER_IMAGE": "akhatua/cooperbench-pallets-click@sha256:497bb01824e4f2bc5a53db80446a61f3edaca5b5e4e5bf3100d423b11e11eb9a",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/UofT-CSC490-F2026/ALIGN/081f0ebc3c2477767d6628e009c52f399f11049c/.github/workflows/coverage.yml#L66",
+  "",
+  ""
+ ]
+}

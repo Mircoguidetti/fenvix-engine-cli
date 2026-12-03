@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "base\\-de\\-datos"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "base-de-datos",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/team-complexity/Hackton-2026/41245e68d2761fcba84d0e8b81d28737bd4d62ad/.github/workflows/ci.yml#L63 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/team-complexity/Hackton-2026/41245e68d2761fcba84d0e8b81d28737bd4d62ad/.github/workflows/ci.yml#L92 step: uv run pytest -q -rs | tee salida-pytest.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -rs | tee salida-pytest.txt",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -rs | tee salida-pytest.txt` in backend",
+   "step_env": {
+    "PRUEBAS_DATABASE_URL": "postgresql://postgres:prueba@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:prueba@localhost:5432/postgres",
+    "PRUEBAS_DATABASE_URL": "postgresql://postgres:prueba@localhost:5432/postgres"
+   },
+   "regex": "base\\-de\\-datos",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/team-complexity/Hackton-2026/41245e68d2761fcba84d0e8b81d28737bd4d62ad/.github/workflows/ci.yml#L92",
+  "https://raw.githubusercontent.com/team-complexity/Hackton-2026/41245e68d2761fcba84d0e8b81d28737bd4d62ad/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\ubc31\uc5d4\ub4dc\\ \ud14c\uc2a4\ud2b8"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "\ubc31\uc5d4\ub4dc \ud14c\uc2a4\ud2b8",
+   "postgres": "https://raw.githubusercontent.com/ktcs-NOVA/nova-fin-assistant/f5a86354c6da73d040e7d25a1238de1b4aca011d/.github/workflows/ci-cd.yml#L22 services.db.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ktcs-NOVA/nova-fin-assistant/f5a86354c6da73d040e7d25a1238de1b4aca011d/.github/workflows/ci-cd.yml#L49 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://nova:nova@localhost:5432/nova",
+    "OPENAI_API_KEY": "",
+    "PYTHONUTF8": "1"
+   },
+   "regex": "\ubc31\uc5d4\ub4dc\\ \ud14c\uc2a4\ud2b8",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ktcs-NOVA/nova-fin-assistant/f5a86354c6da73d040e7d25a1238de1b4aca011d/.github/workflows/ci-cd.yml#L49",
+  "https://raw.githubusercontent.com/ktcs-NOVA/nova-fin-assistant/f5a86354c6da73d040e7d25a1238de1b4aca011d/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "python-tests.yml",
+ "workflow_path": ".github/workflows/python-tests.yml",
+ "test_workflow_file": ".github/workflows/python-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ hosted\\-job\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL hosted-job tests",
+   "postgres": "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/.github/workflows/python-tests.yml#L56 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/.github/workflows/python-tests.yml step: python -m pytest tests/test_hosted_jobs_postgres.py tests/test_job_app_postgres.py -ra"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/test_hosted_jobs_postgres.py tests/test_job_app_postgres.py -ra",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/test_hosted_jobs_postgres.py tests/test_job_app_postgres.py -ra` in .",
+   "step_env": {},
+   "env": {
+    "SANDBOX_TEST_POSTGRES_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "PostgreSQL\\ hosted\\-job\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/.github/workflows/python-tests.yml",
+  "https://raw.githubusercontent.com/bespokelabsai/sandbox-router/ce6917953026392d7e19c5a801a2fbe4979727bb/pyproject.toml",
+  "config without -n"
+ ]
+}

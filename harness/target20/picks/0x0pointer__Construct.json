@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/0x0pointer/Construct/18737f7e4eea941527f27f9b507ad8aa8e73d6ba/.github/workflows/ci.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/0x0pointer/Construct/18737f7e4eea941527f27f9b507ad8aa8e73d6ba/.github/workflows/ci.yml step: pytest    --cov    --cov-report=xml    --cov-report=term-missing    -vv"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest    --cov    --cov-report=xml    --cov-report=term-missing    -vv",
+   "library": null,
+   "app_test": "test target: `pytest    --cov    --cov-report=xml    --cov-report=term-missing    -vv` in .",
+   "step_env": {},
+   "env": {
+    "PRSEC_TEST_DATABASE_URL": "postgresql://prsec:prsec@localhost:5432/prsec",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/0x0pointer/Construct/18737f7e4eea941527f27f9b507ad8aa8e73d6ba/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/0x0pointer/Construct/18737f7e4eea941527f27f9b507ad8aa8e73d6ba/pyproject.toml",
+  "config without -n"
+ ]
+}

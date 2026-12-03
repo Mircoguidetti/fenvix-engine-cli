@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test-backend.yml",
+ "workflow_path": ".github/workflows/test-backend.yml",
+ "test_workflow_file": ".github/workflows/test-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build \\(3\\.13\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CentreForDigitalHumanities/sasta/2c8d7766bf14ae3c83bff1b0f4ffbdb827876867/.github/workflows/test-backend.yml#L24 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CentreForDigitalHumanities/sasta/2c8d7766bf14ae3c83bff1b0f4ffbdb827876867/.github/workflows/test-backend.yml#L74 step: pytest -m \"not alpino\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m \"not alpino\"",
+   "library": null,
+   "app_test": "test target: `pytest -m \"not alpino\"` in .",
+   "step_env": {
+    "PGDATABASE": "sasta",
+    "PGHOST": "localhost",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PGUSER": "sasta",
+    "PGPASSWORD": "sasta"
+   },
+   "env": {
+    "PGDATABASE": "sasta",
+    "PGHOST": "localhost",
+    "PGPORT": "${{ job.services.postgres.ports['5432'] }}",
+    "PGUSER": "sasta",
+    "PGPASSWORD": "sasta"
+   },
+   "regex": "build \\(3\\.13\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": 3.13
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CentreForDigitalHumanities/sasta/2c8d7766bf14ae3c83bff1b0f4ffbdb827876867/.github/workflows/test-backend.yml#L74",
+  "",
+  ""
+ ]
+}

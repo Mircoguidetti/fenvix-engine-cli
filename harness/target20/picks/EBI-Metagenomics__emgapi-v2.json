@@ -1,0 +1,56 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/EBI-Metagenomics/emgapi-v2/3a874ab6356761c4e85f0083a2201bda19e53038/.github/workflows/test.yml#L12 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/EBI-Metagenomics/emgapi-v2/3a874ab6356761c4e85f0083a2201bda19e53038/.github/workflows/test.yml step: docker run -v ${{ github.workspace }}/coverage:/app/coverage  -v ${{ github.workspace }}/slurm-dev-environment/fs/nfs/public:/app/data  -v ${{ github.workspace "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run -v ${{ github.workspace }}/coverage:/app/coverage  -v ${{ github.workspace }}/slurm-dev-environment/fs/nfs/public:/app/data  -v ${{ github.workspace }}/slurm-dev-environment/fs/nfs/production/catalogs:/nfs/donco/results:ro  --entrypoint bash  --add-host=host.docker.internal:host-gateway  -e DATABASE_URL=postgres://postgres:postgres@host.docker.internal:5432/emg --rm app:latest -c pytest",
+   "library": null,
+   "app_test": "test target: `docker run -v ${{ github.workspace }}/coverage:/app/coverage  -v ${{ github.workspace }}/slurm-dev-environment/fs/nfs/public:/app/data  -v ${{ github.workspace ` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/EBI-Metagenomics/emgapi-v2/3a874ab6356761c4e85f0083a2201bda19e53038/pyproject.toml#L13",
+  "https://raw.githubusercontent.com/EBI-Metagenomics/emgapi-v2/3a874ab6356761c4e85f0083a2201bda19e53038/pyproject.toml#L13",
+  ""
+ ]
+}

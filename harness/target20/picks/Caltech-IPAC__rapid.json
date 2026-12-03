@@ -1,0 +1,62 @@
+{
+ "workflow_file": "foundation.yml",
+ "workflow_path": ".github/workflows/foundation.yml",
+ "test_workflow_file": ".github/workflows/foundation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "schema"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Caltech-IPAC/rapid/536f05d37cba5bd2c4b92a0f2bf775ee1e42a6e3/.github/workflows/foundation.yml#L26 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Caltech-IPAC/rapid/536f05d37cba5bd2c4b92a0f2bf775ee1e42a6e3/.github/workflows/foundation.yml#L95 step: pip install -r requirements.txt pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install -r requirements.txt pytest",
+   "library": null,
+   "app_test": "test target: `pip install -r requirements.txt pytest` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "throwaway-ci-password",
+    "PGDATABASE": "rapid"
+   },
+   "regex": "schema",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Caltech-IPAC/rapid/536f05d37cba5bd2c4b92a0f2bf775ee1e42a6e3/.github/workflows/foundation.yml#L95",
+  "https://raw.githubusercontent.com/Caltech-IPAC/rapid/536f05d37cba5bd2c4b92a0f2bf775ee1e42a6e3/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ i\\ testy"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint i testy",
+   "postgres": "https://raw.githubusercontent.com/redhero-team/redhero-app/1a7c61ca7613ced4cda45c4f2c12b80792ec257d/.github/workflows/ci.yml#L16 services.db.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/redhero-team/redhero-app/1a7c61ca7613ced4cda45c4f2c12b80792ec257d/.github/workflows/ci.yml#L56 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_DEBUG": "True",
+    "DJANGO_SECRET_KEY": "ci-tylko-do-testow",
+    "POSTGRES_HOST": "localhost"
+   },
+   "regex": "Lint\\ i\\ testy",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/redhero-team/redhero-app/1a7c61ca7613ced4cda45c4f2c12b80792ec257d/.github/workflows/ci.yml#L56",
+  "https://raw.githubusercontent.com/redhero-team/redhero-app/1a7c61ca7613ced4cda45c4f2c12b80792ec257d/pyproject.toml",
+  "config without -n"
+ ]
+}

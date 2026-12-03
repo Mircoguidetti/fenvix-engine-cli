@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ engine\\ and\\ CLI \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python engine and CLI",
+   "postgres": "https://raw.githubusercontent.com/murakumo-data/murakumo/9fd690e668507633779f696389851da2a9510f63/.github/workflows/ci.yml#L24 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/murakumo-data/murakumo/9fd690e668507633779f696389851da2a9510f63/.github/workflows/ci.yml#L43 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in packages/python",
+   "step_env": {},
+   "env": {
+    "MURAKUMO_TEST_POSTGRES_URL": "postgresql://postgres:test@localhost:5432/shop"
+   },
+   "regex": "Python\\ engine\\ and\\ CLI \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/murakumo-data/murakumo/9fd690e668507633779f696389851da2a9510f63/.github/workflows/ci.yml#L43",
+  "https://raw.githubusercontent.com/murakumo-data/murakumo/9fd690e668507633779f696389851da2a9510f63/packages/python/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Trinity-Technology-Solutions/AI-Agent-Service-zyncjobs/eb285fc8ac0af6adcedeb486cefa5a8dc50d4881/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Trinity-Technology-Solutions/AI-Agent-Service-zyncjobs/eb285fc8ac0af6adcedeb486cefa5a8dc50d4881/.github/workflows/ci.yml#L51 step: pip install pytest pytest-asyncio httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio httpx` in .",
+   "step_env": {},
+   "env": {
+    "LLM_PROVIDER": "ollama",
+    "OLLAMA_BASE_URL": "http://localhost:11434",
+    "REDIS_HOST": "localhost",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_USER": "zyncjobs",
+    "POSTGRES_PASSWORD": "zyncjobs_pass",
+    "POSTGRES_DB": "zyncjobs_ai",
+    "ENVIRONMENT": "test",
+    "LOG_LEVEL": "WARNING",
+    "BACKEND_API_URL": "http://localhost:5000",
+    "BACKEND_TIMEOUT": "5"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Trinity-Technology-Solutions/AI-Agent-Service-zyncjobs/eb285fc8ac0af6adcedeb486cefa5a8dc50d4881/.github/workflows/ci.yml#L51",
+  "https://raw.githubusercontent.com/Trinity-Technology-Solutions/AI-Agent-Service-zyncjobs/eb285fc8ac0af6adcedeb486cefa5a8dc50d4881/pytest.ini",
+  "config without -n"
+ ]
+}

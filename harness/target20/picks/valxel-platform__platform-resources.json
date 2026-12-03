@@ -1,0 +1,60 @@
+{
+ "workflow_file": "db-logins.yml",
+ "workflow_path": ".github/workflows/db-logins.yml",
+ "test_workflow_file": ".github/workflows/db-logins.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/valxel-platform/platform-resources/ab3e0a822fcbec5ee4d235cd586e3b4cc97d2b06/.github/workflows/db-logins.yml#L30 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/valxel-platform/platform-resources/ab3e0a822fcbec5ee4d235cd586e3b4cc97d2b06/.github/workflows/db-logins.yml#L49 step: python -m pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q tests",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q tests` in controllers/db-logins",
+   "step_env": {
+    "DB_LOGINS_TEST_URL": "host=localhost port=5432 user=postgres password=postgres dbname=logins"
+   },
+   "env": {
+    "DB_LOGINS_TEST_URL": "host=localhost port=5432 user=postgres password=postgres dbname=logins"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/valxel-platform/platform-resources/ab3e0a822fcbec5ee4d235cd586e3b4cc97d2b06/.github/workflows/db-logins.yml#L49",
+  "https://raw.githubusercontent.com/valxel-platform/platform-resources/ab3e0a822fcbec5ee4d235cd586e3b4cc97d2b06/controllers/db-logins/pyproject.toml",
+  "config without -n"
+ ]
+}

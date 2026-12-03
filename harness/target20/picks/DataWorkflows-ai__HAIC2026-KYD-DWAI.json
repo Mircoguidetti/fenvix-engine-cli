@@ -1,0 +1,63 @@
+{
+ "workflow_file": "kyd-ci.yml",
+ "workflow_path": ".github/workflows/kyd-ci.yml",
+ "test_workflow_file": ".github/workflows/kyd-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/DataWorkflows-ai/HAIC2026-KYD-DWAI/d03b5f81b3e530ebee97e1cbd1ce42485155e2c5/.github/workflows/kyd-ci.yml#L68 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DataWorkflows-ai/HAIC2026-KYD-DWAI/d03b5f81b3e530ebee97e1cbd1ce42485155e2c5/.github/workflows/kyd-ci.yml#L89 step: python -m pytest -q ../tests/test_live_parity.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q ../tests/test_live_parity.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q ../tests/test_live_parity.py` in kyd/backend",
+   "step_env": {
+    "KYD_TEST_PG": "1"
+   },
+   "env": {
+    "KYD_DATABASE_URL": "postgresql://postgres:kyd_ci_password@localhost:5432/kyd",
+    "KYD_TEST_PG": "1",
+    "KYD_DATA_MODE": "live",
+    "KYD_GRAPH_MODE": "fixture"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DataWorkflows-ai/HAIC2026-KYD-DWAI/d03b5f81b3e530ebee97e1cbd1ce42485155e2c5/.github/workflows/kyd-ci.yml#L89",
+  "",
+  ""
+ ]
+}

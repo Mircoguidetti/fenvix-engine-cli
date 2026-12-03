@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MS-TEAM2/monorepo/04b2f73c6254f6029d12b84a2d89f3529943dd80/.github/workflows/ci-backend.yml#L36 services.postgis.image postgis/postgis:18-3.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MS-TEAM2/monorepo/04b2f73c6254f6029d12b84a2d89f3529943dd80/.github/workflows/ci-backend.yml#L54 step: uv run pytest backend/tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest backend/tests",
+   "library": null,
+   "app_test": "test target: `uv run pytest backend/tests` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:ci-only@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:ci-only@localhost:5432/postgres"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MS-TEAM2/monorepo/04b2f73c6254f6029d12b84a2d89f3529943dd80/.github/workflows/ci-backend.yml#L54",
+  "https://raw.githubusercontent.com/MS-TEAM2/monorepo/04b2f73c6254f6029d12b84a2d89f3529943dd80/pyproject.toml",
+  "config without -n"
+ ]
+}

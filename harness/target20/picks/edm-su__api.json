@@ -1,0 +1,74 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/edm-su/api/53c76c8c0df887b65b93e7c596b57090ccf8fa09/.github/workflows/test.yml#L34 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/edm-su/api/53c76c8c0df887b65b93e7c596b57090ccf8fa09/.github/workflows/test.yml#L86 step: uv run  -p ${{ matrix.python-version }} pytest --cov-report=term-missing:skip-covered --cov-report=xml --cov=edm_su_api tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run  -p ${{ matrix.python-version }} pytest --cov-report=term-missing:skip-covered --cov-report=xml --cov=edm_su_api tests",
+   "library": null,
+   "app_test": "test target: `uv run  -p ${{ matrix.python-version }} pytest --cov-report=term-missing:skip-covered --cov-report=xml --cov=edm_su_api tests` in .",
+   "step_env": {},
+   "env": {
+    "UV_CACHE_DIR": "/tmp/.uv-cache",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/edm_su_test",
+    "FRONTEND_URL": "http://localhost:3000",
+    "MEILISEARCH_INDEX_POSTFIX": "test",
+    "S3_BUCKET": "edm-su-test",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_ACCESS_KEY": "minioadmin",
+    "S3_ACCESS_KEY_ID": "minioadmin",
+    "STATIC_URL": "http://localhost:9000/edm-su-test",
+    "SPICEDB_URL": "localhost:50051",
+    "SPICEDB_API_KEY": "edm-su",
+    "SPICEDB_INSECURE": "true",
+    "AWS_ACCESS_KEY_ID": "minioadmin",
+    "AWS_SECRET_ACCESS_KEY": "minioadmin",
+    "AWS_EC2_METADATA_DISABLED": "True"
+   },
+   "regex": "test \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/edm-su/api/53c76c8c0df887b65b93e7c596b57090ccf8fa09/.github/workflows/test.yml#L86",
+  "https://raw.githubusercontent.com/edm-su/api/53c76c8c0df887b65b93e7c596b57090ccf8fa09/pytest.ini",
+  "config without -n"
+ ]
+}

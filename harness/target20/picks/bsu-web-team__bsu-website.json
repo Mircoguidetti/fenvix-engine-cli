@@ -1,0 +1,60 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/bsu-web-team/bsu-website/0e658b250fc4d94270cb4fd95791c98b938d6327/.github/workflows/backend-ci.yml#L14 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/bsu-web-team/bsu-website/0e658b250fc4d94270cb4fd95791c98b938d6327/.github/workflows/backend-ci.yml#L39 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://bsu:bsu_local_password@127.0.0.1:5432/bsu_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/bsu-web-team/bsu-website/0e658b250fc4d94270cb4fd95791c98b938d6327/.github/workflows/backend-ci.yml#L39",
+  "",
+  ""
+ ]
+}

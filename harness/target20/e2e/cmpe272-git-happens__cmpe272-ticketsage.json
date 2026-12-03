@@ -1,0 +1,18 @@
+{
+ "repo": "cmpe272-git-happens/cmpe272-ticketsage",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/cmpe272-git-happens/cmpe272-ticketsage/3820c4f38a022844bb4814f4898e8ae5bea425df/frontend/playwright.config.ts",
+   "regex": "End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

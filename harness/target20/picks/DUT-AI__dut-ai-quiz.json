@@ -1,0 +1,90 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Migrations\\ \\&\\ Unit\\ Tests\\ \\(API\\)",
+  "Worker\\ Integration\\ \\&\\ Unit\\ Tests\\ \\(Evaluate\\ Homework\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend Migrations & Unit Tests (API)",
+   "postgres": "https://raw.githubusercontent.com/DUT-AI/dut-ai-quiz/0709e0cd35151abe7453f96a5850a8022a4d50be/.github/workflows/ci.yml#L35 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DUT-AI/dut-ai-quiz/0709e0cd35151abe7453f96a5850a8022a4d50be/.github/workflows/ci.yml step: uv run --no-sync pytest -q test --ignore=test/test_homework_use_cases.py --ignore=test/test_lesson_metadata_and_exercises_uc.py --ignore=test/test_practice_ques"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q test --ignore=test/test_homework_use_cases.py --ignore=test/test_lesson_metadata_and_exercises_uc.py --ignore=test/test_practice_questions.py --ignore=test/test_attempt_resume.py --ignore=test/test_manage_focus_events.py",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q test --ignore=test/test_homework_use_cases.py --ignore=test/test_lesson_metadata_and_exercises_uc.py --ignore=test/test_practice_ques` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://ci_user:ci_password@localhost:5432/ci_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "JWT_SECRET_KEY": "ci-test-secret-key-not-for-production"
+   },
+   "regex": "Backend\\ Migrations\\ \\&\\ Unit\\ Tests\\ \\(API\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "worker-evaluate-homework",
+   "name": "Worker Integration & Unit Tests (Evaluate Homework)",
+   "postgres": "https://raw.githubusercontent.com/DUT-AI/dut-ai-quiz/0709e0cd35151abe7453f96a5850a8022a4d50be/.github/workflows/ci.yml#L35 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/DUT-AI/dut-ai-quiz/0709e0cd35151abe7453f96a5850a8022a4d50be/.github/workflows/ci.yml step: uv run --no-sync pytest -q test -k \"not test_compact_only_repetitive_training_logs_retains_final_metrics\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q test -k \"not test_compact_only_repetitive_training_logs_retains_final_metrics\"",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q test -k \"not test_compact_only_repetitive_training_logs_retains_final_metrics\"` in apps/worker/worker-evaluate-homework",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://ci_user:ci_password@localhost:5432/ci_test",
+    "HOMEWORK_TEST_DATABASE_URL": "postgresql+asyncpg://ci_user:ci_password@localhost:5432/ci_test",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Worker\\ Integration\\ \\&\\ Unit\\ Tests\\ \\(Evaluate\\ Homework\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/DUT-AI/dut-ai-quiz/0709e0cd35151abe7453f96a5850a8022a4d50be/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

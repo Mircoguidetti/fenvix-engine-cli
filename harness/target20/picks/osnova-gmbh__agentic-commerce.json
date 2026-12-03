@@ -1,0 +1,58 @@
+{
+ "workflow_file": "commerce.yml",
+ "workflow_path": ".github/workflows/commerce.yml",
+ "test_workflow_file": ".github/workflows/commerce.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "acceptance"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "acceptance",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/osnova-gmbh/agentic-commerce/fb24943df2554bab64c9bef6cba9618f78a2c21d/.github/workflows/commerce.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/osnova-gmbh/agentic-commerce/fb24943df2554bab64c9bef6cba9618f78a2c21d/.github/workflows/commerce.yml#L35 step: node --test apps/dashboard/tests/checkout-selection.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test apps/dashboard/tests/checkout-selection.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/dashboard/tests/checkout-selection.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "COMMERCE_SQL_TEST_DSN": "postgresql://postgres:test-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "acceptance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/osnova-gmbh/agentic-commerce/fb24943df2554bab64c9bef6cba9618f78a2c21d/.github/workflows/commerce.yml#L35",
+  "",
+  ""
+ ]
+}

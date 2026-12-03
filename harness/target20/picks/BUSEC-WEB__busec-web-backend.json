@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development",
+    "dev-onuchukwu"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/BUSEC-WEB/busec-web-backend/937437d29000e12d42238746fee208098579ca7c/.github/workflows/ci.yml#L66 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/BUSEC-WEB/busec-web-backend/937437d29000e12d42238746fee208098579ca7c/.github/workflows/ci.yml#L115 step: poetry run coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `poetry run coverage run -m pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://developer:AH1W4MYUWxQ9xBXu@localhost:5432/postgres",
+    "POSTGRES_USER": "developer",
+    "POSTGRES_PASSWORD": "AH1W4MYUWxQ9xBXu",
+    "POSTGRES_DB": "postgres",
+    "POSTGRES_HOSTNAME": "localhost",
+    "DATABASE_CONNECTION_STRING": "postgresql://developer:AH1W4MYUWxQ9xBXu@localhost:5432/postgres",
+    "DEBUG": "True",
+    "SECRET_KEY": "2f7784f9ecbb658c1c85cd7a674ee08891f722e9079cac8d364001c0a2c702ca424a43922fbd3c3b2612d4e5d91ec69b3180860473a1eab9ec212fc2ae809a1a",
+    "S3_ENDPOINT": "localhost:9000",
+    "S3_SECURE": "False",
+    "S3_ACCESS_KEY": "ci-access-key",
+    "S3_SECRET_KEY": "ci-secret-key",
+    "S3_MAGAZINE_BUCKET": "ci-magazine",
+    "S3_COVER_IMAGE_BUCKET": "ci-cover-images"
+   },
+   "regex": "Tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/BUSEC-WEB/busec-web-backend/937437d29000e12d42238746fee208098579ca7c/.github/workflows/ci.yml#L115",
+  "https://raw.githubusercontent.com/BUSEC-WEB/busec-web-backend/937437d29000e12d42238746fee208098579ca7c/pyproject.toml",
+  "config without -n"
+ ]
+}

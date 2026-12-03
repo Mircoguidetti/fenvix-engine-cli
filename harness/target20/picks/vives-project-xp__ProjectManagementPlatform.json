@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/vives-project-xp/ProjectManagementPlatform/dded618b2bd5c00dd0dbeb1576f6a962f8a02f99/.github/workflows/ci.yml#L27 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/vives-project-xp/ProjectManagementPlatform/dded618b2bd5c00dd0dbeb1576f6a962f8a02f99/.github/workflows/ci.yml#L50 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://pmp:pmp@localhost:5432/pmp_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/vives-project-xp/ProjectManagementPlatform/dded618b2bd5c00dd0dbeb1576f6a962f8a02f99/.github/workflows/ci.yml#L50",
+  "https://raw.githubusercontent.com/vives-project-xp/ProjectManagementPlatform/dded618b2bd5c00dd0dbeb1576f6a962f8a02f99/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

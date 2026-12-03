@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci-backend.yml",
+ "workflow_path": ".github/workflows/ci-backend.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests\\ \\&\\ Checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend Tests & Checks",
+   "postgres": "https://raw.githubusercontent.com/Thomas-More-Digital-Innovation/2627-KUL-001-IMODAR/7acf57a13c38eb8486d84cb8cff6538695bd9f8c/.github/workflows/ci-backend.yml#L27 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Thomas-More-Digital-Innovation/2627-KUL-001-IMODAR/7acf57a13c38eb8486d84cb8cff6538695bd9f8c/.github/workflows/ci-backend.yml#L59 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in code/backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://imodar:imodar@localhost:5432/imodar_test"
+   },
+   "regex": "Backend\\ Tests\\ \\&\\ Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Thomas-More-Digital-Innovation/2627-KUL-001-IMODAR/7acf57a13c38eb8486d84cb8cff6538695bd9f8c/.github/workflows/ci-backend.yml#L59",
+  "https://raw.githubusercontent.com/Thomas-More-Digital-Innovation/2627-KUL-001-IMODAR/7acf57a13c38eb8486d84cb8cff6538695bd9f8c/code/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

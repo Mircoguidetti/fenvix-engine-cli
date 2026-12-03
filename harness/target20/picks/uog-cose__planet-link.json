@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend checks",
+   "postgres": "https://raw.githubusercontent.com/uog-cose/planet-link/ac4266c3883af4a1b3d23d979475fe0880f0b559/.github/workflows/ci-cd.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/uog-cose/planet-link/ac4266c3883af4a1b3d23d979475fe0880f0b559/.github/workflows/ci-cd.yml#L63 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "local",
+    "DEBUG": "true",
+    "ENABLE_QUICK_LOGIN": "false",
+    "DB_ENGINE": "postgres",
+    "DB_NAME": "youthquest",
+    "DB_USER": "youthquest",
+    "DB_PASSWORD": "youthquest_ci_password",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "APP_DATA_DIR": "/tmp/youthquest-data",
+    "SEED_DEMO": "false",
+    "SECRET_KEY": "ci-only-not-a-production-secret"
+   },
+   "regex": "Backend\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/uog-cose/planet-link/ac4266c3883af4a1b3d23d979475fe0880f0b559/.github/workflows/ci-cd.yml#L63",
+  "https://raw.githubusercontent.com/uog-cose/planet-link/ac4266c3883af4a1b3d23d979475fe0880f0b559/backend/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "python-app.yml",
+ "workflow_path": ".github/workflows/python-app.yml",
+ "test_workflow_file": ".github/workflows/python-app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Haetae-Daegu/kconvertor-server/cfd8e5b851f6700d43484b9a07a318e2e4e0e927/.github/workflows/python-app.yml#L19 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Haetae-Daegu/kconvertor-server/cfd8e5b851f6700d43484b9a07a318e2e4e0e927/.github/workflows/python-app.yml#L43 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/kconvertor_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://test:test@localhost:5432/kconvertor_test"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Haetae-Daegu/kconvertor-server/cfd8e5b851f6700d43484b9a07a318e2e4e0e927/.github/workflows/python-app.yml#L43",
+  "",
+  ""
+ ]
+}

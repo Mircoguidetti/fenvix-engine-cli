@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ag-grid.yml",
+ "workflow_path": ".github/workflows/ag-grid.yml",
+ "test_workflow_file": ".github/workflows/ag-grid.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "AgGrid\\ plugin\\ backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "AgGrid plugin backend",
+   "postgres": "https://raw.githubusercontent.com/openbq-org/finos-workspace-plugins/66ec67f956fb060787d19cb0c5d98311c383235e/.github/workflows/ag-grid.yml#L35 services.postgres.image postgres:19@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openbq-org/finos-workspace-plugins/66ec67f956fb060787d19cb0c5d98311c383235e/.github/workflows/ag-grid.yml#L48 step: .venv/bin/python -m pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv/bin/python -m pytest -q tests",
+   "library": null,
+   "app_test": "test target: `.venv/bin/python -m pytest -q tests` in ag-grid/backend",
+   "step_env": {},
+   "env": {
+    "AG_GRID_TEST_POSTGRES": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "regex": "AgGrid\\ plugin\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/openbq-org/finos-workspace-plugins/66ec67f956fb060787d19cb0c5d98311c383235e/.github/workflows/ag-grid.yml#L48",
+  "",
+  ""
+ ]
+}

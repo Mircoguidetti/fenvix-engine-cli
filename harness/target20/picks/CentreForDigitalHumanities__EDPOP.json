@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-backend \\(3\\.9\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/CentreForDigitalHumanities/EDPOP/122969e5b6a06f65b6096af51cd1169fadaeb941/.github/workflows/test.yml#L25 services.postgres.image postgres:latest",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/CentreForDigitalHumanities/EDPOP/122969e5b6a06f65b6096af51cd1169fadaeb941/.github/workflows/test.yml#L62 step: cd backend && pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/CentreForDigitalHumanities/EDPOP/122969e5b6a06f65b6096af51cd1169fadaeb941/.github/workflows/test.yml#L48 step `Download and run Blazegraph`: java -jar blazegraph.jar &",
+   "cmd": "cd backend && pytest",
+   "library": null,
+   "app_test": "test target: `cd backend && pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-backend \\(3\\.9\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.9"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/CentreForDigitalHumanities/EDPOP/122969e5b6a06f65b6096af51cd1169fadaeb941/.github/workflows/test.yml#L62",
+  "https://raw.githubusercontent.com/CentreForDigitalHumanities/EDPOP/122969e5b6a06f65b6096af51cd1169fadaeb941/backend/pytest.ini",
+  "config without -n"
+ ]
+}

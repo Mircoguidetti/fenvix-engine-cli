@@ -1,0 +1,62 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ testleri"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "backend testleri",
+   "postgres": "https://raw.githubusercontent.com/diyak-firat/diyak-web/40f1b6eff6a32d67b045c89b450e1c4be4411f64/.github/workflows/backend.yml#L26 services.db.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/diyak-firat/diyak-web/40f1b6eff6a32d67b045c89b450e1c4be4411f64/.github/workflows/backend.yml#L51 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PASSWORD": "yalnizca-ci",
+    "DJANGO_SETTINGS_MODULE": "config.settings.production",
+    "DJANGO_SECRET_KEY": "yalnizca-ci-icin-uzun-ve-rastgele-gorunen-bir-anahtar-0123456789",
+    "DJANGO_ALLOWED_HOSTS": "panel.ornek.org"
+   },
+   "regex": "backend\\ testleri",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/diyak-firat/diyak-web/40f1b6eff6a32d67b045c89b450e1c4be4411f64/.github/workflows/backend.yml#L51",
+  "https://raw.githubusercontent.com/diyak-firat/diyak-web/40f1b6eff6a32d67b045c89b450e1c4be4411f64/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

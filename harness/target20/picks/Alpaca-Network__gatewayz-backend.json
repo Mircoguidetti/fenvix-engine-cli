@@ -1,0 +1,58 @@
+{
+ "workflow_file": "migrations-db-test.yml",
+ "workflow_path": ".github/workflows/migrations-db-test.yml",
+ "test_workflow_file": ".github/workflows/migrations-db-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Apply\\ migrations\\ \\+\\ SQL\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sql",
+   "name": "Apply migrations + SQL tests",
+   "postgres": "https://raw.githubusercontent.com/Alpaca-Network/gatewayz-backend/68328145598e0be4ff02444b9e4e33da6df8daf4/.github/workflows/migrations-db-test.yml#L49 step: supabase db start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Alpaca-Network/gatewayz-backend/68328145598e0be4ff02444b9e4e33da6df8daf4/.github/workflows/migrations-db-test.yml#L58 step: pip install -r requirements.txt \"psycopg[binary]>=3.2,<4\" pytest pytest-timeout"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install -r requirements.txt \"psycopg[binary]>=3.2,<4\" pytest pytest-timeout",
+   "library": null,
+   "app_test": "test target: `pip install -r requirements.txt \"psycopg[binary]>=3.2,<4\" pytest pytest-timeout` in .",
+   "step_env": {},
+   "env": {
+    "GATEWAYZ_TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+   },
+   "regex": "Apply\\ migrations\\ \\+\\ SQL\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/Alpaca-Network/gatewayz-backend/68328145598e0be4ff02444b9e4e33da6df8daf4/pytest.ini#L24",
+  "https://raw.githubusercontent.com/Alpaca-Network/gatewayz-backend/68328145598e0be4ff02444b9e4e33da6df8daf4/pytest.ini#L24",
+  ""
+ ]
+}

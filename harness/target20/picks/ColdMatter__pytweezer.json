@@ -1,0 +1,58 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ColdMatter/pytweezer/665ff65b2c8c5a2ea622538504c10e68566812ca/.github/workflows/tests.yml#L23 services.postgres.image timescale/timescaledb:latest-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ColdMatter/pytweezer/665ff65b2c8c5a2ea622538504c10e68566812ca/.github/workflows/tests.yml#L50 step: uv run pytest tests/ -q -rs -n auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -q -rs -n auto",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -q -rs -n auto` in .",
+   "step_env": {},
+   "env": {
+    "PYTWEEZER_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/ColdMatter/pytweezer/665ff65b2c8c5a2ea622538504c10e68566812ca/.github/workflows/tests.yml#L50",
+  "",
+  ""
+ ]
+}

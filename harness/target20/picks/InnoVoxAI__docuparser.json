@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/backend-ci.yaml",
+ "caller_job": "backend-tests",
+ "test_job_names": [
+  "backend\\-tests / test\\-core"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "test-core",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InnoVoxAI/docuparser/bf3a197347ddef8826b5d1d5762ddea406195c15/.github/workflows/backend-ci.yaml#L58 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InnoVoxAI/docuparser/bf3a197347ddef8826b5d1d5762ddea406195c15/.github/workflows/backend-ci.yaml#L95 step: uv run --frozen pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q` in docuparse-project/backend-core",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "docuparse",
+    "POSTGRES_USER": "docuparse",
+    "POSTGRES_PASSWORD": "docuparse",
+    "DOCUPARSE_REQUIRE_POSTGRES": "true",
+    "DOCUPARSE_STORAGE_BACKEND": "local",
+    "DOCUPARSE_EVENT_BUS": "local",
+    "DEPLOYMENT_ENVIRONMENT": "test",
+    "SECRET_KEY": "ci-only-secret-key-not-used-anywhere-else"
+   },
+   "regex": "backend\\-tests / test\\-core",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InnoVoxAI/docuparser/bf3a197347ddef8826b5d1d5762ddea406195c15/.github/workflows/backend-ci.yaml#L95",
+  "https://raw.githubusercontent.com/InnoVoxAI/docuparser/bf3a197347ddef8826b5d1d5762ddea406195c15/docuparse-project/backend-core/pytest.ini",
+  "config without -n"
+ ]
+}
