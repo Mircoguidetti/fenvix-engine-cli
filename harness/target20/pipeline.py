@@ -571,7 +571,7 @@ def pending_b():
     return pending
 
 
-def plan_b(n, dry=False):
+def plan_b(n, dry=False, runners=None):
     """Entries of the next B request, in star order. Returns (entries, k3_todo, counting, screened, charged).
 
     Wave 2 (plan items 3-6, founder 2026-12-01): no category caps; run_for = all categories;
@@ -601,6 +601,8 @@ def plan_b(n, dry=False):
             break  # keep star order: stop at the first candidate not yet picked
         if p.get("none") or p.get("error"):
             continue
+        if runners and p.get("runner") not in runners:
+            continue  # W2-4 Node first (coordinator 2026-12-03): only these runners in this plan
         par = load_par(r)
         if par is None:
             break
@@ -652,16 +654,21 @@ def plan_b(n, dry=False):
     return ent, todo, still_counting(screened, charged), screened, charged
 
 
-def cmd_next_b(n):
-    ent, todo, counting, _, _ = plan_b(n)
+def runner_arg(i):
+    """Optional comma-separated runner filter at argv[i] (W2-4), e.g. vitest,node:test."""
+    return set(sys.argv[i].split(",")) if len(sys.argv) > i else None
+
+
+def cmd_next_b(n, runners=None):
+    ent, todo, counting, _, _ = plan_b(n, runners=runners)
     if ent:
         write_req({"mode": "B", "route": route(), "entries": ent})
     print("counting:", counting, "| K3 check still to run (star order):", len(todo))
 
 
-def cmd_k3_todo(n):
+def cmd_k3_todo(n, runners=None):
     """Rows the next cmd_next_b reaches that have no K3 file yet, in star order (for k3session.py)."""
-    todo = plan_b(n, dry=True)[1]
+    todo = plan_b(n, dry=True, runners=runners)[1]
     print(" ".join(todo))
 
 
@@ -931,7 +938,7 @@ if __name__ == "__main__":
     elif c == "parallel-all":
         cmd_parallel_all()
     elif c == "k3-todo":
-        cmd_k3_todo(int(sys.argv[2]))
+        cmd_k3_todo(int(sys.argv[2]), runner_arg(3))
     elif c == "extras-all":
         cmd_extras_all()
     elif c == "next-e":
@@ -939,7 +946,7 @@ if __name__ == "__main__":
     elif c == "next-h":
         cmd_next_h(int(sys.argv[2]))
     elif c == "next-b":
-        cmd_next_b(int(sys.argv[2]))
+        cmd_next_b(int(sys.argv[2]), runner_arg(3))
     elif c == "build":
         cmd_build()
     elif c == "status":

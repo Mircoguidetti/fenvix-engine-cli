@@ -737,5 +737,20 @@ class LibraryJob(unittest.TestCase):
         "library dirs not named sdk/client/libs/library (a bare `lib/` is app code in many repos and is not read as a library)")
 
 
+class NodeFirst(unittest.TestCase):
+    """Priority amendment (coordinator 2026-12-03): the first version is Node only; Vitest and node:test rows first."""
+
+    def test_W24_plan_b_runner_filter_skips_other_runners(self):
+        with World() as w:
+            py = w.add(1, runner="pytest")          # no K3 yet: without the filter the plan stops here
+            vt = w.add(2, k3=K3_NO, runner="vitest")
+            nt = w.add(3, k3=K3_NO, runner="node:test")
+            w.add(4, k3=K3_NO, runner="jest")
+            ent, todo = P.plan_b(50, runners={"vitest", "node:test"})[:2]
+            self.assertEqual([e["repo"] for e in ent], [vt, nt])
+            self.assertEqual(todo, [])
+            self.assertEqual(P.plan_b(50)[1], [py])  # unchanged without the filter
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
