@@ -46,9 +46,9 @@ for n in $(seq 1 $NL); do
   unshare -m -p -f -n --propagation private bash $H/run_lane_pg.sh $n $L > $D/l$n.log 2>&1 &
 done
 for n in $(seq 1 $NL); do while [ ! -s $D/$n/ns ]; do sleep 0.2; done; done
-NSARGS=$(for n in $(seq 1 3); do [ -s $D/$n/ns ] && cat $D/$n/ns || echo 0; done | tr '\n' ' ')
+NSARGS=$(for n in $(seq 1 3); do [ -s $D/$n/ns ] && echo $(cat $D/$n/ns) || echo 0; done | tr "\n" " ")
 BPFTRACE_MAX_STRLEN=200 bpftrace -B line -q $H/r2/sensor2.bt $NSARGS > $D/trace.out 2>$D/trace.err &
-BP=$!; while ! grep -q . $D/trace.out 2>/dev/null; do sleep 0.5; for n in $(seq 1 $NL); do nsenter -t $(pgrep -f "run_lane_pg.sh $n " | head -1) -m true 2>/dev/null; done; done
+BP=$!; while ! grep -q . $D/trace.out 2>/dev/null; do sleep 0.5; kill -0 $BP 2>/dev/null || { log "SENSOR FAILED: $(head -c 300 $D/trace.err)"; pkill -f run_lane_pg.sh; exit 4; }; for n in $(seq 1 $NL); do nsenter -t $(pgrep -f "run_lane_pg.sh $n " | head -1) -m true 2>/dev/null; done; done
 log "sensor attached; lanes go ($(for n in $(seq 1 $NL); do cat $D/$n/pg-ready.txt; done | tr '\n' ';'))"
 for n in $(seq 1 $NL); do touch $D/$n/go; done
 while pgrep -f "run_lane_pg.sh [0-9] " >/dev/null; do sleep 0.5; done; sleep 1; kill -INT $BP; for i in $(seq 1 40); do kill -0 $BP 2>/dev/null || break; sleep 0.5; done; kill -9 $BP 2>/dev/null
