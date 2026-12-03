@@ -191,6 +191,7 @@ class ServicesHook:
         info = json.loads(_ok(['docker', 'inspect', s.container], 'docker inspect'))[0]
         args = list(info['Args'] or [])
         cenv = dict(e.split('=', 1) for e in (info['Config'].get('Env') or []) if '=' in e)
+        extra = {}
         if s.kind == 'postgres':
             # the service's own credentials, from the container (point 4: the engine authenticates as the service asks)
             s.user = s.user or cenv.get('POSTGRES_USER') or 'postgres'
@@ -233,7 +234,10 @@ class ServicesHook:
             args = _after(args, ('valkey-server', 'redis-server'))
             run_as = user
             extra = {'acl': acl}
-        return {'base': base, 'img': root, 'image': image_id, 'uid': uid, 'gid': gid, 'args': args, 'run_as': run_as, **extra}
+        # the image's own PATH (a Debian Postgres image keeps its server in /usr/lib/postgresql/<major>/bin)
+        path = cenv.get('PATH') or '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+        return {'base': base, 'img': root, 'image': image_id, 'uid': uid, 'gid': gid, 'args': args, 'run_as': run_as,
+                'path': path, **extra}
 
     def _image_psql(self, root):
         import glob
@@ -355,7 +359,7 @@ class ServicesHook:
             sock = img + sockdir + '/server.sock'
         log = open(os.path.join(d, 'server.log'), 'w')
         st['server'] = subprocess.Popen(['nsenter', '--net', '-t', str(lane.init_pid), 'chroot', img, '/usr/bin/env', '-i',
-                                         'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin', 'LANG=en_US.utf8', *env, *cmd],
+                                         'PATH=' + c['path'], 'LANG=en_US.utf8', *env, *cmd],
                                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         st['sock'] = sock; st['sockdir'] = img + sockdir
         self._wait(lambda: self._server_ready(s, st), 'server %s' % s.key, st['server'])

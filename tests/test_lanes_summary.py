@@ -61,8 +61,8 @@ def test_register_ineligible_job_runs_in_one_lane(tmp_path):
     from lanes import register
     from test_lanes_eligible import workflow, project
     env = workflow(tmp_path, 'pg_only.yml')
-    hooks, why = register.services_hooks(env, 'vitest', 2, project(tmp_path, '3.2.7'), str(tmp_path / 'c'))
-    assert len(hooks) == 1 and why.startswith('E10')
+    hooks, why = register.services_hooks(env, 'vitest', 1, project(tmp_path, '4.1.12'), str(tmp_path / 'c'))   # E1: one lane
+    assert len(hooks) == 1 and why.startswith('E1')
     from lanes import services
     st = hooks[0].job_start(services.H.JobInfo(project=str(tmp_path), workdir=str(tmp_path / 'w'), state_dir=str(tmp_path / 's'),
                                                env=env, order=[], lanes=2))

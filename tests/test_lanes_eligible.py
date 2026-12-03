@@ -59,15 +59,26 @@ def test_e2_reads_postgres_and_redis_services(tmp_path):
     assert why == '' and [(s.kind, s.host_ports, s.container_ports) for s in svcs] == [('postgres', [15432], [5432]), ('valkey', [16379], [6379])]
 
 
-@pytest.mark.parametrize('wf,word', [('none.yml', 'no services'), ('matrix.yml', 'matrix'), ('pg_mysql.yml', 'neither'),
+@pytest.mark.parametrize('wf,word', [('none.yml', 'no services'), ('matrix_services.yml', 'matrix'), ('pg_mysql.yml', 'neither'),
                                      ('two_pg.yml', 'Postgres services'), ('pg_comment_item.yml', 'unreadable')])
 def test_e2_no(tmp_path, wf, word):
-    """card: protects=E2's "no" cases: no services, a matrix-expanded job, a service kind with no copy (it would stay a
-    door), two Postgres services (v1's S1), and an unreadable workflow (a "- # comment" sequence item, read fail-closed,
-    never a crash; code review 1 B3); fails_when=any of them reads as yes; no_claim=every YAML feature."""
+    """card: protects=E2's "no" cases: no services, a matrix job whose services read the matrix (amendment section 10:
+    the services may differ per entry), a service kind with no copy (it would stay a door), two Postgres services (v1's
+    S1), and an unreadable workflow (a "- # comment" sequence item, read fail-closed, never a crash; code review 1 B3);
+    fails_when=any of them reads as yes; no_claim=every YAML feature."""
     from lanes import eligible as E
     svcs, why = E.read_workflow(workflow(tmp_path, wf))
     assert svcs is None and why.startswith('E2') and word in why, why
+
+
+def test_e2_matrix_with_fixed_services(tmp_path):
+    """card: protects=amendment section 10: a matrix-expanded job whose services: block has no ${{ }} expression is
+    read (the services are the same in every entry; each entry is its own job); fails_when=such a job is refused (rekey's
+    shards, plur's Node versions); no_claim=matrix entries that differ in their environment (each entry is checked on
+    its own run)."""
+    from lanes import eligible as E
+    svcs, why = E.read_workflow(workflow(tmp_path, 'matrix.yml', 15432))
+    assert why == '' and [(s.kind, s.host_ports) for s in svcs] == [('postgres', [15432])]
 
 
 def test_e2_reusable_and_composite(tmp_path):
@@ -91,8 +102,10 @@ def test_e3_address_rules(tmp_path):
     ok, why = E.find_address({**env, 'DATABASE_URL': 'postgres://app:pw@localhost:15432/appdb'}, pg)
     assert why == '' and (ok.host, ok.port, ok.user, ok.password, ok.db) == ('localhost', 15432, 'app', 'pw', 'appdb')
     assert 'not at the service' in E.find_address({**env, 'DATABASE_URL': 'postgres://app:pw@db.example.com:5432/appdb'}, pg)[1]
-    assert '2 databases' in E.find_address({**env, 'DATABASE_URL': 'postgres://a:b@localhost:15432/one',
-                                             'TEST_DATABASE_URL': 'postgres://a:b@localhost:15432/two'}, pg)[1]
+    # amendment section 10: two databases on the service are eligible (the copy is the whole cluster)
+    two, why = E.find_address({**env, 'DATABASE_URL': 'postgres://a:b@localhost:15432/one',
+                               'TEST_DATABASE_URL': 'postgres://a:b@localhost:15432/two'}, pg)
+    assert why == '' and two.port == 15432
     assert 'names no database' in E.find_address({**env, 'DATABASE_URL': 'postgres://a:b@localhost:15432'}, pg)[1]
     assert 'no variable' in E.find_address(env, pg)[1]
 
@@ -119,32 +132,26 @@ def test_e1_runner_and_lanes(tmp_path):
     assert 'E1' in E.eligible(env, 'vitest', 1, project(tmp_path)).reason
 
 
-@pytest.mark.parametrize('ver,ok', [('3.2.7', False), ('2.1.9', False), ('4.1.12', True)])
-def test_e10_vitest_version(tmp_path, ver, ok):
-    """card: protects=E10 as v1 states it (main-eng-review-dbl-v1 :542-547): Vitest below 4, or a version that cannot
-    be read, is not eligible; fails_when=Vitest 2 or 3 passes E10; no_claim=whether E10 still serves the new method
-    (REPORT-DB open item: it guarded v1's worker-stop signal)."""
+def test_e10_dropped(tmp_path):
+    """card: protects=amendment section 10: E10 (Vitest below 4) is gone, the runner's Vitest support is M0's check
+    (M5); fails_when=a Vitest 2 or 3 project, or one whose version cannot be read, is refused by the database's
+    eligibility; no_claim=M0's own runner checks."""
     from lanes import eligible as E
-    r = E.check_e10(project(tmp_path, ver))
-    assert (r == '') == ok, r
-    if not ok:
-        assert r.startswith('E10: Vitest %s' % ver)
-
-
-def test_e10_unreadable_version(tmp_path):
-    from lanes import eligible as E
+    env = workflow(tmp_path, 'none.yml')
+    for ver in ('2.1.9', '3.2.7'):
+        assert not E.eligible(env, 'vitest', 2, project(tmp_path, ver)).reason.startswith('E10')
     p = tmp_path / 'empty'; p.mkdir()
-    assert E.check_e10(str(p)).startswith('E10')
+    assert not E.eligible(env, 'vitest', 2, str(p)).reason.startswith('E10')
 
 
 # ---- E4-E9 against real services
 
 class Services:
-    def __init__(self, tmp, env_extra=(), pg_args=(), wf='pg_only.yml'):
+    def __init__(self, tmp, env_extra=(), pg_args=(), wf='pg_only.yml', image=PG):
         self.id = uuid.uuid4().hex[:6]
         self.pg = 'fxel-pg-' + self.id
         subprocess.run(['docker', 'run', '-d', '--name', self.pg, '-e', 'POSTGRES_USER=postgres', '-e', 'POSTGRES_PASSWORD=postgres',
-                        '-e', 'POSTGRES_DB=appdb', *env_extra, '-p', '127.0.0.1::5432', PG, *pg_args], check=True, capture_output=True)
+                        '-e', 'POSTGRES_DB=appdb', *env_extra, '-p', '127.0.0.1::5432', image, *pg_args], check=True, capture_output=True)
         self.port = int(subprocess.run(['docker', 'port', self.pg, '5432/tcp'], capture_output=True, text=True).stdout.split(':')[-1])
         for _ in range(300):
             if subprocess.run(['psql', 'postgres://postgres:postgres@127.0.0.1:%d/appdb' % self.port, '-qAtXc', 'select 1'],
@@ -153,6 +160,9 @@ class Services:
             time.sleep(0.1)
         self.sql("create role app login password 'app_pw'")
         self.env = workflow(tmp, wf, self.port)
+        if image != PG:   # the workflow names the image the service runs (E7 finds the container by it)
+            p = Path(self.env['GITHUB_WORKSPACE']) / '.github' / 'workflows' / wf
+            p.write_text(p.read_text().replace('postgres:16-alpine', image))
         self.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:%d/appdb' % self.port
 
     def sql(self, s, db='appdb'):
@@ -196,36 +206,27 @@ def test_e4_non_superuser(svc, tmp_path):
 
 
 @needs
-def test_e8_track_counts_in_a_settings_row(svc, tmp_path):
-    """card: protects=E8: a pg_db_role_setting row naming track_counts is not eligible, and the control passes after
-    RESET; fails_when=it gets lanes; no_claim=whether E8 still serves the new method (REPORT-DB open item)."""
+def test_e8_e9_dropped(svc, tmp_path):
+    """card: protects=amendment section 10: E8 (track_counts in a settings row) and E9 (log_statement / log_min_* in a
+    settings row) are gone (they guarded v1's log footprint); a job with such settings and Vitest 2 is eligible;
+    fails_when=either still refuses; no_claim=that those settings do not matter to the tests (they are copied with the
+    cluster and the fingerprint's settings item covers them)."""
     from lanes import eligible as E
     svc.sql('alter database appdb set track_counts = off')
-    e = E.eligible(svc.env, 'vitest', 2, project(tmp_path, '4.1.12'))
-    assert not e.ok and 'E8' in e.reason, e.reason
-    svc.sql('alter database appdb reset track_counts')
-    assert E.eligible(svc.env, 'vitest', 2, project(tmp_path, '4.1.12')).ok
-
-
-@needs
-def test_e9_role_setting(svc, tmp_path):
-    """card: protects=E9: ALTER ROLE ... SET log_statement in a settings row is not eligible (P20); fails_when=it gets
-    lanes; no_claim=whether E9 still serves the new method (REPORT-DB open item)."""
-    from lanes import eligible as E
     svc.sql("alter role app set log_statement = 'none'")
-    e = E.eligible(svc.env, 'vitest', 2, project(tmp_path, '4.1.12'))
-    assert not e.ok and 'E9' in e.reason, e.reason
+    e = E.eligible(svc.env, 'vitest', 2, project(tmp_path, '2.1.9'))
+    assert e.ok, e.reason
 
 
 @needs
-def test_e9_log_min_messages_fatal(tmp_path):
-    """card: protects=E9: a server started with log_min_messages=fatal is not eligible (rv4); fails_when=it gets lanes;
+def test_e9_log_min_messages_fatal_dropped(tmp_path):
+    """card: protects=a server started with log_min_messages=fatal is eligible (E9 gone); fails_when=it is refused;
     no_claim=none."""
     from lanes import eligible as E
     s = Services(tmp_path, pg_args=('-c', 'log_min_messages=fatal'))
     try:
         e = E.eligible(s.env, 'vitest', 2, project(tmp_path, '4.1.12'))
-        assert not e.ok and 'E9' in e.reason, e.reason
+        assert e.ok, e.reason
     finally:
         s.rm()
 
@@ -252,9 +253,27 @@ def test_e7_no_container_publishes_the_port(svc, tmp_path):
     assert not e.ok and 'E7' in e.reason, e.reason
 
 
-@pytest.mark.parametrize('num,ok', [(160004, True), (169999, True), (150010, False), (170000, False)])
+@pytest.mark.parametrize('num,ok', [(160004, True), (169999, True), (170002, True), (180001, True), (150010, False), (190000, False)])
 def test_e5_server_major(num, ok):
-    """card: protects=E5: only server major 16 is eligible (read with SHOW server_version_num); fails_when=15 or 17
-    gets lanes (Unitae runs 17); no_claim=the live read (the control test reads 16 from the real service)."""
+    """card: protects=E5 (amendment section 10): majors 16, 17 and 18 are eligible (the majors on which the copy,
+    fingerprint and byte-hash tests pass on the official image: test_lanes_versions.py), any other is not; fails_when=15
+    or 19 gets lanes, or 17/18 are refused; no_claim=the live read (test_eligible_per_image reads each image's server)."""
     from lanes import eligible as E
     assert (E.check_e5(num) == '') == ok
+
+
+@needs
+@pytest.mark.parametrize('image', ['postgres:16-alpine', 'postgres:17-alpine', 'postgres:18-alpine', 'pgvector/pgvector:pg16'])
+def test_eligible_per_image(tmp_path, image):
+    """card: protects=a job whose service is each of the images section 10 names (Postgres 16, 17, 18, and plur's
+    pgvector pg16) is eligible, with the server version read live from the service; fails_when=one of them is refused
+    (or another major slips in: test_e5_server_major); no_claim=that the hook's cycle works on it (test_lanes_versions.py)."""
+    if subprocess.run(['docker', 'image', 'inspect', image], capture_output=True).returncode != 0:
+        pytest.skip('%s not present' % image)
+    from lanes import eligible as E
+    s = Services(tmp_path, image=image)
+    try:
+        e = E.eligible(s.env, 'vitest', 2, project(tmp_path, '2.1.9'))
+        assert e.ok, e.reason
+    finally:
+        s.rm()

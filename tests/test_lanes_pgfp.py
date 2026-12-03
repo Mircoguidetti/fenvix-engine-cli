@@ -38,10 +38,10 @@ SCHEMA = ("create table t (id serial primary key, v text); insert into t (v) val
 class Server:
     """A server on a random host port. image=None: a fresh one from the job image (data outside the image's volume, in
     /pgdata), with SCHEMA; image=<tag>: a copy started from a committed base (the lanes' situation: copies of one)."""
-    def __init__(self, image=None):
+    def __init__(self, image=None, fresh=IMAGE):
         self.name = 'fxfp-' + uuid.uuid4().hex[:8]
         subprocess.run(['docker', 'run', '-d', '--name', self.name, '-e', 'POSTGRES_USER=app', '-e', 'POSTGRES_PASSWORD=pw',
-                        '-e', 'POSTGRES_DB=appdb', '-e', 'PGDATA=/pgdata', '-p', '127.0.0.1::5432', image or IMAGE,
+                        '-e', 'POSTGRES_DB=appdb', '-e', 'PGDATA=/pgdata', '-p', '127.0.0.1::5432', image or fresh,
                         '-c', 'max_prepared_transactions=5'], check=True, capture_output=True)
         out = subprocess.run(['docker', 'port', self.name, '5432/tcp'], capture_output=True, text=True, check=True).stdout
         self.port = int(out.split(':')[-1])
@@ -73,9 +73,15 @@ class Server:
         subprocess.run(['docker', 'rm', '-f', self.name], capture_output=True)
 
 
-@pytest.fixture(scope='module')
-def base_image():
-    s = Server()
+IMAGES = ['postgres:16-alpine', 'postgres:17-alpine', 'postgres:18-alpine', 'pgvector/pgvector:pg16']
+
+
+@pytest.fixture(scope='module', params=IMAGES)
+def base_image(request):
+    """Every test that uses two servers runs on each image E5 accepts (hook interface amendment section 10)."""
+    if subprocess.run(['docker', 'image', 'inspect', request.param], capture_output=True).returncode != 0:
+        pytest.skip('%s not present' % request.param)
+    s = Server(fresh=request.param)
     tag = 'fxfp-base:' + uuid.uuid4().hex[:8]
     subprocess.run(['docker', 'stop', s.name], check=True, capture_output=True)
     subprocess.run(['docker', 'commit', s.name, tag], check=True, capture_output=True)

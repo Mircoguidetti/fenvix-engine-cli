@@ -1,14 +1,16 @@
-"""Eligibility E1-E10 for the lanes' services (plan D3), ported from DB lanes v1 (`ce63ef998` runner/dblanes.py:
+"""Eligibility for the lanes' services (plan D3: v1's E1-E10, as amended), ported from DB lanes v1 (`ce63ef998` runner/dblanes.py:
 `eligible` :825, `read_workflow` :420, `find_address` :502; rules in new-brain main-eng-review-dbl-v1-20261201.md R1).
 
 Changes from v1, each from a later text that wins:
   - E2 reads services as the method change M2 does (block A trip section 5): every job service gets a private copy per
     lane, Postgres and Redis/Valkey; so the job is eligible with exactly one Postgres service (v1's S1) and any number of
     Redis/Valkey services. Any other service kind: no (a service with no copy would stay a door).
-  - E4, E5, E8, E9 and E6 are read through the service image's own psql (`docker exec <service> psql`), not the host's
+  - E4, E5 and E6 are read through the service image's own psql (`docker exec <service> psql`), not the host's
     (hook interface amendment 20261203 point 3): E6 is "the service image has psql".
   - E7 finds every service's container the v1 way (`docker ps --filter publish=<port> --filter ancestor=<image>`,
     exactly one), for the hook's copies; v1's log reading (R8) is not ported.
+Amendment section 10 (hook interface amendment, new-brain b589987): a matrix job is eligible when its services read no
+matrix expression; E3's "one database" goes; E5 accepts majors 16, 17 and 18; E8, E9 and E10 go (they guarded v1).
 Everything else is v1's text. Any "no": the job runs in one lane (HookStart.one_lane with the E reason).
 Standard library only.
 """
@@ -29,7 +31,6 @@ URL_RE = re.compile(r"^(postgres|postgresql|postgresql\+[A-Za-z0-9_]+)://", re.I
 REDIS_URL_RE = re.compile(r"^rediss?://", re.I)
 PG_IMAGE_RE = re.compile(r"postgres|postgis|pgvector|timescale", re.I)  # the review's dbl/svc.py read
 REDIS_IMAGE_RE = re.compile(r"(^|/)(redis|valkey)(:|@|$)|(^|/)(redis|valkey)-", re.I)
-LOG_MIN_OK = {"error", "warning", "notice", "info", "debug1", "debug2", "debug3", "debug4", "debug5"}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -280,9 +281,13 @@ def read_workflow(env: dict) -> tuple[list | None, str]:
     if not isinstance(j, dict):
         return None, f"E2: job {job} not found in {rel}"
     strat = j.get("strategy")
-    if isinstance(strat, dict) and "matrix" in strat or (strat is not None and not isinstance(strat, dict)):
-        return None, f"E2: job {job} is matrix-expanded"
     svcs = j.get("services")
+    if strat is not None and not isinstance(strat, dict):
+        return None, f"E2: job {job} strategy not read"
+    # amendment section 10: a matrix-expanded job is eligible when its services: block has no ${{ }} expression (the
+    # services are the same in every entry; each entry is its own job, compared entry for entry)
+    if isinstance(strat, dict) and "matrix" in strat and "${{" in json.dumps(svcs, default=str):
+        return None, f"E2: job {job} is matrix-expanded and its services read the matrix (${{{{ }}}} in services:)"
     if not isinstance(svcs, dict) or not svcs:
         return None, f"E2: job {job} declares no services"
     out = []
@@ -324,6 +329,7 @@ class Addr:
     user: str
     password: str | None
     db: str
+    dbs: list = field(default_factory=list)   # every database the addresses name (amendment section 10)
 
 
 def _url_parts(v: str):
@@ -377,16 +383,18 @@ def find_address(env: dict, svc: Service) -> tuple[Addr | None, str]:
                                  "password": env.get("PGPASSWORD")}))
     if not found:
         return None, "E3: no variable of the step's environment is a Postgres address of the service"
-    dbs = {p["db"] for _, p in found}
-    if len(dbs) != 1:
-        return None, f"E3: the addresses name {len(dbs)} databases ({', '.join(sorted(dbs))})"
+    # amendment section 10: several databases on the service are eligible (the copy is the whole cluster and the
+    # fingerprint covers every database); the job's database is the first variable's (sorted), the others are checked too
+    dbs = [p["db"] for _, p in found]
     creds = {(p["user"], p["password"]) for _, p in found}
     if len(creds) != 1:
         return None, "E3: the addresses carry different credentials"
     p = found[0][1]
     if not p["user"]:
         return None, "E3: the address names no user"
-    return Addr(p["host"], p["port"], p["user"], p["password"], dbs.pop()), ""
+    a = Addr(p["host"], p["port"], p["user"], p["password"], dbs[0])
+    a.dbs = sorted(set(dbs))
+    return a, ""
 
 
 def redis_password(env: dict, svc: Service) -> str | None:
@@ -425,29 +433,10 @@ class Elig:
     services: list = field(default_factory=list)   # [HookService], Postgres first
 
 
-def check_e10(project: str) -> str:
-    """E10 (main-eng-review-dbl-v1-20261201.md :542-547): Vitest whose version, read from vitest/package.json resolved
-    from the project directory with Node's require.resolve (as detjs finds it), is below 4, or cannot be read: no."""
-    node = shutil.which("node")
-    v = None
-    if node:
-        try:
-            r = subprocess.run([node, "-e", "process.stdout.write(require(require.resolve('vitest/package.json', "
-                                "{paths: [process.argv[1]]})).version)", project], capture_output=True, text=True, timeout=60)
-            v = r.stdout.strip() if r.returncode == 0 else None
-        except (OSError, subprocess.TimeoutExpired):
-            v = None
-    try:
-        major = int(v.split(".")[0]) if v else None
-    except ValueError:
-        major = None
-    if major is None or major < 4:
-        return f"E10: Vitest {v or '(version not read)'} has no worker-stop signal for database lanes; the job runs as today"
-    return ""
-
-
 def check_e5(version_num: int) -> str:
-    return "" if 160000 <= version_num < 170000 else f"E5: server version {version_num} (16 only)"
+    """E5 (amendment section 10): the majors on which the copy, fingerprint and byte-hash tests pass on the official
+    image (tests/test_lanes_versions.py): 16, 17 and 18."""
+    return "" if 160000 <= version_num < 190000 else f"E5: server version {version_num} (16, 17 or 18 only)"
 
 
 def _container(docker: str, port: int, image: str) -> tuple[str | None, str]:
@@ -466,7 +455,7 @@ def _container(docker: str, port: int, image: str) -> tuple[str | None, str]:
 
 
 class _Q:
-    """The service image's own psql, inside the service container, with the job's credentials (E4, E5, E8, E9)."""
+    """The service image's own psql, inside the service container, with the job's credentials (E3, E4, E5)."""
 
     def __init__(self, docker, cid, job: Addr):
         self.docker, self.cid, self.job = docker, cid, job
@@ -487,10 +476,6 @@ def eligible(env: dict, runner: str, workers: int, project: str, docker: str = "
         return Elig(False, f"E1: runner {runner} (Vitest, Jest or node:test only)")
     if workers <= 1:
         return Elig(False, f"E1: {workers} lane")
-    if runner == "vitest":
-        why = check_e10(project)
-        if why:
-            return Elig(False, why)
     svcs, why = read_workflow(env)
     if not svcs:
         return Elig(False, why)
@@ -520,22 +505,12 @@ def eligible(env: dict, runner: str, workers: int, project: str, docker: str = "
         why = check_e5(int(q("SHOW server_version_num")))
         if why:
             return Elig(False, why)
-        tc = q("SELECT current_setting('track_counts') || ' ' || (SELECT count(*) FROM pg_db_role_setting, "
-               "unnest(setconfig) c WHERE c ILIKE 'track_counts=%')")
-        if tc != "on 0":
-            return Elig(False, f"E8: track_counts {tc.split()[0]}, {tc.split()[1]} settings rows name it")
-        n9 = q("SELECT count(*) FROM pg_db_role_setting s, unnest(s.setconfig) c WHERE s.setdatabase IN "
-               f"(0, (SELECT oid FROM pg_database WHERE datname = {_lit(job.db)})) AND lower(split_part(c,'=',1)) "
-               "IN ('log_statement','log_min_messages','log_min_error_statement')")
-        if n9 != "0":
-            return Elig(False, f"E9: {n9} settings rows of the job database or all databases name log_statement or log_min_*")
-        lmm = q("SHOW log_min_messages")
-        if lmm not in LOG_MIN_OK:
-            return Elig(False, f"E9: server log_min_messages = {lmm}")
-        if q(f"SELECT count(*) FROM pg_database WHERE datname = {_lit(job.db)} AND datallowconn AND NOT datistemplate") != "1":
-            return Elig(False, f"E3: job database {job.db} not found or not connectable")
+        # E8, E9 (v1's log footprint) and E10 (v1's worker-stop measurement) are gone: amendment section 10
+        for db in job.dbs or [job.db]:
+            if q(f"SELECT count(*) FROM pg_database WHERE datname = {_lit(db)} AND datallowconn AND NOT datistemplate") != "1":
+                return Elig(False, f"E3: job database {db} not found or not connectable")
     except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
-        return Elig(False, f"E4/E5/E8/E9: {e}")
+        return Elig(False, f"E4/E5: {e}")
     return Elig(True, "", job, out)
 
 
