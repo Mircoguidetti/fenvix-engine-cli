@@ -105,10 +105,30 @@ def _ok(args, what, **k):
     return r.stdout
 
 
+# Plan D5 (founder Q1 = A, 2026-12-03, next to S4) and the method-change amendment's decision 1: what the proof does not
+# cover, shown next to it in the summary. S4's sizes text is v1's (main-eng-review-dbl-v1-20261201.md :812-815).
+DECLARED_LIMITS = (
+    "Q1: the order of rows a query returns without ORDER BY is not part of the proof",
+    "D5: relation sizes after rows were removed (the dead space of removed or rolled-back rows) are not measured: sizes "
+    "of tables and of the database (pg_relation_size, pg_table_size, pg_total_relation_size, pg_indexes_size, "
+    "pg_database_size, reltuples, relpages) are outside the proof",
+    "S4: planner statistics after ANALYZE or autovacuum are counters, outside the proof",
+    "relfilenode: a table's storage number (pg_class.relfilenode, pg_relation_filenode, pg_relation_filepath) is "
+    "compared only as 'unchanged since job start' or 'new' (amendment decision 1), not by its value",
+)
+
+
+def declared_limits() -> list[str]:
+    return list(DECLARED_LIMITS)
+
+
 class ServicesHook:
     name = 'services'
 
-    def __init__(self, services: list[Service], cache_dir: str):
+    def __init__(self, services: list[Service], cache_dir: str, one_lane: str | None = None):
+        """one_lane: a reason known before job start (an eligibility "no", register.py): job_start returns it."""
+        self.preset_one_lane = one_lane
+        self.started = None
         self.services = services
         self.cache = cache_dir
         self.copies = {}        # key -> {'base': dir, 'img': root, 'uid': n, 'gid': n, 'args': [...], 'run_as': ...}
@@ -118,6 +138,18 @@ class ServicesHook:
 
     # ---- job start
     def job_start(self, job):
+        self.started = self._job_start(job)
+        return self.started
+
+    def summary(self) -> dict:
+        """Order part B: the one-lane reason when there is one, the services, and the declared limits (D5)."""
+        return {'hook': self.name, 'one_lane': self.started.one_lane if self.started else self.preset_one_lane,
+                'services': [{'key': s.key, 'kind': s.kind, 'container': s.container} for s in self.services],
+                'declared_limits': declared_limits()}
+
+    def _job_start(self, job):
+        if self.preset_one_lane:
+            return H.HookStart(one_lane=self.preset_one_lane)
         work = os.path.join(job.workdir, 'services')
         try:
             os.makedirs(work, exist_ok=True)

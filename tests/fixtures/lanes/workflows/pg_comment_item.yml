@@ -1,0 +1,26 @@
+# Postgres only, with a sequence item that starts with a comment ("- # ..."): read fail-closed, never a crash (code review 1, B3)
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - "@PORT@:5432"
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+    env:
+      NODE_ENV: test
+    steps:
+      - # check out
+        uses: actions/checkout@v4
+      - name: tests
+        run: |
+          fenvix-run node --project .
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:@PORT@/appdb

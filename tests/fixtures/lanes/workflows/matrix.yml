@@ -1,0 +1,15 @@
+# matrix-expanded job (E2 no)
+name: ci
+on: push
+jobs:
+  test:
+    runs-on: [self-hosted, fenvix]
+    strategy:
+      matrix:
+        node: [22, 24]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        ports: ["@PORT@:5432"]
+    steps:
+      - run: fenvix-run node --project .
