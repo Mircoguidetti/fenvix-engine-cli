@@ -1,0 +1,67 @@
+== db: NODOOR=1 DBSIM=5433 J4_ORDER=DB1 DB2 DB3 U DB4 J4_L1=DB1 DB3 DB4 J4_L2=DB2 U
+  JOB -> lanes (no WJ trigger)
+  DB1 lane 1 lookups 340 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  DB2 lane 2 lookups 342 writes 0 leftover 0 -> UNPROVEN: door: connect database port 127.0.0.1:5433, a job bind to port 5433 since hold pre (R9-2) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  DB3 lane 1 lookups 35 writes 0 leftover 0 -> UNPROVEN: door: connect database port 127.0.0.2:5433, address 127.0.0.2 is not one the lane server listens on (R9-2)
+  U lane 2 lookups 29 writes 1 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4800 (R9-1: no own-endpoint exemption) | door: connect unix /tmp/u-106.sock (R9-1: no own-endpoint exemption)
+  DB4 lane 1 lookups 340 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+== dbpre: NODOOR=1 DBSIM=5433 DBPRE=1 J4_ORDER=DB1 U J4_L1=DB1 J4_L2=U
+  JOB -> lanes (no WJ trigger)
+  DB1 lane 1 lookups 339 writes 0 leftover 0 -> UNPROVEN: door: connect database port 127.0.0.1:5433, port not held only by the lane server at hold pre (R9-2) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  U lane 2 lookups 29 writes 1 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4800 (R9-1: no own-endpoint exemption) | door: connect unix /tmp/u-94.sock (R9-1: no own-endpoint exemption)
+== gapdb: NODOOR=1 DBSIM=5433 GAPDB=1 J4_ORDER=GJ GW GK J4_L1=GW J4_L2=GJ GK
+  JOB -> lanes (no WJ trigger)
+  GJ lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GW lane 1 lookups 340 writes 1 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GK lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: GW wrote pg:tables (looked up as pg:tables) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  JOB -> WJ: FP-1: lane 1 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 16651)) and table writers 1, files with a door 3
+  JOB -> WJ: FP-1: lane 2 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 16596)) and table writers 1, files with a door 3
+  JOB -> WJ: FP-1: lane 1 runner main handed GW a different environment or provided context than at the pre hold
+  JOB -> WJ: FP-1: lane 2 runner main handed GJ a different environment or provided context than at the pre hold
+== gapctl: NODOOR=1 DBSIM=5433 GAPDB=1 J4_ORDER=GJ GK J4_L1=GJ J4_L2=GK
+  JOB -> lanes (no WJ trigger)
+  GJ lane 1 lookups 339 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GK lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  JOB -> WJ: FP-1: lane 1 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 17938)) and table writers 0, files with a door 2
+  JOB -> WJ: FP-1: lane 2 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 17883)) and table writers 0, files with a door 2
+  JOB -> WJ: FP-1: lane 1 runner main handed GJ a different environment or provided context than at the pre hold
+  JOB -> WJ: FP-1: lane 2 runner main handed GK a different environment or provided context than at the pre hold
+== gapw: NODOOR=1 DBSIM=5433 GAPDBW=GJ J4_ORDER=GJ DB1 GY J4_L1=GJ GY J4_L2=DB1
+  JOB -> lanes (no WJ trigger)
+  GJ lane 1 lookups 24 writes 1 leftover 0 -> PROVEN
+  DB1 lane 2 lookups 340 writes 0 leftover 0 -> UNPROVEN: GJ wrote pg:tables (looked up as pg:tables) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GY lane 1 lookups 339 writes 1 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  JOB -> WJ: FP-1: lane 1 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 19234)) and table writers 2, files with a door 2
+== gapwctl: NODOOR=1 DBSIM=5433 J4_ORDER=GJ DB1 GY J4_L1=GJ GY J4_L2=DB1
+  JOB -> lanes (no WJ trigger)
+  GJ lane 1 lookups 24 writes 0 leftover 0 -> PROVEN
+  DB1 lane 2 lookups 340 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GY lane 1 lookups 24 writes 0 leftover 0 -> PROVEN
+== tdndb: NODOOR=1 DBSIM=5433 TDNDB=1 J4_ORDER=GJ GW J4_L1=GW J4_L2=GJ
+  JOB -> WJ: teardown door: connect unix /var/run/nscd/socket, not bound in this window | teardown of lane 1 (R10-2): connect database port 5433 while lane(s) 2 have database files (GJ) | teardown of lane 2 (R10-2): connect database port 5433 while lane(s) 1 have database files (GW)
+  GJ lane 2 lookups 340 writes 1 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GW lane 1 lookups 340 writes 1 leftover 0 -> UNPROVEN: GJ wrote pg:tables (looked up as pg:tables) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  JOB -> WJ: FP-1: lane 1 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 21787)) and table writers 2, files with a door 2
+  JOB -> WJ: FP-1: lane 2 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 21743)) and table writers 2, files with a door 2
+== gaponce: NODOOR=1 DBSIM=5433 GAPONCE=GK J4_ORDER=GJ GW GK GL J4_L1=GW J4_L2=GJ GK GL
+  JOB -> lanes (no WJ trigger)
+  GJ lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+  GW lane 1 lookups 340 writes 1 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GK lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: GW wrote pg:tables (looked up as pg:tables) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GL lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+  JOB -> WJ: FP-1: lane 2 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 22979)) and table writers 1, files with a door 2
+  JOB -> WJ: FP-1: lane 2 runner main handed GK a different environment or provided context than at the pre hold
+== inonce: NODOOR=1 DBSIM=5433 INONCE=GK J4_ORDER=GJ GW GK GL J4_L1=GW J4_L2=GJ GK GL
+  JOB -> lanes (no WJ trigger)
+  GJ lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+  GW lane 1 lookups 340 writes 1 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GK lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: GW wrote pg:tables (looked up as pg:tables) | door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GL lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+  JOB -> WJ: FP-1: lane 2 runner main handed GK a different environment or provided context than at the pre hold
+== gaponcectl: NODOOR=1 DBSIM=5433 GAPONCE=GK J4_ORDER=GJ GK GL J4_L1=GJ J4_L2=GK GL
+  JOB -> lanes (no WJ trigger)
+  GJ lane 1 lookups 24 writes 0 leftover 0 -> PROVEN
+  GK lane 2 lookups 339 writes 0 leftover 0 -> UNPROVEN: door: connect unix /var/run/nscd/socket (R9-1: no own-endpoint exemption)
+  GL lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+  JOB -> WJ: FP-1: lane 2 lane-persistent network call after the pre hold (connect unix /var/run/nscd/socket:0 (pid 25602)) and table writers 0, files with a door 1
+  JOB -> WJ: FP-1: lane 2 runner main handed GK a different environment or provided context than at the pre hold

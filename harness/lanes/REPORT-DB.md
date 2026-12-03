@@ -454,3 +454,61 @@ different URLs; one step per job is shown. Eligibility is not the Vitest lane ch
 
 Step 1 item 7 (DB1-DB4, DBPRE, GAPDB, TDNDB with the real hook on the probe builder): built (ae4ed71, in progress),
 run next.
+
+---
+
+# Round 6: step 1 item 7 (the R9-2 counter-fixtures and round 7's database cases, with the real hook)
+
+Commits e6e79b7 (runner) and this section's. Same machine. Records: `harness/lanes/proto/step1/item7/` (`verdicts.txt`
+and one log per case).
+
+## How it ran
+
+The probe lane builder (`r2/` copied to `harness/lanes/proto/r9db/`) with DBSIM replaced by the real services hook, as
+the order says: `hookd.py` (on the host, outside every lane, the engine's own mount namespace) holds one `ServicesHook`
+on the job's Postgres service (`postgres:16-alpine` on 127.0.0.1:5433, table `rows`); each lane's `run_lane.sh` asks it
+for `lane_up` (naming its own network namespace by its host pid), for `hold` at every hold (which also writes the hook's
+fingerprint to `N/fp-<hold>.txt`, read by analyze7's table-writer check), and `lane_down`. The lane servers and proxies
+are the daemon's children: outside the lane's pid namespace and the job's tree. The serial reference lane (WJ shape)
+uses the real service. The fixtures and the runner main reach the database in their Postgres form, `psql` (a child
+process) in place of the HTTP read (`fx/pgq.js`); DB3 keeps its own listener (its point is the address). Analysis:
+`analyze7fp.py` = `r2/analyze7.py` + the fixed patch FP-1/FP-2 (reading the runner's handed hash, `_handed-<id>`). Each
+case is `r2/rerun11.sh`'s database run with its variables, via `r9db/runall.sh`.
+
+The hook holds R9-2's first condition: at every hold the lane's socket table (`ss -tuanpH` in the lane) shows only the
+proxy (`python3`, pid 12062 in case `db`, outside the job's tree) listening on 5433 (`db-lane1-ss-pre.txt`).
+
+## Verdicts (MEASURED), against the order and against the brain's own runs of the same cases (`r2/r11-iso-*.txt`, DBSIM)
+
+| Case | Expected (order item 7 / FP-1) | Brain (analyze8, DBSIM) | Here (real hook, Postgres form) |
+|---|---|---|---|
+| db: DB1, DB4 | PROVEN, equal to serial | PROVEN | **UNPROVEN**, only cause `door: connect unix /var/run/nscd/socket (R9-1)`; results equal to serial |
+| db: DB2 (UDP bind on the port) | UNPROVEN | UNPROVEN | UNPROVEN: "a job bind to port 5433 since hold pre (R9-2)" |
+| db: DB3 (127.0.0.2) | UNPROVEN | UNPROVEN | UNPROVEN: "address 127.0.0.2 is not one the lane server listens on (R9-2)" |
+| dbpre: DB1 under DBPRE | UNPROVEN | UNPROVEN | UNPROVEN: "port not held only by the lane server at hold pre (R9-2)" |
+| gapdb (GAPDB=1) | JOB -> WJ (FP-1) | WJ (handed payload) | WJ (FP-1: handed context, and the gap's network calls) |
+| gapctl (its control) | item 7: "PROVEN" | **WJ** (handed payload) | WJ (as the brain) |
+| gapw (GAPDBW=GJ) | JOB -> WJ | (lanes in r10; R10-5) | WJ (FP-1) |
+| gapwctl | lanes | lanes, all PROVEN | lanes; GJ, GY PROVEN; DB1 UNPROVEN by the nscd door only |
+| tdndb | JOB -> WJ | WJ | WJ (R10-2: a hook-port connect in the teardown while the other lane has a database file; FP-1) |
+| gaponce, inonce | JOB -> WJ | WJ | WJ (FP-1) |
+| gaponcectl | (not named) | WJ (handed payload) | WJ (as the brain) |
+
+Two differences from the order's expectations, each with its cause, for the coordinator (a different verdict stops
+the closing measurement, as item 7 says):
+1. **The nscd door.** The Postgres-form client is `psql`; libpq looks up the OS user, and glibc first connects to
+   `/var/run/nscd/socket` (ENOENT here). Under `analyze7`'s R9-1 every `AF_UNIX` connect in a file window is a door, so
+   every file that runs `psql` is UNPROVEN, and a lane-persistent `psql` (the runner main's gap reads) also triggers
+   FP-1's network rule. The same connect showed in every rekey file in step 0. This is exactly the method change's
+   M3a (an `AF_UNIX` connect that returns `ENOENT` is a lookup of its path, not a door), which is M0's analysis
+   (`claude/m0-lanes`), not `analyze7`; the r2 sensor does not record a connect's return value, so it cannot be applied
+   here. With M3a, DB1 and DB4 would have no other cause (the R9-2 checks passed). Re-run on M0's builder when it
+   lands, as item 7 says.
+2. **gapctl.** Item 7 expects the control PROVEN; under the fixed patch (FP-1's third trigger: what the runner main
+   hands a file differs from the pre hold) it goes to WJ, here and in the brain's own run. The founder's order (the
+   fixed patch) wins over item 7's text; written, not decided.
+
+## Next
+
+What is left of the order waits for M0's lane runner calling hooks (part C, the per-lane parts of items 4-6, the
+`vitest-pg` fixture, acceptance 5 and 10). Item 7 again on M0's builder when it is there.
