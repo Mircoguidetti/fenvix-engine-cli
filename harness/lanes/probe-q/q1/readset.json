@@ -1,0 +1,249 @@
+{
+ "run": "/srv/sq/q1",
+ "boundary_why": "service fingerprint (canon) differs; verification lane door before the hold: connect inet 8.8.8.8:53",
+ "differing": [
+  {
+   "relation": "public.security_events",
+   "read_counters_delta": {
+    "seq_scan": 1,
+    "seq_tup_read": 16,
+    "idx_scan": 90,
+    "idx_tup_fetch": 123
+   },
+   "write_counters_delta": {
+    "n_tup_ins": 987,
+    "n_tup_upd": 0,
+    "n_tup_del": 0
+   },
+   "files_reading": [
+    "F36",
+    "F37",
+    "F39",
+    "F45",
+    "F51",
+    "F52",
+    "F60",
+    "F62",
+    "F72",
+    "F74",
+    "F80",
+    "F87",
+    "F88",
+    "F89",
+    "F95",
+    "F96"
+   ],
+   "files_writing": [
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F44",
+    "F45",
+    "F47",
+    "F48",
+    "F49",
+    "F50",
+    "F51",
+    "F52",
+    "F53",
+    "F54",
+    "F55",
+    "F56",
+    "F57",
+    "F58",
+    "F60",
+    "F61",
+    "F62",
+    "F63",
+    "F64",
+    "F65",
+    "F66",
+    "F68",
+    "F70",
+    "F71",
+    "F72",
+    "F73",
+    "F74",
+    "F75",
+    "F77",
+    "F78",
+    "F79",
+    "F80",
+    "F81",
+    "F85",
+    "F87",
+    "F88",
+    "F89",
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F94",
+    "F95",
+    "F96",
+    "F97",
+    "F99",
+    "F102",
+    "F103",
+    "F105"
+   ],
+   "read_statements": 46,
+   "write_statements": 988,
+   "read_statement_forms": [
+    "execute s111: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"created_at\", \"public\".\"security_events\".\"metadata\" FROM \"public\".\"security_events\" WHERE (\"public\".\"security_events\".\"application_id\" = $1 AND \"public\".\"security_events\".\"type\" = $2 AND \"public\".\"security_events\".\"crea",
+    "execute s139: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"tenant_id\", \"public\".\"security_events\".\"application_id\", \"public\".\"security_events\".\"actor_type\", \"public\".\"security_events\".\"actor_id\", \"public\".\"security_events\".\"subject_end_user_id\", \"public\".\"security_events\".\"typ",
+    "execute s156: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"tenant_id\", \"public\".\"security_events\".\"application_id\", \"public\".\"security_events\".\"actor_type\", \"public\".\"security_events\".\"actor_id\", \"public\".\"security_events\".\"subject_end_user_id\", \"public\".\"security_events\".\"typ",
+    "execute s158: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"tenant_id\", \"public\".\"security_events\".\"application_id\", \"public\".\"security_events\".\"actor_type\", \"public\".\"security_events\".\"actor_id\", \"public\".\"security_events\".\"subject_end_user_id\", \"public\".\"security_events\".\"typ",
+    "execute s195: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"created_at\" FROM \"public\".\"security_events\" WHERE (\"public\".\"security_events\".\"application_id\" = $1 AND \"public\".\"security_events\".\"type\" = $2) ORDER BY \"public\".\"security_events\".\"created_at\" ASC LIMIT $3 OFFSET $4",
+    "execute s19: SELECT \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"tenant_id\", \"public\".\"security_events\".\"application_id\", \"public\".\"security_events\".\"actor_type\", \"public\".\"security_events\".\"actor_id\", \"public\".\"security_events\".\"subject_end_user_id\", \"public\".\"security_events\".\"type"
+   ],
+   "write_statement_forms": [
+    "execute s101: INSERT INTO \"public\".\"security_events\" (\"id\",\"tenant_id\",\"application_id\",\"actor_type\",\"actor_id\",\"subject_end_user_id\",\"type\",\"ip\",\"user_agent\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"t",
+    "execute s103: INSERT INTO \"public\".\"security_events\" (\"id\",\"tenant_id\",\"application_id\",\"actor_type\",\"actor_id\",\"subject_end_user_id\",\"type\",\"ip\",\"user_agent\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"t",
+    "execute s105: INSERT INTO \"public\".\"security_events\" (\"id\",\"tenant_id\",\"application_id\",\"actor_type\",\"actor_id\",\"subject_end_user_id\",\"type\",\"ip\",\"user_agent\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING \"public\".\"security_events\".\"id\", \"public\".\"security_events\".\"t"
+   ]
+  },
+  {
+   "relation": "public.signing_keys",
+   "read_counters_delta": {
+    "seq_scan": 2,
+    "seq_tup_read": 1,
+    "idx_scan": 0,
+    "idx_tup_fetch": 0
+   },
+   "write_counters_delta": {
+    "n_tup_ins": 1,
+    "n_tup_upd": 0,
+    "n_tup_del": 0
+   },
+   "files_reading": [
+    "F92"
+   ],
+   "files_writing": [
+    "F92"
+   ],
+   "read_statements": 2,
+   "write_statements": 1,
+   "read_statement_forms": [
+    "execute s85: SELECT \"public\".\"signing_keys\".\"id\", \"public\".\"signing_keys\".\"kid\", \"public\".\"signing_keys\".\"alg\", \"public\".\"signing_keys\".\"private_pem_ciphertext\", \"public\".\"signing_keys\".\"public_pem\", \"public\".\"signing_keys\".\"created_at\", \"public\".\"signing_keys\".\"rotated_at\" FROM \"public\".\"signing_ke"
+   ],
+   "write_statement_forms": [
+    "execute s86: INSERT INTO \"public\".\"signing_keys\" (\"id\",\"kid\",\"alg\",\"private_pem_ciphertext\",\"public_pem\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6) RETURNING \"public\".\"signing_keys\".\"id\", \"public\".\"signing_keys\".\"kid\", \"public\".\"signing_keys\".\"alg\", \"public\".\"signing_keys\".\"private_pem_ciphertext\", \"p"
+   ]
+  },
+  {
+   "relation": "public.tenant_mcp_refresh_tokens",
+   "read_counters_delta": {
+    "seq_scan": 0,
+    "seq_tup_read": 0,
+    "idx_scan": 0,
+    "idx_tup_fetch": 0
+   },
+   "write_counters_delta": {
+    "n_tup_ins": 15,
+    "n_tup_upd": 0,
+    "n_tup_del": 0
+   },
+   "files_reading": [],
+   "files_writing": [
+    "F36",
+    "F51",
+    "F61",
+    "F73"
+   ],
+   "read_statements": 0,
+   "write_statements": 15,
+   "read_statement_forms": [],
+   "write_statement_forms": [
+    "execute s118: INSERT INTO \"public\".\"tenant_mcp_refresh_tokens\" (\"id\",\"token_hash\",\"tenant_user_id\",\"tenant_id\",\"client_id\",\"scope\",\"expires_at\",\"created_at\",\"user_agent\",\"ip\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING \"public\".\"tenant_mcp_refresh_tokens\".\"id\", \"public\".\"tenant_mcp_refresh_to",
+    "execute s169: INSERT INTO \"public\".\"tenant_mcp_refresh_tokens\" (\"id\",\"token_hash\",\"tenant_user_id\",\"tenant_id\",\"client_id\",\"scope\",\"expires_at\",\"created_at\",\"user_agent\",\"ip\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING \"public\".\"tenant_mcp_refresh_tokens\".\"id\", \"public\".\"tenant_mcp_refresh_to",
+    "execute s185: INSERT INTO \"public\".\"tenant_mcp_refresh_tokens\" (\"id\",\"token_hash\",\"tenant_user_id\",\"tenant_id\",\"client_id\",\"scope\",\"expires_at\",\"created_at\",\"user_agent\",\"ip\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING \"public\".\"tenant_mcp_refresh_tokens\".\"id\", \"public\".\"tenant_mcp_refresh_to"
+   ]
+  },
+  {
+   "relation": "public.tenant_oauth_auth_codes",
+   "read_counters_delta": {
+    "seq_scan": 0,
+    "seq_tup_read": 0,
+    "idx_scan": 30,
+    "idx_tup_fetch": 30
+   },
+   "write_counters_delta": {
+    "n_tup_ins": 15,
+    "n_tup_upd": 15,
+    "n_tup_del": 0
+   },
+   "files_reading": [
+    "F36",
+    "F51",
+    "F61",
+    "F73"
+   ],
+   "files_writing": [
+    "F36",
+    "F51",
+    "F61",
+    "F73"
+   ],
+   "read_statements": 15,
+   "write_statements": 30,
+   "read_statement_forms": [
+    "execute s115: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redir",
+    "execute s166: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redir",
+    "execute s182: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redir",
+    "execute s227: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redir",
+    "execute s25: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redire",
+    "execute s40: SELECT \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth_auth_codes\".\"code_hash\", \"public\".\"tenant_oauth_auth_codes\".\"client_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_user_id\", \"public\".\"tenant_oauth_auth_codes\".\"tenant_id\", \"public\".\"tenant_oauth_auth_codes\".\"redire"
+   ],
+   "write_statement_forms": [
+    "execute s114: INSERT INTO \"public\".\"tenant_oauth_auth_codes\" (\"id\",\"code_hash\",\"client_id\",\"tenant_user_id\",\"tenant_id\",\"redirect_uri\",\"code_challenge\",\"scope\",\"expires_at\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth",
+    "execute s117: UPDATE \"public\".\"tenant_oauth_auth_codes\" SET \"consumed_at\" = $1 WHERE (\"public\".\"tenant_oauth_auth_codes\".\"id\" = $2 AND \"public\".\"tenant_oauth_auth_codes\".\"consumed_at\" IS NULL)",
+    "execute s165: INSERT INTO \"public\".\"tenant_oauth_auth_codes\" (\"id\",\"code_hash\",\"client_id\",\"tenant_user_id\",\"tenant_id\",\"redirect_uri\",\"code_challenge\",\"scope\",\"expires_at\",\"created_at\") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING \"public\".\"tenant_oauth_auth_codes\".\"id\", \"public\".\"tenant_oauth"
+   ]
+  },
+  {
+   "relation": "public.tenant_oauth_clients",
+   "read_counters_delta": {
+    "seq_scan": 0,
+    "seq_tup_read": 0,
+    "idx_scan": 30,
+    "idx_tup_fetch": 30
+   },
+   "write_counters_delta": {
+    "n_tup_ins": 15,
+    "n_tup_upd": 0,
+    "n_tup_del": 0
+   },
+   "files_reading": [
+    "F36",
+    "F51",
+    "F61",
+    "F73"
+   ],
+   "files_writing": [
+    "F36",
+    "F51",
+    "F61",
+    "F73"
+   ],
+   "read_statements": 15,
+   "write_statements": 15,
+   "read_statement_forms": [
+    "execute s112: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"te",
+    "execute s163: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"te",
+    "execute s178: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"te",
+    "execute s20: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"ten",
+    "execute s224: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"te",
+    "execute s37: SELECT \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tenant_oauth_clients\".\"metadata\", \"public\".\"tenant_oauth_clients\".\"created_at\" FROM \"public\".\"tenant_oauth_clients\" WHERE (\"public\".\"ten"
+   ],
+   "write_statement_forms": [
+    "execute s107: INSERT INTO \"public\".\"tenant_oauth_clients\" (\"id\",\"client_name\",\"redirect_uris\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"ten",
+    "execute s14: INSERT INTO \"public\".\"tenant_oauth_clients\" (\"id\",\"client_name\",\"redirect_uris\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"tena",
+    "execute s162: INSERT INTO \"public\".\"tenant_oauth_clients\" (\"id\",\"client_name\",\"redirect_uris\",\"metadata\",\"created_at\") VALUES ($1,$2,$3,$4,$5) RETURNING \"public\".\"tenant_oauth_clients\".\"id\", \"public\".\"tenant_oauth_clients\".\"client_name\", \"public\".\"tenant_oauth_clients\".\"redirect_uris\", \"public\".\"ten"
+   ]
+  }
+ ]
+}

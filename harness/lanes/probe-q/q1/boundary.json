@@ -1,0 +1,144 @@
+[
+ {
+  "slice": 2,
+  "first": "F36",
+  "verification": "v2",
+  "fp_plain_equal": false,
+  "fp_canon_equal": false,
+  "bytes_equal": true,
+  "bytes_diag_equal": true,
+  "connections": [
+   1,
+   1
+  ],
+  "verification_doors": [
+   "connect inet 8.8.8.8:53",
+   "connect inet 8.8.4.4:53",
+   "connect inet 8.8.8.8:53",
+   "connect inet 8.8.4.4:53",
+   "connect inet 8.8.8.8:53"
+  ],
+  "held": false,
+  "why": "service fingerprint (canon) differs; verification lane door before the hold: connect inet 8.8.8.8:53",
+  "readset": [
+   {
+    "item": "public.security_events",
+    "kind": "relation",
+    "proven_unread": false,
+    "why": "relation public.security_events differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 1, 0, 0, 0, 0, 7, 14, 0, 0, 0, 0] -> [2, 16, 90, 123, 988, 0, 0, 0, 1539, 7, 13284, 0, 0, 0, 0])",
+    "files": [
+     "F36",
+     "F37",
+     "F38",
+     "F39",
+     "F40",
+     "F41",
+     "F44",
+     "F45",
+     "F47",
+     "F48",
+     "F49",
+     "F50",
+     "F51",
+     "F52",
+     "F53",
+     "F54",
+     "F55",
+     "F56",
+     "F57",
+     "F58",
+     "F60",
+     "F61",
+     "F62",
+     "F63",
+     "F64",
+     "F65",
+     "F66",
+     "F68",
+     "F70",
+     "F71",
+     "F72",
+     "F73",
+     "F74",
+     "F75",
+     "F77",
+     "F78",
+     "F79",
+     "F80",
+     "F81",
+     "F85",
+     "F87",
+     "F88",
+     "F89",
+     "F90",
+     "F91",
+     "F92",
+     "F93",
+     "F94",
+     "F95",
+     "F96",
+     "F97",
+     "F99",
+     "F102",
+     "F103",
+     "F105"
+    ],
+    "statements": 1,
+    "first_statement": "2026-12-03 20:43:15.346 UTC_[353]_LOG:  statement: select '_prisma_migrations'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from _prisma_migrations t union all select 'tenants'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from tenants t union all select 'webhook_events'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from webhook_events t un"
+   },
+   {
+    "item": "public.signing_keys",
+    "kind": "relation",
+    "proven_unread": false,
+    "why": "relation public.signing_keys differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0] -> [3, 1, 0, 0, 1, 0, 0, 0, 1, 3, 12, 0, 2, 1, 6])",
+    "files": [
+     "F92"
+    ],
+    "statements": 1,
+    "first_statement": "2026-12-03 20:43:15.346 UTC_[353]_LOG:  statement: select '_prisma_migrations'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from _prisma_migrations t union all select 'tenants'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from tenants t union all select 'webhook_events'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from webhook_events t un"
+   },
+   {
+    "item": "public.tenant_mcp_refresh_tokens",
+    "kind": "relation",
+    "proven_unread": false,
+    "why": "relation public.tenant_mcp_refresh_tokens differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0] -> [1, 0, 0, 0, 15, 0, 0, 0, 14, 6, 156, 0, 0, 0, 0])",
+    "files": [
+     "F36",
+     "F51",
+     "F61",
+     "F73"
+    ],
+    "statements": 1,
+    "first_statement": "2026-12-03 20:43:15.346 UTC_[353]_LOG:  statement: select '_prisma_migrations'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from _prisma_migrations t union all select 'tenants'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from tenants t union all select 'webhook_events'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from webhook_events t un"
+   },
+   {
+    "item": "public.tenant_oauth_auth_codes",
+    "kind": "relation",
+    "proven_unread": false,
+    "why": "relation public.tenant_oauth_auth_codes differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0] -> [1, 0, 30, 30, 15, 15, 0, 0, 104, 4, 134, 0, 0, 0, 0])",
+    "files": [
+     "F36",
+     "F51",
+     "F61",
+     "F73"
+    ],
+    "statements": 1,
+    "first_statement": "2026-12-03 20:43:15.346 UTC_[353]_LOG:  statement: select '_prisma_migrations'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from _prisma_migrations t union all select 'tenants'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from tenants t union all select 'webhook_events'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from webhook_events t un"
+   },
+   {
+    "item": "public.tenant_oauth_clients",
+    "kind": "relation",
+    "proven_unread": false,
+    "why": "relation public.tenant_oauth_clients differs and slice 2 read or wrote it (counters moved: [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0] -> [1, 0, 30, 30, 15, 0, 0, 0, 59, 1, 57, 0, 0, 0, 0])",
+    "files": [
+     "F36",
+     "F51",
+     "F61",
+     "F73"
+    ],
+    "statements": 1,
+    "first_statement": "2026-12-03 20:43:15.346 UTC_[353]_LOG:  statement: select '_prisma_migrations'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from _prisma_migrations t union all select 'tenants'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from tenants t union all select 'webhook_events'||' '||md5(coalesce(string_agg(t::text, '|' order by t.ctid),'')) from webhook_events t un"
+   }
+  ]
+ }
+]
