@@ -1,0 +1,77 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+filename%3Acheck.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 4,
+"n_paths": 4,
+"test_paths": [
+"tests/ai-fallback.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Agroup-blackpolar%2FCoreCrow-API+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/ai-fallback.test.ts",
+"url": "https://raw.githubusercontent.com/group-blackpolar/CoreCrow-API/bf38e843120235246780512b868a530f922734f5/tests/ai-fallback.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T13:24:28Z"
+}

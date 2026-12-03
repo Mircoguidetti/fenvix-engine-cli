@@ -1,0 +1,83 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 20,
+"n_paths": 20,
+"test_paths": [
+"apps/api/test/unit/investigator-provider.spec.ts",
+"apps/api/test/integration/investigator.db.spec.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 1,
+"n_paths": 1,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3Apaypal-mediator%2Fpaypal-mediator-backend+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "apps/api/test/unit/investigator-provider.spec.ts",
+"url": "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/apps/api/test/unit/investigator-provider.spec.ts"
+},
+{
+"term": "openai",
+"path": "apps/api/test/integration/investigator.db.spec.ts",
+"url": "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/apps/api/test/integration/investigator.db.spec.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T13:54:54Z"
+}

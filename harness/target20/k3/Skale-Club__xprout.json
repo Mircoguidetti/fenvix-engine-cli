@@ -1,0 +1,107 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 2,
+"url": "https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 41,
+"n_paths": 41,
+"test_paths": [
+"tests/unit/ai/openrouter.test.ts",
+"tests/unit/chat/chat-models.test.ts",
+"tests/unit/chat/chat-model-settings.test.ts",
+"tests/unit/dev-outbound-guard.test.ts",
+"tests/unit/google-runtime-adc.test.ts",
+"tests/integration/admin-chat.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 8,
+"n_paths": 8,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 26,
+"n_paths": 26,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3ASkale-Club%2Fxprout+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "tests/unit/ai/openrouter.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/unit/ai/openrouter.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/chat/chat-models.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/unit/chat/chat-models.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/chat/chat-model-settings.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/unit/chat/chat-model-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/dev-outbound-guard.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/unit/dev-outbound-guard.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/unit/google-runtime-adc.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/unit/google-runtime-adc.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/integration/admin-chat.test.ts",
+"url": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/tests/integration/admin-chat.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T14:09:19Z"
+}
