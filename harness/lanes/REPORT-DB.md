@@ -310,3 +310,79 @@ D. **The ported E1-E10 make the whole database set ineligible.** E2's "matrix-ex
    ported; they only cost eligibility. As ported, every "no" is on the conservative side (correctness holds, speed is
    lost). Whether E2, E7-E10 stay as written is for the coordinator.
 E. Part C's call site waits for M0's lane runner to call hooks (`claude/m0-lanes` 15a45d8 has `HookSet`, no caller).
+
+---
+
+# Round 4: hook interface amendment sections 7-9 (new-brain main c328243)
+
+Commits: af1b471 (point 7), 4d63bc8 (point 8). Same machine.
+
+## Point 7: SCRAM and md5 in the byte hash
+
+`runner/lanes/svcproxy.py` `_canon_auth`: in the hashed copy of the server's stream (the relay is untouched: the job
+receives every byte as sent), `AuthenticationSASLContinue` (R 11) has its nonce's server part replaced by `S`s and its
+salt by `A`s, `AuthenticationSASLFinal` (R 12) its server signature by `V`s, `AuthenticationMD5Password` (R 5) its salt
+by four zero bytes, each the same length. The message types, the mechanism list (R 10), the iteration count,
+`AuthenticationOk`, any `ErrorResponse` and every later byte are hashed as sent. Declared next to D5
+(`services.declared_limits()`, with point 9's `pg_hba` line).
+
+**Where the text and its own test disagreed, and what was done (for the coordinator to confirm or reverse).** The
+amendment names "the server nonce part after the client's nonce". But the server's first message also echoes the
+client's nonce, which the job's driver (libpq, Prisma) draws at random on every connection; with only the server part
+replaced, two equal SCRAM sessions still hash differently, and the test the amendment requires ("two equal SCRAM
+sessions hash equal") and the restored `test_hold_records_byte_hashes_equal_for_equal_sessions` on scram-sha-256
+cannot pass. So the echo is replaced too (`C`s), **only when it is byte for byte the nonce the client sent** in its
+`SASLInitialResponse` (the proxy reads the client's side for that one value). A server that echoes anything else is
+hashed as sent (fail-closed; `test_scram_echo_that_is_not_the_clients_nonce_stays_hashed`). The echoed value is the
+job's own input reflected, not information from the service.
+
+Tests (cards in the files), failing first against 10f18bd (worktree with the new test files): `5 failed, 3 passed`.
+The 5 failing: `test_two_equal_scram_sessions_hash_equal`, `test_scram_echo_that_is_not_the_clients_nonce_stays_hashed`,
+`test_md5_salt_canonicalised_outcome_kept`, `test_declared_limits_d5_and_relfilenode` (the new limit line), and
+`test_hold_records_byte_hashes_equal_for_equal_sessions` (back on the image's default scram-sha-256, as asked). The 3
+passing before are the guards that must pass before and after: `test_scram_refused_versus_accepted_differ` (the
+must-fail case), `test_scram_iteration_count_stays_hashed`, and the integration `test_refused_password_hashes_differently_from_accepted`
+(real psql, a wrong password in one lane). Changed: `test_scram_sessions_hash_differently` (round 2) is removed; it
+recorded the behaviour point 7 replaces, and the refused-vs-accepted integration test takes its place. After:
+`test_lanes_svcproxy.py` 11 passed, `test_lanes_summary.py` 4 passed, the two scram integration tests 2 passed.
+
+## Point 8: the hook's whole cycle as the job user in a user namespace
+
+`harness/lanes/proto/userns_probe.sh` + `userns_probe.py`, output `userns-probe.txt`. Machine setup as root (as point
+5): `/dev/net/tun` mode 666 for the probe (put back to 600 after), `fenvix`'s rootless dockerd, the job images loaded.
+Then nothing as root: as `fenvix`, the job's services under the rootless daemon and the setup steps, then
+`unshare --map-root-user --map-users=1:165536:65536 --map-groups=1:165536:65536 --mount --pid --fork --mount-proc`
+(`uid_map`: `0 1002 1 | 1 165536 65536`, the rootless Docker mapping) running the services hook. MEASURED:
+
+```
+STEP job_start (copy, image root)       OK     4782 ms  HookStart(one_lane=None, ports={55432, 56379})
+STEP lane_up (overlays, server, proxy)  OK     1513 ms  LaneUp(pids={284, 301}, paths={.../postgres-55432, .../valkey-56379})
+STEP hold pre                           OK        2 ms
+STEP job query through the proxy        OK      101 ms  setup
+STEP job write in the lane              OK       55 ms  2
+STEP job Valkey read through the proxy  OK       32 ms  b'yes'
+STEP hold reset (byte hashes)           OK        1 ms  {'postgres-55432': [two connections], 'valkey-56379': [...]}
+STEP fingerprints                       OK      573 ms  {'postgres-55432': 'a48a9d72...', 'valkey-56379': 'aef2b369...'}
+STEP server and copy owners             OK        0 ms  uid 70 in the namespace (host 165605 by the mapping, DERIVED from uid_map)
+STEP lane_down                          OK      372 ms
+RESULT: the whole cycle ran as the job user
+```
+
+Every piece of the hook ran there: `docker exec`/`docker cp`/`docker export` against the rootless daemon, `chown` to
+the image's uid, overlay/proc/tmpfs/bind mounts, `chroot`, the image's `su-exec`, `nsenter --net`, the proxies. No
+piece had to be stopped. Two runs failed first, both in the probe's own construction, not the hook: the probe's
+namespace had no `--mount-proc` (`nsenter: cannot open /proc/168/ns/net`), and the first version lost the server's log
+at `lane_down` (fixed by printing it first). What this container still needed from root: `/dev/net/tun` readable by the
+job user (rootless Docker's slirp4netns; point 5) and starting `fenvix`'s rootless dockerd; both are machine setup
+(block C/D), not the engine. The lanes' own namespaces, mounts and sensor under the same user namespace are M0's probe.
+
+## Point 9
+
+As built: a `pg_hba` address that is a host name, `samehost` or `samenet` matches nothing; with no other matching
+line the job runs in one lane and the summary's `one_lane` names it; the declared limits say so.
+
+## Next (unchanged list)
+
+The order's remaining items need M0's lanes calling hooks (part C's call site, step 1 items 4-per-lane, 5, 6, the
+Vitest end-to-end fixture, acceptance 5 and 10), except step 1 item 7 (R9-2 counter-fixtures DB1-DB4 and DBPRE with
+the real hook on the probe builder), which is next here.
