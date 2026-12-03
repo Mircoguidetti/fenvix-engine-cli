@@ -100,7 +100,11 @@ for t, h, p in ev:
     if pid in perfile: continue
     after = pre_t[l] is not None and t > pre_t[l]
     if not after: continue
+    if k == 'S': g['nlproto'][(pid, h[4])] = int(h[5]); continue
     if k == 'N':
+        # M3a/M3b lookups are not network calls: an AF_UNIX connect that returned ENOENT, a netlink bind or dump
+        if h[5] == 'fam16' and (h[4] == 'bind' or (len(h) > 8 and g['nl_dump'](pid, h[8], h[6], h[7]))): continue
+        if h[5] == 'unix' and h[4] == 'connect' and g['connret'].get((t, pid)) == -2: continue
         if h[4] != 'bind': lp_net.append('%s %s %s:%s (pid %d, %s window, lane %d)' % (h[4], h[5], h[6], h[7], pid, w, l))
         continue
     if k == 'E': paths = [' '.join(h[4:])]; dfd = -100

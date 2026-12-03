@@ -17,18 +17,21 @@ set -u
 H=$(cd $(dirname $0) && pwd); . $H/rekey/testenv.sh
 O=$1; L=${2:-2}; mkdir -p $O; : > $O/phases.txt
 B=/home/runner/rekey
+export APIDIR=${APIDIR:-$B/apps/api}
 export VCHUNK=$(readlink -f $B/apps/api/node_modules/vitest)/dist/chunks/resolveConfig.rBxzbVsl.js
 export PGSRC=/srv/s0/pg
 export RCHUNK=$(readlink -f $B/node_modules/.pnpm/@vitest+runner@2.1.9/node_modules/@vitest/runner/dist/index.js)
 now(){ date +%s%N; }; T0=$(now); PT=$T0
 phase(){ local t=$(now); echo "$1 $(( (t-PT)/1000000 ))" >> $O/phases.txt; PT=$t; }
 # --- prep (same job-start state as the serial reference)
+if [ -z "${NODB:-}" ]; then
 bash $H/rekey/services.sh >&2 || { echo "services down: run refused" >&2; exit 3; }
 PGPASSWORD=rekey psql -h localhost -U rekey -d rekey -qc "DROP DATABASE IF EXISTS rekey_test WITH (FORCE)" -c "CREATE DATABASE rekey_test"
 docker exec rk-redis valkey-cli flushall >/dev/null
 setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $B/apps/api && pnpm run test:prepare >/dev/null 2>&1"
 phase prep
 bash $H/pgcopy.sh rk-pg postgres:16-alpine $PGSRC > $O/pgcopy.txt 2>&1; phase pgcopy
+fi
 # --- store
 mkdir -p /lanes /srv/lanes-img; rm -f /srv/lanes-img/store.ext4
 truncate -s 40G /srv/lanes-img/store.ext4 && mkfs.ext4 -q -F /srv/lanes-img/store.ext4 && mount -o loop /srv/lanes-img/store.ext4 /lanes
@@ -40,6 +43,7 @@ for M in $(findmnt -rn -o TARGET,FSTYPE | awk '$2 ~ /^(ext[234]|xfs|btrfs|tmpfs|
   i=$((i+1)); find $M -xdev \( -type f -links +1 -fprintf /lanes/idx/hl.$i '%D %i %p\n' \) -o \( -type l -fprintf /lanes/idx/sl.$i '%p\t%l\n' \) 2>/dev/null
 done
 cat /lanes/idx/hl.* > /lanes/hl.txt; cat /lanes/idx/sl.* > /lanes/sl.txt; rm -rf /lanes/idx
+python3 -c "import json,subprocess as s; print(json.dumps({'link':json.loads(s.run(['ip','-j','link'],capture_output=True,text=True).stdout),'addr':json.loads(s.run(['ip','-j','addr'],capture_output=True,text=True).stdout)}))" > /lanes/hostif.json   # M3b: the host's interface table
 ss -ltnuH | awk '{print $5}' | sed 's/.*://' | sort -un > /lanes/jobstart-ports.txt
 echo "index: $(wc -l < /lanes/hl.txt) hard-link names, $(wc -l < /lanes/sl.txt) symlinks" > $O/index.txt
 phase index
@@ -57,7 +61,7 @@ UPIDS="${LP[*]}"; sensor_start /lanes/trace.out /lanes/trace.err $NSL
 for n in $LANESET; do touch /lanes/$n/go; done
 # the assignment, at the pre hold: every lane's runner must compute the same serial order
 for n in $LANESET; do while [ ! -e /lanes/$n/at-pre ] && [ ! -e /lanes/$n/main-exit ]; do sleep 0.1; done; done
-python3 $H/assign_m.py /lanes $B/apps/api $L > $O/assign.txt 2>&1 || echo "assign failed" >> $O/assign.txt
+python3 $H/assign_m.py /lanes $APIDIR $L > $O/assign.txt 2>&1 || echo "assign failed" >> $O/assign.txt
 for n in $LANESET; do wait ${LP[$n]}; done
 sensor_stop
 phase lanes

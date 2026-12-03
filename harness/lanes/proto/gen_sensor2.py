@@ -51,6 +51,16 @@ out[ci] = out[ci].replace('{ $s = (struct sockaddr_in *)args.uservaddr;', '{ $n 
 out.append('tracepoint:syscalls:sys_exit_connect /@ct[tid]/ { printf("R %%llu %%u %%d connect %%lld\\n", @ct[tid], %s, pid, args.ret); delete(@ct[tid]); }' % F)
 out.append('tracepoint:syscalls:sys_exit_bind /@bt[tid]/ { printf("R %%llu %%u %%d bind %%lld\\n", @bt[tid], %s, pid, args.ret); delete(@bt[tid]); }' % F)
 out.append('tracepoint:syscalls:sys_enter_sendmsg /%s/ { $m = (struct user_msghdr *)args.msg; if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$m->msg_name; printf("N %%llu %%u %%d sendmsg fam%%d %%s %%d\\n", nsecs, %s, pid, $s->sin_family, ntop(2, $s->sin_addr.s_addr), (($s->sin_port & 0xff) << 8) | ($s->sin_port >> 8)); } }' % (NS, F))
+# Method change M3b (block A trip): netlink. A netlink socket prints "S <t> <ns> <pid> <fd> <protocol>" at its creation;
+# a netlink sendto or sendmsg prints "N <t> <ns> <pid> <sendto|sendmsg> fam16 <nlmsg_type> <nlmsg_flags> <fd>" (the first
+# message header of the buffer, or of the first iovec), so the analysis can tell a NETLINK_ROUTE GETLINK/GETADDR dump
+# from any other netlink send.
+out.append('tracepoint:syscalls:sys_enter_socket /%s && args.family == 16/ { @sp[tid] = args.protocol + 1; }' % NS)
+out.append('tracepoint:syscalls:sys_exit_socket /@sp[tid]/ { printf("S %%llu %%u %%d %%lld %%d\\n", nsecs, %s, pid, args.ret, @sp[tid] - 1); delete(@sp[tid]); }' % F)
+si = [i for i, x in enumerate(out) if x.startswith('tracepoint:syscalls:sys_enter_sendto ')][0]
+out[si] = out[si].replace('} else if ($s->sin_family == 10) {', '} else if ($s->sin_family == 16) { $b = (uint8 *)args.buff; printf("N %%llu %%u %%d sendto fam16 %%d %%d %%d\\n", nsecs, %s, pid, *(uint16 *)uptr($b + 4), *(uint16 *)uptr($b + 6), args.fd); } else if ($s->sin_family == 10) {' % F, 1)
+mi = [i for i, x in enumerate(out) if x.startswith('tracepoint:syscalls:sys_enter_sendmsg ')][0]
+out[mi] = out[mi].replace('if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$m->msg_name;', 'if ($m->msg_name != 0) { $s = (struct sockaddr_in *)$m->msg_name; if ($s->sin_family == 16) { $iov = (struct iovec *)$m->msg_iov; $b = (uint8 *)$iov->iov_base; printf("N %%llu %%u %%d sendmsg fam16 %%d %%d %%d\\n", nsecs, %s, pid, *(uint16 *)uptr($b + 4), *(uint16 *)uptr($b + 6), args.fd); return; }' % F, 1)
 out.append('tracepoint:syscalls:sys_enter_sendmmsg /%s/ { printf("D %%llu %%u %%d %%d sendmmsg\\n", nsecs, %s, pid, tid); }' % (NS, F))
 out.append('tracepoint:syscalls:sys_enter_fchdir /%s/ { printf("C %%llu %%u %%d\\n", nsecs, %s, pid); }' % (NS, F))
 out.append('tracepoint:sched:sched_process_fork /%s/ { printf("F %%llu %%u %%d %%d\\n", nsecs, %s, pid, args.child_pid); }' % (NS, F))

@@ -15,9 +15,10 @@
 set -u
 n=$1; MODE=$2; S=/lanes/$n; R=$S/root; H=$(cd $(dirname $0) && pwd)
 . $H/rekey/testenv.sh
+APIDIR=${APIDIR:-/home/runner/rekey/apps/api}   # the project directory (a probe fixture project for P4)
 PG=${PGSRC:-/srv/s0/pg}
 sh $H/mklane.sh $n
-[ "$MODE" != wj ] && ip link set lo up
+[ "$MODE" != wj ] && { ip link set lo up; python3 $H/mirror_if.py /lanes/hostif.json > $S/mirror.log 2>&1 || echo "M3b mirror failed" > $S/error; }   # M3b
 [ "$MODE" = wj ] && mount --bind /dev/pts $R/dev/pts
 C=$S/ctl; mkdir -p $C/m $C/out; mkfifo $C/hold $C/ack $C/rack; chmod -R 777 $C; mkdir -p $R/run/fenvix; mount --bind $C $R/run/fenvix
 python3 $H/patch_vitest.py $R "$VCHUNK" "$RCHUNK" > $S/patch.log 2>&1 || { echo "patch failed" > $S/error; }
@@ -25,9 +26,9 @@ readlink /proc/self/ns/mnt | tr -dc 0-9 > $S/ns; while [ ! -e $S/go ]; do sleep 
 python3 $H/snap.py $S > $S/snap-0.json
 cat /proc/sys/net/ipv4/ip_local_port_range > $S/portrange.txt
 : > $S/hookpids
-mark(){ [ "$MODE" = wj ] && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
+mark(){ { [ "$MODE" = wj ] || [ -n "${NODB:-}" ]; } && return 0; python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX);s.connect(sys.argv[1]);s.sendall(b'mark\n');print(s.recv(1<<20).decode().strip())" $S/proxy.sock > $1 2>&1; }
 D=$S/pg
-if [ "$MODE" != wj ]; then
+if [ "$MODE" != wj ] && [ -z "${NODB:-}" ]; then   # NODB=1: a fixture project with no service
   LOWER=$PG/base; [ "$MODE" = verify ] && LOWER=$VFROM
   mkdir -p $D/iu $D/iw $D/du $D/dw $D/img
   chown $(cat $PG/owner) $D/du; chmod 700 $D/du
@@ -47,7 +48,7 @@ if [ "$MODE" != wj ]; then
   # relfilenodes at job start: from this lane's own copy of the job-start data; a verification lane uses lane 1's
   if [ "$MODE" = verify ]; then cp /lanes/1/jobstart-fn.txt $S/jobstart-fn.txt; else python3 $H/svcfp.py 15432 $S/jobstart-fn.txt --jobstart; fi
 fi
-( chroot $R setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd /home/runner/rekey/apps/api && exec $(testcmd /run/fenvix/out/results.json)" > $S/console.txt 2>&1
+( chroot $R setpriv --reuid=1001 --regid=1001 --init-groups env -i $TESTENV sh -c "cd $APIDIR && exec $(testcmd /run/fenvix/out/results.json)" > $S/console.txt 2>&1
   echo $? > $S/main-exit; echo __exit > $C/hold ) &
 FIRSTS=""; LAST=""
 while :; do
@@ -55,7 +56,7 @@ while :; do
   [ "$id" = __exit ] && break
   if [ "$id" = R ]; then   # a reset hold, key in $rest
     case " $FIRSTS " in *" $rest "*)
-      python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; mark $S/rbytes-$rest.json
+      [ -z "${NODB:-}" ] && python3 $H/svcfp.py 15432 $S/jobstart-fn.txt > $S/rfp-$rest.txt 2>&1; mark $S/rbytes-$rest.json
       python3 $H/lanelist.py $R $(cat $C/main 2>/dev/null || echo 0) $C/workers $S/hookpids > $S/ps-R$rest.txt;;
     esac
     if [ "$MODE" = verify ]; then echo killed > $S/main-exit; kill -9 -1 2>/dev/null; break; fi
@@ -73,7 +74,7 @@ while :; do
     FIRSTS=$(python3 -c "import json; print(' '.join(s['first'] for s in json.load(open('/lanes/slices.json'))))" 2>/dev/null)
     LAST=$(python3 -c "import json,sys; k=json.load(open(sys.argv[1])); a=open(sys.argv[2]).read().split(); print(k[a[-1]] if a else '')" $C/keys $S/assign 2>/dev/null)
   fi
-  if [ "$MODE" = lane ] && [ -n "$LAST" ] && [ "$id" = "$LAST" ]; then
+  if [ "$MODE" = lane ] && [ -z "${NODB:-}" ] && [ -n "$LAST" ] && [ "$id" = "$LAST" ]; then
     t=$(date +%s%N)
     chroot $D/img su-exec postgres pg_basebackup -h /var/run/postgresql -p 15432 -U rekey -D /snap -X stream -c fast > $S/snap-db.log 2>&1
     echo "db copy at the last hold: exit $? $(( ($(date +%s%N)-t)/1000000 )) ms" >> $S/snap-db.log

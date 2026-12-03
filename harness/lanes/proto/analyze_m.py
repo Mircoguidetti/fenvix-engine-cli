@@ -5,6 +5,9 @@
 #   M3c writes by a lane-persistent process are the lane's, not a file's: they are not file writes for L5 (trace or store
 #       snapshot) and make no module write. A store entry is the lane's when the record shows it written by a
 #       lane-persistent process and by no per-file process.
+#   M3b a netlink bind, and a NETLINK_ROUTE (protocol 0) RTM_GETLINK or RTM_GETADDR dump request (NLM_F_DUMP) sent with
+#       sendto or sendmsg, read the lane's mirrored interface table (mirror_if.py): lookups, not doors. Every other
+#       netlink call (another protocol, another message, a connect) stays a door.
 #   M4  one classification (FP-1's): a process is per-file when its fork is recorded inside a file window or its parent is
 #       per-file; every other process of the job's tree is lane-persistent. L2-leak applies only to per-file processes
 #       that outlive their window (a leftover's host pid, lanelist.py's host= field, must be per-file); a process born
@@ -209,7 +212,7 @@ def suffix_crosses(s):
 ev = []
 for line in open(D + '/trace.out', errors='replace'):
     parts = line.rstrip('\n').split('\x1f'); head = parts[0].split(' ')
-    if head[0] in 'PDNFECQR' and len(head) > 2: ev.append((int(head[1]), head, parts[1:]))
+    if head[0] in 'PDNFECQRS' and len(head) > 2: ev.append((int(head[1]), head, parts[1:]))   # S: netlink socket (M3b)
 ev.sort(key=lambda e: e[0])
 second = {}
 for t, h, p in ev:
@@ -251,6 +254,7 @@ for t, h, p in ev:
         if _cur.get(NS[h[2]]) or int(h[3]) in PERFILE: PERFILE.add(int(h[4]))
 LP = JOBPIDS - PERFILE
 lp_written = set(); pf_written = set()   # M3c
+nlproto = {}   # M3b
 # snapshots (cached); store entries of type 'l' join JOBSL
 SNAPS = {}
 def snap(l, f):
@@ -301,6 +305,7 @@ for t, h, p in ev:
     lane = NS.get(h[2])
     if lane is None: continue
     pid = int(h[3])
+    if kind == 'S': nlproto[(pid, h[4])] = int(h[5]); continue   # M3b: a netlink socket's protocol, by fd
     if kind == 'F': cwd[int(h[4])] = cwd.get(pid); continue
     if kind == 'C': cwd[pid] = None; continue
     f = window(lane)
@@ -314,6 +319,9 @@ for t, h, p in ev:
     if kind == 'D': door[f].append(h[5]); continue
     if kind == 'N':
         sc, fam, addr, port = h[4], h[5], h[6], int(h[7])
+        if fam == 'fam16':   # M3b
+            if sc == 'bind' or (sc in ('sendto', 'sendmsg') and len(h) > 8 and nl_dump(pid, h[8], h[6], h[7])): continue
+            door[f].append('%s netlink %s %s (M3b: not a GETLINK/GETADDR dump)' % (sc, h[6], h[7])); continue
         if fam.startswith('fam'):   # sendmsg prints the family number; a unix sendmsg's path is not in the record
             fam = {'fam2': 'inet', 'fam1': 'unix', 'fam10': 'inet6'}.get(fam, fam)
             if fam == 'unix': addr = ''
@@ -432,6 +440,8 @@ for f in WIN:
         if k == 'p' and v in alias: extra |= {('p', n) for n in alias[v]}
         if k == 's': extra |= {('p', m) for n in alias if n.endswith('/' + v) for m in alias[n]}
     wr[f] |= extra
+def nl_dump(pid, fd, typ, flags):   # M3b: a NETLINK_ROUTE GETLINK (18) or GETADDR (22) dump request
+    return nlproto.get((pid, fd)) == 0 and typ.isdigit() and int(typ) in (18, 22) and int(flags) & 0x300 == 0x300
 def _perfile_left(line):   # M4: a leftover is a leak only when it is a per-file process (unknown host pid: a leak)
     m = re.search(r'host=(\d+)', line)
     return not m or int(m.group(1)) in PERFILE

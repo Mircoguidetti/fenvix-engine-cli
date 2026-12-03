@@ -28,8 +28,10 @@ def doors(v):
     if ns is None or tr is None: return ['no record of the verification lane']
     ns = ns.strip(); out = []; job = set(); after = set(); conn = {}
     lines = [l.split('\x1f')[0].split(' ') for l in tr.splitlines()]
+    nlp = {}
     for h in lines:
         if h[0] == 'R' and len(h) > 5 and h[4] == 'connect': conn[(h[1], h[3])] = int(h[5])
+        if h[0] == 'S' and len(h) > 5: nlp[(h[3], h[4])] = int(h[5])
     for h in lines:
         if len(h) < 4 or h[2] != ns: continue
         pid = int(h[3])
@@ -41,6 +43,7 @@ def doors(v):
         if h[0] == 'D': out.append('door syscall %s' % h[5])
         if h[0] == 'N':
             sc, fam, addr, port = h[4], h[5], h[6], h[7]
+            if fam == 'fam16' and (sc == 'bind' or (len(h) > 8 and nlp.get((h[3], h[8])) == 0 and addr.isdigit() and int(addr) in (18, 22) and int(port) & 0x300 == 0x300)): continue   # M3b
             if sc == 'bind': out.append('bind %s %s:%s' % (fam, addr, port)); continue
             if fam == 'inet' and addr == '127.0.0.1' and port == '5432': continue
             if fam == 'unix' and sc == 'connect' and conn.get((h[1], h[3])) == -2: continue
