@@ -19,9 +19,9 @@ OUT = os.path.join(HERE, "hits")
 GAP = 6.5
 
 
-def call(q, page):
+def call(q, page, per_page=100):
     while True:
-        p = subprocess.run(["gh", "api", "-X", "GET", "-i", "search/code", "-f", f"q={q}", "-f", "per_page=100",
+        p = subprocess.run(["gh", "api", "-X", "GET", "-i", "search/code", "-f", f"q={q}", "-f", f"per_page={per_page}",
                             "-f", f"page={page}"], capture_output=True, text=True)
         head, _, body = p.stdout.partition("\r\n\r\n")
         if not body:

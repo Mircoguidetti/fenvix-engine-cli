@@ -649,6 +649,19 @@ def wf2(name, run, cwd=None, paths=None, job="test"):
     return "\n".join(l) + "\n"
 
 
+class SizeSlices(unittest.TestCase):
+    def test_W23_slices_split_until_each_is_under_the_cap(self):
+        """Source q8: a size range whose total is above 1,000 is split in two until every slice is <= 1,000."""
+        import search_sliced as SS
+        dens = lambda lo, hi: (hi - lo + 1) // 10          # 1 result per 10 bytes of size range
+        out = SS.slices(dens, 0, 40000)
+        self.assertTrue(all(t <= SS.CAP for _, _, t in out))
+        self.assertEqual(out[0][0], 0)
+        self.assertEqual(out[-1][1], 40000)
+        self.assertTrue(all(a[1] + 1 == b[0] for a, b in zip(out, out[1:])))   # contiguous, no overlap
+        self.assertEqual(SS.slices(lambda lo, hi: 5000, 7, 7), [(7, 7, 5000)])  # one size: cannot split, kept
+
+
 class TreeReadError(unittest.TestCase):
     def test_W22_a_tree_read_error_does_not_stop_plan_b(self):
         """A row whose A tree read failed (404) can never be picked; plan_b skips it instead of stopping there."""
