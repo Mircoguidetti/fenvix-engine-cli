@@ -1,4 +1,4 @@
-DONE: 6 measured, 4 failed of 15 apps
+DONE: 6 measured, 5 failed of 17 apps
 
 # light-measure report
 
@@ -186,6 +186,18 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
 - **flags:** G scope unclear: TARGET20 G_s 1009.8 s (16.83 min, n=5, job null, pull_request). The workflow has 7 jobs, none with timeout-minutes or a matrix: lint, file-sizes, typecheck, test (unit), integration run in parallel; build needs all four (#L209); e2e needs build (#L249). 16.8 min fits either the integration job alone (cold install + 174 migrations + seed + 239 *.integration.test.ts files run serially, fileParallelism false) or the workflow run's critical path (slowest of the 4 parallel jobs + build + e2e). Per-job times from the 5 runs' /jobs URLs would settle it; if G is the workflow run, it is not comparable to the integration job measured here; devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) vs declared Node 22: the workflow passes on 22, so pnpm 10.26.1 apparently does not enforce it on install; if install or pnpm exec refuses Node 22 here, switch node_bin to /root/lm/toolchains/node-v24.23.0-linux-x64/bin and record it; prisma 7.10.1: @prisma/engines postinstall / migrate deploy may fetch the schema engine from binaries.prisma.sh; if the proxy refuses that host, install or the migrate step fails; redis service mirrors the workflow; no integration test appears to connect to Redis (data-transfer.integration.test.ts#L591 inlines a helper to avoid redis/bullmq side effects); missing in table: runner vCPU, S_E, per-step times
 
+### gaiadabali__yourtal
+
+- **app:** `gaiadabali/yourtal@f84c006902c7`
+- **runner and version:** vitest UNKNOWN (no serial run)
+- **FAILED:** BLOCKED: prepare (network policy 403) — `ghcr.io/cerbos/cerbos:0.55.0 (integration.yml#L256): blob host pkg-containers.githubusercontent.com refused by the agent proxy (HTTP 403, 'no rule or network setting allows this host')`
+- **GitHub duration:** 1047.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 50ffd65c: https://api.github.com/repos/gaiadabali/yourtal/actions/runs/47068521534/jobs https://api.github.com/repos/gaiadabali/yourtal/actions/runs/45994810595/jobs https://api.github.com/repos/gaiadabali/yourtal/actions/runs/45975991969/jobs https://api.github.com/repos/gaiadabali/yourtal/actions/runs/45971629685/jobs https://api.github.com/repos/gaiadabali/yourtal/actions/runs/45970087146/jobs); runner ubuntu-24.04 (UNKNOWN vCPU)
+- **G used:** 1047.00 s (not_sharded); cold install I added on our side
+- **s3:** UNKNOWN (app failed: BLOCKED: prepare (network policy 403))
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** RUNNER MISMATCH: TARGET20 lists runner vitest, but this job is not one Vitest invocation. Its test portion (integration.yml#L313-L509) is 9 test steps: 4 separate `pnpm --filter` vitest runs in 4 directories (db, idempotency, paysim test:pg with vitest.pg.config.ts, api), 2 Go test suites (ledger, voucher), 1 Playwright e2e that runs a production `next build && next start` (apps/web/playwright.offline.config.ts#L96-L115), the ledger-live contract spec (scripts/ledger-contract-live.mjs: go build + vitest) and a turbo sweep of 12 more vitest packages. The driver cannot express this as runner vitest: pinned() runs one vitest binary in one workdir with one app_config (measure.py#L157-L179), and sub_view() overrides only services/prepare/test_args/cleanup/install, not workdir/app_config (measure.py#L932-L940). It is written as runner 'other' with test_steps (measure.py#L325-L326, #L343-L362): faithful to the job, but only phases 1-2 and the test-command total are measured (no per-file Vitest phases, no isolation runs). If the coordinator wants Vitest phases, the closest single invocation is apps/api alone (workdir apps/api, app_config vitest.config.ts, fileParallelism false at apps/api/vitest.config.ts#L136, wrapped by with-test-db.mjs) - a subset of G.; BLOCKED at prepare (not run, probed with docker manifest inspect): the Cerbos image ghcr.io/cerbos/cerbos:0.55.0 (integration.yml#L256) cannot be pulled: its blob host pkg-containers.githubusercontent.com is refused by the agent proxy (HTTP 403, 'no rule or network setting allows this host'). Not routed around. Without Cerbos the wait step (#L258-L276) fails prepare, and apps/api's live-PDP suites (app.boot.test.ts) would fail anyway. Needs pkg-containers.githubusercontent.com allowed, or the image pre-loaded.; Missing toolchain: Go 1.27.4 (services/ledger/go.mod#L12 toolchain go1.27.4); machine has go1.24.7. dl.google.com and go.dev are refused by the proxy (403); proxy.golang.org is reachable (golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64.info -> 200). Install before the first run: `GOTOOLCHAIN=go1.27.4 go version` (fetches the toolchain module into GOMODCACHE=/root/go/pkg/mod), which yields the path_prepend dir /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin. Not done.; Docker images not on the machine (pulled on first prepare; Docker Hub reachable, atlas manifest probe OK): postgres:18.6-alpine@sha256:77f5851..., rustfs/rustfs@sha256:8cc98017..., valkey/valkey:9.1.2-alpine@sha256:48332870..., arigaio/atlas:1.3.3@sha256:07f3f92f.... Atlas runs once per with-test-db.mjs database (db, idempotency, paysim, api, 2 Go suites, ledger-live, worker, queue in the sweep), so docker start-up cost is inside the timed test steps, as on GitHub.; G scope unconfirmed: TARGET20 G_s 1047.0 s (17.45 min) with job null. The workflow has 2 jobs, integration (timeout 35 min, #L71) and ui-gates (timeout 30 min, #L516), which run in parallel. G is taken as the integration job alone; if G is a per-run sum it also contains ui-gates (lab next build + rendered and visual Playwright gates in a Playwright Docker image), not reproduced. G also contains, unlike here, the ffmpeg apt install (#L139-L141), GitHub service-container start and setup-go/setup-node cache restores.; Go caches: GOMODCACHE (/root/go/pkg/mod) and GOCACHE (/root/.cache/go-build) are the machine's shared ones, not emptied per run by reset_tree; GitHub restores them via setup-go cache (integration.yml#L291-L293), so warm Go caches are close to GitHub, but serial-1 vs 2/3 may differ.; Fixed host ports 26432 (Postgres), 26900 (RustFS), 26379 (Valkey), 26592 (Cerbos), 27110/27111 (ledger/voucher), 26344 + PLAYWRIGHT_PORT (web e2e) and container names yourtal-*: no other app may run concurrently on them.; Steps write /tmp/api-test.log, /tmp/go-*.log, /tmp/ledger-live*.log, /tmp/sweep.log as in the workflow (shared /tmp, overwritten each run).; Vitest 5.0.5: the harness Vitest wrapper/reporter has only been used with Vitest 2-4 so far; irrelevant for runner 'other', relevant if the coordinator switches to a vitest representation.; missing in table: runner vCPU, S_E, per-step times
+
 ### Values the gate will use (listing only, no outcome)
 
 **node_test**
@@ -225,6 +237,14 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
 | Unitae__unitae | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 
 counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 2
+
+**other**
+
+| app | s3 | R0 | R3 | notes |
+|---|---|---|---|---|
+| gaiadabali__yourtal | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
+
+counts: MEASURED 0, ESTIMATED 0, UNKNOWN 0, failed 1
 
 <!-- table:end -->
 
@@ -362,3 +382,12 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 2
   (1142 *.test.ts files exist in the source tree; include scope not checked), 12262 tests: 12139 passed, 87 skipped,
   36 failed. Those partial numbers are in runs/plur-ai__plur/STATUS.json and are not used for s3/R0/R3. Not routed
   around (no model files from other hosts). Unblocked by allowing huggingface.co (and its file CDN) in the network policy.
+- gaiadabali/yourtal (batch 2, new row in candidates.csv 50ffd65c): BLOCKED at prepare, not measured, not 0%. The
+  integration job starts a Cerbos policy server, image ghcr.io/cerbos/cerbos:0.55.0 (integration.yml#L256); its blob host
+  pkg-containers.githubusercontent.com is refused by this session's proxy (HTTP 403). Seen while drafting the job; a
+  second pull attempt was refused by this session's permission classifier and was not retried. Not routed around.
+  Two more gaps, recorded in apps/gaiadabali__yourtal/job.json: Go 1.27.4 is missing (dl.google.com and go.dev refused;
+  installable through proxy.golang.org), and the job is 9 test steps (4 vitest runs in different packages, 2 Go suites,
+  Playwright e2e, a contract spec, a turbo sweep of 12 vitest packages), which the driver can only time as
+  runner "other" (total test time, no per-file Vitest phases, so no s3 split). Vitest 5.0.5 is untested in the harness.
+  Unblocked by allowing pkg-containers.githubusercontent.com.

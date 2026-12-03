@@ -1,0 +1,217 @@
+{
+ "repo": "gaiadabali/yourtal",
+ "sha": "f84c006902c7d1160a4f9d890977c006c7636c0b",
+ "workflow": ".github/workflows/integration.yml",
+ "job": "integration (name 'Postgres-backed suites', integration.yml#L64-L509); the second job of the workflow, ui-gates (#L513-L564), is not reproduced",
+ "matrix_entry": null,
+ "toolchain": {
+  "node": "declared by .nvmrc = 24 (actions/setup-node node-version-file: .nvmrc, integration.yml#L281-L285; package.json engines node >=24), used v24.23.0 (/root/lm/toolchains/node-v24.23.0-linux-x64)",
+  "pnpm": "declared 12.6.0 (package.json packageManager pnpm@12.6.0, read by pnpm/action-setup v6.1.0 at integration.yml#L278-L279); the machine's pnpm is 10.28.0 (/opt/node22/bin/pnpm), so the first install step puts pnpm 12.6.0 into the per-app npm prefix (first on PATH). pnpm-lock.yaml lockfileVersion '9.0'",
+  "go": "declared by go-version-file services/ledger/go.mod (integration.yml#L287-L293): go 1.27.0 / toolchain go1.27.4 (services/ledger/go.mod#L10-L12, same in services/voucher/go.mod#L10-L12). Machine has go1.24.7 (/usr/local/go/bin/go) only; go1.27.4 must be fetched first (see flags) and is put first on PATH via path_prepend",
+  "vitest": "5.0.5 in every package (pnpm-lock.yaml#L5353; apps/api, apps/web, apps/worker and 11 packages/* devDependencies vitest 5.0.5), vite 8.3.4 (pnpm-lock.yaml#L5310; pnpm-workspace.yaml override vite@>=8.3.0 <8.3.3 -> 8.3.4)",
+  "turbo": "2.11.3 (package.json devDependencies; pnpm-lock.yaml#L5214)",
+  "playwright": "@playwright/test 1.63.0 (apps/web/package.json; pnpm-lock.yaml#L2416), channel 'chrome' = system Google Chrome (apps/web/playwright.offline.config.ts#L80); no `playwright install` step in the job. /usr/bin/google-chrome exists on this machine",
+  "ffmpeg": "apt-get install ffmpeg (integration.yml#L139-L141) is NOT reproduced: the machine already has ffmpeg/ffprobe 6.1.1-3ubuntu5 (/usr/bin/ffmpeg), the ubuntu-24.04 package",
+  "psql": "client used by 'Bootstrap schemas and roles' (integration.yml#L303-L304); the machine's /usr/bin/psql is 16.15 against a Postgres 18.6 server (ubuntu-24.04 runner ships its own psql)",
+  "atlas": "migrations run in Docker image arigaio/atlas:1.3.3@sha256:07f3f92fa46e684ed789d5ef344a25494a4fa6844ef1ea1fa4e138522c2c37ac (packages/db/scripts/atlas.mjs#L29-L30, docker run with --add-host host.docker.internal:host-gateway), for `pnpm db:migrate` AND for every with-test-db.mjs throwaway database (packages/db/scripts/test-db.mjs#L204-L206)"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+   "env": {
+    "POSTGRES_USER": "yourtal",
+    "POSTGRES_PASSWORD": "yourtal_local_only",
+    "POSTGRES_DB": "yourtal"
+   },
+   "ports": [
+    "26432:5432"
+   ]
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873 (service image, integration.yml#L75; host port 26432, #L81)",
+ "pg_major": "18",
+ "env_names": [
+  "DATABASE_URL",
+  "DATABASE_OWNER_URL",
+  "PDP_BASE_URL",
+  "S3_ENDPOINT",
+  "CHECKPOINT_TOKEN_SECRET",
+  "WEBHOOK_SECRET_ENCRYPTION_KEY",
+  "SNAP_APP_PARTNER_SECRET",
+  "S3_ACCESS_KEY",
+  "S3_SECRET_KEY",
+  "S3_BUCKET",
+  "RUNNER_TEMP",
+  "GITHUB_SHA",
+  "CI"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "npm install -g pnpm@12.6.0",
+  "pnpm install --frozen-lockfile"
+ ],
+ "prepare": [
+  {
+   "run": "docker run -d --name yourtal-rustfs -p 127.0.0.1:26900:9000 -e RUSTFS_ROOT_USER=yourtal -e RUSTFS_ROOT_PASSWORD=yourtal_local_only -e RUSTFS_OBS_LOGGER_LEVEL=info rustfs/rustfs@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff\nfor _ in $(seq 1 45); do\n  if curl -fsS --max-time 5 http://127.0.0.1:26900/health >/dev/null 2>&1; then exit 0; fi\n  sleep 2\ndone\ndocker logs yourtal-rustfs\nexit 1",
+   "service_step": true,
+   "name": "Start RustFS (integration.yml#L171-L187)"
+  },
+  {
+   "run": "rustfs_sigv4() { curl -fsS --aws-sigv4 \"aws:amz:us-east-1:s3\" --user \"yourtal:yourtal_local_only\" \"$@\"; }\nrustfs_sigv4 --retry 5 --retry-all-errors --retry-delay 2 -X PUT http://127.0.0.1:26900/yourtal-media >/dev/null 2>&1 || true\nrustfs_sigv4 --retry 5 --retry-all-errors --retry-delay 2 -X PUT \"http://127.0.0.1:26900/yourtal-media?policy\" -H \"content-type: application/json\" -d '{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadStudioMedia\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":[\"*\"]},\"Action\":[\"s3:GetObject\"],\"Resource\":[\"arn:aws:s3:::yourtal-media/hls/*\",\"arn:aws:s3:::yourtal-media/posters/*\",\"arn:aws:s3:::yourtal-media/teasers/*\",\"arn:aws:s3:::yourtal-media/captions/*\"]}]}' >/dev/null",
+   "service_step": true,
+   "name": "Grant public read on RustFS prefixes (integration.yml#L206-L219)"
+  },
+  {
+   "run": "docker run -d --name yourtal-redis -p 127.0.0.1:26379:6379 valkey/valkey:9.1.2-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11 valkey-server --save \"\" --appendonly no\nfor _ in $(seq 1 30); do\n  if docker exec yourtal-redis valkey-cli ping 2>/dev/null | grep -q PONG; then exit 0; fi\n  sleep 1\ndone\ndocker logs yourtal-redis\nexit 1",
+   "service_step": true,
+   "name": "Start Valkey (integration.yml#L235-L248)"
+  },
+  {
+   "run": "docker run -d --name yourtal-cerbos -p 127.0.0.1:26592:3592 -v \"$PWD/policies:/policies:ro\" -v \"$PWD/infra/cerbos/config.yaml:/config/config.yaml:ro\" ghcr.io/cerbos/cerbos:0.55.0@sha256:4b9d3b58c4f11c1b8953bc798d8d086e64f276882253ab169625fddc7f432515 server --config=/config/config.yaml",
+   "service_step": true,
+   "name": "Start Cerbos (integration.yml#L250-L256; $GITHUB_WORKSPACE -> $PWD, the clone root)"
+  },
+  {
+   "run": "for _ in $(seq 1 40); do\n  if docker exec yourtal-cerbos /cerbos healthcheck --config=/config/config.yaml >/dev/null 2>&1; then break; fi\n  sleep 2\ndone\ndocker exec yourtal-cerbos /cerbos healthcheck --config=/config/config.yaml\nif docker logs yourtal-cerbos 2>&1 | grep -q 'Found 0 executable policies'; then docker logs yourtal-cerbos; exit 1; fi\ndocker logs yourtal-cerbos 2>&1 | grep -o 'Found [0-9]* executable policies' | tail -1",
+   "service_step": true,
+   "name": "Wait for Cerbos, assert policies loaded (integration.yml#L258-L276)"
+  },
+  {
+   "run": "psql \"$DATABASE_OWNER_URL\" -v ON_ERROR_STOP=1 -f infra/postgres/init/01-schemas.sql",
+   "service_step": true,
+   "name": "Bootstrap schemas and roles (integration.yml#L303-L304)"
+  },
+  {
+   "run": "pnpm db:migrate",
+   "service_step": true,
+   "name": "Apply migrations (integration.yml#L306-L308; atlas in Docker)"
+  },
+  {
+   "run": "pnpm db:seed",
+   "service_step": true,
+   "name": "Seed (integration.yml#L310-L311)"
+  }
+ ],
+ "test_steps": [
+  {
+   "name": "packages/db (integration.yml#L313-L315)",
+   "run": "pnpm --filter @yourtal/db test"
+  },
+  {
+   "name": "packages/idempotency (integration.yml#L317-L319)",
+   "run": "pnpm --filter @yourtal/idempotency test"
+  },
+  {
+   "name": "packages/paysim Postgres store (integration.yml#L324-L326)",
+   "run": "pnpm --filter @yourtal/paysim test:pg"
+  },
+  {
+   "name": "apps/api live PDP boot check (integration.yml#L331-L335)",
+   "run": "set -o pipefail\npnpm --filter @yourtal/api test 2>&1 | tee /tmp/api-test.log"
+  },
+  {
+   "name": "Assert apps/api reported nothing skipped (integration.yml#L344-L350)",
+   "runs_tests": false,
+   "run": "if grep -qiE \"[0-9]+ skipped\" /tmp/api-test.log; then grep -iE \"[0-9]+ skipped\" /tmp/api-test.log; exit 1; fi"
+  },
+  {
+   "name": "Go ledger (integration.yml#L356-L365)",
+   "run": "set -o pipefail\npnpm --filter @yourtal/ledger-service test -v 2>&1 | tee /tmp/go-ledger.log\nif grep -q -- \"--- SKIP\" /tmp/go-ledger.log; then grep -- \"--- SKIP\" /tmp/go-ledger.log; exit 1; fi"
+  },
+  {
+   "name": "Go voucher (integration.yml#L367-L376)",
+   "run": "set -o pipefail\npnpm --filter @yourtal/voucher-service test -v 2>&1 | tee /tmp/go-voucher.log\nif grep -q -- \"--- SKIP\" /tmp/go-voucher.log; then grep -- \"--- SKIP\" /tmp/go-voucher.log; exit 1; fi"
+  },
+  {
+   "name": "Build ledger binary (integration.yml#L390-L392)",
+   "runs_tests": false,
+   "cwd": "services/ledger",
+   "run": "go build -o \"$RUNNER_TEMP/wv-ledger\" ./cmd/ledger"
+  },
+  {
+   "name": "Build voucher binary (integration.yml#L394-L396)",
+   "runs_tests": false,
+   "cwd": "services/voucher",
+   "run": "go build -o \"$RUNNER_TEMP/wv-voucher\" ./cmd/voucher"
+  },
+  {
+   "name": "Generate voucher signing keys (integration.yml#L401-L407)",
+   "runs_tests": false,
+   "run": "mkdir -p \"$RUNNER_TEMP/wv-keys\"\nfor k in voucher_code merchant_hmac voucher_qr; do\n  node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\" > \"$RUNNER_TEMP/wv-keys/$k.v1.key\"\ndone"
+  },
+  {
+   "name": "Start live ledger + voucher (integration.yml#L409-L434)",
+   "runs_tests": false,
+   "run": "LEDGER_ADDR=127.0.0.1:27110 LEDGER_DATABASE_URL=\"postgres://yourtal_ledger:ledger_local_only@127.0.0.1:26432/yourtal\" LEDGER_SERVICE_SECRET=local-only-ledger-service-secret-not-real REWARD_ATTESTATION_SECRET=local-only-reward-attestation-secret-not-real APP_ENV=dev \"$RUNNER_TEMP/wv-ledger\" </dev/null >\"$RUNNER_TEMP/wv-ledger.log\" 2>&1 &\ndisown\nVOUCHER_ADDR=127.0.0.1:27111 VOUCHER_DATABASE_URL=\"postgres://yourtal_voucher:voucher_local_only@127.0.0.1:26432/yourtal\" VOUCHER_SERVICE_SECRET=local-only-voucher-service-secret-not-real LEDGER_BASE_URL=http://127.0.0.1:27110 LEDGER_SERVICE_SECRET=local-only-ledger-service-secret-not-real VOUCHER_KEY_DIR=\"$RUNNER_TEMP/wv-keys\" APP_ENV=dev \"$RUNNER_TEMP/wv-voucher\" </dev/null >\"$RUNNER_TEMP/wv-voucher.log\" 2>&1 &\ndisown\nfor _ in $(seq 1 30); do\n  if curl -fsS http://127.0.0.1:27110/readyz >/dev/null 2>&1 && curl -fsS http://127.0.0.1:27111/healthz >/dev/null 2>&1; then exit 0; fi\n  sleep 1\ndone\ncat \"$RUNNER_TEMP/wv-ledger.log\" \"$RUNNER_TEMP/wv-voucher.log\"\nexit 1"
+  },
+  {
+   "name": "Offline voucher e2e against live ledger + voucher (integration.yml#L453-L463; Playwright, next build && next start)",
+   "cwd": "apps/web",
+   "run": "WALLET_VOUCHER_LIVE=1 LEDGER_MODE=live LEDGER_BASE_URL=http://127.0.0.1:27110 VOUCHER_BASE_URL=http://127.0.0.1:27111 PORT=26344 API_INTERNAL_URL=http://127.0.0.1:26344 pnpm test:e2e:offline"
+  },
+  {
+   "name": "Ledger contract spec against the live Go ledger (integration.yml#L475-L487)",
+   "run": "set -o pipefail\npnpm test:ledger-live 2>&1 | tee /tmp/ledger-live.log\nsed -E $'s/\\x1b\\[[0-9;]*m//g' /tmp/ledger-live.log > /tmp/ledger-live.plain.log\ngrep -E \"^ +(Test Files|Tests) \" /tmp/ledger-live.plain.log\ngrep -qE \"Tests +[0-9]+ passed\" /tmp/ledger-live.plain.log"
+  },
+  {
+   "name": "Every remaining suite (integration.yml#L492-L496; turbo sweep, 12 vitest packages one at a time)",
+   "run": "set -o pipefail\npnpm exec turbo run test --concurrency=1 --filter='!@yourtal/db' --filter='!@yourtal/idempotency' --filter='!@yourtal/api' --filter='!@yourtal/ledger-service' --filter='!@yourtal/voucher-service' 2>&1 | tee /tmp/sweep.log"
+  },
+  {
+   "name": "Assert the sweep reported nothing skipped (integration.yml#L503-L509)",
+   "runs_tests": false,
+   "run": "if grep -qiE '[0-9]+ skipped' /tmp/sweep.log; then grep -iE '[0-9]+ skipped' /tmp/sweep.log; exit 1; fi"
+  }
+ ],
+ "cleanup": [
+  "pkill -f \"runner_temp/wv-ledger\" || true",
+  "pkill -f \"runner_temp/wv-voucher\" || true",
+  "docker rm -f yourtal-rustfs yourtal-redis yourtal-cerbos yourtal-rustfs-delivery-log-test"
+ ],
+ "workflow_test_cmd": "the 15 steps of integration.yml#L313-L509 in order (see test_steps): pnpm --filter @yourtal/db test; pnpm --filter @yourtal/idempotency test; pnpm --filter @yourtal/paysim test:pg; pnpm --filter @yourtal/api test (= node ../../packages/db/scripts/with-test-db.mjs -- vitest run, apps/api/package.json); skip assert; Go ledger and Go voucher tests (with-test-db.mjs -- go test -count=1 -p 1 ./..., services/*/package.json); go build of both binaries; signing keys; start ledger+voucher in background; pnpm test:e2e:offline (Playwright) in apps/web; pnpm test:ledger-live; pnpm exec turbo run test --concurrency=1 with 5 --filter exclusions; skip assert",
+ "pinned_test_cmd": "runner 'other': measure.py other_steps_run runs every test_steps entry with bash -eo pipefail -c from <src>/<cwd>, times each, and sums them as the test-command wall (phases 1-2 and test total only; no per-file Vitest phases, no iso/noiso runs)",
+ "dropped_flags": [],
+ "g_scope": "not_sharded",
+ "runner": "other",
+ "workdir": "",
+ "test_args": [],
+ "node_bin": "/root/lm/toolchains/node-v24.23.0-linux-x64/bin",
+ "path_prepend": [
+  "/root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin"
+ ],
+ "needs_docker": true,
+ "env": {
+  "DATABASE_URL": "postgres://yourtal_app:app_local_only@127.0.0.1:26432/yourtal",
+  "DATABASE_OWNER_URL": "postgres://yourtal:yourtal_local_only@127.0.0.1:26432/yourtal",
+  "PDP_BASE_URL": "http://127.0.0.1:26592",
+  "S3_ENDPOINT": "http://127.0.0.1:26900",
+  "CHECKPOINT_TOKEN_SECRET": "ci-only-checkpoint-signing-key-not-a-real-secret",
+  "WEBHOOK_SECRET_ENCRYPTION_KEY": "ci-only-webhook-secret-encryption-key-not-a-real-secret",
+  "SNAP_APP_PARTNER_SECRET": "ci-only-snap-app-partner-secret-not-a-real-secret",
+  "S3_ACCESS_KEY": "yourtal",
+  "S3_SECRET_KEY": "yourtal_local_only",
+  "S3_BUCKET": "yourtal-media",
+  "GITHUB_SHA": "f84c006902c7d1160a4f9d890977c006c7636c0b",
+  "CI": "true"
+ },
+ "env_paths": {},
+ "flags": [
+  "RUNNER MISMATCH: TARGET20 lists runner vitest, but this job is not one Vitest invocation. Its test portion (integration.yml#L313-L509) is 9 test steps: 4 separate `pnpm --filter` vitest runs in 4 directories (db, idempotency, paysim test:pg with vitest.pg.config.ts, api), 2 Go test suites (ledger, voucher), 1 Playwright e2e that runs a production `next build && next start` (apps/web/playwright.offline.config.ts#L96-L115), the ledger-live contract spec (scripts/ledger-contract-live.mjs: go build + vitest) and a turbo sweep of 12 more vitest packages. The driver cannot express this as runner vitest: pinned() runs one vitest binary in one workdir with one app_config (measure.py#L157-L179), and sub_view() overrides only services/prepare/test_args/cleanup/install, not workdir/app_config (measure.py#L932-L940). It is written as runner 'other' with test_steps (measure.py#L325-L326, #L343-L362): faithful to the job, but only phases 1-2 and the test-command total are measured (no per-file Vitest phases, no isolation runs). If the coordinator wants Vitest phases, the closest single invocation is apps/api alone (workdir apps/api, app_config vitest.config.ts, fileParallelism false at apps/api/vitest.config.ts#L136, wrapped by with-test-db.mjs) - a subset of G.",
+  "BLOCKED at prepare (not run, probed with docker manifest inspect): the Cerbos image ghcr.io/cerbos/cerbos:0.55.0 (integration.yml#L256) cannot be pulled: its blob host pkg-containers.githubusercontent.com is refused by the agent proxy (HTTP 403, 'no rule or network setting allows this host'). Not routed around. Without Cerbos the wait step (#L258-L276) fails prepare, and apps/api's live-PDP suites (app.boot.test.ts) would fail anyway. Needs pkg-containers.githubusercontent.com allowed, or the image pre-loaded.",
+  "Missing toolchain: Go 1.27.4 (services/ledger/go.mod#L12 toolchain go1.27.4); machine has go1.24.7. dl.google.com and go.dev are refused by the proxy (403); proxy.golang.org is reachable (golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64.info -> 200). Install before the first run: `GOTOOLCHAIN=go1.27.4 go version` (fetches the toolchain module into GOMODCACHE=/root/go/pkg/mod), which yields the path_prepend dir /root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin. Not done.",
+  "Docker images not on the machine (pulled on first prepare; Docker Hub reachable, atlas manifest probe OK): postgres:18.6-alpine@sha256:77f5851..., rustfs/rustfs@sha256:8cc98017..., valkey/valkey:9.1.2-alpine@sha256:48332870..., arigaio/atlas:1.3.3@sha256:07f3f92f.... Atlas runs once per with-test-db.mjs database (db, idempotency, paysim, api, 2 Go suites, ledger-live, worker, queue in the sweep), so docker start-up cost is inside the timed test steps, as on GitHub.",
+  "G scope unconfirmed: TARGET20 G_s 1047.0 s (17.45 min) with job null. The workflow has 2 jobs, integration (timeout 35 min, #L71) and ui-gates (timeout 30 min, #L516), which run in parallel. G is taken as the integration job alone; if G is a per-run sum it also contains ui-gates (lab next build + rendered and visual Playwright gates in a Playwright Docker image), not reproduced. G also contains, unlike here, the ffmpeg apt install (#L139-L141), GitHub service-container start and setup-go/setup-node cache restores.",
+  "Go caches: GOMODCACHE (/root/go/pkg/mod) and GOCACHE (/root/.cache/go-build) are the machine's shared ones, not emptied per run by reset_tree; GitHub restores them via setup-go cache (integration.yml#L291-L293), so warm Go caches are close to GitHub, but serial-1 vs 2/3 may differ.",
+  "Fixed host ports 26432 (Postgres), 26900 (RustFS), 26379 (Valkey), 26592 (Cerbos), 27110/27111 (ledger/voucher), 26344 + PLAYWRIGHT_PORT (web e2e) and container names yourtal-*: no other app may run concurrently on them.",
+  "Steps write /tmp/api-test.log, /tmp/go-*.log, /tmp/ledger-live*.log, /tmp/sweep.log as in the workflow (shared /tmp, overwritten each run).",
+  "Vitest 5.0.5: the harness Vitest wrapper/reporter has only been used with Vitest 2-4 so far; irrelevant for runner 'other', relevant if the coordinator switches to a vitest representation."
+ ],
+ "notes": "Job: integration ('Postgres-backed suites', integration.yml#L64-L509), runs-on ubuntu-24.04 (#L66), timeout 35 min (#L71); one Postgres service (#L73-L86) plus RustFS, Valkey and Cerbos started with docker run in steps (#L171-L276), and a live Go ledger + voucher pair started in the background (#L409-L434: $RUNNER_TEMP/wv-ledger on 127.0.0.1:27110, wv-voucher on :27111). Note the sweep at #L496 also excludes @yourtal/voucher-service (5 filters, not 4). Install: pnpm 12.6.0 into the per-app prefix (packageManager), pnpm install --frozen-lockfile (#L295-L297). Prepare (untimed, every step before the first test step, #L139-L311): RustFS start + bucket policy, Valkey, Cerbos start + policy check, psql bootstrap of schemas/roles (infra/postgres/init/01-schemas.sql), pnpm db:migrate (atlas in Docker, packages/db/scripts/atlas.mjs#L29-L30) and pnpm db:seed; all are service_step since they need the containers. The ffmpeg apt step (#L139-L141) is skipped: the machine has ffmpeg 6.1.1 (Ubuntu 24.04 package). Test steps: every step from #L313 to #L509 in order, including the 5 non-test steps between them (go builds, keys, background start, 2 skip asserts) marked runs_tests false; other_steps_run sums them all into the test wall as GitHub's step times would. turbo test dependsOn ^build (turbo.json), so dependency builds run inside the sweep step as on GitHub; turbo cache is local and git clean -xdff removes it, and the workflow restores no turbo cache. turbo strict env passes only globalPassThroughEnv (turbo.json) to tasks. Every with-test-db.mjs call creates and migrates a throwaway yourtal_test_* database via atlas in Docker (packages/db/scripts/with-test-db.mjs, test-db.mjs#L204-L206). packages/media/src/delivery-log.test.ts#L72-L133 starts its own RustFS container yourtal-rustfs-delivery-log-test (removed in cleanup). Cleanup kills the background wv-ledger/wv-voucher (RUNNER_TEMP = /root/lm/gaiadabali__yourtal/runner_temp, measure.py app_ctx) and removes the yourtal-* containers. External hosts in tests: only string literals (yourtal.gaiada.com, snapapps.gaiada.com, freetaxreturns.com.au, api.stripe.com in packages/drivers/src/boundaries/stripe/stripe-client.test.ts#L11 uses a recording fetch double); no model downloads or CDN fetches found by grep. next build (offline e2e) uses next/font/google (apps/web/app/root-document.tsx): fonts.googleapis.com / fonts.gstatic.com answer through the proxy (404 on /, not a proxy refusal). Playwright uses system Chrome (channel chrome), so the refused Playwright CDN (cdn.playwright.dev, playwright.azureedge.net: proxy 403) is not needed. No secrets: every env value is a literal in integration.yml#L93-L117.",
+ "vitest_isolate": null,
+ "vitest_isolation_why": "runner other: no Vitest isolation runs",
+ "lanes": null,
+ "no_lanes_why": "UNKNOWN: runner other"
+}
