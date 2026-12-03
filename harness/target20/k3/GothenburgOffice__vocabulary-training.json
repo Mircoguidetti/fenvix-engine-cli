@@ -1,0 +1,89 @@
+{
+"route": "search",
+"canary": {
+"status": 200,
+"total_count": 1,
+"url": "https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+filename%3Aci.yml&per_page=1",
+"message": null
+},
+"terms": {
+"openai": {
+"status": 200,
+"total_count": 5,
+"n_paths": 5,
+"test_paths": [
+"e2e/admin-languages.spec.ts",
+"tests/site-settings.test.ts",
+"tests/language-table.test.ts"
+],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+openai&per_page=100&page=1"
+]
+},
+"anthropic": {
+"status": 200,
+"total_count": 3,
+"n_paths": 3,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+anthropic&per_page=100&page=1"
+]
+},
+"langchain": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+langchain&per_page=100&page=1"
+]
+},
+"ai-sdk": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+ai-sdk&per_page=100&page=1"
+]
+},
+"llama_index": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+llama_index&per_page=100&page=1"
+]
+},
+"\"from \\\"ai\\\"\"": {
+"status": 200,
+"total_count": 0,
+"n_paths": 0,
+"test_paths": [],
+"urls": [
+"https://api.github.com/search/code?q=repo%3AGothenburgOffice%2Fvocabulary-training+%22from+%5C%22ai%5C%22%22&per_page=100&page=1"
+]
+}
+},
+"hits": [
+{
+"term": "openai",
+"path": "e2e/admin-languages.spec.ts",
+"url": "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/e2e/admin-languages.spec.ts"
+},
+{
+"term": "openai",
+"path": "tests/site-settings.test.ts",
+"url": "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/tests/site-settings.test.ts"
+},
+{
+"term": "openai",
+"path": "tests/language-table.test.ts",
+"url": "https://raw.githubusercontent.com/GothenburgOffice/vocabulary-training/031c4ad4d9f60e5651f81d3bf9efb9ab681cc690/tests/language-table.test.ts"
+}
+],
+"k3": "K3",
+"by": "session (gh api, k3session.py)",
+"read_at": "2026-12-03T08:06:54Z"
+}
