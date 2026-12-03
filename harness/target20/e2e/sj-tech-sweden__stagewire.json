@@ -1,0 +1,18 @@
+{
+ "repo": "sj-tech-sweden/stagewire",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), web/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/sj-tech-sweden/stagewire/40fe6b1eb0bd7da9647c035feac1a21e1086f6f9/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

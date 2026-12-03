@@ -1,0 +1,61 @@
+{
+ "workflow_file": "release-gate.yml",
+ "workflow_path": ".github/workflows/release-gate.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci-check",
+ "test_job_names": [
+  "Full\\ CI\\ Suite / SDK\\ \\(Python\\)\\ \u2022\\ qa\\-fast"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "release"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python_sdk_fast",
+   "name": "SDK (Python) \u2022 qa-fast",
+   "postgres": "https://raw.githubusercontent.com/syntropic137/event-sourcing-platform/afce18f20bda5c4a9db52764e90d66f003999412/.github/workflows/ci.yml#L137 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/syntropic137/event-sourcing-platform/afce18f20bda5c4a9db52764e90d66f003999412/.github/workflows/ci.yml#L318 step: uv run pytest tests/contract -m integration -v --no-cov -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/syntropic137/event-sourcing-platform/afce18f20bda5c4a9db52764e90d66f003999412/.github/workflows/ci.yml#L301 step `Start event store servers (memory + postgres backends)`: BACKEND=memory BIND_ADDR=127.0.0.1:50051 nohup ./target/debug/eventstore-bin > \"$RUNNER_TEMP/es-memory.log\" 2>&1 &",
+   "cmd": "uv run pytest tests/contract -m integration -v --no-cov -p no:cacheprovider",
+   "library": "job `SDK (Python) \u2022 qa-fast` names a library/SDK/client package",
+   "app_test": "test target: `uv run pytest tests/contract -m integration -v --no-cov -p no:cacheprovider` in event-sourcing/python; library target (job `SDK (Python) \u2022 qa-fast` names a library/SDK/client package) counts: the job starts the app backend",
+   "step_env": {
+    "ESP_EVENT_STORE_ADDRESS": "127.0.0.1:50052"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://eventstore:eventstore-ci@localhost:5432/eventstore",
+    "ESP_EVENT_STORE_ADDRESS": "127.0.0.1:50052",
+    "BASE_REF": "${{ github.base_ref }}"
+   },
+   "regex": "Full\\ CI\\ Suite / SDK\\ \\(Python\\)\\ \u2022\\ qa\\-fast",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/syntropic137/event-sourcing-platform/afce18f20bda5c4a9db52764e90d66f003999412/.github/workflows/ci.yml#L318",
+  "https://raw.githubusercontent.com/syntropic137/event-sourcing-platform/afce18f20bda5c4a9db52764e90d66f003999412/event-sourcing/python/pyproject.toml",
+  "config without -n"
+ ]
+}

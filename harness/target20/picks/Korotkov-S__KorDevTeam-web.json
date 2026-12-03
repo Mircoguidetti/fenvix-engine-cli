@@ -1,0 +1,99 @@
+{
+ "workflow_file": "docker-build.yml",
+ "workflow_path": ".github/workflows/docker-build.yml",
+ "test_workflow_file": ".github/workflows/docker-build.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Korotkov-S/KorDevTeam-web/22438dd00d01453794163e34fbc47d67534a43ff/.github/workflows/docker-build.yml#L85 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Korotkov-S/KorDevTeam-web/22438dd00d01453794163e34fbc47d67534a43ff/.github/workflows/docker-build.yml#L183 step: yarn test",
+     "https://raw.githubusercontent.com/Korotkov-S/KorDevTeam-web/22438dd00d01453794163e34fbc47d67534a43ff/package.json#L114 test: node --test --test-concurrency=1 tests/*.test.mjs tests/deploy/*.test.mjs server/*.test.js server/routes/*.test.js server/utils/*.test.js scripts/*.test.mjs && "
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Korotkov-S/KorDevTeam-web/22438dd00d01453794163e34fbc47d67534a43ff/.github/workflows/docker-build.yml#L207 step `Crawl built site`: yarn start >\"$runtime_log\" 2>&1 &",
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://kordev_ci:kordev_ci@127.0.0.1:5432/kordev_ci",
+    "TEST_DATABASE_URL": "postgresql://kordev_ci:kordev_ci@127.0.0.1:5432/kordev_test",
+    "LEAD_CONSENT_VERSION": "ci-test-only",
+    "LEAD_HASH_KEY": "ZmFrZS1vbmx5LTMyaXRlLWhhc2gta2V5LWZvci1jaS10ZXN0cyE=",
+    "LEAD_TEMP_ROOT": "/tmp/kordev-leads",
+    "LEAD_S3_ENDPOINT": "https://s3.example.invalid",
+    "LEAD_S3_REGION": "test-1",
+    "LEAD_S3_BUCKET": "private-test",
+    "LEAD_S3_ACCESS_KEY_ID": "fixture-access",
+    "LEAD_S3_SECRET_ACCESS_KEY": "fixture-secret",
+    "LEAD_S3_PREFIX": "leads/",
+    "LEAD_S3_SSE": "AES256",
+    "CLAMAV_HOST": "clamav.example.invalid",
+    "CLAMAV_PORT": "3310",
+    "CRM_INTAKE_ENDPOINT": "https://crm.example.invalid/api/v1/board-intake/brd_ci/requests",
+    "CRM_INTAKE_TOKEN": "fixture-board-token",
+    "SMTP_HOST": "smtp.example.invalid",
+    "SMTP_PORT": "465",
+    "SMTP_SECURE": "True",
+    "SMTP_USER": "fixture-user",
+    "SMTP_PASSWORD": "fixture-password",
+    "SMTP_FROM": "team@korotkov.dev",
+    "LEAD_EMAIL_TO": "team@korotkov.dev",
+    "VK_LEAD_WEBHOOK_PATH_TOKEN": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "VK_LEAD_FORM_IDS": "1001168,1001220",
+    "VK_LEAD_CONSENT_VERSION": "vk-form-2026-09-23",
+    "ADMIN_SESSION_HMAC_KEY": "YWRtaW4tc2Vzc2lvbi1maXh0dXJlLWtleS0zMi1ieXRlcy1jaSE=",
+    "ADMIN_RATE_LIMIT_HMAC_KEY": "YWRtaW4tcmF0ZS1maXh0dXJlLWtleS0zMi1ieXRlcy1jaSE=",
+    "ADMIN_TRUSTED_ORIGIN": "https://kordev.team",
+    "CONTENT_VIEWS_ENABLED": "false",
+    "CONTENT_VIEWS_HASH_KEY": "EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA=",
+    "PUBLIC_MEDIA_S3_ENDPOINT": "https://s3.example.invalid",
+    "PUBLIC_MEDIA_S3_REGION": "test-1",
+    "PUBLIC_MEDIA_S3_BUCKET": "public-test",
+    "PUBLIC_MEDIA_S3_ACCESS_KEY_ID": "fixture-access",
+    "PUBLIC_MEDIA_S3_SECRET_ACCESS_KEY": "fixture-secret",
+    "PUBLIC_MEDIA_S3_PREFIX": "media",
+    "PUBLIC_MEDIA_BASE_URL": "https://cdn.example.invalid/",
+    "PUBLIC_MEDIA_S3_SSE": "AES256"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Korotkov-S/KorDevTeam-web/22438dd00d01453794163e34fbc47d67534a43ff/package.json#L114",
+  "",
+  ""
+ ]
+}

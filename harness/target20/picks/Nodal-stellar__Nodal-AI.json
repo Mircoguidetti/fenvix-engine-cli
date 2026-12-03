@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Nodal-stellar/Nodal-AI/93ff1c06bc367b24f767905f93288252ef0d9242/.github/workflows/ci.yml#L96 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nodal-stellar/Nodal-AI/93ff1c06bc367b24f767905f93288252ef0d9242/.github/workflows/ci.yml#L121 step: npx vitest run tests/storage.test.ts tests/db_migrations.test.ts tests/persistence.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/storage.test.ts tests/db_migrations.test.ts tests/persistence.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/storage.test.ts tests/db_migrations.test.ts tests/persistence.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://nodal:nodal@localhost:5432/nodal"
+   },
+   "regex": "test\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Nodal-stellar/Nodal-AI/93ff1c06bc367b24f767905f93288252ef0d9242/.github/workflows/ci.yml#L121",
+  "https://raw.githubusercontent.com/Nodal-stellar/Nodal-AI/93ff1c06bc367b24f767905f93288252ef0d9242/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

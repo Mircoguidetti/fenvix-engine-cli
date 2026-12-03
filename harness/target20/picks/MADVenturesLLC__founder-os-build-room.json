@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "storage\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "storage-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MADVenturesLLC/founder-os-build-room/f14152d447877fb633b02d9693b32d9f7e9ba767/.github/workflows/ci.yml#L118 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MADVenturesLLC/founder-os-build-room/f14152d447877fb633b02d9693b32d9f7e9ba767/.github/workflows/ci.yml#L171 step: npm run test:storage",
+     "https://raw.githubusercontent.com/MADVenturesLLC/founder-os-build-room/f14152d447877fb633b02d9693b32d9f7e9ba767/package.json#L32 test:storage: npm run build && node dist/test/support/require-test-database-url.js && node --test dist/test/*.storage.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:storage",
+   "library": null,
+   "app_test": "test target: `npm run test:storage` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/buildroom_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/buildroom_test"
+   },
+   "regex": "storage\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MADVenturesLLC/founder-os-build-room/f14152d447877fb633b02d9693b32d9f7e9ba767/package.json#L32",
+  "",
+  ""
+ ]
+}

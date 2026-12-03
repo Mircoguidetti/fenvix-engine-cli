@@ -1,0 +1,51 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testes\\ do\\ backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Testes do backend",
+   "postgres": "https://raw.githubusercontent.com/pdhc3-tic/web-app/66ce88eb2ef85fe786c4a7999d2b34c807d199e5/.github/workflows/deploy.yml#L36 services.postgres.image postgres:18.7@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pdhc3-tic/web-app/66ce88eb2ef85fe786c4a7999d2b34c807d199e5/.github/workflows/deploy.yml#L85 step: docker run --rm --network host --env-file ci.env pdhc-backend-test pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --network host --env-file ci.env pdhc-backend-test pytest -v",
+   "library": null,
+   "app_test": "test target: `docker run --rm --network host --env-file ci.env pdhc-backend-test pytest -v` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Testes\\ do\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/pdhc3-tic/web-app/66ce88eb2ef85fe786c4a7999d2b34c807d199e5/.github/workflows/deploy.yml#L85",
+  "",
+  ""
+ ]
+}

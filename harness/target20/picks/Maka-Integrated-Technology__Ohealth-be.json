@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci-pipeline.yml",
+ "workflow_path": ".github/workflows/ci-pipeline.yml",
+ "test_workflow_file": ".github/workflows/ci-pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "staging",
+    "main",
+    "feat/75-challenge-delivery-foundation"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Maka-Integrated-Technology/Ohealth-be/746a6e9ac1d8201b681e7b29d6a699debb09cca8/.github/workflows/ci-pipeline.yml#L31 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Maka-Integrated-Technology/Ohealth-be/746a6e9ac1d8201b681e7b29d6a699debb09cca8/.github/workflows/ci-pipeline.yml#L169 step: npm test",
+     "https://raw.githubusercontent.com/Maka-Integrated-Technology/Ohealth-be/746a6e9ac1d8201b681e7b29d6a699debb09cca8/package.json#L20 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "OASDIFF_INSTALL_DIR": "${{ runner.temp }}/oasdiff/bin",
+    "BASE_CONTRACT": "${{ github.event.pull_request.base.sha }}:contracts/openapi.json",
+    "CONTRACT_REPORT": "${{ runner.temp }}/api-contract-report.md",
+    "OAUTH_WORKER_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/ohealth_oauth_worker_ci",
+    "POSTGRES_ADMIN_URL": "postgres://postgres:postgres@localhost:5432/postgres",
+    "PG_INTEGRATION_URL": "postgres://postgres:postgres@localhost:5432/ohealth_ci",
+    "APPROVAL_LABEL_PRESENT": "${{ contains(github.event.pull_request.labels.*.name, 'api-breaking-change-approved') }}",
+    "BREAKING_CHANGES": "${{ steps.contract_compatibility.outputs.breaking_changes }}",
+    "EVENT_REVIEW_AUTHOR_ASSOCIATION": "${{ github.event.review.author_association || '' }}",
+    "EVENT_REVIEW_COMMIT_OID": "${{ github.event.review.commit_id || '' }}",
+    "EVENT_REVIEW_STATE": "${{ github.event.review.state || '' }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "PR_NUMBER": "${{ github.event.pull_request.number }}"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Maka-Integrated-Technology/Ohealth-be/746a6e9ac1d8201b681e7b29d6a699debb09cca8/package.json#L20",
+  "https://raw.githubusercontent.com/Maka-Integrated-Technology/Ohealth-be/746a6e9ac1d8201b681e7b29d6a699debb09cca8/package.json",
+  "config without a serial key"
+ ]
+}

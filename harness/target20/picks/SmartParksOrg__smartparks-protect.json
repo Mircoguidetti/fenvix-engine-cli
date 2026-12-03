@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\ \\(shared\\)",
+  "python\\ \\(analysis\\ image\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "python (${{ matrix.package }})",
+   "postgres": "https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/.github/workflows/ci.yml#L23 services.postgres.image timescale/timescaledb-ha:pg17.10-ts2.29.2",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/.github/workflows/ci.yml#L83 step: uv run pytest tests/${{ matrix.package }} -q -rfE --tb=short 2>&1 | tee pytest.log"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/${{ matrix.package }} -q -rfE --tb=short 2>&1 | tee pytest.log",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/${{ matrix.package }} -q -rfE --tb=short 2>&1 | tee pytest.log` in .",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+asyncpg://protect:protect-dev-password@localhost:5432/smartparks_protect",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "MINIO_ENDPOINT": "localhost:9000",
+    "MINIO_ROOT_USER": "protect",
+    "MINIO_ROOT_PASSWORD": "protect-dev-minio",
+    "JWT_SECRET": "ci-secret-that-is-at-least-32-bytes-long"
+   },
+   "regex": "python\\ \\(shared\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "package": "shared"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "analysis-image",
+   "name": "python (analysis image)",
+   "postgres": "https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/.github/workflows/ci.yml#L23 services.postgres.image timescale/timescaledb-ha:pg17.10-ts2.29.2",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/.github/workflows/ci.yml step: docker run --rm --network host    -v \"$PWD/tests:/app/tests\" -v \"$PWD/pyproject.toml:/app/pyproject.toml\"    -e ENVIRONMENT=test    -e DATABASE_URL=postgresql+a"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --network host    -v \"$PWD/tests:/app/tests\" -v \"$PWD/pyproject.toml:/app/pyproject.toml\"    -e ENVIRONMENT=test    -e DATABASE_URL=postgresql+asyncpg://protect:protect-dev-password@localhost:5432/smartparks_protect    -e REDIS_URL=redis://localhost:6379/0    -e MINIO_ENDPOINT=localhost:9000 -e MINIO_ROOT_USER=protect -e MINIO_ROOT_PASSWORD=protect-dev-minio    -e JWT_SECRET=ci-secret-that-is-at-least-32-bytes-long    protect-analysis-test /app/.venv/bin/python -m pytest    tests/shared/test_analysis_habitat.py tests/shared/test_analysis_rasters.py tests/api/test_analysis_habitat_run.py    -q -rfE --tb=short 2>&1 | tee pytest.log",
+   "library": null,
+   "app_test": "test target: `docker run --rm --network host    -v \"$PWD/tests:/app/tests\" -v \"$PWD/pyproject.toml:/app/pyproject.toml\"    -e ENVIRONMENT=test    -e DATABASE_URL=postgresql+a` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "python\\ \\(analysis\\ image\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/.github/workflows/ci.yml#L83",
+  "https://raw.githubusercontent.com/SmartParksOrg/smartparks-protect/f5d2d292a6d405bd979694707cdde038b8196a83/pyproject.toml",
+  "config without -n"
+ ]
+}

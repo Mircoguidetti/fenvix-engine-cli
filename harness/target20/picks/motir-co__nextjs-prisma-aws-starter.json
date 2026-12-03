@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit",
+   "name": "Unit tests",
+   "postgres": "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/.github/workflows/ci.yml#L90 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/.github/workflows/ci.yml#L75 step: pnpm test",
+     "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://nextjs_prisma_vercel_starter:nextjs_prisma_vercel_starter@localhost:5432/nextjs_prisma_vercel_starter"
+   },
+   "regex": "Unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/vitest.config.ts#L33",
+  "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/vitest.config.ts#L33",
+  ""
+ ]
+}

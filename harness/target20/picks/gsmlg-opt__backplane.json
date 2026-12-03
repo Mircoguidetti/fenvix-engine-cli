@@ -1,0 +1,58 @@
+{
+ "workflow_file": "memory-plugins.yml",
+ "workflow_path": ".github/workflows/memory-plugins.yml",
+ "test_workflow_file": ".github/workflows/memory-plugins.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Memory\\ Plugins"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "memory-plugins",
+   "name": "Memory Plugins",
+   "postgres": "https://raw.githubusercontent.com/gsmlg-opt/backplane/1e25918f101cc120ab68de2652cad7ae41ac70bf/.github/workflows/memory-plugins.yml#L108 step: pg_ctlcluster",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gsmlg-opt/backplane/1e25918f101cc120ab68de2652cad7ae41ac70bf/.github/workflows/memory-plugins.yml#L141 step: node --test integrations/memory/tests/test_openclaw*.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test integrations/memory/tests/test_openclaw*.mjs",
+   "library": null,
+   "app_test": "test target: `node --test integrations/memory/tests/test_openclaw*.mjs` in .",
+   "step_env": {},
+   "env": {
+    "MIX_ENV": "prod"
+   },
+   "regex": "Memory\\ Plugins",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gsmlg-opt/backplane/1e25918f101cc120ab68de2652cad7ae41ac70bf/.github/workflows/memory-plugins.yml#L141",
+  "",
+  ""
+ ]
+}

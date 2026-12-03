@@ -1,0 +1,68 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/orphic-inc/stellar-api/3cdba10f64397df5105cb4e00ac249014c886425/.github/workflows/publish.yml#L28 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/orphic-inc/stellar-api/3cdba10f64397df5105cb4e00ac249014c886425/.github/workflows/publish.yml#L85 step: npm test",
+     "https://raw.githubusercontent.com/orphic-inc/stellar-api/3cdba10f64397df5105cb4e00ac249014c886425/package.json#L21 test: jest --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "STELLAR_PSQL_URI": "postgresql://stellar:changeme@localhost:5432/stellar",
+    "STELLAR_PSQL_URI_TEST": "postgresql://stellar:changeme@localhost:5432/stellar_test",
+    "STELLAR_AUTH_JWT_SECRET": "ci-only-not-a-secret-pad-to-32-chars",
+    "STELLAR_HTTP_PORT": "8080",
+    "STELLAR_HTTP_CORS_ORIGIN": "http://localhost:3000",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha }}"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/orphic-inc/stellar-api/3cdba10f64397df5105cb4e00ac249014c886425/package.json#L21",
+  "https://raw.githubusercontent.com/orphic-inc/stellar-api/3cdba10f64397df5105cb4e00ac249014c886425/jest.config.cjs",
+  "config without a serial key"
+ ]
+}

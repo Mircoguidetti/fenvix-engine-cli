@@ -1,0 +1,74 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Build and test",
+   "postgres": "https://raw.githubusercontent.com/proptit-incubator/mp-learning/3d886e56746d47a4e3da602c86e4c0308c98a467/.github/workflows/ci.yml#L24 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/proptit-incubator/mp-learning/3d886e56746d47a4e3da602c86e4c0308c98a467/.github/workflows/ci.yml#L76 step: pnpm --filter @cio/jobs-worker exec vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @cio/jobs-worker exec vitest run",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @cio/jobs-worker exec vitest run` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mp_learning_ci_test",
+    "BOOTSTRAP_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mp_learning_single_instance_ci_test",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "PGBOUNCER_DATABASE_URL": "",
+    "COURSE_LIBRARY_TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "EMPLOYEE_TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "COURSE_ACCESS_TEST_DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "LEARNING_INSTANCE_TEST_DATABASE_URL": "${{ env.BOOTSTRAP_DATABASE_URL }}",
+    "MP_ANALYTICS_DB_TESTS": "true",
+    "REDIS_URL": "redis://localhost:6379",
+    "PRIVATE_SERVER_KEY": "ci-private-server-key",
+    "BETTER_AUTH_SECRET": "ci-better-auth-secret-at-least-32-chars",
+    "OBJECT_STORAGE_ENDPOINT": "http://localhost:9000",
+    "OBJECT_STORAGE_ACCESS_KEY_ID": "ci",
+    "OBJECT_STORAGE_SECRET_ACCESS_KEY": "ci-secret",
+    "OBJECT_STORAGE_REGION": "us-east-1"
+   },
+   "regex": "Build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/proptit-incubator/mp-learning/3d886e56746d47a4e3da602c86e4c0308c98a467/.github/workflows/ci.yml#L76",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "workflow_file": "all-checks.yml",
+ "workflow_path": ".github/workflows/all-checks.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": "integration-test",
+ "test_job_names": [
+  "Tests / Integration"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration",
+   "postgres": "https://raw.githubusercontent.com/fiddle-factory/cal/0b99eb609c6d2c114de70f6e18bc182c84e15d79/.github/workflows/integration-tests.yml#L51 services.postgres.image postgres:13",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fiddle-factory/cal/0b99eb609c6d2c114de70f6e18bc182c84e15d79/.github/workflows/integration-tests.yml#L89 step: VITEST_MODE=integration yarn test",
+     "https://raw.githubusercontent.com/fiddle-factory/cal/0b99eb609c6d2c114de70f6e18bc182c84e15d79/package.json#L76 test: TZ=UTC vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "VITEST_MODE=integration yarn test",
+   "library": null,
+   "app_test": "test target: `VITEST_MODE=integration yarn test` in .",
+   "step_env": {},
+   "env": {
+    "YARN_ENABLE_IMMUTABLE_INSTALLS": "false",
+    "YARN_ENABLE_GLOBAL_CACHE": "false",
+    "YARN_INSTALL_STATE_PATH": ".yarn/ci-cache/install-state.gz",
+    "YARN_NM_MODE": "hardlinks-local",
+    "HUSKY": "0",
+    "DATABASE_URL": "${{ inputs.DATABASE_URL }}",
+    "DATABASE_DIRECT_URL": "${{ inputs.DATABASE_URL }}",
+    "E2E_TEST_CALCOM_QA_EMAIL": "${{ inputs.E2E_TEST_CALCOM_QA_EMAIL }}",
+    "E2E_TEST_CALCOM_QA_PASSWORD": "${{ inputs.E2E_TEST_CALCOM_QA_PASSWORD }}",
+    "E2E_TEST_CALCOM_QA_GCAL_CREDENTIALS": "${{ inputs.E2E_TEST_CALCOM_QA_GCAL_CREDENTIALS }}"
+   },
+   "regex": "Tests / Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pr.yml",
+   ".github/workflows/integration-tests.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/fiddle-factory/cal/0b99eb609c6d2c114de70f6e18bc182c84e15d79/package.json#L76",
+  "https://raw.githubusercontent.com/fiddle-factory/cal/0b99eb609c6d2c114de70f6e18bc182c84e15d79/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

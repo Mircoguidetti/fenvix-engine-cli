@@ -1,0 +1,95 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12, 14\\)",
+  "lowest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/.github/workflows/ci.yml#L44 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/.github/workflows/ci.yml#L64 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "PGBULKHEAD_TEST_URL": "postgresql+asyncpg://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "test \\(3\\.12, 14\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12",
+     "postgres": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "lowest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/.github/workflows/ci.yml#L73 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/.github/workflows/ci.yml#L92 step: uv run --isolated --resolution lowest-direct --python 3.12 pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --isolated --resolution lowest-direct --python 3.12 pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run --isolated --resolution lowest-direct --python 3.12 pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "PGBULKHEAD_TEST_URL": "postgresql+asyncpg://postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "lowest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/.github/workflows/ci.yml#L64",
+  "https://raw.githubusercontent.com/NimbleBrainInc/pgbulkhead/1c4feef6bcae836cdeb9a431a7eda2c8f9049d49/pyproject.toml",
+  "config without -n"
+ ]
+}

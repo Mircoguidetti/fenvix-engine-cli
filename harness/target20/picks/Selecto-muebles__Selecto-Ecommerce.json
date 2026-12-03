@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "quality",
+   "postgres": "https://raw.githubusercontent.com/Selecto-muebles/Selecto-Ecommerce/29e4da6466224a22d8b6a4114efb3d06d2c92195/.github/workflows/ci.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Selecto-muebles/Selecto-Ecommerce/29e4da6466224a22d8b6a4114efb3d06d2c92195/.github/workflows/ci.yml#L41 step: node --test scripts/gcp/monitoring.test.mjs scripts/certification/safety.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/gcp/monitoring.test.mjs scripts/certification/safety.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/gcp/monitoring.test.mjs scripts/certification/safety.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://selecto:selecto_test@localhost:5432/selecto_test?sslmode=disable"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Selecto-muebles/Selecto-Ecommerce/29e4da6466224a22d8b6a4114efb3d06d2c92195/.github/workflows/ci.yml#L41",
+  "",
+  ""
+ ]
+}

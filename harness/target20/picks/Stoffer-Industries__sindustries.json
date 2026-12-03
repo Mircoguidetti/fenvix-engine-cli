@@ -1,0 +1,223 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "cto\\-craft\\-tweet\\-drafts\\ tests",
+  "tasks\\-api\\ tests\\ \\(unit\\ \\+\\ db\\ integration\\)",
+  "content\\-scheduler\\-api\\ tests\\ \\(vitest\\)",
+  "content\\-scheduler\\-api\\ db\\ integration\\ \\(real\\ Postgres\\)",
+  "budget\\-api\\ unit\\ \\+\\ domain/mobile\\ checks",
+  "budget\\-api\\ db\\ integration\\ \\(real\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "cto-craft-tweet-drafts-tests",
+   "name": "cto-craft-tweet-drafts tests",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L196 step: uv run --frozen --extra dev pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen --extra dev pytest",
+   "library": null,
+   "app_test": "test target: `uv run --frozen --extra dev pytest` in agents/workflows/cto-craft-tweet-drafts",
+   "step_env": {},
+   "env": {
+    "CTO_CRAFT_LANGGRAPH_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/cto_craft_langgraph",
+    "OTEL_SDK_DISABLED": "1"
+   },
+   "regex": "cto\\-craft\\-tweet\\-drafts\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "tasks-api-tests",
+   "name": "tasks-api tests (unit + db integration)",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L336 step: npm test --workspace services/tasks-api",
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/tasks-api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace services/tasks-api",
+   "library": null,
+   "app_test": "test target: `npm test --workspace services/tasks-api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sindustries_tasks?schema=tasks_api",
+    "OTEL_SDK_DISABLED": "1"
+   },
+   "regex": "tasks\\-api\\ tests\\ \\(unit\\ \\+\\ db\\ integration\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "content-scheduler-api-tests",
+   "name": "content-scheduler-api tests (vitest)",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L406 step: npm test --workspace services/content-scheduler-api",
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/content-scheduler-api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace services/content-scheduler-api",
+   "library": null,
+   "app_test": "test target: `npm test --workspace services/content-scheduler-api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sindustries_content_scheduler?schema=content_scheduler",
+    "OTEL_SDK_DISABLED": "1",
+    "X_CLIENT": "fake"
+   },
+   "regex": "content\\-scheduler\\-api\\ tests\\ \\(vitest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "content-scheduler-api-db-integration",
+   "name": "content-scheduler-api db integration (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L463 step: npm test --workspace services/content-scheduler-api -- threadPublishAtomicClaimIntegration",
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/content-scheduler-api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace services/content-scheduler-api -- threadPublishAtomicClaimIntegration",
+   "library": null,
+   "app_test": "test target: `npm test --workspace services/content-scheduler-api -- threadPublishAtomicClaimIntegration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sindustries_content_scheduler?schema=content_scheduler",
+    "CONTENT_SCHEDULER_API_INTEGRATION_TEST": "1",
+    "OTEL_SDK_DISABLED": "1",
+    "X_CLIENT": "fake"
+   },
+   "regex": "content\\-scheduler\\-api\\ db\\ integration\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "budget-api-unit",
+   "name": "budget-api unit + domain/mobile checks",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L579 step: npm test --workspace services/budget-api",
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/budget-api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace services/budget-api",
+   "library": null,
+   "app_test": "test target: `npm test --workspace services/budget-api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sindustries_budget?schema=budget_api",
+    "OTEL_SDK_DISABLED": "1",
+    "AKAHU_DEV_USER_ACCESS_TOKEN": ""
+   },
+   "regex": "budget\\-api\\ unit\\ \\+\\ domain/mobile\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "budget-api-db-integration",
+   "name": "budget-api db integration (real Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L163 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L661 step: npm test --workspace services/budget-api -- --no-file-parallelism ownership-contract-integration",
+     "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/services/budget-api/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace services/budget-api -- --no-file-parallelism ownership-contract-integration",
+   "library": null,
+   "app_test": "test target: `npm test --workspace services/budget-api -- --no-file-parallelism ownership-contract-integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sindustries_budget?schema=budget_api",
+    "OTEL_SDK_DISABLED": "1",
+    "AKAHU_DEV_USER_ACCESS_TOKEN": "",
+    "BUDGET_API_INTEGRATION_TEST": "1"
+   },
+   "regex": "budget\\-api\\ db\\ integration\\ \\(real\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/.github/workflows/ci.yml#L196",
+  "https://raw.githubusercontent.com/Stoffer-Industries/sindustries/638745585b4a627c2c3338668ff6085279749c14/agents/workflows/cto-craft-tweet-drafts/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/munaxa/munaxa-identity/ca6c9733ce0255684ea0e3454e617756611d4039/.github/workflows/ci.yml#L34 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/munaxa/munaxa-identity/ca6c9733ce0255684ea0e3454e617756611d4039/.github/workflows/ci.yml#L136 step: pnpm test",
+     "https://raw.githubusercontent.com/munaxa/munaxa-identity/ca6c9733ce0255684ea0e3454e617756611d4039/package.json#L17 test: turbo run test",
+     "https://raw.githubusercontent.com/munaxa/munaxa-identity/ca6c9733ce0255684ea0e3454e617756611d4039/packages/config/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_AUTH_TOKEN": "${{ secrets.PLATFORM_PACKAGES_TOKEN }}",
+    "DATABASE_URL": "${{ env.TEST_DIRECT_DATABASE_URL }}",
+    "PGPASSWORD": "identity_mig",
+    "CACHE_CONNECTION_TEST_REQUIRE_SERVER": "1"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/munaxa/munaxa-identity/ca6c9733ce0255684ea0e3454e617756611d4039/packages/config/package.json#L17",
+  "",
+  ""
+ ]
+}

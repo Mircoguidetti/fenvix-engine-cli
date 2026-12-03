@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ on\\ PostgreSQL\\ 16,\\ with\\ Redis"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test on PostgreSQL 16, with Redis",
+   "postgres": "https://raw.githubusercontent.com/folkloreinc/pingpong/d6a81ee4a2b59e62393f60e99e1494a398116453/.github/workflows/ci.yml#L55 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/folkloreinc/pingpong/d6a81ee4a2b59e62393f60e99e1494a398116453/.github/workflows/ci.yml#L91 step: npm test",
+     "https://raw.githubusercontent.com/folkloreinc/pingpong/d6a81ee4a2b59e62393f60e99e1494a398116453/package.json#L27 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "PINGPONG_TEST_DATABASE_URL": "postgres://pingpong:pingpong@127.0.0.1:5432/pingpong",
+    "PINGPONG_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "Test\\ on\\ PostgreSQL\\ 16,\\ with\\ Redis",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/folkloreinc/pingpong/d6a81ee4a2b59e62393f60e99e1494a398116453/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/folkloreinc/pingpong/d6a81ee4a2b59e62393f60e99e1494a398116453/vitest.config.ts#L7",
+  ""
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "suite",
+ "test_job_names": [
+  "suite / quick",
+  "suite / build",
+  "suite / postgres18"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "quick",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L32 services.postgres.image pgvector/pgvector:0.8.7-pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L65 step: node --test .github/scripts/check-workflow-pushes.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/check-workflow-pushes.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/check-workflow-pushes.test.mjs` in .",
+   "step_env": {
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"
+   },
+   "env": {
+    "TZ": "Europe/Berlin",
+    "POSTGRES_TEST_URL": "postgresql://adapter:adapter@localhost:5432/adapter_test",
+    "SYNC_TEST_REQUIRE_POSTGRES": "1",
+    "SYNC_TEST_POSTGRES_URL": "postgresql://adapter:adapter@localhost:5432/adapter_test",
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}",
+    "BEFORE": "${{ github.event.before }}"
+   },
+   "regex": "suite / quick",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L32 services.postgres.image pgvector/pgvector:0.8.7-pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L65 step: node --test .github/scripts/check-workflow-pushes.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/check-workflow-pushes.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/check-workflow-pushes.test.mjs` in .",
+   "step_env": {
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"
+   },
+   "env": {
+    "TZ": "Europe/Berlin",
+    "POSTGRES_TEST_URL": "postgresql://adapter:adapter@localhost:5432/adapter_test",
+    "SYNC_TEST_REQUIRE_POSTGRES": "1",
+    "SYNC_TEST_POSTGRES_URL": "postgresql://adapter:adapter@localhost:5432/adapter_test",
+    "DEFAULT_BRANCH": "${{ github.event.repository.default_branch }}"
+   },
+   "regex": "suite / build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "postgres18",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L344 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L367 step: npx vitest run tests/migrateAdapter.engines.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/migrateAdapter.engines.spec.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/migrateAdapter.engines.spec.ts` in .",
+   "step_env": {},
+   "env": {
+    "TZ": "Europe/Berlin",
+    "POSTGRES_TEST_URL": "postgresql://adapter:adapter@localhost:5432/adapter_test"
+   },
+   "regex": "suite / postgres18",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/framerslab/sql-storage-adapter/9252d09def184eb2852617052154392625cbc47d/.github/workflows/ci.yml#L65",
+  "",
+  ""
+ ]
+}

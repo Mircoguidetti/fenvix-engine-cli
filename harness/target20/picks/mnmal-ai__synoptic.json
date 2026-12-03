@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\-gated\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pg",
+   "name": "Postgres-gated tests",
+   "postgres": "https://raw.githubusercontent.com/mnmal-ai/synoptic/2d4ef6482e496f04a3e1f9b66beb186ec3c661b0/.github/workflows/ci.yml#L100 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mnmal-ai/synoptic/2d4ef6482e496f04a3e1f9b66beb186ec3c661b0/.github/workflows/ci.yml step: pnpm --filter @mnmal-ai/cortext exec vitest run    --reporter=default --reporter=json --outputFile=\"$RUNNER_TEMP/pg.json\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @mnmal-ai/cortext exec vitest run    --reporter=default --reporter=json --outputFile=\"$RUNNER_TEMP/pg.json\"",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @mnmal-ai/cortext exec vitest run    --reporter=default --reporter=json --outputFile=\"$RUNNER_TEMP/pg.json\"` in .",
+   "step_env": {
+    "POSTGRES_URL": "postgres://substrate_test:ci-substrate-test@127.0.0.1:5432/substrate_test"
+   },
+   "env": {
+    "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "True",
+    "PGPASSWORD": "ci-superuser-only",
+    "POSTGRES_URL": "postgres://substrate_test:ci-substrate-test@127.0.0.1:5432/substrate_test"
+   },
+   "regex": "Postgres\\-gated\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mnmal-ai/synoptic/2d4ef6482e496f04a3e1f9b66beb186ec3c661b0/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

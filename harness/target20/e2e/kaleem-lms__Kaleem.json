@@ -1,0 +1,18 @@
+{
+ "repo": "kaleem-lms/Kaleem",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/kaleem-lms/Kaleem/83c21c001e834fda94c81fdca645857598936768/.github/workflows/ci.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

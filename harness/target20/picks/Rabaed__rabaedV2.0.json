@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "seam\\ 1\\ \\(shard\\ .+?/4\\)",
+  "seam\\ 2\\ \\(database\\ RLS\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "seam1",
+   "name": "seam 1 (shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/.github/workflows/ci.yml#L229 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/.github/workflows/ci.yml#L256 step: pnpm test:seam1 --shard=\"$SHARD/4\" --reporter=default --reporter=json --outputFile.json=\"seam1-timing-$SHARD.json\"",
+     "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/package.json#L53 test:seam1: vitest run --project seam1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:seam1 --shard=\"$SHARD/4\" --reporter=default --reporter=json --outputFile.json=\"seam1-timing-$SHARD.json\"",
+   "library": null,
+   "app_test": "test target: `pnpm test:seam1 --shard=\"$SHARD/4\" --reporter=default --reporter=json --outputFile.json=\"seam1-timing-$SHARD.json\"` in .",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "PROJECT_FILES_BUCKET": "rabaed-project-files",
+    "FILE_STORE_ENDPOINT": "http://127.0.0.1:9000",
+    "FILE_STORE_ACCESS_KEY_ID": "ci-only",
+    "FILE_STORE_SECRET_ACCESS_KEY": "ci-only-secret",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "seam\\ 1\\ \\(shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "seam2",
+   "name": "seam 2 (database RLS)",
+   "postgres": "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/.github/workflows/ci.yml#L229 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/.github/workflows/ci.yml#L345 step: pnpm test:seam2 --reporter=default --reporter=json --outputFile.json=seam2-timing.json",
+     "https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/package.json#L54 test:seam2: vitest run --project seam2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:seam2 --reporter=default --reporter=json --outputFile.json=seam2-timing.json",
+   "library": null,
+   "app_test": "test target: `pnpm test:seam2 --reporter=default --reporter=json --outputFile.json=seam2-timing.json` in .",
+   "step_env": {},
+   "env": {
+    "PROJECT_FILES_BUCKET": "rabaed-project-files",
+    "FILE_STORE_ENDPOINT": "http://127.0.0.1:9000",
+    "FILE_STORE_ACCESS_KEY_ID": "ci-only",
+    "FILE_STORE_SECRET_ACCESS_KEY": "ci-only-secret",
+    "GH_TOKEN": "${{ github.token }}",
+    "ARTIFACT": "${{ inputs.artifact }}",
+    "TITLE": "${{ inputs.title }}",
+    "REPORT": "${{ inputs.report }}",
+    "BUDGET": "${{ inputs.budget }}"
+   },
+   "regex": "seam\\ 2\\ \\(database\\ RLS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Rabaed/rabaedV2.0/c347768b22f2f15f2cf047e959efc4e066d8b451/package.json#L53",
+  "",
+  ""
+ ]
+}

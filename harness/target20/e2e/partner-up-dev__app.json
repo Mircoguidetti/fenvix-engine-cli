@@ -1,0 +1,18 @@
+{
+ "repo": "partner-up-dev/app",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-gate",
+   "name": "e2e-gate",
+   "file": ".github/workflows/e2e-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/.github/workflows/e2e-gate.yml",
+   "regex": "e2e\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

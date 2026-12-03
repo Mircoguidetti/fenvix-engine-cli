@@ -1,0 +1,58 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Run\\ Test\\ Suite / Backend\\ CI"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-ci",
+   "name": "Backend CI",
+   "postgres": "https://raw.githubusercontent.com/Jaktra-org/Jaktra/924fda3e337e01ad35d710cdb67745c6e8cd123d/.github/workflows/ci.yml#L16 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Jaktra-org/Jaktra/924fda3e337e01ad35d710cdb67745c6e8cd123d/.github/workflows/ci.yml#L63 step: npm run test:run",
+     "https://raw.githubusercontent.com/Jaktra-org/Jaktra/924fda3e337e01ad35d710cdb67745c6e8cd123d/backend/package.json#L14 test:run: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:run",
+   "library": null,
+   "app_test": "test target: `npm run test:run` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:rootpassword@127.0.0.1:5432/jaktra",
+    "JWT_SECRET": "dev-secret-key-at-least-32-chars-long"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:rootpassword@127.0.0.1:5432/jaktra",
+    "JWT_SECRET": "dev-secret-key-at-least-32-chars-long"
+   },
+   "regex": "Run\\ Test\\ Suite / Backend\\ CI",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Jaktra-org/Jaktra/924fda3e337e01ad35d710cdb67745c6e8cd123d/backend/package.json#L14",
+  "https://raw.githubusercontent.com/Jaktra-org/Jaktra/924fda3e337e01ad35d710cdb67745c6e8cd123d/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

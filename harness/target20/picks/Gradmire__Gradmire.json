@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Gradmire/Gradmire/9ffe79f39ad4491c1995550e053bb2939e5de167/.github/workflows/test.yml#L18 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Gradmire/Gradmire/9ffe79f39ad4491c1995550e053bb2939e5de167/.github/workflows/test.yml#L59 step: npm test --prefix backend",
+     "https://raw.githubusercontent.com/Gradmire/Gradmire/9ffe79f39ad4491c1995550e053bb2939e5de167/backend/package.json#L13 test: node --test --test-concurrency=1 test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Gradmire/Gradmire/9ffe79f39ad4491c1995550e053bb2939e5de167/.github/workflows/test.yml#L75 step `Start backend`: node backend/src/server.js > /tmp/gradmire-api.log 2>&1 &",
+   "cmd": "npm test --prefix backend",
+   "library": null,
+   "app_test": "test target: `npm test --prefix backend` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://gradmire:gradmire@127.0.0.1:5432/gradmire",
+    "ADMIN_API_TOKEN": "ci-admin-token",
+    "TEST_DATABASE_URL": "postgres://gradmire:gradmire@127.0.0.1:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Gradmire/Gradmire/9ffe79f39ad4491c1995550e053bb2939e5de167/backend/package.json#L13",
+  "",
+  ""
+ ]
+}

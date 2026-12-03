@@ -1,0 +1,18 @@
+{
+ "repo": "howellandgibbs/govroll",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/playwright.config.ts",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

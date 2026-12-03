@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "isolation\\ tests\\ shard\\ .+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "isolation",
+   "name": "isolation tests shard ${{ matrix.shard }}",
+   "postgres": "https://raw.githubusercontent.com/LaunchAstro/ops-astro/885ca7da367731570b36e33c7ec851a6da5afc98/.github/workflows/ci.yml#L551 services.postgres.image postgres@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LaunchAstro/ops-astro/885ca7da367731570b36e33c7ec851a6da5afc98/.github/workflows/ci.yml#L884 step: node scripts/ci-scope.ts 'isolation tests' -- node scripts/ci-shards.ts 'isolation tests' --shard \"$SHARD\" --step 'service stop, two addresses' -- pnpm vitest r"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node scripts/ci-scope.ts 'isolation tests' -- node scripts/ci-shards.ts 'isolation tests' --shard \"$SHARD\" --step 'service stop, two addresses' -- pnpm vitest run tests/ci/named-service-stop-proof-two-urls.test.ts",
+   "library": null,
+   "app_test": "test target: `node scripts/ci-scope.ts 'isolation tests' -- node scripts/ci-shards.ts 'isolation tests' --shard \"$SHARD\" --step 'service stop, two addresses' -- pnpm vitest r` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:conformance-throwaway@127.0.0.1:5432/conformance",
+    "DATABASE_ADMIN_URL": "postgres://postgres:conformance-throwaway@127.0.0.1:5432/conformance",
+    "FIXTURE_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:conformance-throwaway@127.0.0.1:5432/conformance",
+    "FIXTURE_PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "SHARD": "${{ matrix.shard }}/${{ strategy.job-total }}",
+    "DATABASE_ADMIN_URL": "postgres://postgres:conformance-throwaway@127.0.0.1:5432/conformance"
+   },
+   "regex": "isolation\\ tests\\ shard\\ .+?",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/LaunchAstro/ops-astro/885ca7da367731570b36e33c7ec851a6da5afc98/.github/workflows/ci.yml#L884",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ \u2014\\ \ub9c8\uc774\uadf8\ub808\uc774\uc158\u00b7\ud1b5\ud569\\ \\(\uc2e4\\ PG\\)",
+  "data\\-pipeline\\ \u2014\\ \uc801\uc7ac\\ \ud1b5\ud569\\ \\(\uc2e4\\ PG\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-migrations",
+   "name": "backend \u2014 \ub9c8\uc774\uadf8\ub808\uc774\uc158\u00b7\ud1b5\ud569 (\uc2e4 PG)",
+   "postgres": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml#L962 services.postgres.image ghcr.io/${{ github.repository_owner }}/whymath-ci-mirror/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml step: python -m pytest -m integration    --ignore=../../tests/backend/l3/test_anthropic_integration.py    --ignore=../../tests/backend/l3/test_celery_integration.py  "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m integration    --ignore=../../tests/backend/l3/test_anthropic_integration.py    --ignore=../../tests/backend/l3/test_celery_integration.py    --ignore=../../tests/backend/l3/test_langfuse_integration.py    --ignore=../../tests/backend/l3/test_ollama_integration.py    --ignore=../../tests/backend/l3/test_redis_integration.py    --ignore=../../tests/backend/l3/test_visualization_live.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m integration    --ignore=../../tests/backend/l3/test_anthropic_integration.py    --ignore=../../tests/backend/l3/test_celery_integration.py  ` in src/backend",
+   "step_env": {
+    "WHYMATH_RUN_INTEGRATION": "1",
+    "WHYMATH_DB_DISABLE_POOL": "1"
+   },
+   "env": {
+    "WHYMATH_DATABASE_URL": "postgresql+asyncpg://whymath@127.0.0.1:5432/whymath",
+    "WHYMATH_RUN_INTEGRATION": "1",
+    "WHYMATH_DB_DISABLE_POOL": "1"
+   },
+   "regex": "backend\\ \u2014\\ \ub9c8\uc774\uadf8\ub808\uc774\uc158\u00b7\ud1b5\ud569\\ \\(\uc2e4\\ PG\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "data-pipeline-integration",
+   "name": "data-pipeline \u2014 \uc801\uc7ac \ud1b5\ud569 (\uc2e4 PG)",
+   "postgres": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml#L962 services.postgres.image ghcr.io/${{ github.repository_owner }}/whymath-ci-mirror/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml#L1054 step: python -m pytest -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m integration",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m integration` in src/data-pipeline",
+   "step_env": {
+    "WHYMATH_RUN_INTEGRATION": "1"
+   },
+   "env": {
+    "WHYMATH_DATABASE_URL": "postgresql+asyncpg://whymath@127.0.0.1:5432/whymath",
+    "WHYMATH_RUN_INTEGRATION": "1"
+   },
+   "regex": "data\\-pipeline\\ \u2014\\ \uc801\uc7ac\\ \ud1b5\ud569\\ \\(\uc2e4\\ PG\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/src/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

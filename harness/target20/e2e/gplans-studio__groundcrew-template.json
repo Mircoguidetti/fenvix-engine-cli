@@ -1,0 +1,18 @@
+{
+ "repo": "gplans-studio/groundcrew-template",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/gplans-studio/groundcrew-template/3cd520591357c27cd81caa7da5161a13056e1144/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

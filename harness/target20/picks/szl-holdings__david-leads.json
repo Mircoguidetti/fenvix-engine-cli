@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "operational\\-safety"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "operational-safety",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/szl-holdings/david-leads/3d8a0a951d27d17b37e0cb6f4c9bf0a682bd5de7/.github/workflows/ci.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/szl-holdings/david-leads/3d8a0a951d27d17b37e0cb6f4c9bf0a682bd5de7/.github/workflows/ci.yml#L109 step: node --test tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DAVID_EVIDENCE_TEST_DSN": "postgresql://postgres:postgres@127.0.0.1:5432/david_evidence_test"
+   },
+   "regex": "operational\\-safety",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/szl-holdings/david-leads/3d8a0a951d27d17b37e0cb6f4c9bf0a682bd5de7/.github/workflows/ci.yml#L109",
+  "",
+  ""
+ ]
+}

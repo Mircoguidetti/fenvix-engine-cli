@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(Python\\ 3\\.12,\\ Django\\ 6\\.1,\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Test (Python 3.12, Django 6.1, PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/icvoss/django-icv-tree/cdb072c87a4cb11381bd97719bd10df7fae5fc5a/.github/workflows/ci.yml#L77 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/icvoss/django-icv-tree/cdb072c87a4cb11381bd97719bd10df7fae5fc5a/.github/workflows/ci.yml#L102 step: pip install pytest pytest-django pytest-cov pytest-mock factory-boy \"psycopg[binary]\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-django pytest-cov pytest-mock factory-boy \"psycopg[binary]\"",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-django pytest-cov pytest-mock factory-boy \"psycopg[binary]\"` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "settings",
+    "PYTHONPATH": "src:tests",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "tree_test",
+    "POSTGRES_USER": "icv_test",
+    "POSTGRES_PASSWORD": "icv_test_password",
+    "ICV_TREE_ENABLE_CTE": "1"
+   },
+   "regex": "Test\\ \\(Python\\ 3\\.12,\\ Django\\ 6\\.1,\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/icvoss/django-icv-tree/cdb072c87a4cb11381bd97719bd10df7fae5fc5a/.github/workflows/ci.yml#L102",
+  "https://raw.githubusercontent.com/icvoss/django-icv-tree/cdb072c87a4cb11381bd97719bd10df7fae5fc5a/pyproject.toml",
+  "config without -n"
+ ]
+}

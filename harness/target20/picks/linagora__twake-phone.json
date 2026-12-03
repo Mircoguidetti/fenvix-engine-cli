@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Paquets\\ et\\ passerelle\\ \\(Node\\ 24,\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gateway-and-packages",
+   "name": "Paquets et passerelle (Node 24, PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/.github/workflows/ci.yml#L49 step: yarn test",
+     "https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://twake:twake@localhost:5432/twake_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://twake:twake@localhost:5432/twake_test"
+   },
+   "regex": "Paquets\\ et\\ passerelle\\ \\(Node\\ 24,\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/package.json#L17",
+  "https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

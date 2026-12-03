@@ -1,0 +1,64 @@
+{
+ "workflow_file": "irc-pilot-test.yml",
+ "workflow_path": ".github/workflows/irc-pilot-test.yml",
+ "test_workflow_file": ".github/workflows/irc-pilot-test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rbxrobotica/rbx-infra/0846dfca8c09005b06e83ef34bf4ee994b710986/.github/workflows/irc-pilot-test.yml#L25 services.postgres.image postgres:16.15-bookworm@sha256:efdf07c2f9d4df592783dcc8ea5f6db02efbf5f6452b527225ff5e58364570e9",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rbxrobotica/rbx-infra/0846dfca8c09005b06e83ef34bf4ee994b710986/.github/workflows/irc-pilot-test.yml#L51 step: python -m pytest -v --durations=10 -o faulthandler_timeout=60"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v --durations=10 -o faulthandler_timeout=60",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v --durations=10 -o faulthandler_timeout=60` in infra/irc/bots/strategos-irc-bot",
+   "step_env": {
+    "RBX_IRC_TEST_POSTGRES_URL": "postgresql://irc_test:irc_test_only@127.0.0.1:5432/irc_mailbox_test",
+    "RBX_IRC_REQUIRE_POSTGRES": "1"
+   },
+   "env": {
+    "RBX_IRC_TEST_POSTGRES_URL": "postgresql://irc_test:irc_test_only@127.0.0.1:5432/irc_mailbox_test",
+    "RBX_IRC_REQUIRE_POSTGRES": "1"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/rbxrobotica/rbx-infra/0846dfca8c09005b06e83ef34bf4ee994b710986/.github/workflows/irc-pilot-test.yml#L51",
+  "https://raw.githubusercontent.com/rbxrobotica/rbx-infra/0846dfca8c09005b06e83ef34bf4ee994b710986/infra/irc/bots/strategos-irc-bot/pyproject.toml",
+  "config without -n"
+ ]
+}

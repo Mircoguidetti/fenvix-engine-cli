@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Hosait/site-kit/0a1565fd8249bd8f29abbb3f731f8c72bce6e012/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hosait/site-kit/0a1565fd8249bd8f29abbb3f731f8c72bce6e012/.github/workflows/ci.yml#L32 step: pnpm test:unit",
+     "https://raw.githubusercontent.com/Hosait/site-kit/0a1565fd8249bd8f29abbb3f731f8c72bce6e012/package.json#L21 test:unit: tsx --test --test-force-exit tests/unit/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:unit",
+   "library": null,
+   "app_test": "test target: `pnpm test:unit` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://sitekit:sitekit@127.0.0.1:5432/sitekit",
+    "PAYLOAD_SECRET": "ci-only"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Hosait/site-kit/0a1565fd8249bd8f29abbb3f731f8c72bce6e012/package.json#L21",
+  "",
+  ""
+ ]
+}

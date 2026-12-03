@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ShelterED-project/ShelterED/0c90fa0365125bd2ba4904069b3a96ad7b5c29d5/.github/workflows/ci-cd.yml#L30 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ShelterED-project/ShelterED/0c90fa0365125bd2ba4904069b3a96ad7b5c29d5/.github/workflows/ci-cd.yml#L76 step: pytest backend/tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest backend/tests/",
+   "library": null,
+   "app_test": "test target: `pytest backend/tests/` in .",
+   "step_env": {
+    "PYTHONPATH": "backend"
+   },
+   "env": {
+    "PYTHONPATH": "backend"
+   },
+   "regex": "backend\\-checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ShelterED-project/ShelterED/0c90fa0365125bd2ba4904069b3a96ad7b5c29d5/.github/workflows/ci-cd.yml#L76",
+  "",
+  ""
+ ]
+}

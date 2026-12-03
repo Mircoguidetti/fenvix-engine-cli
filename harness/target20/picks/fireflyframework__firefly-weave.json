@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ \\(PostgreSQL\\ 17\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (PostgreSQL 17)",
+   "postgres": "https://raw.githubusercontent.com/fireflyframework/firefly-weave/3272c63252856e1ac12ac4661916f9e0e73dcf84/.github/workflows/ci.yml#L124 services.postgres.image postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fireflyframework/firefly-weave/3272c63252856e1ac12ac4661916f9e0e73dcf84/.github/workflows/ci.yml#L181 step: uv run --locked --all-extras --group docs python -m pytest tests/integration -n 4 --dist loadfile -q --tb=short --show-capture=no -rfEs --durations=10 -p no:cac"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked --all-extras --group docs python -m pytest tests/integration -n 4 --dist loadfile -q --tb=short --show-capture=no -rfEs --durations=10 -p no:cacheprovider --deselect tests/integration/connectors/test_kafka.py --deselect tests/integration/connectors/test_kafka_api.py --deselect tests/integration/connectors/test_kafka_native.py --deselect tests/integration/connectors/test_kafka_tls.py::test_real_sasl_tls_ack_wrong_ca_identity_and_max_value --deselect tests/integration/test_keycloak.py --deselect tests/integration/test_cli_identity.py --deselect tests/integration/test_native_image.py --deselect 'tests/integration/connectors/test_postgresql_native.py::test_built_native_sql_executor[image]' --deselect tests/integration/connectors/test_postgresql_tls.py --deselect tests/integration/test_transaction_runtime.py::test_a_held_run_never_stops_the_timeouts_of_runs_after_it --deselect tests/integration/test_parallel.py::test_two_replicas_join_once --deselect tests/integration/test_operations_cache_refresh.py::test_policy_change_withholds_until_cache_is_revalidated --deselect 'tests/integration/test_parallel.py::test_timely_signal_survives_sibling_suspension_until_recovery_or_overall_timeout[mixed_signal_overall]' --deselect tests/integration/test_restore_manifest.py",
+   "library": null,
+   "app_test": "test target: `uv run --locked --all-extras --group docs python -m pytest tests/integration -n 4 --dist loadfile -q --tb=short --show-capture=no -rfEs --durations=10 -p no:cac` in .",
+   "step_env": {},
+   "env": {
+    "WEAVE_TEST_DATABASE_URL": "postgresql+asyncpg://weave_b1_owner:weave-ci-integration@127.0.0.1:55433/weave_b1_control",
+    "POSTGRES_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "integration\\ \\(PostgreSQL\\ 17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/fireflyframework/firefly-weave/3272c63252856e1ac12ac4661916f9e0e73dcf84/.github/workflows/ci.yml#L181",
+  "",
+  ""
+ ]
+}

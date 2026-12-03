@@ -1,0 +1,116 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\&\\ Tests",
+  "SonarQube"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "Lint & Tests",
+   "postgres": "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/.github/workflows/ci.yml#L14 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/.github/workflows/ci.yml#L43 step: pnpm test",
+     "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "CORS_ORIGINS": "https://exemple-front.test",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET_TEST }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "sourcing_test",
+    "UPSTASH_REDIS_REST_URL": "${{ secrets.UPSTASH_REDIS_REST_URL }}",
+    "UPSTASH_REDIS_REST_TOKEN": "${{ secrets.UPSTASH_REDIS_REST_TOKEN }}"
+   },
+   "regex": "Lint\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sonarqube",
+   "name": "SonarQube",
+   "postgres": "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/.github/workflows/ci.yml#L14 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/.github/workflows/ci.yml#L187 step: pnpm test:cov",
+     "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/package.json#L19 test:cov: jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:cov",
+   "library": null,
+   "app_test": "test target: `pnpm test:cov` in .",
+   "step_env": {
+    "CORS_ORIGINS": "https://exemple-front.test",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET_TEST }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "sourcing_test",
+    "UPSTASH_REDIS_REST_URL": "${{ secrets.UPSTASH_REDIS_REST_URL }}",
+    "UPSTASH_REDIS_REST_TOKEN": "${{ secrets.UPSTASH_REDIS_REST_TOKEN }}"
+   },
+   "env": {
+    "CORS_ORIGINS": "https://exemple-front.test",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET_TEST }}",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "test",
+    "DB_PASSWORD": "test",
+    "DB_NAME": "sourcing_test",
+    "UPSTASH_REDIS_REST_URL": "${{ secrets.UPSTASH_REDIS_REST_URL }}",
+    "UPSTASH_REDIS_REST_TOKEN": "${{ secrets.UPSTASH_REDIS_REST_TOKEN }}",
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}"
+   },
+   "regex": "SonarQube",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/package.json#L17",
+  "https://raw.githubusercontent.com/FTD237/SOURCING-BACKEND/375badf1046775136abfaf2c1ba2b431a7429789/jest.config.js",
+  "config without a serial key"
+ ]
+}

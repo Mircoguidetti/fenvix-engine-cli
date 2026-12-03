@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/Varta-Bharat/c401a4e5767c9ca6a3adff1ceb0f770ac50d2c5d/.github/workflows/ci.yml#L12 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/Varta-Bharat/c401a4e5767c9ca6a3adff1ceb0f770ac50d2c5d/.github/workflows/ci.yml#L47 step: uv run pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest -v` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://varta:varta@localhost:5432/varta",
+    "TEST_DATABASE_URL": "postgresql://varta:varta@localhost:5432/varta_test",
+    "VALKEY_URL": "redis://localhost:6379/0",
+    "JWT_SECRET": "ci-only-test-secret-not-for-production"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/Varta-Bharat/c401a4e5767c9ca6a3adff1ceb0f770ac50d2c5d/.github/workflows/ci.yml#L47",
+  "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/Varta-Bharat/c401a4e5767c9ca6a3adff1ceb0f770ac50d2c5d/server/pyproject.toml",
+  "config without -n"
+ ]
+}

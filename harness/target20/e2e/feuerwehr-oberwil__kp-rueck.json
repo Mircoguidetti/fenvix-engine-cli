@@ -1,0 +1,30 @@
+{
+ "repo": "feuerwehr-oberwil/kp-rueck",
+ "jobs": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "E2E (@smoke)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/feuerwehr-oberwil/kp-rueck/c8a67d7263b07b204cab8c53b435461bca7f0a52/.github/workflows/ci.yml",
+   "regex": "CI\\ gate / E2E\\ \\(@smoke\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "demo-sandbox",
+   "name": "E2E (demo sandbox)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/feuerwehr-oberwil/kp-rueck/c8a67d7263b07b204cab8c53b435461bca7f0a52/.github/workflows/ci.yml",
+   "regex": "CI\\ gate / E2E\\ \\(demo\\ sandbox\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

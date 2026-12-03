@@ -1,0 +1,18 @@
+{
+ "repo": "frame-and-code/rondo-money",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E tests (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/frame-and-code/rondo-money/199fa17645925bc7a0e3c417d624515ed39dba37/.github/workflows/ci.yml",
+   "regex": "E2E\\ tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

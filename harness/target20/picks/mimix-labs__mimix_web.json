@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ gates",
+  "Edge\\ runtime\\ \\(amd64\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Quality gates",
+   "postgres": "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/.github/workflows/ci.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/.github/workflows/ci.yml#L56 step: pnpm test",
+     "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/package.json#L18 test: turbo run test:repo test",
+     "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/package.json#L19 test:repo: node --test test/smoke/api.test.js test/smoke/frontend.test.js test/contracts/*.test.js test/challenges/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "MIMIX_TEST_DATABASE_URL": "postgres://postgres:mimix-ci-only@127.0.0.1:5432/postgres"
+   },
+   "regex": "Quality\\ gates",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "edge-runtime",
+   "name": "Edge runtime (${{ matrix.arch }})",
+   "postgres": "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/.github/workflows/ci.yml#L218 compose step: docker compose -p mimix-browser -f infra/docker/compose.yaml --profile edge up (postgres image in compose.learning.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/.github/workflows/ci.yml#L206 step: node --test test/edge/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/edge/*.test.js",
+   "library": null,
+   "app_test": "test target: `node --test test/edge/*.test.js` in .",
+   "step_env": {
+    "MIMIX_TEST_PLATFORM": "linux/${{ matrix.arch }}"
+   },
+   "env": {
+    "MIMIX_TEST_PLATFORM": "linux/${{ matrix.arch }}",
+    "MIMIX_PLATFORM": "linux/${{ matrix.arch }}",
+    "MIMIX_RUNTIME_IMAGE": "mimix-runtime:edge-test"
+   },
+   "regex": "Edge\\ runtime\\ \\(amd64\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "arch": "amd64",
+     "runner": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mimix-labs/mimix_web/85e6b7c502f318e3712cf789c1c6f2277a295e1a/package.json#L19",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/integration-tests.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/idkbrowby/gamingrealm-backend/488f8885979d19c179bd9303b8cc3ef1b0c2758c/.github/workflows/integration-tests.yml#L10 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/idkbrowby/gamingrealm-backend/488f8885979d19c179bd9303b8cc3ef1b0c2758c/.github/workflows/integration-tests.yml#L57 step: poetry run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest",
+   "library": null,
+   "app_test": "test target: `poetry run pytest` in .",
+   "step_env": {
+    "GR_DATABASE_URL": "postgres://admin:adminpw@localhost:5432/gamingrealmdb",
+    "SUPABASE_URL": "${{ secrets.SUPABASE_URL }}",
+    "SUPABASE_API_KEY": "${{ secrets.SUPABASE_API_KEY }}",
+    "SUPABASE_BUCKET_NAME": "${{ secrets.SUPABASE_BUCKET_NAME }}"
+   },
+   "env": {
+    "GR_DATABASE_URL": "postgres://admin:adminpw@localhost:5432/gamingrealmdb",
+    "SUPABASE_URL": "${{ secrets.SUPABASE_URL }}",
+    "SUPABASE_API_KEY": "${{ secrets.SUPABASE_API_KEY }}",
+    "SUPABASE_BUCKET_NAME": "${{ secrets.SUPABASE_BUCKET_NAME }}"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/idkbrowby/gamingrealm-backend/488f8885979d19c179bd9303b8cc3ef1b0c2758c/.github/workflows/integration-tests.yml#L57",
+  "",
+  ""
+ ]
+}

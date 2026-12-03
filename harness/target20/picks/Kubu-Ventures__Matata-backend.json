@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Automated\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Automated Tests",
+   "postgres": "https://raw.githubusercontent.com/Kubu-Ventures/Matata-backend/091754d335089342582782366185bdd849ab4699/.github/workflows/ci.yml#L162 services.postgres.image postgis/postgis:15-3.4-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kubu-Ventures/Matata-backend/091754d335089342582782366185bdd849ab4699/.github/workflows/ci.yml step: pytest tests/    --cov=app    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=75    -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/    --cov=app    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=75    -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/    --cov=app    --cov-report=xml    --cov-report=term-missing    --cov-fail-under=75    -v` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://testuser:testpassword@localhost:5432/matata_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "NODE_ENV": "test",
+    "ENVIRONMENT": "test",
+    "SECRET_KEY": "${{ secrets.TEST_SECRET_KEY || 'ci-insecure-key-not-for-production-use' }}",
+    "ALLOWED_ORIGINS": "http://localhost:3000",
+    "LOG_LEVEL": "error",
+    "PGPASSWORD": "testpassword"
+   },
+   "regex": "Automated\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Kubu-Ventures/Matata-backend/091754d335089342582782366185bdd849ab4699/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Kubu-Ventures/Matata-backend/091754d335089342582782366185bdd849ab4699/pyproject.toml",
+  "config without -n"
+ ]
+}

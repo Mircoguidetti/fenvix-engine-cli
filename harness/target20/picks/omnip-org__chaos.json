@@ -1,0 +1,56 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ release"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify release",
+   "postgres": "https://raw.githubusercontent.com/omnip-org/chaos/020627ff6786ffe6ece293d7ca01631457a857e8/.github/workflows/release.yml#L64 step: docker run -d --name chaos-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/omnip-org/chaos/020627ff6786ffe6ece293d7ca01631457a857e8/.github/workflows/release.yml#L93 step: npm test --prefix packages/js",
+     "https://raw.githubusercontent.com/omnip-org/chaos/020627ff6786ffe6ece293d7ca01631457a857e8/packages/js/package.json#L21 test: node --test dist/**/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix packages/js",
+   "library": null,
+   "app_test": "test target: `npm test --prefix packages/js` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://chaos:chaos@127.0.0.1:5432/chaos",
+    "TEST_DATABASE_URL": "postgres://chaos:chaos@127.0.0.1:5432/chaos",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379/0"
+   },
+   "regex": "Verify\\ release",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/omnip-org/chaos/020627ff6786ffe6ece293d7ca01631457a857e8/packages/js/package.json#L21",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ shard\\ .+?/3"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "prd-v0.4-review",
+    "mvp-lite-first-slice"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-shard",
+   "name": "Integration shard ${{ matrix.shard }}/3",
+   "postgres": "https://raw.githubusercontent.com/Insight-Services-APAC/tokenscope-public/4fbade56ea1ef06a65c8ee9f953fa1bc6147c22c/.github/workflows/ci.yml#L361 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Insight-Services-APAC/tokenscope-public/4fbade56ea1ef06a65c8ee9f953fa1bc6147c22c/.github/workflows/ci.yml#L393 step: npx vitest run tests/integration --shard=${{ matrix.shard }}/3"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/integration --shard=${{ matrix.shard }}/3",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/integration --shard=${{ matrix.shard }}/3` in .",
+   "step_env": {},
+   "env": {
+    "TEST_PG_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Integration\\ shard\\ .+?/3",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Insight-Services-APAC/tokenscope-public/4fbade56ea1ef06a65c8ee9f953fa1bc6147c22c/.github/workflows/ci.yml#L393",
+  "",
+  ""
+ ]
+}

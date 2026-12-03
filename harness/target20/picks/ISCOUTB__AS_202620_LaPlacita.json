@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "sonar"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sonar",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ISCOUTB/AS_202620_LaPlacita/69c2b5b84c95e7b96f993dc616b9d6b00b530022/.github/workflows/ci.yml#L26 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISCOUTB/AS_202620_LaPlacita/69c2b5b84c95e7b96f993dc616b9d6b00b530022/.github/workflows/ci.yml#L222 step: node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"tes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"tests/**/*.test.js\"",
+   "library": null,
+   "app_test": "test target: `node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"tes` in .",
+   "step_env": {},
+   "env": {
+    "SONAR_TOKEN": "${{ secrets.SONAR_TOKEN }}",
+    "DATABASE_URL": "postgresql://laplacita:laplacita_ci@localhost:5432/laplacita_ci",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "sonar",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "deploy-dokploy.yml",
+   ".github/workflows/deploy-dokploy.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ISCOUTB/AS_202620_LaPlacita/69c2b5b84c95e7b96f993dc616b9d6b00b530022/.github/workflows/ci.yml#L222",
+  "",
+  ""
+ ]
+}

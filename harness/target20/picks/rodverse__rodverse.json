@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/_validate-ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "validate / \ud83d\udc0d\\ Unit\\ \\+\\ iCloud\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-smoke",
+   "name": "\ud83d\udc0d Unit + iCloud integration",
+   "postgres": "https://raw.githubusercontent.com/rodverse/rodverse/531db1b59cde192c9bd95ff147545f4bc1d34324/.github/workflows/_validate-ci.yml#L520 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rodverse/rodverse/531db1b59cde192c9bd95ff147545f4bc1d34324/.github/workflows/_validate-ci.yml step: uv run --no-sync pytest -q tests/test_backend_contention.py tests/test_session_store.py tests/test_icloud_web_auth.py tests/test_job_observability.py tests/test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q tests/test_backend_contention.py tests/test_session_store.py tests/test_icloud_web_auth.py tests/test_job_observability.py tests/test_telegram_notify.py tests/test_responsive_media.py tests/test_private_media_streaming.py tests/test_media_url_versions.py tests/test_foundation_storage.py tests/test_download_integrity_v11.py tests/test_auto_preview_repair.py",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q tests/test_backend_contention.py tests/test_session_store.py tests/test_icloud_web_auth.py tests/test_job_observability.py tests/test` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "test",
+    "DATABASE_URL": "postgresql+asyncpg://photointel:ci-only@127.0.0.1:5432/photointel",
+    "STORAGE_BACKEND": "local"
+   },
+   "regex": "validate / \ud83d\udc0d\\ Unit\\ \\+\\ iCloud\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/rodverse/rodverse/531db1b59cde192c9bd95ff147545f4bc1d34324/.github/workflows/_validate-ci.yml",
+  "https://raw.githubusercontent.com/rodverse/rodverse/531db1b59cde192c9bd95ff147545f4bc1d34324/pyproject.toml",
+  "config without -n"
+ ]
+}

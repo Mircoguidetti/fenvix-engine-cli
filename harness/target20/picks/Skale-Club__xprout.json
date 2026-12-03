@@ -1,0 +1,98 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "identity\\-postgres",
+  "Dev\\ database\\ pull\\ rehearsal\\ \\(disposable\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "identity-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/.github/workflows/ci.yml#L230 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/.github/workflows/ci.yml#L250 step: npx tsx --test --test-concurrency=1 tests/integration/identity-foundation.test.ts tests/integration/identity-store.test.ts tests/integration/identity-google-cla"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx tsx --test --test-concurrency=1 tests/integration/identity-foundation.test.ts tests/integration/identity-store.test.ts tests/integration/identity-google-claims.test.ts tests/integration/platform-appearance.test.ts tests/integration/public-menu.test.ts tests/integration/admin-menus.test.ts tests/integration/admin-categories.test.ts tests/integration/admin-products.test.ts tests/integration/menu-staging.test.ts tests/integration/orders.test.ts tests/integration/payments.test.ts tests/integration/rehearsal-manifest.test.ts tests/integration/admin-ingredients.test.ts tests/integration/owned-core.test.ts tests/integration/admin-display-settings.test.ts tests/integration/admin-locations.test.ts tests/integration/admin-analytics.test.ts tests/integration/public-analytics.test.ts tests/integration/public-scans.test.ts tests/integration/public-waiter-calls.test.ts tests/integration/public-chat-session.test.ts tests/integration/native-ai-access.test.ts tests/integration/public-chat-turns.test.ts tests/integration/admin-chat.test.ts tests/integration/ai-panel.test.ts tests/integration/chat-addon-billing.test.ts tests/integration/native-tenant-plan.test.ts tests/integration/saas-webhooks.test.ts tests/integration/admin-store-settings.test.ts tests/integration/admin-store-operations.test.ts tests/integration/admin-audit.test.ts tests/integration/native-registration.test.ts tests/integration/native-ai-billing.test.ts tests/integration/native-stripe-connect.test.ts tests/integration/admin-waiter-calls.test.ts tests/integration/subscription-billing.test.ts tests/integration/native-mcp-oauth.test.ts tests/integration/account-administration.test.ts tests/integration/native-customer-account-fks.test.ts tests/integration/tenant-administration.test.ts tests/integration/native-tenant-effects.test.ts tests/integration/owned-remaining-reads.test.ts tests/integration/native-blog.test.ts tests/integration/access-requests.test.ts tests/integration/account-deletion.test.ts tests/integration/play-review-provision.test.mts",
+   "library": null,
+   "app_test": "test target: `npx tsx --test --test-concurrency=1 tests/integration/identity-foundation.test.ts tests/integration/identity-store.test.ts tests/integration/identity-google-cla` in .",
+   "step_env": {
+    "IDENTITY_TEST_DATABASE_URL": "postgresql://identity_test:disposable_ci_only@127.0.0.1:5432/xmartmenu_identity_test"
+   },
+   "env": {
+    "IDENTITY_TEST_DATABASE_URL": "postgresql://identity_test:disposable_ci_only@127.0.0.1:5432/xmartmenu_identity_test"
+   },
+   "regex": "identity\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "dev-db-pull",
+   "name": "Dev database pull rehearsal (disposable PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/.github/workflows/ci.yml#L230 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/.github/workflows/ci.yml#L282 step: npx vitest run tests/unit/dev-db-pull.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/unit/dev-db-pull.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/unit/dev-db-pull.integration.test.ts` in .",
+   "step_env": {
+    "DEV_PULL_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/xmartmenu_pull_test",
+    "DEV_PULL_TEST_SENTINEL": "xmartmenu-dev-db-pull-ci",
+    "XMARTMENU_REQUIRE_PG": "1"
+   },
+   "env": {
+    "DEV_PULL_TEST_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/xmartmenu_pull_test",
+    "DEV_PULL_TEST_SENTINEL": "xmartmenu-dev-db-pull-ci",
+    "XMARTMENU_REQUIRE_PG": "1"
+   },
+   "regex": "Dev\\ database\\ pull\\ rehearsal\\ \\(disposable\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/.github/workflows/ci.yml#L250",
+  "",
+  ""
+ ]
+}

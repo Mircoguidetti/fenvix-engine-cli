@@ -1,0 +1,59 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migration\\ checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": "Migration checks",
+   "postgres": "https://raw.githubusercontent.com/FlyCockpit/ws-sandbox-proxy/14a7edf3fd70c70be5c547963e2f301fba8544d3/.github/workflows/pr-checks.yml#L375 services.postgres.image postgres:18.6-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FlyCockpit/ws-sandbox-proxy/14a7edf3fd70c70be5c547963e2f301fba8544d3/.github/workflows/pr-checks.yml#L448 step: pnpm db:test-unit",
+     "https://raw.githubusercontent.com/FlyCockpit/ws-sandbox-proxy/14a7edf3fd70c70be5c547963e2f301fba8544d3/package.json#L121 db:test-unit: node --test scripts/db/*.test.mjs scripts/db/lib/*.test.mjs scripts/lib/bounded-child.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm db:test-unit",
+   "library": null,
+   "app_test": "test target: `pnpm db:test-unit` in .",
+   "step_env": {},
+   "env": {
+    "BASE_REF": "${{ github.event.pull_request.base.ref }}",
+    "CHECK_DATABASE_URL": "postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/postgres"
+   },
+   "regex": "Migration\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FlyCockpit/ws-sandbox-proxy/14a7edf3fd70c70be5c547963e2f301fba8544d3/package.json#L121",
+  "",
+  ""
+ ]
+}

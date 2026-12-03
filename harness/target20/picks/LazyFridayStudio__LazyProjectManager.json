@@ -1,0 +1,55 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "verify / checks\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": "checks and tests",
+   "postgres": "https://raw.githubusercontent.com/LazyFridayStudio/LazyProjectManager/d3dfbeefe667133ac9d76f064f5de675b95170ba/.github/workflows/ci.yml#L36 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LazyFridayStudio/LazyProjectManager/d3dfbeefe667133ac9d76f064f5de675b95170ba/.github/workflows/ci.yml#L88 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/LazyFridayStudio/LazyProjectManager/d3dfbeefe667133ac9d76f064f5de675b95170ba/package.json#L28 test:coverage: vitest run --config config/vitest.config.ts --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://lpm:lpm@localhost:5432/lpm_test",
+    "REDIS_URL": "redis://localhost:6379"
+   },
+   "regex": "verify / checks\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LazyFridayStudio/LazyProjectManager/d3dfbeefe667133ac9d76f064f5de675b95170ba/package.json#L28",
+  "https://raw.githubusercontent.com/LazyFridayStudio/LazyProjectManager/d3dfbeefe667133ac9d76f064f5de675b95170ba/config/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

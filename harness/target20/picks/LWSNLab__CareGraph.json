@@ -1,0 +1,53 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "quality",
+ "test_job_names": [
+  "quality / Python\\ pipelines\\ \\(lint\\ \u00b7\\ test\\)"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python pipelines (lint \u00b7 test)",
+   "postgres": "https://raw.githubusercontent.com/LWSNLab/CareGraph/bfbcc4c5296a89ff652cdbeeeacf988013f7eaaa/.github/workflows/ci.yml#L40 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LWSNLab/CareGraph/bfbcc4c5296a89ff652cdbeeeacf988013f7eaaa/.github/workflows/ci.yml#L197 step: uv run --project pipelines pytest pipelines/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --project pipelines pytest pipelines/tests -q",
+   "library": null,
+   "app_test": "test target: `uv run --project pipelines pytest pipelines/tests -q` in ${{ github.workspace }}",
+   "step_env": {},
+   "env": {
+    "CAREGRAPH_TEST_DSN": "postgres://caregraph:caregraph@localhost:5432/caregraph?sslmode=disable",
+    "CAREGRAPH_TEST_TYPESENSE": "http://localhost:8108",
+    "CAREGRAPH_TEST_TYPESENSE_KEY": "devkey",
+    "PGPASSWORD": "caregraph",
+    "INGEST_DATABASE_URL": "postgres://caregraph:caregraph@localhost:5432/caregraph?sslmode=disable"
+   },
+   "regex": "quality / Python\\ pipelines\\ \\(lint\\ \u00b7\\ test\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LWSNLab/CareGraph/bfbcc4c5296a89ff652cdbeeeacf988013f7eaaa/.github/workflows/ci.yml#L197",
+  "",
+  ""
+ ]
+}

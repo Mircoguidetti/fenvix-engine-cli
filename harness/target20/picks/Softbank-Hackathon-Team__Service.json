@@ -1,0 +1,96 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-db",
+  "flake\\-hunt"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/.github/workflows/ci.yml#L79 services.db.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/.github/workflows/ci.yml#L108 step: mkdir -p test-results && npm run test:db",
+     "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/package.json#L26 test:db: VERIFY_PROPAGATION_DELAYS_MS=off GCP_VERIFY_RETRY_MS=0 TRAFFIC_OBSERVE_SEC=30 PLAN_ACKS=0 TENANT_MAX_ACTIVE= SPEC_MIN_CONFIDENCE= REAL_STS=0 VERIFY_CRON= API_RE"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/.github/workflows/ci.yml#L123 step `start api + worker (background)`: nohup npm run start -w @svc/worker > .ci-logs/worker.log 2>&1 &",
+   "cmd": "mkdir -p test-results && npm run test:db",
+   "library": null,
+   "app_test": "test target: `mkdir -p test-results && npm run test:db` in .",
+   "step_env": {
+    "NODE_OPTIONS": "${{ env.TEST_REPORT_OPTS }}"
+   },
+   "env": {
+    "PGPASSWORD": "owner_pw",
+    "TRAFFIC_OBSERVE_SEC": "0.5",
+    "ROLLBACK_WINDOW_SEC": "20",
+    "DB_ADMIN_URL": "postgres://platform_owner:owner_pw@127.0.0.1:5432/platform",
+    "NODE_OPTIONS": "${{ env.TEST_REPORT_OPTS }}",
+    "DEV_AUTH": "1",
+    "MOCK_SEED": "1",
+    "MOCK_IAC": "1",
+    "MOCK_ARGO": "1",
+    "MOCK_PRECHECK": "1",
+    "FAKE_LLM": "1"
+   },
+   "regex": "test\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "flake-hunt",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/.github/workflows/ci.yml#L79 services.db.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/.github/workflows/ci.yml#L325 step: NODE_OPTIONS=\"--test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/unit-$i.xml\" npm test || fa",
+     "https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/package.json#L23 test: DATABASE_URL= OWNER_DATABASE_URL= VERIFY_PROPAGATION_DELAYS_MS=off GCP_VERIFY_RETRY_MS=0 TRAFFIC_OBSERVE_SEC=30 PLAN_ACKS=0 TENANT_MAX_ACTIVE= SPEC_MIN_CONFIDEN"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "NODE_OPTIONS=\"--test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/unit-$i.xml\" npm test || fails=$((fails+1))",
+   "library": null,
+   "app_test": "test target: `NODE_OPTIONS=\"--test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/unit-$i.xml\" npm test || fa` in .",
+   "step_env": {},
+   "env": {
+    "DB_ADMIN_URL": "postgres://platform_owner:owner_pw@127.0.0.1:5432/platform"
+   },
+   "regex": "flake\\-hunt",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Softbank-Hackathon-Team/Service/9dab1ad018d84e39f2fac24782f735741e418488/package.json#L26",
+  "",
+  ""
+ ]
+}

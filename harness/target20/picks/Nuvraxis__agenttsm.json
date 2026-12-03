@@ -1,0 +1,55 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Conformance"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "conformance",
+   "name": "Conformance",
+   "postgres": "https://raw.githubusercontent.com/Nuvraxis/agenttsm/8c73c283baf7c29421901b44a324bfae9a13e911/.github/workflows/ci.yaml#L37 services.postgres.image postgres:17.11-alpine3.24@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nuvraxis/agenttsm/8c73c283baf7c29421901b44a324bfae9a13e911/.github/workflows/ci.yaml#L87 step: pnpm --filter @nuvraxis-org/agenttsm exec vitest run tests/conformance.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @nuvraxis-org/agenttsm exec vitest run tests/conformance.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @nuvraxis-org/agenttsm exec vitest run tests/conformance.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://agenttsm:agenttsm@localhost:5432/agenttsm"
+   },
+   "regex": "Conformance",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Nuvraxis/agenttsm/8c73c283baf7c29421901b44a324bfae9a13e911/.github/workflows/ci.yaml#L87",
+  "",
+  ""
+ ]
+}

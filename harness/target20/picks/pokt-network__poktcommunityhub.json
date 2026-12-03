@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations\\ \\+\\ database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "migrations + database tests",
+   "postgres": "https://raw.githubusercontent.com/pokt-network/poktcommunityhub/cb18dd39b84bf9e3f8909621680e7f1f986324a1/.github/workflows/ci.yml#L35 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pokt-network/poktcommunityhub/cb18dd39b84bf9e3f8909621680e7f1f986324a1/.github/workflows/ci.yml#L92 step: pnpm test",
+     "https://raw.githubusercontent.com/pokt-network/poktcommunityhub/cb18dd39b84bf9e3f8909621680e7f1f986324a1/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "DATABASE_TEST_URL": "postgres://community:community@localhost:5432/community",
+    "REQUIRE_DATABASE_TESTS": "1"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://community:community@localhost:5432/community",
+    "PGPASSWORD": "community",
+    "DATABASE_TEST_URL": "postgres://community:community@localhost:5432/community",
+    "REQUIRE_DATABASE_TESTS": "1"
+   },
+   "regex": "migrations\\ \\+\\ database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/pokt-network/poktcommunityhub/cb18dd39b84bf9e3f8909621680e7f1f986324a1/vitest.config.ts#L36",
+  "https://raw.githubusercontent.com/pokt-network/poktcommunityhub/cb18dd39b84bf9e3f8909621680e7f1f986324a1/vitest.config.ts#L36",
+  ""
+ ]
+}

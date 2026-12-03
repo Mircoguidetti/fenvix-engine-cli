@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "DB\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-test",
+   "name": "DB Tests",
+   "postgres": "https://raw.githubusercontent.com/PuenteFinancial/PuenteApp/9fd9ee1c1a817d603fcdf81005b13e37b1e84897/.github/workflows/ci.yml#L96 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PuenteFinancial/PuenteApp/9fd9ee1c1a817d603fcdf81005b13e37b1e84897/.github/workflows/ci.yml#L109 step: pnpm turbo run test --filter=@puente/api",
+     "https://raw.githubusercontent.com/PuenteFinancial/PuenteApp/9fd9ee1c1a817d603fcdf81005b13e37b1e84897/apps/api/package.json#L15 test: vitest run --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --filter=@puente/api",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --filter=@puente/api` in .",
+   "step_env": {
+    "RUN_DB_TESTS": "1",
+    "SUPABASE_URL": "http://127.0.0.1:54321",
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}"
+   },
+   "env": {
+    "RUN_DB_TESTS": "1",
+    "SUPABASE_URL": "http://127.0.0.1:54321",
+    "TURBO_TOKEN": "${{ secrets.TURBO_TOKEN }}",
+    "TURBO_TEAM": "${{ secrets.TURBO_TEAM }}"
+   },
+   "regex": "DB\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/PuenteFinancial/PuenteApp/9fd9ee1c1a817d603fcdf81005b13e37b1e84897/apps/api/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/PuenteFinancial/PuenteApp/9fd9ee1c1a817d603fcdf81005b13e37b1e84897/apps/api/vitest.config.ts#L9",
+  "config not literal"
+ ]
+}

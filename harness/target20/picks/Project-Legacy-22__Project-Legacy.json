@@ -1,0 +1,75 @@
+{
+ "workflow_file": "image.yml",
+ "workflow_path": ".github/workflows/image.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "verifier",
+ "test_job_names": [
+  "Verifications / Tests\\ d\\ integration",
+  "Verifications / Migration\\ de\\ donnees"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Tests d integration",
+   "postgres": "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/.github/workflows/ci.yml#L132 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/.github/workflows/ci.yml#L164 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/package.json#L38 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Verifications / Tests\\ d\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "migration",
+   "name": "Migration de donnees",
+   "postgres": "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/.github/workflows/ci.yml#L194 compose step: docker compose --profile migration up (postgres image in compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/.github/workflows/ci.yml#L200 step: npx vitest run --config vitest.migration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.migration.config.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.migration.config.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Verifications / Migration\\ de\\ donnees",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/vitest.integration.config.ts#L20",
+  "https://raw.githubusercontent.com/Project-Legacy-22/Project-Legacy/13b32156d47e44688967ece68c98678c5fc561f7/vitest.integration.config.ts#L20",
+  ""
+ ]
+}

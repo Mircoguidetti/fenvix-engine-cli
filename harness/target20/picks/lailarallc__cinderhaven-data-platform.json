@@ -1,0 +1,78 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "dbt\\-quarantine"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "dbt-quarantine",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lailarallc/cinderhaven-data-platform/8b9c75fc7a79ec211404701e8b7d845f531bf18b/.github/workflows/ci.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lailarallc/cinderhaven-data-platform/8b9c75fc7a79ec211404701e8b7d845f531bf18b/.github/workflows/ci.yml#L138 step: python -m pytest -m db tests/test_truth_roles.py tests/test_apply_truth_roles.py tests/test_consumer_credentials.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m db tests/test_truth_roles.py tests/test_apply_truth_roles.py tests/test_consumer_credentials.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m db tests/test_truth_roles.py tests/test_apply_truth_roles.py tests/test_consumer_credentials.py` in .",
+   "step_env": {
+    "HARNESS_PG_HOST": "localhost",
+    "HARNESS_PG_PORT": "5432",
+    "HARNESS_PG_DB": "cinderhaven",
+    "HARNESS_PG_USER": "ci_admin",
+    "HARNESS_PG_PASSWORD": "ci-throwaway-${{ github.run_id }}"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "cinderhaven",
+    "CINDERHAVEN_PG_HOST": "localhost",
+    "CINDERHAVEN_PG_PORT": "5432",
+    "PGUSER": "ci_admin",
+    "PGPASSWORD": "ci-throwaway-${{ github.run_id }}",
+    "CINDERHAVEN_PG_USER": "ci_dbt",
+    "HARNESS_PG_HOST": "localhost",
+    "HARNESS_PG_PORT": "5432",
+    "HARNESS_PG_DB": "cinderhaven",
+    "HARNESS_PG_USER": "ci_admin",
+    "HARNESS_PG_PASSWORD": "ci-throwaway-${{ github.run_id }}"
+   },
+   "regex": "dbt\\-quarantine",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lailarallc/cinderhaven-data-platform/8b9c75fc7a79ec211404701e8b7d845f531bf18b/.github/workflows/ci.yml#L138",
+  "https://raw.githubusercontent.com/lailarallc/cinderhaven-data-platform/8b9c75fc7a79ec211404701e8b7d845f531bf18b/pytest.ini",
+  "config without -n"
+ ]
+}

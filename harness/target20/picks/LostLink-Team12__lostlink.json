@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LostLink-Team12/lostlink/f9006121ce56e5e14c48ebff71727b37820b1d64/.github/workflows/ci.yml#L95 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LostLink-Team12/lostlink/f9006121ce56e5e14c48ebff71727b37820b1d64/.github/workflows/ci.yml#L128 step: python -m pytest -q -m integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m integration",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m integration` in .",
+   "step_env": {},
+   "env": {
+    "LOSTLINK_TEST_ADMIN_URL": "postgresql+psycopg://lostlink:lostlink@localhost:5432/lostlink",
+    "LOSTLINK_TEST_AWS_ENDPOINT": "http://localhost:4566"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "cognito-trigger.yml",
+   ".github/workflows/cognito-trigger.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LostLink-Team12/lostlink/f9006121ce56e5e14c48ebff71727b37820b1d64/.github/workflows/ci.yml#L128",
+  "https://raw.githubusercontent.com/LostLink-Team12/lostlink/f9006121ce56e5e14c48ebff71727b37820b1d64/pyproject.toml",
+  "config without -n"
+ ]
+}

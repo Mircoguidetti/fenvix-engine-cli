@@ -1,0 +1,74 @@
+{
+ "workflow_file": "docker.yml",
+ "workflow_path": ".github/workflows/docker.yml",
+ "test_workflow_file": ".github/workflows/docker.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sight-hkust/haputele/365927e3b1508c6d75e8aa35dac5da066f31940e/.github/workflows/docker.yml#L86 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sight-hkust/haputele/365927e3b1508c6d75e8aa35dac5da066f31940e/.github/workflows/docker.yml#L143 step: pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v` in backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg2://hapu:hapu@localhost:5432/haputele_test",
+    "S3_ENDPOINT_URL": "http://localhost:9000",
+    "S3_ACCESS_KEY_ID": "rustfsadmin",
+    "S3_SECRET_ACCESS_KEY": "rustfsadmin",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "haputele",
+    "S3_FORCE_PATH_STYLE": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://hapu:hapu@localhost:5432/haputele_test",
+    "S3_ENDPOINT_URL": "http://localhost:9000",
+    "S3_ACCESS_KEY_ID": "rustfsadmin",
+    "S3_SECRET_ACCESS_KEY": "rustfsadmin",
+    "S3_REGION": "us-east-1",
+    "S3_BUCKET": "haputele",
+    "S3_FORCE_PATH_STYLE": "true"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sight-hkust/haputele/365927e3b1508c6d75e8aa35dac5da066f31940e/.github/workflows/docker.yml#L143",
+  "",
+  ""
+ ]
+}

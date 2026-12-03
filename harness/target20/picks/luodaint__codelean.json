@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "application"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/luodaint/codelean/3aa57f75e2c31a8638e530aaf09b93a09ca24494/.github/workflows/ci.yml#L13 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/luodaint/codelean/3aa57f75e2c31a8638e530aaf09b93a09ca24494/.github/workflows/ci.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/luodaint/codelean/3aa57f75e2c31a8638e530aaf09b93a09ca24494/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://codelean:ci-test-password@localhost:5432/codelean",
+    "TEST_DATABASE_URL": "postgresql://codelean:ci-test-password@localhost:5432/codelean",
+    "APP_URL": "http://localhost:3100",
+    "ADMIN_EMAILS": "admin@example.test",
+    "BETTER_AUTH_SECRET": "ci-only-secret-not-a-deployment-credential-123456789",
+    "DEV_AUTH_BYPASS": "false"
+   },
+   "regex": "application",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/luodaint/codelean/3aa57f75e2c31a8638e530aaf09b93a09ca24494/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/luodaint/codelean/3aa57f75e2c31a8638e530aaf09b93a09ca24494/vitest.config.ts#L6",
+  ""
+ ]
+}

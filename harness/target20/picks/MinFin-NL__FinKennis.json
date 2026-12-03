@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MinFin-NL/FinKennis/5991e3214607966c4d828a63bd2e0549f6eb31f4/.github/workflows/ci.yml#L16 services.db.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MinFin-NL/FinKennis/5991e3214607966c4d828a63bd2e0549f6eb31f4/.github/workflows/ci.yml#L39 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MinFin-NL/FinKennis/5991e3214607966c4d828a63bd2e0549f6eb31f4/.github/workflows/ci.yml#L39",
+  "https://raw.githubusercontent.com/MinFin-NL/FinKennis/5991e3214607966c4d828a63bd2e0549f6eb31f4/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

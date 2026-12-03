@@ -1,0 +1,63 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python tests",
+   "postgres": "https://raw.githubusercontent.com/OTRI-run/otri/4597397251eab485342f8b928ccf40141813987d/.github/workflows/tests.yml#L26 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OTRI-run/otri/4597397251eab485342f8b928ccf40141813987d/.github/workflows/tests.yml#L58 step: python -m pytest -q --maxfail=20"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --maxfail=20",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --maxfail=20` in .",
+   "step_env": {},
+   "env": {
+    "OTRI_TEST_DATABASE_URL": "postgresql://postgres:otri_dev_password@localhost:5432/otri_test",
+    "OTRI_API_JWT_SECRET": "ci-only-secret-0123456789abcdef0123456789",
+    "RESEND_API_KEY": "",
+    "PYTHONUNBUFFERED": "1"
+   },
+   "regex": "Python\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OTRI-run/otri/4597397251eab485342f8b928ccf40141813987d/.github/workflows/tests.yml#L58",
+  "https://raw.githubusercontent.com/OTRI-run/otri/4597397251eab485342f8b928ccf40141813987d/pyproject.toml",
+  "config without -n"
+ ]
+}

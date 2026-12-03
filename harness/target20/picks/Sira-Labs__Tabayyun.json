@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python\\ api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "python api",
+   "postgres": "https://raw.githubusercontent.com/Sira-Labs/Tabayyun/aeecf4aa52451a75eadaebafa8c0ed861394ab46/.github/workflows/ci.yml#L76 services.postgres.image timescale/timescaledb:2.30.1-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sira-Labs/Tabayyun/aeecf4aa52451a75eadaebafa8c0ed861394ab46/.github/workflows/ci.yml#L115 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in api",
+   "step_env": {},
+   "env": {
+    "TABAYYUN_DATABASE_URL": "postgresql+psycopg://tabayyun:tabayyun@localhost:5432/tabayyun",
+    "TABAYYUN_TEST_DATABASE_URL": "postgresql+psycopg://tabayyun:tabayyun@localhost:5432/tabayyun",
+    "TABAYYUN_TEST_S3_URL": "s3://tabayyun-test",
+    "TABAYYUN_TEST_S3_ENDPOINT": "http://localhost:9000",
+    "TABAYYUN_TEST_S3_ACCESS_KEY_ID": "tabayyun-ci",
+    "TABAYYUN_TEST_S3_SECRET_ACCESS_KEY": "tabayyun-ci-secret",
+    "AWS_ACCESS_KEY_ID": "tabayyun-ci",
+    "AWS_SECRET_ACCESS_KEY": "tabayyun-ci-secret",
+    "AWS_DEFAULT_REGION": "us-east-1"
+   },
+   "regex": "python\\ api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Sira-Labs/Tabayyun/aeecf4aa52451a75eadaebafa8c0ed861394ab46/.github/workflows/ci.yml#L115",
+  "https://raw.githubusercontent.com/Sira-Labs/Tabayyun/aeecf4aa52451a75eadaebafa8c0ed861394ab46/api/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Genrec-Community/LuminaIQ/6337df30e3dc8cf4a5baa7a2789d4d6532b2654c/.github/workflows/backend-tests.yml#L22 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Genrec-Community/LuminaIQ/6337df30e3dc8cf4a5baa7a2789d4d6532b2654c/.github/workflows/backend-tests.yml#L41 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://lumina:lumina@localhost:5432/lumina"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Genrec-Community/LuminaIQ/6337df30e3dc8cf4a5baa7a2789d4d6532b2654c/.github/workflows/backend-tests.yml#L41",
+  "https://raw.githubusercontent.com/Genrec-Community/LuminaIQ/6337df30e3dc8cf4a5baa7a2789d4d6532b2654c/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

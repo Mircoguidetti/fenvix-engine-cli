@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/tessellatepos/backend/3e8ed4fd2d883565a86ae6c29adbc5eaea6ae0c9/.github/workflows/ci.yml#L19 services.postgres.image postgres:15-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/tessellatepos/backend/3e8ed4fd2d883565a86ae6c29adbc5eaea6ae0c9/.github/workflows/ci.yml#L46 step: pnpm test",
+     "https://raw.githubusercontent.com/tessellatepos/backend/3e8ed4fd2d883565a86ae6c29adbc5eaea6ae0c9/package.json#L11 test: node --import tsx --import ./test/helpers/env.ts --test --test-concurrency=1 \"test/*.test.ts\" \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "HUSKY": "0",
+    "pnpm_config_verify_deps_before_run": "False",
+    "DATABASE_URL": "postgres://tessellate_user:tessellate_pass@localhost:5432/tessellate_test",
+    "REDIS_URL": "redis://localhost:6379/7"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/tessellatepos/backend/3e8ed4fd2d883565a86ae6c29adbc5eaea6ae0c9/package.json#L11",
+  "",
+  ""
+ ]
+}

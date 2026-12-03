@@ -1,0 +1,43 @@
+{
+ "repo": "nextup-de/nextup",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e \u00b7 Playwright, demo mode",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/.github/workflows/ci.yml",
+   "regex": "e2e\\ \u00b7\\ Playwright,\\ demo\\ mode( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-db",
+   "name": "e2e-db \u00b7 Playwright against Postgres",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/.github/workflows/ci.yml",
+   "regex": "e2e\\-db\\ \u00b7\\ Playwright\\ against\\ Postgres( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "smoke \u00b7 e2e:live on staging",
+   "file": ".github/workflows/images.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/.github/workflows/images.yml",
+   "regex": "smoke\\ \u00b7\\ e2e:live\\ on\\ staging( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

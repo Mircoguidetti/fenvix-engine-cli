@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "work/minimal-netpay-rebuild"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NetHub-Ltd/NetPay/7404b297c6d65c0151a26bd19a7598a5e1b184b4/.github/workflows/ci.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NetHub-Ltd/NetPay/7404b297c6d65c0151a26bd19a7598a5e1b184b4/.github/workflows/ci.yml#L59 step: pytest -q tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q tests",
+   "library": null,
+   "app_test": "test target: `pytest -q tests` in backend",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "netpay",
+    "DB_USER": "netpay",
+    "DB_PASSWORD": "netpay",
+    "DB_SSL_MODE": "disable",
+    "DB_POOL_SIZE": "1",
+    "DB_MAX_OVERFLOW": "0",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NetHub-Ltd/NetPay/7404b297c6d65c0151a26bd19a7598a5e1b184b4/.github/workflows/ci.yml#L59",
+  "https://raw.githubusercontent.com/NetHub-Ltd/NetPay/7404b297c6d65c0151a26bd19a7598a5e1b184b4/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

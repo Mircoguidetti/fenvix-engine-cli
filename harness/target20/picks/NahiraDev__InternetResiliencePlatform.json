@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate\\ repository"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate repository",
+   "postgres": "https://raw.githubusercontent.com/NahiraDev/InternetResiliencePlatform/d90834fa5b88cacd570773d7b7971655a0a10a55/.github/workflows/ci.yml#L221 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NahiraDev/InternetResiliencePlatform/d90834fa5b88cacd570773d7b7971655a0a10a55/.github/workflows/ci.yml#L292 step: pnpm validate:test",
+     "https://raw.githubusercontent.com/NahiraDev/InternetResiliencePlatform/d90834fa5b88cacd570773d7b7971655a0a10a55/package.json#L27 validate:test: vitest run scripts/validate-repository.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm validate:test",
+   "library": null,
+   "app_test": "test target: `pnpm validate:test` in .",
+   "step_env": {},
+   "env": {
+    "IRP_TEST_DATABASE_URL": "postgresql://irp:irp_ci_postgres_password@127.0.0.1:5432/postgres",
+    "POSTGRES_PASSWORD": "irp_smoke_postgres_password",
+    "JWT_SECRET": "irp_smoke_jwt_secret_012345678901234567890123456789",
+    "REMOTE_CLIENT_CREDENTIAL_KEY": "irp_smoke_credential_key_012345678901234567890123",
+    "REMOTE_CLIENT_REFRESH_KEY": "irp_smoke_refresh_key_012345678901234567890123",
+    "PGPASSWORD": "irp_ci_postgres_password",
+    "POSTGRES_HOST_PORT": "5433",
+    "IRP_EMAIL_WEBHOOK_URL": "https://email-relay.invalid/ci-smoke",
+    "IRP_PUBLIC_BASE_URL": "https://irp-smoke.invalid"
+   },
+   "regex": "Validate\\ repository",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/NahiraDev/InternetResiliencePlatform/d90834fa5b88cacd570773d7b7971655a0a10a55/package.json#L27",
+  "https://raw.githubusercontent.com/NahiraDev/InternetResiliencePlatform/d90834fa5b88cacd570773d7b7971655a0a10a55/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

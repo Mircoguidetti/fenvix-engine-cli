@@ -1,0 +1,124 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(Postgres\\ \\+\\ Redis\\ \\+\\ MinIO\\)",
+  "Security\\ suites\\ \\(tenant\\ isolation,\\ privilege\\ escalation,\\ attacks\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (Postgres + Redis + MinIO)",
+   "postgres": "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml#L86 services.postgres.image postgres:18.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml#L337 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/package.json#L19 test:integration: turbo run test:integration --concurrency=1 --filter=!@atlas/tests-cross-cutting && turbo run test:integration --filter=@atlas/tests-cross-cutting",
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/apps/api/package.json#L15 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://atlas:atlas_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_URL_TEST": "postgresql://atlas:atlas_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_APP_URL": "postgresql://atlas_app:atlas_app_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_APP_URL_TEST": "postgresql://atlas_app:atlas_app_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_AUDIT_READER_URL": "postgresql://atlas_audit_reader:atlas_audit_reader_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_AUDIT_READER_URL_TEST": "postgresql://atlas_audit_reader:atlas_audit_reader_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_APP_POOLED_URL_TEST": "postgresql://atlas_app:atlas_app_ci_password@localhost:6432/atlas_ci",
+    "REDIS_URL": "redis://localhost:6379",
+    "PRODUCT_NAME": "ExamKeep",
+    "SESSION_COOKIE_SECRET": "ci-only-secret-ci-only-secret-32",
+    "WEB_ORIGIN": "http://localhost:3000",
+    "PLATFORM_ROOT_DOMAIN": "localtest.me",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_BUCKET": "atlas-media-ci",
+    "S3_ACCESS_KEY_ID": "atlas_minio_root",
+    "S3_SECRET_ACCESS_KEY": "atlas_minio_dev_password",
+    "S3_REGION": "us-east-1",
+    "PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION": "Yes, proceed (Recommended)"
+   },
+   "regex": "Integration\\ tests\\ \\(Postgres\\ \\+\\ Redis\\ \\+\\ MinIO\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "security",
+   "name": "Security suites (tenant isolation, privilege escalation, attacks)",
+   "postgres": "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml#L86 services.postgres.image postgres:18.6-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml#L445 step: pnpm test:security",
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/package.json#L20 test:security: turbo run test:security",
+     "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/apps/api/package.json#L27 test:security: vitest run --config vitest.security.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:security",
+   "library": null,
+   "app_test": "test target: `pnpm test:security` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://atlas:atlas_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_URL_TEST": "postgresql://atlas:atlas_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_APP_URL": "postgresql://atlas_app:atlas_app_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_APP_URL_TEST": "postgresql://atlas_app:atlas_app_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_AUDIT_READER_URL": "postgresql://atlas_audit_reader:atlas_audit_reader_ci_password@localhost:5432/atlas_ci?schema=public",
+    "DATABASE_AUDIT_READER_URL_TEST": "postgresql://atlas_audit_reader:atlas_audit_reader_ci_password@localhost:5432/atlas_ci?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "PRODUCT_NAME": "ExamKeep",
+    "SESSION_COOKIE_SECRET": "ci-only-secret-ci-only-secret-32",
+    "WEB_ORIGIN": "http://localhost:3000",
+    "PLATFORM_ROOT_DOMAIN": "localtest.me",
+    "S3_ENDPOINT": "http://localhost:9000",
+    "S3_BUCKET": "atlas-media-ci",
+    "S3_ACCESS_KEY_ID": "atlas_minio_root",
+    "S3_SECRET_ACCESS_KEY": "atlas_minio_dev_password",
+    "S3_REGION": "us-east-1",
+    "PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION": "Yes, proceed (Recommended)"
+   },
+   "regex": "Security\\ suites\\ \\(tenant\\ isolation,\\ privilege\\ escalation,\\ attacks\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/apps/api/vitest.integration.config.ts#L15",
+  "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/apps/api/vitest.integration.config.ts#L15",
+  ""
+ ]
+}

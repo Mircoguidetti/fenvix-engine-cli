@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "typecheck\\ \\+\\ vitest\\ \\+\\ lint"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "typecheck + vitest + lint",
+   "postgres": "https://raw.githubusercontent.com/Monoduette/Kineticare/ef2e6bf197c3c662107b9edabe67b6aa94ace2f8/.github/workflows/ci.yml#L92 services.postgres.image postgres:18@sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Monoduette/Kineticare/ef2e6bf197c3c662107b9edabe67b6aa94ace2f8/.github/workflows/ci.yml#L163 step: npm test",
+     "https://raw.githubusercontent.com/Monoduette/Kineticare/ef2e6bf197c3c662107b9edabe67b6aa94ace2f8/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "KINETICARE_BACKUP_PG18_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "typecheck\\ \\+\\ vitest\\ \\+\\ lint",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Monoduette/Kineticare/ef2e6bf197c3c662107b9edabe67b6aa94ace2f8/package.json#L19",
+  "https://raw.githubusercontent.com/Monoduette/Kineticare/ef2e6bf197c3c662107b9edabe67b6aa94ace2f8/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

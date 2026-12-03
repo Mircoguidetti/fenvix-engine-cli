@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Audit\\ /\\ Migrate\\ /\\ Typecheck\\ /\\ Test\\ /\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Audit / Migrate / Typecheck / Test / Build",
+   "postgres": "https://raw.githubusercontent.com/nammoku-solutions/stordex/0e800e9878eeedcc7ab11acdf5797ba76f2eaa0a/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nammoku-solutions/stordex/0e800e9878eeedcc7ab11acdf5797ba76f2eaa0a/.github/workflows/ci.yml#L77 step: npm test",
+     "https://raw.githubusercontent.com/nammoku-solutions/stordex/0e800e9878eeedcc7ab11acdf5797ba76f2eaa0a/package.json#L9 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://stordex:stordex@localhost:5432/stordex?schema=public",
+    "NEXTAUTH_SECRET": "ci-secret-not-for-production-only-32-bytes-xxxx",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "APP_ENV": "ci"
+   },
+   "regex": "Audit\\ /\\ Migrate\\ /\\ Typecheck\\ /\\ Test\\ /\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/nammoku-solutions/stordex/0e800e9878eeedcc7ab11acdf5797ba76f2eaa0a/package.json#L9",
+  "https://raw.githubusercontent.com/nammoku-solutions/stordex/0e800e9878eeedcc7ab11acdf5797ba76f2eaa0a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

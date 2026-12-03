@@ -1,0 +1,63 @@
+{
+ "workflow_file": "security-gate.yml",
+ "workflow_path": ".github/workflows/security-gate.yml",
+ "test_workflow_file": ".github/workflows/security-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "security"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "security",
+   "name": "security",
+   "postgres": "https://raw.githubusercontent.com/project-works-collab/umak-research-management/55290182d95753039c742e93ca6c674b1afd609b/.github/workflows/security-gate.yml#L15 services.postgres.image postgres:18.3",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/project-works-collab/umak-research-management/55290182d95753039c742e93ca6c674b1afd609b/.github/workflows/security-gate.yml#L51 step: npm run test:skills",
+     "https://raw.githubusercontent.com/project-works-collab/umak-research-management/55290182d95753039c742e93ca6c674b1afd609b/package.json#L32 test:skills: node --test test/skill-integrity.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:skills",
+   "library": null,
+   "app_test": "test target: `npm run test:skills` in .",
+   "step_env": {},
+   "env": {
+    "ADMIN_DATABASE_URL": "postgresql://postgres@127.0.0.1:5432/crm_ias",
+    "ALLOW_SYNTHETIC_SETUP": "yes",
+    "ALLOW_ISOLATED_DEMO": "yes"
+   },
+   "regex": "security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/project-works-collab/umak-research-management/55290182d95753039c742e93ca6c674b1afd609b/package.json#L32",
+  "",
+  ""
+ ]
+}

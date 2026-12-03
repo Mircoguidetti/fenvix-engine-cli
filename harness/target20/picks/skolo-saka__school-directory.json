@@ -1,0 +1,57 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Verify\\ the\\ release"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify the release",
+   "postgres": "https://raw.githubusercontent.com/skolo-saka/school-directory/f7a1dc7bcb8cbcc238036fae881cd6e7c6aeaee8/.github/workflows/release.yml#L24 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/skolo-saka/school-directory/f7a1dc7bcb8cbcc238036fae881cd6e7c6aeaee8/.github/workflows/release.yml#L55 step: node --test tests/search-api.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/search-api.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/search-api.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "local-test-only",
+    "PGDATABASE": "school_directory_test",
+    "TAG": "${{ github.ref_name }}"
+   },
+   "regex": "Verify\\ the\\ release",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/skolo-saka/school-directory/f7a1dc7bcb8cbcc238036fae881cd6e7c6aeaee8/.github/workflows/release.yml#L55",
+  "",
+  ""
+ ]
+}

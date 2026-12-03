@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OMG-WeCA/abonten/fcb7395ad801ab3d8f46c7742044390970ea6d3d/.github/workflows/ci.yml#L16 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OMG-WeCA/abonten/fcb7395ad801ab3d8f46c7742044390970ea6d3d/.github/workflows/ci.yml#L51 step: pnpm test",
+     "https://raw.githubusercontent.com/OMG-WeCA/abonten/fcb7395ad801ab3d8f46c7742044390970ea6d3d/package.json#L14 test: turbo run test",
+     "https://raw.githubusercontent.com/OMG-WeCA/abonten/fcb7395ad801ab3d8f46c7742044390970ea6d3d/apps/api/package.json#L16 test: pnpm build && node --test dist/auth/invitations-http.spec.js dist/auth/invitations.spec.js dist/auth/account-foundations.service.spec.js dist/auth/email-code.se"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_INTEGRATION_URL": "postgresql://abonten_test:integration_test_only@localhost:5432/abonten_test",
+    "REDIS_INTEGRATION_URL": "redis://localhost:6379"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/OMG-WeCA/abonten/fcb7395ad801ab3d8f46c7742044390970ea6d3d/apps/api/package.json#L16",
+  "",
+  ""
+ ]
+}

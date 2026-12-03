@@ -1,0 +1,18 @@
+{
+ "repo": "Izyane-InovSolutions/mlaz-platform",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Browser end-to-end tests (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: CI ? 2 : 3",
+   "evidence": "https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/playwright.config.ts",
+   "regex": "Browser\\ end\\-to\\-end\\ tests\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

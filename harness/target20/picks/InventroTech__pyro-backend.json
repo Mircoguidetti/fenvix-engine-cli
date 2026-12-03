@@ -1,0 +1,88 @@
+{
+ "workflow_file": "backend-lint.yml",
+ "workflow_path": ".github/workflows/backend-lint.yml",
+ "test_workflow_file": ".github/workflows/backend-lint.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\&\\ SQL\\ Scan"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "TESTING",
+    "preprod",
+    "PROD"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-check-sql",
+   "name": "Lint & SQL Scan",
+   "postgres": "https://raw.githubusercontent.com/InventroTech/pyro-backend/21f1c52949a7fd166be1424272687c7039858bcb/.github/workflows/backend-lint.yml#L18 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InventroTech/pyro-backend/21f1c52949a7fd166be1424272687c7039858bcb/.github/workflows/backend-lint.yml#L110 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_test",
+    "DB_NAME": "postgres",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "LOCAL_DB_NAME": "postgres",
+    "LOCAL_DB_USER": "postgres",
+    "LOCAL_DB_PASSWORD": "postgres",
+    "LOCAL_DB_HOST": "localhost",
+    "LOCAL_DB_PORT": "5432",
+    "DJANGO_SECRET_KEY": "test-secret-key-do-not-use-in-production",
+    "SUPABASE_JWT_SECRET": "test-jwt-secret",
+    "PYRO_SECRET": ""
+   },
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_test",
+    "DB_NAME": "postgres",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "LOCAL_DB_NAME": "postgres",
+    "LOCAL_DB_USER": "postgres",
+    "LOCAL_DB_PASSWORD": "postgres",
+    "LOCAL_DB_HOST": "localhost",
+    "LOCAL_DB_PORT": "5432",
+    "DJANGO_SECRET_KEY": "test-secret-key-do-not-use-in-production",
+    "SUPABASE_JWT_SECRET": "test-jwt-secret",
+    "PYRO_SECRET": ""
+   },
+   "regex": "Lint\\ \\&\\ SQL\\ Scan",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InventroTech/pyro-backend/21f1c52949a7fd166be1424272687c7039858bcb/.github/workflows/backend-lint.yml#L110",
+  "https://raw.githubusercontent.com/InventroTech/pyro-backend/21f1c52949a7fd166be1424272687c7039858bcb/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(py3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (py${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/IA1906AS/miniLMS-G3/48fcdf7eee57f04c0d78cbe1d16e5bf07f814618/.github/workflows/ci.yml#L35 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IA1906AS/miniLMS-G3/48fcdf7eee57f04c0d78cbe1d16e5bf07f814618/.github/workflows/ci.yml#L59 step: python -m pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --cov=app --cov-report=term-missing --cov-fail-under=80` in .",
+   "step_env": {
+    "JWT_SECRET": "ci-secret-ci-secret-ci-secret-ci-secret",
+    "TOKEN_TTL_SECONDS": "900",
+    "AUDIT_LOG_PATH": "audit.log"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/lms_test",
+    "JWT_SECRET": "ci-secret-ci-secret-ci-secret-ci-secret",
+    "TOKEN_TTL_SECONDS": "900",
+    "AUDIT_LOG_PATH": "audit.log"
+   },
+   "regex": "Test\\ \\(py3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IA1906AS/miniLMS-G3/48fcdf7eee57f04c0d78cbe1d16e5bf07f814618/.github/workflows/ci.yml#L59",
+  "https://raw.githubusercontent.com/IA1906AS/miniLMS-G3/48fcdf7eee57f04c0d78cbe1d16e5bf07f814618/pyproject.toml",
+  "config without -n"
+ ]
+}

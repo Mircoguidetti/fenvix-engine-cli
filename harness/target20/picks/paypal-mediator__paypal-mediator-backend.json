@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/.github/workflows/ci.yml#L16 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/.github/workflows/ci.yml#L41 step: pnpm test:db",
+     "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/package.json#L19 test:db: pnpm --filter @resolve-ai/contracts build && vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/resolve_ai_test?schema=public",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/resolve_ai_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/resolve_ai_test?schema=public"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/vitest.db.config.ts#L8",
+  "https://raw.githubusercontent.com/paypal-mediator/paypal-mediator-backend/a0c55aea6387f59a41b9af2230abb1a05c1124dd/vitest.db.config.ts#L8",
+  ""
+ ]
+}

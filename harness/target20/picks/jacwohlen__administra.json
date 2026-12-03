@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "prod"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jacwohlen/administra/6700ac9dfb580f0a98d126e7040840bcae35bfdf/.github/workflows/ci.yml#L172 step: supabase db start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jacwohlen/administra/6700ac9dfb580f0a98d126e7040840bcae35bfdf/.github/workflows/ci.yml#L283 step: pytest tests/test_layer_local_db.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/test_layer_local_db.py",
+   "library": null,
+   "app_test": "test target: `pytest tests/test_layer_local_db.py` in webling-sync",
+   "step_env": {
+    "LAYER_TEST_PSQL": "psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -X -q",
+    "LAYER_TEST_REQUIRED": "1"
+   },
+   "env": {
+    "LAYER_TEST_PSQL": "psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -X -q",
+    "LAYER_TEST_REQUIRED": "1"
+   },
+   "regex": "db\\-validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jacwohlen/administra/6700ac9dfb580f0a98d126e7040840bcae35bfdf/.github/workflows/ci.yml#L283",
+  "https://raw.githubusercontent.com/jacwohlen/administra/6700ac9dfb580f0a98d126e7040840bcae35bfdf/webling-sync/pyproject.toml",
+  "config without -n"
+ ]
+}

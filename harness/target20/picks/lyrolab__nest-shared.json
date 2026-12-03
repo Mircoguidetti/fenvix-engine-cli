@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run tests",
+   "postgres": "https://raw.githubusercontent.com/lyrolab/nest-shared/102b5c8073260872060c304b1de8fb62e4f37cdd/.github/workflows/test.yml#L14 services.postgres.image postgres:16-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lyrolab/nest-shared/102b5c8073260872060c304b1de8fb62e4f37cdd/.github/workflows/test.yml#L46 step: npm test",
+     "https://raw.githubusercontent.com/lyrolab/nest-shared/102b5c8073260872060c304b1de8fb62e4f37cdd/package.json#L112 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://nest_shared:local_owned@127.0.0.1:5432/nest_shared"
+   },
+   "regex": "Run\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/lyrolab/nest-shared/102b5c8073260872060c304b1de8fb62e4f37cdd/package.json#L112",
+  "https://raw.githubusercontent.com/lyrolab/nest-shared/102b5c8073260872060c304b1de8fb62e4f37cdd/package.json",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "sj-tech-sweden/stockwire-rental",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-tests",
+   "name": "e2e-tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/sj-tech-sweden/stockwire-rental/bcb1c12bd78dd68a5b30b265a9742fae4318da8c/.github/workflows/ci.yml",
+   "regex": "e2e\\-tests( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "pr-screenshots",
+   "name": "pr-screenshots",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/sj-tech-sweden/stockwire-rental/bcb1c12bd78dd68a5b30b265a9742fae4318da8c/.github/workflows/ci.yml",
+   "regex": "pr\\-screenshots( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "manidevgeo/mani-development",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright)",
+   "file": ".github/workflows/client-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/.github/workflows/client-ci.yml",
+   "regex": "End\\-to\\-end\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "burn-in",
+   "name": "Burn-in (flaky detection)",
+   "file": ".github/workflows/client-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/.github/workflows/client-ci.yml",
+   "regex": "Burn\\-in\\ \\(flaky\\ detection\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

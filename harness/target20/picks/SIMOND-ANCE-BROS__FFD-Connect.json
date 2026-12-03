@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend Tests",
+   "postgres": "https://raw.githubusercontent.com/SIMOND-ANCE-BROS/FFD-Connect/e29ca23ebf252c8c94e9424d5361ed5f0e5dc609/.github/workflows/ci.yml#L207 services.postgres.image mirror.gcr.io/library/postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SIMOND-ANCE-BROS/FFD-Connect/e29ca23ebf252c8c94e9424d5361ed5f0e5dc609/.github/workflows/ci.yml#L271 step: pnpm test:cov",
+     "https://raw.githubusercontent.com/SIMOND-ANCE-BROS/FFD-Connect/e29ca23ebf252c8c94e9424d5361ed5f0e5dc609/apps/backend/package.json#L21 test:cov: jest --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:cov",
+   "library": null,
+   "app_test": "test target: `pnpm test:cov` in apps/backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/test",
+    "JWT_SECRET": "test-secret-key-for-ci-min-32-chars!!",
+    "NODE_ENV": "test",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "YOUTUBE_DL_SKIP_DOWNLOAD": "true"
+   },
+   "regex": "Backend\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/SIMOND-ANCE-BROS/FFD-Connect/e29ca23ebf252c8c94e9424d5361ed5f0e5dc609/apps/backend/package.json#L21",
+  "https://raw.githubusercontent.com/SIMOND-ANCE-BROS/FFD-Connect/e29ca23ebf252c8c94e9424d5361ed5f0e5dc609/apps/backend/jest.config.js",
+  "config without a serial key"
+ ]
+}

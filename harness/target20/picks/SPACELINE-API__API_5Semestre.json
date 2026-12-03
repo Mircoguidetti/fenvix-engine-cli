@@ -1,0 +1,57 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ quality"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend quality",
+   "postgres": "https://raw.githubusercontent.com/SPACELINE-API/API_5Semestre/7d257ddfb584c2f1c1c048061bbc0689f6448e23/.github/workflows/quality.yml#L98 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SPACELINE-API/API_5Semestre/7d257ddfb584c2f1c1c048061bbc0689f6448e23/.github/workflows/quality.yml#L116 step: pytest --cov --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest --cov --cov-report=xml` in apps/server",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Backend\\ quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SPACELINE-API/API_5Semestre/7d257ddfb584c2f1c1c048061bbc0689f6448e23/.github/workflows/quality.yml#L116",
+  "https://raw.githubusercontent.com/SPACELINE-API/API_5Semestre/7d257ddfb584c2f1c1c048061bbc0689f6448e23/apps/server/pyproject.toml",
+  "config without -n"
+ ]
+}

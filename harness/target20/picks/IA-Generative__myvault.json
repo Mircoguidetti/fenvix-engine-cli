@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IA-Generative/myvault/1cb0856da3559355dad2c83d66e6d15df67a6478/.github/workflows/ci.yml#L31 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IA-Generative/myvault/1cb0856da3559355dad2c83d66e6d15df67a6478/.github/workflows/ci.yml#L63 step: python -m pytest app/tests/ -v --cov=app --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest app/tests/ -v --cov=app --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest app/tests/ -v --cov=app --cov-report=xml` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_DB": "myvault_test",
+    "POSTGRES_USER": "myvault",
+    "POSTGRES_PASSWORD": "testpass",
+    "MYVAULT_MASTER_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "MYVAULT_DEV_MODE": "true"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IA-Generative/myvault/1cb0856da3559355dad2c83d66e6d15df67a6478/.github/workflows/ci.yml#L63",
+  "",
+  ""
+ ]
+}

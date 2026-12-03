@@ -1,0 +1,30 @@
+{
+ "repo": "Mahan-film/roxira-platform",
+ "jobs": [
+  {
+   "job_id": "m1-gate",
+   "name": "M1 gate (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(needs.pick-runner.outputs.docker || '\"ubuntu-latest\"') }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/.github/workflows/ci.yml",
+   "regex": "M1\\ gate\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "smoke-axe-gate",
+   "name": "Smoke + axe gate (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(needs.pick-runner.outputs.docker || '\"ubuntu-latest\"') }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/.github/workflows/ci.yml",
+   "regex": "Smoke\\ \\+\\ axe\\ gate\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

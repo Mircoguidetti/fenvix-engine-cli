@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ Tests\\ \\(pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-unit",
+   "name": "Unit Tests (pytest)",
+   "postgres": "https://raw.githubusercontent.com/Recorda-ages/recorda-backend/a8845a7df68a7efc6fa4e9ef0a3337e0fb04370b/.github/workflows/ci.yml#L51 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Recorda-ages/recorda-backend/a8845a7df68a7efc6fa4e9ef0a3337e0fb04370b/.github/workflows/ci.yml#L87 step: pytest --cov=app --cov-report=term-missing --cov-report=xml:coverage-unit.xml --cov-fail-under=80 -ra tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=app --cov-report=term-missing --cov-report=xml:coverage-unit.xml --cov-fail-under=80 -ra tests/",
+   "library": null,
+   "app_test": "test target: `pytest --cov=app --cov-report=term-missing --cov-report=xml:coverage-unit.xml --cov-fail-under=80 -ra tests/` in .",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "sqlite://",
+    "TEST_DATABASE_URL": "postgresql+psycopg://recorda_test:recorda_ci_only@127.0.0.1:5432/test_recorda_ci",
+    "TEST_DATABASE_ALLOW_DESTRUCTIVE": "1"
+   },
+   "regex": "Unit\\ Tests\\ \\(pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Recorda-ages/recorda-backend/a8845a7df68a7efc6fa4e9ef0a3337e0fb04370b/.github/workflows/ci.yml#L87",
+  "https://raw.githubusercontent.com/Recorda-ages/recorda-backend/a8845a7df68a7efc6fa4e9ef0a3337e0fb04370b/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "service"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "service",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/open-entitlement/OpenEntitlement/9fd7fabc15651070081b014ddba3e3a7de352516/.github/workflows/ci.yml#L23 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/open-entitlement/OpenEntitlement/9fd7fabc15651070081b014ddba3e3a7de352516/.github/workflows/ci.yml#L123 step: npm test",
+     "https://raw.githubusercontent.com/open-entitlement/OpenEntitlement/9fd7fabc15651070081b014ddba3e3a7de352516/console/package.json#L14 test: node --conditions=source --test 'test/**/*.test.ts'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in console",
+   "step_env": {},
+   "env": {
+    "OE_PG_DSN": "postgresql://oe:oe@localhost:5432/oe"
+   },
+   "regex": "service",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [
+  ".github/workflows/ci.yml job python: working-directory sdk-python; no step starts the app backend",
+  ".github/workflows/ci.yml job typescript: working-directory sdk-js; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/open-entitlement/OpenEntitlement/9fd7fabc15651070081b014ddba3e3a7de352516/console/package.json#L14",
+  "",
+  ""
+ ]
+}

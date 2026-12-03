@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Console"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Console",
+   "postgres": "https://raw.githubusercontent.com/halimiresearch/halimi-soc/c915d7e2370c1881a337ff60515a927c9db60871/.github/workflows/ci.yml#L19 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/halimiresearch/halimi-soc/c915d7e2370c1881a337ff60515a927c9db60871/.github/workflows/ci.yml#L169 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in apps/web",
+   "step_env": {},
+   "env": {
+    "HALIMISOC_TEST_DATABASE_URL": "postgres://halimisoc:halimisoc_ci_password@127.0.0.1:5432/halimisoc_test?sslmode=disable"
+   },
+   "regex": "Console",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/halimiresearch/halimi-soc/c915d7e2370c1881a337ff60515a927c9db60871/.github/workflows/ci.yml#L169",
+  "https://raw.githubusercontent.com/halimiresearch/halimi-soc/c915d7e2370c1881a337ff60515a927c9db60871/apps/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

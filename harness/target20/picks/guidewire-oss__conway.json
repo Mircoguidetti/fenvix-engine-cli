@@ -1,0 +1,62 @@
+{
+ "workflow_file": "go-pack.yml",
+ "workflow_path": ".github/workflows/go-pack.yml",
+ "test_workflow_file": ".github/workflows/go-pack.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/guidewire-oss/conway/ebd178c406406e61e6315311f81e79f23621b406/.github/workflows/go-pack.yml#L153 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/guidewire-oss/conway/ebd178c406406e61e6315311f81e79f23621b406/.github/workflows/go-pack.yml#L185 step: node --test tests/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "CONWAY_TEST_DATABASE_URL": "postgres://conway:conway-test@127.0.0.1:5432/conway_test?sslmode=disable",
+    "CONWAY_TEST_BROWSER": "1",
+    "PLAYWRIGHT_MODULE": "${{ runner.temp }}/conway-browser/node_modules/playwright/index.mjs"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/guidewire-oss/conway/ebd178c406406e61e6315311f81e79f23621b406/.github/workflows/go-pack.yml#L185",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "Insight-Services-APAC/tokenscope-public",
+ "jobs": [
+  {
+   "job_id": "smoke",
+   "name": "Smoke (playwright-cli)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Insight-Services-APAC/tokenscope-public/4fbade56ea1ef06a65c8ee9f953fa1bc6147c22c/playwright.config.ts",
+   "regex": "Smoke\\ \\(playwright\\-cli\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

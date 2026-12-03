@@ -1,0 +1,73 @@
+{
+ "workflow_file": "quality.yml",
+ "workflow_path": ".github/workflows/quality.yml",
+ "test_workflow_file": ".github/workflows/quality.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MDL-GR03/ELANORA/cf3b7e66696961c0cb658ab3970753ee2bb1f5eb/.github/workflows/quality.yml#L30 services.postgres.image postgres:18.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MDL-GR03/ELANORA/cf3b7e66696961c0cb658ab3970753ee2bb1f5eb/.github/workflows/quality.yml#L87 step: poetry run pytest --cov=app --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest --cov=app --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `poetry run pytest --cov=app --cov-report=term-missing` in website/backend",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+asyncpg://elanora_test:elanora-test-only@127.0.0.1:5432/elanora_test",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://elanora_test:elanora-test-only@127.0.0.1:5432/elanora_test",
+    "JWT_SECRET_KEY": "test-secret-key-for-ci-only",
+    "JWT_ALGORITHM": "HS256",
+    "SETUP_TOKEN": "elanora-local-setup",
+    "MAIL_FROM": "test@ci.example.org",
+    "MAIL_SERVER": "mailpit",
+    "MAIL_PORT": "1025",
+    "MAIL_USERNAME": "",
+    "MAIL_PASSWORD": "",
+    "MAIL_USE_CREDENTIALS": "False",
+    "ELANORA_BACKUP_PASSPHRASE": "test-backup-passphrase-for-ci-only",
+    "OUTBOX_ENCRYPTION_KEYS": "7VnAtB9VF3NiUyVViy4qiGoQro_kcbRuvh9egbYKmB8=",
+    "FRONTEND_HOST": "http://localhost:8777",
+    "BACKEND_HOST": "http://localhost:8018"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MDL-GR03/ELANORA/cf3b7e66696961c0cb658ab3970753ee2bb1f5eb/.github/workflows/quality.yml#L87",
+  "https://raw.githubusercontent.com/MDL-GR03/ELANORA/cf3b7e66696961c0cb658ab3970753ee2bb1f5eb/website/backend/pytest.ini",
+  "config without -n"
+ ]
+}

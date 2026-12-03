@@ -1,0 +1,66 @@
+{
+ "workflow_file": "quality-gates.yml",
+ "workflow_path": ".github/workflows/quality-gates.yml",
+ "test_workflow_file": ".github/workflows/quality-gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests\\ \\(isolated\\ DB\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "isolated-tests",
+   "name": "Backend tests (isolated DB)",
+   "postgres": "https://raw.githubusercontent.com/rassco-stockpro-ci/rasscostoc/1d34f701e622a9b256bc4bb738d70a921d3df7e5/.github/workflows/quality-gates.yml#L161 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rassco-stockpro-ci/rasscostoc/1d34f701e622a9b256bc4bb738d70a921d3df7e5/.github/workflows/quality-gates.yml#L259 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in .",
+   "step_env": {
+    "SESSION_SECRET": "ci-isolated-tests-dummy-session-secret-not-for-production",
+    "JWT_SECRET": "ci-isolated-tests-dummy-jwt-secret-not-for-production",
+    "BOOTSTRAP_ADMIN_PASSWORD": "ci-isolated-bootstrap-admin-password-not-for-production"
+   },
+   "env": {
+    "SESSION_SECRET": "ci-isolated-tests-dummy-session-secret-not-for-production",
+    "JWT_SECRET": "ci-isolated-tests-dummy-jwt-secret-not-for-production",
+    "BOOTSTRAP_ADMIN_PASSWORD": "ci-isolated-bootstrap-admin-password-not-for-production"
+   },
+   "regex": "Backend\\ tests\\ \\(isolated\\ DB\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/rassco-stockpro-ci/rasscostoc/1d34f701e622a9b256bc4bb738d70a921d3df7e5/vitest.config.ts#L33",
+  "https://raw.githubusercontent.com/rassco-stockpro-ci/rasscostoc/1d34f701e622a9b256bc4bb738d70a921d3df7e5/vitest.config.ts#L33",
+  ""
+ ]
+}

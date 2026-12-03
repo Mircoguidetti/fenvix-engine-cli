@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FSS-Ltd/goldleaf/36ac539d6afe06589bd8b4be56b6e5e86336b888/.github/workflows/ci.yml#L44 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FSS-Ltd/goldleaf/36ac539d6afe06589bd8b4be56b6e5e86336b888/.github/workflows/ci.yml#L152 step: pnpm exec tsx --test tests/alerts/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec tsx --test tests/alerts/*.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec tsx --test tests/alerts/*.test.ts` in .",
+   "step_env": {
+    "PGPASSWORD": "local-test-only",
+    "PGUSER": "postgres",
+    "ALERT_TEST_DATABASE_URL": "postgres://postgres:local-test-only@127.0.0.1:55439/goldleaf_alert_test"
+   },
+   "env": {
+    "PGPASSWORD": "local-test-only",
+    "PGUSER": "postgres",
+    "ALERT_TEST_DATABASE_URL": "postgres://postgres:local-test-only@127.0.0.1:55439/goldleaf_alert_test"
+   },
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FSS-Ltd/goldleaf/36ac539d6afe06589bd8b4be56b6e5e86336b888/.github/workflows/ci.yml#L152",
+  "",
+  ""
+ ]
+}

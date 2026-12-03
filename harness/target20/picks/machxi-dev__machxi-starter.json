@@ -1,0 +1,60 @@
+{
+ "workflow_file": "gate.yml",
+ "workflow_path": ".github/workflows/gate.yml",
+ "test_workflow_file": ".github/workflows/gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint,\\ check\\-types,\\ test,\\ size,\\ format:check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gate",
+   "name": "lint, check-types, test, size, format:check",
+   "postgres": "https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/.github/workflows/gate.yml#L90 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/.github/workflows/gate.yml#L16 step: pnpm test",
+     "https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/package.json#L13 test: node scripts/with-lock.mjs tiers -- turbo run test --concurrency=1",
+     "https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/apps/admin/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "machxi"
+   },
+   "regex": "lint,\\ check\\-types,\\ test,\\ size,\\ format:check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/apps/admin/package.json#L13",
+  "https://raw.githubusercontent.com/machxi-dev/machxi-starter/93dead450e37831e6bd1c996464f80b9db406302/apps/admin/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint\\ \\+\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint + tests)",
+   "postgres": "https://raw.githubusercontent.com/ITA-Dnipro/PL4851/3f20c2826dff13a70feedf4483788617e47c50d6/.github/workflows/ci.yml#L24 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ITA-Dnipro/PL4851/3f20c2826dff13a70feedf4483788617e47c50d6/.github/workflows/ci.yml#L91 step: pytest --cov --cov-report=xml --cov-report=html --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov --cov-report=xml --cov-report=html --cov-report=term",
+   "library": null,
+   "app_test": "test target: `pytest --cov --cov-report=xml --cov-report=html --cov-report=term` in backend",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-only-not-secret",
+    "DEBUG": "False",
+    "DB_NAME": "pl4851",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_HOST": "localhost",
+    "MONGO_URI": "mongodb://localhost:27017",
+    "MONGO_DB_NAME": "pl4851_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "DB_PORT": "5432",
+    "EMAIL_BACKEND": "django.core.mail.backends.locmem.EmailBackend",
+    "FRONTEND_URL": "http://localhost:5173"
+   },
+   "regex": "Backend\\ \\(lint\\ \\+\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ITA-Dnipro/PL4851/3f20c2826dff13a70feedf4483788617e47c50d6/.github/workflows/ci.yml#L91",
+  "https://raw.githubusercontent.com/ITA-Dnipro/PL4851/3f20c2826dff13a70feedf4483788617e47c50d6/backend/pytest.ini",
+  "config without -n"
+ ]
+}

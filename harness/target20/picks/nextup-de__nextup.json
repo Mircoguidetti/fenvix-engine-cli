@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "load\\ \u00b7\\ 200\\ Musterwerk\\ accounts\\ against\\ the\\ built\\ app"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "load",
+   "name": "load \u00b7 200 Musterwerk accounts against the built app",
+   "postgres": "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/.github/workflows/ci.yml#L300 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/.github/workflows/ci.yml#L396 step: npx vitest run --config vitest.load.config.ts tests/load/musterwerk-load.test.ts -t 'TST acceptance'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.load.config.ts tests/load/musterwerk-load.test.ts -t 'TST acceptance'",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.load.config.ts tests/load/musterwerk-load.test.ts -t 'TST acceptance'` in apps/app",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://nextup:nextup@127.0.0.1:5432/nextup_load_test",
+    "TST_ACCOUNTS": "200",
+    "CI": "1"
+   },
+   "regex": "load\\ \u00b7\\ 200\\ Musterwerk\\ accounts\\ against\\ the\\ built\\ app",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/apps/app/vitest.load.config.ts#L20",
+  "https://raw.githubusercontent.com/nextup-de/nextup/fd775867bc476e70f69b10c7391ebd066048164b/apps/app/vitest.load.config.ts#L20",
+  ""
+ ]
+}

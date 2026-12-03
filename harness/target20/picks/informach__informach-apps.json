@@ -1,0 +1,114 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/.github/workflows/ci.yml#L53 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/.github/workflows/ci.yml#L125 step: pnpm test",
+     "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/package.json#L17 test: turbo test --concurrency=1 && pnpm edi:test:tooling",
+     "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/package.json#L73 edi:test:tooling: vitest run --config scripts/edi/vitest.config.mts"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://ci:ci@localhost:5433/ci",
+    "BETTER_AUTH_SECRET": "ci-build-placeholder-not-a-real-secret-xxxx",
+    "BETTER_AUTH_URL": "https://ci.example.com",
+    "SENDGRID_API_KEY": "SG.ci.build-placeholder",
+    "SENDGRID_FROM": "ci@example.com",
+    "EMAIL_SANDBOX_MODE": "live",
+    "CRON_SECRET": "ci-build-placeholder-not-a-real-secret-xxxx",
+    "NEXT_PUBLIC_APP_URL": "https://conta.informach.com.br",
+    "STRIPE_SECRET_KEY": "sk_live_ci_build_placeholder",
+    "STRIPE_WEBHOOK_SECRET": "whsec_ci_build_placeholder",
+    "STRIPE_MODE": "prod",
+    "OPENROUTER_API_KEY": "sk-or-ci-build-placeholder",
+    "REDIS_URL": "redis://localhost:6379",
+    "EVAL_PREFLIGHT": "1",
+    "SENDGRID_WEBHOOK_PUBLIC_KEY": "ci-build-placeholder",
+    "STRIPE_PORTAL_CONFIGURATION_ID": "bpc_ci_build_placeholder",
+    "MISSAO_INDIVIDUAL_MONTHLY_PRICE": "price_ci_individual_monthly",
+    "MISSAO_INDIVIDUAL_ANNUAL_PRICE": "price_ci_individual_annual",
+    "MISSAO_FAMILY_MONTHLY_PRICE": "price_ci_family_monthly",
+    "MISSAO_FAMILY_ANNUAL_PRICE": "price_ci_family_annual",
+    "BORA_INDIVIDUAL_MONTHLY_PRICE": "price_ci_bora_individual_monthly",
+    "BORA_INDIVIDUAL_ANNUAL_PRICE": "price_ci_bora_individual_annual",
+    "BORA_FAMILY_MONTHLY_PRICE": "price_ci_bora_family_monthly",
+    "BORA_FAMILY_ANNUAL_PRICE": "price_ci_bora_family_annual",
+    "VAPID_PUBLIC_KEY": "ci-build-placeholder-vapid-public",
+    "VAPID_PRIVATE_KEY": "ci-build-placeholder-vapid-private",
+    "SENTRY_DSN": "https://public@ci.example.com/1",
+    "NEXT_PUBLIC_SENTRY_DSN": "https://public@ci.example.com/1",
+    "SENTRY_ORG": "${{ secrets.SENTRY_ORG }}",
+    "SENTRY_PROJECT": "${{ secrets.SENTRY_PROJECT }}",
+    "SENTRY_AUTH_TOKEN": "${{ secrets.SENTRY_AUTH_TOKEN }}",
+    "COMPASSO_TRIAL_HASH_SECRET": "ci-build-placeholder-not-a-real-secret-yyyy",
+    "COMPASSO_BILLING_ENABLED": "true",
+    "COMPASSO_MONTHLY_PRICE": "price_ci_compasso_monthly",
+    "COMPASSO_ANNUAL_PRICE": "price_ci_compasso_annual",
+    "COMPASSO_CREDITS_100_PRICE": "price_ci_compasso_credits_100",
+    "COMPASSO_CREDITS_300_PRICE": "price_ci_compasso_credits_300",
+    "COMPASSO_CREDITS_1000_PRICE": "price_ci_compasso_credits_1000"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "compasso.yml",
+   ".github/workflows/compasso.yml"
+  ],
+  [
+   "edi-release.yml",
+   ".github/workflows/edi-integration.yml"
+  ],
+  [
+   "recreio.yml",
+   ".github/workflows/recreio.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/package.json#L73",
+  "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/scripts/edi/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate\\-canonical\\-balances"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate-canonical-balances",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/neptliumtech/neptlium/393ef06a06ff7335cf6ef369a0e196828de9f909/.github/workflows/ci.yml#L66 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neptliumtech/neptlium/393ef06a06ff7335cf6ef369a0e196828de9f909/.github/workflows/ci.yml#L78 step: node --test supabase/test/canonical-balances.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test supabase/test/canonical-balances.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test supabase/test/canonical-balances.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "validate\\-canonical\\-balances",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/neptliumtech/neptlium/393ef06a06ff7335cf6ef369a0e196828de9f909/.github/workflows/ci.yml#L78",
+  "",
+  ""
+ ]
+}

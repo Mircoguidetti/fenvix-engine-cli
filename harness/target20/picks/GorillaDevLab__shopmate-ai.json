@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\u8d28\u91cf\u95e8\u7981"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "\u8d28\u91cf\u95e8\u7981",
+   "postgres": "https://raw.githubusercontent.com/GorillaDevLab/shopmate-ai/b5dad8098598cabb3ebe51f9854404a2893b576b/.github/workflows/ci.yml#L77 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GorillaDevLab/shopmate-ai/b5dad8098598cabb3ebe51f9854404a2893b576b/.github/workflows/ci.yml#L63 step: pnpm test",
+     "https://raw.githubusercontent.com/GorillaDevLab/shopmate-ai/b5dad8098598cabb3ebe51f9854404a2893b576b/package.json#L16 test: node --test tests/client-compatibility.test.mjs tests/workspace-structure.test.mjs tests/smoke-test.test.mjs tests/ci-workflow.test.mjs tests/secret-scan.test.m"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "\u8d28\u91cf\u95e8\u7981",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/GorillaDevLab/shopmate-ai/b5dad8098598cabb3ebe51f9854404a2893b576b/package.json#L16",
+  "",
+  ""
+ ]
+}

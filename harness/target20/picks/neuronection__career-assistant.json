@@ -1,0 +1,105 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(ruff\\ \\+\\ pytest\\)\\ \u2014\\ shard\\ .+?/2",
+  "Backend\\ checks\\ \\(static\\ \\+\\ contract\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (ruff + pytest) \u2014 shard ${{ matrix.shard }}/2",
+   "postgres": "https://raw.githubusercontent.com/neuronection/career-assistant/4996b5a8f76bc1854564909b1a9b97d48b1a9059/.github/workflows/ci.yml#L24 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neuronection/career-assistant/4996b5a8f76bc1854564909b1a9b97d48b1a9059/.github/workflows/ci.yml step: uv run pytest tests --collect-only -q -o addopts=\"\"    | grep '::' | cut -d: -f1 | sort -u > /tmp/files.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests --collect-only -q -o addopts=\"\"    | grep '::' | cut -d: -f1 | sort -u > /tmp/files.txt",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests --collect-only -q -o addopts=\"\"    | grep '::' | cut -d: -f1 | sort -u > /tmp/files.txt` in backend",
+   "step_env": {},
+   "env": {
+    "CAREER_APP_ENV": "test",
+    "CAREER_DATABASE_URL": "postgresql+asyncpg://neuronection_career_owner:career_dev_pw@127.0.0.1:5433/neuronection_career_test",
+    "CAREER_SESSION_KEY": "test-session-key-0123456789abcdefghijklmnopqrstuv",
+    "CAREER_REFRESH_KEY": "test-refresh-key-0123456789abcdefghijklmnopqrstuv",
+    "CAREER_DATA_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY",
+    "CAREER_MOCK_AI": "1",
+    "CAREER_RATELIMIT_AI": "0",
+    "CAREER_RATELIMIT_ENABLED": "false",
+    "CAREER_SCHEDULER_ENABLED": "false"
+   },
+   "regex": "Backend\\ \\(ruff\\ \\+\\ pytest\\)\\ \u2014\\ shard\\ .+?/2",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "backend-checks",
+   "name": "Backend checks (static + contract)",
+   "postgres": "https://raw.githubusercontent.com/neuronection/career-assistant/4996b5a8f76bc1854564909b1a9b97d48b1a9059/.github/workflows/ci.yml#L24 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/neuronection/career-assistant/4996b5a8f76bc1854564909b1a9b97d48b1a9059/.github/workflows/ci.yml#L290 step: uv run --extra otel pytest tests/test_tracing.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --extra otel pytest tests/test_tracing.py",
+   "library": null,
+   "app_test": "test target: `uv run --extra otel pytest tests/test_tracing.py` in backend",
+   "step_env": {},
+   "env": {
+    "CAREER_APP_ENV": "test",
+    "CAREER_DATABASE_URL": "postgresql+asyncpg://neuronection_career_owner:career_dev_pw@127.0.0.1:5433/neuronection_career_test",
+    "CAREER_SESSION_KEY": "test-session-key-0123456789abcdefghijklmnopqrstuv",
+    "CAREER_REFRESH_KEY": "test-refresh-key-0123456789abcdefghijklmnopqrstuv",
+    "CAREER_DATA_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY",
+    "CAREER_MOCK_AI": "1",
+    "CAREER_RATELIMIT_AI": "0",
+    "CAREER_RATELIMIT_ENABLED": "false",
+    "CAREER_SCHEDULER_ENABLED": "false"
+   },
+   "regex": "Backend\\ checks\\ \\(static\\ \\+\\ contract\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/neuronection/career-assistant/4996b5a8f76bc1854564909b1a9b97d48b1a9059/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

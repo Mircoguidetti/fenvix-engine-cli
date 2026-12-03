@@ -1,0 +1,30 @@
+{
+ "repo": "LAKBAST/create-my-saas",
+ "jobs": [
+  {
+   "job_id": "generated-project-e2e",
+   "name": "Generated ${{ matrix.backend }} + ${{ matrix.frontend }}${{ matrix.features && format(' + {0}', matrix.features) || '' }} HTTP contract E2E",
+   "file": ".github/workflows/verify.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/.github/workflows/verify.yml",
+   "regex": "Generated\\ .*?\\ \\+\\ .*?.*?\\ HTTP\\ contract\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "generated-project-browser-e2e",
+   "name": "Generated ${{ matrix.backend }} + ${{ matrix.frontend }}${{ matrix.features && format(' + {0}', matrix.features) || '' }} Playwright E2E",
+   "file": ".github/workflows/verify.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.mjs workers: 1",
+   "evidence": "https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/playwright.config.mjs",
+   "regex": "Generated\\ .*?\\ \\+\\ .*?.*?\\ Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

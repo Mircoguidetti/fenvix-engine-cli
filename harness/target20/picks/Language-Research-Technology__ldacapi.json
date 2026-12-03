@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Language-Research-Technology/ldacapi/ed2c6b74dd523bf0e87c81664696679e93df2eba/.github/workflows/ci.yml#L45 compose step: docker compose up (postgres image in deploy/compose.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Language-Research-Technology/ldacapi/ed2c6b74dd523bf0e87c81664696679e93df2eba/.github/workflows/ci.yml#L63 step: pnpm test",
+     "https://raw.githubusercontent.com/Language-Research-Technology/ldacapi/ed2c6b74dd523bf0e87c81664696679e93df2eba/package.json#L27 test: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Language-Research-Technology/ldacapi/ed2c6b74dd523bf0e87c81664696679e93df2eba/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/Language-Research-Technology/ldacapi/ed2c6b74dd523bf0e87c81664696679e93df2eba/vitest.config.ts#L8",
+  ""
+ ]
+}

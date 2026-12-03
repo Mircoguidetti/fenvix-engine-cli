@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Still-Low-Priority/modis-viirs-harmonized/b62e9cba926c9d9b03a0bc1fb516af1738a0fcf7/.github/workflows/ci-cd.yml#L48 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Still-Low-Priority/modis-viirs-harmonized/b62e9cba926c9d9b03a0bc1fb516af1738a0fcf7/.github/workflows/ci-cd.yml#L72 step: pip install pytest pytest-asyncio"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/firms"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Still-Low-Priority/modis-viirs-harmonized/b62e9cba926c9d9b03a0bc1fb516af1738a0fcf7/.github/workflows/ci-cd.yml#L72",
+  "https://raw.githubusercontent.com/Still-Low-Priority/modis-viirs-harmonized/b62e9cba926c9d9b03a0bc1fb516af1738a0fcf7/backend/pytest.ini",
+  "config without -n"
+ ]
+}

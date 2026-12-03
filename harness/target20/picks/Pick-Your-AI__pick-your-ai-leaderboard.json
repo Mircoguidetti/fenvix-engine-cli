@@ -1,0 +1,68 @@
+{
+ "workflow_file": "runtime-ci.yml",
+ "workflow_path": ".github/workflows/runtime-ci.yml",
+ "test_workflow_file": ".github/workflows/runtime-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pick-Your-AI/pick-your-ai-leaderboard/caab2914e6471c43d2955f940dc42ba37b00f870/.github/workflows/runtime-ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pick-Your-AI/pick-your-ai-leaderboard/caab2914e6471c43d2955f940dc42ba37b00f870/.github/workflows/runtime-ci.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/Pick-Your-AI/pick-your-ai-leaderboard/caab2914e6471c43d2955f940dc42ba37b00f870/package.json#L24 test: node --test \"packages/{contracts,github,metrics,ingestion}/test/**/*.test.{js,mjs,ts}\" \"apps/*/test/**/*.test.{js,mjs,ts}\" \"infra/{db,recovery,observability,ret"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "PIPELINE_SCOPE_STORAGE_TEST_DATABASE_URL": "postgres://leaderboard:leaderboard@127.0.0.1:5432/leaderboard_test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://leaderboard:leaderboard@127.0.0.1:5432/leaderboard_test",
+    "PIPELINE_SCOPE_STORAGE_TEST_DATABASE_URL": "postgres://leaderboard:leaderboard@127.0.0.1:5432/leaderboard_test",
+    "PIPELINE_RETIREMENT_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "validate-ingestion.yml",
+   ".github/workflows/validate-ingestion.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Pick-Your-AI/pick-your-ai-leaderboard/caab2914e6471c43d2955f940dc42ba37b00f870/package.json#L24",
+  "",
+  ""
+ ]
+}

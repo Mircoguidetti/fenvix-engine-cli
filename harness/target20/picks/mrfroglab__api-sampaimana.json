@@ -1,0 +1,60 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ \\&\\ Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit & Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/mrfroglab/api-sampaimana/3ed8e0c1c196d0e0312e66553ff6d444107f0403/.github/workflows/deploy.yml#L23 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mrfroglab/api-sampaimana/3ed8e0c1c196d0e0312e66553ff6d444107f0403/.github/workflows/deploy.yml#L46 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/mrfroglab/api-sampaimana/3ed8e0c1c196d0e0312e66553ff6d444107f0403/package.json#L24 test:coverage: vitest run --project unit --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://sm:sm@localhost:5432/sampaimana_test?schema=public",
+    "DATABASE_URL": "postgresql://sm:sm@localhost:5432/sampaimana_test?schema=public"
+   },
+   "regex": "Unit\\ \\&\\ Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mrfroglab/api-sampaimana/3ed8e0c1c196d0e0312e66553ff6d444107f0403/vitest.config.mjs#L19",
+  "https://raw.githubusercontent.com/mrfroglab/api-sampaimana/3ed8e0c1c196d0e0312e66553ff6d444107f0403/vitest.config.mjs#L19",
+  ""
+ ]
+}

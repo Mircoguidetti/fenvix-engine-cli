@@ -1,0 +1,56 @@
+{
+ "workflow_file": "phase-one.yml",
+ "workflow_path": ".github/workflows/phase-one.yml",
+ "test_workflow_file": ".github/workflows/phase-one.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kenule-Africa/Daypay/0d0673192ac114cbc2998ea774f97b13cf214e51/.github/workflows/phase-one.yml#L31 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kenule-Africa/Daypay/0d0673192ac114cbc2998ea774f97b13cf214e51/.github/workflows/phase-one.yml#L28 step: node --test scripts/engineering-tracking.test.mjs scripts/local-environment.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/engineering-tracking.test.mjs scripts/local-environment.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/engineering-tracking.test.mjs scripts/local-environment.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Kenule-Africa/Daypay/0d0673192ac114cbc2998ea774f97b13cf214e51/.github/workflows/phase-one.yml#L28",
+  "",
+  ""
+ ]
+}

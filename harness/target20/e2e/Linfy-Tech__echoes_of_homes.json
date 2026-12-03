@@ -1,0 +1,31 @@
+{
+ "repo": "Linfy-Tech/echoes_of_homes",
+ "jobs": [
+  {
+   "job_id": "visual-screenshots",
+   "name": "Visual screenshot set (before and after)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/.github/workflows/ci.yml",
+   "regex": "Visual\\ screenshot\\ set\\ \\(before\\ and\\ after\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "visual-screenshots",
+   "name": "Visual screenshot set (before and after)",
+   "file": ".github/workflows/visual-screenshots.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/.github/workflows/visual-screenshots.yml",
+   "regex": "Visual\\ screenshot\\ set\\ \\(before\\ and\\ after\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

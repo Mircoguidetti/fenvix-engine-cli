@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gradatim-ugm/GradaTim/acc3922114c9a8c2fdc238987cb6f2a8c4c3d301/.github/workflows/backend.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gradatim-ugm/GradaTim/acc3922114c9a8c2fdc238987cb6f2a8c4c3d301/.github/workflows/backend.yml#L53 step: python -m pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "JWT_SECRET_KEY": "ci-dummy-secret-bukan-untuk-produksi",
+    "DATABASE_URL": "postgresql+psycopg://gradatim:gradatim@localhost:5432/gradatim"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/gradatim-ugm/GradaTim/acc3922114c9a8c2fdc238987cb6f2a8c4c3d301/.github/workflows/backend.yml#L53",
+  "https://raw.githubusercontent.com/gradatim-ugm/GradaTim/acc3922114c9a8c2fdc238987cb6f2a8c4c3d301/backend/pytest.ini",
+  "config without -n"
+ ]
+}

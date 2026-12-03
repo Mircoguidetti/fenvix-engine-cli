@@ -1,0 +1,18 @@
+{
+ "repo": "fireflyframework/firefly-weave",
+ "jobs": [
+  {
+   "job_id": "xplat",
+   "name": "cross-platform (${{ matrix.os }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ matrix.os }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/fireflyframework/firefly-weave/3272c63252856e1ac12ac4661916f9e0e73dcf84/.github/workflows/ci.yml",
+   "regex": "cross\\-platform\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

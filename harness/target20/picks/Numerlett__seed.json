@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/Numerlett/seed/1f510d02b775f321a5f42088fc2de3a0c0d67e99/.github/workflows/ci.yml#L21 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Numerlett/seed/1f510d02b775f321a5f42088fc2de3a0c0d67e99/.github/workflows/ci.yml#L74 step: pnpm test",
+     "https://raw.githubusercontent.com/Numerlett/seed/1f510d02b775f321a5f42088fc2de3a0c0d67e99/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://seed:seed@localhost:5432/seed_test",
+    "NEXT_PUBLIC_SERVER_BASE_URL": "http://localhost:8080"
+   },
+   "regex": "Lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Numerlett/seed/1f510d02b775f321a5f42088fc2de3a0c0d67e99/package.json#L13",
+  "https://raw.githubusercontent.com/Numerlett/seed/1f510d02b775f321a5f42088fc2de3a0c0d67e99/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

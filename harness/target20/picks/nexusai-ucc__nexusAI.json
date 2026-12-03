@@ -1,0 +1,79 @@
+{
+ "workflow_file": "backend-ci.yml",
+ "workflow_path": ".github/workflows/backend-ci.yml",
+ "test_workflow_file": ".github/workflows/backend-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PyTest\\ \\(Postgres\\ \\+\\ Redis\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "PyTest (Postgres + Redis)",
+   "postgres": "https://raw.githubusercontent.com/nexusai-ucc/nexusAI/27ee56f40ffd051e15c71eac03aaab9f74677f83/.github/workflows/backend-ci.yml#L133 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nexusai-ucc/nexusAI/27ee56f40ffd051e15c71eac03aaab9f74677f83/.github/workflows/backend-ci.yml#L202 step: pip install pytest pytest-asyncio pytest-cov"
+    ]
+   },
+   "key_env": [
+    "LLM_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio pytest-cov",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio pytest-cov` in NexusAI/services/api",
+   "step_env": {},
+   "env": {
+    "ENV": "test",
+    "DATABASE_URL": "postgresql://ci_test_user:ci_test_only_not_a_secret@localhost:5432/ci_test_db",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "LLM_API_KEY": "dummy-ci-value",
+    "LLM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "LLM_MODEL": "gemini-2.0-flash",
+    "EMBEDDING_API_KEY": "dummy-ci-value",
+    "EMBEDDING_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "EMBEDDING_MODEL": "models/text-embedding-004",
+    "EMBEDDING_DIMENSIONS": "768",
+    "NEXUSAI_SHARED_SECRET": "dummy_ci_value_32_chars_long_xx_x",
+    "NEXUSAI_API_KEY": "dummy_ci_value_32_chars_long_xx_x",
+    "HMAC_REPLAY_WINDOW_SEC": "300",
+    "RATE_LIMIT_PER_USER_DAILY": "50",
+    "PGPASSWORD": "ci_test_only_not_a_secret"
+   },
+   "regex": "PyTest\\ \\(Postgres\\ \\+\\ Redis\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "quality-gate.yml",
+   ".github/workflows/quality-gate.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nexusai-ucc/nexusAI/27ee56f40ffd051e15c71eac03aaab9f74677f83/.github/workflows/backend-ci.yml#L202",
+  "https://raw.githubusercontent.com/nexusai-ucc/nexusAI/27ee56f40ffd051e15c71eac03aaab9f74677f83/NexusAI/services/api/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "Tests / Backend\\ \\(ruff,\\ pytest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (ruff, pytest)",
+   "postgres": "https://raw.githubusercontent.com/MINT-Labs-Regensburg/Messdaten-Karte/7a965f33507fb7885b283fc7cc674269dc362826/.github/workflows/ci.yml#L28 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MINT-Labs-Regensburg/Messdaten-Karte/7a965f33507fb7885b283fc7cc674269dc362826/.github/workflows/ci.yml#L64 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres@localhost:5432/messdaten_test",
+    "TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Tests / Backend\\ \\(ruff,\\ pytest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MINT-Labs-Regensburg/Messdaten-Karte/7a965f33507fb7885b283fc7cc674269dc362826/.github/workflows/ci.yml#L64",
+  "https://raw.githubusercontent.com/MINT-Labs-Regensburg/Messdaten-Karte/7a965f33507fb7885b283fc7cc674269dc362826/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

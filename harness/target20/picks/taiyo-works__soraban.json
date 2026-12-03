@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\ \\(PostGIS\\ service\\ container\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "db (PostGIS service container)",
+   "postgres": "https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/.github/workflows/ci.yml#L129 services.postgres.image postgis/postgis:18-3.6",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/.github/workflows/ci.yml#L254 step: pnpm test:db",
+     "https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/package.json#L18 test:db: vitest run --config vitest.db.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db",
+   "library": null,
+   "app_test": "test target: `pnpm test:db` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "REQUIRE_DB_TESTS": "1",
+    "EXPECT_PG_MAJOR": "18",
+    "DATABASE_URL_UNPOOLED": "postgresql://postgres:postgres@localhost:5432/soraban_ci",
+    "E2E_OPS_DATABASE_URL": "postgresql://soraban_app:soraban_app_ci_only@localhost:5432/soraban_ci",
+    "CI": "1"
+   },
+   "regex": "db\\ \\(PostGIS\\ service\\ container\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/vitest.db.config.ts#L26",
+  "https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/vitest.db.config.ts#L26",
+  ""
+ ]
+}

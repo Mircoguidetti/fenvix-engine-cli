@@ -1,0 +1,80 @@
+{
+ "workflow_file": "pr-checks.yml",
+ "workflow_path": ".github/workflows/pr-checks.yml",
+ "test_workflow_file": ".github/workflows/pr-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(Vitest\\ \\+\\ Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests (Vitest + Postgres)",
+   "postgres": "https://raw.githubusercontent.com/SubtractManufacturing/Subtract-Admin-Dashboard/0efa05a13a7fa2357766b069d9a70b463cc67dec/.github/workflows/pr-checks.yml#L42 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SubtractManufacturing/Subtract-Admin-Dashboard/0efa05a13a7fa2357766b069d9a70b463cc67dec/.github/workflows/pr-checks.yml#L193 step: npm run test:ci",
+     "https://raw.githubusercontent.com/SubtractManufacturing/Subtract-Admin-Dashboard/0efa05a13a7fa2357766b069d9a70b463cc67dec/package.json#L24 test:ci: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:ci",
+   "library": null,
+   "app_test": "test target: `npm run test:ci` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/test_db",
+    "S3_ENDPOINT": "http://localhost:9090",
+    "S3_REGION": "us-east-1",
+    "S3_ACCESS_KEY_ID": "test",
+    "S3_SECRET_ACCESS_KEY": "test",
+    "S3_BUCKET": "rfq-contract",
+    "INTAKE_S3_ENDPOINT": "http://localhost:9090",
+    "INTAKE_S3_REGION": "us-east-1",
+    "INTAKE_S3_ACCESS_KEY_ID": "test",
+    "INTAKE_S3_SECRET_ACCESS_KEY": "test",
+    "INTAKE_S3_BUCKET": "rfq-intake-contract",
+    "RFQ_S3_LIST_PAGE_SIZE": "2"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/test_db",
+    "S3_ENDPOINT": "http://localhost:9090",
+    "S3_REGION": "us-east-1",
+    "S3_ACCESS_KEY_ID": "test",
+    "S3_SECRET_ACCESS_KEY": "test",
+    "S3_BUCKET": "rfq-contract",
+    "INTAKE_S3_ENDPOINT": "http://localhost:9090",
+    "INTAKE_S3_REGION": "us-east-1",
+    "INTAKE_S3_ACCESS_KEY_ID": "test",
+    "INTAKE_S3_SECRET_ACCESS_KEY": "test",
+    "INTAKE_S3_BUCKET": "rfq-intake-contract",
+    "RFQ_S3_LIST_PAGE_SIZE": "2"
+   },
+   "regex": "Tests\\ \\(Vitest\\ \\+\\ Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SubtractManufacturing/Subtract-Admin-Dashboard/0efa05a13a7fa2357766b069d9a70b463cc67dec/package.json#L24",
+  "https://raw.githubusercontent.com/SubtractManufacturing/Subtract-Admin-Dashboard/0efa05a13a7fa2357766b069d9a70b463cc67dec/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

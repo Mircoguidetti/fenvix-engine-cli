@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci-cd-app.yml",
+ "workflow_path": ".github/workflows/ci-cd-app.yml",
+ "test_workflow_file": ".github/workflows/ci-cd-app.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI\\ \\-\\ Linting,\\ Secret\\ Scan\\ \\(CT\\-02\\)\\ \\&\\ Pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci-quality-gate",
+   "name": "CI - Linting, Secret Scan (CT-02) & Pytest",
+   "postgres": "https://raw.githubusercontent.com/RutaViva/RUTA_VIVA/cfd127ea25f3fe0cf9c7bfb03ada755b396d9cf5/.github/workflows/ci-cd-app.yml#L30 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RutaViva/RUTA_VIVA/cfd127ea25f3fe0cf9c7bfb03ada755b396d9cf5/.github/workflows/ci-cd-app.yml#L102 step: uv run pytest services/ -v --junitxml=junit-app.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest services/ -v --junitxml=junit-app.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest services/ -v --junitxml=junit-app.xml` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql+psycopg://admin:admin1234@localhost:5438/rutaviva_db",
+    "RABBITMQ_URL": "amqp://admin:admin1234@localhost:5672/",
+    "AUDITOR_API_KEY": "auditor-secret-token"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://admin:admin1234@localhost:5438/rutaviva_db",
+    "RABBITMQ_URL": "amqp://admin:admin1234@localhost:5672/",
+    "AUDITOR_API_KEY": "auditor-secret-token"
+   },
+   "regex": "CI\\ \\-\\ Linting,\\ Secret\\ Scan\\ \\(CT\\-02\\)\\ \\&\\ Pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/RutaViva/RUTA_VIVA/cfd127ea25f3fe0cf9c7bfb03ada755b396d9cf5/.github/workflows/ci-cd-app.yml#L102",
+  "https://raw.githubusercontent.com/RutaViva/RUTA_VIVA/cfd127ea25f3fe0cf9c7bfb03ada755b396d9cf5/pyproject.toml",
+  "config without -n"
+ ]
+}

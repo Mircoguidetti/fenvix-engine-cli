@@ -1,0 +1,18 @@
+{
+ "repo": "ssupportme/support-me",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Frontend E2E (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/ssupportme/support-me/ee81a6f425a56fe7d59352855a8b8f6d90614d76/frontend/playwright.config.ts",
+   "regex": "Frontend\\ E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

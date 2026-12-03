@@ -1,0 +1,75 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Locoomo-Logistics-Ltd/locoomo-api/9698e5d5a0aa7389c210324ef605a3d52dd32f6a/.github/workflows/ci.yml#L14 services.postgres.image postgis/postgis:18-3.6-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Locoomo-Logistics-Ltd/locoomo-api/9698e5d5a0aa7389c210324ef605a3d52dd32f6a/.github/workflows/ci.yml#L75 step: npm test",
+     "https://raw.githubusercontent.com/Locoomo-Logistics-Ltd/locoomo-api/9698e5d5a0aa7389c210324ef605a3d52dd32f6a/package.json#L22 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://locoomo:locoomo@localhost:5432/locoomo",
+    "JWT_ACCESS_SECRET": "e0609cac03248e49f765fa258b1336915cad335f3e2cb616a28f1b077d706886",
+    "TRACKING_LINK_SECRET": "3f1c2a7e9b8d4c6f0a5e1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6a",
+    "CORS_ORIGIN": "http://localhost:5173",
+    "FRONTEND_URL": "http://localhost:5173",
+    "SMTP_HOST": "smtp.example.test",
+    "SMTP_PORT": "587",
+    "SMTP_SECURE": "false",
+    "SMTP_USER": "ci",
+    "SMTP_PASSWORD": "ci",
+    "SMTP_FROM": "Locoomo <no-reply@locoomo.dev>",
+    "CLOUDINARY_CLOUD_NAME": "ci-placeholder",
+    "CLOUDINARY_API_KEY": "123456789012345",
+    "CLOUDINARY_API_SECRET": "ci-placeholder-secret",
+    "PAYSTACK_SECRET_KEY": "sk_test_ci-placeholder",
+    "GOOGLE_CLIENT_ID": "ci-placeholder.apps.googleusercontent.com"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Locoomo-Logistics-Ltd/locoomo-api/9698e5d5a0aa7389c210324ef605a3d52dd32f6a/package.json#L22",
+  "https://raw.githubusercontent.com/Locoomo-Logistics-Ltd/locoomo-api/9698e5d5a0aa7389c210324ef605a3d52dd32f6a/package.json",
+  "config without a serial key"
+ ]
+}

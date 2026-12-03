@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(pglite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/.github/workflows/ci.yml#L46 step: npm test",
+     "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/package.json#L20 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://superschema:password@localhost:5432/superschema"
+   },
+   "env": {
+    "DB_PROVIDER": "${{ matrix.provider }}",
+    "NEXTAUTH_SECRET": "ci-secret",
+    "NEXTAUTH_URL": "http://localhost:3000",
+    "DATABASE_URL": "postgresql://superschema:password@localhost:5432/superschema"
+   },
+   "regex": "test \\(pglite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "provider": "pglite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/package.json#L20",
+  "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

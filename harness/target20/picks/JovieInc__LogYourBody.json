@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "JavaScript/TypeScript"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "production"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "js",
+   "name": "JavaScript/TypeScript",
+   "postgres": "https://raw.githubusercontent.com/JovieInc/LogYourBody/f8944141a24d38b0b6992a216eaeeeb0e0f5bc14/.github/workflows/ci.yml#L319 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JovieInc/LogYourBody/f8944141a24d38b0b6992a216eaeeeb0e0f5bc14/.github/workflows/ci.yml#L234 step: pnpm test:knowledge-lint",
+     "https://raw.githubusercontent.com/JovieInc/LogYourBody/f8944141a24d38b0b6992a216eaeeeb0e0f5bc14/package.json#L21 test:knowledge-lint: node --test scripts/lint-no-specifics.test.mjs scripts/lint-claims.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:knowledge-lint",
+   "library": null,
+   "app_test": "test target: `pnpm test:knowledge-lint` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "JavaScript/TypeScript",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/JovieInc/LogYourBody/f8944141a24d38b0b6992a216eaeeeb0e0f5bc14/package.json#L21",
+  "",
+  ""
+ ]
+}

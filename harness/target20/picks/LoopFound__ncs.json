@@ -1,0 +1,66 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LoopFound/ncs/7ac6071e7caa1818f8737469bc57b4a414281792/.github/workflows/backend.yml#L32 services.postgres.image postgres:17.11-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LoopFound/ncs/7ac6071e7caa1818f8737469bc57b4a414281792/.github/workflows/backend.yml#L65 step: npx vitest run tests/unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/unit",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/unit` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ncs:ncs@localhost:5432/ncs",
+    "REDIS_URL": "redis://localhost:6379",
+    "APP_URL": "http://localhost:3100",
+    "BETTER_AUTH_SECRET": "ci-build-secret-ci-build-secret-0123456789",
+    "S3_BUCKET": "ncs-media",
+    "S3_PRIVATE_BUCKET": "ncs-private",
+    "S3_PUBLIC_URL": "http://localhost:58333/ncs-media",
+    "SMTP_HOST": "localhost",
+    "EMAIL_FROM": "NCS CI <ci@example.com>"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/LoopFound/ncs/7ac6071e7caa1818f8737469bc57b4a414281792/backend/vitest.config.mts#L15",
+  "https://raw.githubusercontent.com/LoopFound/ncs/7ac6071e7caa1818f8737469bc57b4a414281792/backend/vitest.config.mts#L15",
+  ""
+ ]
+}

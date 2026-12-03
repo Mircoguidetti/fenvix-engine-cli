@@ -1,0 +1,82 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/srn-india/SRN/b0cb8873b91887b01bca5a5e270a0af13378976c/.github/workflows/main.yml#L15 services.postgres.image postgres:15-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/srn-india/SRN/b0cb8873b91887b01bca5a5e270a0af13378976c/.github/workflows/main.yml#L67 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/srn-india/SRN/b0cb8873b91887b01bca5a5e270a0af13378976c/artifacts/srn-backend/package.json#L10 test: jest --runInBand --detectOpenHandles --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand` in artifacts/srn-backend",
+   "step_env": {
+    "DATABASE_URL": "postgresql://user:password@127.0.0.1:5432/srn_db_test",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "JWT_SECRET": "test_secret",
+    "JWT_REFRESH_SECRET": "test_refresh_secret",
+    "FRONTEND_URL": "http://127.0.0.1:5173",
+    "NODE_ENV": "test",
+    "SUPABASE_URL": "https://dummy.supabase.co",
+    "SUPABASE_SERVICE_ROLE_KEY": "dummy_key",
+    "RAZORPAY_KEY_ID": "rzp_test_dummy",
+    "RAZORPAY_KEY_SECRET": "dummy_secret"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://user:password@127.0.0.1:5432/srn_db_test",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "JWT_SECRET": "test_secret",
+    "JWT_REFRESH_SECRET": "test_refresh_secret",
+    "FRONTEND_URL": "http://127.0.0.1:5173",
+    "NODE_ENV": "test",
+    "SUPABASE_URL": "https://dummy.supabase.co",
+    "SUPABASE_SERVICE_ROLE_KEY": "dummy_key",
+    "RAZORPAY_KEY_ID": "rzp_test_dummy",
+    "RAZORPAY_KEY_SECRET": "dummy_secret"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/srn-india/SRN/b0cb8873b91887b01bca5a5e270a0af13378976c/artifacts/srn-backend/package.json#L10",
+  "",
+  ""
+ ]
+}

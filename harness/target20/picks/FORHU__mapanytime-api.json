@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Build\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint, Build & Test",
+   "postgres": "https://raw.githubusercontent.com/FORHU/mapanytime-api/9e9ab8274cf737b53b3d22f7c170f340a5bcfcdb/.github/workflows/ci.yml#L21 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FORHU/mapanytime-api/9e9ab8274cf737b53b3d22f7c170f340a5bcfcdb/.github/workflows/ci.yml#L66 step: npm test -- --passWithNoTests",
+     "https://raw.githubusercontent.com/FORHU/mapanytime-api/9e9ab8274cf737b53b3d22f7c170f340a5bcfcdb/package.json#L22 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --passWithNoTests",
+   "library": null,
+   "app_test": "test target: `npm test -- --passWithNoTests` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/mapanytime_ci?schema=public"
+   },
+   "regex": "Lint,\\ Build\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FORHU/mapanytime-api/9e9ab8274cf737b53b3d22f7c170f340a5bcfcdb/package.json#L22",
+  "https://raw.githubusercontent.com/FORHU/mapanytime-api/9e9ab8274cf737b53b3d22f7c170f340a5bcfcdb/jest.config.ts",
+  "config without a serial key"
+ ]
+}

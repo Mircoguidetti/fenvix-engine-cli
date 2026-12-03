@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LemelyIG/Lemely/3c6b8b6b5da298b6db892edef565406e204dc9c8/.github/workflows/ci.yml#L28 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LemelyIG/Lemely/3c6b8b6b5da298b6db892edef565406e204dc9c8/.github/workflows/ci.yml#L83 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LemelyIG/Lemely/3c6b8b6b5da298b6db892edef565406e204dc9c8/.github/workflows/ci.yml#L83",
+  "https://raw.githubusercontent.com/LemelyIG/Lemely/3c6b8b6b5da298b6db892edef565406e204dc9c8/pyproject.toml",
+  "config without -n"
+ ]
+}

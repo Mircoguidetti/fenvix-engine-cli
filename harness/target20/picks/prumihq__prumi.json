@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/prumihq/prumi/3609be4cb0fd710f852ab7b2289d0fe66ff99372/.github/workflows/ci.yml#L13 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prumihq/prumi/3609be4cb0fd710f852ab7b2289d0fe66ff99372/.github/workflows/ci.yml#L30 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {
+    "PRUMI_REQUIRE_BROWSER": "1",
+    "PRUMI_TEST_POSTGRES_HOST": "localhost",
+    "PRUMI_REQUIRE_POSTGRES": "1"
+   },
+   "env": {
+    "PRUMI_REQUIRE_BROWSER": "1",
+    "PRUMI_TEST_POSTGRES_HOST": "localhost",
+    "PRUMI_REQUIRE_POSTGRES": "1"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/prumihq/prumi/3609be4cb0fd710f852ab7b2289d0fe66ff99372/.github/workflows/ci.yml#L30",
+  "https://raw.githubusercontent.com/prumihq/prumi/3609be4cb0fd710f852ab7b2289d0fe66ff99372/pyproject.toml",
+  "config without -n"
+ ]
+}

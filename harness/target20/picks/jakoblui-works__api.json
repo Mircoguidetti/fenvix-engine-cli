@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jakoblui-works/api/a4c720e724cc2e96a90635980fbeda3014cacf49/.github/workflows/ci.yml#L24 compose step: docker compose -f compose.dev.yml up (postgres image in compose.dev.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jakoblui-works/api/a4c720e724cc2e96a90635980fbeda3014cacf49/.github/workflows/ci.yml#L28 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE__HOST": "localhost",
+    "DATABASE__USER": "postgres",
+    "DATABASE__PASSWORD": "postgres",
+    "DATABASE__NAME": "site_db",
+    "REDIS__HOST": "localhost",
+    "REDIS__PASSWORD": "dev",
+    "S3__ACCESS_KEY_ID": "GK3034edd8dc6fd1fd46c3ef25",
+    "S3__SECRET_ACCESS_KEY": "62baee66f3c5526c5f47fa5b9379ee25609c13dde3837ace75bf833aaac717a4",
+    "CV__BUCKET": "bucket"
+   },
+   "regex": "test / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jakoblui-works/api/a4c720e724cc2e96a90635980fbeda3014cacf49/.github/workflows/ci.yml#L28",
+  "https://raw.githubusercontent.com/jakoblui-works/api/a4c720e724cc2e96a90635980fbeda3014cacf49/pyproject.toml",
+  "config without -n"
+ ]
+}

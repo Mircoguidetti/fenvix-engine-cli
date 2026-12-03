@@ -1,0 +1,64 @@
+{
+ "workflow_file": "application-checks.yml",
+ "workflow_path": ".github/workflows/application-checks.yml",
+ "test_workflow_file": ".github/workflows/application-checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "application\\-checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "application-checks",
+   "name": "application-checks",
+   "postgres": "https://raw.githubusercontent.com/hongyime/sgConnectSphere2026/93a7b0f1b1a574fae2a7500defd7de6c1fc9a261/.github/workflows/application-checks.yml#L61 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hongyime/sgConnectSphere2026/93a7b0f1b1a574fae2a7500defd7de6c1fc9a261/.github/workflows/application-checks.yml#L100 step: npm test --workspace backend",
+     "https://raw.githubusercontent.com/hongyime/sgConnectSphere2026/93a7b0f1b1a574fae2a7500defd7de6c1fc9a261/backend/package.json#L17 test: c8 tsx --test tests/equipmentNotifications.test.ts tests/equipmentAvailability.test.ts tests/equipmentRequests.test.ts tests/equipmentReservations.test.ts tests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace backend",
+   "library": null,
+   "app_test": "test target: `npm test --workspace backend` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:synthetic-local-password@127.0.0.1:5432/connectsphere_notification_test",
+    "TEST_REDIS_URL": "redis://127.0.0.1:6379",
+    "DATABASE_URL": "postgresql://postgres:synthetic-local-password@127.0.0.1:5432/connectsphere_notification_test"
+   },
+   "regex": "application\\-checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hongyime/sgConnectSphere2026/93a7b0f1b1a574fae2a7500defd7de6c1fc9a261/backend/package.json#L17",
+  "",
+  ""
+ ]
+}

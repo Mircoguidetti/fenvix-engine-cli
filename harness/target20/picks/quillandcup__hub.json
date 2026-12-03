@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(db\\)\\ \\&\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-db",
+   "name": "Test (db) & build",
+   "postgres": "https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/.github/workflows/ci.yml#L53 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/.github/workflows/ci.yml#L402 step: pnpm test:db:coverage",
+     "https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/package.json#L32 test:db:coverage: vitest --config config/vitest.mts run --project db --coverage --coverage.reportsDirectory=coverage/db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/.github/workflows/ci.yml#L318 step `Start local Supabase`: nohup sh -c 'supabase start -x imgproxy -x edge-runtime -x studio -x logflare -x vector; echo $? > /tmp/supabase-start.exit' > /tmp/supabase-start.log 2>&1 &",
+   "cmd": "pnpm test:db:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:db:coverage` in .",
+   "step_env": {},
+   "env": {
+    "SUPABASE_INTERNAL_IMAGE_REGISTRY": "docker.io",
+    "NEXT_PUBLIC_SUPABASE_URL": "${{ env.LOCAL_SUPABASE_URL }}",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "${{ env.LOCAL_SUPABASE_ANON_KEY }}",
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ env.LOCAL_SUPABASE_SERVICE_ROLE_KEY }}"
+   },
+   "regex": "Test\\ \\(db\\)\\ \\&\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/config/vitest.mts#L115",
+  "https://raw.githubusercontent.com/quillandcup/hub/02464057aa39be91382e0210e567670166b7b2f9/config/vitest.mts#L115",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Gate:\\ integration\\ \\(pg\\ \\+\\ neo4j\\ \\+\\ redis\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Gate: integration (pg + neo4j + redis)",
+   "postgres": "https://raw.githubusercontent.com/humanaxiom/recruiter-assistant/f59b3d21bde5bc8051c754cc8fcaae0dde420832/.github/workflows/ci.yml#L83 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/humanaxiom/recruiter-assistant/f59b3d21bde5bc8051c754cc8fcaae0dde420832/.github/workflows/ci.yml#L104 step: pytest tests/integration -v --timeout=300"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/integration -v --timeout=300",
+   "library": null,
+   "app_test": "test target: `pytest tests/integration -v --timeout=300` in core",
+   "step_env": {
+    "POSTGRES_DSN": "postgresql://app:app@localhost:5432/recruiter",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "POSTGRES_DSN": "postgresql://app:app@localhost:5432/recruiter",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Gate:\\ integration\\ \\(pg\\ \\+\\ neo4j\\ \\+\\ redis\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/humanaxiom/recruiter-assistant/f59b3d21bde5bc8051c754cc8fcaae0dde420832/.github/workflows/ci.yml#L104",
+  "https://raw.githubusercontent.com/humanaxiom/recruiter-assistant/f59b3d21bde5bc8051c754cc8fcaae0dde420832/core/pyproject.toml",
+  "config without -n"
+ ]
+}

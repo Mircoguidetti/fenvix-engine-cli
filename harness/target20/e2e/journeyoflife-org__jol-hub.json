@@ -1,0 +1,18 @@
+{
+ "repo": "journeyoflife-org/jol-hub",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright, 3 browsers)",
+   "file": ".github/workflows/frontend-test.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/apps/template-renderer/playwright.config.ts workers: 4",
+   "evidence": "https://raw.githubusercontent.com/journeyoflife-org/jol-hub/274d64f3674df0788d12062bbc63f1f18b17bc1a/frontend/apps/template-renderer/playwright.config.ts",
+   "regex": "E2E\\ \\(Playwright,\\ 3\\ browsers\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

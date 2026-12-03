@@ -1,0 +1,82 @@
+{
+ "workflow_file": "buildandtest.yml",
+ "workflow_path": ".github/workflows/buildandtest.yml",
+ "test_workflow_file": ".github/workflows/buildandtest.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test \\(26\\.x\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linagora/lemonldap-ng.js/edd70a90dd07fde47a27ce4b5832f7574161e886/.github/workflows/buildandtest.yml#L60 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linagora/lemonldap-ng.js/edd70a90dd07fde47a27ce4b5832f7574161e886/.github/workflows/buildandtest.yml#L111 step: npm run test",
+     "https://raw.githubusercontent.com/linagora/lemonldap-ng.js/edd70a90dd07fde47a27ce4b5832f7574161e886/package.json#L28 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in .",
+   "step_env": {
+    "LDAP_TEST_URL": "ldap://localhost:3890",
+    "LDAP_TEST_BASE": "dc=example,dc=com",
+    "LDAP_TEST_ADMIN_DN": "cn=admin,dc=example,dc=com",
+    "LDAP_TEST_ADMIN_PASSWORD": "admin",
+    "POSTGRES_TEST_HOST": "localhost",
+    "POSTGRES_TEST_PORT": "5432",
+    "POSTGRES_TEST_USER": "llng",
+    "POSTGRES_TEST_PASSWORD": "llng",
+    "POSTGRES_TEST_DATABASE": "llng_test"
+   },
+   "env": {
+    "LDAP_TEST_URL": "ldap://localhost:3890",
+    "LDAP_TEST_BASE": "dc=example,dc=com",
+    "LDAP_TEST_ADMIN_DN": "cn=admin,dc=example,dc=com",
+    "LDAP_TEST_ADMIN_PASSWORD": "admin",
+    "POSTGRES_TEST_HOST": "localhost",
+    "POSTGRES_TEST_PORT": "5432",
+    "POSTGRES_TEST_USER": "llng",
+    "POSTGRES_TEST_PASSWORD": "llng",
+    "POSTGRES_TEST_DATABASE": "llng_test"
+   },
+   "regex": "build\\-and\\-test \\(26\\.x\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": "26.x"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/linagora/lemonldap-ng.js/edd70a90dd07fde47a27ce4b5832f7574161e886/package.json#L28",
+  "https://raw.githubusercontent.com/linagora/lemonldap-ng.js/edd70a90dd07fde47a27ce4b5832f7574161e886/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

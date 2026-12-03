@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-test",
+   "name": "Python Tests",
+   "postgres": "https://raw.githubusercontent.com/hongyime/unifiedanalyzer/25eaaaed007e1f7f4cc64354fff6aa93152e3176/.github/workflows/ci.yml#L111 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hongyime/unifiedanalyzer/25eaaaed007e1f7f4cc64354fff6aa93152e3176/.github/workflows/ci.yml#L162 step: python -m pytest tests/ -q --cov=src --cov-report=term-missing --cov-fail-under=100"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/ -q --cov=src --cov-report=term-missing --cov-fail-under=100",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/ -q --cov=src --cov-report=term-missing --cov-fail-under=100` in .",
+   "step_env": {
+    "ANALYZER_DATABASE_URL": "postgres://collector:collector@localhost:5432/analyzer_ci",
+    "COLLECTOR_DATABASE_URL": "postgres://collector:collector@localhost:5432/collector_ci",
+    "PYTEST_INTEGRATION_DB_ONLY": "1"
+   },
+   "env": {
+    "ANALYZER_DATABASE_URL": "postgres://collector:collector@localhost:5432/analyzer_ci",
+    "COLLECTOR_DATABASE_URL": "postgres://collector:collector@localhost:5432/collector_ci",
+    "ANALYZER_CI_SCHEMA_SETUP": "1",
+    "PYTEST_INTEGRATION_DB_ONLY": "1"
+   },
+   "regex": "Python\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hongyime/unifiedanalyzer/25eaaaed007e1f7f4cc64354fff6aa93152e3176/.github/workflows/ci.yml#L162",
+  "",
+  ""
+ ]
+}

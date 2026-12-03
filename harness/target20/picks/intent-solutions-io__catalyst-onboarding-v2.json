@@ -1,0 +1,80 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ shard\\ .+?/4"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "shards",
+   "name": "Test shard ${{ matrix.shard }}/4",
+   "postgres": "https://raw.githubusercontent.com/intent-solutions-io/catalyst-onboarding-v2/0e691e78a0ddf89fe216ffbcea567ad988e7454b/.github/workflows/ci.yml#L36 services.postgres.image postgres:16.15@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/intent-solutions-io/catalyst-onboarding-v2/0e691e78a0ddf89fe216ffbcea567ad988e7454b/.github/workflows/ci.yml#L96 step: /tmp/venv/bin/python -m pytest -v --durations=25 --ci-shard=${{ matrix.shard }}/4 --ci-shard-output=shard.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "/tmp/venv/bin/python -m pytest -v --durations=25 --ci-shard=${{ matrix.shard }}/4 --ci-shard-output=shard.json",
+   "library": null,
+   "app_test": "test target: `/tmp/venv/bin/python -m pytest -v --durations=25 --ci-shard=${{ matrix.shard }}/4 --ci-shard-output=shard.json` in .",
+   "step_env": {},
+   "env": {
+    "PIP_CACHE_DIR": "/tmp/catalyst-pip-cache",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CATALYST_ENV": "test",
+    "CATALYST_SECRET_KEY": "synthetic-ci-only",
+    "CATALYST_DB_NAME": "catalyst",
+    "CATALYST_DB_USER": "catalyst_owner",
+    "CATALYST_DB_PASSWORD": "synthetic-ci-owner-only",
+    "CATALYST_DB_HOST": "postgres",
+    "CATALYST_DB_PORT": "5432",
+    "CATALYST_CHALLENGE_LIFETIME_SECONDS": "3600",
+    "CATALYST_PUBLIC_BASE_URL": "http://catalyst.example.test",
+    "CATALYST_VERIFICATION_KEY": "synthetic-ci-verification-key-only",
+    "CATALYST_DB_OWNER_PASSWORD": "synthetic-ci-owner-only",
+    "CATALYST_TEST_SUPERUSER_PROBE_USER": "catalyst_admin",
+    "CATALYST_TEST_SUPERUSER_PROBE_PASSWORD": "synthetic-ci-admin-only",
+    "CATALYST_DB_APP_PASSWORD": "synthetic-ci-app-only",
+    "CATALYST_DB_RETENTION_PASSWORD": "synthetic-ci-retention-only",
+    "CATALYST_DB_BACKUP_PASSWORD": "synthetic-ci-backup-only",
+    "CATALYST_DB_FETCHER_PASSWORD": "synthetic-ci-fetcher-only",
+    "CATALYST_DB_ADMIN_USER": "catalyst_admin",
+    "CATALYST_DB_ADMIN_PASSWORD": "synthetic-ci-admin-only"
+   },
+   "regex": "Test\\ shard\\ .+?/4",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/intent-solutions-io/catalyst-onboarding-v2/0e691e78a0ddf89fe216ffbcea567ad988e7454b/.github/workflows/ci.yml#L96",
+  "",
+  ""
+ ]
+}

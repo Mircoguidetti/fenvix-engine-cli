@@ -1,0 +1,67 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ \u2014\\ full\\ Skyway\\ lifecycle"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "next",
+    "lts/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "PostgreSQL \u2014 full Skyway lifecycle",
+   "postgres": "https://raw.githubusercontent.com/MemberJunction/skyway/2803b51bb6e48f7bcbd93676fa0eeeddf7db76cb/.github/workflows/integration.yml#L31 services.postgres.image postgres:14",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MemberJunction/skyway/2803b51bb6e48f7bcbd93676fa0eeeddf7db76cb/.github/workflows/integration.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/MemberJunction/skyway/2803b51bb6e48f7bcbd93676fa0eeeddf7db76cb/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "SKYWAY_PG_HOST": "localhost",
+    "SKYWAY_PG_PORT": "5432",
+    "SKYWAY_PG_DATABASE": "skyway_integration",
+    "SKYWAY_PG_USER": "postgres",
+    "SKYWAY_PG_PASSWORD": "postgres"
+   },
+   "regex": "PostgreSQL\\ \u2014\\ full\\ Skyway\\ lifecycle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MemberJunction/skyway/2803b51bb6e48f7bcbd93676fa0eeeddf7db76cb/package.json#L11",
+  "https://raw.githubusercontent.com/MemberJunction/skyway/2803b51bb6e48f7bcbd93676fa0eeeddf7db76cb/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

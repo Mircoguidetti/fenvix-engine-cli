@@ -1,0 +1,30 @@
+{
+ "repo": "RodnaPamet/agri-saas",
+ "jobs": [
+  {
+   "job_id": "e2e-shard",
+   "name": "E2E (shard ${{ matrix.shard }}/2)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.LARGE_RUNNER || 'ubuntu-latest' }}",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(shard\\ .*?/2\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml",
+   "regex": "E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

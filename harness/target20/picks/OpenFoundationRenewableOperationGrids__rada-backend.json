@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/OpenFoundationRenewableOperationGrids/rada-backend/e1577627160a8da5d015e9d313b8a98693558deb/.github/workflows/ci.yml#L38 services.postgres.image timescale/timescaledb:2.32.0-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenFoundationRenewableOperationGrids/rada-backend/e1577627160a8da5d015e9d313b8a98693558deb/.github/workflows/ci.yml#L70 step: python -m pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest -v` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://rada:rada@localhost:5432/rada_test",
+    "VLLM_BASE_URL": "http://localhost:9/v1",
+    "MVP_COPY_URL": "postgresql://rada:rada@localhost:5432/rada_mvp_copy"
+   },
+   "regex": "Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenFoundationRenewableOperationGrids/rada-backend/e1577627160a8da5d015e9d313b8a98693558deb/.github/workflows/ci.yml#L70",
+  "",
+  ""
+ ]
+}

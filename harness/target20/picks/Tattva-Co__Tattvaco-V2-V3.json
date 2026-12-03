@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(lint,\\ migrations,\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (lint, migrations, tests)",
+   "postgres": "https://raw.githubusercontent.com/Tattva-Co/Tattvaco-V2-V3/546821f48e53aaa4edf39730822a15a1f9f24187/.github/workflows/ci.yml#L23 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tattva-Co/Tattvaco-V2-V3/546821f48e53aaa4edf39730822a15a1f9f24187/.github/workflows/ci.yml#L66 step: python -m pytest -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `python -m pytest -p no:cacheprovider` in .",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "test",
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/tattva_ci",
+    "TATTVA_TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/tattva_ci_test"
+   },
+   "regex": "Backend\\ \\(lint,\\ migrations,\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Tattva-Co/Tattvaco-V2-V3/546821f48e53aaa4edf39730822a15a1f9f24187/.github/workflows/ci.yml#L66",
+  "https://raw.githubusercontent.com/Tattva-Co/Tattvaco-V2-V3/546821f48e53aaa4edf39730822a15a1f9f24187/pyproject.toml",
+  "config without -n"
+ ]
+}

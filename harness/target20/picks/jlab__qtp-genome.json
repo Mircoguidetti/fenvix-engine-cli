@@ -1,0 +1,56 @@
+{
+ "workflow_file": "qiita-plugin-ci.yml",
+ "workflow_path": ".github/workflows/qiita-plugin-ci.yml",
+ "test_workflow_file": ".github/workflows/qiita-plugin-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "main"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "main",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jlab/qtp-genome/d4b0d12525a272a512a0eb1a00209fe4bd3f9cf3/.github/workflows/qiita-plugin-ci.yml#L17 services.postgres.image postgres:13.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jlab/qtp-genome/d4b0d12525a272a512a0eb1a00209fe4bd3f9cf3/.github/workflows/qiita-plugin-ci.yml#L79 step: conda create -q --yes -n qtp-genome python=3.11 seqkit genometools-genometools gffread pytest pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "conda create -q --yes -n qtp-genome python=3.11 seqkit genometools-genometools gffread pytest pytest-cov",
+   "library": null,
+   "app_test": "test target: `conda create -q --yes -n qtp-genome python=3.11 seqkit genometools-genometools gffread pytest pytest-cov` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "main",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/jlab/qtp-genome/d4b0d12525a272a512a0eb1a00209fe4bd3f9cf3/.github/workflows/qiita-plugin-ci.yml#L79",
+  "https://raw.githubusercontent.com/jlab/qtp-genome/d4b0d12525a272a512a0eb1a00209fe4bd3f9cf3/pyproject.toml",
+  "config without -n"
+ ]
+}

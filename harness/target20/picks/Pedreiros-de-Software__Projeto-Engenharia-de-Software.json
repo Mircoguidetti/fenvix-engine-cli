@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "testes",
+  "cobertura"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "testes",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/.github/workflows/ci.yml#L80 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/.github/workflows/ci.yml#L115 step: npm test",
+     "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/frontend/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in frontend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://consensu:consensu@localhost:5432/consensu?sslmode=disable"
+   },
+   "regex": "testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "cobertura",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/.github/workflows/ci.yml#L80 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/.github/workflows/ci.yml#L171 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/frontend/package.json#L15 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in frontend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://consensu:consensu@localhost:5432/consensu?sslmode=disable"
+   },
+   "regex": "cobertura",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/frontend/package.json#L14",
+  "https://raw.githubusercontent.com/Pedreiros-de-Software/Projeto-Engenharia-de-Software/98a4b7653a03add51b4b595622ad2483400b3846/frontend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

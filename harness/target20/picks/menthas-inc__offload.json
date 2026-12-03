@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/.github/workflows/ci.yml#L47 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/.github/workflows/ci.yml#L170 step: pnpm test",
+     "https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/package.json#L9 test: turbo run test",
+     "https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/apps/core-api/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgres://offload:offload@localhost:5432/offload_test",
+    "API_URL": "http://localhost:4701",
+    "WEB_URL": "http://localhost:4700",
+    "COOKIE_DOMAIN": "localhost",
+    "BETTER_AUTH_SECRET": "ci-only-secret-not-used-anywhere-else-0123456789",
+    "EMAIL_FROM": "ci@offload.club",
+    "INTERNAL_SERVICE_TOKEN": "ci-only-internal-token-not-used-anywhere-else-0123456789",
+    "WEB_CSP_TEST": "1"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/apps/core-api/vitest.config.ts#L11",
+  "https://raw.githubusercontent.com/menthas-inc/offload/2719b378ae30d13453689e3db045850b638b1984/apps/core-api/vitest.config.ts#L11",
+  ""
+ ]
+}

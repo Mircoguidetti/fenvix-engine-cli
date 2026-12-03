@@ -1,0 +1,60 @@
+{
+ "workflow_file": "cd.yml",
+ "workflow_path": ".github/workflows/cd.yml",
+ "test_workflow_file": ".github/workflows/cms.yml",
+ "caller_job": "cms",
+ "test_job_names": [
+  "\ud83d\udcf0\\ CMS / \u2705\\ Tests\\ \\+\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "\u2705 Tests + coverage",
+   "postgres": "https://raw.githubusercontent.com/incubateur-ademe/plusfraisautravail/174f8db3476c4c6fb9974eb45e9389aa70163b70/.github/workflows/cms.yml#L62 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/incubateur-ademe/plusfraisautravail/174f8db3476c4c6fb9974eb45e9389aa70163b70/.github/workflows/cms.yml#L92 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in apps/cms",
+   "step_env": {},
+   "env": {
+    "DJANGO_SECRET_KEY": "test",
+    "DATABASE_URL": "postgresql://cms:cms@localhost:5432/cms",
+    "ALLOWED_HOSTS": "[\"testserver\",\"localhost\"]"
+   },
+   "regex": "\ud83d\udcf0\\ CMS / \u2705\\ Tests\\ \\+\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "review.yml",
+   ".github/workflows/cms.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/incubateur-ademe/plusfraisautravail/174f8db3476c4c6fb9974eb45e9389aa70163b70/.github/workflows/cms.yml#L92",
+  "https://raw.githubusercontent.com/incubateur-ademe/plusfraisautravail/174f8db3476c4c6fb9974eb45e9389aa70163b70/apps/cms/pyproject.toml",
+  "config without -n"
+ ]
+}

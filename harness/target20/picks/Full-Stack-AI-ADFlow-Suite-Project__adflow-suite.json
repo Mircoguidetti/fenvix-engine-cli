@@ -1,0 +1,60 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "controllo"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "controllo",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Full-Stack-AI-ADFlow-Suite-Project/adflow-suite/24885fa7e66c909f1406772ec4ee7cd0c91147e5/.github/workflows/backend.yml#L16 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Full-Stack-AI-ADFlow-Suite-Project/adflow-suite/24885fa7e66c909f1406772ec4ee7cd0c91147e5/.github/workflows/backend.yml#L59 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://adflow:adflow@localhost:5432/adflow",
+    "DATABASE_URL_TEST": "postgresql+psycopg://adflow:adflow@localhost:5432/adflow_test",
+    "PGPASSWORD": "adflow"
+   },
+   "regex": "controllo",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Full-Stack-AI-ADFlow-Suite-Project/adflow-suite/24885fa7e66c909f1406772ec4ee7cd0c91147e5/.github/workflows/backend.yml#L59",
+  "https://raw.githubusercontent.com/Full-Stack-AI-ADFlow-Suite-Project/adflow-suite/24885fa7e66c909f1406772ec4ee7cd0c91147e5/backend/pytest.ini",
+  "config without -n"
+ ]
+}

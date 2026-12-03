@@ -1,0 +1,108 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(pg.*?\\)",
+  "Conformance\\ Tests\\ \\(pg,\\ xAPI\\ 1\\.0\\.3.*?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests (${{ matrix.driver }}${{ matrix.schema-source == 'lrsql' && ', lrsql takeover' || '' }})",
+   "postgres": "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/.github/workflows/ci.yml#L60 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/.github/workflows/ci.yml#L73 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/package.json#L17 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "DATABASE_DRIVER": "${{ matrix.driver }}",
+    "SCHEMA_SOURCE": "${{ matrix.schema-source }}"
+   },
+   "env": {
+    "DATABASE_DRIVER": "${{ matrix.driver }}",
+    "SCHEMA_SOURCE": "${{ matrix.schema-source }}"
+   },
+   "regex": "Integration\\ Tests\\ \\(pg.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "driver": "pg",
+     "schema-source": "migration"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "conformance-tests",
+   "name": "Conformance Tests (${{ matrix.driver }}, xAPI ${{ matrix.xapi-version }}${{ matrix.schema-source == 'lrsql' && ', lrsql takeover' || '' }})",
+   "postgres": "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/.github/workflows/ci.yml#L60 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/.github/workflows/ci.yml#L113 step: pnpm test:conformance",
+     "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/package.json#L19 test:conformance: vitest run --project conformance"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:conformance",
+   "library": null,
+   "app_test": "test target: `pnpm test:conformance` in .",
+   "step_env": {
+    "DATABASE_DRIVER": "${{ matrix.driver }}",
+    "CONFORMANCE_XAPI_VERSION": "${{ matrix.xapi-version }}",
+    "SCHEMA_SOURCE": "${{ matrix.schema-source }}"
+   },
+   "env": {
+    "DATABASE_DRIVER": "${{ matrix.driver }}",
+    "CONFORMANCE_XAPI_VERSION": "${{ matrix.xapi-version }}",
+    "SCHEMA_SOURCE": "${{ matrix.schema-source }}"
+   },
+   "regex": "Conformance\\ Tests\\ \\(pg,\\ xAPI\\ 1\\.0\\.3.*?\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "driver": "pg",
+     "xapi-version": "1.0.3",
+     "schema-source": "migration"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/vitest.config.ts#L47",
+  "https://raw.githubusercontent.com/pelotech/xapi-lrs/0b6efa2a3c79c769ed8e9131399ff207cf286f5c/vitest.config.ts#L47",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "fokusolusi-id/estrada-erp",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright journeys",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/fokusolusi-id/estrada-erp/f286358da08f3dc91de6a52bfd0816945480f203/.github/workflows/ci.yml",
+   "regex": "Playwright\\ journeys( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,42 @@
+{
+ "repo": "project-atlas-cbt/cbt-platform",
+ "jobs": [
+  {
+   "job_id": "marketing-e2e",
+   "name": "Marketing site browser checks",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml",
+   "regex": "Marketing\\ site\\ browser\\ checks( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web-e2e",
+   "name": "Web browser suites and bundle budgets",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml",
+   "regex": "Web\\ browser\\ suites\\ and\\ bundle\\ budgets( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "pilot-stack",
+   "name": "CI stack (production configuration)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/project-atlas-cbt/cbt-platform/863988032c0bbb4068872dff9ff401639e31f2b7/.github/workflows/ci.yml",
+   "regex": "CI\\ stack\\ \\(production\\ configuration\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

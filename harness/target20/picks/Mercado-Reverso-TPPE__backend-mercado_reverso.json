@@ -1,0 +1,62 @@
+{
+ "workflow_file": "django.yml",
+ "workflow_path": ".github/workflows/django.yml",
+ "test_workflow_file": ".github/workflows/django.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Mercado-Reverso-TPPE/backend-mercado_reverso/02ee2467b39a1e1577a90d2916016277062574a9/.github/workflows/django.yml#L15 services.db.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mercado-Reverso-TPPE/backend-mercado_reverso/02ee2467b39a1e1577a90d2916016277062574a9/.github/workflows/django.yml#L57 step: pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest",
+   "library": null,
+   "app_test": "test target: `pytest` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgis://quero:quero@localhost:5432/quero",
+    "DJANGO_SETTINGS_MODULE": "quero.settings.dev"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Mercado-Reverso-TPPE/backend-mercado_reverso/02ee2467b39a1e1577a90d2916016277062574a9/.github/workflows/django.yml#L57",
+  "https://raw.githubusercontent.com/Mercado-Reverso-TPPE/backend-mercado_reverso/02ee2467b39a1e1577a90d2916016277062574a9/pytest.ini",
+  "config without -n"
+ ]
+}

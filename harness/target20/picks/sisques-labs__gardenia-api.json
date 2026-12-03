@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/sisques-labs/gardenia-api/3b5a4ec22537b2245c85e8d73be1f9fd59cad248/.github/workflows/ci.yml#L27 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sisques-labs/gardenia-api/3b5a4ec22537b2245c85e8d73be1f9fd59cad248/.github/workflows/ci.yml#L121 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/sisques-labs/gardenia-api/3b5a4ec22537b2245c85e8d73be1f9fd59cad248/package.json#L32 test:integration: jest --config ./test/jest-integration.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_DRIVER": "postgres",
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5433",
+    "DATABASE_DATABASE": "gardenia_test",
+    "DATABASE_USERNAME": "gardenia",
+    "DATABASE_PASSWORD": "gardenia",
+    "JWT_SECRET": "ci-test-jwt-secret",
+    "JWT_EXPIRES_IN": "1d",
+    "OAUTH_TOKEN_ENC_KEY": "a2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2s=",
+    "OAUTH_STATE_SECRET": "ci-test-oauth-state-secret-value",
+    "QR_BASE_URL": "http://localhost:3000",
+    "NODE_ENV": "test"
+   },
+   "regex": "Integration\\ tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "jest config https://raw.githubusercontent.com/sisques-labs/gardenia-api/3b5a4ec22537b2245c85e8d73be1f9fd59cad248/./test/jest-integration.json#L17",
+  "https://raw.githubusercontent.com/sisques-labs/gardenia-api/3b5a4ec22537b2245c85e8d73be1f9fd59cad248/./test/jest-integration.json#L17",
+  ""
+ ]
+}

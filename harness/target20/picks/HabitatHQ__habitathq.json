@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Palladium\\ sync\\ and\\ resilience"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "sync",
+   "name": "Palladium sync and resilience",
+   "postgres": "https://raw.githubusercontent.com/HabitatHQ/habitathq/7ea1babce2ab636d5a52257df875fbf00c7d275b/.github/workflows/ci.yml#L125 services.postgres.image postgres:16.8-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HabitatHQ/habitathq/7ea1babce2ab636d5a52257df875fbf00c7d275b/.github/workflows/ci.yml#L197 step: pnpm --filter @palladium/core exec vitest run src/__tests__/sync-replica-simulation.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @palladium/core exec vitest run src/__tests__/sync-replica-simulation.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @palladium/core exec vitest run src/__tests__/sync-replica-simulation.test.ts` in .",
+   "step_env": {
+    "PALLADIUM_SIM_SEEDS": "1000"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://palladium:local-ci-only@localhost:5432/palladium_test",
+    "CARGO_TARGET_DIR": "${{ github.workspace }}/target",
+    "RUST_BACKTRACE": "1",
+    "PALLADIUM_SIM_SEEDS": "1000"
+   },
+   "regex": "Palladium\\ sync\\ and\\ resilience",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/HabitatHQ/habitathq/7ea1babce2ab636d5a52257df875fbf00c7d275b/.github/workflows/ci.yml#L197",
+  "",
+  ""
+ ]
+}

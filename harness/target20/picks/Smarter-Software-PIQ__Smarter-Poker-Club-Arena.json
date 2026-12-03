@@ -1,0 +1,97 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Accounting\\ transactions\\ \\(PostgreSQL\\ 17\\)\\ shard\\ .+?/10"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "accounting_postgres",
+   "name": "Accounting transactions (PostgreSQL 17) shard ${{ matrix.shard }}/10",
+   "postgres": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml#L1892 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml#L1948 step: node --test tests/operations/horse-turn-census-transport.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/operations/horse-turn-census-transport.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/operations/horse-turn-census-transport.test.mjs` in .",
+   "step_env": {
+    "PG_BIN": "/usr/lib/postgresql/17/bin"
+   },
+   "env": {
+    "PG_CI_SHARD": "${{ matrix.shard }}",
+    "PG_BIN": "/usr/lib/postgresql/17/bin",
+    "TMPDIR": "${{ runner.temp }}",
+    "QUICK_CLUB_TEST_WORK": "${{ runner.temp }}",
+    "DIGEST_NATIVE_WORK": "${{ runner.temp }}",
+    "NATIVE_PG_SOCKET_ROOT": "${{ runner.temp }}",
+    "PROBE_EVIDENCE": "${{ runner.temp }}/inventory-seal-buckets",
+    "LEADERBOARD_NATIVE_PG17_TEST": "1",
+    "PG17_BINDIR": "/usr/lib/postgresql/17/bin",
+    "VIP_POINTS_PG_SCRATCH_PARENT": "${{ runner.temp }}",
+    "FREE_BUY_CUTOFF_PG_SCRATCH_PARENT": "${{ runner.temp }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "STATS_PG_SCRATCH_PARENT": "${{ runner.temp }}",
+    "DATA_CONSOLE_PG_SCRATCH_PARENT": "${{ runner.temp }}",
+    "MANAGED_GAME_PG_SCRATCH_PARENT": "${{ runner.temp }}",
+    "NODE_OPTIONS": "--max-old-space-size=6144",
+    "STABLE_CANCEL_POSTGRES_BIN": "/usr/lib/postgresql/17/bin",
+    "BBJ_JOB_TIMING_FILE": "${{ runner.temp }}/bbj-job-timing-${{ github.run_id }}-${{ github.run_attempt }}.json",
+    "BBJ_STEP_OUTCOME": "${{ steps.bbj.outcome }}",
+    "BBJ_TIMING_OUTCOME": "${{ steps.bbj_timing.outcome }}",
+    "ACCOUNTING_FIXTURE_PARENT": "${{ runner.temp }}/union-accounting-scratch",
+    "LIGHTNING_CHAOS_PROFILE": "ci",
+    "LIGHTNING_P12_EXTRA": "scripts/dev/fixtures/lightning-phase13-operator-ground.sql supabase/migrations/20261009144343_lightning_phase_12_operator_dashboard_and_alerting.sql supabase/migrations/20261009151825_lightning_phase_12_load_chaos_the_pass_forms_under_surge.sql supabase/migrations/20261009181945_lightning_phase_11_remediation_integrity_signals_are_fair_an.sql supabase/migrations/20261009235505_lightning_phase_13_rollout_drain_and_rollback.sql supabase/migrations/20261010054420_lightning_phase_12_load_chaos_stale_groups_preserve_remainin.sql supabase/migrations/20261015121542_lightning_phase_12_load_chaos_a_seat_waits_for_the_mode_chan.sql",
+    "LIGHTNING_P12_SUPERSEDED": "20261008161509_lightning_phase_11_integrity_telemetry_and_the_shadow_matche.sql#10",
+    "ACCOUNTING_TEST_OUTPUT_DIR": "${{ runner.temp }}/union-accounting-results",
+    "ACCOUNTING_ACTIVATION_DIR": "${{ runner.temp }}/union-accounting-activation",
+    "POKER_AUDIT_PG_BIN": "/usr/lib/postgresql/17/bin",
+    "PG_ISOLATION_TESTER": "${{ github.workspace }}/artifacts/postgresql-17-isolationtester/toolchain/lib/pgxs/src/test/isolation/isolationtester",
+    "PGBIN": "/usr/lib/postgresql/17/bin",
+    "PHASE1_PG_WORK_ROOT": "${{ runner.temp }}",
+    "INVENTORY_SEAL_SCRATCH": "${{ runner.temp }}/inventory-committed-pages",
+    "RETAINED_SOURCE_CORRECTION_EVIDENCE_DIR": "${{ runner.temp }}/retained-source-correction",
+    "CASH_ORIGINAL17_EVIDENCE_DIR": "${{ runner.temp }}/cash-original17",
+    "PG17_BIN": "/usr/lib/postgresql/17/bin"
+   },
+   "regex": "Accounting\\ transactions\\ \\(PostgreSQL\\ 17\\)\\ shard\\ .+?/10",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml#L1948",
+  "",
+  ""
+ ]
+}

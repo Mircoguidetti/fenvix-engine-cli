@@ -1,0 +1,18 @@
+{
+ "repo": "Otto-space/allied-autotech",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "check",
+   "name": "check",
+   "file": ".github/workflows/frontend-release.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "frontend/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/Otto-space/allied-autotech/82a8f7d82ee24809e102fae39d3c3274b7f5915c/frontend/playwright.config.ts",
+   "regex": "check( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

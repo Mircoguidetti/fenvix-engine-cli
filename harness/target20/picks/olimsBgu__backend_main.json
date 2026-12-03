@@ -1,0 +1,53 @@
+{
+ "workflow_file": "tests.yaml",
+ "workflow_path": ".github/workflows/tests.yaml",
+ "test_workflow_file": ".github/workflows/tests.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/olimsBgu/backend_main/5c8463ea62b7c22b14aad02525274db19d6289a2/.github/workflows/tests.yaml#L8 services.postgres.image postgres:14",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/olimsBgu/backend_main/5c8463ea62b7c22b14aad02525274db19d6289a2/.github/workflows/tests.yaml#L35 step: pytest --ds=rimonim.settings.test --maxfail=5 --disable-warnings"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --ds=rimonim.settings.test --maxfail=5 --disable-warnings",
+   "library": null,
+   "app_test": "test target: `pytest --ds=rimonim.settings.test --maxfail=5 --disable-warnings` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/olimsBgu/backend_main/5c8463ea62b7c22b14aad02525274db19d6289a2/.github/workflows/tests.yaml#L35",
+  "https://raw.githubusercontent.com/olimsBgu/backend_main/5c8463ea62b7c22b14aad02525274db19d6289a2/pytest.ini",
+  "config without -n"
+ ]
+}

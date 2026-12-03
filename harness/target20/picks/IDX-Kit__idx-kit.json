@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check",
+  "sync\\-volume"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/.github/workflows/ci.yml#L121 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/.github/workflows/ci.yml#L87 step: npm run workers:check",
+     "https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/package.json#L42 workers:check: node --test tests/worker-config.test.mjs && node scripts/check-worker-config.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run workers:check",
+   "library": null,
+   "app_test": "test target: `npm run workers:check` in .",
+   "step_env": {
+    "IDX_TEST_WORKER_BUNDLES": "${{ runner.temp }}/worker-bundles"
+   },
+   "env": {
+    "IDX_TEST_LOG_DIR": "/tmp/idx-test-logs",
+    "WRANGLER_SEND_METRICS": "false",
+    "CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV": "false",
+    "IDX_TEST_WORKER_BUNDLES": "${{ runner.temp }}/worker-bundles",
+    "IDX_CLIENT_TARBALL": "${{ steps.client-package.outputs.tarball }}",
+    "IDX_RUNTIME": "worker"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sync-volume",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/.github/workflows/ci.yml#L121 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/.github/workflows/ci.yml#L308 step: node --test tests/setup/sync-online.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/setup/sync-online.test.ts",
+   "library": null,
+   "app_test": "test target: `node --test tests/setup/sync-online.test.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "sync\\-volume",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/IDX-Kit/idx-kit/c6f090873f258ed514dac755c689465280d91628/package.json#L42",
+  "",
+  ""
+ ]
+}

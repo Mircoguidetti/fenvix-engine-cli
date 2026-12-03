@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/Meraki-Hostel/Meeraki/f311a31975557c974c9dbe64e502d6438fdd2e54/.github/workflows/ci.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Meraki-Hostel/Meeraki/f311a31975557c974c9dbe64e502d6438fdd2e54/.github/workflows/ci.yml#L63 step: npm test",
+     "https://raw.githubusercontent.com/Meraki-Hostel/Meeraki/f311a31975557c974c9dbe64e502d6438fdd2e54/backend/package.json#L17 test: node --test --test-reporter=spec --test-concurrency=1 \"test/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://staypookie:staypookie@localhost:5432/staypookie_test",
+    "DATABASE_URL": "postgresql://staypookie:staypookie@localhost:5432/staypookie_test",
+    "DIRECT_URL": "postgresql://staypookie:staypookie@localhost:5432/staypookie_test"
+   },
+   "regex": "Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Meraki-Hostel/Meeraki/f311a31975557c974c9dbe64e502d6438fdd2e54/backend/package.json#L17",
+  "",
+  ""
+ ]
+}

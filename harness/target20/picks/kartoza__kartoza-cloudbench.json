@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-integration",
+   "name": "Integration Tests",
+   "postgres": "https://raw.githubusercontent.com/kartoza/kartoza-cloudbench/d162e273173e4d6dcab8ac7c1152b740e94308a7/.github/workflows/ci.yml#L179 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kartoza/kartoza-cloudbench/d162e273173e4d6dcab8ac7c1152b740e94308a7/.github/workflows/ci.yml#L204 step: pip install pytest pytest-django pytest-asyncio pytest-timeout httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-django pytest-asyncio pytest-timeout httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-django pytest-asyncio pytest-timeout httpx` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://testuser:testpass@localhost:5432/testdb"
+   },
+   "regex": "Integration\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kartoza/kartoza-cloudbench/d162e273173e4d6dcab8ac7c1152b740e94308a7/.github/workflows/ci.yml#L204",
+  "https://raw.githubusercontent.com/kartoza/kartoza-cloudbench/d162e273173e4d6dcab8ac7c1152b740e94308a7/pyproject.toml",
+  "config without -n"
+ ]
+}

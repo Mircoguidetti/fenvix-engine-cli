@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/swellwright/swellwright/c3657fb2d7d4782f41b499cf1c4616520b3ee6b1/.github/workflows/ci.yml#L38 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/swellwright/swellwright/c3657fb2d7d4782f41b499cf1c4616520b3ee6b1/.github/workflows/ci.yml#L131 step: pnpm run test --force",
+     "https://raw.githubusercontent.com/swellwright/swellwright/c3657fb2d7d4782f41b499cf1c4616520b3ee6b1/package.json#L21 test: turbo run test",
+     "https://raw.githubusercontent.com/swellwright/swellwright/c3657fb2d7d4782f41b499cf1c4616520b3ee6b1/apps/web/package.json#L12 test: tsc -p test/tsconfig.json && node --test \"test-dist/test/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test --force",
+   "library": null,
+   "app_test": "test target: `pnpm run test --force` in .",
+   "step_env": {
+    "SW_CI_API_RESULT_FILE": "${{ runner.temp }}/sw-required-api-tests"
+   },
+   "env": {
+    "SW_TEST_VALKEY_URL": "redis://127.0.0.1:6379",
+    "SW_CI_REQUIRE_API_TESTS": "1",
+    "NODE_OPTIONS": "--max-old-space-size=8192",
+    "CI_POSTGRES": "${{ job.services.postgres.id }}",
+    "SW_PRISMA_ENGINE_PREINSTALLED": "1",
+    "SW_CI_API_RESULT_FILE": "${{ runner.temp }}/sw-required-api-tests",
+    "SW_CI_CLUSTER_PREFIX": "sw-bundled-${{ github.run_id }}-${{ github.run_attempt }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/swellwright/swellwright/c3657fb2d7d4782f41b499cf1c4616520b3ee6b1/apps/web/package.json#L12",
+  "",
+  ""
+ ]
+}

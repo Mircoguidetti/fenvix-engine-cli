@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python:\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Python: tests",
+   "postgres": "https://raw.githubusercontent.com/overnightworks/presentator/fb62abfbffcf4a847f840be79267282bff69700e/.github/workflows/ci.yml#L68 services.postgres.image postgres:18.6-alpine3.24@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/overnightworks/presentator/fb62abfbffcf4a847f840be79267282bff69700e/.github/workflows/ci.yml#L117 step: uv run --locked pytest -n auto --cov=src"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --locked pytest -n auto --cov=src",
+   "library": null,
+   "app_test": "test target: `uv run --locked pytest -n auto --cov=src` in .",
+   "step_env": {
+    "PRESENTATOR_TEST_POSTGRES_URL": "postgresql://postgres@localhost:5432/postgres",
+    "PRESENTATOR_TEST_REDIS_URL": "redis://localhost:6379/0",
+    "PRESENTATOR_TEST_S3_BUCKET": "${{ steps.garage.outputs.bucket }}",
+    "COVERAGE_FILE": "reports/python-coverage/python.pytest"
+   },
+   "env": {
+    "PRESENTATOR_TEST_POSTGRES_URL": "postgresql://postgres@localhost:5432/postgres",
+    "PRESENTATOR_TEST_REDIS_URL": "redis://localhost:6379/0",
+    "PRESENTATOR_TEST_S3_BUCKET": "${{ steps.garage.outputs.bucket }}",
+    "COVERAGE_FILE": "reports/python-coverage/python.pytest"
+   },
+   "regex": "Python:\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/overnightworks/presentator/fb62abfbffcf4a847f840be79267282bff69700e/.github/workflows/ci.yml#L117",
+  "",
+  ""
+ ]
+}

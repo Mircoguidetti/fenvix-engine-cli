@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ tests\\ on\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "Integration tests on PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/SeraphInteractive/Platform/b2dd137d57c91314c164591f9196d40c1d61296b/.github/workflows/ci.yml#L54 services.postgres.image postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SeraphInteractive/Platform/b2dd137d57c91314c164591f9196d40c1d61296b/.github/workflows/ci.yml#L78 step: npx vitest run --project api --no-file-parallelism"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --project api --no-file-parallelism",
+   "library": null,
+   "app_test": "test target: `npx vitest run --project api --no-file-parallelism` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://platform:platform@127.0.0.1:5432/platform_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://platform:platform@127.0.0.1:5432/platform_test"
+   },
+   "regex": "Integration\\ tests\\ on\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/SeraphInteractive/Platform/b2dd137d57c91314c164591f9196d40c1d61296b/.github/workflows/ci.yml#L78",
+  "",
+  ""
+ ]
+}

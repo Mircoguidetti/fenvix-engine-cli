@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "support\\-reminders\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "CI",
+   "name": "support-reminders build",
+   "postgres": "https://raw.githubusercontent.com/guardian/support-reminders/7b61948d1983b4b4a167d6c31c457fe69db08e22/.github/workflows/ci.yml#L23 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/guardian/support-reminders/7b61948d1983b4b4a167d6c31c457fe69db08e22/.github/workflows/ci.yml#L61 step: pnpm test --silent",
+     "https://raw.githubusercontent.com/guardian/support-reminders/7b61948d1983b4b4a167d6c31c457fe69db08e22/package.json#L47 test: jest --maxWorkers=1 ./src"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test --silent",
+   "library": null,
+   "app_test": "test target: `pnpm test --silent` in .",
+   "step_env": {
+    "TEST_DB_URL": "postgresql://localhost/postgres",
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres"
+   },
+   "env": {
+    "TEST_DB_URL": "postgresql://localhost/postgres",
+    "TEST_DB_USER": "postgres",
+    "TEST_DB_PASSWORD": "postgres"
+   },
+   "regex": "support\\-reminders\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--maxWorkers=1 https://raw.githubusercontent.com/guardian/support-reminders/7b61948d1983b4b4a167d6c31c457fe69db08e22/package.json#L47",
+  "",
+  ""
+ ]
+}

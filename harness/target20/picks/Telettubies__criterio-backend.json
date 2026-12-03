@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pruebas"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pruebas",
+   "name": "Pruebas",
+   "postgres": "https://raw.githubusercontent.com/Telettubies/criterio-backend/fb5dd84882db4b797cc285c08abd3e1782635909/.github/workflows/ci.yml#L59 services.postgres.image pgvector/pgvector:0.8.0-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Telettubies/criterio-backend/fb5dd84882db4b797cc285c08abd3e1782635909/.github/workflows/ci.yml#L90 step: uv run pytest --junitxml=reporte-pruebas.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --junitxml=reporte-pruebas.xml",
+   "library": null,
+   "app_test": "test target: `uv run pytest --junitxml=reporte-pruebas.xml` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://ci:ci@127.0.0.1:5432/analizador_test"
+   },
+   "regex": "Pruebas",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Telettubies/criterio-backend/fb5dd84882db4b797cc285c08abd3e1782635909/.github/workflows/ci.yml#L90",
+  "https://raw.githubusercontent.com/Telettubies/criterio-backend/fb5dd84882db4b797cc285c08abd3e1782635909/pyproject.toml",
+  "config without -n"
+ ]
+}

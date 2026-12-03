@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ lint,\\ typecheck,\\ tests\\ \\&\\ coverage"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 lint, typecheck, tests & coverage",
+   "postgres": "https://raw.githubusercontent.com/Natimai-Solutions/natimai-ecommerce/2060f8e627763921fb4b862596c69096b18aaae3/.github/workflows/ci.yml#L129 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Natimai-Solutions/natimai-ecommerce/2060f8e627763921fb4b862596c69096b18aaae3/.github/workflows/ci.yml#L218 step: uv run coverage run -m pytest -n auto"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run coverage run -m pytest -n auto",
+   "library": null,
+   "app_test": "test target: `uv run coverage run -m pytest -n auto` in backend",
+   "step_env": {},
+   "env": {
+    "POSTGRES_SERVER": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "postgres",
+    "POSTGRES_DB": "fastapi_ecommerce_app",
+    "REDIS_SERVER": "localhost",
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/fastapi_ecommerce_test",
+    "STRICT_INTEGRATION_DB": "1",
+    "SECRET_KEY": "ci-only-not-a-secret",
+    "FIRST_SUPERUSER": "ci-superuser@example.com",
+    "FIRST_SUPERUSER_PASSWORD": "ci-only-password",
+    "UV_PYTHON": "3.14",
+    "UV_PYTHON_PREFERENCE": "only-system"
+   },
+   "regex": "Backend\\ \u2014\\ lint,\\ typecheck,\\ tests\\ \\&\\ coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/Natimai-Solutions/natimai-ecommerce/2060f8e627763921fb4b862596c69096b18aaae3/.github/workflows/ci.yml#L218",
+  "",
+  ""
+ ]
+}

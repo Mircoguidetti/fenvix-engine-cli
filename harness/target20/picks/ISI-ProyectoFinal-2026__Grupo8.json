@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(pytest\\ \\+\\ coverage\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend (pytest + coverage)",
+   "postgres": "https://raw.githubusercontent.com/ISI-ProyectoFinal-2026/Grupo8/6fdabb08c197ac446d8f74887141f0b719513a30/.github/workflows/test.yml#L27 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISI-ProyectoFinal-2026/Grupo8/6fdabb08c197ac446d8f74887141f0b719513a30/.github/workflows/test.yml step: pipenv run python -m pytest    tests/test_pago_exitoso_integracion.py    tests/test_payments_reserva.py    tests/test_payments_rechazo_contingencia.py    tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pipenv run python -m pytest    tests/test_pago_exitoso_integracion.py    tests/test_payments_reserva.py    tests/test_payments_rechazo_contingencia.py    tests/test_email_service.py    tests/test_confirmacion_pago_resend.py    -v",
+   "library": null,
+   "app_test": "test target: `pipenv run python -m pytest    tests/test_pago_exitoso_integracion.py    tests/test_payments_reserva.py    tests/test_payments_rechazo_contingencia.py    tests/` in ./backend",
+   "step_env": {},
+   "env": {
+    "AUTH_SECRET_KEY": "clave_falsa_para_tests",
+    "ARREPENTIMIENTO_SECRET_KEY": "clave_falsa_arrepentimiento_para_tests",
+    "MERCADOPAGO_ACCESS_TOKEN": "test_token",
+    "MERCADOPAGO_PUBLIC_KEY": "test_key",
+    "RESEND_API_KEY": "test_resend_key"
+   },
+   "regex": "Backend\\ \\(pytest\\ \\+\\ coverage\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ISI-ProyectoFinal-2026/Grupo8/6fdabb08c197ac446d8f74887141f0b719513a30/.github/workflows/test.yml",
+  "",
+  ""
+ ]
+}

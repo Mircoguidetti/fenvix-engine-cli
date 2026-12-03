@@ -1,0 +1,66 @@
+{
+ "workflow_file": "pr-ci.yml",
+ "workflow_path": ".github/workflows/pr-ci.yml",
+ "test_workflow_file": ".github/workflows/pr-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "TypeScript\\ \\+\\ Tests\\ \\+\\ Migrations\\ \\+\\ Build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "TypeScript + Tests + Migrations + Build",
+   "postgres": "https://raw.githubusercontent.com/robinswood-io/komuno/cfdf8f8dabe9808bef16b40a6d19f49d26d0c2c9/.github/workflows/pr-ci.yml#L32 services.postgres.image postgres:19.0-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/robinswood-io/komuno/cfdf8f8dabe9808bef16b40a6d19f49d26d0c2c9/.github/workflows/pr-ci.yml#L113 step: bun run test",
+     "https://raw.githubusercontent.com/robinswood-io/komuno/cfdf8f8dabe9808bef16b40a6d19f49d26d0c2c9/package.json#L8 test: bun x vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "bun run test",
+   "library": null,
+   "app_test": "test target: `bun run test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://ciuser:cipassword@localhost:5432/cidb",
+    "MIGRATIONS_DIR": "./migrations",
+    "SKIP_HISTORICAL_SEED": "true",
+    "REDIS_URL": "redis://localhost:6379",
+    "MINIO_ENDPOINT": "localhost",
+    "MINIO_ACCESS_KEY": "ci-minio-access",
+    "MINIO_SECRET_KEY": "ci-minio-secret-at-least-32-characters",
+    "SESSION_SECRET": "ci-session-secret-at-least-32-characters"
+   },
+   "regex": "TypeScript\\ \\+\\ Tests\\ \\+\\ Migrations\\ \\+\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/robinswood-io/komuno/cfdf8f8dabe9808bef16b40a6d19f49d26d0c2c9/package.json#L8",
+  "https://raw.githubusercontent.com/robinswood-io/komuno/cfdf8f8dabe9808bef16b40a6d19f49d26d0c2c9/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

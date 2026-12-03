@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-shard \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-shard",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sentania-labs/coppermind/df20cd606f49b5d614b2a72d026ffab187ad5f15/.github/workflows/ci.yml#L148 services.postgres.image pgvector/pgvector:0.8.7-pg16-trixie@sha256:9cf8b511f0e9a2c209b61430fc139f1ab9c75edbb31fb1751db6617b246a897a",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sentania-labs/coppermind/df20cd606f49b5d614b2a72d026ffab187ad5f15/.github/workflows/ci.yml step: make test-integration SHARDS=4 SHARD=${{ matrix.shard }}    | tee \"$RUNNER_TEMP/shard/shard-${{ matrix.shard }}.txt\"",
+     "https://raw.githubusercontent.com/sentania-labs/coppermind/df20cd606f49b5d614b2a72d026ffab187ad5f15/Makefile#L48 make test-integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-integration SHARDS=4 SHARD=${{ matrix.shard }}    | tee \"$RUNNER_TEMP/shard/shard-${{ matrix.shard }}.txt\"",
+   "library": null,
+   "app_test": "test target: `make test-integration SHARDS=4 SHARD=${{ matrix.shard }}    | tee \"$RUNNER_TEMP/shard/shard-${{ matrix.shard }}.txt\"` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "integration\\-shard \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/sentania-labs/coppermind/df20cd606f49b5d614b2a72d026ffab187ad5f15/Makefile#L48",
+  "",
+  ""
+ ]
+}

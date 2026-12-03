@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/.github/workflows/ci.yml#L90 services.postgres.image public.ecr.aws/docker/library/postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/.github/workflows/ci.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/backend/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {
+    "SHOWS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/foray_ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/foray_ci",
+    "SHOWS_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/foray_ci",
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/foray_ci"
+   },
+   "regex": "db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/backend/package.json#L11",
+  "https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\ \\(PostgreSQL\\ 17\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "integration (PostgreSQL ${{ matrix.postgres }})",
+   "postgres": "https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/.github/workflows/ci.yml#L240 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/.github/workflows/ci.yml#L282 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/package.json#L29 test:integration: sh -c 'turbo run test:integration \"$@\" && pnpm --filter @slugbase/db run test:integration:quiet' sh",
+     "https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/apps/slugbase/package.json#L12 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "SLUGBASE_TEST_PG_URL": "postgres://slugbase_ci:slugbase_ci@postgres:5432/postgres"
+   },
+   "regex": "integration\\ \\(PostgreSQL\\ 17\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgres": 17
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/apps/slugbase/package.json#L12",
+  "https://raw.githubusercontent.com/mdg-labs/slugbase/1997ebaa429953d493ad8f9b95a9b9a0974bbd48/apps/slugbase/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

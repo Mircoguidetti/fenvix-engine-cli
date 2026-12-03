@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-uc001"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-uc001",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/squad-1-UDF/back-end/3eb2b2357aae754e9af42c41ed3d0e65c4606b80/.github/workflows/ci.yml#L70 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/squad-1-UDF/back-end/3eb2b2357aae754e9af42c41ed3d0e65c4606b80/.github/workflows/ci.yml step: python -m pytest -q apps/tests/test_auth_postgres.py apps/tests/test_spaces_postgres.py apps/tests/test_spaces_api_postgres.py apps/tests/test_keys_postgres.py "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q apps/tests/test_auth_postgres.py apps/tests/test_spaces_postgres.py apps/tests/test_spaces_api_postgres.py apps/tests/test_keys_postgres.py apps/tests/test_key_loans_api_postgres.py apps/tests/test_bookings_postgres.py apps/tests/test_mvp_integration_postgres.py apps/tests/test_keys_api_postgres.py apps/tests/test_users_api_postgres.py apps/tests/test_integridade_postgres.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q apps/tests/test_auth_postgres.py apps/tests/test_spaces_postgres.py apps/tests/test_spaces_api_postgres.py apps/tests/test_keys_postgres.py ` in .",
+   "step_env": {},
+   "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "DB_NAME": "labtech_ci",
+    "DB_USER": "labtech",
+    "DB_PASSWORD": "",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432"
+   },
+   "regex": "postgres\\-uc001",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/squad-1-UDF/back-end/3eb2b2357aae754e9af42c41ed3d0e65c4606b80/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/squad-1-UDF/back-end/3eb2b2357aae754e9af42c41ed3d0e65c4606b80/pyproject.toml",
+  "config without -n"
+ ]
+}

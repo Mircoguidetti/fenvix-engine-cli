@@ -1,0 +1,60 @@
+{
+ "workflow_file": "wheels.yml",
+ "workflow_path": ".github/workflows/wheels.yml",
+ "test_workflow_file": ".github/workflows/wheels.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "COPY\\ integration\\ /\\ postgres\\ extra"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "COPY integration / postgres extra",
+   "postgres": "https://raw.githubusercontent.com/GreptimeTeam/greptimedb-python-sdk/0e0a5105a45ab930c2f49a1ff8aa7dd9cc9e9424/.github/workflows/wheels.yml#L183 step: docker run -d --name greptimedb-copy -p 4000:4000 -p 4003:4003 \"$GREPTIMEDB_IMAGE\" standalone start --http-addr 0.0.0.0:4000 --postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GreptimeTeam/greptimedb-python-sdk/0e0a5105a45ab930c2f49a1ff8aa7dd9cc9e9424/.github/workflows/wheels.yml#L195 step: uv run --no-cache --isolated --no-project --python 3.10 --with \"${core}[postgres]\" --with pytest python -m pytest tests/test_postgres_integration.py -m integrat"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-cache --isolated --no-project --python 3.10 --with \"${core}[postgres]\" --with pytest python -m pytest tests/test_postgres_integration.py -m integration -o addopts= -v",
+   "library": null,
+   "app_test": "test target: `uv run --no-cache --isolated --no-project --python 3.10 --with \"${core}[postgres]\" --with pytest python -m pytest tests/test_postgres_integration.py -m integrat` in .",
+   "step_env": {
+    "GREPTIMEDB_POSTGRES": "127.0.0.1:4003"
+   },
+   "env": {
+    "GREPTIMEDB_POSTGRES": "127.0.0.1:4003"
+   },
+   "regex": "COPY\\ integration\\ /\\ postgres\\ extra",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GreptimeTeam/greptimedb-python-sdk/0e0a5105a45ab930c2f49a1ff8aa7dd9cc9e9424/.github/workflows/wheels.yml#L195",
+  "https://raw.githubusercontent.com/GreptimeTeam/greptimedb-python-sdk/0e0a5105a45ab930c2f49a1ff8aa7dd9cc9e9424/pyproject.toml",
+  "config without -n"
+ ]
+}

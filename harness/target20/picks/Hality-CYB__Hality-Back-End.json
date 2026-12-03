@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci-pipeline.yml",
+ "workflow_path": ".github/workflows/ci-pipeline.yml",
+ "test_workflow_file": ".github/workflows/ci-pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ with\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Tests with PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/Hality-CYB/Hality-Back-End/8bb1b2c3d029e720385a77d310c253661b105b72/.github/workflows/ci-pipeline.yml#L69 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Hality-CYB/Hality-Back-End/8bb1b2c3d029e720385a77d310c253661b105b72/.github/workflows/ci-pipeline.yml#L105 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "hality",
+    "POSTGRES_PASSWORD": "hality",
+    "POSTGRES_DB": "hality",
+    "SECRET_KEY": "ci-only-secret-with-at-least-32-bytes",
+    "DEBUG": "false",
+    "DB_ECHO": "false"
+   },
+   "regex": "Tests\\ with\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Hality-CYB/Hality-Back-End/8bb1b2c3d029e720385a77d310c253661b105b72/.github/workflows/ci-pipeline.yml#L105",
+  "https://raw.githubusercontent.com/Hality-CYB/Hality-Back-End/8bb1b2c3d029e720385a77d310c253661b105b72/pyproject.toml",
+  "config without -n"
+ ]
+}

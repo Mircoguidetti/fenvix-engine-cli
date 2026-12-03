@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/portward-ai/portward-mcp/8a0051c2177d3729686fd9f9438073f899ef9e06/.github/workflows/ci.yml#L28 step: docker run -d --name pg -e POSTGRES_PASSWORD=pw -p 127.0.0.1:15432:5432 postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/portward-ai/portward-mcp/8a0051c2177d3729686fd9f9438073f899ef9e06/.github/workflows/ci.yml#L31 step: uv run --frozen pytest -q -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q -p no:cacheprovider` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "release.yml",
+   ".github/workflows/release.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/portward-ai/portward-mcp/8a0051c2177d3729686fd9f9438073f899ef9e06/.github/workflows/ci.yml#L31",
+  "https://raw.githubusercontent.com/portward-ai/portward-mcp/8a0051c2177d3729686fd9f9438073f899ef9e06/pyproject.toml",
+  "config without -n"
+ ]
+}

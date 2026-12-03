@@ -1,0 +1,50 @@
+{
+ "workflow_file": "waouh-chat-v2-validate.yml",
+ "workflow_path": ".github/workflows/waouh-chat-v2-validate.yml",
+ "test_workflow_file": ".github/workflows/waouh-chat-v2-validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/starlab007007/botbenin/ad300109d573b2e90d7e86a1896e1990ed661055/.github/workflows/waouh-chat-v2-validate.yml#L17 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/starlab007007/botbenin/ad300109d573b2e90d7e86a1896e1990ed661055/.github/workflows/waouh-chat-v2-validate.yml#L45 step: npx --yes -p vitest@2.1.9 -p jsdom@24.1.3 vitest run src/components/waouh/__tests__/waouh-chat-sync-flow.lock.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx --yes -p vitest@2.1.9 -p jsdom@24.1.3 vitest run src/components/waouh/__tests__/waouh-chat-sync-flow.lock.test.ts",
+   "library": null,
+   "app_test": "test target: `npx --yes -p vitest@2.1.9 -p jsdom@24.1.3 vitest run src/components/waouh/__tests__/waouh-chat-sync-flow.lock.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres",
+    "PSQL": "psql -h localhost -U postgres"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/starlab007007/botbenin/ad300109d573b2e90d7e86a1896e1990ed661055/.github/workflows/waouh-chat-v2-validate.yml#L45",
+  "https://raw.githubusercontent.com/starlab007007/botbenin/ad300109d573b2e90d7e86a1896e1990ed661055/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

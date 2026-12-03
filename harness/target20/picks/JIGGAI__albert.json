@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/JIGGAI/albert/830f1328acd3d1ddb81a829027e8e6df2364518a/.github/workflows/ci.yml#L22 services.postgres.image pgvector/pgvector:0.8.6-pg17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JIGGAI/albert/830f1328acd3d1ddb81a829027e8e6df2364518a/.github/workflows/ci.yml#L66 step: node --test 'tests/openclaw_plugin/*.test.mjs'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test 'tests/openclaw_plugin/*.test.mjs'",
+   "library": null,
+   "app_test": "test target: `node --test 'tests/openclaw_plugin/*.test.mjs'` in .",
+   "step_env": {},
+   "env": {
+    "ALBERT_TEST_FALKORDB_URL": "redis://127.0.0.1:6379",
+    "ALBERT_TEST_NEO4J_URL": "bolt://127.0.0.1:7687",
+    "ALBERT_TEST_NEO4J_PASSWORD": "ci-neo4j-password",
+    "ALBERT_API_KEY_PEPPER": "ci-pepper-that-is-longer-than-thirty-two-characters",
+    "ALBERT_POSTGRES_PASSWORD": "ci-database-password",
+    "ALBERT_DATABASE_URL": "postgresql+psycopg://albert:albert@127.0.0.1:5432/albert",
+    "ALBERT_EMBEDDING_PROVIDER": "hashing",
+    "ALBERT_EMBEDDING_DIMENSIONS": "384"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/JIGGAI/albert/830f1328acd3d1ddb81a829027e8e6df2364518a/.github/workflows/ci.yml#L66",
+  "",
+  ""
+ ]
+}

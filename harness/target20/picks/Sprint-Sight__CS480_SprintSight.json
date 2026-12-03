@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/Sprint-Sight/CS480_SprintSight/b2c4e2564026f44114a80a14040bde3251ba0356/.github/workflows/ci.yml#L100 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sprint-Sight/CS480_SprintSight/b2c4e2564026f44114a80a14040bde3251ba0356/.github/workflows/ci.yml#L136 step: pytest --cov=app --cov-report=term-missing --cov-report=xml -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=app --cov-report=term-missing --cov-report=xml -q",
+   "library": null,
+   "app_test": "test target: `pytest --cov=app --cov-report=term-missing --cov-report=xml -q` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sprintsight_test"
+   },
+   "regex": "Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Sprint-Sight/CS480_SprintSight/b2c4e2564026f44114a80a14040bde3251ba0356/.github/workflows/ci.yml#L136",
+  "https://raw.githubusercontent.com/Sprint-Sight/CS480_SprintSight/b2c4e2564026f44114a80a14040bde3251ba0356/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

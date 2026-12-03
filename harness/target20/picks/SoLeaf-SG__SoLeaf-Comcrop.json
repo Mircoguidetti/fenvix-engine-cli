@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-and\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-and-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SoLeaf-SG/SoLeaf-Comcrop/631b16fe244d12bc5db79bb038d1e34a24bfd65e/.github/workflows/ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SoLeaf-SG/SoLeaf-Comcrop/631b16fe244d12bc5db79bb038d1e34a24bfd65e/.github/workflows/ci.yml#L43 step: npm test",
+     "https://raw.githubusercontent.com/SoLeaf-SG/SoLeaf-Comcrop/631b16fe244d12bc5db79bb038d1e34a24bfd65e/package.json#L19 test: npm test --prefix server",
+     "https://raw.githubusercontent.com/SoLeaf-SG/SoLeaf-Comcrop/631b16fe244d12bc5db79bb038d1e34a24bfd65e/server/package.json#L18 test: node --env-file-if-exists=.env --import ./tests/setup-env.js --test --test-concurrency=1 tests/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://tyllage:tyllage_ci_only@localhost:5432/tyllage_test"
+   },
+   "regex": "test\\-and\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/SoLeaf-SG/SoLeaf-Comcrop/631b16fe244d12bc5db79bb038d1e34a24bfd65e/server/package.json#L18",
+  "",
+  ""
+ ]
+}

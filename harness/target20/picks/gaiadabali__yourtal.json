@@ -1,0 +1,74 @@
+{
+ "workflow_file": "integration.yml",
+ "workflow_path": ".github/workflows/integration.yml",
+ "test_workflow_file": ".github/workflows/integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Postgres\\-backed\\ suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Postgres-backed suites",
+   "postgres": "https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/.github/workflows/integration.yml#L75 services.postgres.image postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/.github/workflows/integration.yml#L496 step: pnpm exec turbo run test --concurrency=1 --filter='!@yourtal/db' --filter='!@yourtal/idempotency' --filter='!@yourtal/api' --filter='!@yourtal/ledger-service' -",
+     "https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/apps/api/package.json#L13 test: node ../../packages/db/scripts/with-test-db.mjs -- vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/.github/workflows/integration.yml#L415 step `Start live ledger + voucher (F43)`: APP_ENV=dev \"$RUNNER_TEMP/wv-ledger\" </dev/null >\"$RUNNER_TEMP/wv-ledger.log\" 2>&1 &",
+   "cmd": "pnpm exec turbo run test --concurrency=1 --filter='!@yourtal/db' --filter='!@yourtal/idempotency' --filter='!@yourtal/api' --filter='!@yourtal/ledger-service' --filter='!@yourtal/voucher-service' 2>&1 | tee /tmp/sweep.log",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --concurrency=1 --filter='!@yourtal/db' --filter='!@yourtal/idempotency' --filter='!@yourtal/api' --filter='!@yourtal/ledger-service' -` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://yourtal_app:app_local_only@127.0.0.1:26432/yourtal",
+    "DATABASE_OWNER_URL": "postgres://yourtal:yourtal_local_only@127.0.0.1:26432/yourtal",
+    "PDP_BASE_URL": "http://127.0.0.1:26592",
+    "S3_ENDPOINT": "http://127.0.0.1:26900",
+    "CHECKPOINT_TOKEN_SECRET": "ci-only-checkpoint-signing-key-not-a-real-secret",
+    "WEBHOOK_SECRET_ENCRYPTION_KEY": "ci-only-webhook-secret-encryption-key-not-a-real-secret",
+    "SNAP_APP_PARTNER_SECRET": "ci-only-snap-app-partner-secret-not-a-real-secret",
+    "S3_ACCESS_KEY": "yourtal",
+    "S3_SECRET_KEY": "yourtal_local_only",
+    "S3_BUCKET": "yourtal-media",
+    "WALLET_VOUCHER_LIVE": "1",
+    "LEDGER_MODE": "live",
+    "LEDGER_BASE_URL": "http://127.0.0.1:27110",
+    "VOUCHER_BASE_URL": "http://127.0.0.1:27111",
+    "PORT": "26344",
+    "API_INTERNAL_URL": "http://127.0.0.1:26344"
+   },
+   "regex": "Postgres\\-backed\\ suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/apps/api/vitest.config.ts#L160",
+  "https://raw.githubusercontent.com/gaiadabali/yourtal/f84c006902c7d1160a4f9d890977c006c7636c0b/apps/api/vitest.config.ts#L160",
+  ""
+ ]
+}

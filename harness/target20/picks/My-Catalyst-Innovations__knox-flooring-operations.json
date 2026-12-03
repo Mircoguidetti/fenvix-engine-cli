@@ -1,0 +1,62 @@
+{
+ "workflow_file": "catalyst-linux-verification.yml",
+ "workflow_path": ".github/workflows/catalyst-linux-verification.yml",
+ "test_workflow_file": ".github/workflows/catalyst-linux-verification.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/My-Catalyst-Innovations/knox-flooring-operations/3407cd080febbd9dafb7a02300fb0845431952b4/.github/workflows/catalyst-linux-verification.yml#L22 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/My-Catalyst-Innovations/knox-flooring-operations/3407cd080febbd9dafb7a02300fb0845431952b4/.github/workflows/catalyst-linux-verification.yml#L75 step: node --test scripts/maintenance.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/maintenance.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/maintenance.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://catalyst_ci:synthetic-ci-database-password@127.0.0.1:5432/catalyst_test",
+    "BACKGROUND_WORKERS_ENABLED": "false",
+    "DEMO_MODE": "true",
+    "DEMO_ACCESS_ENABLED": "false",
+    "CATALYST_ISOLATED_TEST": "false",
+    "CATALYST_ISOLATED_TEST_BUILD": "false",
+    "OWNER_EMAIL": "owner@image.test",
+    "OWNER_INITIAL_PASSWORD": "Synthetic-image-check-password",
+    "BASE_PATH": "/",
+    "PORT": "8080",
+    "TMPDIR": "/tmp",
+    "DATABASE_URL": "${{ env.TEST_DATABASE_URL }}",
+    "CI_IMAGE_MODE": "recovery",
+    "CI_IMAGE_BASE_URL": "http://127.0.0.1:18081"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/My-Catalyst-Innovations/knox-flooring-operations/3407cd080febbd9dafb7a02300fb0845431952b4/.github/workflows/catalyst-linux-verification.yml#L75",
+  "",
+  ""
+ ]
+}

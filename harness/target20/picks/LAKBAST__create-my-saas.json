@@ -1,0 +1,64 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Fastify\\ starter"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "fastify",
+   "name": "Fastify starter",
+   "postgres": "https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/.github/workflows/verify.yml#L191 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/.github/workflows/verify.yml#L334 step: pnpm run test",
+     "https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/templates/backend/fastify-starter/package.json#L16 test: node --import tsx --test test/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test",
+   "library": null,
+   "app_test": "test target: `pnpm run test` in templates/backend/fastify-starter",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/fastify_starter",
+    "FRONTEND_URL": "http://localhost:3000",
+    "CORS_ORIGINS": "http://localhost:3000",
+    "SECRET_KEY": "ci-only-secret-that-is-long-enough-for-validation",
+    "REDIS_URL": "redis://localhost:6379",
+    "REDIS_INTEGRATION_TESTS": "1"
+   },
+   "regex": "Fastify\\ starter",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LAKBAST/create-my-saas/305ea710e808c44e700c3a0ca90d8565c914efc8/templates/backend/fastify-starter/package.json#L16",
+  "",
+  ""
+ ]
+}

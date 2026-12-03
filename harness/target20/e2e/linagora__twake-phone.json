@@ -1,0 +1,18 @@
+{
+ "repo": "linagora/twake-phone",
+ "jobs": [
+  {
+   "job_id": "sip-e2e",
+   "name": "SIP (OpenSIPS, rtpengine, ${{ matrix.browser }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/linagora/twake-phone/deed50c29ffae788061208b75678c46eeadfb76e/.github/workflows/ci.yml",
+   "regex": "SIP\\ \\(OpenSIPS,\\ rtpengine,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,56 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SAEON/nccrd-server/bab8d50c409e9b0ecf430029dd404786065dfd64/.github/workflows/main.yml#L83 compose step: docker compose up (postgres image in test/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SAEON/nccrd-server/bab8d50c409e9b0ecf430029dd404786065dfd64/.github/workflows/main.yml#L89 step: coverage run -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "coverage run -m pytest",
+   "library": null,
+   "app_test": "test target: `coverage run -m pytest` in nccrd-server/test",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SAEON/nccrd-server/bab8d50c409e9b0ecf430029dd404786065dfd64/.github/workflows/main.yml#L89",
+  "",
+  ""
+ ]
+}

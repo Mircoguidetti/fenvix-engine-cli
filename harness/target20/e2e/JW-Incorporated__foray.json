@@ -1,0 +1,18 @@
+{
+ "repo": "JW-Incorporated/foray",
+ "jobs": [
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "test/playwright/playwright.config.mjs workers: process.env.CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/JW-Incorporated/foray/6b29c719cbd5bf2f91e09b4f6b551b0c399d22bf/test/playwright/playwright.config.mjs",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

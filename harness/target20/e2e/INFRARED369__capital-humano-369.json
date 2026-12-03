@@ -1,0 +1,30 @@
+{
+ "repo": "INFRARED369/capital-humano-369",
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build de PRODUCCI\u00d3N + CSP + secretos + smoke + Lighthouse",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/playwright.config.ts",
+   "regex": "Build\\ de\\ PRODUCCI\u00d3N\\ \\+\\ CSP\\ \\+\\ secretos\\ \\+\\ smoke\\ \\+\\ Lighthouse( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "E2E completo (build de PRUEBA, desktop + iPhone 13 + Pixel 7 + rendimiento)",
+   "file": ".github/workflows/deploy.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: CI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/playwright.config.ts",
+   "regex": "E2E\\ completo\\ \\(build\\ de\\ PRUEBA,\\ desktop\\ \\+\\ iPhone\\ 13\\ \\+\\ Pixel\\ 7\\ \\+\\ rendimiento\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

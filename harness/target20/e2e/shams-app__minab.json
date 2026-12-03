@@ -1,0 +1,42 @@
+{
+ "repo": "shams-app/minab",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/example-browser.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/shams-app/minab/652f5bc048a413742adf3fb03b3e23d0333e7e95/.github/workflows/example-browser.yml",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/example-nestjs.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/shams-app/minab/652f5bc048a413742adf3fb03b3e23d0333e7e95/.github/workflows/example-nestjs.yml",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright",
+   "name": "playwright",
+   "file": ".github/workflows/site-checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playground/playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/shams-app/minab/652f5bc048a413742adf3fb03b3e23d0333e7e95/playground/playwright.config.ts",
+   "regex": "playwright( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

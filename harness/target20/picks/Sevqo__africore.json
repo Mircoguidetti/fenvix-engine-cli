@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tests\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": "Tests (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/Sevqo/africore/352d65d0ebac48f57c94f767019908a75c4a22df/.github/workflows/ci.yml#L35 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sevqo/africore/352d65d0ebac48f57c94f767019908a75c4a22df/.github/workflows/ci.yml#L59 step: npm run test:pg 2>&1 | tee pg-tests.log",
+     "https://raw.githubusercontent.com/Sevqo/africore/352d65d0ebac48f57c94f767019908a75c4a22df/package.json#L18 test:pg: npm run build && node --test --test-concurrency=1 \"dist/__tests__/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:pg 2>&1 | tee pg-tests.log",
+   "library": null,
+   "app_test": "test target: `npm run test:pg 2>&1 | tee pg-tests.log` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/afriscore_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/afriscore_test"
+   },
+   "regex": "Tests\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Sevqo/africore/352d65d0ebac48f57c94f767019908a75c4a22df/package.json#L18",
+  "",
+  ""
+ ]
+}

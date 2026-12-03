@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GeneQuestOrg/GeneGuidelines/5a407d336cb95550bc1047249b12a60524eebbde/.github/workflows/ci.yml#L31 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GeneQuestOrg/GeneGuidelines/5a407d336cb95550bc1047249b12a60524eebbde/.github/workflows/ci.yml step: python3 -m pytest backend/tests backend/content/tests -q    --ignore=backend/tests/test_pubmed_flow_agentic.py    --ignore=backend/tests/test_pubmed_authors_fet"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "python3 -m pytest backend/tests backend/content/tests -q    --ignore=backend/tests/test_pubmed_flow_agentic.py    --ignore=backend/tests/test_pubmed_authors_fetch_executor.py",
+   "library": null,
+   "app_test": "test target: `python3 -m pytest backend/tests backend/content/tests -q    --ignore=backend/tests/test_pubmed_flow_agentic.py    --ignore=backend/tests/test_pubmed_authors_fet` in .",
+   "step_env": {
+    "OPENAI_API_KEY": "sk-test-dummy",
+    "AGENT_NO_MCP": "1",
+    "DB_URL": "postgresql://ggapp:testpass@localhost:5432/geneguidelines"
+   },
+   "env": {
+    "OPENAI_API_KEY": "sk-test-dummy",
+    "AGENT_NO_MCP": "1",
+    "DB_URL": "postgresql://ggapp:testpass@localhost:5432/geneguidelines"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "deploy-azure.yml",
+   ".github/workflows/deploy-azure.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GeneQuestOrg/GeneGuidelines/5a407d336cb95550bc1047249b12a60524eebbde/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/GeneQuestOrg/GeneGuidelines/5a407d336cb95550bc1047249b12a60524eebbde/pyproject.toml",
+  "config without -n"
+ ]
+}

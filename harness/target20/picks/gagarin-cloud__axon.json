@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gagarin-cloud/axon/5c2adc1a2e2efa5b6520d9e069221062b51647e2/.github/workflows/ci.yml#L13 services.db.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gagarin-cloud/axon/5c2adc1a2e2efa5b6520d9e069221062b51647e2/.github/workflows/ci.yml#L40 step: npm test",
+     "https://raw.githubusercontent.com/gagarin-cloud/axon/5c2adc1a2e2efa5b6520d9e069221062b51647e2/package.json#L19 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://axon:axon@localhost:5432/axon",
+    "ONNXRUNTIME_NODE_INSTALL": "skip"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/gagarin-cloud/axon/5c2adc1a2e2efa5b6520d9e069221062b51647e2/vitest.config.ts#L7",
+  "https://raw.githubusercontent.com/gagarin-cloud/axon/5c2adc1a2e2efa5b6520d9e069221062b51647e2/vitest.config.ts#L7",
+  ""
+ ]
+}

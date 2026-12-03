@@ -1,0 +1,62 @@
+{
+ "workflow_file": "static-analysis.yml",
+ "workflow_path": ".github/workflows/static-analysis.yml",
+ "test_workflow_file": ".github/workflows/static-analysis.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/metrka/metrka-core/65d4cf6c897aa9a5928b43a271a588eecd41041c/.github/workflows/static-analysis.yml#L113 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/metrka/metrka-core/65d4cf6c897aa9a5928b43a271a588eecd41041c/.github/workflows/static-analysis.yml#L195 step: python -m pytest -m integration -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -m integration -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest -m integration -q` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "postgres",
+    "METRKA_MIGRATION_OWNER_ROLE": "metrka_owner",
+    "METRKA_MIGRATION_DSN": "dbname=metrka_migration_test host=127.0.0.1 port=5432 user=metrka_migrator password=metrka_migrator_ci",
+    "METRKA_OPERATIONS_DSN": "dbname=metrka_migration_test host=127.0.0.1 port=5432 user=metrka_operator password=metrka_operator_ci",
+    "METRKA_MIGRATION_TEST_DSN": "dbname=metrka_migration_test host=127.0.0.1 port=5432 user=postgres password=postgres"
+   },
+   "regex": "postgres\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/metrka/metrka-core/65d4cf6c897aa9a5928b43a271a588eecd41041c/.github/workflows/static-analysis.yml#L195",
+  "https://raw.githubusercontent.com/metrka/metrka-core/65d4cf6c897aa9a5928b43a271a588eecd41041c/pyproject.toml",
+  "config without -n"
+ ]
+}

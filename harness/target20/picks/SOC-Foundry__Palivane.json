@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rls"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rls",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SOC-Foundry/Palivane/e914f50fd1008b9ef42eaac812bd81bed08703a0/.github/workflows/ci.yml#L276 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SOC-Foundry/Palivane/e914f50fd1008b9ef42eaac812bd81bed08703a0/.github/workflows/ci.yml#L562 step: python -m pytest tests/test_rls.py tests/test_rls_session_binding_pg.py tests/test_rls_fail_closed.py -q -rs | tee /tmp/rls.txt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/test_rls.py tests/test_rls_session_binding_pg.py tests/test_rls_fail_closed.py -q -rs | tee /tmp/rls.txt",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/test_rls.py tests/test_rls_session_binding_pg.py tests/test_rls_fail_closed.py -q -rs | tee /tmp/rls.txt` in backend",
+   "step_env": {
+    "PALIVANE_RLS_TEST_URL": "postgresql://palivane_rls:rls@127.0.0.1:5432/palivane"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://palivane:palivane@127.0.0.1:5432/palivane",
+    "PALIVANE_SECRET_KEY": "ci-only-not-a-real-key-0123456789abcdef",
+    "PGPASSWORD": "palivane",
+    "PALIVANE_RLS_TEST_URL": "postgresql://palivane_rls:rls@127.0.0.1:5432/palivane"
+   },
+   "regex": "rls",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SOC-Foundry/Palivane/e914f50fd1008b9ef42eaac812bd81bed08703a0/.github/workflows/ci.yml#L562",
+  "https://raw.githubusercontent.com/SOC-Foundry/Palivane/e914f50fd1008b9ef42eaac812bd81bed08703a0/backend/pytest.ini",
+  "config without -n"
+ ]
+}

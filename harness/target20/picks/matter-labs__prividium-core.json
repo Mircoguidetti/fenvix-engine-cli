@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build and test",
+   "postgres": "https://raw.githubusercontent.com/matter-labs/prividium-core/657c40ca4ad5ec57e3e19eb1d02027d7448681c7/.github/workflows/ci.yml#L30 step: docker run -d --name prividium-test-postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/matter-labs/prividium-core/657c40ca4ad5ec57e3e19eb1d02027d7448681c7/.github/workflows/ci.yml#L77 step: pnpm test",
+     "https://raw.githubusercontent.com/matter-labs/prividium-core/657c40ca4ad5ec57e3e19eb1d02027d7448681c7/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/matter-labs/prividium-core/657c40ca4ad5ec57e3e19eb1d02027d7448681c7/vitest.config.ts#L10",
+  "https://raw.githubusercontent.com/matter-labs/prividium-core/657c40ca4ad5ec57e3e19eb1d02027d7448681c7/vitest.config.ts#L10",
+  "config not literal"
+ ]
+}

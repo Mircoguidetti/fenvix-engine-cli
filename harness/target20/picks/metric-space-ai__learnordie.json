@@ -1,0 +1,92 @@
+{
+ "workflow_file": "e2e.yml",
+ "workflow_path": ".github/workflows/e2e.yml",
+ "test_workflow_file": ".github/workflows/e2e.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Production\\ smoke"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "production-smoke",
+   "name": "Production smoke",
+   "postgres": "https://raw.githubusercontent.com/metric-space-ai/learnordie/d94f8a594dbea7e4bd9b4872fcdaf5c7342b5dfe/.github/workflows/e2e.yml#L22 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/metric-space-ai/learnordie/d94f8a594dbea7e4bd9b4872fcdaf5c7342b5dfe/.github/workflows/e2e.yml#L68 step: node --experimental-strip-types --import ./scripts/alias-register.mjs --test --test-concurrency=2 src/lib/audio-capture.test.ts src/lib/live-operation-scope.tes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --experimental-strip-types --import ./scripts/alias-register.mjs --test --test-concurrency=2 src/lib/audio-capture.test.ts src/lib/live-operation-scope.test.ts src/server/lecture-script-context.test.ts src/lib/learning-score.test.ts",
+   "library": null,
+   "app_test": "test target: `node --experimental-strip-types --import ./scripts/alias-register.mjs --test --test-concurrency=2 src/lib/audio-capture.test.ts src/lib/live-operation-scope.tes` in .",
+   "step_env": {},
+   "env": {
+    "CI": "true",
+    "E2E_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/learnordie_e2e_smoke",
+    "NEXT_PUBLIC_APP_URL": "https://ci.learnordie.app",
+    "QUESTION_REVIEW_TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "LEARNBUDDY_AI_PROVIDER": "learnordie-responses",
+    "E2E_AI_PROVIDER": "learnordie-responses",
+    "E2E_EVIDENCE_SCOPE": "student-draft-races",
+    "E2E_STUDENT_DRAFT_DELAY_MS": "18000",
+    "E2E_STUDENT_DRAFT_DELAY_MARKER": "E2E_SLOW_STUDENT_DRAFT",
+    "LEARNBUDDY_CHAT_QUESTION_LIMIT_PER_WINDOW": "3",
+    "DATABASE_URL": "${{ env.E2E_DATABASE_URL }}",
+    "LEARNBUDDY_DEPLOYMENT_ENV": "production",
+    "AUTH_SECRET": "learnordie-production-secret-with-more-than-32-characters",
+    "LEARNBUDDY_MAIL_PROVIDER": "resend",
+    "RESEND_API_KEY": "re_live_like_abcdefghijklmnopqrstuvwxyz123456",
+    "EMAIL_FROM": "learnordie.app <noreply@learnordie.app>",
+    "LEARNBUDDY_JOB_PROVIDER": "database",
+    "LEARNBUDDY_WORKER_SECRET": "worker-secret-with-more-than-32-characters",
+    "CRON_SECRET": "cron-secret-with-more-than-32-characters",
+    "LEARNBUDDY_STORAGE_PROVIDER": "http",
+    "LEARNBUDDY_STORAGE_ENDPOINT": "https://storage.learnordie.app",
+    "LEARNBUDDY_STORAGE_API_KEY": "storage_live_like_abcdefghijklmnopqrstuvwxyz123456",
+    "LEARNORDIE_LLM_PROXY_API_KEY": "learnordie_llm_live_like_abcdefghijklmnopqrstuvwxyz123456",
+    "LEARNORDIE_MINIMAX_API_KEY": "minimax_live_like_abcdefghijklmnopqrstuvwxyz123456",
+    "LEARNBUDDY_LECTURER_ASSISTANT_PROVIDER": "ai",
+    "LEARNBUDDY_CHAT_MODERATION_PROVIDER": "ai",
+    "LEARNBUDDY_QUESTION_GENERATOR": "ai",
+    "LEARNBUDDY_EMBEDDING_PROVIDER": "disabled",
+    "LEARNBUDDY_OCR_PROVIDER": "http",
+    "LEARNBUDDY_OCR_BASE_URL": "https://ocr.learnordie.app",
+    "LEARNBUDDY_OCR_API_KEY": "ocr_live_like_abcdefghijklmnopqrstuvwxyz123456",
+    "LEARNBUDDY_OCR_MODEL": "learnbuddy-ocr",
+    "LEARNBUDDY_STT_PROVIDER": "minimax",
+    "LEARNBUDDY_STT_MODEL": "asr-1.0",
+    "LEARNBUDDY_STT_LANGUAGE": "de"
+   },
+   "regex": "Production\\ smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/metric-space-ai/learnordie/d94f8a594dbea7e4bd9b4872fcdaf5c7342b5dfe/.github/workflows/e2e.yml#L68",
+  "",
+  ""
+ ]
+}

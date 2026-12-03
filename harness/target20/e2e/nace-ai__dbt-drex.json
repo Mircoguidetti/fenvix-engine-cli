@@ -1,0 +1,30 @@
+{
+ "repo": "nace-ai/dbt-drex",
+ "jobs": [
+  {
+   "job_id": "compile-and-duckdb",
+   "name": "Compile on every adapter; DuckDB end to end",
+   "file": ".github/workflows/Tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nace-ai/dbt-drex/cc022350c770d388b87c32e26145d25cc5686bff/.github/workflows/Tests.yml",
+   "regex": "Compile\\ on\\ every\\ adapter;\\ DuckDB\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "clickhouse",
+   "name": "ClickHouse end to end",
+   "file": ".github/workflows/Tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/nace-ai/dbt-drex/cc022350c770d388b87c32e26145d25cc5686bff/.github/workflows/Tests.yml",
+   "regex": "ClickHouse\\ end\\ to\\ end( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

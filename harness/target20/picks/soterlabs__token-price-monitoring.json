@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/soterlabs/token-price-monitoring/22a83e7349b43b1957aa7f618dbe2f156fcb1aa1/.github/workflows/ci.yml#L10 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/soterlabs/token-price-monitoring/22a83e7349b43b1957aa7f618dbe2f156fcb1aa1/.github/workflows/ci.yml#L27 step: npm test",
+     "https://raw.githubusercontent.com/soterlabs/token-price-monitoring/22a83e7349b43b1957aa7f618dbe2f156fcb1aa1/package.json#L16 test: node --import tsx --test test/**/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sky_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/soterlabs/token-price-monitoring/22a83e7349b43b1957aa7f618dbe2f156fcb1aa1/package.json#L16",
+  "",
+  ""
+ ]
+}

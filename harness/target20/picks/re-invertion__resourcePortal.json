@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Installer\\ \\+\\ application\\ validation"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Installer + application validation",
+   "postgres": "https://raw.githubusercontent.com/re-invertion/resourcePortal/739eff6ec5f17e36ed369d8e23148d87aabd5050/.github/workflows/ci.yml#L67 step: docker run --rm --entrypoint /bin/bash resourceportal-postgres-ci -ec 'command -v flock && test -x /usr/local/bin/resourceportal-postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/re-invertion/resourcePortal/739eff6ec5f17e36ed369d8e23148d87aabd5050/.github/workflows/ci.yml#L48 step: npm run test:catalog",
+     "https://raw.githubusercontent.com/re-invertion/resourcePortal/739eff6ec5f17e36ed369d8e23148d87aabd5050/package.json#L22 test:catalog: node --test test/fastfix-test-plan.test.mjs test/release-validation-mode.test.mjs test/test-*.test.mjs && node scripts/test-catalog.mjs && node scripts/test-mat"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:catalog",
+   "library": null,
+   "app_test": "test target: `npm run test:catalog` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://resource_portal:resource_portal@localhost:5432/resource_portal?schema=public",
+    "AUTH_MODE": "dev",
+    "RESOURCE_ENCRYPTION_KEY": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+   },
+   "regex": "Installer\\ \\+\\ application\\ validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "release-readiness.yml",
+   ".github/workflows/release-readiness.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/re-invertion/resourcePortal/739eff6ec5f17e36ed369d8e23148d87aabd5050/package.json#L22",
+  "",
+  ""
+ ]
+}

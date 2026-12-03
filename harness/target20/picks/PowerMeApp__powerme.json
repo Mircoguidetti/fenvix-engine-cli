@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \u00b7\\ Typecheck\\ \u00b7\\ Test\\ \u00b7\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Lint \u00b7 Typecheck \u00b7 Test \u00b7 Build",
+   "postgres": "https://raw.githubusercontent.com/PowerMeApp/powerme/535fc922d31d82f70957ea6fdf7baf28a9e36b92/.github/workflows/ci.yml#L29 services.postgres.image postgres:16.4-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PowerMeApp/powerme/535fc922d31d82f70957ea6fdf7baf28a9e36b92/.github/workflows/ci.yml#L89 step: node --test scripts/tc-coverage.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/tc-coverage.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/tc-coverage.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://powerme:powerme@localhost:5432/powerme_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "MB03_TEST_ADMIN_DATABASE_URL": "postgresql://powerme:powerme@127.0.0.1:5432/postgres",
+    "MB03_ALLOW_CREATE_TEST_DATABASE": "true"
+   },
+   "regex": "Lint\\ \u00b7\\ Typecheck\\ \u00b7\\ Test\\ \u00b7\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/PowerMeApp/powerme/535fc922d31d82f70957ea6fdf7baf28a9e36b92/.github/workflows/ci.yml#L89",
+  "",
+  ""
+ ]
+}

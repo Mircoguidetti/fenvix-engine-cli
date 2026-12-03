@@ -1,0 +1,60 @@
+{
+ "workflow_file": "test-backend.yml",
+ "workflow_path": ".github/workflows/test-backend.yml",
+ "test_workflow_file": ".github/workflows/test-backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oblidog/oblidog-ledger/8de779b1793e91c16b24f2da738b8805f1394210/.github/workflows/test-backend.yml#L156 compose step: docker compose up (postgres image in compose.e2e.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oblidog/oblidog-ledger/8de779b1793e91c16b24f2da738b8805f1394210/.github/workflows/test-backend.yml#L149 step: uv run --frozen pytest -q tests/test_extract_release_notes.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -q tests/test_extract_release_notes.py",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -q tests/test_extract_release_notes.py` in .",
+   "step_env": {},
+   "env": {
+    "HEAD_REF": "${{ github.head_ref }}",
+    "BASE_REF": "${{ github.base_ref }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "SAME_REPOSITORY": "${{ github.event.pull_request.head.repo.full_name == github.repository }}",
+    "COVERAGE_COMMIT": "${{ github.sha }}"
+   },
+   "regex": "test\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/oblidog/oblidog-ledger/8de779b1793e91c16b24f2da738b8805f1394210/.github/workflows/test-backend.yml#L149",
+  "https://raw.githubusercontent.com/oblidog/oblidog-ledger/8de779b1793e91c16b24f2da738b8805f1394210/pyproject.toml",
+  "config without -n"
+ ]
+}

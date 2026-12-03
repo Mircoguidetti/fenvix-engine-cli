@@ -1,0 +1,55 @@
+{
+ "workflow_file": "benchmarks.yml",
+ "workflow_path": ".github/workflows/benchmarks.yml",
+ "test_workflow_file": ".github/workflows/benchmarks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "bench"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "bench",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/heapdb/heapdb-core/68ca990f283e8bac6f1b9313a55018d266b80840/.github/workflows/benchmarks.yml#L25 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/heapdb/heapdb-core/68ca990f283e8bac6f1b9313a55018d266b80840/.github/workflows/benchmarks.yml#L48 step: pytest -q -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q -rs",
+   "library": null,
+   "app_test": "test target: `pytest -q -rs` in .",
+   "step_env": {},
+   "env": {
+    "HEAPDB_BENCH_PG_DSN": "host=localhost port=5432 user=bench password=bench dbname=bench"
+   },
+   "regex": "bench",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/heapdb/heapdb-core/68ca990f283e8bac6f1b9313a55018d266b80840/.github/workflows/benchmarks.yml#L48",
+  "https://raw.githubusercontent.com/heapdb/heapdb-core/68ca990f283e8bac6f1b9313a55018d266b80840/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "workflow_file": "p1.yml",
+ "workflow_path": ".github/workflows/p1.yml",
+ "test_workflow_file": ".github/workflows/p1.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-db",
+  "security"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/relvo-labs/cliora/ea4e265406d2185c1d61d518813d437d029227b3/.github/workflows/p1.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relvo-labs/cliora/ea4e265406d2185c1d61d518813d437d029227b3/.github/workflows/p1.yml#L49 step: uv run --project backend pytest backend/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --project backend pytest backend/tests -q",
+   "library": null,
+   "app_test": "test target: `uv run --project backend pytest backend/tests -q` in .",
+   "step_env": {},
+   "env": {
+    "CLIORA_DATABASE_URL": "postgresql+asyncpg://cliora:cliora@127.0.0.1:5432/cliora_test",
+    "CLIORA_TEST_DATABASE_URL": "postgresql+asyncpg://cliora:cliora@127.0.0.1:5432/cliora_test",
+    "CLIORA_ADMIN_PASSWORD": "ci-admin-pw"
+   },
+   "regex": "backend\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "security",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/relvo-labs/cliora/ea4e265406d2185c1d61d518813d437d029227b3/.github/workflows/p1.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/relvo-labs/cliora/ea4e265406d2185c1d61d518813d437d029227b3/.github/workflows/p1.yml#L127 step: uv run --project backend pytest backend/tests/db backend/tests/test_security.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --project backend pytest backend/tests/db backend/tests/test_security.py -q",
+   "library": null,
+   "app_test": "test target: `uv run --project backend pytest backend/tests/db backend/tests/test_security.py -q` in .",
+   "step_env": {},
+   "env": {
+    "CLIORA_DATABASE_URL": "postgresql+asyncpg://cliora:cliora@127.0.0.1:5432/cliora_test",
+    "CLIORA_TEST_DATABASE_URL": "postgresql+asyncpg://cliora:cliora@127.0.0.1:5432/cliora_test"
+   },
+   "regex": "security",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "p2.yml",
+   ".github/workflows/p2.yml"
+  ],
+  [
+   "p3.yml",
+   ".github/workflows/p3.yml"
+  ],
+  [
+   "p4.yml",
+   ".github/workflows/p4.yml"
+  ],
+  [
+   "wt.yml",
+   ".github/workflows/wt.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/relvo-labs/cliora/ea4e265406d2185c1d61d518813d437d029227b3/.github/workflows/p1.yml#L49",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "supertext/Localization-Review-Supertext-Translation",
+ "jobs": [
+  {
+   "job_id": "extension",
+   "name": "Chrome extension (end to end)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/.github/workflows/ci.yml",
+   "regex": "Chrome\\ extension\\ \\(end\\ to\\ end\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "black-box.yml",
+ "workflow_path": ".github/workflows/black-box.yml",
+ "test_workflow_file": ".github/workflows/black-box.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "black\\-box"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "black-box",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/.github/workflows/black-box.yml#L20 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/.github/workflows/black-box.yml#L85 step: npm run test:ci",
+     "https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/black-box-tests/package.json#L11 test:ci: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/.github/workflows/black-box.yml#L69 step `Start app`: java -jar target/cfp.jar > /tmp/cfp.log 2>&1 &",
+   "cmd": "npm run test:ci",
+   "library": null,
+   "app_test": "test target: `npm run test:ci` in black-box-tests",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGDATABASE": "cfp",
+    "PGUSER": "cfp",
+    "PGPASSWORD": "cfp",
+    "PGSSLMODE": "disable",
+    "GIT_SHA": "${{ github.sha }}",
+    "CFP_BASE_URL": "http://localhost:8080",
+    "BASE_URL": "http://localhost:8080"
+   },
+   "regex": "black\\-box",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/black-box-tests/vitest.config.ts#L11",
+  "https://raw.githubusercontent.com/Scienta/team-1/1dee8d72744e568455b25dfdfe04692858b341cf/black-box-tests/vitest.config.ts#L11",
+  ""
+ ]
+}

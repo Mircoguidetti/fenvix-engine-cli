@@ -1,0 +1,70 @@
+{
+ "workflow_file": "pairwise.yml",
+ "workflow_path": ".github/workflows/pairwise.yml",
+ "test_workflow_file": ".github/workflows/pairwise.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "schema\\-load\\ oracle\\ \\(psql\\ the\\ emitted\\ chain\\)"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "schema-load",
+   "name": "schema-load oracle (psql the emitted chain)",
+   "postgres": "https://raw.githubusercontent.com/Loom-Harness/Loc/bddd4b628b62b0a2a5607c750545472baacadeb9/.github/workflows/pairwise.yml#L320 services.postgres.image mirror.gcr.io/library/postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Loom-Harness/Loc/bddd4b628b62b0a2a5607c750545472baacadeb9/.github/workflows/pairwise.yml#L347 step: npm run test:pairwise-corpus-schema-load",
+     "https://raw.githubusercontent.com/Loom-Harness/Loc/bddd4b628b62b0a2a5607c750545472baacadeb9/package.json#L110 test:pairwise-corpus-schema-load: LOOM_PAIRWISE=1 LOOM_SCHEMA_LOAD=1 vitest run test/e2e/pairwise-corpus-schema-load.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:pairwise-corpus-schema-load",
+   "library": null,
+   "app_test": "test target: `npm run test:pairwise-corpus-schema-load` in .",
+   "step_env": {
+    "LOOM_MIGRATION_PG_URL": "postgres://postgres:postgres@127.0.0.1:5432/app"
+   },
+   "env": {
+    "LOOM_MIGRATION_PG_URL": "postgres://postgres:postgres@127.0.0.1:5432/app"
+   },
+   "regex": "schema\\-load\\ oracle\\ \\(psql\\ the\\ emitted\\ chain\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "schema-load.yml",
+   ".github/workflows/schema-load.yml"
+  ],
+  [
+   "phoenix-ui-e2e.yml",
+   ".github/workflows/phoenix-ui-e2e.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Loom-Harness/Loc/bddd4b628b62b0a2a5607c750545472baacadeb9/package.json#L110",
+  "https://raw.githubusercontent.com/Loom-Harness/Loc/bddd4b628b62b0a2a5607c750545472baacadeb9/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-and-test",
+   "name": "lint-and-test",
+   "postgres": "https://raw.githubusercontent.com/gmu-cs321-fall2026/Platform_Admin_and_Analytics/ef3f2835a07cda86c5c574117fecb545534aa438/.github/workflows/ci.yml#L52 compose step: docker compose up (postgres image in compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gmu-cs321-fall2026/Platform_Admin_and_Analytics/ef3f2835a07cda86c5c574117fecb545534aa438/.github/workflows/ci.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/gmu-cs321-fall2026/Platform_Admin_and_Analytics/ef3f2835a07cda86c5c574117fecb545534aa438/package.json#L6 test: node --test frontend/tests/*.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_DB": "platform_admin",
+    "POSTGRES_USER": "platform_admin",
+    "COMPOSE_PROJECT_NAME": "platform-admin-ci"
+   },
+   "regex": "lint\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gmu-cs321-fall2026/Platform_Admin_and_Analytics/ef3f2835a07cda86c5c574117fecb545534aa438/package.json#L6",
+  "",
+  ""
+ ]
+}

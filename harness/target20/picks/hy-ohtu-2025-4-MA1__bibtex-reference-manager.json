@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "unit\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev",
+    "release/*"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/hy-ohtu-2025-4-MA1/bibtex-reference-manager/272e14edc309e8fb03e580b9aeebd64ab00c10aa/.github/workflows/ci.yaml#L4 services.postgres.image postgres",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hy-ohtu-2025-4-MA1/bibtex-reference-manager/272e14edc309e8fb03e580b9aeebd64ab00c10aa/.github/workflows/ci.yaml#L66 step: poetry run coverage run --branch -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run coverage run --branch -m pytest",
+   "library": null,
+   "app_test": "test target: `poetry run coverage run --branch -m pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "unit\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/hy-ohtu-2025-4-MA1/bibtex-reference-manager/272e14edc309e8fb03e580b9aeebd64ab00c10aa/.github/workflows/ci.yaml#L66",
+  "",
+  ""
+ ]
+}

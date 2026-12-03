@@ -1,0 +1,30 @@
+{
+ "repo": "oakoss/finance-tracker",
+ "jobs": [
+  {
+   "job_id": "e2e-smoke",
+   "name": "e2e-smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : E2E_USER_COUNT",
+   "evidence": "https://raw.githubusercontent.com/oakoss/finance-tracker/7698ef597fc8ef43de0f2aca733a67c91e0e56d1/playwright.config.ts",
+   "regex": "e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-full",
+   "name": "e2e-full",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/oakoss/finance-tracker/7698ef597fc8ef43de0f2aca733a67c91e0e56d1/.github/workflows/ci.yml",
+   "regex": "e2e\\-full( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

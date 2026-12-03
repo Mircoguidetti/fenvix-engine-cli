@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / backend\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Steel-Hard/ProconChat_Jacarei/1ef7ab81efca9c9402dbe6982698140c88b627e3/.github/workflows/ci.yml#L78 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Steel-Hard/ProconChat_Jacarei/1ef7ab81efca9c9402dbe6982698140c88b627e3/.github/workflows/ci.yml#L110 step: npm run test:integration",
+     "https://raw.githubusercontent.com/Steel-Hard/ProconChat_Jacarei/1ef7ab81efca9c9402dbe6982698140c88b627e3/src/backend/package.json#L13 test:integration: vitest run --config vitest.integration.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in src/backend",
+   "step_env": {},
+   "env": {
+    "DB_URL": "postgresql://proconchat:proconchat_ci@localhost:5432/proconchat",
+    "DB_TEST_URL": "postgresql://proconchat:proconchat_ci@localhost:5432/proconchat",
+    "PHONE_HASH_SECRET": "ci-phone-hash-secret",
+    "CPF_HASH_SECRET": "ci-cpf-hash-secret",
+    "GATEWAY_INTERNAL_TOKEN": "ci-internal-token",
+    "AUTH_TOKEN_SECRET": "ci-only-auth-token-secret-with-32-chars",
+    "ENCRYPTION_KEY": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "FRONTEND_ORIGIN": "http://localhost:5173",
+    "ROOT_EMAIL": "admin@ci.test",
+    "ROOT_PASSWORD": "ci-admin-password"
+   },
+   "regex": "ci / backend\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Steel-Hard/ProconChat_Jacarei/1ef7ab81efca9c9402dbe6982698140c88b627e3/src/backend/vitest.integration.config.mts#L7",
+  "https://raw.githubusercontent.com/Steel-Hard/ProconChat_Jacarei/1ef7ab81efca9c9402dbe6982698140c88b627e3/src/backend/vitest.integration.config.mts#L7",
+  ""
+ ]
+}

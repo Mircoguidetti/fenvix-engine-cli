@@ -1,0 +1,70 @@
+{
+ "workflow_file": "run-postgres-tests.yml",
+ "workflow_path": ".github/workflows/run-postgres-tests.yml",
+ "test_workflow_file": ".github/workflows/run-postgres-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nauticalab/orcapod-python/7c735b7a9410f6be758ce1fc9d6508c74e649851/.github/workflows/run-postgres-tests.yml#L18 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nauticalab/orcapod-python/7c735b7a9410f6be758ce1fc9d6508c74e649851/.github/workflows/run-postgres-tests.yml#L49 step: uv run --python ${{ matrix.python-version }} pytest -v -m postgres --postgres --cov=src --cov-report=term-missing --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --python ${{ matrix.python-version }} pytest -v -m postgres --postgres --cov=src --cov-report=term-missing --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `uv run --python ${{ matrix.python-version }} pytest -v -m postgres --postgres --cov=src --cov-report=term-missing --cov-report=xml` in .",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "testdb"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres",
+    "PGDATABASE": "testdb"
+   },
+   "regex": "test \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nauticalab/orcapod-python/7c735b7a9410f6be758ce1fc9d6508c74e649851/.github/workflows/run-postgres-tests.yml#L49",
+  "https://raw.githubusercontent.com/nauticalab/orcapod-python/7c735b7a9410f6be758ce1fc9d6508c74e649851/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy-dev.yml",
+ "workflow_path": ".github/workflows/deploy-dev.yml",
+ "test_workflow_file": ".github/workflows/api-checks.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/memora-alpha/skillhub/9d78de585d14329911ef3b8bd4a40b2b5f85e6aa/.github/workflows/api-checks.yml#L46 compose step: docker compose -f services/api/test/connections/compose.yaml up (postgres image in services/api/compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/memora-alpha/skillhub/9d78de585d14329911ef3b8bd4a40b2b5f85e6aa/.github/workflows/api-checks.yml#L67 step: pnpm test:commitlint",
+     "https://raw.githubusercontent.com/memora-alpha/skillhub/9d78de585d14329911ef3b8bd4a40b2b5f85e6aa/package.json#L20 test:commitlint: node --test scripts/commit-scope.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:commitlint",
+   "library": null,
+   "app_test": "test target: `pnpm test:commitlint` in .",
+   "step_env": {},
+   "env": {
+    "CI": "True",
+    "HUSKY": "0",
+    "DATABASE_URL": "postgresql://connections_test:local_test_only@127.0.0.1:55433/connections_test",
+    "TEST_DATABASE_URL": "postgresql://connections_test:local_test_only@127.0.0.1:55433/connections_test",
+    "TEST_MONGODB_URI": "mongodb://127.0.0.1:27028/connections_test?replicaSet=rs0&directConnection=true"
+   },
+   "regex": "checks / checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/api-checks.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/memora-alpha/skillhub/9d78de585d14329911ef3b8bd4a40b2b5f85e6aa/package.json#L20",
+  "",
+  ""
+ ]
+}

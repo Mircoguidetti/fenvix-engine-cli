@@ -1,0 +1,53 @@
+{
+ "repo": "orianna-ai/onyx",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "playwright-tests",
+   "name": "Playwright Tests (${{ matrix.project }})",
+   "file": ".github/workflows/pr-playwright-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "runs-on",
+    "runner=8cpu-linux-arm64",
+    "run-id=${{ github.run_id }}-playwright-tests-${{ matrix.project }}",
+    "extras=ecr-cache",
+    "volume=50gb"
+   ],
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/orianna-ai/onyx/dbdb8b530723046785d656e354bd45d1bdff35cd/.github/workflows/pr-playwright-tests.yml",
+   "regex": "Playwright\\ Tests\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  },
+  {
+   "job_id": "playwright-tests-lite",
+   "name": "Playwright Tests (lite)",
+   "file": ".github/workflows/pr-playwright-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": [
+    "runs-on",
+    "runner=4cpu-linux-arm64",
+    "run-id=${{ github.run_id }}-playwright-tests-lite",
+    "extras=ecr-cache"
+   ],
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/orianna-ai/onyx/dbdb8b530723046785d656e354bd45d1bdff35cd/.github/workflows/pr-playwright-tests.yml",
+   "regex": "Playwright\\ Tests\\ \\(lite\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "playwright-required",
+   "name": "playwright-required",
+   "file": ".github/workflows/pr-playwright-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-slim",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/orianna-ai/onyx/dbdb8b530723046785d656e354bd45d1bdff35cd/.github/workflows/pr-playwright-tests.yml",
+   "regex": "playwright\\-required( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

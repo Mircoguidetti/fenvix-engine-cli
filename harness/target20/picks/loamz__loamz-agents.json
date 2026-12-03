@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ /\\ loamz\\-runtime"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": "Python / ${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/loamz/loamz-agents/53e182ff9f7f4a321c92e3af24bd6db208abc282/.github/workflows/ci.yml#L105 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/loamz/loamz-agents/53e182ff9f7f4a321c92e3af24bd6db208abc282/.github/workflows/ci.yml#L137 step: uv run --frozen --no-sync --package ${{ matrix.name }} pytest -q -n 4 --timeout=120 --junitxml=test-results.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen --no-sync --package ${{ matrix.name }} pytest -q -n 4 --timeout=120 --junitxml=test-results.xml",
+   "library": null,
+   "app_test": "test target: `uv run --frozen --no-sync --package ${{ matrix.name }} pytest -q -n 4 --timeout=120 --junitxml=test-results.xml` in ${{ matrix.dir }}",
+   "step_env": {},
+   "env": {
+    "LOAMZ_TEST_POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/postgres",
+    "LOAMZ_TEST_REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Python\\ /\\ loamz\\-runtime",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "loamz-runtime",
+     "dir": "server/runtime"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/loamz/loamz-agents/53e182ff9f7f4a321c92e3af24bd6db208abc282/.github/workflows/ci.yml#L137",
+  "",
+  ""
+ ]
+}

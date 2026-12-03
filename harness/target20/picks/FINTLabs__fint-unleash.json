@@ -1,0 +1,52 @@
+{
+ "workflow_file": "unleash-test.yaml",
+ "workflow_path": ".github/workflows/unleash-test.yaml",
+ "test_workflow_file": ".github/workflows/unleash-test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FINTLabs/fint-unleash/e694ebeafc58a4bea35d990499e9f0f7506877e1/.github/workflows/unleash-test.yaml#L31 services.postgres.image postgres",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FINTLabs/fint-unleash/e694ebeafc58a4bea35d990499e9f0f7506877e1/.github/workflows/unleash-test.yaml#L59 step: yarn test",
+     "https://raw.githubusercontent.com/FINTLabs/fint-unleash/e694ebeafc58a4bea35d990499e9f0f7506877e1/package.json#L14 test: jest --coverage --no-cache --silent src/**/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FINTLabs/fint-unleash/e694ebeafc58a4bea35d990499e9f0f7506877e1/package.json#L14",
+  "https://raw.githubusercontent.com/FINTLabs/fint-unleash/e694ebeafc58a4bea35d990499e9f0f7506877e1/jest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/openforis/arena-server/8f9a0730ec55f72fb9365c38c9ee3812f2d11c6b/.github/workflows/publish.yml#L26 services.postgres.image postgis/postgis:17-3.7",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openforis/arena-server/8f9a0730ec55f72fb9365c38c9ee3812f2d11c6b/.github/workflows/publish.yml#L42 step: yarn test",
+     "https://raw.githubusercontent.com/openforis/arena-server/8f9a0730ec55f72fb9365c38c9ee3812f2d11c6b/package.json#L83 test: run-s clean tsc:test copy-assets jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5444",
+    "PGDATABASE": "arena",
+    "PGUSER": "arena",
+    "PGPASSWORD": "arena"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5444",
+    "PGDATABASE": "arena",
+    "PGUSER": "arena",
+    "PGPASSWORD": "arena"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [
+  [
+   "test.yml",
+   ".github/workflows/test.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/openforis/arena-server/8f9a0730ec55f72fb9365c38c9ee3812f2d11c6b/package.json#L83",
+  "https://raw.githubusercontent.com/openforis/arena-server/8f9a0730ec55f72fb9365c38c9ee3812f2d11c6b/jest.config.ts",
+  "config without a serial key"
+ ]
+}

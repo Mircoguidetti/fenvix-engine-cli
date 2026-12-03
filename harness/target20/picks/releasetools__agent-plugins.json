@@ -1,0 +1,63 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "contract \\(ubuntu\\-24\\.04\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/releasetools/agent-plugins/7664f75ecfe12437889c7bffb17371ab262c113b/.github/workflows/validate.yml#L226 services.postgres.image postgres:18-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/releasetools/agent-plugins/7664f75ecfe12437889c7bffb17371ab262c113b/.github/workflows/validate.yml#L262 step: npm test -- __tests__/contract.test.mjs",
+     "https://raw.githubusercontent.com/releasetools/agent-plugins/7664f75ecfe12437889c7bffb17371ab262c113b/package.json#L15 test: npm run typecheck && NODE_OPTIONS=--experimental-vm-modules jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- __tests__/contract.test.mjs",
+   "library": null,
+   "app_test": "test target: `npm test -- __tests__/contract.test.mjs` in .",
+   "step_env": {
+    "MUTEX_CONTRACT_DATABASE_URL": "postgresql://mutex@localhost:5432/mutex_test"
+   },
+   "env": {
+    "MUTEX_CONTRACT_DATABASE_URL": "postgresql://mutex@localhost:5432/mutex_test"
+   },
+   "regex": "contract \\(ubuntu\\-24\\.04\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-24.04"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/releasetools/agent-plugins/7664f75ecfe12437889c7bffb17371ab262c113b/package.json#L15",
+  "https://raw.githubusercontent.com/releasetools/agent-plugins/7664f75ecfe12437889c7bffb17371ab262c113b/jest.config.mjs",
+  "config without a serial key"
+ ]
+}

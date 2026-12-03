@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yaml",
+ "workflow_path": ".github/workflows/ci.yaml",
+ "test_workflow_file": ".github/workflows/ci.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "Run\\ Tests\\ with\\ pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "Run Tests with pytest",
+   "postgres": "https://raw.githubusercontent.com/mbta/dmap-import/0bc6bd9323df10712687c2c2582e37639456b0ff/.github/workflows/ci.yaml#L90 services.postgres.image postgres:15.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mbta/dmap-import/0bc6bd9323df10712687c2c2582e37639456b0ff/.github/workflows/ci.yaml#L108 step: poetry run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "poetry run pytest",
+   "library": null,
+   "app_test": "test target: `poetry run pytest` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "dmap_import_test",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "postgres"
+   },
+   "regex": "Run\\ Tests\\ with\\ pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/mbta/dmap-import/0bc6bd9323df10712687c2c2582e37639456b0ff/.github/workflows/ci.yaml#L108",
+  "",
+  ""
+ ]
+}

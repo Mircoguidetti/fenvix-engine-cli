@@ -1,0 +1,64 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "py.+?\\-django.+?"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "run_unittest_tests",
+   "name": "py${{ matrix.python-version }}-django${{ matrix.django-version }}",
+   "postgres": "https://raw.githubusercontent.com/GetThePointGit/rgs-django-utils/00d6cd8de5d7c265ef019eea68a544028540c46c/.github/workflows/test.yml#L41 services.postgres.image postgis/postgis:18-3.6-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GetThePointGit/rgs-django-utils/00d6cd8de5d7c265ef019eea68a544028540c46c/.github/workflows/test.yml#L81 step: pip install tox tox-uv",
+     "https://raw.githubusercontent.com/GetThePointGit/rgs-django-utils/00d6cd8de5d7c265ef019eea68a544028540c46c/tox.ini#L24 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install tox tox-uv",
+   "library": null,
+   "app_test": "test target: `pip install tox tox-uv` in .",
+   "step_env": {},
+   "env": {
+    "TOXENV": "py${{ matrix.python-version }}-django${{ matrix.django-version }}"
+   },
+   "regex": "py.+?\\-django.+?",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": null,
+     "django-version": null
+    },
+    "dynamic": true,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GetThePointGit/rgs-django-utils/00d6cd8de5d7c265ef019eea68a544028540c46c/tox.ini#L24",
+  "https://raw.githubusercontent.com/GetThePointGit/rgs-django-utils/00d6cd8de5d7c265ef019eea68a544028540c46c/pytest.ini",
+  "config without -n"
+ ]
+}

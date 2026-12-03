@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": "verify",
+ "test_job_names": [
+  "Verify / Verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Verify",
+   "postgres": "https://raw.githubusercontent.com/role-suite/role-node/3d614463285de8d6f4f340b0bed5a8adfdad37b4/.github/workflows/verify.yml#L40 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/role-suite/role-node/3d614463285de8d6f4f340b0bed5a8adfdad37b4/.github/workflows/verify.yml#L78 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/role-suite/role-node/3d614463285de8d6f4f340b0bed5a8adfdad37b4/package.json#L21 test:coverage: vitest --run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Verify / Verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "publish-image.yml",
+   ".github/workflows/verify.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/role-suite/role-node/3d614463285de8d6f4f340b0bed5a8adfdad37b4/package.json#L21",
+  "https://raw.githubusercontent.com/role-suite/role-node/3d614463285de8d6f4f340b0bed5a8adfdad37b4/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

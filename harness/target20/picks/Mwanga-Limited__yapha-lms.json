@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Mwanga-Limited/yapha-lms/75b122c349899776dc6089788d932fe998914c7c/.github/workflows/ci.yml#L23 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mwanga-Limited/yapha-lms/75b122c349899776dc6089788d932fe998914c7c/.github/workflows/ci.yml#L40 step: npm test",
+     "https://raw.githubusercontent.com/Mwanga-Limited/yapha-lms/75b122c349899776dc6089788d932fe998914c7c/backend/package.json#L32 test: node --test --test-concurrency=1 --test-reporter=spec test/rules.test.js test/files-totp.test.js test/tenancy.test.js test/payments.test.js test/hardening.test."
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/yapha_lms_test"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Mwanga-Limited/yapha-lms/75b122c349899776dc6089788d932fe998914c7c/backend/package.json#L32",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "repo": "kiki-s-broom/WhyMath",
+ "jobs": [
+  {
+   "job_id": "golden-path",
+   "name": "golden-path \u2014 \uace8\ub4e0 \ud328\uc2a4 e2e (GOLD-01)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml",
+   "regex": "golden\\-path\\ \u2014\\ \uace8\ub4e0\\ \ud328\uc2a4\\ e2e\\ \\(GOLD\\-01\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-nightly",
+   "name": "e2e-nightly \u2014 \uad00\ud1b5 \uc2ac\ub77c\uc774\uc2a4 (\uc2e4 PG\u00b7\uc57c\uac04)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/ci.yml",
+   "regex": "e2e\\-nightly\\ \u2014\\ \uad00\ud1b5\\ \uc2ac\ub77c\uc774\uc2a4\\ \\(\uc2e4\\ PG\u00b7\uc57c\uac04\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "linux",
+   "name": "work-graph-desktop \u2014 linux (vitest\u00b7\ub80c\ub354\ub7ec\u00b7Electron)",
+   "file": ".github/workflows/work-graph-desktop.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/work-graph-desktop.yml",
+   "regex": "work\\-graph\\-desktop\\ \u2014\\ linux\\ \\(vitest\u00b7\ub80c\ub354\ub7ec\u00b7Electron\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "windows",
+   "name": "work-graph-desktop \u2014 windows (\ud14c\uc2a4\ud2b8\u00b7\ud328\ud0a4\uc9d5\u00b7EXE \uae30\ub3d9)",
+   "file": ".github/workflows/work-graph-desktop.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "windows-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/kiki-s-broom/WhyMath/67404f2d9fa48bc8fe389a6c3da4df9ba30c28b1/.github/workflows/work-graph-desktop.yml",
+   "regex": "work\\-graph\\-desktop\\ \u2014\\ windows\\ \\(\ud14c\uc2a4\ud2b8\u00b7\ud328\ud0a4\uc9d5\u00b7EXE\\ \uae30\ub3d9\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

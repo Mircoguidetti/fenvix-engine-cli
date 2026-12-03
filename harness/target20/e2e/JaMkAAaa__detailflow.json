@@ -1,0 +1,18 @@
+{
+ "repo": "JaMkAAaa/detailflow",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "playwright smoke",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/playwright.config.ts",
+   "regex": "playwright\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Sustentra-INC/sustentra-platform/2aeecc78726c53132e505b6819fe023cee0fcf4a/.github/workflows/ci.yml#L24 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sustentra-INC/sustentra-platform/2aeecc78726c53132e505b6819fe023cee0fcf4a/.github/workflows/ci.yml#L69 step: pytest --cov --cov-report=term-missing --cov-fail-under=80"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov --cov-report=term-missing --cov-fail-under=80",
+   "library": null,
+   "app_test": "test target: `pytest --cov --cov-report=term-missing --cov-fail-under=80` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sustentra_admin:ci-admin-password@localhost:5432/sustentra",
+    "APP_DATABASE_URL": "postgresql://app_user:ci-app-password@localhost:5432/sustentra",
+    "TEST_DATABASE_URL": "postgresql://sustentra_admin:ci-admin-password@localhost:5432/sustentra",
+    "TEST_APP_DATABASE_URL": "postgresql://app_user:ci-app-password@localhost:5432/sustentra",
+    "OTP_HMAC_SECRET": "ci-only-otp-hmac-secret-not-used-anywhere-else"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Sustentra-INC/sustentra-platform/2aeecc78726c53132e505b6819fe023cee0fcf4a/.github/workflows/ci.yml#L69",
+  "https://raw.githubusercontent.com/Sustentra-INC/sustentra-platform/2aeecc78726c53132e505b6819fe023cee0fcf4a/pyproject.toml",
+  "config without -n"
+ ]
+}

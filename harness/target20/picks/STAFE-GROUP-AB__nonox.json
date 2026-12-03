@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pest\\ on\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Pest on PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/STAFE-GROUP-AB/nonox/074dea40c4e7b5dd565969a387edef7711574b54/.github/workflows/ci.yml#L37 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/STAFE-GROUP-AB/nonox/074dea40c4e7b5dd565969a387edef7711574b54/.github/workflows/ci.yml#L79 step: npm test",
+     "https://raw.githubusercontent.com/STAFE-GROUP-AB/nonox/074dea40c4e7b5dd565969a387edef7711574b54/package.json#L7 test: node --test tests/js/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "nonox_test",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "BOLAGSVERKET_TAXONOMY_DIR": "${{ steps.taxonomy.outputs.dir }}"
+   },
+   "regex": "Pest\\ on\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/STAFE-GROUP-AB/nonox/074dea40c4e7b5dd565969a387edef7711574b54/package.json#L7",
+  "",
+  ""
+ ]
+}

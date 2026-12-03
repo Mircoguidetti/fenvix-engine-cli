@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ and\\ Redis\\ integration\\ \\(Node\\.js\\ lts/\\*\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "PostgreSQL and Redis integration (Node.js ${{ matrix.node }})",
+   "postgres": "https://raw.githubusercontent.com/TechnicPack/SolderJS/cd0cce44cd34c7e7aa9c88787176870f19435541/.github/workflows/ci.yml#L56 services.postgres.image postgres:18-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TechnicPack/SolderJS/cd0cce44cd34c7e7aa9c88787176870f19435541/.github/workflows/ci.yml#L111 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/TechnicPack/SolderJS/cd0cce44cd34c7e7aa9c88787176870f19435541/package.json#L11 test:integration: node --test test/integration/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "SOLDERJS_ALLOW_DESTRUCTIVE_TESTS": "1",
+    "DATABASE_URL": "postgres://solder:solder@localhost:${{ matrix.postgresPort }}/solder",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "${{ matrix.redisPort }}"
+   },
+   "env": {
+    "PGPASSWORD": "solder",
+    "PGPORT": "${{ matrix.postgresPort }}",
+    "SOLDERJS_ALLOW_DESTRUCTIVE_TESTS": "1",
+    "DATABASE_URL": "postgres://solder:solder@localhost:${{ matrix.postgresPort }}/solder",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "${{ matrix.redisPort }}"
+   },
+   "regex": "PostgreSQL\\ and\\ Redis\\ integration\\ \\(Node\\.js\\ lts/\\*\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": "lts/*",
+     "postgresPort": 25432,
+     "redisPort": 26379
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TechnicPack/SolderJS/cd0cce44cd34c7e7aa9c88787176870f19435541/package.json#L11",
+  "",
+  ""
+ ]
+}

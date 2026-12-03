@@ -1,0 +1,59 @@
+{
+ "workflow_file": "mirror-ci.yml",
+ "workflow_path": ".github/workflows/mirror-ci.yml",
+ "test_workflow_file": ".github/workflows/mirror-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PDS\\ patch\\ qualification\\ \\(stock\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pds-patch",
+   "name": "PDS patch qualification (${{ matrix.package }})",
+   "postgres": "https://raw.githubusercontent.com/subculture-collective/pirs/2d5d965ba5a56d590098a9ea35eea2f2ca5ce7b0/.github/workflows/mirror-ci.yml#L30 services.postgres.image postgres:14.4-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/subculture-collective/pirs/2d5d965ba5a56d590098a9ea35eea2f2ca5ce7b0/.github/workflows/mirror-ci.yml#L96 step: node --test pirs/smoke.test.ts pirs/events/bridge.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test pirs/smoke.test.ts pirs/events/bridge.test.ts",
+   "library": null,
+   "app_test": "test target: `node --test pirs/smoke.test.ts pirs/events/bridge.test.ts` in service",
+   "step_env": {},
+   "env": {
+    "CARGO_BUILD_JOBS": "4",
+    "PIRS_BROWSER_TMP_ROOT": "/dev/shm",
+    "DB_POSTGRES_URL": "postgresql://pg:password@postgres:5432/postgres",
+    "REDIS_HOST": "redis:6379",
+    "npm_config_store_dir": "/github/home/pnpm-store"
+   },
+   "regex": "PDS\\ patch\\ qualification\\ \\(stock\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "package": "stock"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/subculture-collective/pirs/2d5d965ba5a56d590098a9ea35eea2f2ca5ce7b0/.github/workflows/mirror-ci.yml#L96",
+  "",
+  ""
+ ]
+}

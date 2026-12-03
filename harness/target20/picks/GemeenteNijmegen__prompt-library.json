@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GemeenteNijmegen/prompt-library/f9d64f3e49f06502b262c22cb6ecc93b27c23ce3/.github/workflows/ci.yml#L13 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GemeenteNijmegen/prompt-library/f9d64f3e49f06502b262c22cb6ecc93b27c23ce3/.github/workflows/ci.yml#L51 step: pytest --cov=src --cov-report=term-missing"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov=src --cov-report=term-missing",
+   "library": null,
+   "app_test": "test target: `pytest --cov=src --cov-report=term-missing` in .",
+   "step_env": {
+    "ENVIRONMENT": "testing",
+    "JWT_SECRET_KEY": "ci-secret",
+    "EMBEDDING_USE_FAKE": "true"
+   },
+   "env": {
+    "DATABASE_URL": "sqlite:////tmp/gallery_ci.db",
+    "ENVIRONMENT": "testing",
+    "JWT_SECRET_KEY": "ci-secret",
+    "EMBEDDING_USE_FAKE": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GemeenteNijmegen/prompt-library/f9d64f3e49f06502b262c22cb6ecc93b27c23ce3/.github/workflows/ci.yml#L51",
+  "https://raw.githubusercontent.com/GemeenteNijmegen/prompt-library/f9d64f3e49f06502b262c22cb6ecc93b27c23ce3/pyproject.toml",
+  "config without -n"
+ ]
+}

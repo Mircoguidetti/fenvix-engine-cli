@@ -1,0 +1,85 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / control\\-plane",
+  "ci / ui"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "control-plane",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L355 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L376 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in control-plane",
+   "step_env": {},
+   "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "E2E_GATEWAY_BIN": "/nonexistent",
+    "E2E_MOCK_BIN": "/nonexistent"
+   },
+   "regex": "ci / control\\-plane",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "ui",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L355 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L426 step: pnpm check",
+     "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/ui/package.json#L11 check: tsc --noEmit && node --test scripts/check-shadcn.test.mjs && node scripts/check-shadcn.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm check",
+   "library": null,
+   "app_test": "test target: `pnpm check` in ui",
+   "step_env": {},
+   "env": {
+    "LUMEWARP_TEST_DATABASE_URL": "postgresql+asyncpg://lumewarp:lumewarp@127.0.0.1:55432/lumewarp"
+   },
+   "regex": "ci / ui",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/.github/workflows/ci.yml#L376",
+  "https://raw.githubusercontent.com/lumewarp/lumewarp/27973ada2a38e986293819606b9a54acd2e173ee/control-plane/pyproject.toml",
+  "config without -n"
+ ]
+}

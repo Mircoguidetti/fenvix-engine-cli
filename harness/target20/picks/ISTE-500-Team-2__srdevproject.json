@@ -1,0 +1,125 @@
+{
+ "workflow_file": "mvc-verify.yml",
+ "workflow_path": ".github/workflows/mvc-verify.yml",
+ "test_workflow_file": ".github/workflows/mvc-verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ regression",
+  "Frontend\\ regression",
+  "Deployment\\ and\\ reader\\ regression"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend regression",
+   "postgres": "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L26 services.postgres.image postgres:16.14-bookworm@sha256:64154d0babcb1741988719e703419af0382b19953706149f9872fbd0f438efa8",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L51 step: npm run test:integration --prefix backend",
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/backend/package.json#L16 test:integration: tsx --import ./test/fast-passwords.ts --test test/integration/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration --prefix backend",
+   "library": null,
+   "app_test": "test target: `npm run test:integration --prefix backend` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGDATABASE": "postgres",
+    "DEBUG_PRINT_LIMIT": "1200"
+   },
+   "regex": "Backend\\ regression",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "frontend",
+   "name": "Frontend regression",
+   "postgres": "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L26 services.postgres.image postgres:16.14-bookworm@sha256:64154d0babcb1741988719e703419af0382b19953706149f9872fbd0f438efa8",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L96 step: npm run check --prefix frontend",
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/frontend/package.json#L12 check: npm run test && npm run build",
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/frontend/package.json#L11 test: vitest run src"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run check --prefix frontend",
+   "library": null,
+   "app_test": "test target: `npm run check --prefix frontend` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGDATABASE": "postgres",
+    "DEBUG_PRINT_LIMIT": "1200"
+   },
+   "regex": "Frontend\\ regression",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "deployment",
+   "name": "Deployment and reader regression",
+   "postgres": "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L130 compose step: docker compose -p arbor-jwt-ci -f compose.mvc.yml up (postgres image in compose.dev.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/.github/workflows/mvc-verify.yml#L116 step: node --test deploy/rles-edge.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test deploy/rles-edge.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test deploy/rles-edge.test.mjs` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Deployment\\ and\\ reader\\ regression",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ISTE-500-Team-2/srdevproject/cf5184dece232393e40310da0f881807fd506f27/backend/package.json#L16",
+  "",
+  ""
+ ]
+}

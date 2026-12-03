@@ -1,0 +1,18 @@
+{
+ "repo": "OpenSesame-Labs/OpenSesame",
+ "jobs": [
+  {
+   "job_id": "live-join-e2e",
+   "name": "Live join (${{ matrix.owner }} owner)",
+   "file": ".github/workflows/ci-prerelease-checks.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/OpenSesame-Labs/OpenSesame/9c2da242bd40a62c429545ed6f77bca0875842fb/.github/workflows/ci-prerelease-checks.yml",
+   "regex": "prerelease / Live\\ join\\ \\(.*?\\ owner\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

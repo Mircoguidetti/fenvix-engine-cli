@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HeitechSoft/unalgorithm/d645d0262d5729c492887b502930a052fad9c169/.github/workflows/ci.yml#L142 services.postgres.image postgres:17.11",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HeitechSoft/unalgorithm/d645d0262d5729c492887b502930a052fad9c169/.github/workflows/ci.yml#L186 step: pnpm vitest run --project server"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm vitest run --project server",
+   "library": null,
+   "app_test": "test target: `pnpm vitest run --project server` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:dev@127.0.0.1:5432/unalgorithm",
+    "MAILPIT_URL": "http://127.0.0.1:8025",
+    "FIREFOX_VERSION": "158.0",
+    "UA_SERVER_E2E": "1",
+    "UA_FIREFOX_BIN": "${{ steps.firefox.outputs.path }}"
+   },
+   "regex": "server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/HeitechSoft/unalgorithm/d645d0262d5729c492887b502930a052fad9c169/.github/workflows/ci.yml#L186",
+  "https://raw.githubusercontent.com/HeitechSoft/unalgorithm/d645d0262d5729c492887b502930a052fad9c169/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

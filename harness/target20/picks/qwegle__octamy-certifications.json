@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/qwegle/octamy-certifications/122ac936e6c627e2cacc7603e8fef8775be8f76f/.github/workflows/ci.yml#L28 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/qwegle/octamy-certifications/122ac936e6c627e2cacc7603e8fef8775be8f76f/.github/workflows/ci.yml#L72 step: npx --no-install jest --ci --reporters=default --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx --no-install jest --ci --reporters=default --runInBand",
+   "library": null,
+   "app_test": "test target: `npx --no-install jest --ci --reporters=default --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "production",
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/octamy_test",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/octamy_test",
+    "JWT_SECRET": "test-jwt-secret-at-least-32-characters-long",
+    "SESSION_SECRET": "test-session-secret-at-least-32-characters",
+    "PAYMENT_STATUS_SECRET": "test-payment-status-secret-at-least-32-chars",
+    "MIGRATION_BASE_REF": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "ACCOUNTABLE_OFFICER": "${{ github.actor }}"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/qwegle/octamy-certifications/122ac936e6c627e2cacc7603e8fef8775be8f76f/.github/workflows/ci.yml#L72",
+  "",
+  ""
+ ]
+}

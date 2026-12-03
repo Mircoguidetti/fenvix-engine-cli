@@ -1,0 +1,58 @@
+{
+ "workflow_file": "food-postgres-integration.yml",
+ "workflow_path": ".github/workflows/food-postgres-integration.yml",
+ "test_workflow_file": ".github/workflows/food-postgres-integration.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "food\\-real\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "food-real-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ordaxsystems/ordax-apps/c0afa7d2a90dd84e5b64f8ab2e678b1f14a5cbf8/.github/workflows/food-postgres-integration.yml#L21 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ordaxsystems/ordax-apps/c0afa7d2a90dd84e5b64f8ab2e678b1f14a5cbf8/.github/workflows/food-postgres-integration.yml#L82 step: node --test apps/food-pizzeria/tests/postgres-real-integration.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test apps/food-pizzeria/tests/postgres-real-integration.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/food-pizzeria/tests/postgres-real-integration.mjs` in .",
+   "step_env": {
+    "FOOD_TEST_POSTGRES_URL": "postgresql://postgres:food_ci_ephemeral@127.0.0.1:5432/food_ci"
+   },
+   "env": {
+    "PG_ID": "${{ job.services.postgres.id }}",
+    "FOOD_TEST_POSTGRES_URL": "postgresql://postgres:food_ci_ephemeral@127.0.0.1:5432/food_ci"
+   },
+   "regex": "food\\-real\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ordaxsystems/ordax-apps/c0afa7d2a90dd84e5b64f8ab2e678b1f14a5cbf8/.github/workflows/food-postgres-integration.yml#L82",
+  "",
+  ""
+ ]
+}

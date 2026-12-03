@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "nexa-v1-core",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LearnX-AI/Nexa/2a214d21e6fe0fd0755ed76c536ae6c129dd7fd3/.github/workflows/ci.yml#L25 services.postgres.image pgvector/pgvector:0.8.0-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LearnX-AI/Nexa/2a214d21e6fe0fd0755ed76c536ae6c129dd7fd3/.github/workflows/ci.yml#L77 step: python -m pytest v1/tests -q -rs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest v1/tests -q -rs",
+   "library": null,
+   "app_test": "test target: `python -m pytest v1/tests -q -rs` in .",
+   "step_env": {
+    "NEXA_TEST_PG_DSN": "postgresql://postgres:ci-only-not-a-secret@127.0.0.1:5432/nexa_test"
+   },
+   "env": {
+    "PGPASSWORD": "ci-only-not-a-secret",
+    "NEXA_TEST_PG_DSN": "postgresql://postgres:ci-only-not-a-secret@127.0.0.1:5432/nexa_test"
+   },
+   "regex": "build\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/LearnX-AI/Nexa/2a214d21e6fe0fd0755ed76c536ae6c129dd7fd3/.github/workflows/ci.yml#L77",
+  "",
+  ""
+ ]
+}

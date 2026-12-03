@@ -1,0 +1,61 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/opensoft/openRepoTools-code/50731e2b87a9dd589fd34509d1b084bae1b8cc9a/.github/workflows/verify.yml#L200 step: pg_ctl",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opensoft/openRepoTools-code/50731e2b87a9dd589fd34509d1b084bae1b8cc9a/.github/workflows/verify.yml#L150 step: refuse \"$from give no selector: a Verify-Selector trailer in the head commit's last paragraph, or the input selector. A run takes one pytest -k expression and h"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "refuse \"$from give no selector: a Verify-Selector trailer in the head commit's last paragraph, or the input selector. A run takes one pytest -k expression and has no default; the whole suite is tests.yml's.\"",
+   "library": null,
+   "app_test": "test target: `refuse \"$from give no selector: a Verify-Selector trailer in the head commit's last paragraph, or the input selector. A run takes one pytest -k expression and h` in .",
+   "step_env": {
+    "DISPATCH_SELECTOR": "${{ inputs.selector }}",
+    "DISPATCH_POSTGRES": "${{ inputs.postgres }}"
+   },
+   "env": {
+    "DISPATCH_SELECTOR": "${{ inputs.selector }}",
+    "DISPATCH_POSTGRES": "${{ inputs.postgres }}",
+    "SELECTOR": "${{ steps.plan.outputs.selector }}",
+    "OPENREPOTOOLS_REQUIRE_PG": "${{ steps.plan.outputs.postgres }}",
+    "PG_BIN": "${{ steps.plan.outputs.pg_bin }}",
+    "GIT_AUTHOR_NAME": "openRepoTools CI",
+    "GIT_AUTHOR_EMAIL": "ci@openrepotools.invalid",
+    "GIT_COMMITTER_NAME": "openRepoTools CI",
+    "GIT_COMMITTER_EMAIL": "ci@openrepotools.invalid",
+    "POSTGRES": "${{ steps.plan.outputs.postgres }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opensoft/openRepoTools-code/50731e2b87a9dd589fd34509d1b084bae1b8cc9a/.github/workflows/verify.yml#L150",
+  "",
+  ""
+ ]
+}

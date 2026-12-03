@@ -1,0 +1,99 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "ci",
+   "postgres": "https://raw.githubusercontent.com/ostrom-hq/ostrom-e2e/9d6ff64a5d64b4540b7890a7647041bb02498c42/.github/workflows/ci.yml#L38 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ostrom-hq/ostrom-e2e/9d6ff64a5d64b4540b7890a7647041bb02498c42/.github/workflows/ci.yml#L68 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/ostrom-hq/ostrom-e2e/9d6ff64a5d64b4540b7890a7647041bb02498c42/package.json#L12 test:coverage: vitest run --project unit --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "TEAMCODE": ".ostrom/helm/compose/demo/teamcode",
+    "IMAGE": "${{ inputs.image == 'true' || inputs.published-image != '' || steps.src.outputs.jvm == 'true' }}",
+    "GHCR_TOKEN": "${{ github.token }}",
+    "DIR": "${{ steps.src.outputs.dir }}",
+    "LEVEL": "${{ inputs.required == 'true' && 'error' || 'warning' }}",
+    "REQUIRED": "${{ inputs.required }}",
+    "JVM": "${{ steps.src.outputs.jvm }}",
+    "GITHUB_TOKEN": "${{ github.token }}",
+    "ADMIN_URL": "${{ inputs.database-admin-url }}",
+    "DATABASE_URL": "${{ inputs.database-url }}",
+    "BIN": "${{ steps.src.outputs.bin }}",
+    "OSTROM_DATABASE_URL": "${{ inputs.database-url }}",
+    "OSTROM_DATABASE_USER": "${{ steps.db.outputs.roles == 'true' && 'ostrom_app' || inputs.database-user }}",
+    "OSTROM_DATABASE_PASSWORD": "${{ steps.db.outputs.roles == 'true' && 'ostrom_app' || inputs.database-password }}",
+    "OSTROM_PORT": "${{ inputs.port }}",
+    "KEY_FILE": "${{ runner.temp }}/ostrom-instance-key-${{ inputs.port }}.pem",
+    "EXTRA_ENV": "${{ inputs.extra-env }}",
+    "DOCKER_ARGS": "${{ inputs.docker-args }}",
+    "OSTROM_URL": "${{ steps.server.outputs.url }}",
+    "OSTROM_E2E_SERVER_URL": "${{ steps.server.outputs.url }}",
+    "OSTROM_E2E_CLI_BIN": "${{ steps.cli.outputs.available == 'true' && steps.cli.outputs.bin || '' }}",
+    "OSTROM_E2E_MAIL_DIR": "${{ runner.temp }}/ostrom-mail",
+    "OSTROM_E2E_STRIPE_WEBHOOK_SECRET": "whsec_e2e_bench",
+    "OSTROM_E2E_FAKE_GITHUB_PORT": "4610",
+    "OSTROM_E2E_DATABASE_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/ostrom",
+    "OSTROM_E2E_GITHUB_PORT": "4700",
+    "OSTROM_E2E_TEAMCODE_DB": "mysql://teamcode_ro@127.0.0.1:3307/teamcode",
+    "OSTROM_E2E_TEAMCODE_PASSWORD": "teamcode-ro",
+    "OSTROM_E2E_TEAMCODE_KEY_FILE": "${{ github.workspace }}/.ostrom/helm/compose/demo/teamcode/key.txt",
+    "OSTROM_E2E_FAKE_TOKENS_PORT": "4620",
+    "OSTROM_E2E_OPENAPI": "${{ runner.temp }}/openapi.json",
+    "OSTROM_LOAD_SCENARIOS": "gates",
+    "K6_SUMMARY_TREND_STATS": "avg,min,med,max,p(90),p(95),p(99)",
+    "OSTROM_LOAD_APPROVER_ORIGIN": "http://127.0.0.1:4600",
+    "S": "${{ steps.server.outputs.available == 'true' && steps.server.outputs.sha || '' }}",
+    "M": "${{ steps.server.outputs.mode }}",
+    "G": "${{ steps.loadsetup.outputs.ready == 'true' && 'run' || steps.loadsetup.outputs.reason }}",
+    "C": "${{ steps.cli.outputs.available == 'true' && steps.cli.outputs.sha || '' }}"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ostrom-hq/ostrom-e2e/9d6ff64a5d64b4540b7890a7647041bb02498c42/vitest.config.ts#L23",
+  "https://raw.githubusercontent.com/ostrom-hq/ostrom-e2e/9d6ff64a5d64b4540b7890a7647041bb02498c42/vitest.config.ts#L23",
+  ""
+ ]
+}

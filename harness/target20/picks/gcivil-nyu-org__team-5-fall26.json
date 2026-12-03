@@ -1,0 +1,62 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "coverage",
+   "name": "Coverage",
+   "postgres": "https://raw.githubusercontent.com/gcivil-nyu-org/team-5-fall26/234dd646832ce87110dc7353b5811e7ce896f3c1/.github/workflows/checks.yml#L79 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gcivil-nyu-org/team-5-fall26/234dd646832ce87110dc7353b5811e7ce896f3c1/.github/workflows/checks.yml#L107 step: node --test events/tests/test_share_event.cjs events/tests/test_photo_lightbox.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test events/tests/test_share_event.cjs events/tests/test_photo_lightbox.cjs",
+   "library": null,
+   "app_test": "test target: `node --test events/tests/test_share_event.cjs events/tests/test_photo_lightbox.cjs` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_DB": "team5",
+    "POSTGRES_USER": "team5",
+    "POSTGRES_PASSWORD": "team5",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "5432"
+   },
+   "regex": "Coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/gcivil-nyu-org/team-5-fall26/234dd646832ce87110dc7353b5811e7ce896f3c1/.github/workflows/checks.yml#L107",
+  "",
+  ""
+ ]
+}

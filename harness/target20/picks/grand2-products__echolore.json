@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Test\\ \\(DB\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "Integration Test (DB)",
+   "postgres": "https://raw.githubusercontent.com/grand2-products/echolore/b6cba4e9018438a6cadc26f358e07f8cf47f228b/.github/workflows/ci.yml#L179 services.db.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/grand2-products/echolore/b6cba4e9018438a6cadc26f358e07f8cf47f228b/.github/workflows/ci.yml#L231 step: pnpm --filter @echolore/api exec vitest run --reporter=verbose src/repositories/wiki/wiki-repository.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @echolore/api exec vitest run --reporter=verbose src/repositories/wiki/wiki-repository.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @echolore/api exec vitest run --reporter=verbose src/repositories/wiki/wiki-repository.integration.test.ts` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://wiki:test@localhost:5432/wiki",
+    "NODE_ENV": "test",
+    "AUTH_SECRET": "test-secret"
+   },
+   "env": {
+    "PGPASSWORD": "test",
+    "DATABASE_URL": "postgresql://wiki:test@localhost:5432/wiki",
+    "NODE_ENV": "test",
+    "AUTH_SECRET": "test-secret"
+   },
+   "regex": "Integration\\ Test\\ \\(DB\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/grand2-products/echolore/b6cba4e9018438a6cadc26f358e07f8cf47f228b/.github/workflows/ci.yml#L231",
+  "https://raw.githubusercontent.com/grand2-products/echolore/b6cba4e9018438a6cadc26f358e07f8cf47f228b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

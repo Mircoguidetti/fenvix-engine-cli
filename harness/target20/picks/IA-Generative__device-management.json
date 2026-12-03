@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IA-Generative/device-management/871ad827f6601e4ee099c580defafb87ca17ae12/.github/workflows/ci.yml#L44 services.postgres.image postgres:18-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IA-Generative/device-management/871ad827f6601e4ee099c580defafb87ca17ae12/.github/workflows/ci.yml step: pytest -m integration    tests/test_deploy_guidance_pg.py    tests/test_experiment_campaigns_pg.py    tests/test_general_version_pg.py    tests/test_libreoffice"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m integration    tests/test_deploy_guidance_pg.py    tests/test_experiment_campaigns_pg.py    tests/test_general_version_pg.py    tests/test_libreoffice_update_feed_pg.py    tests/test_admin_forms_pg.py    tests/test_api_keys_pg.py    tests/test_package_bootstrap_pg.py    tests/test_package_trust_pg.py    tests/test_plugin_installations_fk.py    tests/test_github_releases_pg.py    tests/test_artifact_plugin_pg.py    tests/test_host_bounds_pg.py",
+   "library": null,
+   "app_test": "test target: `pytest -m integration    tests/test_deploy_guidance_pg.py    tests/test_experiment_campaigns_pg.py    tests/test_general_version_pg.py    tests/test_libreoffice` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/bootstrap"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/bootstrap"
+   },
+   "regex": "integration\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IA-Generative/device-management/871ad827f6601e4ee099c580defafb87ca17ae12/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/IA-Generative/device-management/871ad827f6601e4ee099c580defafb87ca17ae12/pyproject.toml",
+  "config without -n"
+ ]
+}

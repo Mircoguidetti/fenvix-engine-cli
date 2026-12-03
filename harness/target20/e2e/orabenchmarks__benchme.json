@@ -1,0 +1,18 @@
+{
+ "repo": "orabenchmarks/benchme",
+ "jobs": [
+  {
+   "job_id": "webmcp-native",
+   "name": "webmcp-native",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/orabenchmarks/benchme/2824ff613b12babb7d5270f14be27177d7974de4/.github/workflows/ci.yml",
+   "regex": "webmcp\\-native( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

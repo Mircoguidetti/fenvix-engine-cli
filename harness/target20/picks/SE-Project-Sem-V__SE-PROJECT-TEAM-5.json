@@ -1,0 +1,68 @@
+{
+ "workflow_file": "functional-requirements-qa.yml",
+ "workflow_path": ".github/workflows/functional-requirements-qa.yml",
+ "test_workflow_file": ".github/workflows/functional-requirements-qa.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ Functional\\ and\\ Database\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "functional-requirements-testing",
+   "name": "Backend Functional and Database Tests",
+   "postgres": "https://raw.githubusercontent.com/SE-Project-Sem-V/SE-PROJECT-TEAM-5/d2b1be3be5268f3b65d5b5f30bd45522f607b6f7/.github/workflows/functional-requirements-qa.yml#L28 services.postgres.image postgres:18.6-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SE-Project-Sem-V/SE-PROJECT-TEAM-5/d2b1be3be5268f3b65d5b5f30bd45522f607b6f7/.github/workflows/functional-requirements-qa.yml#L60 step: npm test",
+     "https://raw.githubusercontent.com/SE-Project-Sem-V/SE-PROJECT-TEAM-5/d2b1be3be5268f3b65d5b5f30bd45522f607b6f7/backend/package.json#L12 test: node --test test/config.test.js test/credential-security.test.js test/auth-routes.test.js test/user-search.test.js test/message-validation.test.js test/errors.t"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "5432",
+    "PGUSER": "chatapp",
+    "PGPASSWORD": "chatapp_test_password",
+    "PGDATABASE": "chatapp_dev",
+    "TEST_PGDATABASE": "chatapp_test",
+    "DB_SSL_MODE": "disable"
+   },
+   "regex": "Backend\\ Functional\\ and\\ Database\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/SE-Project-Sem-V/SE-PROJECT-TEAM-5/d2b1be3be5268f3b65d5b5f30bd45522f607b6f7/backend/package.json#L12",
+  "",
+  ""
+ ]
+}

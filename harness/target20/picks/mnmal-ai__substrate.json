@@ -1,0 +1,60 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/publish.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ test\\ \\&\\ pack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Build, test & pack",
+   "postgres": "https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/.github/workflows/publish.yml#L79 services.postgres.image pgvector/pgvector:pg18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/.github/workflows/publish.yml#L165 step: pnpm test",
+     "https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/package.json#L17 test: TURBO_TELEMETRY_DISABLED=1 turbo run test --continue",
+     "https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/apps/site/package.json#L8 test: node scripts/wasi-fallback.mjs vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "FORCE_JAVASCRIPT_ACTIONS_TO_NODE24": "True",
+    "PGPASSWORD": "ci-superuser-only",
+    "VERSION": "${{ needs.detect-release.outputs.version }}",
+    "PACKAGES": "substrate substrate-config substrate-nl substrate-sentinel substrate-tui",
+    "GH_TOKEN": "${{ github.token }}",
+    "POSTGRES_URL": "postgres://substrate_test:ci-substrate-test@127.0.0.1:5432/substrate_test"
+   },
+   "regex": "Build,\\ test\\ \\&\\ pack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/apps/site/vitest.config.ts#L6",
+  "https://raw.githubusercontent.com/mnmal-ai/substrate/7441818e0524d616e905076b3f8bbe1300216ec8/apps/site/vitest.config.ts#L6",
+  ""
+ ]
+}

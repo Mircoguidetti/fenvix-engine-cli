@@ -1,0 +1,18 @@
+{
+ "repo": "taiyo-works/soraban",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/taiyo-works/soraban/a3526f3badadf658b5e9a6ee03ebbcafea7edefb/playwright.config.ts",
+   "regex": "e2e\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

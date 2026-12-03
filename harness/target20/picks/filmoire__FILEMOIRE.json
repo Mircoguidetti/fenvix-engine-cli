@@ -1,0 +1,65 @@
+{
+ "workflow_file": "verify.yml",
+ "workflow_path": ".github/workflows/verify.yml",
+ "test_workflow_file": ".github/workflows/verify.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/filmoire/FILEMOIRE/28e78169fc3291c743051c5162ec9f39c9587f49/.github/workflows/verify.yml#L11 services.postgres.image postgres:17-bookworm",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/filmoire/FILEMOIRE/28e78169fc3291c743051c5162ec9f39c9587f49/.github/workflows/verify.yml#L31 step: node --test scripts/production/monitor.test.mjs scripts/production/monitor-worker.test.mjs scripts/production/restore-hosted.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/production/monitor.test.mjs scripts/production/monitor-worker.test.mjs scripts/production/restore-hosted.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/production/monitor.test.mjs scripts/production/monitor-worker.test.mjs scripts/production/restore-hosted.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://filemoire_test:test_only@127.0.0.1:5432/filemoire_test",
+    "DATABASE_URL": "postgres://filemoire_test:test_only@127.0.0.1:5432/filemoire_test",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "APP_MODE": "live",
+    "NEXT_PUBLIC_APP_MODE": "live",
+    "NEXT_PUBLIC_DEPLOYMENT_STAGE": "production",
+    "BACKEND_ORIGIN": "http://127.0.0.1:3301",
+    "NEXT_BUILD_DIR": ".next-frontend-check"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/filmoire/FILEMOIRE/28e78169fc3291c743051c5162ec9f39c9587f49/.github/workflows/verify.yml#L31",
+  "",
+  ""
+ ]
+}

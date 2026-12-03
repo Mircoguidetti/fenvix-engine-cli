@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-and\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/live-economy-map/backend/98a7e7c58dc436ed934a5240e2fe032f6030454a/.github/workflows/ci.yml#L11 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/live-economy-map/backend/98a7e7c58dc436ed934a5240e2fe032f6030454a/.github/workflows/ci.yml#L62 step: npm test",
+     "https://raw.githubusercontent.com/live-economy-map/backend/98a7e7c58dc436ed934a5240e2fe032f6030454a/package.json#L8 test: vitest"
+    ]
+   },
+   "key_env": [
+    "LLM_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "${{ secrets.DATABASE_URL }}",
+    "JWT_SECRET": "${{ secrets.JWT_SECRET }}",
+    "JWT_EXPIRES_IN": "${{ secrets.JWT_EXPIRES_IN }}",
+    "BCRYPT_SALT_ROUNDS": "${{ secrets.BCRYPT_SALT_ROUNDS }}",
+    "CLIENT_URL": "${{ secrets.CLIENT_URL }}",
+    "GOOGLE_EARTH_ENGINE_CREDENTIALS": "${{ secrets.GOOGLE_EARTH_ENGINE_CREDENTIALS }}",
+    "GDELT_API_KEY": "${{ secrets.GDELT_API_KEY }}",
+    "LLM_API_KEY": "${{ secrets.LLM_API_KEY }}",
+    "ADMIN_SEED_EMAIL": "${{ secrets.ADMIN_SEED_EMAIL }}",
+    "ADMIN_SEED_PASSWORD": "${{ secrets.ADMIN_SEED_PASSWORD }}",
+    "NODE_ENV": "development",
+    "PORT": "3000"
+   },
+   "regex": "build\\-and\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/live-economy-map/backend/98a7e7c58dc436ed934a5240e2fe032f6030454a/package.json#L8",
+  "https://raw.githubusercontent.com/live-economy-map/backend/98a7e7c58dc436ed934a5240e2fe032f6030454a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

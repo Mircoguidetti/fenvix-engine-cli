@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/unit-tests.yml",
+ "caller_job": "unit-tests",
+ "test_job_names": [
+  "unit\\-tests / Backend"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-tests-backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/IA-Generative/Muffin/2b9d0eea4595a1e7e92df7a5a629a73061b93b0c/.github/workflows/unit-tests.yml#L38 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IA-Generative/Muffin/2b9d0eea4595a1e7e92df7a5a629a73061b93b0c/.github/workflows/unit-tests.yml#L108 step: uv run pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=lcov:lcov.info"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=lcov:lcov.info",
+   "library": null,
+   "app_test": "test target: `uv run pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=lcov:lcov.info` in backend",
+   "step_env": {},
+   "env": {
+    "QDRANT_TEST_URL": "http://localhost:6333",
+    "VAULT_TEST_ADDR": "http://localhost:8200",
+    "VAULT_TEST_TOKEN": "test-root-token",
+    "DATABASE_URL": "postgresql+asyncpg://muffin:muffin@localhost:5432/muffin",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "PROJECT": "${{ inputs.working-directory }}",
+    "SOURCE": "${{ inputs.source }}",
+    "LCOV": "${{ inputs.lcov }}",
+    "MAX_CRAP": "${{ inputs.max-crap }}"
+   },
+   "regex": "unit\\-tests / Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IA-Generative/Muffin/2b9d0eea4595a1e7e92df7a5a629a73061b93b0c/.github/workflows/unit-tests.yml#L108",
+  "https://raw.githubusercontent.com/IA-Generative/Muffin/2b9d0eea4595a1e7e92df7a5a629a73061b93b0c/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

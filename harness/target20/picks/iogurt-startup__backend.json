@@ -1,0 +1,68 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Linter,\\ Testes\\ e\\ Coverage"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-e-testes",
+   "name": "Linter, Testes e Coverage",
+   "postgres": "https://raw.githubusercontent.com/iogurt-startup/backend/ae76afa455baca007cb5edaf8b4723c3c8b6c9a9/.github/workflows/main.yml#L31 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/iogurt-startup/backend/ae76afa455baca007cb5edaf8b4723c3c8b6c9a9/.github/workflows/main.yml#L75 step: npm run test:coverage",
+     "https://raw.githubusercontent.com/iogurt-startup/backend/ae76afa455baca007cb5edaf8b4723c3c8b6c9a9/package.json#L13 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://iougurt:iougurt@localhost:5432/iougurt_test?schema=public",
+    "JWT_SECRET": "test-jwt-secret",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://iougurt:iougurt@localhost:5432/iougurt_test?schema=public",
+    "JWT_SECRET": "test-jwt-secret",
+    "NODE_ENV": "test",
+    "VITEST_REAL_DB": "true"
+   },
+   "regex": "Linter,\\ Testes\\ e\\ Coverage",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/iogurt-startup/backend/ae76afa455baca007cb5edaf8b4723c3c8b6c9a9/vitest.config.ts#L42",
+  "https://raw.githubusercontent.com/iogurt-startup/backend/ae76afa455baca007cb5edaf8b4723c3c8b6c9a9/vitest.config.ts#L42",
+  "config not literal"
+ ]
+}

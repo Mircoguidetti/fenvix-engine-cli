@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FH-Development-Workspace/Backend/809458faca47d13519fece49e01c58658a03808a/.github/workflows/ci.yml#L30 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FH-Development-Workspace/Backend/809458faca47d13519fece49e01c58658a03808a/.github/workflows/ci.yml#L57 step: npm test -- --ci",
+     "https://raw.githubusercontent.com/FH-Development-Workspace/Backend/809458faca47d13519fece49e01c58658a03808a/package.json#L15 test: jest --runInBand --forceExit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/fh_development_test",
+    "DIRECT_URL": "postgresql://postgres:postgres@localhost:5432/fh_development_test",
+    "JWT_ACCESS_SECRET": "ci-access-secret-please-change-1234567890",
+    "JWT_REFRESH_SECRET": "ci-refresh-secret-please-change-1234567890",
+    "API_BASE_URL": "http://localhost:5000",
+    "FRONTEND_URL": "http://localhost:3000",
+    "ALLOWED_ORIGINS": "http://localhost:3000",
+    "VAULT_ENABLED": "false",
+    "STORAGE_USE_LOCAL": "true"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/FH-Development-Workspace/Backend/809458faca47d13519fece49e01c58658a03808a/package.json#L15",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nha-in/sandbox/40dacaae7358cf7f4a5e7360d3fc96ae9b237030/.github/workflows/ci.yml#L140 compose step: docker compose -f docker-compose.local.yml run (postgres image in docker-compose.local.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nha-in/sandbox/40dacaae7358cf7f4a5e7360d3fc96ae9b237030/.github/workflows/ci.yml step: docker compose -f docker-compose.local.yml run -e WIREMOCK_REQUIRED=1 -e WIREMOCK_URL=http://wiremock:8080 django pytest --cov --cov-report=term-missing --cov-f"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose -f docker-compose.local.yml run -e WIREMOCK_REQUIRED=1 -e WIREMOCK_URL=http://wiremock:8080 django pytest --cov --cov-report=term-missing --cov-fail-under=85",
+   "library": null,
+   "app_test": "test target: `docker compose -f docker-compose.local.yml run -e WIREMOCK_REQUIRED=1 -e WIREMOCK_URL=http://wiremock:8080 django pytest --cov --cov-report=term-missing --cov-f` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nha-in/sandbox/40dacaae7358cf7f4a5e7360d3fc96ae9b237030/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

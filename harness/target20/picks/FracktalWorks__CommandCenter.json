@@ -1,0 +1,55 @@
+{
+ "workflow_file": "pr-check.yml",
+ "workflow_path": ".github/workflows/pr-check.yml",
+ "test_workflow_file": ".github/workflows/pr-check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit tests",
+   "postgres": "https://raw.githubusercontent.com/FracktalWorks/CommandCenter/bf3e154ab14bb4b3ddf44ad931d8fa609552f2e0/.github/workflows/pr-check.yml#L114 services.platform-postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FracktalWorks/CommandCenter/bf3e154ab14bb4b3ddf44ad931d8fa609552f2e0/.github/workflows/pr-check.yml#L157 step: uv run python -m pytest tests/unit/ -x -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run python -m pytest tests/unit/ -x -v",
+   "library": null,
+   "app_test": "test target: `uv run python -m pytest tests/unit/ -x -v` in .",
+   "step_env": {},
+   "env": {
+    "CONTROL_PLANE_DATABASE_URL": "postgresql+psycopg://cc:cc@127.0.0.1:5433/cc_platform"
+   },
+   "regex": "Unit\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/FracktalWorks/CommandCenter/bf3e154ab14bb4b3ddf44ad931d8fa609552f2e0/.github/workflows/pr-check.yml#L157",
+  "https://raw.githubusercontent.com/FracktalWorks/CommandCenter/bf3e154ab14bb4b3ddf44ad931d8fa609552f2e0/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ e\\ testes"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "developer",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": "Build e testes",
+   "postgres": "https://raw.githubusercontent.com/LHG-Analytics/lhg-analytics-backends/f353e46c5e4e741f303dd7f89cbd03e17b716a0d/.github/workflows/ci.yml#L27 services.postgres.image postgres:15-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LHG-Analytics/lhg-analytics-backends/f353e46c5e4e741f303dd7f89cbd03e17b716a0d/.github/workflows/ci.yml#L79 step: node --test \"test/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test \"test/*.test.mjs\"",
+   "library": null,
+   "app_test": "test target: `node --test \"test/*.test.mjs\"` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/lhg_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/lhg_test"
+   },
+   "regex": "Build\\ e\\ testes",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LHG-Analytics/lhg-analytics-backends/f353e46c5e4e741f303dd7f89cbd03e17b716a0d/.github/workflows/ci.yml#L79",
+  "",
+  ""
+ ]
+}

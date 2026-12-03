@@ -1,0 +1,18 @@
+{
+ "repo": "kriket-app/kriket",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/kriket-app/kriket/526a9b06b956d547be58ca132ef47ce81e87cb72/.github/workflows/ci.yml",
+   "regex": "E2E\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

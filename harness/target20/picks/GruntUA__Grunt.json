@@ -1,0 +1,63 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest\\ \\(sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "pytest (${{ matrix.db }})",
+   "postgres": "https://raw.githubusercontent.com/GruntUA/Grunt/0ed161ee1bbea4e50fbb19253a36cd70575e9191/.github/workflows/test.yml#L63 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GruntUA/Grunt/0ed161ee1bbea4e50fbb19253a36cd70575e9191/.github/workflows/test.yml#L103 step: uv run pytest -q -n auto --dist loadfile"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q -n auto --dist loadfile",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q -n auto --dist loadfile` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "${{ matrix.url }}"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "${{ matrix.url }}"
+   },
+   "regex": "pytest\\ \\(sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "sqlite",
+     "url": "sqlite+aiosqlite://"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/GruntUA/Grunt/0ed161ee1bbea4e50fbb19253a36cd70575e9191/.github/workflows/test.yml#L103",
+  "",
+  ""
+ ]
+}

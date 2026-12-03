@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/foundry-engineering/platform-agent/9f79b6c47e3cd9a0bf7e0cf8b2da536a936278c8/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/foundry-engineering/platform-agent/9f79b6c47e3cd9a0bf7e0cf8b2da536a936278c8/.github/workflows/ci.yml#L67 step: uv run pytest tests -q --ignore=tests/test_postgres_artifact_worker.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests -q --ignore=tests/test_postgres_artifact_worker.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests -q --ignore=tests/test_postgres_artifact_worker.py` in .",
+   "step_env": {
+    "FOUNDRY_BUILDER_REAL_DOCKER": "1"
+   },
+   "env": {
+    "GIT_TOKEN": "${{ secrets.FOUNDRY_CI_READ_TOKEN }}",
+    "FOUNDRY_BUILDER_REAL_DOCKER": "1",
+    "FOUNDRY_PLATFORM_PG_TEST": "1",
+    "FOUNDRY_PLATFORM_TEST_DATABASE_URL": "postgres://platform_ci:platform_ci_test_only@127.0.0.1:5432/platform_authority_test",
+    "FOUNDRY_RUNNER_SOURCE_ROOT": "${{ github.workspace }}/.integration/runner",
+    "FOUNDRY_REQUIRE_AGENT_REPAIR_GATE": "1",
+    "PYTHONPATH": "${{ github.workspace }}/.integration/runner/src",
+    "MYPYPATH": "${{ github.workspace }}/.integration/runner/src",
+    "DATABASE_URL": "postgres://platform_ci:platform_ci_test_only@127.0.0.1:5432/platform_authority_test",
+    "FOUNDRY_SCOPE_DB_TEST": "1",
+    "FOUNDRY_CORE_AUTHORITY_PROBE": "${{ github.workspace }}/scripts/verify_live_core_authority.py",
+    "FOUNDRY_CORE_AUTHORITY_PYTHON": "${{ github.workspace }}/.venv/bin/python"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/foundry-engineering/platform-agent/9f79b6c47e3cd9a0bf7e0cf8b2da536a936278c8/.github/workflows/ci.yml#L67",
+  "https://raw.githubusercontent.com/foundry-engineering/platform-agent/9f79b6c47e3cd9a0bf7e0cf8b2da536a936278c8/pyproject.toml",
+  "config without -n"
+ ]
+}

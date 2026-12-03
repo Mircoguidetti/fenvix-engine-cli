@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/.github/workflows/ci.yml#L56 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/.github/workflows/ci.yml#L84 step: pnpm test",
+     "https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/package.json#L9 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/.github/workflows/ci.yml#L92 step `\u555f\u52d5\u7159\u9727\u6e2c\u8a66`: PORT=18080 node dist/index.js > server.log 2>&1 &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci",
+    "DIRECT_URL": "postgresql://ci:ci@localhost:5432/ci"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/package.json#L9",
+  "https://raw.githubusercontent.com/oingg-tw/oingg-gov-ts/915c638ef4400e002579b94dc732a1af786cb28a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

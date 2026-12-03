@@ -1,0 +1,91 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migrations\\ \\+\\ RLS\\ persona\\ suite\\ \\(local\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Migrations + RLS persona suite (local Supabase)",
+   "postgres": "https://raw.githubusercontent.com/MeridiesAI/meridies-backend/e6e2ef0cd7896d599e959a5017c868dc410e4cdc/.github/workflows/ci.yml#L91 step: supabase start",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MeridiesAI/meridies-backend/e6e2ef0cd7896d599e959a5017c868dc410e4cdc/.github/workflows/ci.yml#L195 step: node --import tsx --test test/integration/ai-budget-api.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/MeridiesAI/meridies-backend/e6e2ef0cd7896d599e959a5017c868dc410e4cdc/.github/workflows/ci.yml#L174 step `Start the API`: npx tsx src/index.ts > api.log 2>&1 &",
+   "cmd": "node --import tsx --test test/integration/ai-budget-api.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --import tsx --test test/integration/ai-budget-api.test.mjs` in .",
+   "step_env": {
+    "AI_BUDGET_SUITE": "1",
+    "API_URL": "http://127.0.0.1:4100",
+    "CRON_SECRET": "ci-cron-secret-0123456789abcdef0123456789"
+   },
+   "env": {
+    "PORT": "4101",
+    "NODE_ENV": "development",
+    "CRON_SECRET": "ci-cron-secret-0123456789abcdef0123456789",
+    "RESEND_WEBHOOK_SECRET": "whsec_dGVzdC1yZXNlbmQtc2VjcmV0LWZvci1sb2NhbC10ZXN0cw==",
+    "PUBLIC_API_URL": "http://127.0.0.1:4101",
+    "TWILIO_AUTH_TOKEN": "local-twilio-test-token-123",
+    "RESEARCH_FAKE": "fixture",
+    "TRANSLATE_FAKE": "fixture",
+    "ACCESSIBILITY_FAKE": "fixture",
+    "MEETING_SUMMARY_FAKE": "fixture",
+    "DRIVE_EXPORT_FAKE": "fixture",
+    "IMPORTS_ROLLOUT": "all",
+    "IMPORTS_AI": "off",
+    "KPI_TRACKING_ENABLED": "true",
+    "AGREEMENTS_ENABLED": "true",
+    "DEV_MAIL_URL": "http://127.0.0.1:54324",
+    "BOOKING_BUSY_FIXTURE": "/tmp/booking-busy.json",
+    "SCHOLARSHIP_CATALOG_CACHE_MS": "0",
+    "API_URL": "http://127.0.0.1:4100",
+    "API_LOG": "api.log",
+    "AI_BUDGET_SUITE": "1",
+    "MESSAGING_SUITE": "1",
+    "REPLY_DOMAIN": "reply.test.local",
+    "RESEND_API_KEY": "re_ci_not_a_real_key",
+    "RESEND_API_BASE": "http://127.0.0.1:4199",
+    "TWILIO_ACCOUNT_SID": "AC00000000000000000000000000000000",
+    "TWILIO_MESSAGING_SERVICE_SID": "MG00000000000000000000000000000000",
+    "TWILIO_API_BASE": "http://127.0.0.1:4198"
+   },
+   "regex": "Migrations\\ \\+\\ RLS\\ persona\\ suite\\ \\(local\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MeridiesAI/meridies-backend/e6e2ef0cd7896d599e959a5017c868dc410e4cdc/.github/workflows/ci.yml#L195",
+  "",
+  ""
+ ]
+}

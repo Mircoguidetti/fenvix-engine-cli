@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\ud83e\uddea\\ Test\\ Backend\\ Services"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-backend",
+   "name": "\ud83e\uddea Test Backend Services",
+   "postgres": "https://raw.githubusercontent.com/MNM-DTU-DZ2/GreenEduMap-DTUDZ/7bfcf29f5015436360868713c345d66cfb972f61/.github/workflows/ci-cd.yml#L73 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MNM-DTU-DZ2/GreenEduMap-DTUDZ/7bfcf29f5015436360868713c345d66cfb972f61/.github/workflows/ci-cd.yml#L109 step: pip install pytest pytest-cov pytest-asyncio httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-cov pytest-asyncio httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-cov pytest-asyncio httpx` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db",
+    "REDIS_URL": "redis://localhost:6379",
+    "SECRET_KEY": "test-secret-key-for-ci"
+   },
+   "regex": "\ud83e\uddea\\ Test\\ Backend\\ Services",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MNM-DTU-DZ2/GreenEduMap-DTUDZ/7bfcf29f5015436360868713c345d66cfb972f61/.github/workflows/ci-cd.yml#L109",
+  "",
+  ""
+ ]
+}

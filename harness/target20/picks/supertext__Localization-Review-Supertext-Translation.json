@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/.github/workflows/ci.yml#L16 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/.github/workflows/ci.yml#L35 step: npm run test:integration",
+     "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/package.json#L18 test:integration: npm run test:integration --workspace apps/proxy",
+     "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/apps/proxy/package.json#L15 test:integration: vitest run test/integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/apps/proxy/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/supertext/Localization-Review-Supertext-Translation/3278dd1bbda58f0a43e1732ec7d01183eacfb249/apps/proxy/vitest.config.ts#L9",
+  ""
+ ]
+}

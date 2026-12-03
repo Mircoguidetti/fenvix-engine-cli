@@ -1,0 +1,18 @@
+{
+ "repo": "RodnaPamet/projectZ",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 2 : 4",
+   "evidence": "https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/playwright.config.ts",
+   "regex": "E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

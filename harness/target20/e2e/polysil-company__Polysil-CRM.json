@@ -1,0 +1,18 @@
+{
+ "repo": "polysil-company/Polysil-CRM",
+ "jobs": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "Frontend: Playwright smoke tests",
+   "file": ".github/workflows/checks.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "Frontend/playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/polysil-company/Polysil-CRM/04e9bd042861b2aed35f85960b65afcdb03c225a/Frontend/playwright.config.ts",
+   "regex": "Checks / Frontend:\\ Playwright\\ smoke\\ tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "neptliumtech/neptlium",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "semantic-surfaces",
+   "name": "semantic-surfaces",
+   "file": ".github/workflows/web-dark-surface-qa.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/neptliumtech/neptlium/393ef06a06ff7335cf6ef369a0e196828de9f909/.github/workflows/web-dark-surface-qa.yml",
+   "regex": "semantic\\-surfaces( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser-qa",
+   "name": "Local production browser QA",
+   "file": ".github/workflows/web-preview-browser-qa.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/neptliumtech/neptlium/393ef06a06ff7335cf6ef369a0e196828de9f909/.github/workflows/web-preview-browser-qa.yml",
+   "regex": "Local\\ production\\ browser\\ QA( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

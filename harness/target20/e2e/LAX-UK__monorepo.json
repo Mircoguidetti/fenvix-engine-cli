@@ -1,0 +1,42 @@
+{
+ "repo": "LAX-UK/monorepo",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "account-browser-gates",
+   "name": "account-browser-gates",
+   "file": ".github/workflows/account-e2e-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/account-e2e-pr.yml",
+   "regex": "account\\-browser\\-gates( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "art-browser-gates",
+   "name": "art-browser-gates",
+   "file": ".github/workflows/art-e2e-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/art-e2e-pr.yml",
+   "regex": "art\\-browser\\-gates( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "browser-gates",
+   "name": "browser-gates",
+   "file": ".github/workflows/e2e-pr.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-24.04",
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/e2e-pr.yml",
+   "regex": "browser\\-gates( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

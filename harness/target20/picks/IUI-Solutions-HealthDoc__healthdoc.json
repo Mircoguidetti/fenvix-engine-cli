@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/healthdoc/881a8bed2db6e10bdbb1e3656b9e9e0dbd3b8818/.github/workflows/ci.yml#L48 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/healthdoc/881a8bed2db6e10bdbb1e3656b9e9e0dbd3b8818/.github/workflows/ci.yml#L17 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://healthdoc:healthdoc@localhost:5432/healthdoc_test",
+    "DATABASE_URL": "postgresql+asyncpg://healthdoc:healthdoc@localhost:5432/healthdoc_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "POSTGRES_USER": "healthdoc",
+    "POSTGRES_PASSWORD": "healthdoc",
+    "POSTGRES_DB": "healthdoc_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "MINIO_ENDPOINT": "localhost:9000",
+    "MINIO_ROOT_USER": "healthdoc",
+    "MINIO_ROOT_PASSWORD": "healthdoc-test-secret",
+    "MINIO_BUCKET_FILES": "hd-files",
+    "MINIO_BUCKET_REPORTS": "hd-reports",
+    "PII_ENCRYPTION_KEY": "dkWUFyQpoVWEpmm4NovS1ketf25uP0WKr6z/sNC1ADk=",
+    "AADHAAR_HMAC_KEY": "MYXTZ1OUDwLh3yYU63CgWnvqVib9FJHqEdLoi4IUrAA="
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/healthdoc/881a8bed2db6e10bdbb1e3656b9e9e0dbd3b8818/.github/workflows/ci.yml#L17",
+  "https://raw.githubusercontent.com/IUI-Solutions-HealthDoc/healthdoc/881a8bed2db6e10bdbb1e3656b9e9e0dbd3b8818/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

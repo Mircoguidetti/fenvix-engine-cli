@@ -1,0 +1,83 @@
+{
+ "workflow_file": "ci-batch.yml",
+ "workflow_path": ".github/workflows/ci-batch.yml",
+ "test_workflow_file": ".github/workflows/ci-batch.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CI\\ batch:\\ node20\\-noinstall"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "batch",
+   "name": "CI batch: ${{ matrix.class }}",
+   "postgres": "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/ci-batch.yml#L481 services.postgres.image ${{ startsWith(matrix.class, 'postgres17-') && 'supabase/postgres:17.4.1.075' || '' }}",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/ci-batch.yml#L809 step: node --test .github/scripts/ci-batch/__tests__/run-suite-batch.test.mjs .github/scripts/ci-batch/__tests__/issue-2882-origin-paths-routing.implementor.test.mjs "
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test .github/scripts/ci-batch/__tests__/run-suite-batch.test.mjs .github/scripts/ci-batch/__tests__/issue-2882-origin-paths-routing.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-2882-routing-cannot-select-silently.tester.test.mjs .github/scripts/ci-batch/__tests__/issue-3076-zero-selection-skips-setup.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-3072-live-provider-routing.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-3078-nightly-full-corpus.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-3078-scheduled-red-reaches-a-human.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-3262-scheduled-selection.implementor.test.mjs .github/scripts/ci-batch/__tests__/issue-3643-postgres-template-batch.implementor.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test .github/scripts/ci-batch/__tests__/run-suite-batch.test.mjs .github/scripts/ci-batch/__tests__/issue-2882-origin-paths-routing.implementor.test.mjs ` in .",
+   "step_env": {},
+   "env": {
+    "PG_BATCH_PORT": "${{ job.services.postgres.ports[5432] }}",
+    "PG_BATCH_PASSWORD": "${{ format('ci-batch-{0}-{1}', github.run_id, github.run_attempt) }}",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}",
+    "ISSUE_1403_BASE_REF": "${{ github.event.pull_request.base.sha || 'origin/main' }}"
+   },
+   "regex": "CI\\ batch:\\ node20\\-noinstall",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "class": "node20-noinstall",
+     "node": "20",
+     "cache": "",
+     "cache-lock": "",
+     "hostTimeoutMinutes": 50,
+     "secondaryClass": "phase3b-tenant-node20-deno146",
+     "secondaryNode": "20",
+     "secondaryDeno": "1.46.x",
+     "tertiaryClass": "",
+     "tertiaryNode": "",
+     "tertiaryDeno": "",
+     "tertiaryOrder": ""
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "issue-2305-conflict-resolution-tests.yml",
+   ".github/workflows/issue-2305-conflict-resolution-tests.yml"
+  ],
+  [
+   "supabase-migrations-and-stripe-deno.yml",
+   ".github/workflows/supabase-migrations-and-stripe-deno.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/ci-batch.yml#L809",
+  "",
+  ""
+ ]
+}

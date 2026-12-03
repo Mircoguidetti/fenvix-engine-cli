@@ -1,0 +1,63 @@
+{
+ "workflow_file": "dusk.yml",
+ "workflow_path": ".github/workflows/dusk.yml",
+ "test_workflow_file": ".github/workflows/dusk.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "native\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "native-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/omnipair/dusk-indexer/dd61ad92703830d4674b9a73f7c2e76d6d1c91d7/.github/workflows/dusk.yml#L58 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/omnipair/dusk-indexer/dd61ad92703830d4674b9a73f7c2e76d6d1c91d7/.github/workflows/dusk.yml#L96 step: npm run test:unit",
+     "https://raw.githubusercontent.com/omnipair/dusk-indexer/dd61ad92703830d4674b9a73f7c2e76d6d1c91d7/api/package.json#L35 test:unit: npm run build && node --test dist/tests/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://dusk_test@localhost:5432/dusk_test?sslmode=disable",
+    "DUSK_ALLOW_DISPOSABLE_DB_TESTS": "true",
+    "RUSTUP_TOOLCHAIN": "nightly-2025-09-28",
+    "DUSK_CLUSTER": "mainnet-beta",
+    "DUSK_RPC_URL": "https://api.mainnet-beta.solana.com"
+   },
+   "regex": "native\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/omnipair/dusk-indexer/dd61ad92703830d4674b9a73f7c2e76d6d1c91d7/api/package.json#L35",
+  "",
+  ""
+ ]
+}

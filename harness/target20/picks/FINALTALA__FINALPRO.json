@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FINALTALA/FINALPRO/2c98086993e5d69da66f0c0c368c47f68b5f18f3/.github/workflows/ci.yml#L13 services.postgres.image postgis/postgis:16-3.4-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FINALTALA/FINALPRO/2c98086993e5d69da66f0c0c368c47f68b5f18f3/.github/workflows/ci.yml#L72 step: npm test --workspace=apps/api",
+     "https://raw.githubusercontent.com/FINALTALA/FINALPRO/2c98086993e5d69da66f0c0c368c47f68b5f18f3/apps/api/package.json#L17 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --workspace=apps/api",
+   "library": null,
+   "app_test": "test target: `npm test --workspace=apps/api` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://finalpro:finalpro_ci_only@localhost:5432/finalpro?schema=public",
+    "REDIS_URL": "redis://localhost:6379",
+    "API_PORT": "3001",
+    "JWT_SECRET": "ci-only-not-a-secret"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/FINALTALA/FINALPRO/2c98086993e5d69da66f0c0c368c47f68b5f18f3/apps/api/package.json#L17",
+  "https://raw.githubusercontent.com/FINALTALA/FINALPRO/2c98086993e5d69da66f0c0c368c47f68b5f18f3/apps/api/package.json",
+  "config without a serial key"
+ ]
+}

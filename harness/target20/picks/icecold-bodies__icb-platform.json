@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\ \\&\\ test\\ \\(ubuntu\\-latest\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "build & test (${{ matrix.os }})",
+   "postgres": "https://raw.githubusercontent.com/icecold-bodies/icb-platform/507a3ab44e7d051f35f52b30acab3d9baae2f13c/.github/workflows/ci.yml#L32 action ikalnytskyi/action-setup-postgres@v6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/icecold-bodies/icb-platform/507a3ab44e7d051f35f52b30acab3d9baae2f13c/.github/workflows/ci.yml#L88 step: pytest --ignore=tests/journeys"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --ignore=tests/journeys",
+   "library": null,
+   "app_test": "test target: `pytest --ignore=tests/journeys` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://icb_app:icb_app_dev@localhost:5432/icb_test",
+    "SESSION_SECRET": "ci-test-secret-not-for-production"
+   },
+   "regex": "build\\ \\&\\ test\\ \\(ubuntu\\-latest\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-latest"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/icecold-bodies/icb-platform/507a3ab44e7d051f35f52b30acab3d9baae2f13c/.github/workflows/ci.yml#L88",
+  "https://raw.githubusercontent.com/icecold-bodies/icb-platform/507a3ab44e7d051f35f52b30acab3d9baae2f13c/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

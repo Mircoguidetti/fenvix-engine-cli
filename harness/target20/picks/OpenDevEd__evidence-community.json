@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Runtime\\ acceptance\\ and\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runtime",
+   "name": "Runtime acceptance and integration",
+   "postgres": "https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/.github/workflows/ci.yml#L193 step: docker run -d --name \"$name\" -e POSTGRES",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/.github/workflows/ci.yml#L243 step: DATABASE_URL_POST=\"$INTEGRATION_DATABASE_URL\" npm run test:integration    > \"$RUNNER_TEMP/integration.log\" 2>&1 &",
+     "https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/package.json#L23 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/.github/workflows/ci.yml#L244 step `Run end-to-end and integration tests`: > \"$RUNNER_TEMP/integration.log\" 2>&1 &",
+   "cmd": "DATABASE_URL_POST=\"$INTEGRATION_DATABASE_URL\" npm run test:integration    > \"$RUNNER_TEMP/integration.log\" 2>&1 &",
+   "library": null,
+   "app_test": "test target: `DATABASE_URL_POST=\"$INTEGRATION_DATABASE_URL\" npm run test:integration    > \"$RUNNER_TEMP/integration.log\" 2>&1 &` in .",
+   "step_env": {},
+   "env": {
+    "EVIDENCE_LIBRARY_ACCEPTANCE_SCOPE": "${{ github.event_name == 'pull_request' && 'smoke' || 'full' }}",
+    "PLAYWRIGHT_WORKERS": "4",
+    "BASE_SHA": "${{ github.event.pull_request.base.sha }}"
+   },
+   "regex": "Runtime\\ acceptance\\ and\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/vitest.integration.config.ts#L60",
+  "https://raw.githubusercontent.com/OpenDevEd/evidence-community/c0cb15f3465998aa4b001e72ab3cf30a40501738/vitest.integration.config.ts#L60",
+  ""
+ ]
+}

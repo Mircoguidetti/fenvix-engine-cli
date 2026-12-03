@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "linux"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "linux",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/TabularisDB/neon-plugin/4c406e8f6aa532cb83dede7d3812c1824b161b60/.github/workflows/ci.yml#L67 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/TabularisDB/neon-plugin/4c406e8f6aa532cb83dede7d3812c1824b161b60/.github/workflows/ci.yml#L52 step: pnpm test",
+     "https://raw.githubusercontent.com/TabularisDB/neon-plugin/4c406e8f6aa532cb83dede7d3812c1824b161b60/package.json#L30 test: node --test tests/unit.mjs tests/account.mjs tests/management.mjs tests/cli-auth.mjs tests/branches.mjs tests/usage.mjs tests/package.mjs tests/sql-pagination.m"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "SQL_PAGINATION_TEST_URL": "postgresql://postgres:neon-test@127.0.0.1:5432/neon_test"
+   },
+   "regex": "linux",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/TabularisDB/neon-plugin/4c406e8f6aa532cb83dede7d3812c1824b161b60/package.json#L30",
+  "",
+  ""
+ ]
+}

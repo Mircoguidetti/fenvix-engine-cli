@@ -1,0 +1,18 @@
+{
+ "repo": "Infradevandops/NAMASKAHsms",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "Release-Critical E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-22.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Infradevandops/NAMASKAHsms/6607f9d9ae1a3236987b0b8ea99f0b79f8673622/.github/workflows/ci.yml",
+   "regex": "Release\\-Critical\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

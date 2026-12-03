@@ -1,0 +1,56 @@
+{
+ "workflow_file": "shots.yml",
+ "workflow_path": ".github/workflows/shots.yml",
+ "test_workflow_file": ".github/workflows/shots.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "seed\\-test"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "seed-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ShipLean/docs/1b40dc893cbed85ee8c60b71497ef5be61b30e62/.github/workflows/shots.yml#L73 compose step: docker compose -f scripts/shots/docker-compose.yml up (postgres image in examples/caddy/docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ShipLean/docs/1b40dc893cbed85ee8c60b71497ef5be61b30e62/.github/workflows/shots.yml#L84 step: timeout 300 pnpm test:seed",
+     "https://raw.githubusercontent.com/ShipLean/docs/1b40dc893cbed85ee8c60b71497ef5be61b30e62/package.json#L14 test:seed: tsx --test scripts/shots/seed.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "timeout 300 pnpm test:seed",
+   "library": null,
+   "app_test": "test target: `timeout 300 pnpm test:seed` in .",
+   "step_env": {
+    "SHIPLEAN_SEED_RUNTIME_FILE": "${{ runner.temp }}/seed-runtime.json"
+   },
+   "env": {
+    "SHIPLEAN_IMAGE": "ghcr.io/shiplean/shiplean:3026840aedef50b41467bc2eabe827d8cddd4a55",
+    "COMPOSE_PROJECT_NAME": "shiplean-seed-test",
+    "SHIPLEAN_SHOTS_PORT": "18081",
+    "SHIPLEAN_ADMIN_EMAIL": "docs@example.com",
+    "SHIPLEAN_SEED_RUNTIME_FILE": "${{ runner.temp }}/seed-runtime.json"
+   },
+   "regex": "seed\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ShipLean/docs/1b40dc893cbed85ee8c60b71497ef5be61b30e62/package.json#L14",
+  "",
+  ""
+ ]
+}

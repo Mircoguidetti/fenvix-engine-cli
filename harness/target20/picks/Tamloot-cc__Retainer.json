@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / Unit\\ and\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit and integration tests",
+   "postgres": "https://raw.githubusercontent.com/Tamloot-cc/Retainer/63f548bf6ac7b302c3c2279ad130ab6aa03af5c8/.github/workflows/ci.yml#L57 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tamloot-cc/Retainer/63f548bf6ac7b302c3c2279ad130ab6aa03af5c8/.github/workflows/ci.yml#L12 step: pnpm test",
+     "https://raw.githubusercontent.com/Tamloot-cc/Retainer/63f548bf6ac7b302c3c2279ad130ab6aa03af5c8/package.json#L12 test: pnpm -r test && node --test scripts/test-extension-release.mjs scripts/test-check-layers.mjs scripts/test-publish-npm.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://retainer:retainer@localhost:5432/retainer"
+   },
+   "regex": "CI / Unit\\ and\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Tamloot-cc/Retainer/63f548bf6ac7b302c3c2279ad130ab6aa03af5c8/package.json#L12",
+  "",
+  ""
+ ]
+}

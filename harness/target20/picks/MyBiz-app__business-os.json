@@ -1,0 +1,127 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ test,\\ build",
+  "API\\ tests\\ \\(shard\\ .+?\\ of\\ 4\\)",
+  "Load\\ test\\ \\(10x\\ demo\\ data\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, typecheck, test, build",
+   "postgres": "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L26 services.postgres.image mirror.gcr.io/library/postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L79 step: pnpm turbo run test --filter='!api'",
+     "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/apps/api/package.json#L8 test: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --filter='!api'",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --filter='!api'` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "Lint,\\ typecheck,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api-tests",
+   "name": "API tests (shard ${{ matrix.shard }} of 4)",
+   "postgres": "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L26 services.postgres.image mirror.gcr.io/library/postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L143 step: uv run pytest -p no:logging $files"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -p no:logging $files",
+   "library": null,
+   "app_test": "test target: `uv run pytest -p no:logging $files` in apps/api",
+   "step_env": {
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres",
+    "SHARD": "${{ matrix.shard }}"
+   },
+   "regex": "API\\ tests\\ \\(shard\\ .+?\\ of\\ 4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "load-test",
+   "name": "Load test (10x demo data)",
+   "postgres": "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L26 services.postgres.image mirror.gcr.io/library/postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/.github/workflows/ci.yml#L266 step: uv run pytest tests/load -s -p no:logging"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/load -s -p no:logging",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/load -s -p no:logging` in apps/api",
+   "step_env": {
+    "LOAD_TEST": "1",
+    "LOAD_REPORT": "${{ runner.temp }}/load-report.md"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/postgres",
+    "LOAD_TEST": "1",
+    "LOAD_REPORT": "${{ runner.temp }}/load-report.md"
+   },
+   "regex": "Load\\ test\\ \\(10x\\ demo\\ data\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/apps/api/package.json#L8",
+  "https://raw.githubusercontent.com/MyBiz-app/business-os/d348d0794eb906048e0dcb068ff0613cce8d5d31/apps/api/pyproject.toml",
+  "config without -n"
+ ]
+}

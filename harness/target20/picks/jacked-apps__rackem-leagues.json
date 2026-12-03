@@ -1,0 +1,65 @@
+{
+ "workflow_file": "checks.yml",
+ "workflow_path": ".github/workflows/checks.yml",
+ "test_workflow_file": ".github/workflows/checks.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Database\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-tests",
+   "name": "Database tests",
+   "postgres": "https://raw.githubusercontent.com/jacked-apps/rackem-leagues/7b3b8c5216d306fbb8bdc4f6808366747eccec05/.github/workflows/checks.yml#L181 step: supabase start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jacked-apps/rackem-leagues/7b3b8c5216d306fbb8bdc4f6808366747eccec05/.github/workflows/checks.yml#L207 step: pnpm test:db --reporter=default --reporter=json --outputFile.json=test-report.json",
+     "https://raw.githubusercontent.com/jacked-apps/rackem-leagues/7b3b8c5216d306fbb8bdc4f6808366747eccec05/package.json#L17 test:db: vitest run --project db"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:db --reporter=default --reporter=json --outputFile.json=test-report.json",
+   "library": null,
+   "app_test": "test target: `pnpm test:db --reporter=default --reporter=json --outputFile.json=test-report.json` in .",
+   "step_env": {
+    "VITE_SUPABASE_URL": "http://127.0.0.1:54321",
+    "VITE_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0"
+   },
+   "env": {
+    "PGPASSWORD": "postgres",
+    "VITE_SUPABASE_URL": "http://127.0.0.1:54321",
+    "VITE_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0",
+    "GH_TOKEN": "${{ github.token }}"
+   },
+   "regex": "Database\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/jacked-apps/rackem-leagues/7b3b8c5216d306fbb8bdc4f6808366747eccec05/vitest.config.ts#L76",
+  "https://raw.githubusercontent.com/jacked-apps/rackem-leagues/7b3b8c5216d306fbb8bdc4f6808366747eccec05/vitest.config.ts#L76",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/release.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build,\\ smoke\\-test\\ and\\ publish\\ web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "images",
+   "name": "build, smoke-test and publish ${{ matrix.name }}",
+   "postgres": "https://raw.githubusercontent.com/Sira-Labs/Suffa/2b191ab01b6d7acf2f7c93d70a7e14ab491b11e2/.github/workflows/release.yml#L49 services.postgres.image mirror.gcr.io/library/postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Sira-Labs/Suffa/2b191ab01b6d7acf2f7c93d70a7e14ab491b11e2/.github/workflows/release.yml step: docker run --rm --entrypoint sh smoke/suffa-api:test -c    'for m in vitest vite esbuild rollup; do test ! -e /app/node_modules/$m || { echo \"$m in image\"; exit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm --entrypoint sh smoke/suffa-api:test -c    'for m in vitest vite esbuild rollup; do test ! -e /app/node_modules/$m || { echo \"$m in image\"; exit 1; }; done'",
+   "library": null,
+   "app_test": "test target: `docker run --rm --entrypoint sh smoke/suffa-api:test -c    'for m in vitest vite esbuild rollup; do test ! -e /app/node_modules/$m || { echo \"$m in image\"; exit` in .",
+   "step_env": {
+    "DB": "postgres://suffa:smoke0123456789abcdef@127.0.0.1:5432/suffa"
+   },
+   "env": {
+    "DB": "postgres://suffa:smoke0123456789abcdef@127.0.0.1:5432/suffa",
+    "IMAGE": "${{ env.IMAGE_PREFIX }}-${{ matrix.name }}",
+    "TAG": "${{ steps.tag.outputs.tag }}"
+   },
+   "regex": "build,\\ smoke\\-test\\ and\\ publish\\ web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "web",
+     "dockerfile": "infra/docker/web.Dockerfile"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Sira-Labs/Suffa/2b191ab01b6d7acf2f7c93d70a7e14ab491b11e2/.github/workflows/release.yml",
+  "",
+  ""
+ ]
+}

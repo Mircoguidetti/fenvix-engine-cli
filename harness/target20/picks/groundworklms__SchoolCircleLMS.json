@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database",
+   "name": "database",
+   "postgres": "https://raw.githubusercontent.com/groundworklms/SchoolCircleLMS/ae3cfe761aec3cbca0e4087af396babb614dda92/.github/workflows/ci.yml#L130 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/groundworklms/SchoolCircleLMS/ae3cfe761aec3cbca0e4087af396babb614dda92/.github/workflows/ci.yml#L120 step: npm run test:db-policy",
+     "https://raw.githubusercontent.com/groundworklms/SchoolCircleLMS/ae3cfe761aec3cbca0e4087af396babb614dda92/package.json#L28 test:db-policy: node --test tests/database-seed*.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:db-policy",
+   "library": null,
+   "app_test": "test target: `npm run test:db-policy` in .",
+   "step_env": {},
+   "env": {
+    "PGDATA": "${{ runner.temp }}/pg-handlers",
+    "RUN_DB_TESTS": "1",
+    "DATABASE_URL": "postgresql://ci@localhost:5498/handlers?schema=public"
+   },
+   "regex": "database",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/groundworklms/SchoolCircleLMS/ae3cfe761aec3cbca0e4087af396babb614dda92/package.json#L28",
+  "",
+  ""
+ ]
+}

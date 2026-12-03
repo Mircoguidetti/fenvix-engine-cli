@@ -1,0 +1,77 @@
+{
+ "workflow_file": "care-02-ci.yml",
+ "workflow_path": ".github/workflows/care-02-ci.yml",
+ "test_workflow_file": ".github/workflows/care-02-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "care\\-schema"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "care-schema",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kaviar-tecnologia/kaviar-v2/4060f09fae8e95ccb471038aec7e04cfc51b19d3/.github/workflows/care-02-ci.yml#L23 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kaviar-tecnologia/kaviar-v2/4060f09fae8e95ccb471038aec7e04cfc51b19d3/.github/workflows/care-02-ci.yml#L50 step: npx vitest run tests/care-02-data-contract.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/care-02-data-contract.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/care-02-data-contract.test.ts` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://care02_ci:ci_password@localhost:5432/care02_ci",
+    "PGPASSWORD": "ci_password"
+   },
+   "regex": "care\\-schema",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "care-04b-ci.yml",
+   ".github/workflows/care-04b-ci.yml"
+  ],
+  [
+   "care-05d-ci.yml",
+   ".github/workflows/care-05d-ci.yml"
+  ],
+  [
+   "care-06a-ci.yml",
+   ".github/workflows/care-06a-ci.yml"
+  ],
+  [
+   "care-06b-ci.yml",
+   ".github/workflows/care-06b-ci.yml"
+  ],
+  [
+   "manager-portal-release-ci.yml",
+   ".github/workflows/manager-portal-release-ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kaviar-tecnologia/kaviar-v2/4060f09fae8e95ccb471038aec7e04cfc51b19d3/.github/workflows/care-02-ci.yml#L50",
+  "https://raw.githubusercontent.com/kaviar-tecnologia/kaviar-v2/4060f09fae8e95ccb471038aec7e04cfc51b19d3/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

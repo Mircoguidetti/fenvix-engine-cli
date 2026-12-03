@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Gencut-AI/Gencut-Famous-/b7f82de7e3b733b7a099595373cbcc6870b12267/.github/workflows/ci.yml#L21 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Gencut-AI/Gencut-Famous-/b7f82de7e3b733b7a099595373cbcc6870b12267/.github/workflows/ci.yml#L53 step: pnpm test:ci",
+     "https://raw.githubusercontent.com/Gencut-AI/Gencut-Famous-/b7f82de7e3b733b7a099595373cbcc6870b12267/package.json#L21 test:ci: node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results.xml \"pac"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:ci",
+   "library": null,
+   "app_test": "test target: `pnpm test:ci` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Gencut-AI/Gencut-Famous-/b7f82de7e3b733b7a099595373cbcc6870b12267/package.json#L21",
+  "",
+  ""
+ ]
+}

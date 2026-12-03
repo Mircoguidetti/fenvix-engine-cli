@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Skaldandstone/Vaettir/8c1e670eeb6f568ab4fbf1d2e7fe223dc85d24ee/.github/workflows/ci.yml#L52 services.postgres.image docker.io/library/postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Skaldandstone/Vaettir/8c1e670eeb6f568ab4fbf1d2e7fe223dc85d24ee/.github/workflows/ci.yml#L105 step: npm test --prefix integrations/domain-edge",
+     "https://raw.githubusercontent.com/Skaldandstone/Vaettir/8c1e670eeb6f568ab4fbf1d2e7fe223dc85d24ee/integrations/domain-edge/package.json#L6 test: node --test worker.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix integrations/domain-edge",
+   "library": null,
+   "app_test": "test target: `npm test --prefix integrations/domain-edge` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/vaettir_test?schema=public&connection_limit=5",
+    "VAETTIR_POSTGRES_16_IMAGE": "docker.io/library/postgres@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+    "VAETTIR_PLAN_GOVERNANCE_NATIVE_FIXTURE": "1",
+    "VAETTIR_AI_MCP_TEST": "1",
+    "VAETTIR_AI_CASE_DB_TEST": "1",
+    "VAETTIR_ANDROID_REPLAY_DB_TEST": "1",
+    "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_ZXhhbXBsZS5jb20k",
+    "NEXT_PUBLIC_API_URL": "https://api.synthetic.example"
+   },
+   "regex": "build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Skaldandstone/Vaettir/8c1e670eeb6f568ab4fbf1d2e7fe223dc85d24ee/integrations/domain-edge/package.json#L6",
+  "",
+  ""
+ ]
+}

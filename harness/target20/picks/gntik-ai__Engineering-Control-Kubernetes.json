@@ -1,0 +1,59 @@
+{
+ "workflow_file": "postgresql-acceptance.yml",
+ "workflow_path": ".github/workflows/postgresql-acceptance.yml",
+ "test_workflow_file": ".github/workflows/postgresql-acceptance.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgresql\\-17"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgresql-17",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gntik-ai/Engineering-Control-Kubernetes/27f5fb4f02de3eeac9010e654104fae5613a94e3/.github/workflows/postgresql-acceptance.yml#L18 services.postgres.image postgres@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gntik-ai/Engineering-Control-Kubernetes/27f5fb4f02de3eeac9010e654104fae5613a94e3/.github/workflows/postgresql-acceptance.yml#L51 step: python -m pytest -q -m postgresql tests/test_postgresql_acceptance.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -m postgresql tests/test_postgresql_acceptance.py",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -m postgresql tests/test_postgresql_acceptance.py` in .",
+   "step_env": {},
+   "env": {
+    "ENGINEERING_TEST_POSTGRES_URL": "postgresql+psycopg://engineering_ci:synthetic_ci_only@127.0.0.1:5432/engineering_control_ci",
+    "HERMES_RECONCILIATION_PG_FIXTURE": "github-actions-service"
+   },
+   "regex": "postgresql\\-17",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/gntik-ai/Engineering-Control-Kubernetes/27f5fb4f02de3eeac9010e654104fae5613a94e3/.github/workflows/postgresql-acceptance.yml#L51",
+  "https://raw.githubusercontent.com/gntik-ai/Engineering-Control-Kubernetes/27f5fb4f02de3eeac9010e654104fae5613a94e3/pyproject.toml",
+  "config without -n"
+ ]
+}

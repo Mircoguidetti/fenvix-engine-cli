@@ -1,0 +1,119 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(shard\\ .+?/6\\)",
+  "Key\\ rotation\\ drill"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (shard ${{ matrix.shard }}/${{ matrix.total }})",
+   "postgres": "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml#L961 services.postgres.image postgres:16-trixie",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml#L1131 step: echo \"::error::jest reported ${TESTS_OUTCOME} for shard ${{ matrix.shard }} but wrote no ${FILE}. This is the case if-no-files-found:error exists for \u2014 a missin"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"::error::jest reported ${TESTS_OUTCOME} for shard ${{ matrix.shard }} but wrote no ${FILE}. This is the case if-no-files-found:error exists for \u2014 a missing shard RAISES merged coverage rather than lowering it, so do not retry past it. Check the jest --coverage flags and coverageDirectory.\"",
+   "library": null,
+   "app_test": "test target: `echo \"::error::jest reported ${TESTS_OUTCOME} for shard ${{ matrix.shard }} but wrote no ${FILE}. This is the case if-no-files-found:error exists for \u2014 a missin` in .",
+   "step_env": {
+    "TESTS_OUTCOME": "${{ steps.shard_tests.outcome }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "DATABASE_URL_TEST": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "DIRECT_DATABASE_URL": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "REDIS_URL_TEST": "redis://localhost:6379",
+    "BULLMQ_SMOKE_REQUIRE_REDIS": "1",
+    "REDIS_RATE_LIMIT_REQUIRE_REDIS": "1",
+    "RLS_GUARDRAIL_REQUIRE_DB": "1",
+    "INTEGRATION_REQUIRE_DB": "1",
+    "DATA_ENCRYPTION_KEY": "ci-test-data-encryption-key-32-chars-or-more-deterministic-x",
+    "npm_config_engine_strict": "true",
+    "BASE": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "RATCHET_BASE_SHA": "${{ github.event.pull_request.base.sha || github.event.before }}",
+    "RATCHET_DELTA_REQUIRE_BASE": "1",
+    "DENOMINATOR_SUMMARY_LABEL": "shard ${{ matrix.shard }}/${{ matrix.total }}",
+    "TESTS_OUTCOME": "${{ steps.shard_tests.outcome }}",
+    "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "Test\\ \\(shard\\ .+?/6\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "total": 6
+    },
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "key-rotation-drill",
+   "name": "Key rotation drill",
+   "postgres": "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml#L961 services.postgres.image postgres:16-trixie",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml#L1368 step: echo \"drill: $passed passed, $failed failed, $skipped skipped (jest exit $status)\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "echo \"drill: $passed passed, $failed failed, $skipped skipped (jest exit $status)\"",
+   "library": null,
+   "app_test": "test target: `echo \"drill: $passed passed, $failed failed, $skipped skipped (jest exit $status)\"` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "DATABASE_URL_TEST": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "DIRECT_DATABASE_URL": "postgresql://ci:ci_password@localhost:5432/ci_testdb?schema=public",
+    "KEY_ROTATION_DRILL": "1",
+    "DATA_ENCRYPTION_KEY": "ci-test-data-encryption-key-32-chars-or-more-deterministic-x",
+    "INTEGRATION_REQUIRE_DB": "1",
+    "npm_config_engine_strict": "true"
+   },
+   "regex": "Key\\ rotation\\ drill",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/RodnaPamet/agri-saas/a7468a14c293193a8c103babd45092283e4a90d5/.github/workflows/ci.yml#L1131",
+  "",
+  ""
+ ]
+}

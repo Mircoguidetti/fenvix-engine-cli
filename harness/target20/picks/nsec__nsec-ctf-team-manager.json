@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend tests",
+   "postgres": "https://raw.githubusercontent.com/nsec/nsec-ctf-team-manager/cc99904db63a36dc3bac405c88d1ebcceadeebe6/.github/workflows/ci.yml#L15 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nsec/nsec-ctf-team-manager/cc99904db63a36dc3bac405c88d1ebcceadeebe6/.github/workflows/ci.yml#L49 step: uv run pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/ -v` in backend",
+   "step_env": {},
+   "env": {
+    "TEAM_MANAGER_DB_HOST": "localhost",
+    "TEAM_MANAGER_DB_PORT": "5432",
+    "TEAM_MANAGER_DB_NAME": "team_manager",
+    "TEAM_MANAGER_DB_USER": "team_manager",
+    "TEAM_MANAGER_DB_PASSWORD": "team_manager"
+   },
+   "regex": "Backend\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nsec/nsec-ctf-team-manager/cc99904db63a36dc3bac405c88d1ebcceadeebe6/.github/workflows/ci.yml#L49",
+  "",
+  ""
+ ]
+}

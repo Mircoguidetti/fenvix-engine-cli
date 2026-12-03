@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-authorization\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-authorization-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/FISCHERTEC-Engineering/fba/22bf63c10b4e51e120ed9b524cd1a8887ec4350c/.github/workflows/ci.yml#L59 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FISCHERTEC-Engineering/fba/22bf63c10b4e51e120ed9b524cd1a8887ec4350c/.github/workflows/ci.yml#L86 step: npm exec --yes --package=tsx@4.20.6 -- tsx --test tests/integration/database-authorization.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm exec --yes --package=tsx@4.20.6 -- tsx --test tests/integration/database-authorization.test.ts",
+   "library": null,
+   "app_test": "test target: `npm exec --yes --package=tsx@4.20.6 -- tsx --test tests/integration/database-authorization.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://fba_ci:fba_ci_only@localhost:5432/fba_ci_isolated?schema=public",
+    "UPGRADE_DATABASE_URL": "postgresql://fba_ci:fba_ci_only@localhost:5432/fba_ci_upgrade?schema=public",
+    "PG_CONTAINER": "${{ job.services.postgres.id }}",
+    "RECOVERY_DATABASE_URL": "postgresql://fba_ci:fba_ci_only@localhost:5432/fba_ci_recovery?schema=public"
+   },
+   "regex": "db\\-authorization\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/FISCHERTEC-Engineering/fba/22bf63c10b4e51e120ed9b524cd1a8887ec4350c/.github/workflows/ci.yml#L86",
+  "",
+  ""
+ ]
+}

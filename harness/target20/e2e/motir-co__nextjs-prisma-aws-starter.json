@@ -1,0 +1,31 @@
+{
+ "repo": "motir-co/nextjs-prisma-aws-starter",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "Playwright E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "${{ vars.MOTIR_RUNNER || 'ubuntu-latest' }}",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/playwright.config.ts",
+   "regex": "Playwright\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "acceptance",
+   "name": "Playwright E2E (acceptance)",
+   "file": ".github/workflows/acceptance-tests.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "${{ vars.MOTIR_RUNNER || 'ubuntu-latest' }}",
+   "why": "playwright.config.ts workers: 1",
+   "evidence": "https://raw.githubusercontent.com/motir-co/nextjs-prisma-aws-starter/507aa067f1617a682d6401162ed4fc5afbe67c9d/playwright.config.ts",
+   "regex": "Playwright\\ E2E\\ \\(acceptance\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

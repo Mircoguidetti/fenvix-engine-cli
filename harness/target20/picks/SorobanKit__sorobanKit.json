@@ -1,0 +1,66 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests \\(20\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SorobanKit/sorobanKit/b0585c0697919911626ba7d285af16ec1d766957/.github/workflows/backend-tests.yml#L57 services.postgres.image postgres:16.9-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SorobanKit/sorobanKit/b0585c0697919911626ba7d285af16ec1d766957/.github/workflows/backend-tests.yml#L176 step: npm run test:coverage --prefix stellar-payment-platform",
+     "https://raw.githubusercontent.com/SorobanKit/sorobanKit/b0585c0697919911626ba7d285af16ec1d766957/stellar-payment-platform/package.json#L12 test:coverage: jest --coverage --forceExit --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:coverage --prefix stellar-payment-platform",
+   "library": null,
+   "app_test": "test target: `npm run test:coverage --prefix stellar-payment-platform` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/stellar_tags_test?schema=public",
+    "TEST_ADMIN_API_KEY": "${{ env.TEST_ADMIN_API_KEY }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/stellar_tags_test?schema=public",
+    "TEST_ADMIN_API_KEY": "${{ env.TEST_ADMIN_API_KEY }}",
+    "MEMORY_TEST_REQUESTS": "200",
+    "MEMORY_LEAK_THRESHOLD_MB": "50"
+   },
+   "regex": "backend\\-tests \\(20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/SorobanKit/sorobanKit/b0585c0697919911626ba7d285af16ec1d766957/stellar-payment-platform/package.json#L12",
+  "",
+  ""
+ ]
+}

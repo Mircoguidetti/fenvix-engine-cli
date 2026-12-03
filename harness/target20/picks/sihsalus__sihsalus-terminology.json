@@ -1,0 +1,65 @@
+{
+ "workflow_file": "runtime.yml",
+ "workflow_path": ".github/workflows/runtime.yml",
+ "test_workflow_file": ".github/workflows/runtime.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "images \\(api, apps/api\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "images",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sihsalus/sihsalus-terminology/21be60237567c92d0a153fff915e53a1286668ca/.github/workflows/runtime.yml#L137 step: docker run -d --name candidate --memory 640m -e POSTGRES",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sihsalus/sihsalus-terminology/21be60237567c92d0a153fff915e53a1286668ca/.github/workflows/runtime.yml#L134 step: docker run --rm \"$IMAGE\" python -c \"import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ('torch', 'sentence_transformers', 'pyt"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker run --rm \"$IMAGE\" python -c \"import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ('torch', 'sentence_transformers', 'pytest', 'pylint', 'pip'))\"",
+   "library": null,
+   "app_test": "test target: `docker run --rm \"$IMAGE\" python -c \"import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ('torch', 'sentence_transformers', 'pyt` in .",
+   "step_env": {
+    "IMAGE": "ghcr.io/sihsalus/terminology-${{ matrix.app }}@${{ steps.build.outputs.digest }}",
+    "APP": "${{ matrix.app }}"
+   },
+   "env": {
+    "IMAGE": "ghcr.io/sihsalus/terminology-${{ matrix.app }}@${{ steps.build.outputs.digest }}",
+    "APP": "${{ matrix.app }}"
+   },
+   "regex": "images \\(api, apps/api\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "app": "api",
+     "context": "apps/api"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/sihsalus/sihsalus-terminology/21be60237567c92d0a153fff915e53a1286668ca/.github/workflows/runtime.yml#L134",
+  "",
+  ""
+ ]
+}

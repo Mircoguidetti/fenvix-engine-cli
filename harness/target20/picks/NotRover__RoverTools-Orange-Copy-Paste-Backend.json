@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/6a540dd68331c1df6e6e0b84b04706b538151d13/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/6a540dd68331c1df6e6e0b84b04706b538151d13/.github/workflows/ci.yml#L61 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/clipboard_test",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:postgres@localhost:5432/clipboard_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/6a540dd68331c1df6e6e0b84b04706b538151d13/.github/workflows/ci.yml#L61",
+  "https://raw.githubusercontent.com/NotRover/RoverTools-Orange-Copy-Paste-Backend/6a540dd68331c1df6e6e0b84b04706b538151d13/pyproject.toml",
+  "config without -n"
+ ]
+}

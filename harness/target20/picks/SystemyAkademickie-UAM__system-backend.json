@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-and\\-build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-and-build",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SystemyAkademickie-UAM/system-backend/c53dd41b04b447361a300a9924150b5fa3fbc3a6/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SystemyAkademickie-UAM/system-backend/c53dd41b04b447361a300a9924150b5fa3fbc3a6/.github/workflows/ci.yml#L65 step: npm test",
+     "https://raw.githubusercontent.com/SystemyAkademickie-UAM/system-backend/c53dd41b04b447361a300a9924150b5fa3fbc3a6/package.json#L29 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_PORT": "5432",
+    "DATABASE_USER": "ci_test_user",
+    "DATABASE_PASSWORD": "ci_test_pass",
+    "DATABASE_NAME": "ci_test_db",
+    "TYPEORM_SYNC": "True",
+    "SAML_JWT_SECRET": "${{ secrets.CI_SAML_JWT_SECRET }}"
+   },
+   "regex": "test\\-and\\-build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/SystemyAkademickie-UAM/system-backend/c53dd41b04b447361a300a9924150b5fa3fbc3a6/package.json#L29",
+  "https://raw.githubusercontent.com/SystemyAkademickie-UAM/system-backend/c53dd41b04b447361a300a9924150b5fa3fbc3a6/package.json",
+  "config without a serial key"
+ ]
+}

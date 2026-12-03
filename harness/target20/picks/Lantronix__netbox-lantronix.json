@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "NetBox\\ v4\\.6\\.10"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "netbox",
+   "name": "NetBox ${{ matrix.netbox }}",
+   "postgres": "https://raw.githubusercontent.com/Lantronix/netbox-lantronix/2d43e2436cd65986c71b9cb4ff0fe919ff82d0ba/.github/workflows/ci.yml#L52 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lantronix/netbox-lantronix/2d43e2436cd65986c71b9cb4ff0fe919ff82d0ba/.github/workflows/ci.yml#L114 step: plain = set(tomllib.load(open(\"pyproject.toml\", \"rb\"))[\"tool\"][\"pytest\"][\"ini_options\"][\"python_files\"])"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "plain = set(tomllib.load(open(\"pyproject.toml\", \"rb\"))[\"tool\"][\"pytest\"][\"ini_options\"][\"python_files\"])",
+   "library": null,
+   "app_test": "test target: `plain = set(tomllib.load(open(\"pyproject.toml\", \"rb\"))[\"tool\"][\"pytest\"][\"ini_options\"][\"python_files\"])` in netbox/netbox",
+   "step_env": {},
+   "env": {},
+   "regex": "NetBox\\ v4\\.6\\.10",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "netbox": "v4.6.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Lantronix/netbox-lantronix/2d43e2436cd65986c71b9cb4ff0fe919ff82d0ba/.github/workflows/ci.yml#L114",
+  "",
+  ""
+ ]
+}

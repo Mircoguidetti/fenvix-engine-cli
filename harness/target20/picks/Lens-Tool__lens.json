@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "db\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Lens-Tool/lens/b1dfcafc01c02f1d44a4d0a51e581372f362db72/.github/workflows/ci.yml#L34 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lens-Tool/lens/b1dfcafc01c02f1d44a4d0a51e581372f362db72/.github/workflows/ci.yml step: npx vitest run apps/stats-api/src/postgresEventStore.test.ts --reporter=verbose --reporter=json --outputFile.json=db-test-results.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run apps/stats-api/src/postgresEventStore.test.ts --reporter=verbose --reporter=json --outputFile.json=db-test-results.json",
+   "library": null,
+   "app_test": "test target: `npx vitest run apps/stats-api/src/postgresEventStore.test.ts --reporter=verbose --reporter=json --outputFile.json=db-test-results.json` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://lens:lens_ci@localhost:5432/lens_test",
+    "TEST_DATABASE_URL": "postgres://lens:lens_ci@localhost:5432/lens_test"
+   },
+   "regex": "db\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Lens-Tool/lens/b1dfcafc01c02f1d44a4d0a51e581372f362db72/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/Lens-Tool/lens/b1dfcafc01c02f1d44a4d0a51e581372f362db72/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

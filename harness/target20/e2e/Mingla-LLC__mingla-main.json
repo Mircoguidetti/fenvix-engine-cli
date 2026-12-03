@@ -1,0 +1,54 @@
+{
+ "repo": "Mingla-LLC/mingla-main",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "issue-2099-browser-geometry",
+   "name": "issue-2099-browser-geometry",
+   "file": ".github/workflows/issue-2099-pending-venue-identity-correction-tests.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/issue-2099-pending-venue-identity-correction-tests.yml",
+   "regex": "issue\\-2099\\-browser\\-geometry( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "issue-2262-composer-layout",
+   "name": "issue-2262-composer-layout",
+   "file": ".github/workflows/issue-2262-composer-responsive-layout.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/issue-2262-composer-responsive-layout.yml",
+   "regex": "issue\\-2262\\-composer\\-layout( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "issue-922-business-web-actionable",
+   "name": "issue-922-business-web-actionable",
+   "file": ".github/workflows/issue-922-business-web-actionable.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores), mingla-business/playwright.config.ts",
+   "evidence": "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/issue-922-business-web-actionable.yml",
+   "regex": "issue\\-922\\-business\\-web\\-actionable( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "mingla-business-web-build",
+   "name": "mingla-business: web build (expo export)",
+   "file": ".github/workflows/web-build-check.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Mingla-LLC/mingla-main/e25320441c09e6ef239f3f9ea4062a0f13ec4b62/.github/workflows/web-build-check.yml",
+   "regex": "mingla\\-business:\\ web\\ build\\ \\(expo\\ export\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/go-scriptures/notes-services-v2/161095adaf4d9b2c58a2675159c37b851dd42766/.github/workflows/ci.yml#L27 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/go-scriptures/notes-services-v2/161095adaf4d9b2c58a2675159c37b851dd42766/.github/workflows/ci.yml#L21 step: npm test",
+     "https://raw.githubusercontent.com/go-scriptures/notes-services-v2/161095adaf4d9b2c58a2675159c37b851dd42766/package.json#L12 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://notes:notes@localhost:5432/notes_test"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/go-scriptures/notes-services-v2/161095adaf4d9b2c58a2675159c37b851dd42766/package.json#L12",
+  "",
+  ""
+ ]
+}

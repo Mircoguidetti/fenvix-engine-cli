@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/redducklabs/fountainrank/d78e7e81244c5dcff8ec6f5ec3514512aee182dd/.github/workflows/ci.yml#L21 services.postgres.image postgis/postgis:17-3.5",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/redducklabs/fountainrank/d78e7e81244c5dcff8ec6f5ec3514512aee182dd/.github/workflows/ci.yml#L57 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/redducklabs/fountainrank/d78e7e81244c5dcff8ec6f5ec3514512aee182dd/.github/workflows/ci.yml#L57",
+  "https://raw.githubusercontent.com/redducklabs/fountainrank/d78e7e81244c5dcff8ec6f5ec3514512aee182dd/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

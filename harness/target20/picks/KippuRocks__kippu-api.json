@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ test,\\ build\\ \\(Node\\ 24\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, typecheck, test, build (Node 24)",
+   "postgres": "https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/.github/workflows/ci.yml#L29 services.kippu-store.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/.github/workflows/ci.yml#L105 step: pnpm test",
+     "https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/package.json#L18 test: pnpm build:deps && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/.github/workflows/ci.yml#L141 step `Schemas are published and fetched cross-origin, with no credentials, from the built edge`: pnpm metadata:edge &",
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "KIPPU_DATABASE_URL": "",
+    "KIPPU_LOGIN_RP_ID": "login.kippu.example",
+    "KIPPU_LOGIN_ORIGINS": "https://ibento.login.kippu.example",
+    "KIPPU_HOLDER_RP_ID": "holder.kippu.example",
+    "KIPPU_LEDGER_ENVIRONMENT": "development",
+    "KIPPU_TEST_DATABASE_URL": "postgres://kippu_api:kippu_api_ci@127.0.0.1:5432/kippu_api",
+    "KIPPU_TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "KIPPU_TEST_S3_ACCESS_KEY_ID": "kippu_metadata",
+    "KIPPU_TEST_S3_SECRET_ACCESS_KEY": "kippu_metadata_ci",
+    "KIPPU_METADATA_S3_BUCKET": "kippu-metadata",
+    "KIPPU_METADATA_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "KIPPU_METADATA_S3_FORCE_PATH_STYLE": "true",
+    "KIPPU_METADATA_S3_ACCESS_KEY_ID": "kippu_metadata",
+    "KIPPU_METADATA_S3_SECRET_ACCESS_KEY": "kippu_metadata_ci",
+    "KIPPU_METADATA_EDGE_PORT": "8081"
+   },
+   "regex": "Lint,\\ typecheck,\\ test,\\ build\\ \\(Node\\ 24\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/package.json#L18",
+  "https://raw.githubusercontent.com/KippuRocks/kippu-api/3e7812e3064975877ce0df6115b8e5b12dc9082c/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

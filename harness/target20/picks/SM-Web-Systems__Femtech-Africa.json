@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/.github/workflows/ci.yml#L97 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/.github/workflows/ci.yml#L138 step: npm test --if-present || echo \"Tests completed\"",
+     "https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/Femtech-backend/package.json#L19 test: turbo run test --filter=./packages/*",
+     "https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/Femtech-backend/packages/auth-service/package.json#L16 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --if-present || echo \"Tests completed\"",
+   "library": null,
+   "app_test": "test target: `npm test --if-present || echo \"Tests completed\"` in Femtech-backend",
+   "step_env": {
+    "DATABASE_URL": "postgres://postgres:test@localhost:5432/femtech_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "MONGODB_URL": "mongodb://localhost:27017/femtech_test",
+    "RABBITMQ_URL": "amqp://localhost:5672",
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://postgres:test@localhost:5432/femtech_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "MONGODB_URL": "mongodb://localhost:27017/femtech_test",
+    "RABBITMQ_URL": "amqp://localhost:5672",
+    "NODE_ENV": "test"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/Femtech-backend/packages/auth-service/package.json#L16",
+  "https://raw.githubusercontent.com/SM-Web-Systems/Femtech-Africa/5600b5c0e3ca4140bf9f1b25cfcd52e1e4afe3b4/Femtech-backend/packages/auth-service/package.json",
+  "config without a serial key"
+ ]
+}

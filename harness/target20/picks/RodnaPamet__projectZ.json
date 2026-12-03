@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(.+?/2\\)",
+  "Coverage\\ \\(.+?/2\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-shard",
+   "name": "Integration (${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/.github/workflows/ci.yml#L187 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/.github/workflows/ci.yml#L247 step: npx jest --selectProjects integration --runInBand --ci --shard=${{ matrix.shard }}/2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --selectProjects integration --runInBand --ci --shard=${{ matrix.shard }}/2",
+   "library": null,
+   "app_test": "test target: `npx jest --selectProjects integration --runInBand --ci --shard=${{ matrix.shard }}/2` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ \\(.+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "coverage-shard",
+   "name": "Coverage (${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/.github/workflows/ci.yml#L187 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/.github/workflows/ci.yml step: npx jest --coverage --coverageReporters=json --runInBand --ci    --selectProjects unit integration --shard=${{ matrix.shard }}/2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --coverage --coverageReporters=json --runInBand --ci    --selectProjects unit integration --shard=${{ matrix.shard }}/2",
+   "library": null,
+   "app_test": "test target: `npx jest --coverage --coverageReporters=json --runInBand --ci    --selectProjects unit integration --shard=${{ matrix.shard }}/2` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Coverage\\ \\(.+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/RodnaPamet/projectZ/149f8e9185290f78783f6a912aa1264912b47d9d/.github/workflows/ci.yml#L247",
+  "",
+  ""
+ ]
+}

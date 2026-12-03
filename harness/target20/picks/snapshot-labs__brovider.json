@@ -1,0 +1,54 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test \\(22\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/snapshot-labs/brovider/bf05fba5c194995fc0552c7fc314a89361c9eb96/.github/workflows/test.yml#L25 step: systemctl start postgresql",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/snapshot-labs/brovider/bf05fba5c194995fc0552c7fc314a89361c9eb96/.github/workflows/test.yml#L39 step: yarn test",
+     "https://raw.githubusercontent.com/snapshot-labs/brovider/bf05fba5c194995fc0552c7fc314a89361c9eb96/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Test \\(22\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "target": "22"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/snapshot-labs/brovider/bf05fba5c194995fc0552c7fc314a89361c9eb96/package.json#L12",
+  "https://raw.githubusercontent.com/snapshot-labs/brovider/bf05fba5c194995fc0552c7fc314a89361c9eb96/jest.config.js",
+  "config without a serial key"
+ ]
+}

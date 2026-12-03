@@ -1,0 +1,62 @@
+{
+ "workflow_file": "rls.yml",
+ "workflow_path": ".github/workflows/rls.yml",
+ "test_workflow_file": ".github/workflows/rls.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "rls\\-proof"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rls-proof",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Netie-AI/Cortex/a06ea461b42047bcdc346cc6557a475c1c10ad73/.github/workflows/rls.yml#L21 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Netie-AI/Cortex/a06ea461b42047bcdc346cc6557a475c1c10ad73/.github/workflows/rls.yml#L48 step: pytest tests/dms/test_rls_blocks_out_of_scope_read.py -q --tb=short -rA -p no:cacheprovider --junitxml=rls-deny-junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/dms/test_rls_blocks_out_of_scope_read.py -q --tb=short -rA -p no:cacheprovider --junitxml=rls-deny-junit.xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/dms/test_rls_blocks_out_of_scope_read.py -q --tb=short -rA -p no:cacheprovider --junitxml=rls-deny-junit.xml` in .",
+   "step_env": {},
+   "env": {
+    "PACK": "dms",
+    "PYTHONUTF8": "1",
+    "DMS_LEDGER_DSN": ""
+   },
+   "regex": "rls\\-proof",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Netie-AI/Cortex/a06ea461b42047bcdc346cc6557a475c1c10ad73/.github/workflows/rls.yml#L48",
+  "https://raw.githubusercontent.com/Netie-AI/Cortex/a06ea461b42047bcdc346cc6557a475c1c10ad73/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Genesis-xOrkids/genesis/971fcc27caa71db36135a682c36214c32f97209f/.github/workflows/ci.yml#L23 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Genesis-xOrkids/genesis/971fcc27caa71db36135a682c36214c32f97209f/.github/workflows/ci.yml#L121 step: node --test second-brain/site/worker.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test second-brain/site/worker.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test second-brain/site/worker.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "GENESIS_DATABASE_URL": "postgresql+psycopg://genesis:genesis@localhost:5434/genesis",
+    "GITLEAKS_VERSION": "8.30.1"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Genesis-xOrkids/genesis/971fcc27caa71db36135a682c36214c32f97209f/.github/workflows/ci.yml#L121",
+  "",
+  ""
+ ]
+}

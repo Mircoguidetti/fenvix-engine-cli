@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/temporal-sa/agent-memory-dreams/dd590cc82e0c8d7008514197bd16c6f68fa461e3/.github/workflows/ci.yml#L15 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/temporal-sa/agent-memory-dreams/dd590cc82e0c8d7008514197bd16c6f68fa461e3/.github/workflows/ci.yml#L38 step: uv run --no-sync pytest -q -m \"not temporal\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -q -m \"not temporal\"",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -q -m \"not temporal\"` in .",
+   "step_env": {},
+   "env": {
+    "AGENT_MEMORY_POSTGRES_DSN": "postgresql://postgres:postgres@localhost:5432/memory_test",
+    "AWS_EC2_METADATA_DISABLED": "true"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/temporal-sa/agent-memory-dreams/dd590cc82e0c8d7008514197bd16c6f68fa461e3/.github/workflows/ci.yml#L38",
+  "https://raw.githubusercontent.com/temporal-sa/agent-memory-dreams/dd590cc82e0c8d7008514197bd16c6f68fa461e3/pyproject.toml",
+  "config without -n"
+ ]
+}

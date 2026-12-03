@@ -1,0 +1,53 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN33-FINAL-5Team/5c033ca40aa47928de24bb43f80f0e292d431dcc/.github/workflows/deploy.yml#L111 services.postgres.image pgvector/pgvector:0.8.2-pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN33-FINAL-5Team/5c033ca40aa47928de24bb43f80f0e292d431dcc/.github/workflows/deploy.yml#L150 step: .venv-agent/bin/python -m pytest -q tests/ml/svm56 tests/deployment tests/design/test_direct_svm_advice.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": ".venv-agent/bin/python -m pytest -q tests/ml/svm56 tests/deployment tests/design/test_direct_svm_advice.py",
+   "library": null,
+   "app_test": "test target: `.venv-agent/bin/python -m pytest -q tests/ml/svm56 tests/deployment tests/design/test_direct_svm_advice.py` in Backend",
+   "step_env": {},
+   "env": {
+    "A4B_TEST_DATABASE_URL": "postgresql://postgres:a4b-test@127.0.0.1:55432/a4b_test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN33-FINAL-5Team/5c033ca40aa47928de24bb43f80f0e292d431dcc/.github/workflows/deploy.yml#L150",
+  "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN33-FINAL-5Team/5c033ca40aa47928de24bb43f80f0e292d431dcc/Backend/pytest.ini",
+  "config without -n"
+ ]
+}

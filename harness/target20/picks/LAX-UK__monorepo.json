@@ -1,0 +1,270 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test",
+  "api\\ vitest\\ \\(.+?/2\\)",
+  "shop\\-api\\ vitest\\ \\(.+?/4\\)",
+  "shop\\-v1\\-phase\\-smoke\\ \\(.+?\\)",
+  "worker\\-role\\-contract",
+  "auth\\-role\\-contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L346 step: pnpm turbo run test --affected --filter=!@auction/web --filter=!@auction/api --filter=!@auction/shop-api --summarize --concurrency=1",
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/apps/account/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --affected --filter=!@auction/web --filter=!@auction/api --filter=!@auction/shop-api --summarize --concurrency=1",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --affected --filter=!@auction/web --filter=!@auction/api --filter=!@auction/shop-api --summarize --concurrency=1` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_SHOP": "postgresql://shop_app:postgres@localhost:5432/auction_ci",
+    "SHOP_APP_DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "api-vitest",
+   "name": "api vitest (${{ matrix.shard }}/2)",
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L643 step: pnpm turbo run test --affected --filter=@auction/api --dry-run=json > /tmp/affected.json",
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/apps/account/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --affected --filter=@auction/api --dry-run=json > /tmp/affected.json",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --affected --filter=@auction/api --dry-run=json > /tmp/affected.json` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_SHOP": "postgresql://shop_app:postgres@localhost:5432/auction_ci",
+    "SHOP_APP_DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "CI": "true"
+   },
+   "regex": "api\\ vitest\\ \\(.+?/2\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "shop-api-vitest",
+   "name": "shop-api vitest (${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L726 step: pnpm turbo run test --affected --filter=@auction/shop-api --dry-run=json > /tmp/affected.json",
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/apps/account/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --affected --filter=@auction/shop-api --dry-run=json > /tmp/affected.json",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --affected --filter=@auction/shop-api --dry-run=json > /tmp/affected.json` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_SHOP": "postgresql://shop_app:postgres@localhost:5432/auction_ci",
+    "SHOP_APP_DB_PASSWORD": "postgres",
+    "REDIS_URL": "redis://127.0.0.1:6379",
+    "CI": "true"
+   },
+   "regex": "shop\\-api\\ vitest\\ \\(.+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  },
+  {
+   "job_id": "shop-v1-phase-smoke",
+   "name": "shop-v1-phase-smoke (${{ matrix.part }})",
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L855 step: pnpm --filter @auction/shop-api exec vitest run src/routes/admin --reporter=verbose"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @auction/shop-api exec vitest run src/routes/admin --reporter=verbose",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @auction/shop-api exec vitest run src/routes/admin --reporter=verbose` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_SHOP": "postgresql://shop_app:postgres@localhost:5432/auction_ci",
+    "SHOP_APP_DB_PASSWORD": "postgres",
+    "SHOP_V1_INTEGRATION_REQUIRED": "true",
+    "SHOP_ADMIN_ENABLED": "true",
+    "SHOP_PAYOUTS_ENABLED": "true",
+    "SHOP_THIRD_PARTY_ENABLED": "true",
+    "SHOP_ORIGINALS_ENABLED": "true",
+    "SHOP_MERCHANDISE_ENABLED": "true",
+    "SHOP_EDITORIAL_ENABLED": "true",
+    "SHOP_EDITORIAL_PREVIEW_SECRET": "ci-editorial-preview-secret-minimum-32-chars",
+    "SHOP_CANCELLATION_DAYS_AFTER_POSSESSION": "14",
+    "DOMAIN_EVENT_PUBLISH_VALIDATE": "enforce"
+   },
+   "regex": "shop\\-v1\\-phase\\-smoke\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "worker-role-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L925 step: pnpm --filter @auction/worker exec vitest run --maxWorkers=2 src/container/worker-role-contract.integration.test.ts src/container/worker-store-role-contract.int"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @auction/worker exec vitest run --maxWorkers=2 src/container/worker-role-contract.integration.test.ts src/container/worker-store-role-contract.integration.test.ts src/container/worker-inline-db-role-contract.integration.test.ts src/repositories/drizzle-collect-by.reader.role.integration.test.ts src/repositories/drizzle-qr-code-scan-purge.repository.integration.test.ts src/jobs/purge-email-snapshots.integration.test.ts src/anonymisation/email-outbox-erasure.integration.test.ts src/anonymisation/notification-erasure.integration.test.ts src/anonymisation/bid-anonymisation-role-contract.integration.test.ts src/anonymisation/enquiry-erasure-role.integration.test.ts src/jobs/queued-email-retry.integration.test.ts src/reoffer/reoffer-clock.integration.test.ts src/integrations/zoho/fulfilment/drizzle-print-group-facts.reader.integration.test.ts src/integrations/zoho/fulfilment/drizzle-order-fulfilment-facts.reader.integration.test.ts src/integrations/zoho/catalogue/catalogue-sync.integration.test.ts src/integrations/zoho/catalogue/migration/catalogue-migration.integration.test.ts src/integrations/zoho/catalogue/catalogue-live.integration.test.ts src/integrations/zoho/catalogue/bid-items.integration.test.ts src/integrations/zoho/fulfilment/order-run-facts.integration.test.ts src/integrations/crm/crm-shop-order-sync.integration.test.ts src/integrations/crm/crm-deal-naming-reader.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @auction/worker exec vitest run --maxWorkers=2 src/container/worker-role-contract.integration.test.ts src/container/worker-store-role-contract.int` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "MIGRATION_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_WORKER": "postgresql://worker_app:postgres@localhost:5432/auction_ci",
+    "WORKER_APP_DB_PASSWORD": "postgres",
+    "API_APP_DB_PASSWORD": "postgres",
+    "AUTH_APP_DB_PASSWORD": "postgres",
+    "WORKER_ROLE_CONTRACT_REQUIRED": "true",
+    "CI": "true"
+   },
+   "regex": "worker\\-role\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "auth-role-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L273 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/.github/workflows/ci.yml#L987 step: pnpm --filter @auction/api exec vitest run --maxWorkers=2 src/test/webhook-duplicate-delivery/webhook-duplicate-delivery.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @auction/api exec vitest run --maxWorkers=2 src/test/webhook-duplicate-delivery/webhook-duplicate-delivery.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @auction/api exec vitest run --maxWorkers=2 src/test/webhook-duplicate-delivery/webhook-duplicate-delivery.integration.test.ts` in .",
+   "step_env": {
+    "DATABASE_URL": "${{ env.DATABASE_URL_API }}"
+   },
+   "env": {
+    "DATABASE_URL": "${{ env.DATABASE_URL_API }}",
+    "DATABASE_URL_OWNER": "postgresql://postgres:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_AUTH": "postgresql://auth_app:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_API": "postgresql://api_app:postgres@localhost:5432/auction_ci",
+    "DATABASE_URL_SHOP": "postgresql://shop_app:postgres@localhost:5432/auction_ci",
+    "WORKER_APP_DB_PASSWORD": "postgres",
+    "API_APP_DB_PASSWORD": "postgres",
+    "AUTH_APP_DB_PASSWORD": "postgres",
+    "SHOP_APP_DB_PASSWORD": "postgres",
+    "AUTH_ROLE_CONTRACT_REQUIRED": "true",
+    "CI": "true",
+    "INVOICE_RAISE_DATABASE_URL": "postgresql://worker_app:postgres@localhost:5432/auction_ci"
+   },
+   "regex": "auth\\-role\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/apps/account/package.json#L13",
+  "https://raw.githubusercontent.com/LAX-UK/monorepo/1523f5f80293a3af64d0aeb32136ef0425343bc7/apps/account/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

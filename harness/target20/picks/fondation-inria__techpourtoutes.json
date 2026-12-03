@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fondation-inria/techpourtoutes/884b1d6857c55339d184de7db8839f7510117063/.github/workflows/ci.yml#L24 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fondation-inria/techpourtoutes/884b1d6857c55339d184de7db8839f7510117063/.github/workflows/ci.yml#L62 step: make test",
+     "https://raw.githubusercontent.com/fondation-inria/techpourtoutes/884b1d6857c55339d184de7db8839f7510117063/Makefile#L42 make test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test",
+   "library": null,
+   "app_test": "test target: `make test` in .",
+   "step_env": {},
+   "env": {
+    "SECRET_KEY": "ci-secret-key",
+    "DEBUG": "True",
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/techpourtoutes",
+    "ALLOWED_HOSTS": "localhost",
+    "CELERY_TASK_ALWAYS_EAGER": "True"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fondation-inria/techpourtoutes/884b1d6857c55339d184de7db8839f7510117063/Makefile#L42",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci-cd.yml",
+ "workflow_path": ".github/workflows/ci-cd.yml",
+ "test_workflow_file": ".github/workflows/ci-cd.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "staging",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration Tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/MWS-MAD-Labs/Exim-Accurate/9e5bea867d160a316d2a6033afa4f06ed6464124/.github/workflows/ci-cd.yml#L65 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MWS-MAD-Labs/Exim-Accurate/9e5bea867d160a316d2a6033afa4f06ed6464124/.github/workflows/ci-cd.yml#L100 step: npm run test:integration",
+     "https://raw.githubusercontent.com/MWS-MAD-Labs/Exim-Accurate/9e5bea867d160a316d2a6033afa4f06ed6464124/package.json#L31 test:integration: tsx --test --test-concurrency=1 tests/integration/*.int.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:testpassword123@127.0.0.1:5432/exima_test?schema=public"
+   },
+   "regex": "Integration\\ Tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/MWS-MAD-Labs/Exim-Accurate/9e5bea867d160a316d2a6033afa4f06ed6464124/package.json#L31",
+  "",
+  ""
+ ]
+}

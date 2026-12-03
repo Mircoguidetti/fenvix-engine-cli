@@ -1,0 +1,31 @@
+{
+ "repo": "Tam-ma/tamma",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "gitea-e2e-nightly",
+   "name": "Gitea full-stack E2E (nightly + manual)",
+   "file": ".github/workflows/git-platform-integration-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/.github/workflows/git-platform-integration-tests.yml",
+   "regex": "Gitea\\ full\\-stack\\ E2E\\ \\(nightly\\ \\+\\ manual\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

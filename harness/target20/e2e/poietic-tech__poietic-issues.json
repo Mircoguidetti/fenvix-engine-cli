@@ -1,0 +1,18 @@
+{
+ "repo": "poietic-tech/poietic-issues",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "End-to-end (Playwright, ${{ matrix.db }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 2 jobs",
+   "evidence": "https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/.github/workflows/ci.yml",
+   "regex": "End\\-to\\-end\\ \\(Playwright,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 2
+  }
+ ],
+ "other_workflows": []
+}

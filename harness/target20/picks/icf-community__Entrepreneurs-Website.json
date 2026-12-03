@@ -1,0 +1,56 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "RLS\\ smoke\\ \\(Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "rls-smoke",
+   "name": "RLS smoke (Supabase)",
+   "postgres": "https://raw.githubusercontent.com/icf-community/Entrepreneurs-Website/ca727cc014e3cc26d68350a6e06ca25c7a0715c9/.github/workflows/ci.yml#L187 step: supabase start",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/icf-community/Entrepreneurs-Website/ca727cc014e3cc26d68350a6e06ca25c7a0715c9/.github/workflows/ci.yml#L267 step: cd server && AI_INTEGRATION_DSN=\"$DB_URL\" python -m pytest tests/integration -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "cd server && AI_INTEGRATION_DSN=\"$DB_URL\" python -m pytest tests/integration -q",
+   "library": null,
+   "app_test": "test target: `cd server && AI_INTEGRATION_DSN=\"$DB_URL\" python -m pytest tests/integration -q` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "RLS\\ smoke\\ \\(Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/icf-community/Entrepreneurs-Website/ca727cc014e3cc26d68350a6e06ca25c7a0715c9/.github/workflows/ci.yml#L267",
+  "https://raw.githubusercontent.com/icf-community/Entrepreneurs-Website/ca727cc014e3cc26d68350a6e06ca25c7a0715c9/server/pyproject.toml",
+  "config without -n"
+ ]
+}

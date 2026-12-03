@@ -1,0 +1,61 @@
+{
+ "workflow_file": "backend-validation.yml",
+ "workflow_path": ".github/workflows/backend-validation.yml",
+ "test_workflow_file": ".github/workflows/backend-validation.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/southneuhof/carta/14cfc19f3992cb4b8f748cf2126bfeaf7bd4babe/.github/workflows/backend-validation.yml#L106 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/southneuhof/carta/14cfc19f3992cb4b8f748cf2126bfeaf7bd4babe/.github/workflows/backend-validation.yml#L151 step: node --test scripts/check-editor.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/check-editor.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/check-editor.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/carta_api_test",
+    "API_PORT": "3000",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "BETTER_AUTH_SECRET": "ci-secret-value-that-is-long-enough-32"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/southneuhof/carta/14cfc19f3992cb4b8f748cf2126bfeaf7bd4babe/.github/workflows/backend-validation.yml#L151",
+  "",
+  ""
+ ]
+}

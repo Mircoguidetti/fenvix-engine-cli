@@ -1,0 +1,64 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SDUTVINCI/sdutvinci_web/a777e45d452c471b74ae99040fd3670bf0cfa110/.github/workflows/deploy.yml#L22 services.postgres.image postgres:17-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SDUTVINCI/sdutvinci_web/a777e45d452c471b74ae99040fd3670bf0cfa110/.github/workflows/deploy.yml#L68 step: npx vitest run tests/dashboard.test.mjs tests/dashboard-schema.test.mjs tests/dashboard-ranking.test.mjs tests/dashboard-unified.test.mjs tests/dashboard-experi"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/SDUTVINCI/sdutvinci_web/a777e45d452c471b74ae99040fd3670bf0cfa110/.github/workflows/deploy.yml#L134 step `Run production SEO HTTP and visibility checks`: node .output/server/index.mjs > \"$seo_log\" 2>&1 &",
+   "cmd": "npx vitest run tests/dashboard.test.mjs tests/dashboard-schema.test.mjs tests/dashboard-ranking.test.mjs tests/dashboard-unified.test.mjs tests/dashboard-experience.test.mjs tests/dashboard-auth.test.ts tests/dashboard-github.test.mjs tests/competitions.test.mjs",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/dashboard.test.mjs tests/dashboard-schema.test.mjs tests/dashboard-ranking.test.mjs tests/dashboard-unified.test.mjs tests/dashboard-experi` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://vinci_test:ci-test-password@127.0.0.1:5432/vinci_cms_test",
+    "CMS_AUTH_SECRET": "ci-only-secret-with-at-least-32-characters",
+    "V2_CONTENT_SNAPSHOT_SOURCE": "${{ runner.temp }}/vinci-phase11-cms-snapshot-test/content",
+    "SEO_TEST_BASE_URL": "http://127.0.0.1:34177",
+    "NUXT_PUBLIC_SITE_URL": "https://seo-runtime.example",
+    "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION": "seo-verification-test",
+    "CMS_SECURE_COOKIES": "false"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/SDUTVINCI/sdutvinci_web/a777e45d452c471b74ae99040fd3670bf0cfa110/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/SDUTVINCI/sdutvinci_web/a777e45d452c471b74ae99040fd3670bf0cfa110/vitest.config.ts#L12",
+  ""
+ ]
+}

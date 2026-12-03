@@ -1,0 +1,52 @@
+{
+ "workflow_file": "oracle-postgrest-fixture.yml",
+ "workflow_path": ".github/workflows/oracle-postgrest-fixture.yml",
+ "test_workflow_file": ".github/workflows/oracle-postgrest-fixture.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "fixture"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "fixture",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/nexify-ai-agentur-gesamtprojekt-09-2026/nexify-ai-finales-agentur-gesamtprojekt-09-2026-0c70a665/9c9c806dd3b7275fa776ad940d488cfd056d217c/.github/workflows/oracle-postgrest-fixture.yml#L27 services.postgres.image postgres@sha256:858bb5e98eed02eb8cafbcdc007f9a65d1b613972028944a8ec2133ccaf80d27",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nexify-ai-agentur-gesamtprojekt-09-2026/nexify-ai-finales-agentur-gesamtprojekt-09-2026-0c70a665/9c9c806dd3b7275fa776ad940d488cfd056d217c/.github/workflows/oracle-postgrest-fixture.yml#L101 step: node --test apps/web/auth/tests/oracle-postgrest-fixture.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/nexify-ai-agentur-gesamtprojekt-09-2026/nexify-ai-finales-agentur-gesamtprojekt-09-2026-0c70a665/9c9c806dd3b7275fa776ad940d488cfd056d217c/.github/workflows/oracle-postgrest-fixture.yml#L72 step `Run HTTP, roles and owner checks`: node apps/web/auth/tests/oracle-fixture-gateway.mjs &",
+   "cmd": "node --test apps/web/auth/tests/oracle-postgrest-fixture.mjs",
+   "library": null,
+   "app_test": "test target: `node --test apps/web/auth/tests/oracle-postgrest-fixture.mjs` in .",
+   "step_env": {
+    "ORACLE_FIXTURE_URL": "http://127.0.0.1:35431/"
+   },
+   "env": {
+    "FIXTURE_CONTAINER": "${{ job.services.postgres.id }}",
+    "ORACLE_FIXTURE_URL": "http://127.0.0.1:35431/"
+   },
+   "regex": "fixture",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/nexify-ai-agentur-gesamtprojekt-09-2026/nexify-ai-finales-agentur-gesamtprojekt-09-2026-0c70a665/9c9c806dd3b7275fa776ad940d488cfd056d217c/.github/workflows/oracle-postgrest-fixture.yml#L101",
+  "",
+  ""
+ ]
+}

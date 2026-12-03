@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ tests\\ \\(incl\\.\\ security\\ regression\\ tests\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server-tests",
+   "name": "API tests (incl. security regression tests)",
+   "postgres": "https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/.github/workflows/ci.yml#L58 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/.github/workflows/ci.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/server/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://mlaz:mlaz@localhost:5432/mlaz_test",
+    "DATABASE_URL": "postgresql://mlaz:mlaz@localhost:5432/mlaz_test"
+   },
+   "regex": "API\\ tests\\ \\(incl\\.\\ security\\ regression\\ tests\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/server/vitest.config.ts#L29",
+  "https://raw.githubusercontent.com/Izyane-InovSolutions/mlaz-platform/53ed45391c745ac70aa536d2f93c2b199013f2d8/server/vitest.config.ts#L29",
+  ""
+ ]
+}

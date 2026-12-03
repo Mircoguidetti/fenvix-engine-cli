@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/.github/workflows/ci.yml#L91 step: service postgresql start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/.github/workflows/ci.yml#L119 step: npm run test:unit",
+     "https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/apps/api/package.json#L13 test:unit: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/.github/workflows/ci.yml#L174 step `Rate limit blocking test (dedicated low-cap server)`: node apps/api/dist/src/server.js > /tmp/rate-limit-server.log 2>&1 &",
+   "cmd": "npm run test:unit",
+   "library": null,
+   "app_test": "test target: `npm run test:unit` in apps/api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://loopnest:loopnest_dev_password@localhost:5432/omni_ci_${{ github.run_id }}_${{ github.run_attempt }}",
+    "REDIS_URL": "redis://localhost:6379",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "loopnest",
+    "POSTGRES_PASSWORD": "loopnest_dev_password",
+    "POSTGRES_DB": "omni_ci_${{ github.run_id }}_${{ github.run_attempt }}",
+    "REDIS_HOST": "localhost",
+    "REDIS_PORT": "6379",
+    "MANAGE_CONTAINERS": "no",
+    "JWT_SECRET": "loopnest_dev_secret"
+   },
+   "regex": "integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/apps/api/package.json#L13",
+  "https://raw.githubusercontent.com/flipslidersand-labs/loopnest-core/01da7294073fa6da2286ea50e74064798188e703/apps/api/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

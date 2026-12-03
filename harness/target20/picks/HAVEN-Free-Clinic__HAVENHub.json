@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/HAVEN-Free-Clinic/HAVENHub/f349bc6942be22c54603f1ea12c76dce967e6601/.github/workflows/ci.yml#L41 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HAVEN-Free-Clinic/HAVENHub/f349bc6942be22c54603f1ea12c76dce967e6601/.github/workflows/ci.yml#L91 step: npm test",
+     "https://raw.githubusercontent.com/HAVEN-Free-Clinic/HAVENHub/f349bc6942be22c54603f1ea12c76dce967e6601/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://haven:haven_dev@localhost:5434/havenhub_test",
+    "DATABASE_URL_UNPOOLED": "postgresql://haven:haven_dev@localhost:5434/havenhub_test",
+    "TEST_DATABASE_URL": "postgresql://haven:haven_dev@localhost:5434/havenhub_test",
+    "AUTH_SECRET": "ci-only-secret",
+    "VITEST_WORKERS": "8"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/HAVEN-Free-Clinic/HAVENHub/f349bc6942be22c54603f1ea12c76dce967e6601/vitest.config.ts#L22",
+  "https://raw.githubusercontent.com/HAVEN-Free-Clinic/HAVENHub/f349bc6942be22c54603f1ea12c76dce967e6601/vitest.config.ts#L22",
+  "config not literal"
+ ]
+}

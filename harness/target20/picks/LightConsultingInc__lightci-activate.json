@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ integration\\ \\(Postgres,\\ Keycloak,\\ git\\ remote,\\ jobs,\\ licence\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api-integration",
+   "name": "API integration (Postgres, Keycloak, git remote, jobs, licence)",
+   "postgres": "https://raw.githubusercontent.com/LightConsultingInc/lightci-activate/774bba0ac8c22c22916c529685996869e479220b/.github/workflows/ci.yml#L47 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LightConsultingInc/lightci-activate/774bba0ac8c22c22916c529685996869e479220b/.github/workflows/ci.yml#L64 step: yarn test:int --ci",
+     "https://raw.githubusercontent.com/LightConsultingInc/lightci-activate/774bba0ac8c22c22916c529685996869e479220b/api/package.json#L28 test:int: jest --config ./test/jest-int.json --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:int --ci",
+   "library": null,
+   "app_test": "test target: `yarn test:int --ci` in api",
+   "step_env": {
+    "LIBRARY_REPO_PATH": "${{ github.workspace }}/marketplace",
+    "WORKOS_API_KEY": "${{ secrets.WORKOS_API_KEY }}",
+    "WORKOS_CLIENT_ID": "${{ secrets.WORKOS_CLIENT_ID }}"
+   },
+   "env": {
+    "LIBRARY_REPO_PATH": "${{ github.workspace }}/marketplace",
+    "WORKOS_API_KEY": "${{ secrets.WORKOS_API_KEY }}",
+    "WORKOS_CLIENT_ID": "${{ secrets.WORKOS_CLIENT_ID }}"
+   },
+   "regex": "API\\ integration\\ \\(Postgres,\\ Keycloak,\\ git\\ remote,\\ jobs,\\ licence\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/LightConsultingInc/lightci-activate/774bba0ac8c22c22916c529685996869e479220b/api/package.json#L28",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "python"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/maskentir/fakeyou/fdd0e2d5be2663c0372b9c8d8ad7ab432282ac11/.github/workflows/check.yml#L21 services.postgres.image postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/maskentir/fakeyou/fdd0e2d5be2663c0372b9c8d8ad7ab432282ac11/.github/workflows/check.yml#L48 step: uv run --no-sync pytest -o faulthandler_timeout=120"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest -o faulthandler_timeout=120",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest -o faulthandler_timeout=120` in .",
+   "step_env": {},
+   "env": {
+    "DEEPEVAL_TELEMETRY_OPT_OUT": "YES",
+    "LANGSMITH_TRACING": "false",
+    "GRAPHITI_TELEMETRY_ENABLED": "false",
+    "TEST_DATABASE_URL": "postgresql://fakeyou:ci-only@localhost:5432/fakeyou",
+    "FAKEYOU_MEMORY__STORE__PASSWORD": "ci-config-check-only",
+    "POSTGRES_PASSWORD": "ci-config-check-only"
+   },
+   "regex": "python",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/maskentir/fakeyou/fdd0e2d5be2663c0372b9c8d8ad7ab432282ac11/.github/workflows/check.yml#L48",
+  "https://raw.githubusercontent.com/maskentir/fakeyou/fdd0e2d5be2663c0372b9c8d8ad7ab432282ac11/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "pr.yml",
+ "workflow_path": ".github/workflows/pr.yml",
+ "test_workflow_file": ".github/workflows/pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Runtime\\ isolation\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runtime-isolation-tests",
+   "name": "Runtime isolation tests",
+   "postgres": "https://raw.githubusercontent.com/SYSUSA-INC/FORGEAXI/c8234e144a15dd715af5b8ec4cd0259098d0457f/.github/workflows/pr.yml#L168 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SYSUSA-INC/FORGEAXI/c8234e144a15dd715af5b8ec4cd0259098d0457f/.github/workflows/pr.yml#L281 step: npm test",
+     "https://raw.githubusercontent.com/SYSUSA-INC/FORGEAXI/c8234e144a15dd715af5b8ec4cd0259098d0457f/package.json#L24 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://forge:forge@localhost:5432/forge_ci"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://forge:forge@localhost:5432/forge_ci"
+   },
+   "regex": "Runtime\\ isolation\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/SYSUSA-INC/FORGEAXI/c8234e144a15dd715af5b8ec4cd0259098d0457f/vitest.config.ts#L39",
+  "https://raw.githubusercontent.com/SYSUSA-INC/FORGEAXI/c8234e144a15dd715af5b8ec4cd0259098d0457f/vitest.config.ts#L39",
+  ""
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/typescript.yml",
+ "caller_job": "typescript",
+ "test_job_names": [
+  "typescript / TypeScript\\ gateway",
+  "typescript / TypeScript\\ unit\\ tests\\ on\\ Bun"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "gateway",
+   "name": "TypeScript gateway",
+   "postgres": "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/.github/workflows/typescript.yml#L23 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/.github/workflows/typescript.yml#L50 step: npm test",
+     "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/ts/package.json#L11 test: node --experimental-strip-types --test $(find packages scripts -name '*.test.ts' -print)"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in ts",
+   "step_env": {},
+   "env": {
+    "AXOND_TEST_POSTGRES": "postgres://axond:axond@localhost:5432/axond"
+   },
+   "regex": "typescript / TypeScript\\ gateway",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "bun",
+   "name": "TypeScript unit tests on Bun",
+   "postgres": "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/.github/workflows/typescript.yml#L23 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/.github/workflows/typescript.yml#L179 step: npm run test:bun",
+     "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/ts/package.json#L12 test:bun: bun test --timeout 45000 $(find packages scripts -name '*.test.ts' -print)",
+     "https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/ts/package.json#L11 test: node --experimental-strip-types --test $(find packages scripts -name '*.test.ts' -print)"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:bun",
+   "library": null,
+   "app_test": "test target: `npm run test:bun` in ts",
+   "step_env": {},
+   "env": {
+    "AXOND_TEST_POSTGRES": "postgres://axond:axond@localhost:5432/axond"
+   },
+   "regex": "typescript / TypeScript\\ unit\\ tests\\ on\\ Bun",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Litvue/axond/c0f63585d5bc67e7a79cabf61320e63b3922f4e5/ts/package.json#L11",
+  "",
+  ""
+ ]
+}

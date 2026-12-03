@@ -1,0 +1,82 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Paige-Agent-AI/Paige-Agent-AI/79e2f303e41662af2a8e7c3027ec4189127727d5/.github/workflows/ci.yml#L1157 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Paige-Agent-AI/Paige-Agent-AI/79e2f303e41662af2a8e7c3027ec4189127727d5/.github/workflows/ci.yml#L753 step: npm run test:customer-update-manifest",
+     "https://raw.githubusercontent.com/Paige-Agent-AI/Paige-Agent-AI/79e2f303e41662af2a8e7c3027ec4189127727d5/package.json#L154 test:customer-update-manifest: node --test scripts/release-governance/customer-update-manifest.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:customer-update-manifest",
+   "library": null,
+   "app_test": "test target: `npm run test:customer-update-manifest` in .",
+   "step_env": {},
+   "env": {
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",
+    "EV": "${{ github.event_name }}",
+    "PR_BASE": "${{ github.event.pull_request.base.sha }}",
+    "PR_HEAD": "${{ github.event.pull_request.head.sha }}",
+    "BASE": "${{ steps.mergebase.outputs.mb }}",
+    "HEAD": "${{ steps.mergebase.outputs.head }}",
+    "BASE_REF": "${{ github.event.pull_request.base.sha || steps.mergebase.outputs.mb }}",
+    "HEAD_REF": "${{ steps.mergebase.outputs.head }}",
+    "RELEASE_GOVERNANCE_BASE": "${{ github.event.pull_request.base.sha || github.event.before || steps.mergebase.outputs.mb }}",
+    "EXPECT": "${{ steps.affected_fns.outputs.count }}",
+    "RATCHET_REQUIRE_DENO": "1",
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "CI_CANDIDATE_SHA": "${{ github.event.pull_request.head.sha || github.sha }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "paige-spine-contract.yml",
+   ".github/workflows/paige-spine-contract.yml"
+  ],
+  [
+   "sales-collections-proof.yml",
+   ".github/workflows/sales-collections-proof.yml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/ci.yml job comms-provider-boundary: test command targets supabase/functions/_shared/client-portal-booking.test.ts; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Paige-Agent-AI/Paige-Agent-AI/79e2f303e41662af2a8e7c3027ec4189127727d5/package.json#L154",
+  "",
+  ""
+ ]
+}

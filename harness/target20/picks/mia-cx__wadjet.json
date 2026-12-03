@@ -1,0 +1,71 @@
+{
+ "workflow_file": "workspace.yml",
+ "workflow_path": ".github/workflows/workspace.yml",
+ "test_workflow_file": ".github/workflows/workspace.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ Docker\\ image"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "docker",
+   "name": "Server Docker image",
+   "postgres": "https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/.github/workflows/workspace.yml#L81 services.postgres.image postgres:18.6-bookworm",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/.github/workflows/workspace.yml#L143 step: pnpm test:docker",
+     "https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/apps/server/package.json#L9 test:docker: vitest run --config vitest.docker.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/.github/workflows/workspace.yml#L121 step `Start MinIO`: nohup \"$HOME/go/bin/minio\" server /tmp/minio-data >/tmp/minio.log 2>&1 &",
+   "cmd": "pnpm test:docker",
+   "library": null,
+   "app_test": "test target: `pnpm test:docker` in apps/server",
+   "step_env": {
+    "WADJET_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "WADJET_TEST_S3_ENDPOINT": "${{ env.S3_ENDPOINT }}",
+    "WADJET_TEST_S3_ACCESS_KEY_ID": "${{ env.S3_ACCESS_KEY_ID }}",
+    "WADJET_TEST_S3_SECRET_ACCESS_KEY": "${{ env.S3_SECRET_ACCESS_KEY }}"
+   },
+   "env": {
+    "S3_ENDPOINT": "http://127.0.0.1:9000",
+    "S3_ACCESS_KEY_ID": "minioadmin",
+    "S3_SECRET_ACCESS_KEY": "minioadmin",
+    "DATABASE_URL": "postgres://wadjet:wadjet@127.0.0.1:5432/wadjet",
+    "WADJET_TEST_DATABASE_URL": "${{ env.DATABASE_URL }}",
+    "WADJET_TEST_S3_ENDPOINT": "${{ env.S3_ENDPOINT }}",
+    "WADJET_TEST_S3_ACCESS_KEY_ID": "${{ env.S3_ACCESS_KEY_ID }}",
+    "WADJET_TEST_S3_SECRET_ACCESS_KEY": "${{ env.S3_SECRET_ACCESS_KEY }}"
+   },
+   "regex": "Server\\ Docker\\ image",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/apps/server/package.json#L9",
+  "https://raw.githubusercontent.com/mia-cx/wadjet/4a4dd92b7f47e0f9a56f883a4a3af054b86b1a12/apps/server/vitest.docker.config.ts",
+  "config without a serial key"
+ ]
+}

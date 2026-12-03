@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "node"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "node",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/pretty-manageable-servers/slopbot/3f16c9740c34dc0e95ff8bad3c09e6c7c8a29def/.github/workflows/deploy.yml#L18 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/pretty-manageable-servers/slopbot/3f16c9740c34dc0e95ff8bad3c09e6c7c8a29def/.github/workflows/deploy.yml#L33 step: pnpm run test:node",
+     "https://raw.githubusercontent.com/pretty-manageable-servers/slopbot/3f16c9740c34dc0e95ff8bad3c09e6c7c8a29def/package.json#L16 test:node: node --test dist/tests/*.test.js && node --test scripts/development/error-regressions.test.mjs scripts/development/error-counts.test.mjs scripts/development/sta"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:node",
+   "library": null,
+   "app_test": "test target: `pnpm run test:node` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/slopbot_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test@localhost:5432/slopbot_test"
+   },
+   "regex": "node",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/pretty-manageable-servers/slopbot/3f16c9740c34dc0e95ff8bad3c09e6c7c8a29def/package.json#L16",
+  "",
+  ""
+ ]
+}

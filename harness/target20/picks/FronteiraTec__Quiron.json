@@ -1,0 +1,60 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Testes\\ do\\ backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "teste",
+   "name": "Testes do backend",
+   "postgres": "https://raw.githubusercontent.com/FronteiraTec/Quiron/df5b45d50c9564464d731b3a67b58012e19f634c/.github/workflows/ci.yml#L43 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FronteiraTec/Quiron/df5b45d50c9564464d731b3a67b58012e19f634c/.github/workflows/ci.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/FronteiraTec/Quiron/df5b45d50c9564464d731b3a67b58012e19f634c/backend/package.json#L11 test: node --test --test-concurrency=1"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USER": "quiron",
+    "DB_PASSWORD": "senha_de_ci",
+    "DB_NAME": "quiron_teste",
+    "JWT_SECRET": "segredo-efemero-da-ci-nao-usar-em-lugar-nenhum",
+    "NODE_ENV": "test"
+   },
+   "regex": "ci / Testes\\ do\\ backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/FronteiraTec/Quiron/df5b45d50c9564464d731b3a67b58012e19f634c/backend/package.json#L11",
+  "",
+  ""
+ ]
+}

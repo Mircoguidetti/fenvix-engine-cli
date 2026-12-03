@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-rehearsal"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-rehearsal",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial/16b264d1595237473e9961e8aa5f1a9d6da74bf7/.github/workflows/ci.yml#L70 services.postgres.image postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial/16b264d1595237473e9961e8aa5f1a9d6da74bf7/.github/workflows/ci.yml#L98 step: uv run --project api --locked --extra dev pytest -c api/pyproject.toml tests/test_postgres_attendance_concurrency.py -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --project api --locked --extra dev pytest -c api/pyproject.toml tests/test_postgres_attendance_concurrency.py -q",
+   "library": null,
+   "app_test": "test target: `uv run --project api --locked --extra dev pytest -c api/pyproject.toml tests/test_postgres_attendance_concurrency.py -q` in .",
+   "step_env": {
+    "PONTO_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:synthetic-ci-only@127.0.0.1:5432/ponto_test",
+    "DATABASE_URL": "postgresql://postgres:synthetic-ci-only@db.example.supabase.co:5432/postgres",
+    "SUPABASE_URL": "https://example.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_test",
+    "PASSWORD_PEPPER": "ci-only-password-pepper-value-1234567890",
+    "FIELD_ENCRYPTION_KEY": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
+   },
+   "env": {
+    "ISOLATED_POSTGRES_URL": "postgresql://postgres:synthetic-ci-only@127.0.0.1:5432/postgres",
+    "PONTO_TEST_DATABASE_URL": "postgresql+asyncpg://postgres:synthetic-ci-only@127.0.0.1:5432/ponto_test",
+    "DATABASE_URL": "postgresql://postgres:synthetic-ci-only@db.example.supabase.co:5432/postgres",
+    "SUPABASE_URL": "https://example.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_test",
+    "PASSWORD_PEPPER": "ci-only-password-pepper-value-1234567890",
+    "FIELD_ENCRYPTION_KEY": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
+   },
+   "regex": "postgres\\-rehearsal",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial/16b264d1595237473e9961e8aa5f1a9d6da74bf7/.github/workflows/ci.yml#L98",
+  "https://raw.githubusercontent.com/Projeto-Feira-Maluf-2026/projeto-novo-ponto-facial/16b264d1595237473e9961e8aa5f1a9d6da74bf7/api/pyproject.toml",
+  "config without -n"
+ ]
+}

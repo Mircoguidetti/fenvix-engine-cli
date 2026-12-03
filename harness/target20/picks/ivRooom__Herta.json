@@ -1,0 +1,59 @@
+{
+ "workflow_file": "valorant-agents.yml",
+ "workflow_path": ".github/workflows/valorant-agents.yml",
+ "test_workflow_file": ".github/workflows/valorant-agents.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ivRooom/Herta/e4bf6628b3b80e8156fd050d9a621a2a548fbc75/.github/workflows/valorant-agents.yml#L19 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ivRooom/Herta/e4bf6628b3b80e8156fd050d9a621a2a548fbc75/.github/workflows/valorant-agents.yml#L59 step: pnpm --filter @herta/db exec tsx --test src/vc-recap-storage-lock.integration.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter @herta/db exec tsx --test src/vc-recap-storage-lock.integration.test.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @herta/db exec tsx --test src/vc-recap-storage-lock.integration.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:synthetic-test-only@127.0.0.1:5432/valorant_test",
+    "HERTA_VALORANT_TEST_DATABASE_URL": "postgresql://postgres:synthetic-test-only@127.0.0.1:5432/valorant_test"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/ivRooom/Herta/e4bf6628b3b80e8156fd050d9a621a2a548fbc75/.github/workflows/valorant-agents.yml#L59",
+  "",
+  ""
+ ]
+}

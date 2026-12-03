@@ -1,0 +1,59 @@
+{
+ "workflow_file": "engine-convergence.yml",
+ "workflow_path": ".github/workflows/engine-convergence.yml",
+ "test_workflow_file": ".github/workflows/engine-convergence.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "unit-postgres",
+   "name": "Unit tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/PromptOwl/contextnest-community/68aaf434c19ddfc679b0777c383a39ea24c48227/.github/workflows/engine-convergence.yml#L90 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PromptOwl/contextnest-community/68aaf434c19ddfc679b0777c383a39ea24c48227/.github/workflows/engine-convergence.yml#L128 step: npm test -- $files",
+     "https://raw.githubusercontent.com/PromptOwl/contextnest-community/68aaf434c19ddfc679b0777c383a39ea24c48227/package.json#L62 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- $files",
+   "library": null,
+   "app_test": "test target: `npm test -- $files` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://cnst:cnst@localhost:5432/cnst_test"
+   },
+   "regex": "Unit\\ tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/PromptOwl/contextnest-community/68aaf434c19ddfc679b0777c383a39ea24c48227/package.json#L62",
+  "https://raw.githubusercontent.com/PromptOwl/contextnest-community/68aaf434c19ddfc679b0777c383a39ea24c48227/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

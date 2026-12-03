@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(integration\\ with\\ Postgres,\\ Valkey,\\ SeaweedFS\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": "Backend (integration with Postgres, Valkey, SeaweedFS)",
+   "postgres": "https://raw.githubusercontent.com/mademperors/resume-screener/f91eaa77830f18a95864f7c71f3cd17247561cb1/.github/workflows/ci.yml#L46 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mademperors/resume-screener/f91eaa77830f18a95864f7c71f3cd17247561cb1/.github/workflows/ci.yml#L92 step: npm run test:integration",
+     "https://raw.githubusercontent.com/mademperors/resume-screener/f91eaa77830f18a95864f7c71f3cd17247561cb1/backend/package.json#L24 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in backend",
+   "step_env": {},
+   "env": {},
+   "regex": "Backend\\ \\(integration\\ with\\ Postgres,\\ Valkey,\\ SeaweedFS\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mademperors/resume-screener/f91eaa77830f18a95864f7c71f3cd17247561cb1/backend/vitest.config.ts#L45",
+  "https://raw.githubusercontent.com/mademperors/resume-screener/f91eaa77830f18a95864f7c71f3cd17247561cb1/backend/vitest.config.ts#L45",
+  ""
+ ]
+}

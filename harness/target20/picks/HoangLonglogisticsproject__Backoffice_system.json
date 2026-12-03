@@ -1,0 +1,138 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\ \u00b7\\ boundaries,\\ types,\\ build,\\ tests",
+  "ai\\ \u00b7\\ boundaries,\\ types,\\ build,\\ tests",
+  "integration\\ \u00b7\\ frontend\\ \u2194\\ real\\ backend\\ \u2194\\ real\\ PostgreSQL"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "backend \u00b7 boundaries, types, build, tests",
+   "postgres": "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L153 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L249 step: npm test -- --ci --json --outputFile=jest-results.json",
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/backend/package.json#L13 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci --json --outputFile=jest-results.json",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci --json --outputFile=jest-results.json` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://backoffice@localhost:5432/backoffice_itest",
+    "DATABASE_URL_TEST": "postgres://backoffice@localhost:5432/backoffice_itest",
+    "ALLOW_DESTRUCTIVE_DB_TESTS": "1"
+   },
+   "regex": "backend\\ \u00b7\\ boundaries,\\ types,\\ build,\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "ai",
+   "name": "ai \u00b7 boundaries, types, build, tests",
+   "postgres": "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L153 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L249 step: npm test -- --ci --json --outputFile=jest-results.json",
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/AI/package.json#L12 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --ci --json --outputFile=jest-results.json",
+   "library": null,
+   "app_test": "test target: `npm test -- --ci --json --outputFile=jest-results.json` in AI",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://backoffice@localhost:5432/backoffice_itest",
+    "DATABASE_URL_TEST": "postgres://backoffice@localhost:5432/backoffice_itest",
+    "SERVICE_TOKEN_BACKEND_TO_AI": "ci-only-backend-to-ai-token-0000000000000000",
+    "TRUSTED_CONTEXT_SECRET": "ci-only-trusted-context-secret-000000000000",
+    "ALLOW_DESTRUCTIVE_DB_TESTS": "1"
+   },
+   "regex": "ai\\ \u00b7\\ boundaries,\\ types,\\ build,\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "integration",
+   "name": "integration \u00b7 frontend \u2194 real backend \u2194 real PostgreSQL",
+   "postgres": "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L153 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L623 step: npm run test:integration -- --reporter=json --outputFile=vitest-integration.json",
+     "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/frontend/package.json#L14 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/.github/workflows/ci.yml#L600 step `Start the backend`: nohup node dist/main.js > \"${RUNNER_TEMP}/backend.log\" 2>&1 &",
+   "cmd": "npm run test:integration -- --reporter=json --outputFile=vitest-integration.json",
+   "library": null,
+   "app_test": "test target: `npm run test:integration -- --reporter=json --outputFile=vitest-integration.json` in frontend",
+   "step_env": {
+    "BOSS_PASSWORD": "${{ env.BOSS_PASSWORD }}",
+    "BOSS_BOOTSTRAP_PASSWORD": "${{ env.BOSS_BOOTSTRAP_PASSWORD }}"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://backoffice@localhost:5432/backoffice_itest",
+    "API_BASE_URL": "http://localhost:3000",
+    "BOSS_EMAIL": "boss@hoanglong.test",
+    "BOOTSTRAP_PASSWORD": "${{ env.BOSS_BOOTSTRAP_PASSWORD }}",
+    "NODE_ENV": "production",
+    "PORT": "3000",
+    "LOG_LEVEL": "error",
+    "CORS_ORIGINS": "",
+    "TRUSTED_PROXIES": "",
+    "BOSS_PASSWORD": "${{ env.BOSS_PASSWORD }}",
+    "BOSS_BOOTSTRAP_PASSWORD": "${{ env.BOSS_BOOTSTRAP_PASSWORD }}"
+   },
+   "regex": "integration\\ \u00b7\\ frontend\\ \u2194\\ real\\ backend\\ \u2194\\ real\\ PostgreSQL",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/backend/package.json#L13",
+  "https://raw.githubusercontent.com/HoangLonglogisticsproject/Backoffice_system/c80c386fd264feb7d415b2b321984ead1ffa33be/backend/package.json",
+  "config without a serial key"
+ ]
+}

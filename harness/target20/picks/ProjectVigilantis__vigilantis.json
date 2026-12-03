@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ProjectVigilantis/vigilantis/49fe084b16c2cd9641d0fe96aaa4570852c33b1f/.github/workflows/ci.yml#L33 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ProjectVigilantis/vigilantis/49fe084b16c2cd9641d0fe96aaa4570852c33b1f/.github/workflows/ci.yml#L73 step: uv run pytest tests apps/core-api/services/tests apps/core-api/ai/tests packages/schemas/tests apps/core-api/db/tests apps/core-api/tests apps/core-api/security"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests apps/core-api/services/tests apps/core-api/ai/tests packages/schemas/tests apps/core-api/db/tests apps/core-api/tests apps/core-api/security/tests -q -n auto --dist loadfile",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests apps/core-api/services/tests apps/core-api/ai/tests packages/schemas/tests apps/core-api/db/tests apps/core-api/tests apps/core-api/security` in .",
+   "step_env": {},
+   "env": {
+    "AWS_ENDPOINT_URL": "http://localhost:4566"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/ProjectVigilantis/vigilantis/49fe084b16c2cd9641d0fe96aaa4570852c33b1f/.github/workflows/ci.yml#L73",
+  "https://raw.githubusercontent.com/ProjectVigilantis/vigilantis/49fe084b16c2cd9641d0fe96aaa4570852c33b1f/pyproject.toml",
+  "config without -n"
+ ]
+}

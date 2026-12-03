@@ -1,0 +1,30 @@
+{
+ "repo": "qontinui/qontinui-web",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend E2E Tests",
+   "file": ".github/workflows/e2e-tests.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "${{ fromJSON(((vars.WEB_CI_LANE_E2E_TESTS || vars.WEB_CI_LIGHT_LANE) == 'self-hosted' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && '[\"self-hosted\",\"Linux\",\"X64\",\"qontinui-host-nawa\",\"qontinui\",\"ram-2g\"]' || '\"ubuntu-latest\"') }}",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/qontinui/qontinui-web/4c124160a5d6ab66f623ad09317f21b361024738/.github/workflows/e2e-tests.yml",
+   "regex": "Backend\\ E2E\\ Tests( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "style-gate",
+   "name": "Style Gate (shadow)",
+   "file": ".github/workflows/style-gate.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ fromJSON(((vars.WEB_CI_DB_LANE_STYLE_GATE || vars.WEB_CI_DB_LANE) == 'self-hosted' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && '[\"self-hosted\",\"docker-rootless\",\"qontinui-host-nawa\",\"ram-16g\"]' || '\"ubuntu-24.04\"') }}",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/qontinui/qontinui-web/4c124160a5d6ab66f623ad09317f21b361024738/.github/workflows/style-gate.yml",
+   "regex": "Style\\ Gate\\ \\(shadow\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

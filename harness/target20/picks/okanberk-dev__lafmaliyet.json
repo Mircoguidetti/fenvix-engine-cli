@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Tip\\ \u00b7\\ Lint\\ \u00b7\\ Test\\ \u00b7\\ Derleme"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "denetim",
+   "name": "Tip \u00b7 Lint \u00b7 Test \u00b7 Derleme",
+   "postgres": "https://raw.githubusercontent.com/okanberk-dev/lafmaliyet/111257f2583c9c1a2ce3223f51624182ce897f43/.github/workflows/ci.yml#L42 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/okanberk-dev/lafmaliyet/111257f2583c9c1a2ce3223f51624182ce897f43/.github/workflows/ci.yml#L78 step: npm test",
+     "https://raw.githubusercontent.com/okanberk-dev/lafmaliyet/111257f2583c9c1a2ce3223f51624182ce897f43/package.json#L10 test: tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "DATABASE_URL": "postgres://ci:ci@localhost:5432/ci",
+    "AUTH_SECRET": "ci-yer-tutucu-oturum-anahtari-canlida-kullanilmaz",
+    "APP_URL": "https://ladmin.laffogato.net",
+    "TEST_DATABASE_URL": "postgres://ci:ci@localhost:5432/test",
+    "TEST_DB_FILE_TIMEOUT_MS": "120000"
+   },
+   "regex": "Tip\\ \u00b7\\ Lint\\ \u00b7\\ Test\\ \u00b7\\ Derleme",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/okanberk-dev/lafmaliyet/111257f2583c9c1a2ce3223f51624182ce897f43/package.json#L10",
+  "",
+  ""
+ ]
+}

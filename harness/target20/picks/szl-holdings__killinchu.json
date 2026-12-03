@@ -1,0 +1,70 @@
+{
+ "workflow_file": "backend-scheduler.yml",
+ "workflow_path": ".github/workflows/backend-scheduler.yml",
+ "test_workflow_file": ".github/workflows/backend-scheduler.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-scheduler"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-scheduler",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/szl-holdings/killinchu/26928a7a9107a26b36d463d703feeee4cd7e42c5/.github/workflows/backend-scheduler.yml#L56 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/szl-holdings/killinchu/26928a7a9107a26b36d463d703feeee4cd7e42c5/.github/workflows/backend-scheduler.yml step: python -m pytest tests/test_backend_scheduler.py tests/test_elite_operator_flow.py tests/test_operator_mutation_security.py tests/test_operational_advisories.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/test_backend_scheduler.py tests/test_elite_operator_flow.py tests/test_operator_mutation_security.py tests/test_operational_advisories.py -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/test_backend_scheduler.py tests/test_elite_operator_flow.py tests/test_operator_mutation_security.py tests/test_operational_advisories.py` in .",
+   "step_env": {
+    "KILLINCHU_TEST_POSTGRES_DSN": "postgresql://postgres:killinchu_test_password@127.0.0.1:5432/killinchu_test"
+   },
+   "env": {
+    "KILLINCHU_TEST_POSTGRES_DSN": "postgresql://postgres:killinchu_test_password@127.0.0.1:5432/killinchu_test"
+   },
+   "regex": "backend\\-scheduler",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "defend-qualification.yml",
+   ".github/workflows/defend-qualification.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/szl-holdings/killinchu/26928a7a9107a26b36d463d703feeee4cd7e42c5/.github/workflows/backend-scheduler.yml",
+  "https://raw.githubusercontent.com/szl-holdings/killinchu/26928a7a9107a26b36d463d703feeee4cd7e42c5/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/ponti-studios/newsboy/a02ddce1985d9b634adfcedc80b8d2f94d96026f/.github/workflows/ci.yml#L25 services.postgres-test.image ghcr.io/ponti-studios/foundation/postgres:1.0.5",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/ponti-studios/newsboy/a02ddce1985d9b634adfcedc80b8d2f94d96026f/.github/workflows/ci.yml#L62 step: pnpm test",
+     "https://raw.githubusercontent.com/ponti-studios/newsboy/a02ddce1985d9b634adfcedc80b8d2f94d96026f/package.json#L15 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:4433/hominem-test",
+    "NEWSBOY_APP_URL": "https://newsboy.lvh.me",
+    "NODE_AUTH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/ponti-studios/newsboy/a02ddce1985d9b634adfcedc80b8d2f94d96026f/vitest.config.ts#L12",
+  "https://raw.githubusercontent.com/ponti-studios/newsboy/a02ddce1985d9b634adfcedc80b8d2f94d96026f/vitest.config.ts#L12",
+  ""
+ ]
+}

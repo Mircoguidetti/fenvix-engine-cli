@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/staqsIO/metrc-manager-3000-keyservice/8c39937c6816452ab16b65c181e3132c8345ff21/.github/workflows/ci.yml#L8 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/staqsIO/metrc-manager-3000-keyservice/8c39937c6816452ab16b65c181e3132c8345ff21/.github/workflows/ci.yml#L19 step: npm test",
+     "https://raw.githubusercontent.com/staqsIO/metrc-manager-3000-keyservice/8c39937c6816452ab16b65c181e3132c8345ff21/package.json#L9 test: node --test \"test/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "TEST_POSTGRES_URL": "postgresql://postgres:pw@localhost:5432/postgres"
+   },
+   "env": {
+    "TEST_POSTGRES_URL": "postgresql://postgres:pw@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/staqsIO/metrc-manager-3000-keyservice/8c39937c6816452ab16b65c181e3132c8345ff21/package.json#L9",
+  "",
+  ""
+ ]
+}

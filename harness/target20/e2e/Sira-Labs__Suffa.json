@@ -1,0 +1,18 @@
+{
+ "repo": "Sira-Labs/Suffa",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "e2e (browser tests, desktop + phone)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Sira-Labs/Suffa/2b191ab01b6d7acf2f7c93d70a7e14ab491b11e2/.github/workflows/ci.yml",
+   "regex": "e2e\\ \\(browser\\ tests,\\ desktop\\ \\+\\ phone\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

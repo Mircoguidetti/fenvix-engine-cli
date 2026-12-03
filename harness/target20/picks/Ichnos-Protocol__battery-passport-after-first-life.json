@@ -1,0 +1,59 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "The\\ tests\\ of\\ the\\ reference\\ server"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "The tests of the reference server",
+   "postgres": "https://raw.githubusercontent.com/Ichnos-Protocol/battery-passport-after-first-life/556943aeb7a0eeb689f8eaae150526d86fb215b9/.github/workflows/tests.yml#L65 step: docker run --detach --name test-database --env POSTGRES_PASSWORD --publish 127.0.0.1:5432:5432 postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ichnos-Protocol/battery-passport-after-first-life/556943aeb7a0eeb689f8eaae150526d86fb215b9/.github/workflows/tests.yml#L85 step: npm test",
+     "https://raw.githubusercontent.com/Ichnos-Protocol/battery-passport-after-first-life/556943aeb7a0eeb689f8eaae150526d86fb215b9/server/package.json#L11 test: node --test --test-reporter=tap --test-concurrency=1 \"test/**/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "TCK_BINDING": "in-process"
+   },
+   "regex": "The\\ tests\\ of\\ the\\ reference\\ server",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Ichnos-Protocol/battery-passport-after-first-life/556943aeb7a0eeb689f8eaae150526d86fb215b9/server/package.json#L11",
+  "",
+  ""
+ ]
+}

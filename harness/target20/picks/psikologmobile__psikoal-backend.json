@@ -1,0 +1,61 @@
+{
+ "workflow_file": "e2e.yml",
+ "workflow_path": ".github/workflows/e2e.yml",
+ "test_workflow_file": ".github/workflows/e2e.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Mobil\\ s\u00f6zle\u015fme\\ \\(ger\u00e7ek\\ \u015femalar\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "mobile-contract",
+   "name": "Mobil s\u00f6zle\u015fme (ger\u00e7ek \u015femalar)",
+   "postgres": "https://raw.githubusercontent.com/psikologmobile/psikoal-backend/650155eeee2381f64e197b2a3d3788242e491b0c/.github/workflows/e2e.yml#L61 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/psikologmobile/psikoal-backend/650155eeee2381f64e197b2a3d3788242e491b0c/.github/workflows/e2e.yml#L315 step: npx jest src/lib/contract.live.test.ts --ci --json --outputFile=contract-results.json"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest src/lib/contract.live.test.ts --ci --json --outputFile=contract-results.json",
+   "library": null,
+   "app_test": "test target: `npx jest src/lib/contract.live.test.ts --ci --json --outputFile=contract-results.json` in _app",
+   "step_env": {
+    "PSIKOAL_LIVE_API": "${{ env.E2E_API_URL }}"
+   },
+   "env": {
+    "REF": "${{ github.head_ref || github.ref_name }}",
+    "PSIKOAL_LIVE_API": "${{ env.E2E_API_URL }}"
+   },
+   "regex": "Mobil\\ s\u00f6zle\u015fme\\ \\(ger\u00e7ek\\ \u015femalar\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/psikologmobile/psikoal-backend/650155eeee2381f64e197b2a3d3788242e491b0c/.github/workflows/e2e.yml#L315",
+  "",
+  ""
+ ]
+}

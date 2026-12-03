@@ -1,0 +1,59 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Kosmio/jib/3f268dcadb5df5012e6c81c0a269693283cf6b63/.github/workflows/tests.yml#L30 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Kosmio/jib/3f268dcadb5df5012e6c81c0a269693283cf6b63/.github/workflows/tests.yml#L74 step: pnpm test",
+     "https://raw.githubusercontent.com/Kosmio/jib/3f268dcadb5df5012e6c81c0a269693283cf6b63/strapi/package.json#L13 test: TZ=UTC node --require ./tests/helpers/no-network.js --test --test-concurrency=1 \"tests/unit/**/*.test.js\" \"tests/integration/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in strapi",
+   "step_env": {},
+   "env": {
+    "CI": "true"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Kosmio/jib/3f268dcadb5df5012e6c81c0a269693283cf6b63/strapi/package.json#L13",
+  "",
+  ""
+ ]
+}

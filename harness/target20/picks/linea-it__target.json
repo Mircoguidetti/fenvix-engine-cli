@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/linea-it/target/d7c3b63fb998c3a4b11b80270dc7c0a0409d91b4/.github/workflows/ci.yml#L68 compose step: docker compose -f docker-compose.canvas.yml run (postgres image in compose/staging/docker-compose.yml)",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/linea-it/target/d7c3b63fb998c3a4b11b80270dc7c0a0409d91b4/.github/workflows/ci.yml#L74 step: docker compose -f docker-compose.canvas.yml run backend pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "docker compose -f docker-compose.canvas.yml run backend pytest",
+   "library": null,
+   "app_test": "test target: `docker compose -f docker-compose.canvas.yml run backend pytest` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/linea-it/target/d7c3b63fb998c3a4b11b80270dc7c0a0409d91b4/.github/workflows/ci.yml#L74",
+  "",
+  ""
+ ]
+}

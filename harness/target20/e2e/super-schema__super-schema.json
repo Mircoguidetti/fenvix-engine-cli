@@ -1,0 +1,54 @@
+{
+ "repo": "super-schema/super-schema",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "smoke",
+   "name": "e2e-smoke",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/playwright.config.ts",
+   "regex": "e2e\\-smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "regression",
+   "name": "e2e-regression (${{ matrix.shard }}/4)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 4 jobs",
+   "evidence": "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/.github/workflows/e2e.yml",
+   "regex": "e2e\\-regression\\ \\(.*?/4\\)( \\(.*\\))?",
+   "matrix_jobs": 4
+  },
+  {
+   "job_id": "nightly-extra",
+   "name": "e2e-nightly-extra (${{ matrix.part }})",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/.github/workflows/e2e.yml",
+   "regex": "e2e\\-nightly\\-extra\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "visual",
+   "name": "e2e-visual",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/super-schema/super-schema/067256c8be4a911f0d95212775d625c96e3ad9c3/playwright.config.ts",
+   "regex": "e2e\\-visual( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

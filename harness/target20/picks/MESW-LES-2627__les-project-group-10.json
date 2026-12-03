@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "validate",
+ "test_job_names": [
+  "Validate\\ release / Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend",
+   "postgres": "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-10/b3fdc7c1e77f94215255cc3888de906f1f427c0e/.github/workflows/ci.yml#L52 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-10/b3fdc7c1e77f94215255cc3888de906f1f427c0e/.github/workflows/ci.yml#L92 step: npm run test",
+     "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-10/b3fdc7c1e77f94215255cc3888de906f1f427c0e/backend/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test",
+   "library": null,
+   "app_test": "test target: `npm run test` in backend",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "3000",
+    "DATABASE_URL": "postgres://feup:feup@localhost:5432/feup_connect_test",
+    "TEST_DATABASE_URL": "postgres://feup:feup@localhost:5432/feup_connect_test",
+    "JWT_SECRET": "ci-only-jwt-secret-not-used-anywhere-else-0123456789",
+    "CLIENT_ORIGIN": "http://localhost:5173",
+    "STRIPE_SECRET_KEY": "sk_test_dummy_ci_key",
+    "STRIPE_PUBLISHABLE_KEY": "pk_test_dummy_ci_key"
+   },
+   "regex": "Validate\\ release / Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-10/b3fdc7c1e77f94215255cc3888de906f1f427c0e/backend/package.json#L17",
+  "https://raw.githubusercontent.com/MESW-LES-2627/les-project-group-10/b3fdc7c1e77f94215255cc3888de906f1f427c0e/backend/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "workflow_file": "buzz-upstream.yml",
+ "workflow_path": ".github/workflows/buzz-upstream.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "gate",
+ "test_job_names": [
+  "gate / test",
+  "gate / stack"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/.github/workflows/ci.yml#L40 services.postgres.image postgres:17.11-alpine3.24@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/.github/workflows/ci.yml#L78 step: npm test",
+     "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://sedecim:sedecim@localhost:5432/sedecim_test",
+    "MOTO_ENDPOINT": "http://localhost:5055"
+   },
+   "regex": "gate / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "stack",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/.github/workflows/ci.yml#L378 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/.github/workflows/ci.yml#L254 step: npx vitest run tests/interop"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/.github/workflows/ci.yml#L422 step `Notification gateway on nostr-rs-relay without DM gating (OPS-06)`: timeout 60 sh -c 'until curl -sf -H \"Accept: application/nostr+json\" http://localhost:7010 > /dev/null; do sleep 1; done'",
+   "cmd": "npx vitest run tests/interop",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/interop` in .",
+   "step_env": {
+    "BUZZ_RELAY_URL": "ws://localhost:3000",
+    "MARMOT_RELAY_URL": "ws://localhost:7000",
+    "STACK_INDEXER_URL": "http://localhost:8081",
+    "STACK_BLOB_URL": "http://localhost:8085",
+    "STACK_VAULT_URL": "http://localhost:8088",
+    "STACK_WEB_URL": "http://localhost:8080"
+   },
+   "env": {
+    "CANDIDATE_BUZZ_IMAGE": "${{ inputs.buzz_image }}",
+    "BUZZ_RELAY_URL": "ws://localhost:3000",
+    "MARMOT_RELAY_URL": "ws://localhost:7000",
+    "STACK_INDEXER_URL": "http://localhost:8081",
+    "STACK_BLOB_URL": "http://localhost:8085",
+    "STACK_VAULT_URL": "http://localhost:8088",
+    "STACK_WEB_URL": "http://localhost:8080",
+    "OPEN_RELAY_URL": "ws://localhost:7010",
+    "INSTITUTIONAL_RELAY_URL": "ws://localhost:7000",
+    "STACK_POLICY_URL": "http://localhost:8083"
+   },
+   "regex": "gate / stack",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "restore-drill.yml",
+   ".github/workflows/restore-drill.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/package.json#L18",
+  "https://raw.githubusercontent.com/sedecim-com/nostr/1efcb156decf19edcee25d4eeaee536272cc3e0a/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

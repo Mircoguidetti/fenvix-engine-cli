@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "full\\-postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "full-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/OjuIDC/iwa.dev.fcbuild/89fd1d5ccbe200c01b7b6da81dcb57cceb8c6d3f/.github/workflows/ci.yml#L189 services.postgres.image postgres:16.15-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OjuIDC/iwa.dev.fcbuild/89fd1d5ccbe200c01b7b6da81dcb57cceb8c6d3f/.github/workflows/ci.yml step: python -m pytest -o addopts=\"\" -q -rs -n 4 --dist loadfile    --durations=10    --junitxml=.ci-reports/full-postgres/junit-parallel.xml    --html=.ci-reports/fu"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -o addopts=\"\" -q -rs -n 4 --dist loadfile    --durations=10    --junitxml=.ci-reports/full-postgres/junit-parallel.xml    --html=.ci-reports/full-postgres/raw-report.html --self-contained-html    $PG_PAR_MODULES || rc=$?",
+   "library": null,
+   "app_test": "test target: `python -m pytest -o addopts=\"\" -q -rs -n 4 --dist loadfile    --durations=10    --junitxml=.ci-reports/full-postgres/junit-parallel.xml    --html=.ci-reports/fu` in .",
+   "step_env": {},
+   "env": {
+    "TEST_POSTGRES_URI": "postgresql://fc27test@127.0.0.1:55432/postgres",
+    "TEST_POSTGRES_ADMIN_URI": "postgresql://fc27test@127.0.0.1:55432/postgres",
+    "FC27_PR_NUMBER": "${{ github.event.pull_request.number || 'N/A' }}"
+   },
+   "regex": "full\\-postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "test-fast.yml",
+   ".github/workflows/test-fast.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n 4 https://raw.githubusercontent.com/OjuIDC/iwa.dev.fcbuild/89fd1d5ccbe200c01b7b6da81dcb57cceb8c6d3f/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

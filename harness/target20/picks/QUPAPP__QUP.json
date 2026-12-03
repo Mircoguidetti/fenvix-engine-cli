@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/.github/workflows/ci.yml#L30 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/.github/workflows/ci.yml#L84 step: pnpm test",
+     "https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/package.json#L13 test: turbo run test",
+     "https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/apps/api/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://qup:qup@localhost:5432/qup_db",
+    "TEST_DATABASE_URL": "postgresql://qup:qup@localhost:5432/qup_db"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/apps/api/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/QUPAPP/QUP/b7925523db0de39ddb451c8dd9e098588e405959/apps/api/vitest.config.ts#L13",
+  ""
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "repo": "Tamloot-cc/Retainer",
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": "Web app (Playwright)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "blacksmith-4vcpu-ubuntu-2604",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Tamloot-cc/Retainer/63f548bf6ac7b302c3c2279ad130ab6aa03af5c8/.github/workflows/ci.yml",
+   "regex": "CI / Web\\ app\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

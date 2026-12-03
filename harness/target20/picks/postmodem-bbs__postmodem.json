@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck,\\ unit\\ tests,\\ licences"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Lint, typecheck, unit tests, licences",
+   "postgres": "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/.github/workflows/ci.yml#L46 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/.github/workflows/ci.yml#L86 step: pnpm test",
+     "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/package.json#L18 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "PM_TEST_MEILI_URL": "meilisearch://localhost:7700",
+    "PM_TEST_MEILI_KEY": "postmodem-ci-search-key",
+    "PM_TEST_PG_URL": "postgres://test:test@localhost:5432/test",
+    "PM_TEST_VALKEY_URL": "valkey://localhost:6379",
+    "POSTMODEM_DATA_DIR": "${{ runner.temp }}/cli-smoke"
+   },
+   "regex": "Lint,\\ typecheck,\\ unit\\ tests,\\ licences",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/package.json#L18",
+  "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "repo": "Super-Protocol/confidential-router",
+ "jobs": [
+  {
+   "job_id": "demo",
+   "name": "End-to-end demo (gatekeeper \u2192 router \u2192 model)",
+   "file": ".github/workflows/main.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/main.yml",
+   "regex": "End\\-to\\-end\\ demo\\ \\(gatekeeper\\ \u2192\\ router\\ \u2192\\ model\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Console e2e (Playwright)",
+   "file": ".github/workflows/pull-request.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/pull-request.yml",
+   "regex": "Console\\ e2e\\ \\(Playwright\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "demo",
+   "name": "End-to-end demo (gatekeeper \u2192 router \u2192 model)",
+   "file": ".github/workflows/pull-request.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/pull-request.yml",
+   "regex": "End\\-to\\-end\\ demo\\ \\(gatekeeper\\ \u2192\\ router\\ \u2192\\ model\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

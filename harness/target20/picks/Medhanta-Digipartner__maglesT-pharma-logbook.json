@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Medhanta-Digipartner/maglesT-pharma-logbook/66ad34ff1b27fbbb58ad18f80ca0a493072c95f5/.github/workflows/ci.yml#L11 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Medhanta-Digipartner/maglesT-pharma-logbook/66ad34ff1b27fbbb58ad18f80ca0a493072c95f5/.github/workflows/ci.yml#L27 step: npm test",
+     "https://raw.githubusercontent.com/Medhanta-Digipartner/maglesT-pharma-logbook/66ad34ff1b27fbbb58ad18f80ca0a493072c95f5/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://logbook_owner:dev@localhost:5432/logbook_test",
+    "PGPASSWORD": "dev"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Medhanta-Digipartner/maglesT-pharma-logbook/66ad34ff1b27fbbb58ad18f80ca0a493072c95f5/package.json#L21",
+  "https://raw.githubusercontent.com/Medhanta-Digipartner/maglesT-pharma-logbook/66ad34ff1b27fbbb58ad18f80ca0a493072c95f5/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

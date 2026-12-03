@@ -1,0 +1,106 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lane\\ 2\\ \u2014\\ DB",
+  "Lane\\ 3\\ \u2014\\ live\\ \\(opt\\-in\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lane2-db",
+   "name": "Lane 2 \u2014 DB",
+   "postgres": "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/.github/workflows/ci.yml#L400 services.postgres.image postgres:16@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/.github/workflows/ci.yml step: pnpm exec turbo run test    --concurrency=1    --filter='@rayspec/adapter-openai'    --filter='@rayspec/cli'    --filter='@rayspec/server'    --filter='@rayspec",
+     "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/examples/local-boot/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test    --concurrency=1    --filter='@rayspec/adapter-openai'    --filter='@rayspec/cli'    --filter='@rayspec/server'    --filter='@rayspec/api-auth'    --filter='@rayspec/db'    --filter='@rayspec/platform'    --filter='@rayspec/durable-dbos'    --filter='@rayspec/workflow-durable'    --filter='@rayspec/local-boot'",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test    --concurrency=1    --filter='@rayspec/adapter-openai'    --filter='@rayspec/cli'    --filter='@rayspec/server'    --filter='@rayspec` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://rayspec:rayspec@localhost:5433/rayspec",
+    "SHADOW_DATABASE_URL": "postgres://rayspec:rayspec@localhost:5433/rayspec_shadow",
+    "RAYSPEC_API_KEY_PEPPER": "ci-dev-pepper-not-a-real-secret",
+    "RAYSPEC_REQUIRE_DB_TESTS": "true",
+    "RAYSPEC_TEST_DATABASE_ISOLATION": "roles"
+   },
+   "regex": "Lane\\ 2\\ \u2014\\ DB",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "lane3-live",
+   "name": "Lane 3 \u2014 live (opt-in)",
+   "postgres": "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/.github/workflows/ci.yml#L400 services.postgres.image postgres:16@sha256:17e67d7b9890c99b055ba1e0d5c5be4ec27c9d3a72bda32db24a5e5d8a85af0c",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/.github/workflows/ci.yml#L186 step: pnpm test",
+     "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/package.json#L21 test: turbo run test --filter='!@spike/*' --concurrency=1 --continue",
+     "https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/examples/local-boot/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://rayspec:rayspec@localhost:5433/rayspec",
+    "SHADOW_DATABASE_URL": "postgres://rayspec:rayspec@localhost:5433/rayspec_shadow",
+    "RAYSPEC_API_KEY_PEPPER": "ci-dev-pepper-not-a-real-secret",
+    "RAYSPEC_REQUIRE_DB_TESTS": "true",
+    "RAYSPEC_REQUIRE_LIVE_TESTS": "true",
+    "RAYSPEC_LIVE_BACKENDS": "${{ inputs.run_codex && 'openai,pi,anthropic,codex' || 'openai,pi,anthropic' }}",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY }}",
+    "CLAUDE_CODE_OAUTH_TOKEN": "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}",
+    "DEEPGRAM_API_KEY": "${{ secrets.DEEPGRAM_API_KEY }}",
+    "RUN_CODEX": "${{ inputs.run_codex }}",
+    "CODEX_AUTH_JSON_B64": "${{ secrets.CODEX_AUTH_JSON_B64 }}"
+   },
+   "regex": "Lane\\ 3\\ \u2014\\ live\\ \\(opt\\-in\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/rayspec-labs/rayspec/665ac9e391cffa5a6295e42d60b3dcc7f63f6aee/examples/local-boot/package.json#L11",
+  "",
+  ""
+ ]
+}

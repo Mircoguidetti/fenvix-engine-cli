@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci-deploy.yml",
+ "workflow_path": ".github/workflows/ci-deploy.yml",
+ "test_workflow_file": ".github/workflows/ci-deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/jmulliganconsulting/monoglarket/7aadd8e22a9d1c4a0f091cf4c235858bb0877018/.github/workflows/ci-deploy.yml#L17 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/jmulliganconsulting/monoglarket/7aadd8e22a9d1c4a0f091cf4c235858bb0877018/.github/workflows/ci-deploy.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/jmulliganconsulting/monoglarket/7aadd8e22a9d1c4a0f091cf4c235858bb0877018/package.json#L21 test: node --test --test-concurrency=1 \"src/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/clubpredict"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/jmulliganconsulting/monoglarket/7aadd8e22a9d1c4a0f091cf4c235858bb0877018/package.json#L21",
+  "",
+  ""
+ ]
+}

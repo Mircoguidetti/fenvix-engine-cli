@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / Typecheck,\\ unit,\\ integration,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Typecheck, unit, integration, build",
+   "postgres": "https://raw.githubusercontent.com/hotmeshio/long-tail-temporal/b98713ae498c3d3e428efe9ffb07b5c96f98ae7d/.github/workflows/ci.yml#L15 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hotmeshio/long-tail-temporal/b98713ae498c3d3e428efe9ffb07b5c96f98ae7d/.github/workflows/ci.yml#L35 step: npm test",
+     "https://raw.githubusercontent.com/hotmeshio/long-tail-temporal/b98713ae498c3d3e428efe9ffb07b5c96f98ae7d/package.json#L39 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "PG_PORT": "5432"
+   },
+   "regex": "ci / Typecheck,\\ unit,\\ integration,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/hotmeshio/long-tail-temporal/b98713ae498c3d3e428efe9ffb07b5c96f98ae7d/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/hotmeshio/long-tail-temporal/b98713ae498c3d3e428efe9ffb07b5c96f98ae7d/vitest.config.ts#L9",
+  ""
+ ]
+}

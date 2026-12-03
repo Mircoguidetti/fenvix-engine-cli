@@ -1,0 +1,67 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Pytest\\ \\(3\\.11\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Pytest (${{ matrix.python-version }})",
+   "postgres": "https://raw.githubusercontent.com/rusticdotdev/pyro-postgres/b232550259481b6cfcaf36f3aa0f2301d4629dfc/.github/workflows/test.yml#L48 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rusticdotdev/pyro-postgres/b232550259481b6cfcaf36f3aa0f2301d4629dfc/.github/workflows/test.yml#L73 step: uv run --no-sync pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync pytest",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync pytest` in .",
+   "step_env": {
+    "DATABASE_URL": "postgres://test:1234@localhost/test?sslmode=disable"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://test:1234@localhost/test?sslmode=disable"
+   },
+   "regex": "Pytest\\ \\(3\\.11\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.11"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/rusticdotdev/pyro-postgres/b232550259481b6cfcaf36f3aa0f2301d4629dfc/.github/workflows/test.yml#L73",
+  "https://raw.githubusercontent.com/rusticdotdev/pyro-postgres/b232550259481b6cfcaf36f3aa0f2301d4629dfc/pyproject.toml",
+  "config without -n"
+ ]
+}

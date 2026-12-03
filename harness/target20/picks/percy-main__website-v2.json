@@ -1,0 +1,63 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/_lint-test-build.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "ci / integration\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/.github/workflows/_lint-test-build.yml#L114 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/.github/workflows/_lint-test-build.yml#L148 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/package.json#L23 test:integration: turbo run test:integration",
+     "https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/apps/api/package.json#L14 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {
+    "CI": "true"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://percy:percy@localhost:5432/percy_main",
+    "CI": "true"
+   },
+   "regex": "ci / integration\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/_lint-test-build.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/apps/api/package.json#L14",
+  "https://raw.githubusercontent.com/percy-main/website-v2/1ce01408f5fa007bafc38ad27f69eae060ab30a0/apps/api/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

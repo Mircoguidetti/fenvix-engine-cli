@@ -1,0 +1,99 @@
+{
+ "workflow_file": "integration-api.yml",
+ "workflow_path": ".github/workflows/integration-api.yml",
+ "test_workflow_file": ".github/workflows/integration-api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "consumer\\-contract",
+  "text\\-members"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "consumer-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L52 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L75 step: node --test tests/proof/isolated-ci.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/proof/isolated-ci.test.mts",
+   "library": null,
+   "app_test": "test target: `node --test tests/proof/isolated-ci.test.mts` in .",
+   "step_env": {},
+   "env": {
+    "BIRBCREW_TEST_DATABASE_URL": "postgresql://birbcrew:fixture-only@127.0.0.1:5432/integration_test",
+    "TEMPORAL_CLI": "${{ github.workspace }}/.proof/bin/temporal"
+   },
+   "regex": "consumer\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "text-members",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L52 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L144 step: node --test tests/service/cursor-runtime-contract.test.ts tests/service/cursor-policy-support.test.ts tests/service/cursor-turn.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L165 step `Qualify text members without provider inference`: temporal server start-dev --headless --port 7233 --dynamic-config-value \"limit.blobSize.error=$CREW_TEXT_BLOB_LIMIT\" --dynamic-config-value \"system.transactionS",
+   "cmd": "node --test tests/service/cursor-runtime-contract.test.ts tests/service/cursor-policy-support.test.ts tests/service/cursor-turn.test.ts",
+   "library": null,
+   "app_test": "test target: `node --test tests/service/cursor-runtime-contract.test.ts tests/service/cursor-policy-support.test.ts tests/service/cursor-turn.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "BIRBCREW_TEST_DATABASE_URL": "postgresql://birbcrew:fixture-only@127.0.0.1:5432/text_member_test",
+    "BIRBCREW_TEMPORAL_ADDRESS": "127.0.0.1:7233",
+    "BIRBCREW_TEMPORAL_NAMESPACE": "default",
+    "BIRBCREW_TEXT_EVIDENCE_DIR": "${{ runner.temp }}/text-member-evidence",
+    "CREW_TEXT_BLOB_LIMIT": "2097152",
+    "CREW_TEXT_TRANSACTION_LIMIT": "4194304"
+   },
+   "regex": "text\\-members",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "recovery-qualification.yml",
+   ".github/workflows/recovery-qualification.yml"
+  ],
+  [
+   "trusted-context.yml",
+   ".github/workflows/trusted-context.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/operatorworks/crew/5451c11662e3dc599cd133a7a624783ef6803f22/.github/workflows/integration-api.yml#L75",
+  "",
+  ""
+ ]
+}

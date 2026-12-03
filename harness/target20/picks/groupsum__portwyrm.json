@@ -1,0 +1,60 @@
+{
+ "workflow_file": "container.yml",
+ "workflow_path": ".github/workflows/container.yml",
+ "test_workflow_file": ".github/workflows/container.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "databases"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "databases",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/groupsum/portwyrm/f821e13d80843d979f647ac76b07884e02fcb080/.github/workflows/container.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/groupsum/portwyrm/f821e13d80843d979f647ac76b07884e02fcb080/.github/workflows/container.yml#L34 step: uv run pytest -q tests/integration/test_postgresql_restart.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q tests/integration/test_postgresql_restart.py",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q tests/integration/test_postgresql_restart.py` in .",
+   "step_env": {
+    "PORTWYRM_RUN_DATABASE_TESTS": "1"
+   },
+   "env": {
+    "PORTWYRM_RUN_DATABASE_TESTS": "1"
+   },
+   "regex": "databases",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/groupsum/portwyrm/f821e13d80843d979f647ac76b07884e02fcb080/.github/workflows/container.yml#L34",
+  "https://raw.githubusercontent.com/groupsum/portwyrm/f821e13d80843d979f647ac76b07884e02fcb080/pyproject.toml",
+  "config without -n"
+ ]
+}

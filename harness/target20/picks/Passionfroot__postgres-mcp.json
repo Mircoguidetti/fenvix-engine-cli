@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test \\(20\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Passionfroot/postgres-mcp/a7e8d06190a72cd0fff8ad9c3f85e01f41cb6130/.github/workflows/ci.yml#L19 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Passionfroot/postgres-mcp/a7e8d06190a72cd0fff8ad9c3f85e01f41cb6130/.github/workflows/ci.yml#L48 step: npm test -- run",
+     "https://raw.githubusercontent.com/Passionfroot/postgres-mcp/a7e8d06190a72cd0fff8ad9c3f85e01f41cb6130/package.json#L17 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- run",
+   "library": null,
+   "app_test": "test target: `npm test -- run` in .",
+   "step_env": {},
+   "env": {
+    "POSTGRES_MCP_TEST_DSN": "postgresql://postgres:postgres@localhost:5432/postgres_mcp_test"
+   },
+   "regex": "test \\(20\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node-version": 20
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Passionfroot/postgres-mcp/a7e8d06190a72cd0fff8ad9c3f85e01f41cb6130/package.json#L17",
+  "https://raw.githubusercontent.com/Passionfroot/postgres-mcp/a7e8d06190a72cd0fff8ad9c3f85e01f41cb6130/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

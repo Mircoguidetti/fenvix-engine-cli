@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kalviumcommunity/2627SPR0I_HackHunt/1b38586d69b564b1ffb6b2941a299bb22bbc013d/.github/workflows/ci.yml#L35 services.postgres.image postgres:17-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kalviumcommunity/2627SPR0I_HackHunt/1b38586d69b564b1ffb6b2941a299bb22bbc013d/.github/workflows/ci.yml#L66 step: npm test --prefix backend",
+     "https://raw.githubusercontent.com/kalviumcommunity/2627SPR0I_HackHunt/1b38586d69b564b1ffb6b2941a299bb22bbc013d/backend/package.json#L14 test: jest --runInBand"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix backend",
+   "library": null,
+   "app_test": "test target: `npm test --prefix backend` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://hackhunt:hackhunt@127.0.0.1:5432/hackhunt_test",
+    "TEST_DATABASE_URL": "postgresql://hackhunt:hackhunt@127.0.0.1:5432/hackhunt_test"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/kalviumcommunity/2627SPR0I_HackHunt/1b38586d69b564b1ffb6b2941a299bb22bbc013d/backend/package.json#L14",
+  "",
+  ""
+ ]
+}

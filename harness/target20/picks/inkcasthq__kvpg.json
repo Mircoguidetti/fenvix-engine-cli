@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\ \\(Node\\ 22,\\ PostgreSQL\\ 15\\ to\\ 18\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test (Node ${{ matrix.node }}, PostgreSQL 15 to 18)",
+   "postgres": "https://raw.githubusercontent.com/inkcasthq/kvpg/f654a121820f8a00ac642c0b9b37665f1236c3d3/.github/workflows/ci.yml#L41 services.pg15.image postgres:15-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inkcasthq/kvpg/f654a121820f8a00ac642c0b9b37665f1236c3d3/.github/workflows/ci.yml#L72 step: npm test",
+     "https://raw.githubusercontent.com/inkcasthq/kvpg/f654a121820f8a00ac642c0b9b37665f1236c3d3/package.json#L17 test: node --test test/telemetry/*.test.mjs test/contracts/*.test.mjs test/store/*.test.mjs packages/kvpg-conformance/test/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "KVPG_TEST_DATABASE_URLS": "postgres://kvpg:kvpgtest@127.0.0.1:5415/kvpg,postgres://kvpg:kvpgtest@127.0.0.1:5416/kvpg,postgres://kvpg:kvpgtest@127.0.0.1:5417/kvpg,postgres://kvpg:kvpgtest@127.0.0.1:5418/kvpg"
+   },
+   "regex": "test\\ \\(Node\\ 22,\\ PostgreSQL\\ 15\\ to\\ 18\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "node": 22
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/inkcasthq/kvpg/f654a121820f8a00ac642c0b9b37665f1236c3d3/package.json#L17",
+  "",
+  ""
+ ]
+}

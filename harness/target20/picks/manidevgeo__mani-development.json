@@ -1,0 +1,60 @@
+{
+ "workflow_file": "server-ci.yml",
+ "workflow_path": ".github/workflows/server-ci.yml",
+ "test_workflow_file": ".github/workflows/server-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/.github/workflows/server-ci.yml#L22 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/.github/workflows/server-ci.yml#L61 step: npm test",
+     "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/server/package.json#L14 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL_TEST": "postgresql://postgres:postgres@localhost:5432/mani_test",
+    "SHADOW_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/mani_shadow"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/server/vitest.config.ts#L19",
+  "https://raw.githubusercontent.com/manidevgeo/mani-development/318af3c8eda0c70d952c515b330616a33a453c4d/server/vitest.config.ts#L19",
+  ""
+ ]
+}

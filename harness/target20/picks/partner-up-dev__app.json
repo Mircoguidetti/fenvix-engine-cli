@@ -1,0 +1,59 @@
+{
+ "workflow_file": "backend-gate.yml",
+ "workflow_path": ".github/workflows/backend-gate.yml",
+ "test_workflow_file": ".github/workflows/backend-gate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-gate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-gate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/.github/workflows/backend-gate.yml#L31 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/.github/workflows/backend-gate.yml#L73 step: pnpm test:unit:backend",
+     "https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/package.json#L61 test:unit:backend: vitest run --config vitest.backend.config.ts --project backend-unit"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:unit:backend",
+   "library": null,
+   "app_test": "test target: `pnpm test:unit:backend` in .",
+   "step_env": {},
+   "env": {
+    "SCENARIO_DATABASE_ADMIN_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "backend\\-gate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/package.json#L61",
+  "https://raw.githubusercontent.com/partner-up-dev/app/34966f65c8d0fbc77c67b4b1a7b9e4fd21ccbe4c/vitest.backend.config.ts",
+  "config without a serial key"
+ ]
+}

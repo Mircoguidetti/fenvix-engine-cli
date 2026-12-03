@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/flok-ai/platform-services/4b3bb354ad8e26a5be4e18924a35d3d46c6f8743/.github/workflows/ci.yml#L27 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/flok-ai/platform-services/4b3bb354ad8e26a5be4e18924a35d3d46c6f8743/.github/workflows/ci.yml#L69 step: npm run test:contract",
+     "https://raw.githubusercontent.com/flok-ai/platform-services/4b3bb354ad8e26a5be4e18924a35d3d46c6f8743/package.json#L28 test:contract: vitest run tests/contract"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:contract",
+   "library": null,
+   "app_test": "test target: `npm run test:contract` in .",
+   "step_env": {},
+   "env": {
+    "QLTY_BASE": "${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/flok-ai/platform-services/4b3bb354ad8e26a5be4e18924a35d3d46c6f8743/package.json#L28",
+  "https://raw.githubusercontent.com/flok-ai/platform-services/4b3bb354ad8e26a5be4e18924a35d3d46c6f8743/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

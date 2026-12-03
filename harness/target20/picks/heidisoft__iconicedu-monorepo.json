@@ -1,0 +1,58 @@
+{
+ "workflow_file": "message-audience-e2e.yml",
+ "workflow_path": ".github/workflows/message-audience-e2e.yml",
+ "test_workflow_file": ".github/workflows/message-audience-e2e.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "delivery"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "delivery",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/heidisoft/iconicedu-monorepo/e97dd5dacf72b9443aa5f31773045acadf087136/.github/workflows/message-audience-e2e.yml#L96 step: supabase start",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/heidisoft/iconicedu-monorepo/e97dd5dacf72b9443aa5f31773045acadf087136/.github/workflows/message-audience-e2e.yml#L101 step: pnpm --filter api exec jest --runInBand src/modules/messages/message-audience.spec.ts src/lib/messages/message-visibility.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm --filter api exec jest --runInBand src/modules/messages/message-audience.spec.ts src/lib/messages/message-visibility.spec.ts",
+   "library": null,
+   "app_test": "test target: `pnpm --filter api exec jest --runInBand src/modules/messages/message-audience.spec.ts src/lib/messages/message-visibility.spec.ts` in .",
+   "step_env": {},
+   "env": {
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "delivery",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/heidisoft/iconicedu-monorepo/e97dd5dacf72b9443aa5f31773045acadf087136/.github/workflows/message-audience-e2e.yml#L101",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrate\\ \\+\\ seed\\ \\+\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "db",
+   "name": "migrate + seed + test",
+   "postgres": "https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/.github/workflows/ci.yml#L51 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/.github/workflows/ci.yml#L78 step: pnpm test",
+     "https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://detailflow:detailflow@localhost:5432/detailflow",
+    "KSEF_REDIS_TEST_URL": "redis://localhost:6379/15",
+    "RATE_LIMIT_REDIS_TEST_URL": "redis://localhost:6379/14"
+   },
+   "regex": "migrate\\ \\+\\ seed\\ \\+\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/vitest.config.mts#L17",
+  "https://raw.githubusercontent.com/JaMkAAaa/detailflow/c2334458e65aba139ad44ad46ef314bc5e8a9f67/vitest.config.mts#L17",
+  ""
+ ]
+}

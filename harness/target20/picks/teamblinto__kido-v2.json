@@ -1,0 +1,119 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(workspace\\)",
+  "sandboxd\\ and\\ the\\ real\\-sandbox\\ suites"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (${{ matrix.name }})",
+   "postgres": "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/.github/workflows/ci.yml#L151 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/.github/workflows/ci.yml#L304 step: pnpm exec turbo run test --filter=\"${TURBO_FILTER}\" ${VITEST_ARGS:+-- ${VITEST_ARGS}} 2>&1 | tee test.log",
+     "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/apps/api/package.json#L24 test: vitest run --allowOnly=false"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec turbo run test --filter=\"${TURBO_FILTER}\" ${VITEST_ARGS:+-- ${VITEST_ARGS}} 2>&1 | tee test.log",
+   "library": null,
+   "app_test": "test target: `pnpm exec turbo run test --filter=\"${TURBO_FILTER}\" ${VITEST_ARGS:+-- ${VITEST_ARGS}} 2>&1 | tee test.log` in .",
+   "step_env": {
+    "TURBO_FORCE": "True",
+    "TURBO_FILTER": "${{ matrix.filter }}",
+    "VITEST_ARGS": "${{ matrix.vitest }}"
+   },
+   "env": {
+    "DATABASE_MIGRATION_URL": "postgres://forge_migrator:forge_migrator@localhost:5432/forge",
+    "DATABASE_URL": "postgres://forge_app:forge_app@localhost:5432/forge",
+    "DATABASE_URL_BYPASS_RLS": "postgres://forge_bypass:forge_bypass@localhost:5432/forge",
+    "DEPLOY_ENV": "local",
+    "EXPECT_INTEGRATION": "1",
+    "OUTBOX_RELAY_TICK_MS": "50",
+    "REDIS_CACHE_URL": "redis://localhost:6380",
+    "REDIS_QUEUE_URL": "redis://localhost:6381",
+    "REDIS_SESSION_URL": "redis://localhost:6379",
+    "REDIS_STREAM_URL": "redis://localhost:6382",
+    "TURBO_FORCE": "True",
+    "TURBO_FILTER": "${{ matrix.filter }}",
+    "VITEST_ARGS": "${{ matrix.vitest }}"
+   },
+   "regex": "Test\\ \\(workspace\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "workspace",
+     "filter": "!@repo/api"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "sandboxd",
+   "name": "sandboxd and the real-sandbox suites",
+   "postgres": "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/.github/workflows/ci.yml#L151 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/.github/workflows/ci.yml#L976 step: pnpm --filter @repo/api exec vitest run --allowOnly=false --coverage.enabled=false    sandbox-real sandbox-lifecycle-real checkpoints-real 2>&1 | tee -a real.lo"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/.github/workflows/ci.yml#L939 step `Start sandboxd`: nohup node apps/sandboxd/src/main.ts > \"${RUNNER_TEMP}/sandboxd.log\" 2>&1 &",
+   "cmd": "pnpm --filter @repo/api exec vitest run --allowOnly=false --coverage.enabled=false    sandbox-real sandbox-lifecycle-real checkpoints-real 2>&1 | tee -a real.log",
+   "library": null,
+   "app_test": "test target: `pnpm --filter @repo/api exec vitest run --allowOnly=false --coverage.enabled=false    sandbox-real sandbox-lifecycle-real checkpoints-real 2>&1 | tee -a real.lo` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_MIGRATION_URL": "postgres://forge_migrator:forge_migrator@localhost:5432/forge",
+    "DATABASE_URL": "postgres://forge_app:forge_app@localhost:5432/forge",
+    "DATABASE_URL_BYPASS_RLS": "postgres://forge_bypass:forge_bypass@localhost:5432/forge",
+    "DEPLOY_ENV": "local",
+    "EXPECT_INTEGRATION": "1",
+    "OUTBOX_RELAY_TICK_MS": "50",
+    "REDIS_CACHE_URL": "redis://localhost:6380",
+    "REDIS_QUEUE_URL": "redis://localhost:6381",
+    "REDIS_SESSION_URL": "redis://localhost:6379",
+    "REDIS_STREAM_URL": "redis://localhost:6382",
+    "DAYTONA_API_URL": "http://127.0.0.1:3986",
+    "DAYTONA_API_KEY": "ci-sandboxd-key",
+    "PREVIEW_UPSTREAM_DIAL": "http://127.0.0.1:3987"
+   },
+   "regex": "sandboxd\\ and\\ the\\ real\\-sandbox\\ suites",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/apps/api/package.json#L24",
+  "https://raw.githubusercontent.com/teamblinto/kido-v2/e54d0b2a8c921fddda4291abce0775c3f86c915e/apps/api/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

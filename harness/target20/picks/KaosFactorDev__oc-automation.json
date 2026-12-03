@@ -1,0 +1,75 @@
+{
+ "workflow_file": "validar-pr.yml",
+ "workflow_path": ".github/workflows/validar-pr.yml",
+ "test_workflow_file": ".github/workflows/validar-pr.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validar"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validar",
+   "name": "validar",
+   "postgres": "https://raw.githubusercontent.com/KaosFactorDev/oc-automation/6dc802c8a1cc1cca2c46ba6e019893b54c27d9be/.github/workflows/validar-pr.yml#L39 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KaosFactorDev/oc-automation/6dc802c8a1cc1cca2c46ba6e019893b54c27d9be/.github/workflows/validar-pr.yml#L118 step: npm test",
+     "https://raw.githubusercontent.com/KaosFactorDev/oc-automation/6dc802c8a1cc1cca2c46ba6e019893b54c27d9be/package.json#L12 test: node --test test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "MODO_PRUEBA": "1",
+    "PUERTO_COTIZACIONES": "3002",
+    "TZ": "America/Bogota",
+    "PUPPETEER_SKIP_DOWNLOAD": "true",
+    "POSTGRES_DB": "erp",
+    "POSTGRES_USER": "postgres",
+    "POSTGRES_PASSWORD": "ciadmin0local0only",
+    "PGHOST": "127.0.0.1",
+    "PGPORT": "55432",
+    "PGUSER": "postgres",
+    "ERP_DB_HOST": "127.0.0.1",
+    "ERP_DB_PORT": "55432",
+    "ERP_DB_NAME": "erp",
+    "ERP_DB_USER": "erp_app",
+    "ERP_DB_PASSWORD": "ciapp0local0only",
+    "RRHH_API_KEY": "ci0local0api0key0not0secret",
+    "KAOS_CONNECT_API_KEY": "ci0local0kaos0connect0key0not0secret",
+    "DB_CONTAINER": "${{ job.services.postgres.id }}"
+   },
+   "regex": "validar",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/KaosFactorDev/oc-automation/6dc802c8a1cc1cca2c46ba6e019893b54c27d9be/package.json#L12",
+  "",
+  ""
+ ]
+}

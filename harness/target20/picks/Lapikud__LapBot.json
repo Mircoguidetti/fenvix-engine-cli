@@ -1,0 +1,54 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "check",
+ "test_job_names": [
+  "CI / Lint,\\ test\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Lint, test and build",
+   "postgres": "https://raw.githubusercontent.com/Lapikud/LapBot/e53926b7271d486117e3bf9b613312fe94854bed/.github/workflows/ci.yml#L15 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Lapikud/LapBot/e53926b7271d486117e3bf9b613312fe94854bed/.github/workflows/ci.yml#L57 step: pnpm test",
+     "https://raw.githubusercontent.com/Lapikud/LapBot/e53926b7271d486117e3bf9b613312fe94854bed/package.json#L21 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://lapbot:lapbot@localhost:5432/lapbot_test"
+   },
+   "regex": "CI / Lint,\\ test\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Lapikud/LapBot/e53926b7271d486117e3bf9b613312fe94854bed/vitest.config.ts#L8",
+  "https://raw.githubusercontent.com/Lapikud/LapBot/e53926b7271d486117e3bf9b613312fe94854bed/vitest.config.ts#L8",
+  ""
+ ]
+}

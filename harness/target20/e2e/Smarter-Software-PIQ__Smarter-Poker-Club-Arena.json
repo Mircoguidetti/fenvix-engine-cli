@@ -1,0 +1,67 @@
+{
+ "repo": "Smarter-Software-PIQ/Smarter-Poker-Club-Arena",
+ "jobs": [
+  {
+   "job_id": "live-e2e",
+   "name": "Live Production E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: process.env.PLAYWRIGHT_WORKERS",
+   "evidence": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/playwright.config.ts",
+   "regex": "Live\\ Production\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "css-beats-e2e",
+   "name": "CSS Beat ${{ matrix.partition }} shard ${{ matrix.shard }}/10 (multi-table, animations, Table Studio)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 20 jobs",
+   "evidence": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml",
+   "regex": "CSS\\ Beat\\ .*?\\ shard\\ .*?/10\\ \\(multi\\-table,\\ animations,\\ Table\\ Studio\\)( \\(.*\\))?",
+   "matrix_jobs": 20
+  },
+  {
+   "job_id": "diamond-playfield-e2e",
+   "name": "Diamond playfield shard ${{ matrix.shard }}/3 (software WebGL)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml",
+   "regex": "Diamond\\ playfield\\ shard\\ .*?/3\\ \\(software\\ WebGL\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "css-beats-gate",
+   "name": "CSS Beat E2E (multi-table + animations)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/ci.yml",
+   "regex": "CSS\\ Beat\\ E2E\\ \\(multi\\-table\\ \\+\\ animations\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": [
+  {
+   "job_id": "ledger-write-guard",
+   "name": "Production e2e specs never write a hand or ledger table",
+   "file": ".github/workflows/production-e2e-synthetic-hand-guard.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Smarter-Software-PIQ/Smarter-Poker-Club-Arena/6563f154076d0194eb6e6db9e407644d4672273d/.github/workflows/production-e2e-synthetic-hand-guard.yml",
+   "regex": "Production\\ e2e\\ specs\\ never\\ write\\ a\\ hand\\ or\\ ledger\\ table( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

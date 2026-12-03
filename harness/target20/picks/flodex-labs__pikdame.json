@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/flodex-labs/pikdame/75afc9a4e0598d155f89faf2c71f62f69d7a7d9e/.github/workflows/ci.yml#L75 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/flodex-labs/pikdame/75afc9a4e0598d155f89faf2c71f62f69d7a7d9e/.github/workflows/ci.yml#L105 step: npm test 2>&1 | tee /tmp/test.log || {",
+     "https://raw.githubusercontent.com/flodex-labs/pikdame/75afc9a4e0598d155f89faf2c71f62f69d7a7d9e/package.json#L8 test: node --test --require ./test/helpers/setup.js --test-timeout=120000 test/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test 2>&1 | tee /tmp/test.log || {",
+   "library": null,
+   "app_test": "test target: `npm test 2>&1 | tee /tmp/test.log || {` in .",
+   "step_env": {},
+   "env": {
+    "PIKDAME_TEST_PG_URL": "postgres://pikdame:testpass@127.0.0.1:5432/pikdame_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/flodex-labs/pikdame/75afc9a4e0598d155f89faf2c71f62f69d7a7d9e/package.json#L8",
+  "",
+  ""
+ ]
+}

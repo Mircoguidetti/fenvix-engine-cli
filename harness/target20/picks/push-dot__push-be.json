@@ -1,0 +1,98 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-ai \\(3\\.12\\)",
+  "test\\-db"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-ai",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L96 services.postgres.image postgres:16.15@sha256:9e2cf6287f25c3151f4c9421ccce2b17f3e60061c111a29165e0d2cdd9ff0a97",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L122 step: uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term",
+   "library": null,
+   "app_test": "test target: `uv run --no-sync python -m pytest --cov=app --cov=push_bot --cov=push_agent --cov-report=term` in services/ai",
+   "step_env": {},
+   "env": {},
+   "regex": "test\\-ai \\(3\\.12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "test-db",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L199 services.postgres.image pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L253 step: (cd services/core-api && node --expose-gc --experimental-strip-types --import \"$register\" --test 'test/**/*.ts')"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "(cd services/core-api && node --expose-gc --experimental-strip-types --import \"$register\" --test 'test/**/*.ts')",
+   "library": null,
+   "app_test": "test target: `(cd services/core-api && node --expose-gc --experimental-strip-types --import \"$register\" --test 'test/**/*.ts')` in .",
+   "step_env": {
+    "SQL_CAPTURE": "${{ runner.temp }}/sql.jsonl",
+    "BILLING_PG_URL": "postgres://push:push@localhost:5432/push"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://push:push@localhost:5432/push?sslmode=disable",
+    "DB_DRIVER": "asyncpg",
+    "PG_TRANSPORT": "tcp",
+    "RUN_MIGRATIONS": "1",
+    "SQL_CAPTURE": "${{ runner.temp }}/sql.jsonl",
+    "BILLING_PG_URL": "postgres://push:push@localhost:5432/push",
+    "RETENTION_PG_URL": "postgres://push:push@localhost:5432/push",
+    "SITES": "${{ runner.temp }}/sites.jsonl",
+    "FRAGMENTS": "${{ runner.temp }}/fragments.jsonl"
+   },
+   "regex": "test\\-db",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/.github/workflows/ci.yml#L122",
+  "https://raw.githubusercontent.com/push-dot/push-be/300eecb834c8bef2985284968c3ca718ec3be99e/services/ai/pyproject.toml",
+  "config without -n"
+ ]
+}

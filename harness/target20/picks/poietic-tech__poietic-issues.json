@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ \\(sqlite\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test (${{ matrix.db }})",
+   "postgres": "https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/.github/workflows/ci.yml#L43 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/.github/workflows/ci.yml#L81 step: pnpm test",
+     "https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DB": "${{ matrix.db }}",
+    "TEST_DATABASE_URL": "postgres://tracker:tracker@localhost:5432/tracker",
+    "TEST_S3_ENDPOINT": "${{ matrix.db == 'postgres' && 'http://localhost:8333' || '' }}",
+    "TEST_S3_ACCESS_KEY_ID": "tracker",
+    "TEST_S3_SECRET_ACCESS_KEY": "tracker-secret"
+   },
+   "regex": "Test\\ \\(sqlite\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "db": "sqlite"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/package.json#L16",
+  "https://raw.githubusercontent.com/poietic-tech/poietic-issues/93f3e6397655247223def6b5a50022d4d7e7b4d9/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

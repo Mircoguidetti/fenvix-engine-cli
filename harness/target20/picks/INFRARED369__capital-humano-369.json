@@ -1,0 +1,56 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Migraciones\\ y\\ pgTAP\\ \\(Postgres\\ de\\ Supabase\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pgtap",
+   "name": "Migraciones y pgTAP (Postgres de Supabase)",
+   "postgres": "https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/.github/workflows/deploy.yml#L109 step: supabase db start",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/.github/workflows/deploy.yml#L136 step: C11_OBLIGATORIO=1 SUPABASE_DB_URL_LOCAL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npx vitest run scripts/c11-concurrencia.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "C11_OBLIGATORIO=1 SUPABASE_DB_URL_LOCAL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npx vitest run scripts/c11-concurrencia.test.ts",
+   "library": null,
+   "app_test": "test target: `C11_OBLIGATORIO=1 SUPABASE_DB_URL_LOCAL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npx vitest run scripts/c11-concurrencia.test.ts` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Migraciones\\ y\\ pgTAP\\ \\(Postgres\\ de\\ Supabase\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/.github/workflows/deploy.yml#L136",
+  "https://raw.githubusercontent.com/INFRARED369/capital-humano-369/d5389ae44c66ee35cf2d772252403115f4973ea8/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yaml",
+ "workflow_path": ".github/workflows/test.yaml",
+ "test_workflow_file": ".github/workflows/test.yaml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ 14\\ \\(ubuntu\\-24\\.04\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL ${{ matrix.postgres }} (${{ matrix.os }})",
+   "postgres": "https://raw.githubusercontent.com/releasetools/mutex/7bf89ae9642ca8b0029e88559728417a81f6734d/.github/workflows/test.yaml#L79 services.postgres.image postgres:${{ matrix.postgres }}-alpine",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/releasetools/mutex/7bf89ae9642ca8b0029e88559728417a81f6734d/.github/workflows/test.yaml#L108 step: npm test -- __tests__/database.integration.test.ts --runInBand",
+     "https://raw.githubusercontent.com/releasetools/mutex/7bf89ae9642ca8b0029e88559728417a81f6734d/package.json#L29 test: npm run typecheck && NODE_OPTIONS=--experimental-vm-modules jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- __tests__/database.integration.test.ts --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- __tests__/database.integration.test.ts --runInBand` in .",
+   "step_env": {
+    "MUTEX_TEST_DATABASE_URL": "postgresql://mutex@localhost:5432/mutex_test"
+   },
+   "env": {
+    "MUTEX_TEST_DATABASE_URL": "postgresql://mutex@localhost:5432/mutex_test"
+   },
+   "regex": "PostgreSQL\\ 14\\ \\(ubuntu\\-24\\.04\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "os": "ubuntu-24.04",
+     "postgres": "14"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/releasetools/mutex/7bf89ae9642ca8b0029e88559728417a81f6734d/package.json#L29",
+  "",
+  ""
+ ]
+}

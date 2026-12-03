@@ -1,0 +1,87 @@
+{
+ "workflow_file": "build-containers.yml",
+ "workflow_path": ".github/workflows/build-containers.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "tests / Backend\\ Events",
+  "tests / Inventar\\-Backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-events",
+   "name": "Backend Events",
+   "postgres": "https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/.github/workflows/tests.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/.github/workflows/tests.yml#L69 step: node --test --test-concurrency=1 test/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test --test-concurrency=1 test/",
+   "library": null,
+   "app_test": "test target: `node --test --test-concurrency=1 test/` in docker/backend-events",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/fwvtest"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/fwvtest"
+   },
+   "regex": "tests / Backend\\ Events",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "inventory-backend",
+   "name": "Inventar-Backend",
+   "postgres": "https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/.github/workflows/tests.yml#L37 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/.github/workflows/tests.yml#L94 step: npm test",
+     "https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/simple-inventory-system/backend/package.json#L9 test: tsc && node --test --test-concurrency=1 test/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in simple-inventory-system/backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/inventartest"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgres://test:test@localhost:5432/inventartest"
+   },
+   "regex": "tests / Inventar\\-Backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/Feuerwehrverein-Raura/Homepage/7728ca90d7ab2b0628f2643d4e945ac7dec607c7/.github/workflows/tests.yml#L69",
+  "",
+  ""
+ ]
+}

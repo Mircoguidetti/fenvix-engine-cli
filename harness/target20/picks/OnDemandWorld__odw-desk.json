@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/OnDemandWorld/odw-desk/e5421d3cf442dd9a6324727d791ebe1fc108ed3f/.github/workflows/ci.yml#L41 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OnDemandWorld/odw-desk/e5421d3cf442dd9a6324727d791ebe1fc108ed3f/.github/workflows/ci.yml#L78 step: pip install pytest pytest-asyncio pytest-cov httpx"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-asyncio pytest-cov httpx",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-asyncio pytest-cov httpx` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+asyncpg://desk:desk@localhost:5432/desk",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OnDemandWorld/odw-desk/e5421d3cf442dd9a6324727d791ebe1fc108ed3f/.github/workflows/ci.yml#L78",
+  "https://raw.githubusercontent.com/OnDemandWorld/odw-desk/e5421d3cf442dd9a6324727d791ebe1fc108ed3f/pyproject.toml",
+  "config without -n"
+ ]
+}

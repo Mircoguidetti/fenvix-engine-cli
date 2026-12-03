@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Control\\ tower\\ integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web-integration",
+   "name": "Control tower integration",
+   "postgres": "https://raw.githubusercontent.com/polaris-harness/polaris/60563446acbd0892413b45586765e9bfe78f0e30/.github/workflows/ci.yml#L130 services.postgres.image postgres:18.4-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/polaris-harness/polaris/60563446acbd0892413b45586765e9bfe78f0e30/.github/workflows/ci.yml#L186 step: npm run test:integration",
+     "https://raw.githubusercontent.com/polaris-harness/polaris/60563446acbd0892413b45586765e9bfe78f0e30/web/package.json#L13 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in web",
+   "step_env": {
+    "POLARIS_TEST_DATABASE_URL": "postgres://polaris:polaris@localhost:5432/polaris?sslmode=disable"
+   },
+   "env": {
+    "POLARIS_TEST_DATABASE_URL": "postgres://polaris:polaris@localhost:5432/polaris?sslmode=disable"
+   },
+   "regex": "Control\\ tower\\ integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/polaris-harness/polaris/60563446acbd0892413b45586765e9bfe78f0e30/web/vitest.integration.config.ts#L9",
+  "https://raw.githubusercontent.com/polaris-harness/polaris/60563446acbd0892413b45586765e9bfe78f0e30/web/vitest.integration.config.ts#L9",
+  ""
+ ]
+}

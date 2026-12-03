@@ -1,0 +1,59 @@
+{
+ "workflow_file": "gates.yml",
+ "workflow_path": ".github/workflows/gates.yml",
+ "test_workflow_file": ".github/workflows/gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "API\\ Tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": "API Tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/MigrationPlane/HCommAgent/7144351ee3a2ead20bdee6451705ec3893a856c1/.github/workflows/gates.yml#L89 services.postgres.image mirror.gcr.io/library/postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MigrationPlane/HCommAgent/7144351ee3a2ead20bdee6451705ec3893a856c1/.github/workflows/gates.yml#L126 step: pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85",
+   "library": null,
+   "app_test": "test target: `pytest -v --cov=app --cov-report=term-missing --cov-fail-under=85` in api",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg2://hca:hca@localhost:5432/hca_test",
+    "HCA_GITLEAKS_BINARY": "/tmp/hca-tools/gitleaks"
+   },
+   "regex": "API\\ Tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MigrationPlane/HCommAgent/7144351ee3a2ead20bdee6451705ec3893a856c1/.github/workflows/gates.yml#L126",
+  "https://raw.githubusercontent.com/MigrationPlane/HCommAgent/7144351ee3a2ead20bdee6451705ec3893a856c1/api/pytest.ini",
+  "config without -n"
+ ]
+}

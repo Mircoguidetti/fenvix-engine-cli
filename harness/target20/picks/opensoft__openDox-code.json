@@ -1,0 +1,62 @@
+{
+ "workflow_file": "validate.yml",
+ "workflow_path": ".github/workflows/validate.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "validate"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/opensoft/openDox-code/548aa6bc5e7edc96c6cf1d019e6a8d4a4202e55d/.github/workflows/validate.yml#L35 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/opensoft/openDox-code/548aa6bc5e7edc96c6cf1d019e6a8d4a4202e55d/.github/workflows/validate.yml#L249 step: python -m pytest -q --junitxml=pytest-report.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q --junitxml=pytest-report.xml",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q --junitxml=pytest-report.xml` in .",
+   "step_env": {
+    "OPENDOX_TEST_DATABASE_URL": "postgresql://opendox:opendox@127.0.0.1:5432/opendox"
+   },
+   "env": {
+    "OPENDOX_TEST_SANDBOX_REQUIRED": "1",
+    "BWRAP": "/usr/bin/bwrap",
+    "OPENDOX_TEST_DATABASE_URL": "postgresql://opendox:opendox@127.0.0.1:5432/opendox",
+    "MIN_SELECTED": "3977",
+    "MIN_PASSED": "3966",
+    "EXPECT_SKIPPED": "11"
+   },
+   "regex": "validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/opensoft/openDox-code/548aa6bc5e7edc96c6cf1d019e6a8d4a4202e55d/.github/workflows/validate.yml#L249",
+  "https://raw.githubusercontent.com/opensoft/openDox-code/548aa6bc5e7edc96c6cf1d019e6a8d4a4202e55d/pyproject.toml",
+  "config without -n"
+ ]
+}

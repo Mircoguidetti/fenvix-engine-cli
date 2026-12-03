@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "metastore\\ on\\ Postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "metastore on Postgres",
+   "postgres": "https://raw.githubusercontent.com/openmv/openmv-ota/26118244010542dd6088a9f75984917a29a303d5/.github/workflows/ci.yml#L99 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/openmv/openmv-ota/26118244010542dd6088a9f75984917a29a303d5/.github/workflows/ci.yml#L115 step: pytest -o addopts=\"\" -q tests/server/test_metastore_postgres.py"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -o addopts=\"\" -q tests/server/test_metastore_postgres.py",
+   "library": null,
+   "app_test": "test target: `pytest -o addopts=\"\" -q tests/server/test_metastore_postgres.py` in .",
+   "step_env": {},
+   "env": {
+    "OPENMV_OTA_PG_DSN": "postgresql://postgres:ota@localhost:5432/postgres"
+   },
+   "regex": "metastore\\ on\\ Postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest addopts -n auto https://raw.githubusercontent.com/openmv/openmv-ota/26118244010542dd6088a9f75984917a29a303d5/pyproject.toml#L82",
+  "https://raw.githubusercontent.com/openmv/openmv-ota/26118244010542dd6088a9f75984917a29a303d5/pyproject.toml#L82",
+  ""
+ ]
+}

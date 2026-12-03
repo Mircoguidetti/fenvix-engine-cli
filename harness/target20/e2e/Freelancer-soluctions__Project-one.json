@@ -1,0 +1,42 @@
+{
+ "repo": "Freelancer-soluctions/Project-one",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-lint",
+   "name": "Prebuild Quality: E2E Lint",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Freelancer-soluctions/Project-one/a2d934a61b66332eb4a067d647bb16fb9f694067/.github/workflows/ci.yml",
+   "regex": "Prebuild\\ Quality:\\ E2E\\ Lint( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-format-check",
+   "name": "Prebuild Quality: E2E Format",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/Freelancer-soluctions/Project-one/a2d934a61b66332eb4a067d647bb16fb9f694067/.github/workflows/ci.yml",
+   "regex": "Prebuild\\ Quality:\\ E2E\\ Format( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e",
+   "name": "Tests: E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/Freelancer-soluctions/Project-one/a2d934a61b66332eb4a067d647bb16fb9f694067/.github/workflows/ci.yml",
+   "regex": "Tests:\\ E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

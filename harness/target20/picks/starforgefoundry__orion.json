@@ -1,0 +1,57 @@
+{
+ "workflow_file": "image.yml",
+ "workflow_path": ".github/workflows/image.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": "test",
+ "test_job_names": [
+  "test / Run\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Run Tests",
+   "postgres": "https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/.github/workflows/test.yml#L16 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/.github/workflows/test.yml#L49 step: pnpm test",
+     "https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/package.json#L16 test: npm run test:unit -- --run",
+     "https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/package.json#L15 test:unit: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://orion:orion@localhost:5432/orion_test"
+   },
+   "regex": "test / Run\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/package.json#L15",
+  "https://raw.githubusercontent.com/starforgefoundry/orion/26e52319ae85c0ba9cd0a80e4aff03b63ffd2641/vite.config.ts",
+  "config without a serial key"
+ ]
+}

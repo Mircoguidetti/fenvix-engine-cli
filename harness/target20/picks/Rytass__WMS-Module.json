@@ -1,0 +1,61 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Rytass/WMS-Module/572c189bd8bca23ebc2710643494b84fe88f3922/.github/workflows/test.yml#L25 services.postgres.image postgres:15",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Rytass/WMS-Module/572c189bd8bca23ebc2710643494b84fe88f3922/.github/workflows/test.yml#L73 step: yarn test:coverage:run",
+     "https://raw.githubusercontent.com/Rytass/WMS-Module/572c189bd8bca23ebc2710643494b84fe88f3922/package.json#L14 test:coverage:run: jest -c jest.config.mjs --coverage --maxWorkers=2"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test:coverage:run",
+   "library": null,
+   "app_test": "test target: `yarn test:coverage:run` in .",
+   "step_env": {},
+   "env": {
+    "WMS_TEST_DB_HOST": "localhost",
+    "WMS_TEST_DB_USER": "postgres",
+    "WMS_TEST_DB_PASS": "postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "--maxWorkers=2 https://raw.githubusercontent.com/Rytass/WMS-Module/572c189bd8bca23ebc2710643494b84fe88f3922/package.json#L14",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "workflow_file": "migration-deployment-gates.yml",
+ "workflow_path": ".github/workflows/migration-deployment-gates.yml",
+ "test_workflow_file": ".github/workflows/migration-deployment-gates.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Rollback\\ Compatibility",
+  "Schema\\ DDL\\ Validation",
+  "Data\\ Integrity\\ Checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migration-rollback-test",
+   "name": "Rollback Compatibility",
+   "postgres": "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L128 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L180 step: uv run pytest tests/integration/test_migration_transaction_rollback.py tests/integration/test_down_to.py    -v    --tb=short    || {"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/integration/test_migration_transaction_rollback.py tests/integration/test_down_to.py    -v    --tb=short    || {",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration/test_migration_transaction_rollback.py tests/integration/test_down_to.py    -v    --tb=short    || {` in .",
+   "step_env": {
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_rollback_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "env": {
+    "PGPASSWORD": "confiture",
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_rollback_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "regex": "Rollback\\ Compatibility",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "schema-validation",
+   "name": "Schema DDL Validation",
+   "postgres": "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L128 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml step: uv run pytest tests/integration/test_build_with_validation.py    -v    --tb=short    || {"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/integration/test_build_with_validation.py    -v    --tb=short    || {",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration/test_build_with_validation.py    -v    --tb=short    || {` in .",
+   "step_env": {
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_schema_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "env": {
+    "PGPASSWORD": "confiture",
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_schema_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "regex": "Schema\\ DDL\\ Validation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "data-integrity",
+   "name": "Data Integrity Checks",
+   "postgres": "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L128 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L322 step: uv run pytest tests/integration/test_savepoint_contract.py tests/integration/test_migration_transaction_rollback.py    -v    --tb=short    || {"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest tests/integration/test_savepoint_contract.py tests/integration/test_migration_transaction_rollback.py    -v    --tb=short    || {",
+   "library": null,
+   "app_test": "test target: `uv run pytest tests/integration/test_savepoint_contract.py tests/integration/test_migration_transaction_rollback.py    -v    --tb=short    || {` in .",
+   "step_env": {
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_integrity_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "env": {
+    "PGPASSWORD": "confiture",
+    "CONFITURE_TEST_DB_URL": "postgresql://confiture:confiture@localhost:5432/confiture_integrity_test",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "POSTGRES_USER": "confiture",
+    "POSTGRES_PASSWORD": "confiture"
+   },
+   "regex": "Data\\ Integrity\\ Checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "migration-performance.yml",
+   ".github/workflows/migration-performance.yml"
+  ],
+  [
+   "publish.yml",
+   ".github/workflows/publish.yml"
+  ],
+  [
+   "quality-gate.yml",
+   ".github/workflows/quality-gate.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/.github/workflows/migration-deployment-gates.yml#L180",
+  "https://raw.githubusercontent.com/fraiseql/confiture/80c91d75da90ef773801900dd18ea139ae7d3068/pyproject.toml",
+  "config without -n"
+ ]
+}

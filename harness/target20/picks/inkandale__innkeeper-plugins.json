@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/inkandale/innkeeper-plugins/abc2796073eb812bd22b60ad8615fbbd8d5ad8fd/.github/workflows/ci.yml#L16 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/inkandale/innkeeper-plugins/abc2796073eb812bd22b60ad8615fbbd8d5ad8fd/.github/workflows/ci.yml#L37 step: make test-ui",
+     "https://raw.githubusercontent.com/inkandale/innkeeper-plugins/abc2796073eb812bd22b60ad8615fbbd8d5ad8fd/Makefile#L21 make test-ui"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-ui",
+   "library": null,
+   "app_test": "test target: `make test-ui` in .",
+   "step_env": {},
+   "env": {
+    "INNKEEPER_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable",
+    "INNKEEPER_PLUGIN_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/inkandale/innkeeper-plugins/abc2796073eb812bd22b60ad8615fbbd8d5ad8fd/Makefile#L21",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test\\ suite"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test suite",
+   "postgres": "https://raw.githubusercontent.com/joinava/cache/c501bfc3cc4872751c3fcd31a1e66909bcb814ae/.github/workflows/ci.yml#L54 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/joinava/cache/c501bfc3cc4872751c3fcd31a1e66909bcb814ae/.github/workflows/ci.yml#L60 step: pnpm run test:ci",
+     "https://raw.githubusercontent.com/joinava/cache/c501bfc3cc4872751c3fcd31a1e66909bcb814ae/package.json#L29 test:ci: NODE_OPTIONS=\"--test-reporter=junit --test-reporter-destination=./test-report.xml --test-reporter=spec --test-reporter-destination=stdout\" pnpm run test",
+     "https://raw.githubusercontent.com/joinava/cache/c501bfc3cc4872751c3fcd31a1e66909bcb814ae/package.json#L27 test: node --test  \"./dist/**/*.test.js\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm run test:ci",
+   "library": null,
+   "app_test": "test target: `pnpm run test:ci` in .",
+   "step_env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5433",
+    "DATABASE_USER": "cache",
+    "DATABASE_PASSWORD": "cache",
+    "DATABASE_NAME": "cache",
+    "REDIS_URL": "redis://localhost:6380"
+   },
+   "env": {
+    "DATABASE_HOST": "localhost",
+    "DATABASE_PORT": "5433",
+    "DATABASE_USER": "cache",
+    "DATABASE_PASSWORD": "cache",
+    "DATABASE_NAME": "cache",
+    "REDIS_URL": "redis://localhost:6380"
+   },
+   "regex": "Test\\ suite",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/joinava/cache/c501bfc3cc4872751c3fcd31a1e66909bcb814ae/package.json#L27",
+  "",
+  ""
+ ]
+}

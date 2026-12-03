@@ -1,0 +1,30 @@
+{
+ "repo": "informach/informach-apps",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "conferir",
+   "name": "conferir",
+   "file": ".github/workflows/morada-chegada.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/.github/workflows/morada-chegada.yml",
+   "regex": "conferir( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "antes-e-depois",
+   "name": "antes-e-depois",
+   "file": ".github/workflows/morada-regressoes.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/informach/informach-apps/9caa9422a524a5ca8506f0c0868c1ce4a8cd3cb7/.github/workflows/morada-regressoes.yml",
+   "regex": "antes\\-e\\-depois( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

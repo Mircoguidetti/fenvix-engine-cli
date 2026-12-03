@@ -1,0 +1,124 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-backend.yml",
+ "caller_job": "backend",
+ "test_job_names": [
+  "backend / backend\\-contracts",
+  "backend / backend\\-postgres\\ \\(.+?\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-contracts",
+   "name": "backend-contracts",
+   "postgres": "https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/.github/workflows/ci-backend.yml#L324 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/.github/workflows/ci-backend.yml#L316 step: python -m pytest --durations=50 --junitxml=reports/contracts-8-1.xml tests/smoke tests/db/test_schema_lifecycle.py -m boot_smoke -o addopts=\"\" -q -rs -p no:cach"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest --durations=50 --junitxml=reports/contracts-8-1.xml tests/smoke tests/db/test_schema_lifecycle.py -m boot_smoke -o addopts=\"\" -q -rs -p no:cacheprovider --timeout=240",
+   "library": null,
+   "app_test": "test target: `python -m pytest --durations=50 --junitxml=reports/contracts-8-1.xml tests/smoke tests/db/test_schema_lifecycle.py -m boot_smoke -o addopts=\"\" -q -rs -p no:cach` in .",
+   "step_env": {
+    "BOOT_SMOKE_REQUIRED": "1",
+    "SMOKE_PG_BIN": "/usr/lib/postgresql/16/bin"
+   },
+   "env": {
+    "TESTING": "1",
+    "ALLOW_REAL_PG": "1",
+    "PYTHONPATH": ".",
+    "BOOT_SMOKE_REQUIRED": "1",
+    "SMOKE_PG_BIN": "/usr/lib/postgresql/16/bin",
+    "TEST_POSTGRES_DSN": "postgresql://shuffle_network_test:network-test-only@127.0.0.1:5432/shuffle_network_test",
+    "CONTAINER_RUNTIME_TEST_PG": "1",
+    "CONTAINER_RUNTIME_TEST_PRESSURE": "1",
+    "AI_SHUFFLE_ENV_FILE": "/dev/null",
+    "MOBILE_POSTGRES_TEST": "1",
+    "MOBILE_PG_HOST": "127.0.0.1",
+    "MOBILE_PG_PORT": "5432",
+    "MOBILE_PG_DATABASE": "shuffle_mobile_test",
+    "MOBILE_PG_USER": "shuffle_mobile_test",
+    "MOBILE_PG_PASSWORD": "mobile-test-only",
+    "NETWORK_POSTGRES_TEST": "1",
+    "NETWORK_PG_PORT": "5432",
+    "AI_SHUFFLE_TRANSCRIPT_PRODUCER": "1",
+    "CONTENTION_ATTEMPTS": "5"
+   },
+   "regex": "backend / backend\\-contracts",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "backend-postgres",
+   "name": "backend-postgres (${{ matrix.part }})",
+   "postgres": "https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/.github/workflows/ci-backend.yml#L324 step: systemctl start postgresql",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/.github/workflows/ci-backend.yml#L665 step: python -m pytest --durations=50 --junitxml=reports/security-13-2.xml \"${slow[@]}\"      -o addopts=\"\" -p no:cacheprovider --timeout=120 -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest --durations=50 --junitxml=reports/security-13-2.xml \"${slow[@]}\"      -o addopts=\"\" -p no:cacheprovider --timeout=120 -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest --durations=50 --junitxml=reports/security-13-2.xml \"${slow[@]}\"      -o addopts=\"\" -p no:cacheprovider --timeout=120 -v` in .",
+   "step_env": {
+    "ALLOW_REAL_PG": "1",
+    "PG_SAFETY_TEST": "1",
+    "TESTING": "1",
+    "TEST_POSTGRES_DSN": "postgresql://shuffle_safety_test:safety-test-only@127.0.0.1:5432/shuffle_safety_test",
+    "AI_SHUFFLE_ENV_FILE": "/dev/null",
+    "PYTHONPATH": ".",
+    "PART": "${{ matrix.part }}"
+   },
+   "env": {
+    "TESTING": "1",
+    "ALLOW_REAL_PG": "1",
+    "PYTHONPATH": ".",
+    "PG_SAFETY_TEST": "1",
+    "TEST_POSTGRES_DSN": "postgresql://shuffle_safety_test:safety-test-only@127.0.0.1:5432/shuffle_safety_test",
+    "AI_SHUFFLE_ENV_FILE": "/dev/null",
+    "PART": "${{ matrix.part }}"
+   },
+   "regex": "backend / backend\\-postgres\\ \\(.+?\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/.github/workflows/ci-backend.yml#L316",
+  "https://raw.githubusercontent.com/HobbyCoders/ai-shuffle/87d1a95ece352e7a6eb2fa19ccba2732792efb53/pytest.ini",
+  "config without -n"
+ ]
+}

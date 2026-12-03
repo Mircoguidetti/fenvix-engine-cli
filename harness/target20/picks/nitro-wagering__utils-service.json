@@ -1,0 +1,62 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/nitro-wagering/utils-service/63ae33b77e91eca3feadc574e40e6c14d6cd87c0/.github/workflows/test.yml#L30 services.postgres.image postgres:17.9-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/nitro-wagering/utils-service/63ae33b77e91eca3feadc574e40e6c14d6cd87c0/.github/workflows/test.yml#L93 step: pytest -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -v",
+   "library": null,
+   "app_test": "test target: `pytest -v` in utils-service",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://test:test@localhost:5432/test",
+    "MIGRATE_PATH": "${{ github.workspace }}/migrate"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://test:test@localhost:5432/test",
+    "MIGRATE_PATH": "${{ github.workspace }}/migrate"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/nitro-wagering/utils-service/63ae33b77e91eca3feadc574e40e6c14d6cd87c0/.github/workflows/test.yml#L93",
+  "",
+  ""
+ ]
+}

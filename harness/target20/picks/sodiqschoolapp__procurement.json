@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests\\ \\(.+?/3\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "tests (${{ matrix.part }}/3)",
+   "postgres": "https://raw.githubusercontent.com/sodiqschoolapp/procurement/44c186f72500cdb83149c85a89ece2bb72fa1312/.github/workflows/ci.yml#L56 compose step: docker compose up (postgres image in docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sodiqschoolapp/procurement/44c186f72500cdb83149c85a89ece2bb72fa1312/.github/workflows/ci.yml#L180 step: npx vitest run --shard=${{ matrix.part }}/3"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --shard=${{ matrix.part }}/3",
+   "library": null,
+   "app_test": "test target: `npx vitest run --shard=${{ matrix.part }}/3` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "tests\\ \\(.+?/3\\)",
+   "matrix": {
+    "shard_axes": [
+     "part"
+    ],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (part) https://raw.githubusercontent.com/sodiqschoolapp/procurement/44c186f72500cdb83149c85a89ece2bb72fa1312/.github/workflows/ci.yml#L180",
+  "",
+  ""
+ ]
+}

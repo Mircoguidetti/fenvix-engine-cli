@@ -1,0 +1,18 @@
+{
+ "repo": "Magma-Devs/smart-router-dashboard",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e",
+   "name": "Browser tests (${{ matrix.suite }} flows)",
+   "file": ".github/workflows/e2e.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/Magma-Devs/smart-router-dashboard/f1ba46082ec306a4b857473ff1f40fb02b7afb59/.github/workflows/e2e.yml",
+   "regex": "Browser\\ tests\\ \\(.*?\\ flows\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ]
+}

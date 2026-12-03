@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ Tests\\ \\(Postgres\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "feat/wave-a"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-tests",
+   "name": "Integration Tests (Postgres)",
+   "postgres": "https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/.github/workflows/ci.yml#L165 step: docker run -d --name postgres",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/.github/workflows/ci.yml#L235 step: npx vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run --config vitest.integration.config.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run --config vitest.integration.config.ts` in .",
+   "step_env": {
+    "INTEGRATION_TEST_PG": "true",
+    "PG_TEST_HOST": "localhost",
+    "PG_TEST_PORT": "5433",
+    "PG_TEST_USER": "tamma_test",
+    "PG_TEST_PASSWORD": "tamma_test",
+    "PG_TEST_DB": "tamma_test",
+    "PGVECTOR_TEST_CONNECTION_STRING": "postgresql://tamma_test:tamma_test@localhost:5433/tamma_test",
+    "CHROMADB_TEST_URL": "http://localhost:8000"
+   },
+   "env": {
+    "INTEGRATION_TEST_PG": "true",
+    "PG_TEST_HOST": "localhost",
+    "PG_TEST_PORT": "5433",
+    "PG_TEST_USER": "tamma_test",
+    "PG_TEST_PASSWORD": "tamma_test",
+    "PG_TEST_DB": "tamma_test",
+    "PGVECTOR_TEST_CONNECTION_STRING": "postgresql://tamma_test:tamma_test@localhost:5433/tamma_test",
+    "CHROMADB_TEST_URL": "http://localhost:8000"
+   },
+   "regex": "Integration\\ Tests\\ \\(Postgres\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/.github/workflows/ci.yml#L235",
+  "https://raw.githubusercontent.com/Tam-ma/tamma/98f49c762dc363f56b204a7af06128138c36603e/vitest.integration.config.ts",
+  "config without a serial key"
+ ]
+}

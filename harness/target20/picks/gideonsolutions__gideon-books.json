@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/gideonsolutions/gideon-books/aa7e66dad66af3ad348932e993750cfd21cc66fc/.github/workflows/ci.yml#L17 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/gideonsolutions/gideon-books/aa7e66dad66af3ad348932e993750cfd21cc66fc/.github/workflows/ci.yml#L57 step: npx vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run",
+   "library": null,
+   "app_test": "test target: `npx vitest run` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://books:books@localhost:5432/postgres",
+    "DATABASE_URL": "postgres://books:books@localhost:5432/books",
+    "TEST_SCHEMA_SOURCE": "migrations",
+    "BOOKS_ENCRYPTION_KEY": "ci-only-key-0123456789abcdef0123456789abcdef",
+    "APP_URL": "http://localhost:3200",
+    "PG_BIN": "/usr/lib/postgresql/16/bin"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/gideonsolutions/gideon-books/aa7e66dad66af3ad348932e993750cfd21cc66fc/vitest.config.mts#L13",
+  "https://raw.githubusercontent.com/gideonsolutions/gideon-books/aa7e66dad66af3ad348932e993750cfd21cc66fc/vitest.config.mts#L13",
+  "config not literal"
+ ]
+}

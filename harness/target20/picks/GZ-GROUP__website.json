@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GZ-GROUP/website/c73ba8878715112638883392e37a91f28b83c478/.github/workflows/ci.yml#L41 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GZ-GROUP/website/c73ba8878715112638883392e37a91f28b83c478/.github/workflows/ci.yml#L66 step: npm test",
+     "https://raw.githubusercontent.com/GZ-GROUP/website/c73ba8878715112638883392e37a91f28b83c478/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://gz_user:gz_password@localhost:5432/gz_group_test"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/GZ-GROUP/website/c73ba8878715112638883392e37a91f28b83c478/package.json#L16",
+  "https://raw.githubusercontent.com/GZ-GROUP/website/c73ba8878715112638883392e37a91f28b83c478/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

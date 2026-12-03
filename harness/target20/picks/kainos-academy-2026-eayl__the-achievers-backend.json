@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build,\\ lint\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": "Build, lint and test",
+   "postgres": "https://raw.githubusercontent.com/kainos-academy-2026-eayl/the-achievers-backend/07589e19f056f383716dad4fa84d205e4ff553c2/.github/workflows/ci.yml#L32 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kainos-academy-2026-eayl/the-achievers-backend/07589e19f056f383716dad4fa84d205e4ff553c2/.github/workflows/ci.yml#L75 step: npm test",
+     "https://raw.githubusercontent.com/kainos-academy-2026-eayl/the-achievers-backend/07589e19f056f383716dad4fa84d205e4ff553c2/package.json#L16 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://test:test@localhost:5432/app_test",
+    "JWT_SECRET": "ci-only-jwt-secret-not-used-anywhere-else-123456"
+   },
+   "regex": "Build,\\ lint\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/kainos-academy-2026-eayl/the-achievers-backend/07589e19f056f383716dad4fa84d205e4ff553c2/package.json#L16",
+  "",
+  ""
+ ]
+}

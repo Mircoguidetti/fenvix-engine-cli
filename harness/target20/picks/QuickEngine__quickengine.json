@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Validate"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "validate",
+   "name": "Validate",
+   "postgres": "https://raw.githubusercontent.com/QuickEngine/quickengine/a886a44427a92df374d6a61410e3184a290f2aed/.github/workflows/ci.yml#L22 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/QuickEngine/quickengine/a886a44427a92df374d6a61410e3184a290f2aed/.github/workflows/ci.yml#L94 step: pnpm test:release",
+     "https://raw.githubusercontent.com/QuickEngine/quickengine/a886a44427a92df374d6a61410e3184a290f2aed/package.json#L50 test:release: node --test .github/release/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:release",
+   "library": null,
+   "app_test": "test target: `pnpm test:release` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://quickengine:quickengine_dev_password@localhost:5435/quickengine",
+    "REDIS_URL": "redis://localhost:6381",
+    "BETTER_AUTH_SECRET": "00000000000000000000000000000000",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_QUICKENGINE_AUTH_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_ADMIN_URL": "http://localhost:3001",
+    "NEXT_PUBLIC_QUICKENGINE_WEB_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_QUICKENGINE_ADMIN_URL": "http://localhost:3001"
+   },
+   "regex": "Validate",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/QuickEngine/quickengine/a886a44427a92df374d6a61410e3184a290f2aed/package.json#L50",
+  "",
+  ""
+ ]
+}

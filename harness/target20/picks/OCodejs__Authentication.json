@@ -1,0 +1,67 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ migration,\\ typecheck,\\ tests\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "PostgreSQL migration, typecheck, tests and build",
+   "postgres": "https://raw.githubusercontent.com/OCodejs/Authentication/23e34f1a4efbcd0f984e9ee0d5c70208fb4ac341/.github/workflows/ci.yml#L13 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OCodejs/Authentication/23e34f1a4efbcd0f984e9ee0d5c70208fb4ac341/.github/workflows/ci.yml#L49 step: npm test",
+     "https://raw.githubusercontent.com/OCodejs/Authentication/23e34f1a4efbcd0f984e9ee0d5c70208fb4ac341/package.json#L16 test: tsx --test tests/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auth_test",
+    "SESSION_SECRET": "test-session-secret-which-is-at-least-32-chars",
+    "CSRF_SECRET": "test-csrf-secret-which-is-at-least-32-chars"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/auth_test",
+    "SESSION_SECRET": "test-session-secret-which-is-at-least-32-chars",
+    "CSRF_SECRET": "test-csrf-secret-which-is-at-least-32-chars"
+   },
+   "regex": "PostgreSQL\\ migration,\\ typecheck,\\ tests\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/OCodejs/Authentication/23e34f1a4efbcd0f984e9ee0d5c70208fb4ac341/package.json#L16",
+  "",
+  ""
+ ]
+}

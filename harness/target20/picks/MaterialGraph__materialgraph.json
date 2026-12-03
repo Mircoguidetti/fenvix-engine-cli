@@ -1,0 +1,59 @@
+{
+ "workflow_file": "backend-tests.yml",
+ "workflow_path": ".github/workflows/backend-tests.yml",
+ "test_workflow_file": ".github/workflows/backend-tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ pytest\\ \\(ephemeral\\ PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": "Backend pytest (ephemeral PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/MaterialGraph/materialgraph/c406e04854bd0b0923ba6ce2f0cb1a2fd873ea67/.github/workflows/backend-tests.yml#L26 services.postgres.image postgres:17.11@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MaterialGraph/materialgraph/c406e04854bd0b0923ba6ce2f0cb1a2fd873ea67/.github/workflows/backend-tests.yml#L71 step: python -m pytest -q -p no:cacheprovider"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest -q -p no:cacheprovider",
+   "library": null,
+   "app_test": "test target: `python -m pytest -q -p no:cacheprovider` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://materialgraph_ci@postgres:5432/materialgraph_test_ci",
+    "MATERIALGRAPH_ENV_FILE": ""
+   },
+   "regex": "Backend\\ pytest\\ \\(ephemeral\\ PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/MaterialGraph/materialgraph/c406e04854bd0b0923ba6ce2f0cb1a2fd873ea67/.github/workflows/backend-tests.yml#L71",
+  "https://raw.githubusercontent.com/MaterialGraph/materialgraph/c406e04854bd0b0923ba6ce2f0cb1a2fd873ea67/pyproject.toml",
+  "config without -n"
+ ]
+}

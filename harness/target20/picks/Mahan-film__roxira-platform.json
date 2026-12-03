@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(tsc\\ \\+\\ jest\\ \\+\\ Postgres\\ specs\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (tsc + jest + Postgres specs)",
+   "postgres": "https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/.github/workflows/ci.yml#L699 services.postgres.image ${{ needs.pick-runner.outputs.image_registry || vars.CI_IMAGE_REGISTRY || 'mirror.gcr.io/library' }}/postgres:17",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/.github/workflows/ci.yml#L759 step: npx jest --testPathIgnorePatterns '/node_modules/' '/frontend/' '/dist/' '\\.pg\\.spec\\.ts$'"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx jest --testPathIgnorePatterns '/node_modules/' '/frontend/' '/dist/' '\\.pg\\.spec\\.ts$'",
+   "library": null,
+   "app_test": "test target: `npx jest --testPathIgnorePatterns '/node_modules/' '/frontend/' '/dist/' '\\.pg\\.spec\\.ts$'` in output_apps/enterprise_hub",
+   "step_env": {},
+   "env": {
+    "DATABASE_HOST": "127.0.0.1",
+    "DATABASE_USER": "postgres",
+    "DATABASE_NAME": "rxfresh",
+    "PG_CTR": "${{ job.services.postgres.id }}",
+    "PGHOST": "127.0.0.1",
+    "PGUSER": "postgres",
+    "PGDATABASE": "rxfresh",
+    "ROXIRA_TEST_PG_HOST": "127.0.0.1",
+    "ROXIRA_TEST_PG_USER": "postgres"
+   },
+   "regex": "Backend\\ \\(tsc\\ \\+\\ jest\\ \\+\\ Postgres\\ specs\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/.github/workflows/ci.yml#L759",
+  "https://raw.githubusercontent.com/Mahan-film/roxira-platform/7111a47adb82ee52c38c68b7913f2a44700f62ae/output_apps/enterprise_hub/package.json",
+  "config without a serial key"
+ ]
+}

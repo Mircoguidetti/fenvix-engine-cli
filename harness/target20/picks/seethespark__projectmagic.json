@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Unit\\ tests,\\ type\\ check,\\ lint\\ and\\ build"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Unit tests, type check, lint and build",
+   "postgres": "https://raw.githubusercontent.com/seethespark/projectmagic/4e1f12249a1b163704006c8616198b529540f6b6/.github/workflows/ci.yml#L42 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/seethespark/projectmagic/4e1f12249a1b163704006c8616198b529540f6b6/.github/workflows/ci.yml#L73 step: npx vitest --run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest --run",
+   "library": null,
+   "app_test": "test target: `npx vitest --run` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:pm@localhost:54329/postgres"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:pm@localhost:54329/postgres"
+   },
+   "regex": "Unit\\ tests,\\ type\\ check,\\ lint\\ and\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/seethespark/projectmagic/4e1f12249a1b163704006c8616198b529540f6b6/.github/workflows/ci.yml#L73",
+  "https://raw.githubusercontent.com/seethespark/projectmagic/4e1f12249a1b163704006c8616198b529540f6b6/vite.config.ts",
+  "config without a serial key"
+ ]
+}

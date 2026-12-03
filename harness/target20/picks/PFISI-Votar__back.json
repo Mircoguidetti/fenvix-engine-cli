@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "quality"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/PFISI-Votar/back/cac2cf38509964248dfd31771e5c74bd6f213663/.github/workflows/ci.yml#L38 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PFISI-Votar/back/cac2cf38509964248dfd31771e5c74bd6f213663/.github/workflows/ci.yml#L89 step: npm test",
+     "https://raw.githubusercontent.com/PFISI-Votar/back/cac2cf38509964248dfd31771e5c74bd6f213663/package.json#L20 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "votar",
+    "DB_PASSWORD": "votar",
+    "DB_NAME": "votar_test",
+    "DB_APP_USERNAME": "votar_app",
+    "DB_APP_PASSWORD": "votar_app_ci",
+    "JWT_SECRET": "test-secret-for-ci-min-16-chars",
+    "DEVELOPMENT": "true",
+    "DB_SSL_MODE": "disable",
+    "DB_ENCRYPTION_KEY": "test-field-encryption-key-for-ci-min-16-chars"
+   },
+   "regex": "quality",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/PFISI-Votar/back/cac2cf38509964248dfd31771e5c74bd6f213663/package.json#L20",
+  "https://raw.githubusercontent.com/PFISI-Votar/back/cac2cf38509964248dfd31771e5c74bd6f213663/package.json",
+  "config without a serial key"
+ ]
+}

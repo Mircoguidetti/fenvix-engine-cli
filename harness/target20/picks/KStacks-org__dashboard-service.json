@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ typecheck\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "quality",
+   "name": "Lint, typecheck and test",
+   "postgres": "https://raw.githubusercontent.com/KStacks-org/dashboard-service/59d4d1ba0e466c605a242a30079feec81f34dcf9/.github/workflows/ci.yml#L18 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KStacks-org/dashboard-service/59d4d1ba0e466c605a242a30079feec81f34dcf9/.github/workflows/ci.yml#L72 step: pnpm test",
+     "https://raw.githubusercontent.com/KStacks-org/dashboard-service/59d4d1ba0e466c605a242a30079feec81f34dcf9/package.json#L13 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/kstack_dashboard_test?schema=public",
+    "APP_URL": "http://localhost:4100",
+    "FRONTEND_URL": "http://localhost:5173"
+   },
+   "regex": "Lint,\\ typecheck\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/KStacks-org/dashboard-service/59d4d1ba0e466c605a242a30079feec81f34dcf9/vitest.config.ts#L13",
+  "https://raw.githubusercontent.com/KStacks-org/dashboard-service/59d4d1ba0e466c605a242a30079feec81f34dcf9/vitest.config.ts#L13",
+  ""
+ ]
+}

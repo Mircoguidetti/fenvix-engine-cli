@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test\\-postgres \\(3\\.9, 4\\.2, 5\\.0, 12\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test-postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KlimaatHelpdeskInternal/wagtail-helpdesk/e31bcce585818c4b830dde5c78a69a880586db70/.github/workflows/test.yml#L47 services.postgres.image postgres:${{ matrix.postgres }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KlimaatHelpdeskInternal/wagtail-helpdesk/e31bcce585818c4b830dde5c78a69a880586db70/.github/workflows/test.yml#L28 step: python -m pip install tox",
+     "https://raw.githubusercontent.com/KlimaatHelpdeskInternal/wagtail-helpdesk/e31bcce585818c4b830dde5c78a69a880586db70/tox.ini#L11 tox.ini calls pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pip install tox",
+   "library": null,
+   "app_test": "test target: `python -m pip install tox` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/wagtail_helpdesk",
+    "TOXENV": "python${{ matrix.python }}-django${{ matrix.django }}-wagtail${{ matrix.wagtail }}-postgres"
+   },
+   "regex": "test\\-postgres \\(3\\.9, 4\\.2, 5\\.0, 12\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python": "3.9",
+     "django": "4.2",
+     "wagtail": "5.0",
+     "postgres": "12"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/KlimaatHelpdeskInternal/wagtail-helpdesk/e31bcce585818c4b830dde5c78a69a880586db70/tox.ini#L11",
+  "https://raw.githubusercontent.com/KlimaatHelpdeskInternal/wagtail-helpdesk/e31bcce585818c4b830dde5c78a69a880586db70/pyproject.toml",
+  "config without -n"
+ ]
+}

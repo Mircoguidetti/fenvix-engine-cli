@@ -1,0 +1,64 @@
+{
+ "workflow_file": "desktop-browser-login.yml",
+ "workflow_path": ".github/workflows/desktop-browser-login.yml",
+ "test_workflow_file": ".github/workflows/desktop-browser-login.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "authorization\\-matrix"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "authorization-matrix",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Raymi-Labs/meta-api/9e6f68a6b1c23f41db142a49941984da27691034/.github/workflows/desktop-browser-login.yml#L26 services.postgres.image postgres:9.6",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Raymi-Labs/meta-api/9e6f68a6b1c23f41db142a49941984da27691034/.github/workflows/desktop-browser-login.yml#L50 step: node --test web/scripts/canonical-login.test.mjs web/scripts/oauth-navigation.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test web/scripts/canonical-login.test.mjs web/scripts/oauth-navigation.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test web/scripts/canonical-login.test.mjs web/scripts/oauth-navigation.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "TEST_MYSQL_DSN": "root:fixture-only@tcp(127.0.0.1:3306)/desktop_login_test?charset=utf8mb4&parseTime=true",
+    "TEST_POSTGRES_DSN": "host=127.0.0.1 port=5432 user=postgres password=fixture-only dbname=desktop_login_test sslmode=disable"
+   },
+   "regex": "authorization\\-matrix",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "enterprise-safety.yml",
+   ".github/workflows/enterprise-safety.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Raymi-Labs/meta-api/9e6f68a6b1c23f41db142a49941984da27691034/.github/workflows/desktop-browser-login.yml#L50",
+  "",
+  ""
+ ]
+}

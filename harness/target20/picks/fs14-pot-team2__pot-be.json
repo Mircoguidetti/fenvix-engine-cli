@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "integration\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration-test",
+   "name": "integration-test",
+   "postgres": "https://raw.githubusercontent.com/fs14-pot-team2/pot-be/e2eec65c3ff43c844009c5b254e64c1ecc01004a/.github/workflows/ci.yml#L62 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fs14-pot-team2/pot-be/e2eec65c3ff43c844009c5b254e64c1ecc01004a/.github/workflows/ci.yml#L81 step: npm run test:integration",
+     "https://raw.githubusercontent.com/fs14-pot-team2/pot-be/e2eec65c3ff43c844009c5b254e64c1ecc01004a/package.json#L22 test:integration: tsx --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"src/generated/**\" tests/*.integration.tes"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DATABASE_URL": "postgresql://postgres:ci_test_password@postgres:5432/pot_test?schema=public"
+   },
+   "regex": "integration\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "node:test --test-concurrency=1 https://raw.githubusercontent.com/fs14-pot-team2/pot-be/e2eec65c3ff43c844009c5b254e64c1ecc01004a/package.json#L22",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Naucto/Backend/89ff29dfa13e21256f3456ca3bdf886052d95421/.github/workflows/ci.yml#L12 services.postgres.image postgres:18",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Naucto/Backend/89ff29dfa13e21256f3456ca3bdf886052d95421/.github/workflows/ci.yml#L39 step: npm test -- --runInBand",
+     "https://raw.githubusercontent.com/Naucto/Backend/89ff29dfa13e21256f3456ca3bdf886052d95421/package.json#L27 test: jest --passWithNoTests"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -- --runInBand",
+   "library": null,
+   "app_test": "test target: `npm test -- --runInBand` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:postgres@localhost:5432/testdb",
+    "NODE_ENV": "test"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "--runInBand / no file parallelism https://raw.githubusercontent.com/Naucto/Backend/89ff29dfa13e21256f3456ca3bdf886052d95421/package.json#L27",
+  "",
+  ""
+ ]
+}

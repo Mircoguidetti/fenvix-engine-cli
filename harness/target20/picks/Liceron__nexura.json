@@ -1,0 +1,89 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres\\-backend",
+  "vector\\-stores"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Liceron/nexura/ba21573245cb1edb5ae6dd80bdd10d7f457bf044/.github/workflows/ci.yml#L19 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Liceron/nexura/ba21573245cb1edb5ae6dd80bdd10d7f457bf044/.github/workflows/ci.yml step: uv run --frozen pytest -rs -n auto --dist loadfile tests/postgres tests/service/test_workspace_repository_contract.py tests/service/test_blob_call_sites.py test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest -rs -n auto --dist loadfile tests/postgres tests/service/test_workspace_repository_contract.py tests/service/test_blob_call_sites.py tests/service/test_blob_retention.py tests/service/test_studio_store_contract.py tests/service/test_studio_two_instances.py tests/service/test_studio_postgres_wiring.py tests/service/test_chat_stores_contract.py tests/service/test_chat_stores_postgres_wiring.py tests/service/test_secrets_usage_contract.py tests/service/test_wp5_postgres_wiring.py tests/service/test_knowledge_index_contract.py tests/service/test_knowledge_postgres_wiring.py tests/service/test_wp8_stores_contract.py tests/service/test_wp8_postgres_wiring.py tests/service/test_wp9_cloud_run.py",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest -rs -n auto --dist loadfile tests/postgres tests/service/test_workspace_repository_contract.py tests/service/test_blob_call_sites.py test` in .",
+   "step_env": {},
+   "env": {
+    "NEXURA_TEST_POSTGRES_URI": "postgresql://postgres:nexura-ci-only@127.0.0.1:5432/postgres",
+    "NEXURA_REQUIRE_POSTGRES_TESTS": "1"
+   },
+   "regex": "postgres\\-backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  },
+  {
+   "job_id": "vector-stores",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Liceron/nexura/ba21573245cb1edb5ae6dd80bdd10d7f457bf044/.github/workflows/ci.yml#L19 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Liceron/nexura/ba21573245cb1edb5ae6dd80bdd10d7f457bf044/.github/workflows/ci.yml#L202 step: uv run --frozen pytest tests/backend/b22 tests/postgres"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run --frozen pytest tests/backend/b22 tests/postgres",
+   "library": null,
+   "app_test": "test target: `uv run --frozen pytest tests/backend/b22 tests/postgres` in .",
+   "step_env": {},
+   "env": {
+    "NEXURA_TEST_POSTGRES_URI": "postgresql://postgres:nexura-ci-only@127.0.0.1:5432/postgres",
+    "NEXURA_TEST_QDRANT_URL": "http://127.0.0.1:6333"
+   },
+   "regex": "vector\\-stores",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "pytest -n auto https://raw.githubusercontent.com/Liceron/nexura/ba21573245cb1edb5ae6dd80bdd10d7f457bf044/.github/workflows/ci.yml",
+  "",
+  ""
+ ]
+}

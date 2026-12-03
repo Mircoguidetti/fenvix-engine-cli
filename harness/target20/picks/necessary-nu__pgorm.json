@@ -1,0 +1,63 @@
+{
+ "workflow_file": "napi.yml",
+ "workflow_path": ".github/workflows/napi.yml",
+ "test_workflow_file": ".github/workflows/napi.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "macos\\-arm64\\ /\\ Node\\.js\\ 26\\ and\\ Deno\\ 2"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "runtimes",
+   "name": "${{ matrix.name }} / Node.js 26 and Deno 2",
+   "postgres": "https://raw.githubusercontent.com/necessary-nu/pgorm/b27f1ae0655b8f5c1abf4eaeb27c091502a1ef4b/.github/workflows/napi.yml#L123 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/necessary-nu/pgorm/b27f1ae0655b8f5c1abf4eaeb27c091502a1ef4b/.github/workflows/napi.yml#L144 step: node --test \"tests/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test \"tests/*.test.ts\"",
+   "library": null,
+   "app_test": "test target: `node --test \"tests/*.test.ts\"` in pgorm-napi",
+   "step_env": {},
+   "env": {
+    "CARGO_TERM_COLOR": "never",
+    "CARGO_BUILD_JOBS": "2",
+    "NO_COLOR": "1"
+   },
+   "regex": "macos\\-arm64\\ /\\ Node\\.js\\ 26\\ and\\ Deno\\ 2",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "name": "macos-arm64",
+     "os": "macos-15"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/necessary-nu/pgorm/b27f1ae0655b8f5c1abf4eaeb27c091502a1ef4b/.github/workflows/napi.yml#L144",
+  "",
+  ""
+ ]
+}

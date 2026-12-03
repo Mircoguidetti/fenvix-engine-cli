@@ -1,0 +1,57 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/rec-farm/handstamp/ffa6776122f0005453f9bb7335ed5635e5212dd0/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/rec-farm/handstamp/ffa6776122f0005453f9bb7335ed5635e5212dd0/.github/workflows/ci.yml#L48 step: pnpm test",
+     "https://raw.githubusercontent.com/rec-farm/handstamp/ffa6776122f0005453f9bb7335ed5635e5212dd0/package.json#L23 test: cargo test --locked --manifest-path backend/Cargo.toml && vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/rec-farm/handstamp/ffa6776122f0005453f9bb7335ed5635e5212dd0/package.json#L23",
+  "https://raw.githubusercontent.com/rec-farm/handstamp/ffa6776122f0005453f9bb7335ed5635e5212dd0/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "backend.yml",
+ "workflow_path": ".github/workflows/backend.yml",
+ "test_workflow_file": ".github/workflows/backend.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "lint\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SolidarityNode/snode/1e169bc4b5263ffde4e9a218f5bcfb2b55f1e326/.github/workflows/backend.yml#L23 services.db.image docker.io/postgis/postgis:18-3.6",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SolidarityNode/snode/1e169bc4b5263ffde4e9a218f5bcfb2b55f1e326/.github/workflows/backend.yml#L42 step: make test-backend",
+     "https://raw.githubusercontent.com/SolidarityNode/snode/1e169bc4b5263ffde4e9a218f5bcfb2b55f1e326/Makefile#L146 make test-backend"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make test-backend",
+   "library": null,
+   "app_test": "test target: `make test-backend` in .",
+   "step_env": {},
+   "env": {
+    "SOLIDARITYNODE_TEST_DATABASE_URL": "postgresql+psycopg://solidaritynode:ci-only@localhost:5432/solidaritynode"
+   },
+   "regex": "lint\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SolidarityNode/snode/1e169bc4b5263ffde4e9a218f5bcfb2b55f1e326/Makefile#L146",
+  "",
+  ""
+ ]
+}

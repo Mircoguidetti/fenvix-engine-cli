@@ -1,0 +1,54 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ and\\ tenant\\ isolation"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration and tenant isolation",
+   "postgres": "https://raw.githubusercontent.com/olbos-technologies/OlbosLMS/833e06b8be339405bcf8a5915e7fc43d04331683/.github/workflows/ci.yml#L50 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/olbos-technologies/OlbosLMS/833e06b8be339405bcf8a5915e7fc43d04331683/.github/workflows/ci.yml#L97 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/olbos-technologies/OlbosLMS/833e06b8be339405bcf8a5915e7fc43d04331683/package.json#L31 test:integration: vitest run --project integration"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "Integration\\ and\\ tenant\\ isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/olbos-technologies/OlbosLMS/833e06b8be339405bcf8a5915e7fc43d04331683/vitest.workspace.ts#L52",
+  "https://raw.githubusercontent.com/olbos-technologies/OlbosLMS/833e06b8be339405bcf8a5915e7fc43d04331683/vitest.workspace.ts#L52",
+  ""
+ ]
+}

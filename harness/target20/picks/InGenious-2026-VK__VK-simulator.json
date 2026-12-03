@@ -1,0 +1,60 @@
+{
+ "workflow_file": "deploy.yml",
+ "workflow_path": ".github/workflows/deploy.yml",
+ "test_workflow_file": ".github/workflows/deploy.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/InGenious-2026-VK/VK-simulator/3c115f5a2655bc18e8598f46ae68cafc64c99ae6/.github/workflows/deploy.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/InGenious-2026-VK/VK-simulator/3c115f5a2655bc18e8598f46ae68cafc64c99ae6/.github/workflows/deploy.yml#L50 step: pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -q",
+   "library": null,
+   "app_test": "test target: `pytest -q` in backend",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://foodchainiq:foodchainiq@localhost:5432/foodchainiq_test"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://foodchainiq:foodchainiq@localhost:5432/foodchainiq_test"
+   },
+   "regex": "backend\\-tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/InGenious-2026-VK/VK-simulator/3c115f5a2655bc18e8598f46ae68cafc64c99ae6/.github/workflows/deploy.yml#L50",
+  "https://raw.githubusercontent.com/InGenious-2026-VK/VK-simulator/3c115f5a2655bc18e8598f46ae68cafc64c99ae6/backend/pytest.ini",
+  "config without -n"
+ ]
+}

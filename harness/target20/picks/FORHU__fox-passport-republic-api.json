@@ -1,0 +1,76 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Build\\ \\&\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "staging"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint, Build & Test",
+   "postgres": "https://raw.githubusercontent.com/FORHU/fox-passport-republic-api/e88dac6b78ba5895f4a492c533d960e2ce254f0c/.github/workflows/ci.yml#L20 services.postgres.image postgres:16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/FORHU/fox-passport-republic-api/e88dac6b78ba5895f4a492c533d960e2ce254f0c/.github/workflows/ci.yml#L83 step: pnpm test",
+     "https://raw.githubusercontent.com/FORHU/fox-passport-republic-api/e88dac6b78ba5895f4a492c533d960e2ce254f0c/package.json#L24 test: vitest run"
+    ]
+   },
+   "key_env": [
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "development",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db_test",
+    "BETTER_AUTH_SECRET": "${{ secrets.BETTER_AUTH_SECRET || 'ci-better-auth-secret-minimum-32-chars-long' }}",
+    "BETTER_AUTH_URL": "http://localhost:5000/api/auth",
+    "SUPABASE_URL": "${{ secrets.SUPABASE_URL || 'https://placeholder.supabase.co' }}",
+    "SUPABASE_ANON_KEY": "${{ secrets.SUPABASE_ANON_KEY || 'ci-supabase-anon-key' }}",
+    "AWS_ACCESS_KEY_ID": "${{ secrets.AWS_ACCESS_KEY_ID || 'ci-aws-key-id' }}",
+    "AWS_SECRET_ACCESS_KEY": "${{ secrets.AWS_SECRET_ACCESS_KEY || 'ci-aws-secret-key' }}",
+    "AWS_REGION": "${{ secrets.AWS_REGION || 'us-east-1' }}",
+    "AWS_BUCKET_NAME": "${{ secrets.AWS_BUCKET_NAME || 'ci-bucket' }}",
+    "STRIPE_SECRET_KEY": "${{ secrets.STRIPE_SECRET_KEY || 'sk_test_ci_dummy_key' }}",
+    "OPENAI_API_KEY": "${{ secrets.OPENAI_API_KEY || 'ci-openai-key' }}",
+    "REDIS_URL": "${{ secrets.REDIS_URL || 'redis://localhost:6379' }}"
+   },
+   "regex": "Lint,\\ Build\\ \\&\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/FORHU/fox-passport-republic-api/e88dac6b78ba5895f4a492c533d960e2ce254f0c/vitest.config.ts#L19",
+  "https://raw.githubusercontent.com/FORHU/fox-passport-republic-api/e88dac6b78ba5895f4a492c533d960e2ce254f0c/vitest.config.ts#L19",
+  ""
+ ]
+}

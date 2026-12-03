@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "PostgreSQL\\ integration\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres-integration",
+   "name": "PostgreSQL integration tests",
+   "postgres": "https://raw.githubusercontent.com/Team6-Task-Manager-SE/Task_Manager_Mini_Project/d4dfb423ae54f6af5a8d4ea8950b5c82e16f085d/.github/workflows/ci.yml#L52 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Team6-Task-Manager-SE/Task_Manager_Mini_Project/d4dfb423ae54f6af5a8d4ea8950b5c82e16f085d/.github/workflows/ci.yml#L39 step: npm test",
+     "https://raw.githubusercontent.com/Team6-Task-Manager-SE/Task_Manager_Mini_Project/d4dfb423ae54f6af5a8d4ea8950b5c82e16f085d/backend/package.json#L7 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in backend",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_NAME": "task_manager_db",
+    "DB_USER": "task_manager",
+    "DB_PASSWORD": "task_manager_test",
+    "DB_SSL": "false",
+    "JWT_SECRET": "test-only-secret-for-ci"
+   },
+   "regex": "PostgreSQL\\ integration\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Team6-Task-Manager-SE/Task_Manager_Mini_Project/d4dfb423ae54f6af5a8d4ea8950b5c82e16f085d/backend/package.json#L7",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/GetThePointGit/rgs-django-spatial/726fba2e1d644dd3573d487dcfe579ac4e062a55/.github/workflows/ci.yml#L22 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/GetThePointGit/rgs-django-spatial/726fba2e1d644dd3573d487dcfe579ac4e062a55/.github/workflows/ci.yml#L45 step: pixi run -e prod python -m pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pixi run -e prod python -m pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `pixi run -e prod python -m pytest tests/ -v` in .",
+   "step_env": {},
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "postgres"
+   },
+   "regex": "tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/GetThePointGit/rgs-django-spatial/726fba2e1d644dd3573d487dcfe579ac4e062a55/.github/workflows/ci.yml#L45",
+  "https://raw.githubusercontent.com/GetThePointGit/rgs-django-spatial/726fba2e1d644dd3573d487dcfe579ac4e062a55/pyproject.toml",
+  "config without -n"
+ ]
+}

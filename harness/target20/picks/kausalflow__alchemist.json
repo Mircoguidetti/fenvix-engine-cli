@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/kausalflow/alchemist/0383a2f16dbc2cabea5a34f9d94602a54ad87cdf/.github/workflows/ci.yml#L13 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/kausalflow/alchemist/0383a2f16dbc2cabea5a34f9d94602a54ad87cdf/.github/workflows/ci.yml#L23 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in .",
+   "step_env": {},
+   "env": {
+    "ALC_TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/kausalflow/alchemist/0383a2f16dbc2cabea5a34f9d94602a54ad87cdf/.github/workflows/ci.yml#L23",
+  "https://raw.githubusercontent.com/kausalflow/alchemist/0383a2f16dbc2cabea5a34f9d94602a54ad87cdf/pyproject.toml",
+  "config without -n"
+ ]
+}

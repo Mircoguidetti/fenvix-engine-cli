@@ -1,0 +1,18 @@
+{
+ "repo": "kakaotechcampus-4/ktc4-pusan-2",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "frontend-e2e",
+   "name": "frontend-e2e",
+   "file": ".github/workflows/frontend-ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "frontend/playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/kakaotechcampus-4/ktc4-pusan-2/46f638f9253e8515e9f63bda80385bc86893dd26/frontend/playwright.config.ts",
+   "regex": "frontend\\-e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

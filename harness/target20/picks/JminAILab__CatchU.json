@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "intent/**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": "api",
+   "postgres": "https://raw.githubusercontent.com/JminAILab/CatchU/1278beaa36f9e0e5d38e54d7dee1e7f02ef98d58/.github/workflows/ci.yml#L143 services.postgres.image pgvector/pgvector:0.8.7-pg16-trixie@sha256:40d828eda66737aaacb934387a337babf1455ebd56e9bdd13fc08e211257c972",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/JminAILab/CatchU/1278beaa36f9e0e5d38e54d7dee1e7f02ef98d58/.github/workflows/ci.yml#L181 step: node --test test/analysis/shared-fixtures.check.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test test/analysis/shared-fixtures.check.cjs",
+   "library": null,
+   "app_test": "test target: `node --test test/analysis/shared-fixtures.check.cjs` in api",
+   "step_env": {},
+   "env": {
+    "TZ": "Asia/Seoul",
+    "CATCHU_TEST_REDIS_URL": "redis://127.0.0.1:6379"
+   },
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/JminAILab/CatchU/1278beaa36f9e0e5d38e54d7dee1e7f02ef98d58/.github/workflows/ci.yml#L181",
+  "",
+  ""
+ ]
+}

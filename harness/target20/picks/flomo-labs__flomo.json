@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/flomo-labs/flomo/7dabd4dfc0e2e2cd151ffd9f2938547d8c35d880/.github/workflows/ci.yml#L26 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/flomo-labs/flomo/7dabd4dfc0e2e2cd151ffd9f2938547d8c35d880/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/flomo-labs/flomo/7dabd4dfc0e2e2cd151ffd9f2938547d8c35d880/package.json#L10 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "DATABASE_URL_MIGRATIONS": "postgres://postgres:postgres@localhost:5432/flomo_ci",
+    "PGPASSWORD": "postgres",
+    "DATABASE_URL_TEST": "postgres://postgres:postgres@localhost:5432/flomo_ci"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/flomo-labs/flomo/7dabd4dfc0e2e2cd151ffd9f2938547d8c35d880/package.json#L10",
+  "https://raw.githubusercontent.com/flomo-labs/flomo/7dabd4dfc0e2e2cd151ffd9f2938547d8c35d880/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ type\\-check,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "workspace",
+   "name": "Lint, type-check, test, build",
+   "postgres": "https://raw.githubusercontent.com/Graft-Systems/GraftWebsite/f5fef7da82b253c5099c3a532a703a3ac9e74c93/.github/workflows/ci.yml#L24 services.postgres.image postgis/postgis:16-3.4",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Graft-Systems/GraftWebsite/f5fef7da82b253c5099c3a532a703a3ac9e74c93/.github/workflows/ci.yml#L87 step: pnpm turbo run test --continue",
+     "https://raw.githubusercontent.com/Graft-Systems/GraftWebsite/f5fef7da82b253c5099c3a532a703a3ac9e74c93/apps/web/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm turbo run test --continue",
+   "library": null,
+   "app_test": "test target: `pnpm turbo run test --continue` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgis://graft:graft@localhost:5432/graft_spray_test",
+    "DJANGO_SECRET_KEY": "ci-test-secret",
+    "DJANGO_DEBUG": "True",
+    "CLERK_WEBHOOK_SIGNING_SECRET": "whsec_dGVzdC1zZWNyZXQtZm9yLXVuaXQtdGVzdHM="
+   },
+   "regex": "Lint,\\ type\\-check,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Graft-Systems/GraftWebsite/f5fef7da82b253c5099c3a532a703a3ac9e74c93/apps/web/package.json#L11",
+  "https://raw.githubusercontent.com/Graft-Systems/GraftWebsite/f5fef7da82b253c5099c3a532a703a3ac9e74c93/apps/web/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

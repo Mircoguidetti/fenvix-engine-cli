@@ -1,0 +1,77 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "build\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Nesisoft/sua/1a118958b291b69667595366df349107f0a7be10/.github/workflows/ci.yml#L18 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Nesisoft/sua/1a118958b291b69667595366df349107f0a7be10/.github/workflows/ci.yml#L79 step: pnpm test",
+     "https://raw.githubusercontent.com/Nesisoft/sua/1a118958b291b69667595366df349107f0a7be10/package.json#L14 test: pnpm -r test && node --test mobile/scripts/build-preview.test.mjs mobile/scripts/store-config.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/sua_test",
+    "REDIS_URL": "redis://localhost:6379/1",
+    "JWT_ACCESS_SECRET": "ci-access-secret-aaaaaaaaaaaaaaaaaaaa",
+    "JWT_REFRESH_SECRET": "ci-refresh-secret-bbbbbbbbbbbbbbbbbbbb",
+    "FIELD_ENCRYPTION_KEY": "ci-field-encryption-key-cccccccccccc",
+    "BLIND_INDEX_KEY": "ci-blind-index-key-dddddddddddddddddd",
+    "STORAGE_ENDPOINT": "http://127.0.0.1:9100",
+    "STORAGE_BUCKET": "sua-kyc-test",
+    "STORAGE_ACCESS_KEY": "S3RVER",
+    "STORAGE_SECRET_KEY": "S3RVER",
+    "STORAGE_FORCE_PATH_STYLE": "true",
+    "POLICY_VERSION_CHILD_SAFETY": "2026-01-01",
+    "POLICY_VERSION_CHILD_DATA": "2026-01-01",
+    "POLICY_VERSION_KYC_PROCESSING": "2026-01-01",
+    "PAYSTACK_SECRET_KEY": "sk_test_dummy",
+    "CHECKIN_TOKEN_SECRET": "ci-checkin-secret-eeeeeeeeeeeeeeeeeeee",
+    "SCHEDULER_ENABLED": "false",
+    "OTP_REQUEST_COOLDOWN_SECONDS": "0",
+    "OTP_MAX_REQUESTS_PER_DAY": "1000"
+   },
+   "regex": "build\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Nesisoft/sua/1a118958b291b69667595366df349107f0a7be10/package.json#L14",
+  "",
+  ""
+ ]
+}

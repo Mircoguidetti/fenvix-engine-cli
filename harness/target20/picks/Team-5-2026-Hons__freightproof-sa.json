@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \u2014\\ lint,\\ type\\-check,\\ test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend \u2014 lint, type-check, test",
+   "postgres": "https://raw.githubusercontent.com/Team-5-2026-Hons/freightproof-sa/46a4b5ebd640848b8405e03fa8d031b1533f3524/.github/workflows/ci.yml#L45 services.test-db.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Team-5-2026-Hons/freightproof-sa/46a4b5ebd640848b8405e03fa8d031b1533f3524/.github/workflows/ci.yml#L130 step: pytest -m \"not slow\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest -m \"not slow\"",
+   "library": null,
+   "app_test": "test target: `pytest -m \"not slow\"` in backend",
+   "step_env": {
+    "SUPABASE_SERVICE_ROLE_KEY": "${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:test@localhost:5432/freightproof_test",
+    "REDIS_URL": "redis://localhost:6379/0"
+   },
+   "env": {
+    "SUPABASE_SERVICE_ROLE_KEY": "test-service-role-key",
+    "TEST_DATABASE_URL": "postgresql+asyncpg://postgres:test@localhost:5432/freightproof_test",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DATABASE_URL": "postgresql+asyncpg://postgres:test@localhost:5432/freightproof_migrations",
+    "PGPASSWORD": "test",
+    "SUPABASE_URL": "https://test.supabase.co",
+    "SUPABASE_ANON_KEY": "test-anon-key",
+    "HEDERA_ACCOUNT_ID": "0.0.0",
+    "HEDERA_PRIVATE_KEY": "test-hedera-key"
+   },
+   "regex": "Backend\\ \u2014\\ lint,\\ type\\-check,\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Team-5-2026-Hons/freightproof-sa/46a4b5ebd640848b8405e03fa8d031b1533f3524/.github/workflows/ci.yml#L130",
+  "https://raw.githubusercontent.com/Team-5-2026-Hons/freightproof-sa/46a4b5ebd640848b8405e03fa8d031b1533f3524/backend/pytest.ini",
+  "config without -n"
+ ]
+}

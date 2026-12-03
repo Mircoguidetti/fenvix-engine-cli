@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build",
+   "name": "Build and test",
+   "postgres": "https://raw.githubusercontent.com/LVTD-LLC/games/9d104ae0d0af74a06c47e3b52b54efb1fdd4870a/.github/workflows/ci.yml#L16 services.postgres.image postgres:17-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LVTD-LLC/games/9d104ae0d0af74a06c47e3b52b54efb1fdd4870a/.github/workflows/ci.yml#L35 step: npm test && npm run build",
+     "https://raw.githubusercontent.com/LVTD-LLC/games/9d104ae0d0af74a06c47e3b52b54efb1fdd4870a/package.json#L13 test: node --test games/wordle/src/engine.test.mjs games/city-racers/src/race.test.mjs scripts/deploy-caprover.test.mjs scripts/analytics-config.test.mjs services/ana"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test && npm run build",
+   "library": null,
+   "app_test": "test target: `npm test && npm run build` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://postgres:test-only@localhost:5432/postgres"
+   },
+   "regex": "Build\\ and\\ test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LVTD-LLC/games/9d104ae0d0af74a06c47e3b52b54efb1fdd4870a/package.json#L13",
+  "",
+  ""
+ ]
+}

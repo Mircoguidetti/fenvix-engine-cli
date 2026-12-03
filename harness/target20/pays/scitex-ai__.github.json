@@ -1,0 +1,19 @@
+{
+ "value": "unknown",
+ "kind": "expression",
+ "label": "${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)\n    && fromJSON('[\"ubuntu-latest\"]')\n    || fromJSON(needs.pytest-route.outputs.runs_on) }}",
+ "runs_on": "${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)\n    && fromJSON('[\"ubuntu-latest\"]')\n    || fromJSON(needs.pytest-route.outputs.runs_on) }}",
+ "job_id": "pytest-matrix",
+ "evidence": "https://raw.githubusercontent.com/scitex-ai/.github/7dcc970a0424d379c6190e826b881850c7c79f9b/.github/workflows/pytest-matrix.yml#L330",
+ "jobs": [
+  {
+   "value": "unknown",
+   "kind": "expression",
+   "label": "${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)\n    && fromJSON('[\"ubuntu-latest\"]')\n    || fromJSON(needs.pytest-route.outputs.runs_on) }}",
+   "runs_on": "${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)\n    && fromJSON('[\"ubuntu-latest\"]')\n    || fromJSON(needs.pytest-route.outputs.runs_on) }}",
+   "job_id": "pytest-matrix",
+   "evidence": "https://raw.githubusercontent.com/scitex-ai/.github/7dcc970a0424d379c6190e826b881850c7c79f9b/.github/workflows/pytest-matrix.yml#L330"
+  }
+ ],
+ "repo": "scitex-ai/.github"
+}

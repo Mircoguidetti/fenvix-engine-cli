@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/project-tech4dev/sangam/b4237a50d9894bcb471cc4191ce45a44d8d41264/.github/workflows/ci.yml#L62 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/project-tech4dev/sangam/b4237a50d9894bcb471cc4191ce45a44d8d41264/.github/workflows/ci.yml step: uv run pytest -m integration --cov --cov-report=xml -q -rs --deselect tests/test_migration_integrity.py::test_preserved_row_counts --deselect tests/test_migrati"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -m integration --cov --cov-report=xml -q -rs --deselect tests/test_migration_integrity.py::test_preserved_row_counts --deselect tests/test_migration_integrity.py::test_documents_sequence_advanced",
+   "library": null,
+   "app_test": "test target: `uv run pytest -m integration --cov --cov-report=xml -q -rs --deselect tests/test_migration_integrity.py::test_preserved_row_counts --deselect tests/test_migrati` in backend",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://sangam:sangam@localhost:5433/sangam",
+    "TEST_DATABASE_URL": "postgresql://sangam:sangam@localhost:5433/sangam",
+    "MIGRATIONS_DIR": "${{ github.workspace }}/db/migrations",
+    "PYTHONPATH": "${{ github.workspace }}:${{ github.workspace }}/backend"
+   },
+   "regex": "backend\\-integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/project-tech4dev/sangam/b4237a50d9894bcb471cc4191ce45a44d8d41264/.github/workflows/ci.yml",
+  "https://raw.githubusercontent.com/project-tech4dev/sangam/b4237a50d9894bcb471cc4191ce45a44d8d41264/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

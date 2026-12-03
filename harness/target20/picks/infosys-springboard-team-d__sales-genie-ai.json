@@ -1,0 +1,61 @@
+{
+ "workflow_file": "database-migrations.yml",
+ "workflow_path": ".github/workflows/database-migrations.yml",
+ "test_workflow_file": ".github/workflows/database-migrations.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "postgres"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/infosys-springboard-team-d/sales-genie-ai/2cc3113550b321e0e05730aef0e55a8b50e2dff8/.github/workflows/database-migrations.yml#L53 services.postgres.image postgres:16-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/infosys-springboard-team-d/sales-genie-ai/2cc3113550b321e0e05730aef0e55a8b50e2dff8/.github/workflows/database-migrations.yml#L44 step: python -m pytest db/tests -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest db/tests -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest db/tests -q` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql+psycopg://salesgenie:ci-only-password@localhost:5432/salesgenie_dev"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql+psycopg://salesgenie:ci-only-password@localhost:5432/salesgenie_dev",
+    "TEST_DATABASE_URL": "postgresql+psycopg://salesgenie:ci-only-password@localhost:5432/salesgenie_dev"
+   },
+   "regex": "postgres",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/infosys-springboard-team-d/sales-genie-ai/2cc3113550b321e0e05730aef0e55a8b50e2dff8/.github/workflows/database-migrations.yml#L44",
+  "",
+  ""
+ ]
+}

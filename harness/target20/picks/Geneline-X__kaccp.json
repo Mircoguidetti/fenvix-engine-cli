@@ -1,0 +1,66 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Test\\ \\&\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "lint-test-build",
+   "name": "Lint, Test & Build",
+   "postgres": "https://raw.githubusercontent.com/Geneline-X/kaccp/460b6c824d7ea8d9457aa656c322ccdfe2dbf135/.github/workflows/ci.yml#L16 services.postgres.image postgres:15",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Geneline-X/kaccp/460b6c824d7ea8d9457aa656c322ccdfe2dbf135/.github/workflows/ci.yml#L57 step: npm test",
+     "https://raw.githubusercontent.com/Geneline-X/kaccp/460b6c824d7ea8d9457aa656c322ccdfe2dbf135/package.json#L28 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://kaccp:kaccp@localhost:5432/kaccp_test",
+    "JWT_SECRET": "ci-test-secret-not-used-in-production",
+    "NEXT_PUBLIC_APP_URL": "http://localhost:3000",
+    "STORAGE_PROVIDER": "local",
+    "SKIP_ENV_VALIDATION": "True"
+   },
+   "regex": "Lint,\\ Test\\ \\&\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Geneline-X/kaccp/460b6c824d7ea8d9457aa656c322ccdfe2dbf135/package.json#L28",
+  "https://raw.githubusercontent.com/Geneline-X/kaccp/460b6c824d7ea8d9457aa656c322ccdfe2dbf135/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

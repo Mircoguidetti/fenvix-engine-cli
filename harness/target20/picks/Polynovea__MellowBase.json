@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-certification"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-certification",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Polynovea/MellowBase/f6cd391289fc74abb829eb6a601a67533f704a21/.github/workflows/ci.yml#L39 services.postgres.image supabase/postgres:15.8.1.085",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Polynovea/MellowBase/f6cd391289fc74abb829eb6a601a67533f704a21/.github/workflows/ci.yml#L56 step: npx vitest run lib/infrastructure/databaseProvisioning.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run lib/infrastructure/databaseProvisioning.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run lib/infrastructure/databaseProvisioning.test.ts` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/postgres?sslmode=disable"
+   },
+   "regex": "database\\-certification",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Polynovea/MellowBase/f6cd391289fc74abb829eb6a601a67533f704a21/.github/workflows/ci.yml#L56",
+  "https://raw.githubusercontent.com/Polynovea/MellowBase/f6cd391289fc74abb829eb6a601a67533f704a21/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

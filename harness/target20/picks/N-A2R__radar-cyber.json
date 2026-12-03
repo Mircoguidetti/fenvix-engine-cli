@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "socle"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "socle",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/N-A2R/radar-cyber/d3ceefd168ac56c854ad4349290eac5e62d5aa1a/.github/workflows/ci.yml#L171 services.postgres.image postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/N-A2R/radar-cyber/d3ceefd168ac56c854ad4349290eac5e62d5aa1a/.github/workflows/ci.yml#L572 step: RADAR_DB_INTEGRATION=1 DATABASE_URL=\"$COPIE_URL\" pnpm test:migrations",
+     "https://raw.githubusercontent.com/N-A2R/radar-cyber/d3ceefd168ac56c854ad4349290eac5e62d5aa1a/package.json#L61 test:migrations: apps/api/node_modules/.bin/tsx --test tests/migrations.test.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "RADAR_DB_INTEGRATION=1 DATABASE_URL=\"$COPIE_URL\" pnpm test:migrations",
+   "library": null,
+   "app_test": "test target: `RADAR_DB_INTEGRATION=1 DATABASE_URL=\"$COPIE_URL\" pnpm test:migrations` in .",
+   "step_env": {
+    "COPIE_URL": "postgres://radar:radar@localhost:5432/socle_copie"
+   },
+   "env": {
+    "DATABASE_URL": "postgres://radar:radar@localhost:5432/socle",
+    "ADMIN_URL": "postgres://radar:radar@localhost:5432/postgres",
+    "RADAR_ADMIN_PASSWORD": "ci-jetable-sans-secret",
+    "RADAR_ADMIN_EMAIL": "ci@radar.local",
+    "COPIE_URL": "postgres://radar:radar@localhost:5432/socle_copie"
+   },
+   "regex": "socle",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/N-A2R/radar-cyber/d3ceefd168ac56c854ad4349290eac5e62d5aa1a/package.json#L61",
+  "",
+  ""
+ ]
+}

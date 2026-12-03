@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Server\\ \\(node\\ \\-\\-test\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "server",
+   "name": "Server (node --test)",
+   "postgres": "https://raw.githubusercontent.com/NabuxAi/ClaudeBridge/4d0c44d13d42f8b0bf4e3fea2fe1e4b6b88f7ec0/.github/workflows/ci.yml#L27 services.postgres.image postgres:16-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NabuxAi/ClaudeBridge/4d0c44d13d42f8b0bf4e3fea2fe1e4b6b88f7ec0/.github/workflows/ci.yml#L69 step: npm test",
+     "https://raw.githubusercontent.com/NabuxAi/ClaudeBridge/4d0c44d13d42f8b0bf4e3fea2fe1e4b6b88f7ec0/server/package.json#L10 test: node --test"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in server",
+   "step_env": {
+    "CB_TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:5432/cbtest"
+   },
+   "env": {
+    "CB_TEST_DATABASE_URL": "postgres://postgres:test@127.0.0.1:5432/cbtest"
+   },
+   "regex": "Server\\ \\(node\\ \\-\\-test\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/NabuxAi/ClaudeBridge/4d0c44d13d42f8b0bf4e3fea2fe1e4b6b88f7ec0/server/package.json#L10",
+  "",
+  ""
+ ]
+}

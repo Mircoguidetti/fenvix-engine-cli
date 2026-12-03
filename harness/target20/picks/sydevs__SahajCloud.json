@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint,\\ Test\\ \\&\\ Smoke"
+ ],
+ "events": [
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint, Test & Smoke",
+   "postgres": "https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/.github/workflows/ci.yml#L27 services.postgres.image postgres:18",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/.github/workflows/ci.yml#L82 step: pnpm test",
+     "https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/package.json#L19 test: pnpm run test:unit && pnpm run test:int",
+     "https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/package.json#L22 test:unit: vitest run --project unit --config ./vitest.config.mts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/payload_test",
+    "GITHUB_TOKEN": "${{ secrets.GITHUB_TOKEN }}",
+    "PR_HEAD_SHA": "${{ github.event.pull_request.head.sha }}",
+    "CLOUDFLARE_ACCOUNT_ID": "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}",
+    "CLOUDFLARE_API_KEY": "${{ secrets.CLOUDFLARE_API_TOKEN }}",
+    "CLOUDFLARE_ZONE_ID": "${{ secrets.CLOUDFLARE_ZONE_ID }}",
+    "PREVIEW_KV_NAMESPACE_ID": "${{ vars.PREVIEW_KV_NAMESPACE_ID }}",
+    "PREVIEW_URL": "${{ steps.address.outputs.fixed_url }}",
+    "CF_ACCESS_CLIENT_ID": "${{ secrets.CF_ACCESS_CLIENT_ID }}",
+    "CF_ACCESS_CLIENT_SECRET": "${{ secrets.CF_ACCESS_CLIENT_SECRET }}",
+    "SMOKE_RUN_ID": "pr-${{ github.event.pull_request.number }}-${{ github.run_id }}"
+   },
+   "regex": "Lint,\\ Test\\ \\&\\ Smoke",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "unknown",
+  "vitest config https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/./vitest.config.mts#L147",
+  "https://raw.githubusercontent.com/sydevs/SahajCloud/62a51c2f2e26f4f873458443c0f0e4bc6c944854/./vitest.config.mts#L147",
+  "config not literal"
+ ]
+}

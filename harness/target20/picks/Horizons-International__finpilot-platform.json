@@ -1,0 +1,79 @@
+{
+ "workflow_file": "deployment-pipeline.yml",
+ "workflow_path": ".github/workflows/deployment-pipeline.yml",
+ "test_workflow_file": ".github/workflows/deployment-pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Quality\\ gates\\ and\\ tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "develop",
+    "main",
+    "master"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-push",
+   "name": "Quality gates and tests",
+   "postgres": "https://raw.githubusercontent.com/Horizons-International/finpilot-platform/65a54ccec9372e19dddab948a02de4c0e00b7e5f/.github/workflows/deployment-pipeline.yml#L50 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Horizons-International/finpilot-platform/65a54ccec9372e19dddab948a02de4c0e00b7e5f/.github/workflows/deployment-pipeline.yml#L94 step: uv run pytest -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest -q",
+   "library": null,
+   "app_test": "test target: `uv run pytest -q` in backend",
+   "step_env": {},
+   "env": {
+    "ENVIRONMENT": "testing",
+    "DATABASE_URL": "postgresql+psycopg://user:123789@localhost:5432/testdb",
+    "TEST_DATABASE_URL": "postgresql+psycopg://user:123789@localhost:5432/testdb",
+    "SECRET_KEY": "eRMA3YxdyUG6dL_s7EQA0seEfTxV-6JauRUdE_FhLyHwkK5QDL9bpB_uzFXu-kqT",
+    "JWT_KEY": "deployment-pipeline-test-only-jwt-key",
+    "ADMIN_EMAIL": "deployment-test-admin@example.com",
+    "ADMIN_PASSWORD": "Deployment-Test-Only-Password123!",
+    "RATE_LIMIT_ENABLED": "false",
+    "FINPILOT_IMAGE": "ghcr.io/horizons-international/finpilot-platform",
+    "RELEASE_TAG": "validation",
+    "FINPILOT_ENVIRONMENT": "testing",
+    "FINPILOT_RUNTIME_ENV_FILE": "${{ github.workspace }}/deploy/environments/testing.env.example",
+    "FINPILOT_STORAGE_VOLUME": "finpilot_testing_storage"
+   },
+   "regex": "Quality\\ gates\\ and\\ tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [
+  [
+   "main.yml",
+   ".github/workflows/main.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Horizons-International/finpilot-platform/65a54ccec9372e19dddab948a02de4c0e00b7e5f/.github/workflows/deployment-pipeline.yml#L94",
+  "https://raw.githubusercontent.com/Horizons-International/finpilot-platform/65a54ccec9372e19dddab948a02de4c0e00b7e5f/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "workflow_file": "tests.yml",
+ "workflow_path": ".github/workflows/tests.yml",
+ "test_workflow_file": ".github/workflows/tests.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "pytest"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pytest",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pressingly/launchpad-api/c1e94ad7f7319b92ece68aa98a7a6897f15454f3/.github/workflows/tests.yml#L26 services.postgres.image pgvector/pgvector:0.8.2-pg17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pressingly/launchpad-api/c1e94ad7f7319b92ece68aa98a7a6897f15454f3/.github/workflows/tests.yml#L87 step: python -m pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest",
+   "library": null,
+   "app_test": "test target: `python -m pytest` in .",
+   "step_env": {},
+   "env": {
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "DB_NAME": "launchpad",
+    "DB_USER": "launchpad_api_user",
+    "DB_PASSWORD": "testpw1",
+    "SMTP_HOST": "mailpit",
+    "SMTP_PORT": "1025",
+    "SMTP_USE_TLS": "false",
+    "FROM_ADDRESS": "noreply@askii.ai",
+    "FROM_NAME": "FOSS Launchpad",
+    "PLATFORM_PROTOCOL": "https",
+    "PLATFORM_DOMAIN": "test.example.com",
+    "SYNTHETIC_EMAIL_DOMAIN": "synthetic.example.com",
+    "REDIS_URL": "redis://valkey:6379/11",
+    "TEST_ADMIN_DSN": "postgresql://postgres:pw@postgres:5432/launchpad",
+    "PGPASSWORD": "pw",
+    "LAUNCHPAD_DB_PASSWORD": "testpw1",
+    "LAUNCHPAD_MPASS_DB_PASSWORD": "testpw2",
+    "MIGRATE_DATABASE_URL": "postgresql://postgres:pw@postgres:5432/launchpad"
+   },
+   "regex": "pytest",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Pressingly/launchpad-api/c1e94ad7f7319b92ece68aa98a7a6897f15454f3/.github/workflows/tests.yml#L87",
+  "https://raw.githubusercontent.com/Pressingly/launchpad-api/c1e94ad7f7319b92ece68aa98a7a6897f15454f3/pyproject.toml",
+  "config without -n"
+ ]
+}

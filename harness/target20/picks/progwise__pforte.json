@@ -1,0 +1,54 @@
+{
+ "workflow_file": "release.yml",
+ "workflow_path": ".github/workflows/release.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "checks",
+ "test_job_names": [
+  "checks / check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/progwise/pforte/4b4200e424955158a15633bf04119243b20ac4be/.github/workflows/ci.yml#L21 services.postgres.image postgres:18-alpine",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/progwise/pforte/4b4200e424955158a15633bf04119243b20ac4be/.github/workflows/ci.yml#L50 step: pnpm test",
+     "https://raw.githubusercontent.com/progwise/pforte/4b4200e424955158a15633bf04119243b20ac4be/package.json#L28 test: pnpm -r test && node --test \"scripts/*.test.mjs\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://pforte:pforte@localhost:5432/pforte"
+   },
+   "regex": "checks / check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/progwise/pforte/4b4200e424955158a15633bf04119243b20ac4be/package.json#L28",
+  "",
+  ""
+ ]
+}

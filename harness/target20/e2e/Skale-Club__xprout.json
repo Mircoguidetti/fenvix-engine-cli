@@ -1,0 +1,18 @@
+{
+ "repo": "Skale-Club/xprout",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "e2e",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-24.04",
+   "why": "playwright.config.ts workers: isCI ? 2 : undefined",
+   "evidence": "https://raw.githubusercontent.com/Skale-Club/xprout/04f38da07b014f4a9d047e8aa50d95cfe8e4dc6a/playwright.config.ts",
+   "regex": "e2e( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

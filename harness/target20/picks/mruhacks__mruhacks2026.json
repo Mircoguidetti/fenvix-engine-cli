@@ -1,0 +1,70 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "test"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Test",
+   "postgres": "https://raw.githubusercontent.com/mruhacks/mruhacks2026/cb2e69dd7bf5246e4998f5296b05917cdff5bda2/.github/workflows/ci.yml#L50 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mruhacks/mruhacks2026/cb2e69dd7bf5246e4998f5296b05917cdff5bda2/.github/workflows/ci.yml#L153 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/mruhacks/mruhacks2026/cb2e69dd7bf5246e4998f5296b05917cdff5bda2/package.json#L15 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "TEST_POSTGRES_USER": "postgres",
+    "TEST_POSTGRES_PASSWORD": "postgres",
+    "TEST_POSTGRES_DB": "mruhacks_test",
+    "TEST_POSTGRES_HOST": "localhost",
+    "TEST_POSTGRES_PORT": "5432",
+    "BETTER_AUTH_SECRET": "ci-test-fake-secret-do-not-use-in-production",
+    "BETTER_AUTH_URL": "http://localhost:3000",
+    "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA"
+   },
+   "regex": "Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/mruhacks/mruhacks2026/cb2e69dd7bf5246e4998f5296b05917cdff5bda2/vitest.config.mts#L23",
+  "https://raw.githubusercontent.com/mruhacks/mruhacks2026/cb2e69dd7bf5246e4998f5296b05917cdff5bda2/vitest.config.mts#L23",
+  ""
+ ]
+}

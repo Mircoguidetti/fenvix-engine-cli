@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Build\\ and\\ Test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "build-and-test",
+   "name": "Build and Test",
+   "postgres": "https://raw.githubusercontent.com/HyperDataLab/sjs-be/685b7ba821476f288095bf9a9f3070892fcd08c8/.github/workflows/ci.yml#L19 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/HyperDataLab/sjs-be/685b7ba821476f288095bf9a9f3070892fcd08c8/.github/workflows/ci.yml#L63 step: npm test",
+     "https://raw.githubusercontent.com/HyperDataLab/sjs-be/685b7ba821476f288095bf9a9f3070892fcd08c8/package.json#L9 test: node --test tests/unit/**/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/scientificjournalsystem_test",
+    "POSTGRES_URL": "postgresql://postgres:postgres@localhost:5432/scientificjournalsystem_test",
+    "JWT_SECRET": "test-dummy-jwt-secret",
+    "NODE_ENV": "test"
+   },
+   "regex": "Build\\ and\\ Test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "ci-dev.yml",
+   ".github/workflows/ci-dev.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/HyperDataLab/sjs-be/685b7ba821476f288095bf9a9f3070892fcd08c8/package.json#L9",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "workflow_file": "deploy-production.yml",
+ "workflow_path": ".github/workflows/deploy-production.yml",
+ "test_workflow_file": ".github/workflows/deploy-production.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/MAVIS-Platform/mavis-platform/e9e1cd680e8e3337f46769389840e18bced3c240/.github/workflows/deploy-production.yml#L20 services.notification-db.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/MAVIS-Platform/mavis-platform/e9e1cd680e8e3337f46769389840e18bced3c240/.github/workflows/deploy-production.yml#L82 step: npm test",
+     "https://raw.githubusercontent.com/MAVIS-Platform/mavis-platform/e9e1cd680e8e3337f46769389840e18bced3c240/MAVIS-Frontend/package.json#L12 test: node --test tests/architecture.test.cjs tests/lecturer-architecture.test.cjs tests/moc-huong-diagrams.test.cjs tests/fruit-shop-diagrams.test.cjs tests/module-a"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/MAVIS-Platform/mavis-platform/e9e1cd680e8e3337f46769389840e18bced3c240/.github/workflows/deploy-production.yml#L90 step `Production route render smoke test`: npm run start -- --hostname 127.0.0.1 --port 3092 > \"$RUNNER_TEMP/mavis-route-smoke.log\" 2>&1 &",
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in MAVIS-Frontend",
+   "step_env": {},
+   "env": {
+    "MAVIS_MIGRATION_TEST_JDBC_URL": "jdbc:postgresql://127.0.0.1:15438/mavis_ci",
+    "MAVIS_MIGRATION_TEST_JDBC_USER": "mavis_ci",
+    "MAVIS_MIGRATION_TEST_JDBC_PASSWORD": "isolated_migration_ci_only",
+    "MAVIS_DB_URL": "jdbc:postgresql://127.0.0.1:15438/mavis_ci",
+    "MAVIS_DB_USERNAME": "mavis_ci",
+    "MAVIS_DB_PASSWORD": "isolated_migration_ci_only",
+    "MAVIS_API_MODE": "backend"
+   },
+   "regex": "verify",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/MAVIS-Platform/mavis-platform/e9e1cd680e8e3337f46769389840e18bced3c240/MAVIS-Frontend/package.json#L12",
+  "",
+  ""
+ ]
+}

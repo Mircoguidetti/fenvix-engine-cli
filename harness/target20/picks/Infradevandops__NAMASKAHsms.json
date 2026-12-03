@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Python\\ Unit\\ API\\ Security\\ Integration\\ and\\ Smoke\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "python-tests",
+   "name": "Python Unit API Security Integration and Smoke Tests",
+   "postgres": "https://raw.githubusercontent.com/Infradevandops/NAMASKAHsms/6607f9d9ae1a3236987b0b8ea99f0b79f8673622/.github/workflows/ci.yml#L136 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Infradevandops/NAMASKAHsms/6607f9d9ae1a3236987b0b8ea99f0b79f8673622/.github/workflows/ci.yml#L184 step: pytest tests/unit/ tests/api/ tests/security/ tests/integration/ tests/smoke/    --cov=app --cov-report=xml --cov-report=term-missing:skip-covered    --cov-fail"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/unit/ tests/api/ tests/security/ tests/integration/ tests/smoke/    --cov=app --cov-report=xml --cov-report=term-missing:skip-covered    --cov-fail-under=30 --tb=short -v 2>&1 | tee python-test-output.txt",
+   "library": null,
+   "app_test": "test target: `pytest tests/unit/ tests/api/ tests/security/ tests/integration/ tests/smoke/    --cov=app --cov-report=xml --cov-report=term-missing:skip-covered    --cov-fail` in .",
+   "step_env": {},
+   "env": {
+    "PGPASSWORD": "test_password"
+   },
+   "regex": "Python\\ Unit\\ API\\ Security\\ Integration\\ and\\ Smoke\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Infradevandops/NAMASKAHsms/6607f9d9ae1a3236987b0b8ea99f0b79f8673622/.github/workflows/ci.yml#L184",
+  "https://raw.githubusercontent.com/Infradevandops/NAMASKAHsms/6607f9d9ae1a3236987b0b8ea99f0b79f8673622/pytest.ini",
+  "config without -n"
+ ]
+}

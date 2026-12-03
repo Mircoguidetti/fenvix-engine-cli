@@ -1,0 +1,30 @@
+{
+ "repo": "SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "admin",
+   "name": "admin (check \u00b7 html \u00b7 e2e \u00b7 unconfigured)",
+   "file": ".github/workflows/ci-admin.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "final_project_cs/frontend/apps/admin/playwright.config.ts workers: 2",
+   "evidence": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/final_project_cs/frontend/apps/admin/playwright.config.ts",
+   "regex": "admin\\ \\(check\\ \u00b7\\ html\\ \u00b7\\ e2e\\ \u00b7\\ unconfigured\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "web",
+   "name": "web (check \u00b7 e2e \u00b7 live)",
+   "file": ".github/workflows/ci-web.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/.github/workflows/ci-web.yml",
+   "regex": "web\\ \\(check\\ \u00b7\\ e2e\\ \u00b7\\ live\\)( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

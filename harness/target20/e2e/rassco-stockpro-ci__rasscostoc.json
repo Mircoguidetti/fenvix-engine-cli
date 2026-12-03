@@ -1,0 +1,18 @@
+{
+ "repo": "rassco-stockpro-ci/rasscostoc",
+ "jobs": [
+  {
+   "job_id": "portal-playwright",
+   "name": "Portal Playwright smoke",
+   "file": ".github/workflows/quality-gates.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts workers: process.env.CI ? 1 : undefined",
+   "evidence": "https://raw.githubusercontent.com/rassco-stockpro-ci/rasscostoc/1d34f701e622a9b256bc4bb738d70a921d3df7e5/playwright.config.ts",
+   "regex": "Portal\\ Playwright\\ smoke( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

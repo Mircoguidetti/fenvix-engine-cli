@@ -1,0 +1,74 @@
+{
+ "workflow_file": "database-lanes.yml",
+ "workflow_path": ".github/workflows/database-lanes.yml",
+ "test_workflow_file": ".github/workflows/database-lanes.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-lanes\\-advisory"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "**"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-lanes-advisory",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/database-lanes.yml#L33 services.postgres.image docker.io/library/postgres:16@sha256:ca0bd484cb98bf4b24eb1010e73fb3fcbd6714d240fbc1a10eea5b7dbecb641d",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/database-lanes.yml#L62 step: node --test scripts/ci/db-lanes/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/ci/db-lanes/*.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/ci/db-lanes/*.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/interdomestik_test",
+    "BETTER_AUTH_SECRET": "test-secret-for-ci-only-do-not-use-in-production",
+    "NEXT_PUBLIC_APP_URL": "http://127.0.0.1:3000",
+    "BETTER_AUTH_URL": "http://127.0.0.1:3000",
+    "PORT": "3000",
+    "TURBO_TOKEN": "",
+    "TURBO_TEAM": "",
+    "TURBO_REMOTE_CACHE_SIGNATURE_KEY": "",
+    "INTERDOMESTIK_TURBO_REMOTE_CACHE_READ_ONLY": "1",
+    "RUNNER_ENVIRONMENT": "${{ runner.environment }}",
+    "PRIVATE_NODE_CACHE": "${{ steps.private-node-cache.outputs.path }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "NODE_SETUP_STARTED": "${{ steps.private-node-cache.outputs.started }}",
+    "MIGRATION_OUTCOME": "${{ steps.migration.outcome }}",
+    "CONTRACT_OUTCOME": "${{ steps.contract.outcome }}",
+    "INVENTORY_OUTCOME": "${{ steps.inventory.outcome }}",
+    "UNIT_OUTCOME": "${{ steps.unit.outcome }}",
+    "PG16_OUTCOME": "${{ steps.pg16.outcome }}"
+   },
+   "regex": "database\\-lanes\\-advisory",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/database-lanes.yml#L62",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tests \\(3\\.10\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/positivemuon/aiida-impuritysupercellconv/e98eb71b4afeaa2a27ebae1b89358c5ec2a6ff02/.github/workflows/ci.yml#L15 services.postgres.image postgres:12",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/positivemuon/aiida-impuritysupercellconv/e98eb71b4afeaa2a27ebae1b89358c5ec2a6ff02/.github/workflows/ci.yml#L49 step: pytest --cov aiida_impuritysupercellconv --cov-append tests/"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --cov aiida_impuritysupercellconv --cov-append tests/",
+   "library": null,
+   "app_test": "test target: `pytest --cov aiida_impuritysupercellconv --cov-append tests/` in .",
+   "step_env": {
+    "PYTEST_ADDOPTS": "--durations=0",
+    "AIIDA_WARN_v3": "1"
+   },
+   "env": {
+    "PYTEST_ADDOPTS": "--durations=0",
+    "AIIDA_WARN_v3": "1"
+   },
+   "regex": "tests \\(3\\.10\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "python-version": "3.10"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/positivemuon/aiida-impuritysupercellconv/e98eb71b4afeaa2a27ebae1b89358c5ec2a6ff02/.github/workflows/ci.yml#L49",
+  "https://raw.githubusercontent.com/positivemuon/aiida-impuritysupercellconv/e98eb71b4afeaa2a27ebae1b89358c5ec2a6ff02/pyproject.toml",
+  "config without -n"
+ ]
+}

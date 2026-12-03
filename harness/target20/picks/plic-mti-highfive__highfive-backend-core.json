@@ -1,0 +1,66 @@
+{
+ "workflow_file": "pipeline.yml",
+ "workflow_path": ".github/workflows/pipeline.yml",
+ "test_workflow_file": ".github/workflows/pipeline.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \\&\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "dev"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "Lint & Tests",
+   "postgres": "https://raw.githubusercontent.com/plic-mti-highfive/highfive-backend-core/7e61213662d7e685115b70112a682be20bdffc1b/.github/workflows/pipeline.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/plic-mti-highfive/highfive-backend-core/7e61213662d7e685115b70112a682be20bdffc1b/.github/workflows/pipeline.yml#L79 step: pnpm exec vitest run --reporter=default --reporter=junit --outputFile=junit.xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --reporter=default --reporter=junit --outputFile=junit.xml",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --reporter=default --reporter=junit --outputFile=junit.xml` in .",
+   "step_env": {
+    "NODE_ENV": "test"
+   },
+   "env": {
+    "NODE_ENV": "test",
+    "TEST_DATABASE_URL": "postgres://postgres:hf-test@localhost:5432/postgres",
+    "TEST_REDIS_URL": "redis://localhost:6379",
+    "JWT_SECRET": "secret-de-test"
+   },
+   "regex": "Lint\\ \\&\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/plic-mti-highfive/highfive-backend-core/7e61213662d7e685115b70112a682be20bdffc1b/.github/workflows/pipeline.yml#L79",
+  "https://raw.githubusercontent.com/plic-mti-highfive/highfive-backend-core/7e61213662d7e685115b70112a682be20bdffc1b/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "verify\\-build\\-and\\-publish"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify-build-and-publish",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/metalops-dev/tecnofreak.net/9dfbaab092f9c0a63eb6cf32546dad207833b0b7/.github/workflows/ci.yml#L23 services.postgres.image postgres:18-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/metalops-dev/tecnofreak.net/9dfbaab092f9c0a63eb6cf32546dad207833b0b7/.github/workflows/ci.yml#L73 step: pnpm exec vitest --version"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest --version",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest --version` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://postgres:password@127.0.0.1:5432/tecnofreak",
+    "NODE_ENV": "production",
+    "PAYLOAD_SECRET": "ci-build-secret-not-for-prod",
+    "NEXT_PUBLIC_SERVER_URL": "http://127.0.0.1:3000",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "verify\\-build\\-and\\-publish",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/metalops-dev/tecnofreak.net/9dfbaab092f9c0a63eb6cf32546dad207833b0b7/.github/workflows/ci.yml#L73",
+  "https://raw.githubusercontent.com/metalops-dev/tecnofreak.net/9dfbaab092f9c0a63eb6cf32546dad207833b0b7/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

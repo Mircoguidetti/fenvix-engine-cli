@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "check"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/notefeed/notefeed/b0b2d569a34ce45911d99b5ad5f5617c979d1102/.github/workflows/ci.yml#L14 services.postgres.image postgres:17-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/notefeed/notefeed/b0b2d569a34ce45911d99b5ad5f5617c979d1102/.github/workflows/ci.yml#L45 step: npm test",
+     "https://raw.githubusercontent.com/notefeed/notefeed/b0b2d569a34ce45911d99b5ad5f5617c979d1102/package.json#L17 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {
+    "NOTEFEED_TEST_POSTGRES_URL": "postgres://postgres:pw@localhost:5432/postgres",
+    "NOTEFEED_TEST_S3_ENDPOINT": "http://localhost:7070",
+    "NOTEFEED_TEST_S3_ACCESS_KEY": "notefeed",
+    "NOTEFEED_TEST_S3_SECRET_KEY": "notefeed-secret",
+    "NOTEFEED_TEST_OPENBAO_ADDR": "http://localhost:8200",
+    "NOTEFEED_TEST_OPENBAO_TOKEN": "root"
+   },
+   "env": {
+    "NOTEFEED_TEST_POSTGRES_URL": "postgres://postgres:pw@localhost:5432/postgres",
+    "NOTEFEED_TEST_S3_ENDPOINT": "http://localhost:7070",
+    "NOTEFEED_TEST_S3_ACCESS_KEY": "notefeed",
+    "NOTEFEED_TEST_S3_SECRET_KEY": "notefeed-secret",
+    "NOTEFEED_TEST_OPENBAO_ADDR": "http://localhost:8200",
+    "NOTEFEED_TEST_OPENBAO_TOKEN": "root"
+   },
+   "regex": "check",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/notefeed/notefeed/b0b2d569a34ce45911d99b5ad5f5617c979d1102/package.json#L17",
+  "https://raw.githubusercontent.com/notefeed/notefeed/b0b2d569a34ce45911d99b5ad5f5617c979d1102/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

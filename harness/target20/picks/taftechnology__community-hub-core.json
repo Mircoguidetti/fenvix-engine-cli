@@ -1,0 +1,58 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/.github/workflows/ci.yml#L92 compose step: docker compose -f packages/db/test/docker-compose.yml up (postgres image in packages/db/test/docker-compose.yml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/.github/workflows/ci.yml#L96 step: pnpm test",
+     "https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/package.json#L12 test: turbo run test",
+     "https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/apps/admin/package.json#L9 test: vitest run --config vitest.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/apps/admin/package.json#L9",
+  "https://raw.githubusercontent.com/taftechnology/community-hub-core/ff7a54ebe2edb2c87a6e1589c189cb80547673f8/apps/admin/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

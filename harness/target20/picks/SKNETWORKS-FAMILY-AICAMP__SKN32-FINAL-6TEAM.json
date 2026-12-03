@@ -1,0 +1,72 @@
+{
+ "workflow_file": "ci-main.yml",
+ "workflow_path": ".github/workflows/ci-main.yml",
+ "test_workflow_file": ".github/workflows/ci-main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "\uc804\uccb4\\ \uc2dc\ud5d8\\ \\(live\\ \uc81c\uc678\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "\uc804\uccb4 \uc2dc\ud5d8 (live \uc81c\uc678)",
+   "postgres": "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/.github/workflows/ci-main.yml#L63 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/.github/workflows/ci-main.yml#L115 step: python -m pytest tests/architecture -q"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/architecture -q",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/architecture -q` in final_project_cs",
+   "step_env": {},
+   "env": {
+    "TZ": "Asia/Seoul",
+    "PGTZ": "Asia/Seoul",
+    "ACOP_DATABASE_URL": "postgresql+psycopg://postgres:postgres@127.0.0.1:5432/acop_ci",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:5432/acop_ci",
+    "ACOP_LLM_PROVIDER": "mock",
+    "ACOP_OPENAI_API_KEY": "sk-dummy-for-ci",
+    "ACOP_LLM_MODEL": "gpt-4o-mini",
+    "ACOP_EMBEDDING_MODEL": "text-embedding-3-small",
+    "ACOP_TENANT_ID": "demo",
+    "ACOP_SECRET_KEY": "dummy-secret-key-for-ci-0123456789abcdef",
+    "ACOP_COMPOSER_JWT_SECRET": "dummy-composer-jwt-secret-for-ci-0123456789",
+    "ACOP_COMPOSER_ISSUER_SECRET": "dummy-composer-issuer-secret-for-ci-0123456789",
+    "PYTHONPATH": "${{ github.workspace }}/final_project_sample"
+   },
+   "regex": "\uc804\uccb4\\ \uc2dc\ud5d8\\ \\(live\\ \uc81c\uc678\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/.github/workflows/ci-main.yml#L115",
+  "https://raw.githubusercontent.com/SKNETWORKS-FAMILY-AICAMP/SKN32-FINAL-6TEAM/57f3d2f004d0600f781599a6a92e8691b49bef82/final_project_cs/pytest.ini",
+  "config without -n"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Testes\\ de\\ integracao\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Testes de integracao (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/PosFiap-TechChallenge/tech-challenge/b397b3b9967497364b30c3704cac6036cd68a69a/.github/workflows/ci.yml#L65 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/PosFiap-TechChallenge/tech-challenge/b397b3b9967497364b30c3704cac6036cd68a69a/.github/workflows/ci.yml#L103 step: pnpm test:integration",
+     "https://raw.githubusercontent.com/PosFiap-TechChallenge/tech-challenge/b397b3b9967497364b30c3704cac6036cd68a69a/package.json#L23 test:integration: vitest --run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:integration",
+   "library": null,
+   "app_test": "test target: `pnpm test:integration` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/techchallenge_test?schema=public",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/techchallenge_test?schema=public"
+   },
+   "regex": "Testes\\ de\\ integracao\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/PosFiap-TechChallenge/tech-challenge/b397b3b9967497364b30c3704cac6036cd68a69a/vitest.integration.config.ts#L28",
+  "https://raw.githubusercontent.com/PosFiap-TechChallenge/tech-challenge/b397b3b9967497364b30c3704cac6036cd68a69a/vitest.integration.config.ts#L28",
+  ""
+ ]
+}

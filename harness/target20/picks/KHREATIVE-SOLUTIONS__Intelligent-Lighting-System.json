@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend\\-test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "master",
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/KHREATIVE-SOLUTIONS/Intelligent-Lighting-System/aa058a097e51a28c0fb3ab89d4829585efb6c41e/.github/workflows/ci.yml#L19 services.postgres.image postgres:15",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KHREATIVE-SOLUTIONS/Intelligent-Lighting-System/aa058a097e51a28c0fb3ab89d4829585efb6c41e/.github/workflows/ci.yml#L69 step: pytest tests/ -v --cov=app --cov-report=xml"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest tests/ -v --cov=app --cov-report=xml",
+   "library": null,
+   "app_test": "test target: `pytest tests/ -v --cov=app --cov-report=xml` in .",
+   "step_env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db"
+   },
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/test_db"
+   },
+   "regex": "backend\\-test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/KHREATIVE-SOLUTIONS/Intelligent-Lighting-System/aa058a097e51a28c0fb3ab89d4829585efb6c41e/.github/workflows/ci.yml#L69",
+  "",
+  ""
+ ]
+}

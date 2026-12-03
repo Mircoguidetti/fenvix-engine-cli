@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci-api.yml",
+ "workflow_path": ".github/workflows/ci-api.yml",
+ "test_workflow_file": ".github/workflows/ci-api.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "tenant\\-isolation"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tenant-isolation",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/maniacultasset/ai-marketplace-os/b50de7a0e916280715a409b7d2db6da787b15660/.github/workflows/ci-api.yml#L59 services.postgres.image pgvector/pgvector:0.8.5-pg17@sha256:d2ef61f42ef767baa5a1475393303cc235bcd92febd9d7014eddb48b41f3bad0",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/maniacultasset/ai-marketplace-os/b50de7a0e916280715a409b7d2db6da787b15660/.github/workflows/ci-api.yml#L162 step: make tenant-isolation",
+     "https://raw.githubusercontent.com/maniacultasset/ai-marketplace-os/b50de7a0e916280715a409b7d2db6da787b15660/Makefile#L149 make tenant-isolation"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "make tenant-isolation",
+   "library": null,
+   "app_test": "test target: `make tenant-isolation` in .",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "local",
+    "DATABASE_URL": "postgresql+psycopg://postgres:postgres@localhost:5432/mos_iso",
+    "JWT_SECRET": "ci_only_not_a_real_secret_at_least_32_chars"
+   },
+   "regex": "tenant\\-isolation",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/maniacultasset/ai-marketplace-os/b50de7a0e916280715a409b7d2db6da787b15660/Makefile#L149",
+  "https://raw.githubusercontent.com/maniacultasset/ai-marketplace-os/b50de7a0e916280715a409b7d2db6da787b15660/pyproject.toml",
+  "config without -n"
+ ]
+}

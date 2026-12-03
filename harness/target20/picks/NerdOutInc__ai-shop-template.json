@@ -1,0 +1,90 @@
+{
+ "workflow_file": "check.yml",
+ "workflow_path": ".github/workflows/check.yml",
+ "test_workflow_file": ".github/workflows/check.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Foundation\\ checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "merge_group"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Foundation checks",
+   "postgres": "https://raw.githubusercontent.com/NerdOutInc/ai-shop-template/52b5eda92a790ade63bd251549ebe2a015fbea8b/.github/workflows/check.yml#L81 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/NerdOutInc/ai-shop-template/52b5eda92a790ade63bd251549ebe2a015fbea8b/.github/workflows/check.yml#L158 step: pnpm test:ci",
+     "https://raw.githubusercontent.com/NerdOutInc/ai-shop-template/52b5eda92a790ade63bd251549ebe2a015fbea8b/package.json#L52 test:ci: node --import tsx --test scripts/ci/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:ci",
+   "library": null,
+   "app_test": "test target: `pnpm test:ci` in .",
+   "step_env": {},
+   "env": {
+    "CI_TEST_SELECTION": "${{ needs.selection.outputs.selection }}",
+    "CI": "True",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "NEXT_PUBLIC_PRODUCT_IMAGE_BLOB_HOST": "publishinge2e.public.blob.vercel-storage.com",
+    "TEMPLATE_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_template_test",
+    "CHECKOUT_CAPACITY_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_capacity_test",
+    "CHECKOUT_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_commerce_test",
+    "ADMIN_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_admin_test",
+    "AGENT_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_agent_test",
+    "DRAFTS_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_drafts_test",
+    "GARMENTS_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_garments_test",
+    "LIBRARY_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_library_test",
+    "CATALOG_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_catalog_test",
+    "PUBLISHING_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_publishing_test",
+    "WEEKLY_HERO_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_hero_test",
+    "SUBSCRIBER_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_subscriber_test",
+    "SIGNUP_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_signup_test",
+    "SHIPPING_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_shipping_test",
+    "ORDERS_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_orders_test",
+    "DROP_EMAIL_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_drop_email_test",
+    "DROP_EMAIL_OVERVIEW_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_drop_email_overview_test",
+    "PRODUCT_GALLERY_TEST_DATABASE_URL": "postgresql://postgres:local-commerce-test@localhost:55479/store_gallery_test",
+    "MIGRATION_BASE_REF": "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || github.sha }}",
+    "SUPABASE_PRIVILEGES_TEST": "true"
+   },
+   "regex": "Foundation\\ checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "check.yml",
+   ".github/workflows/full.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/NerdOutInc/ai-shop-template/52b5eda92a790ade63bd251549ebe2a015fbea8b/package.json#L52",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "workflow_file": "release-image.yml",
+ "workflow_path": ".github/workflows/release-image.yml",
+ "test_workflow_file": ".github/workflows/validate.yml",
+ "caller_job": "tests",
+ "test_job_names": [
+  "Test\\ image\\ source / Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "tests",
+   "name": "Tests",
+   "postgres": "https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/.github/workflows/validate.yml#L27 services.postgres.image postgres:17-alpine@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/.github/workflows/validate.yml#L76 step: pnpm test:coverage",
+     "https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/package.json#L28 test:coverage: turbo run test:coverage",
+     "https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/apps/web/package.json#L14 test:coverage: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:coverage",
+   "library": null,
+   "app_test": "test target: `pnpm test:coverage` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgres://prosewire:prosewire@localhost:5432/prosewire_test",
+    "REDIS_URL": "redis://localhost:6379",
+    "BETTER_AUTH_SECRET": "validation-only-secret-with-at-least-32-characters",
+    "PROSEWIRE_PUBLIC_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_PROSEWIRE_PUBLIC_URL": "http://localhost:3000",
+    "PROSEWIRE_EXPOSE_TESTING_API": "1",
+    "PLAYWRIGHT_BROWSER_CHANNEL": "chrome"
+   },
+   "regex": "Test\\ image\\ source / Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/apps/web/package.json#L14",
+  "https://raw.githubusercontent.com/prosewire/prosewire/dccee2e8bdbee83b2f5f8b15d69b3e6d65b9dca3/apps/web/vitest.config.mjs",
+  "config without a serial key"
+ ]
+}

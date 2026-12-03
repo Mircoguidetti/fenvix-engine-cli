@@ -1,0 +1,73 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Lint\\ \u00b7\\ Typecheck\\ \u00b7\\ Test\\ \u00b7\\ Build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": "Lint \u00b7 Typecheck \u00b7 Test \u00b7 Build",
+   "postgres": "https://raw.githubusercontent.com/Human-Renaissance-Academy/hra/f4d82dcec40595a6d84bb1e4d67e153caf681c11/.github/workflows/ci.yml#L184 step: pg_ctl",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Human-Renaissance-Academy/hra/f4d82dcec40595a6d84bb1e4d67e153caf681c11/.github/workflows/ci.yml#L109 step: node --test scripts/tests/required-checks-policy.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/tests/required-checks-policy.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/tests/required-checks-policy.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://ci:ci@127.0.0.1:1/isolated",
+    "AUTH_SECRET": "ci-only-secret-for-isolated-smoke-tests",
+    "NEXT_PUBLIC_APP_URL": "http://127.0.0.1:3100"
+   },
+   "regex": "Lint\\ \u00b7\\ Typecheck\\ \u00b7\\ Test\\ \u00b7\\ Build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "authentication-measurement.yml",
+   ".github/workflows/authentication-measurement.yml"
+  ],
+  [
+   "expanded-e2e.yml",
+   ".github/workflows/expanded-e2e.yml"
+  ]
+ ],
+ "library_skipped": [
+  ".github/workflows/repository-security.yml job browser: job `\uc2e4\uc81c production CSP \u00b7 \uc5d0\ub514\ud130 \u00b7 \uc778\uc1c4 \u00b7 Blob SDK` names a library/SDK/client package; no step starts the app backend"
+ ],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Human-Renaissance-Academy/hra/f4d82dcec40595a6d84bb1e4d67e153caf681c11/.github/workflows/ci.yml#L109",
+  "",
+  ""
+ ]
+}

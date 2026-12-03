@@ -1,0 +1,69 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\-\\ Tests"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend-test",
+   "name": "Backend - Tests",
+   "postgres": "https://raw.githubusercontent.com/KriyoTech-Labs/KriyoTech-KriyoPay/8f523e135c0a2f82c3b85c1b0c4a0b1b68a31847/.github/workflows/ci.yml#L56 services.postgres.image postgres:18",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/KriyoTech-Labs/KriyoTech-KriyoPay/8f523e135c0a2f82c3b85c1b0c4a0b1b68a31847/.github/workflows/ci.yml#L85 step: pip install pytest pytest-django pytest-cov"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pip install pytest pytest-django pytest-cov",
+   "library": null,
+   "app_test": "test target: `pip install pytest pytest-django pytest-cov` in ./backend",
+   "step_env": {},
+   "env": {
+    "DJANGO_TEST_SQLITE": "0",
+    "POSTGRES_DB": "kriyopay_test",
+    "POSTGRES_USER": "kriyopay",
+    "POSTGRES_PASSWORD": "kriyopay",
+    "POSTGRES_HOST": "localhost",
+    "POSTGRES_PORT": "5432",
+    "REDIS_URL": "redis://localhost:6379/0",
+    "DJANGO_SECRET_KEY": "test-secret-key",
+    "EXTRACTION_PROVIDER": "manual"
+   },
+   "regex": "Backend\\ \\-\\ Tests",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/KriyoTech-Labs/KriyoTech-KriyoPay/8f523e135c0a2f82c3b85c1b0c4a0b1b68a31847/.github/workflows/ci.yml#L85",
+  "https://raw.githubusercontent.com/KriyoTech-Labs/KriyoTech-KriyoPay/8f523e135c0a2f82c3b85c1b0c4a0b1b68a31847/backend/pytest.ini",
+  "config without -n"
+ ]
+}

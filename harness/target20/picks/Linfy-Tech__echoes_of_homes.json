@@ -1,0 +1,61 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/.github/workflows/ci.yml#L22 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/.github/workflows/ci.yml#L49 step: pnpm lint",
+     "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/package.json#L13 lint: eslint . --no-inline-config --max-warnings 0 && node --test tests/unit/boundaries.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/.github/workflows/ci.yml#L67 step `Start local API session fixture for web checks`: nohup node apps/web/test/auth-fixture-api.mjs > /tmp/echoes-auth-fixture.log 2>&1 &",
+   "cmd": "pnpm lint",
+   "library": null,
+   "app_test": "test target: `pnpm lint` in .",
+   "step_env": {},
+   "env": {
+    "RAILWAY_TOKEN": "${{ secrets.RAILWAY_TOKEN }}",
+    "POSTGRES_TEST_URL": "postgresql://echoes_test@localhost:5432/echoes_auth_test",
+    "POSTGRES_API_TEST_URL": "postgresql://echoes_test@localhost:5432/echoes_auth_test"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Linfy-Tech/echoes_of_homes/68536377a2ced7b6d378641d0dc9cca577fa5fd3/package.json#L13",
+  "",
+  ""
+ ]
+}

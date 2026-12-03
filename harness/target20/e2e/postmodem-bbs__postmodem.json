@@ -1,0 +1,30 @@
+{
+ "repo": "postmodem-bbs/postmodem",
+ "jobs": [
+  {
+   "job_id": "e2e",
+   "name": "E2E + accessibility (${{ matrix.name }}, ${{ matrix.browser }})",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "playwright.config.ts fullyParallel: true",
+   "evidence": "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/playwright.config.ts",
+   "regex": "E2E\\ \\+\\ accessibility\\ \\(.*?,\\ .*?\\)( \\(.*\\))?",
+   "matrix_jobs": 0
+  },
+  {
+   "job_id": "e2e-gate",
+   "name": "E2E",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/postmodem-bbs/postmodem/f4712fa421ffe140f7208ec88f7779bc9c1d7957/.github/workflows/ci.yml",
+   "regex": "E2E( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ],
+ "other_workflows": []
+}

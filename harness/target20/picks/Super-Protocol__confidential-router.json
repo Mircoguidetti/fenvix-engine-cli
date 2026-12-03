@@ -1,0 +1,62 @@
+{
+ "workflow_file": "main.yml",
+ "workflow_path": ".github/workflows/main.yml",
+ "test_workflow_file": ".github/workflows/main.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "router\\-api\\ migrations\\ \\(PostgreSQL\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "postgres",
+   "name": "router-api migrations (PostgreSQL)",
+   "postgres": "https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/main.yml#L152 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/main.yml#L185 step: pnpm exec vitest run --root apps/router-api src/app/db/migrations.spec.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec vitest run --root apps/router-api src/app/db/migrations.spec.ts",
+   "library": null,
+   "app_test": "test target: `pnpm exec vitest run --root apps/router-api src/app/db/migrations.spec.ts` in .",
+   "step_env": {},
+   "env": {
+    "CR_TEST_POSTGRES_URL": "postgres://router:router@127.0.0.1:5432/router",
+    "CR_API_CONFIG_FILE": "/nonexistent.yaml",
+    "CR_API_DATABASE__TYPE": "postgres",
+    "CR_API_DATABASE__URL": "postgres://router:router@127.0.0.1:5432/router",
+    "CR_API_AUTH__SECRET": "ci-secret-not-used-for-anything-real-32"
+   },
+   "regex": "router\\-api\\ migrations\\ \\(PostgreSQL\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "pull-request.yml",
+   ".github/workflows/pull-request.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Super-Protocol/confidential-router/67a7445186a73631a68b47e8d671efcb2a2aa7b8/.github/workflows/main.yml#L185",
+  "",
+  ""
+ ]
+}

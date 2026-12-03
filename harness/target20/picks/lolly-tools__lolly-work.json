@@ -1,0 +1,69 @@
+{
+ "workflow_file": "pr-qualification.yml",
+ "workflow_path": ".github/workflows/pr-qualification.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "ci",
+ "test_job_names": [
+  "CI / test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "test",
+   "postgres": "https://raw.githubusercontent.com/lolly-tools/lolly-work/d21d19b39b095f3851a4252daf39746a6f22670b/.github/workflows/ci.yml#L95 services.postgres.image docker.io/library/postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lolly-tools/lolly-work/d21d19b39b095f3851a4252daf39746a6f22670b/.github/workflows/ci.yml#L175 step: pnpm test",
+     "https://raw.githubusercontent.com/lolly-tools/lolly-work/d21d19b39b095f3851a4252daf39746a6f22670b/package.json#L44 test: node --test \"tests/**/*.test.ts\""
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {
+    "LW_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/lollywork_test",
+    "LW_TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "LW_TEST_S3_CREDENTIAL": "lollywork:lollywork-test-only",
+    "LOLLY_LINEAGE_SOURCE": "${{ github.workspace }}/qualification-lineage"
+   },
+   "env": {
+    "LW_TEST_DATABASE_URL": "postgres://postgres:postgres@localhost:5432/lollywork_test",
+    "LW_TEST_S3_ENDPOINT": "http://127.0.0.1:9000",
+    "LW_TEST_S3_CREDENTIAL": "lollywork:lollywork-test-only",
+    "LOLLY_LINEAGE_SOURCE": "${{ github.workspace }}/qualification-lineage"
+   },
+   "regex": "CI / test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [
+  [
+   "pr-qualification.yml",
+   ".github/workflows/deployment-qualification.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/lolly-tools/lolly-work/d21d19b39b095f3851a4252daf39746a6f22670b/package.json#L44",
+  "",
+  ""
+ ]
+}

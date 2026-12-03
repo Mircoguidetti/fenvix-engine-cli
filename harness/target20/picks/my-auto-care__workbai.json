@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/my-auto-care/workbai/aff4d32ec5ab8f8a0c3b1dc59f12ad7e6677024b/.github/workflows/ci.yml#L15 services.postgres.image postgres:16",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/my-auto-care/workbai/aff4d32ec5ab8f8a0c3b1dc59f12ad7e6677024b/.github/workflows/ci.yml#L45 step: python -m pytest tests/ -v"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "python -m pytest tests/ -v",
+   "library": null,
+   "app_test": "test target: `python -m pytest tests/ -v` in .",
+   "step_env": {},
+   "env": {
+    "WORKBAI_TEST_DATABASE_URL": "postgresql://workbai:workbai@localhost:5432/workbai_test"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/my-auto-care/workbai/aff4d32ec5ab8f8a0c3b1dc59f12ad7e6677024b/.github/workflows/ci.yml#L45",
+  "",
+  ""
+ ]
+}

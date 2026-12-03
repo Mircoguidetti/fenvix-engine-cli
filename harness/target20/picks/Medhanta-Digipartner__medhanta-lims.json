@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "ci"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "ci",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Medhanta-Digipartner/medhanta-lims/deac236aa65e6988da7f4dc8308ce3c321fea597/.github/workflows/ci.yml#L13 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Medhanta-Digipartner/medhanta-lims/deac236aa65e6988da7f4dc8308ce3c321fea597/.github/workflows/ci.yml#L29 step: npm test",
+     "https://raw.githubusercontent.com/Medhanta-Digipartner/medhanta-lims/deac236aa65e6988da7f4dc8308ce3c321fea597/package.json#L20 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "TEST_DATABASE_URL": "postgres://lims_owner:dev@localhost:5432/lims_test"
+   },
+   "regex": "ci",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/Medhanta-Digipartner/medhanta-lims/deac236aa65e6988da7f4dc8308ce3c321fea597/package.json#L20",
+  "https://raw.githubusercontent.com/Medhanta-Digipartner/medhanta-lims/deac236aa65e6988da7f4dc8308ce3c321fea597/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/LeapAutomation/bug-report-widget/c11769a68d87a099cde0518b7b17fb817d97bd6c/.github/workflows/test.yml#L22 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/LeapAutomation/bug-report-widget/c11769a68d87a099cde0518b7b17fb817d97bd6c/.github/workflows/test.yml#L52 step: npm test --prefix packages/widget",
+     "https://raw.githubusercontent.com/LeapAutomation/bug-report-widget/c11769a68d87a099cde0518b7b17fb817d97bd6c/packages/widget/package.json#L15 test: node --test tests/*.test.js"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test --prefix packages/widget",
+   "library": null,
+   "app_test": "test target: `npm test --prefix packages/widget` in .",
+   "step_env": {},
+   "env": {
+    "BUG_REPORT_PG_DSN": "postgresql://postgres:postgres@localhost:5432/postgres"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/LeapAutomation/bug-report-widget/c11769a68d87a099cde0518b7b17fb817d97bd6c/packages/widget/package.json#L15",
+  "",
+  ""
+ ]
+}

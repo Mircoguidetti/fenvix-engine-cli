@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci-academico.yml",
+ "caller_job": "academico",
+ "test_job_names": [
+  "academico / ms\\-academico"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "dev",
+    "test",
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "pruebas",
+   "name": "ms-academico",
+   "postgres": "https://raw.githubusercontent.com/SB-Solutions-EC/AulaConecta/ea3c5cdde89c9cffd2efbbebc51ed9eb6cbd1b11/.github/workflows/ci-academico.yml#L24 services.postgres.image postgres:16.15-alpine3.24",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SB-Solutions-EC/AulaConecta/ea3c5cdde89c9cffd2efbbebc51ed9eb6cbd1b11/.github/workflows/ci-academico.yml#L67 step: npm run test:cov",
+     "https://raw.githubusercontent.com/SB-Solutions-EC/AulaConecta/ea3c5cdde89c9cffd2efbbebc51ed9eb6cbd1b11/services/ms-academico/package.json#L17 test:cov: vitest run --coverage"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:cov",
+   "library": null,
+   "app_test": "test target: `npm run test:cov` in services/ms-academico",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://usr_academico@localhost:5432/db_academico"
+   },
+   "regex": "academico / ms\\-academico",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci-notificaciones.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/SB-Solutions-EC/AulaConecta/ea3c5cdde89c9cffd2efbbebc51ed9eb6cbd1b11/services/ms-academico/package.json#L17",
+  "https://raw.githubusercontent.com/SB-Solutions-EC/AulaConecta/ea3c5cdde89c9cffd2efbbebc51ed9eb6cbd1b11/services/ms-academico/vitest.config.mts",
+  "config without a serial key"
+ ]
+}

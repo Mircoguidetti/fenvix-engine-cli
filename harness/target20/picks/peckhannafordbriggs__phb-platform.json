@@ -1,0 +1,65 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Typecheck,\\ lint,\\ test,\\ build"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "verify",
+   "name": "Typecheck, lint, test, build",
+   "postgres": "https://raw.githubusercontent.com/peckhannafordbriggs/phb-platform/31d3ea5a88eeba0ab5e3cedaeeb73248e075d5e6/.github/workflows/ci.yml#L27 services.postgres.image pgvector/pgvector:pg17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/peckhannafordbriggs/phb-platform/31d3ea5a88eeba0ab5e3cedaeeb73248e075d5e6/.github/workflows/ci.yml#L92 step: npm test",
+     "https://raw.githubusercontent.com/peckhannafordbriggs/phb-platform/31d3ea5a88eeba0ab5e3cedaeeb73248e075d5e6/package.json#L15 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in .",
+   "step_env": {},
+   "env": {
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/phb_platform",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/phb_platform_test",
+    "AUTH_SECRET": "ci-placeholder-not-a-secret",
+    "AUTH_MICROSOFT_ENTRA_ID_ID": "00000000-0000-0000-0000-000000000000",
+    "AUTH_MICROSOFT_ENTRA_ID_TENANT_ID": "00000000-0000-0000-0000-000000000000",
+    "ALLOWED_EMAIL_DOMAINS": "example.invalid",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "Typecheck,\\ lint,\\ test,\\ build",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/peckhannafordbriggs/phb-platform/31d3ea5a88eeba0ab5e3cedaeeb73248e075d5e6/vitest.config.mts#L24",
+  "https://raw.githubusercontent.com/peckhannafordbriggs/phb-platform/31d3ea5a88eeba0ab5e3cedaeeb73248e075d5e6/vitest.config.mts#L24",
+  ""
+ ]
+}

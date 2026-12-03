@@ -1,0 +1,61 @@
+{
+ "workflow_file": "deploy-dev.yml",
+ "workflow_path": ".github/workflows/deploy-dev.yml",
+ "test_workflow_file": ".github/workflows/deploy-dev.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Deploy\\ Balanz\\ DEV"
+ ],
+ "events": [],
+ "jobs": [
+  {
+   "job_id": "deploy",
+   "name": "Deploy Balanz DEV",
+   "postgres": "https://raw.githubusercontent.com/hemia-labs/balanz/137ff7684eb0d0fc9cef222982f051915000f44d/.github/workflows/deploy-dev.yml#L36 services.postgres.image postgres:16",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/hemia-labs/balanz/137ff7684eb0d0fc9cef222982f051915000f44d/.github/workflows/deploy-dev.yml#L67 step: node --test infra/deploy/deploy-release.test.cjs infra/deploy/retain-releases.test.cjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/hemia-labs/balanz/137ff7684eb0d0fc9cef222982f051915000f44d/.github/workflows/deploy-dev.yml#L257 step `Install and activate release`: pm2 start \"$1/ecosystem.config.cjs\" --only balanz-web-dev,balanz-api-dev,balanz-worker-dev || return",
+   "cmd": "node --test infra/deploy/deploy-release.test.cjs infra/deploy/retain-releases.test.cjs",
+   "library": null,
+   "app_test": "test target: `node --test infra/deploy/deploy-release.test.cjs infra/deploy/retain-releases.test.cjs` in .",
+   "step_env": {},
+   "env": {
+    "SECRETS_ENABLED": "false",
+    "NODE_ENV": "test",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "baseline-ci-only",
+    "DB_DATABASE": "postgres",
+    "PGPASSWORD": "baseline-ci-only",
+    "SSH_PRIVATE_KEY": "${{ secrets.VPS_DEPLOY_SSH_PRIVATE_KEY }}",
+    "SSH_KNOWN_HOSTS": "${{ vars.VPS_SSH_KNOWN_HOSTS }}",
+    "API_ENV": "${{ secrets.BALANZ_API_ENV }}",
+    "WORKER_ENV": "${{ secrets.BALANZ_WORKER_ENV }}",
+    "MIGRATION_ENV": "${{ secrets.BALANZ_MIGRATION_ENV }}"
+   },
+   "regex": "Deploy\\ Balanz\\ DEV",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/hemia-labs/balanz/137ff7684eb0d0fc9cef222982f051915000f44d/.github/workflows/deploy-dev.yml#L67",
+  "",
+  ""
+ ]
+}

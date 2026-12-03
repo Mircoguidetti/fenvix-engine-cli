@@ -1,0 +1,70 @@
+{
+ "workflow_file": "test-scraper.yml",
+ "workflow_path": ".github/workflows/test-scraper.yml",
+ "test_workflow_file": ".github/workflows/test-scraper.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SAAADT-Developer-Studio/agora/e2918f6302814d2c05eaf9df643937c657d6e8de/.github/workflows/test-scraper.yml#L19 services.postgres.image postgres:17",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SAAADT-Developer-Studio/agora/e2918f6302814d2c05eaf9df643937c657d6e8de/.github/workflows/test-scraper.yml#L51 step: uv run --package scraper --directory scraper pytest"
+    ]
+   },
+   "key_env": [
+    "OPENROUTER_API_KEY",
+    "OPENAI_API_KEY"
+   ],
+   "backend_start": null,
+   "cmd": "uv run --package scraper --directory scraper pytest",
+   "library": null,
+   "app_test": "test target: `uv run --package scraper --directory scraper pytest` in .",
+   "step_env": {
+    "APP_ENV": "test",
+    "OPENROUTER_API_KEY": "test_key_not_used_in_unit_tests",
+    "OPENAI_API_KEY": "test_key_not_used_in_unit_tests",
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/test",
+    "RANKING_TEST_DATABASE_URL": "postgresql://postgres:test@localhost:5432/test",
+    "PEXELS_API_KEY": "test_key_not_used_in_unit_tests"
+   },
+   "env": {
+    "APP_ENV": "test",
+    "OPENROUTER_API_KEY": "test_key_not_used_in_unit_tests",
+    "OPENAI_API_KEY": "test_key_not_used_in_unit_tests",
+    "DATABASE_URL": "postgresql://postgres:test@localhost:5432/test",
+    "RANKING_TEST_DATABASE_URL": "postgresql://postgres:test@localhost:5432/test",
+    "PEXELS_API_KEY": "test_key_not_used_in_unit_tests"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/SAAADT-Developer-Studio/agora/e2918f6302814d2c05eaf9df643937c657d6e8de/.github/workflows/test-scraper.yml#L51",
+  "",
+  ""
+ ]
+}

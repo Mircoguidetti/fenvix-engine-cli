@@ -1,0 +1,79 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration\\ \\(plain,\\ shard\\ .+?/4\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "development"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration (${{ matrix.mode }}, shard ${{ matrix.shard }}/4)",
+   "postgres": "https://raw.githubusercontent.com/saroh-labs/saroh/a8180919fbbfe936bd4c9c1ab40b993482357acb/.github/workflows/ci.yml#L508 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/saroh-labs/saroh/a8180919fbbfe936bd4c9c1ab40b993482357acb/.github/workflows/ci.yml#L543 step: pnpm exec jest -c jest.integration.config.js --shard=${{ matrix.shard }}/4"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm exec jest -c jest.integration.config.js --shard=${{ matrix.shard }}/4",
+   "library": null,
+   "app_test": "test target: `pnpm exec jest -c jest.integration.config.js --shard=${{ matrix.shard }}/4` in apps/api.saroh.in",
+   "step_env": {},
+   "env": {
+    "SKIP_ENV_VALIDATION": "1",
+    "DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/saroh_ci_dummy",
+    "BETTER_AUTH_SECRET": "ci-placeholder-secret-at-least-32-characters",
+    "APIKEY_ENC_KEY": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "WEBHOOK_SECRET_KEY": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+    "BETTER_AUTH_URL": "http://localhost:3333",
+    "APP_URL": "http://localhost:3003",
+    "CORS_ORIGIN": "http://localhost:3000",
+    "EMAIL_FROM": "Saroh <noreply@saroh.in>",
+    "NEXT_PUBLIC_ACCOUNTS_URL": "http://localhost:3000",
+    "NEXT_PUBLIC_API_URL": "http://localhost:3333",
+    "NEXT_PUBLIC_BETTER_AUTH_URL": "http://localhost:3333",
+    "NEXT_PUBLIC_ROOT_DOMAIN": "saroh.app",
+    "TEST_DATABASE_URL": "postgresql://postgres:postgres@localhost:5432/saroh_test",
+    "TEST_RLS": "${{ matrix.mode == 'rls' && 'on' || '' }}"
+   },
+   "regex": "Integration\\ \\(plain,\\ shard\\ .+?/4\\)",
+   "matrix": {
+    "shard_axes": [
+     "shard"
+    ],
+    "first_entry": {
+     "mode": "plain"
+    },
+    "dynamic": false,
+    "cmd_shard": true
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "sharding (shard) https://raw.githubusercontent.com/saroh-labs/saroh/a8180919fbbfe936bd4c9c1ab40b993482357acb/.github/workflows/ci.yml#L543",
+  "",
+  ""
+ ]
+}

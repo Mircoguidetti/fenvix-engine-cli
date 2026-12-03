@@ -1,0 +1,59 @@
+{
+ "workflow_file": "api-ci.yml",
+ "workflow_path": ".github/workflows/api-ci.yml",
+ "test_workflow_file": ".github/workflows/api-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "api"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "api",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Internet-Kahve/akar-app/8f4baa7dc8bd01460c2251dda95a2951a3223863/.github/workflows/api-ci.yml#L44 step: docker run --rm -e DATABASE_URL=postgres",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Internet-Kahve/akar-app/8f4baa7dc8bd01460c2251dda95a2951a3223863/.github/workflows/api-ci.yml#L36 step: npm test -w @akar/api",
+     "https://raw.githubusercontent.com/Internet-Kahve/akar-app/8f4baa7dc8bd01460c2251dda95a2951a3223863/package.json#L19 test: node --import tsx --test packages/domain/src/*.test.ts packages/api-client/src/*.test.ts apps/web/src/lib/*.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test -w @akar/api",
+   "library": null,
+   "app_test": "test target: `npm test -w @akar/api` in .",
+   "step_env": {},
+   "env": {},
+   "regex": "api",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Internet-Kahve/akar-app/8f4baa7dc8bd01460c2251dda95a2951a3223863/package.json#L19",
+  "",
+  ""
+ ]
+}

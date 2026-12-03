@@ -1,0 +1,71 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Backend\\ \\(Node\\ 18\\)"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main",
+    "develop"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": "Backend (Node 18)",
+   "postgres": "https://raw.githubusercontent.com/swaragh-092/e-commerce/8dfd1a4f5513ad17cad44cf886206ff6ff54bf9f/.github/workflows/ci.yml#L33 services.postgres.image postgres:15-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/swaragh-092/e-commerce/8dfd1a4f5513ad17cad44cf886206ff6ff54bf9f/.github/workflows/ci.yml#L78 step: npm test || echo \"\u26a0\ufe0f  No tests yet \u2014 skipping\"",
+     "https://raw.githubusercontent.com/swaragh-092/e-commerce/8dfd1a4f5513ad17cad44cf886206ff6ff54bf9f/server/package.json#L9 test: vitest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": "https://raw.githubusercontent.com/swaragh-092/e-commerce/8dfd1a4f5513ad17cad44cf886206ff6ff54bf9f/.github/workflows/ci.yml#L82 step `Verify build starts cleanly`: timeout 10 node index.js &",
+   "cmd": "npm test || echo \"\u26a0\ufe0f  No tests yet \u2014 skipping\"",
+   "library": null,
+   "app_test": "test target: `npm test || echo \"\u26a0\ufe0f  No tests yet \u2014 skipping\"` in server",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "PORT": "5000",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "ecommerce_test",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "testpass",
+    "JWT_ACCESS_SECRET": "ci-access-secret",
+    "JWT_REFRESH_SECRET": "ci-refresh-secret",
+    "JWT_ACCESS_EXPIRES": "15m",
+    "JWT_REFRESH_EXPIRES": "7d",
+    "CLIENT_URL": "http://localhost:5173",
+    "APP_MODE": "ecommerce"
+   },
+   "regex": "Backend\\ \\(Node\\ 18\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/swaragh-092/e-commerce/8dfd1a4f5513ad17cad44cf886206ff6ff54bf9f/server/package.json#L9",
+  "",
+  ""
+ ]
+}

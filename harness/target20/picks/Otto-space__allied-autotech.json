@@ -1,0 +1,69 @@
+{
+ "workflow_file": "backend-database-safety.yml",
+ "workflow_path": ".github/workflows/backend-database-safety.yml",
+ "test_workflow_file": ".github/workflows/backend-database-safety.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "database\\-contract"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "database-contract",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Otto-space/allied-autotech/82a8f7d82ee24809e102fae39d3c3274b7f5915c/.github/workflows/backend-database-safety.yml#L33 services.postgres.image postgres:18",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Otto-space/allied-autotech/82a8f7d82ee24809e102fae39d3c3274b7f5915c/.github/workflows/backend-database-safety.yml#L60 step: node --test scripts/deployment/migration-inputs.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test scripts/deployment/migration-inputs.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test scripts/deployment/migration-inputs.test.mjs` in backend",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_NAME": "allied_allie_care_acceptance_ci",
+    "DB_USER": "postgres",
+    "DB_PASSWORD": "isolated-ci-only-password",
+    "DB_SSL_MODE": "disable",
+    "CONFIRM_EMPTY_MIGRATION_DATABASE": "true",
+    "TEST_DB_NAME": "allied_allie_care_acceptance_ci",
+    "RUN_DATABASE_TESTS": "true",
+    "RUN_DATABASE_SAFETY_TESTS": "true",
+    "PUBLIC_LAUNCH_MODE": "full"
+   },
+   "regex": "database\\-contract",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Otto-space/allied-autotech/82a8f7d82ee24809e102fae39d3c3274b7f5915c/.github/workflows/backend-database-safety.yml#L60",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "workflow_file": "alerts-ci.yml",
+ "workflow_path": ".github/workflows/alerts-ci.yml",
+ "test_workflow_file": ".github/workflows/alerts-ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "test"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Pursuit-ADE/-Palo-alto-capstone/560186196eb38ae79edf3681a8b19b47400ebc5a/.github/workflows/alerts-ci.yml#L30 services.postgres.image postgres:16-alpine",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Pursuit-ADE/-Palo-alto-capstone/560186196eb38ae79edf3681a8b19b47400ebc5a/.github/workflows/alerts-ci.yml#L51 step: npm test",
+     "https://raw.githubusercontent.com/Pursuit-ADE/-Palo-alto-capstone/560186196eb38ae79edf3681a8b19b47400ebc5a/alerts/package.json#L11 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm test",
+   "library": null,
+   "app_test": "test target: `npm test` in alerts",
+   "step_env": {},
+   "env": {
+    "MIGRATION_DATABASE_URL": "postgres://copilot_owner:ci_only@localhost:5432/alerts",
+    "ALERTS_DATABASE_URL": "postgres://alerts_app:alerts_local_dev@localhost:5432/alerts"
+   },
+   "regex": "test",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [
+  [
+   "ci.yml",
+   ".github/workflows/ci.yml"
+  ]
+ ],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/Pursuit-ADE/-Palo-alto-capstone/560186196eb38ae79edf3681a8b19b47400ebc5a/alerts/vitest.config.ts#L9",
+  "https://raw.githubusercontent.com/Pursuit-ADE/-Palo-alto-capstone/560186196eb38ae79edf3681a8b19b47400ebc5a/alerts/vitest.config.ts#L9",
+  ""
+ ]
+}

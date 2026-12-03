@@ -1,0 +1,65 @@
+{
+ "workflow_file": "test.yml",
+ "workflow_path": ".github/workflows/test.yml",
+ "test_workflow_file": ".github/workflows/test.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "CKAN\\ 2\\.9"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "test",
+   "name": "CKAN ${{ matrix.ckan-version }}",
+   "postgres": "https://raw.githubusercontent.com/OpenGov-OpenData/ckanext-opendata_theme/aeed3365d9f5a062c80259c3de71cfc4affe2426/.github/workflows/test.yml#L39 services.postgres.image ckan/ckan-postgres-dev:${{ matrix.ckan-version }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/OpenGov-OpenData/ckanext-opendata_theme/aeed3365d9f5a062c80259c3de71cfc4affe2426/.github/workflows/test.yml#L74 step: pytest --ckan-ini=test.ini --cov=ckanext.opendata_theme --cov-report xml:coverage.xml --disable-warnings --cov-fail-under=${CODE_COVERAGE_THRESHOLD_REQUIRED} ck"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pytest --ckan-ini=test.ini --cov=ckanext.opendata_theme --cov-report xml:coverage.xml --disable-warnings --cov-fail-under=${CODE_COVERAGE_THRESHOLD_REQUIRED} ckanext/opendata_theme/tests",
+   "library": null,
+   "app_test": "test target: `pytest --ckan-ini=test.ini --cov=ckanext.opendata_theme --cov-report xml:coverage.xml --disable-warnings --cov-fail-under=${CODE_COVERAGE_THRESHOLD_REQUIRED} ck` in .",
+   "step_env": {},
+   "env": {
+    "CKAN_SQLALCHEMY_URL": "postgresql://ckan_default:pass@postgres/ckan_test",
+    "CKAN_DATASTORE_WRITE_URL": "postgresql://datastore_write:pass@postgres/datastore_test",
+    "CKAN_DATASTORE_READ_URL": "postgresql://datastore_read:pass@postgres/datastore_test",
+    "CKAN_SOLR_URL": "http://solr:8983/solr/ckan",
+    "CKAN_REDIS_URL": "redis://redis:6379/1",
+    "SONAR_TOKEN": "${{ secrets.SONAR_API_TOKEN }}",
+    "SONAR_HOST_URL": "${{ secrets.SONAR_EXTERNAL_URL }}"
+   },
+   "regex": "CKAN\\ 2\\.9",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "ckan-version": "2.9",
+     "ckan-image": "ckan/ckan-dev:2.9-py3.9",
+     "solr-version": "8"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/OpenGov-OpenData/ckanext-opendata_theme/aeed3365d9f5a062c80259c3de71cfc4affe2426/.github/workflows/test.yml#L74",
+  "https://raw.githubusercontent.com/OpenGov-OpenData/ckanext-opendata_theme/aeed3365d9f5a062c80259c3de71cfc4affe2426/tox.ini",
+  "config without -n"
+ ]
+}

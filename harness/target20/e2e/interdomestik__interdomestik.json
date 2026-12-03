@@ -1,0 +1,45 @@
+{
+ "repo": "interdomestik/interdomestik",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-gate",
+   "name": "e2e-gate",
+   "file": ".github/workflows/ci.yml",
+   "tool": "other",
+   "parallel": "unknown",
+   "runs_on": "ubuntu-latest",
+   "why": "",
+   "evidence": "https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/ci.yml",
+   "regex": "e2e\\-gate( \\(.*\\))?",
+   "matrix_jobs": 1
+  },
+  {
+   "job_id": "e2e-runner",
+   "name": "PR E2E Runner (${{ matrix.lane }})",
+   "file": ".github/workflows/e2e-pr.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/e2e-pr.yml",
+   "regex": "PR\\ E2E\\ Runner\\ \\(.*?\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  },
+  {
+   "job_id": "rc-gate",
+   "name": "RC Command Pack",
+   "file": ".github/workflows/release-candidate.yml",
+   "tool": "playwright",
+   "parallel": "serial",
+   "runs_on": [
+    "self-hosted",
+    "interdomestik-linux"
+   ],
+   "why": "--workers=1",
+   "evidence": "https://raw.githubusercontent.com/interdomestik/interdomestik/593a592c0a60fb9e5980877e42273798a530bdaf/.github/workflows/release-candidate.yml",
+   "regex": "RC\\ Command\\ Pack( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

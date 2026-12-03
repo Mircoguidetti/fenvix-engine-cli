@@ -1,0 +1,60 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "checks"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": false,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "checks",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/mameoffice/mame-inout/930f36b94b86f8266fd6a497ecbcd38155e090e9/.github/workflows/ci.yml#L61 compose step: docker compose -p mame-inout-test -f compose.yaml -f compose.test.yaml run (postgres image in compose.yaml)",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/mameoffice/mame-inout/930f36b94b86f8266fd6a497ecbcd38155e090e9/.github/workflows/ci.yml#L54 step: node --test tests/performance/m07-guards.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "node --test tests/performance/m07-guards.test.mjs",
+   "library": null,
+   "app_test": "test target: `node --test tests/performance/m07-guards.test.mjs` in .",
+   "step_env": {},
+   "env": {
+    "APP_ORIGIN": "http://localhost:8081",
+    "HTTP_PORT": "8081",
+    "E2E_ORIGIN": "http://localhost:8081",
+    "NEXT_TELEMETRY_DISABLED": "1"
+   },
+   "regex": "checks",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/mameoffice/mame-inout/930f36b94b86f8266fd6a497ecbcd38155e090e9/.github/workflows/ci.yml#L54",
+  "",
+  ""
+ ]
+}

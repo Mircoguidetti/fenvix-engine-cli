@@ -1,0 +1,62 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "stack\\ \\(amd64\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "stack",
+   "name": "stack (${{ matrix.arch }})",
+   "postgres": "https://raw.githubusercontent.com/lakka-ai/lakka/241c06ec49f02567a04e276fd3e7c3acd7bf97b2/.github/workflows/ci.yml#L289 compose step: docker compose -f compose.yaml -f docker/compose.e2e.yaml up (postgres image in docker/compose.dev.yaml)",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/lakka-ai/lakka/241c06ec49f02567a04e276fd3e7c3acd7bf97b2/.github/workflows/ci.yml#L307 step: pnpm test:compat",
+     "https://raw.githubusercontent.com/lakka-ai/lakka/241c06ec49f02567a04e276fd3e7c3acd7bf97b2/package.json#L26 test:compat: vitest run --config vitest.compat.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test:compat",
+   "library": null,
+   "app_test": "test target: `pnpm test:compat` in .",
+   "step_env": {},
+   "env": {
+    "LAKKA_E2E_REQUIRE_FIRST_RUN": "1"
+   },
+   "regex": "stack\\ \\(amd64\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "arch": "amd64",
+     "runner": "ubuntu-24.04"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/lakka-ai/lakka/241c06ec49f02567a04e276fd3e7c3acd7bf97b2/package.json#L26",
+  "https://raw.githubusercontent.com/lakka-ai/lakka/241c06ec49f02567a04e276fd3e7c3acd7bf97b2/vitest.compat.config.ts",
+  "config without a serial key"
+ ]
+}

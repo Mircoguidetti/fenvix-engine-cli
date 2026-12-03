@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Integration"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": "Integration",
+   "postgres": "https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/.github/workflows/ci.yml#L117 services.postgres.image pgvector/pgvector:pg16",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/.github/workflows/ci.yml#L141 step: npm run test:integration",
+     "https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/package.json#L15 test:integration: vitest run --config vitest.integration.config.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npm run test:integration",
+   "library": null,
+   "app_test": "test target: `npm run test:integration` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci"
+   },
+   "env": {
+    "TEST_DATABASE_URL": "postgresql://ci:ci@localhost:5432/ci"
+   },
+   "regex": "Integration",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "vitest config https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/vitest.integration.config.ts#L20",
+  "https://raw.githubusercontent.com/howellandgibbs/govroll/84df8b47ee6f0bbb613ed587f03e2052ae6ea60d/vitest.integration.config.ts#L20",
+  ""
+ ]
+}

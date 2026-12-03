@@ -1,0 +1,18 @@
+{
+ "repo": "steel-so/steel",
+ "jobs": [
+  {
+   "job_id": "e2e-tests",
+   "name": "E2E Tests (${{ matrix.shard }}/3)",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "${{ vars.CI_RUNNER_4VCPU || 'avrea-ubuntu-latest-4-vcpu' }}",
+   "why": "matrix of 3 jobs",
+   "evidence": "https://raw.githubusercontent.com/steel-so/steel/d6ad713f3425081040898f0d7646d4ef015bc4bc/.github/workflows/ci.yml",
+   "regex": "E2E\\ Tests\\ \\(.*?/3\\)( \\(.*\\))?",
+   "matrix_jobs": 3
+  }
+ ],
+ "other_workflows": []
+}

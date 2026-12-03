@@ -1,0 +1,55 @@
+{
+ "workflow_file": "publish.yml",
+ "workflow_path": ".github/workflows/publish.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": "gates",
+ "test_job_names": [
+  "gates / integration \\(16\\)"
+ ],
+ "events": [
+  {
+   "event": "push"
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "integration",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/fraiseql/semis/69b58af785a69eb9c9934a17471ff8980c781920/.github/workflows/ci.yml#L65 services.postgres.image postgres:${{ matrix.postgresql }}",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/fraiseql/semis/69b58af785a69eb9c9934a17471ff8980c781920/.github/workflows/ci.yml#L26 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in .",
+   "step_env": {},
+   "env": {
+    "SEMIS_TEST_DATABASE_URL": "postgresql://semis:semis@localhost:5432/semis_test"
+   },
+   "regex": "gates / integration \\(16\\)",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {
+     "postgresql": "16"
+    },
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/fraiseql/semis/69b58af785a69eb9c9934a17471ff8980c781920/.github/workflows/ci.yml#L26",
+  "https://raw.githubusercontent.com/fraiseql/semis/69b58af785a69eb9c9934a17471ff8980c781920/pyproject.toml",
+  "config without -n"
+ ]
+}

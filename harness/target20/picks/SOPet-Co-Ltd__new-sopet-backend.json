@@ -1,0 +1,68 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "full"
+ ],
+ "events": [
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "full",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/SOPet-Co-Ltd/new-sopet-backend/cf0921295cdf36958bbd740c40c6973b05edaae8/.github/workflows/ci.yml#L66 services.postgres.image postgres:16",
+   "runner": "jest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/SOPet-Co-Ltd/new-sopet-backend/cf0921295cdf36958bbd740c40c6973b05edaae8/.github/workflows/ci.yml#L114 step: yarn test",
+     "https://raw.githubusercontent.com/SOPet-Co-Ltd/new-sopet-backend/cf0921295cdf36958bbd740c40c6973b05edaae8/package.json#L20 test: jest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "yarn test",
+   "library": null,
+   "app_test": "test target: `yarn test` in .",
+   "step_env": {},
+   "env": {
+    "NODE_ENV": "test",
+    "JWT_SECRET": "ci-dummy-jwt-secret-not-for-production",
+    "BEAM_API_BASE_URL": "https://playground.api.beamcheckout.com",
+    "BEAM_MERCHANT_ID": "ci_dummy_merchant",
+    "BEAM_API_KEY": "ci_dummy_api_key",
+    "BEAM_PUBLISHABLE_KEY": "ci_dummy_publishable_key",
+    "BEAM_WEBHOOK_SECRET": "Y2lfZHVtbXk=",
+    "DB_HOST": "localhost",
+    "DB_PORT": "5432",
+    "DB_USERNAME": "postgres",
+    "DB_PASSWORD": "postgres",
+    "DB_NAME": "sopet_ecommerce",
+    "DB_SSL": "false"
+   },
+   "regex": "full",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "jest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "jest default workers (no --runInBand) https://raw.githubusercontent.com/SOPet-Co-Ltd/new-sopet-backend/cf0921295cdf36958bbd740c40c6973b05edaae8/package.json#L20",
+  "https://raw.githubusercontent.com/SOPet-Co-Ltd/new-sopet-backend/cf0921295cdf36958bbd740c40c6973b05edaae8/package.json",
+  "config without a serial key"
+ ]
+}

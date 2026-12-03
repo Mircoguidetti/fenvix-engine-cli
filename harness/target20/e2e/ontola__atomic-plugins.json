@@ -1,0 +1,18 @@
+{
+ "repo": "ontola/atomic-plugins",
+ "jobs": [],
+ "other_workflows": [
+  {
+   "job_id": "e2e-plugin-system",
+   "name": "E2E: generic plugin system",
+   "file": ".github/workflows/ci.yml",
+   "tool": "playwright",
+   "parallel": "parallel",
+   "runs_on": "ubuntu-latest",
+   "why": "Playwright default workers (half the runner's cores)",
+   "evidence": "https://raw.githubusercontent.com/ontola/atomic-plugins/aed443e3e49c1fcdbab3132336f7b91b293b609a/.github/workflows/ci.yml",
+   "regex": "E2E:\\ generic\\ plugin\\ system( \\(.*\\))?",
+   "matrix_jobs": 1
+  }
+ ]
+}

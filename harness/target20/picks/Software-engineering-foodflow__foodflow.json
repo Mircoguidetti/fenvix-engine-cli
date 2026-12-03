@@ -1,0 +1,64 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "backend"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "backend",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Software-engineering-foodflow/foodflow/3b0faf97b9e91326c282f0a24d5f131fd4a196ae/.github/workflows/ci.yml#L20 services.db.image postgres:17-alpine",
+   "runner": "pytest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Software-engineering-foodflow/foodflow/3b0faf97b9e91326c282f0a24d5f131fd4a196ae/.github/workflows/ci.yml#L69 step: uv run pytest"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "uv run pytest",
+   "library": null,
+   "app_test": "test target: `uv run pytest` in backend",
+   "step_env": {},
+   "env": {
+    "APP_ENV": "test",
+    "DATABASE_URL": "postgresql+psycopg://foodflow:foodflow_ci@127.0.0.1:5432/foodflow",
+    "TEST_DATABASE_URL": "postgresql+psycopg://foodflow:foodflow_ci@127.0.0.1:5432/foodflow_test",
+    "JWT_SECRET": "ci-only-jwt-secret-with-at-least-32-bytes",
+    "PGPASSWORD": "foodflow_ci"
+   },
+   "regex": "backend",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "pytest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "no",
+  "pytest without -n https://raw.githubusercontent.com/Software-engineering-foodflow/foodflow/3b0faf97b9e91326c282f0a24d5f131fd4a196ae/.github/workflows/ci.yml#L69",
+  "https://raw.githubusercontent.com/Software-engineering-foodflow/foodflow/3b0faf97b9e91326c282f0a24d5f131fd4a196ae/backend/pyproject.toml",
+  "config without -n"
+ ]
+}

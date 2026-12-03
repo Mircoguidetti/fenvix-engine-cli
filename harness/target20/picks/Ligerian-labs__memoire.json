@@ -1,0 +1,63 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "web"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "web",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/Ligerian-labs/memoire/82f14d0bbf8bb264cb060ce54d5c1c3b83215da7/.github/workflows/ci.yml#L21 services.postgres.image postgres:17",
+   "runner": "node:test",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/Ligerian-labs/memoire/82f14d0bbf8bb264cb060ce54d5c1c3b83215da7/.github/workflows/ci.yml#L93 step: pnpm test",
+     "https://raw.githubusercontent.com/Ligerian-labs/memoire/82f14d0bbf8bb264cb060ce54d5c1c3b83215da7/web/package.json#L14 test: ng test --watch=false && pnpm test:server",
+     "https://raw.githubusercontent.com/Ligerian-labs/memoire/82f14d0bbf8bb264cb060ce54d5c1c3b83215da7/web/package.json#L15 test:server: node --test server/*.test.mjs"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in web",
+   "step_env": {},
+   "env": {
+    "CARGO_TERM_COLOR": "never",
+    "MEMOIRE_GATEWAY_BIN": "${{ github.workspace }}/target/debug/memoire-gateway",
+    "MEMOIRE_E2E_DATABASE_URL": "postgres://postgres:postgres@127.0.0.1:5432/postgres",
+    "MEMOIRE_E2E_REUSE_BUILD": "1"
+   },
+   "regex": "web",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "node:test",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "node:test default concurrency https://raw.githubusercontent.com/Ligerian-labs/memoire/82f14d0bbf8bb264cb060ce54d5c1c3b83215da7/web/package.json#L15",
+  "",
+  ""
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "workflow_file": "production.yml",
+ "workflow_path": ".github/workflows/production.yml",
+ "test_workflow_file": ".github/workflows/production.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "migrations"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "migrations",
+   "name": null,
+   "postgres": "https://raw.githubusercontent.com/heist-security/security-advisory/4429bbe934d24383464b7db86ee83aad54b9225f/.github/workflows/production.yml#L25 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/heist-security/security-advisory/4429bbe934d24383464b7db86ee83aad54b9225f/.github/workflows/production.yml#L69 step: npx vitest run tests/canonical-database.test.ts tests/feed-pagination.test.ts"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "npx vitest run tests/canonical-database.test.ts tests/feed-pagination.test.ts",
+   "library": null,
+   "app_test": "test target: `npx vitest run tests/canonical-database.test.ts tests/feed-pagination.test.ts` in .",
+   "step_env": {
+    "TEST_DATABASE_URL": "postgresql://postgres:ci-only-password@localhost:5432/postgres"
+   },
+   "env": {
+    "PGHOST": "localhost",
+    "PGPORT": "5432",
+    "PGUSER": "postgres",
+    "PGPASSWORD": "ci-only-password",
+    "PGDATABASE": "postgres",
+    "DATABASE_URL": "postgresql://postgres:ci-only-password@localhost:5432/postgres",
+    "TEST_DATABASE_URL": "postgresql://postgres:ci-only-password@localhost:5432/postgres"
+   },
+   "regex": "migrations",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/heist-security/security-advisory/4429bbe934d24383464b7db86ee83aad54b9225f/.github/workflows/production.yml#L69",
+  "https://raw.githubusercontent.com/heist-security/security-advisory/4429bbe934d24383464b7db86ee83aad54b9225f/vitest.config.ts",
+  "config without a serial key"
+ ]
+}

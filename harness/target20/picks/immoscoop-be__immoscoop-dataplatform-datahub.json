@@ -1,0 +1,59 @@
+{
+ "workflow_file": "ci.yml",
+ "workflow_path": ".github/workflows/ci.yml",
+ "test_workflow_file": ".github/workflows/ci.yml",
+ "caller_job": null,
+ "test_job_names": [
+  "Type\\-check,\\ test\\ and\\ check\\ the\\ docs"
+ ],
+ "events": [
+  {
+   "event": "push"
+  },
+  {
+   "event": "pull_request",
+   "fork_ok": true,
+   "branches": null
+  }
+ ],
+ "jobs": [
+  {
+   "job_id": "check",
+   "name": "Type-check, test and check the docs",
+   "postgres": "https://raw.githubusercontent.com/immoscoop-be/immoscoop-dataplatform-datahub/72c1afbe2efe5ef8fad381dc5f12b49fc902c723/.github/workflows/ci.yml#L22 services.postgres.image postgres:17",
+   "runner": "vitest",
+   "e2e": false,
+   "evidence": {
+    "runner": [
+     "https://raw.githubusercontent.com/immoscoop-be/immoscoop-dataplatform-datahub/72c1afbe2efe5ef8fad381dc5f12b49fc902c723/.github/workflows/ci.yml#L45 step: pnpm test",
+     "https://raw.githubusercontent.com/immoscoop-be/immoscoop-dataplatform-datahub/72c1afbe2efe5ef8fad381dc5f12b49fc902c723/package.json#L12 test: vitest run"
+    ]
+   },
+   "key_env": [],
+   "backend_start": null,
+   "cmd": "pnpm test",
+   "library": null,
+   "app_test": "test target: `pnpm test` in .",
+   "step_env": {},
+   "env": {
+    "DATAHUB_TEST_DATABASE_URL": "postgresql://postgres@localhost:5432/postgres"
+   },
+   "regex": "Type\\-check,\\ test\\ and\\ check\\ the\\ docs",
+   "matrix": {
+    "shard_axes": [],
+    "first_entry": {},
+    "dynamic": false,
+    "cmd_shard": false
+   }
+  }
+ ],
+ "runner": "vitest",
+ "alternatives": [],
+ "library_skipped": [],
+ "ci_parallel": [
+  "yes",
+  "vitest default workers (no --runInBand) https://raw.githubusercontent.com/immoscoop-be/immoscoop-dataplatform-datahub/72c1afbe2efe5ef8fad381dc5f12b49fc902c723/package.json#L12",
+  "https://raw.githubusercontent.com/immoscoop-be/immoscoop-dataplatform-datahub/72c1afbe2efe5ef8fad381dc5f12b49fc902c723/vitest.config.ts",
+  "config without a serial key"
+ ]
+}
