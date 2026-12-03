@@ -1,0 +1,540 @@
+{
+ "about": "Every reviewer fixture as a permanent test with its expected verdict. kind=records: the recorded trace is committed and the analysis is re-run on it. kind=probe-rerun: the probe run is made again (bpftrace sensor, PREREQS.md) and its verdict lines compared with the recorded output. engine_expect_job: what the new engine must give for the job (FP-1/FP-2 of the M0 work order).",
+ "cases": [
+  {
+   "id": "e2e-j4-r10",
+   "kind": "records",
+   "analyzer": "analyze7.py",
+   "records": "probe/snaps",
+   "expected": "probe/e2e-analysis.txt",
+   "source": "r2/e2e-analysis.txt (J4, revision 10)",
+   "engine_expect_job": "WJ"
+  },
+  {
+   "id": "r7-iso-bind",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S3 S4",
+    "J4_L1": "S3",
+    "J4_L2": "S4",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r7-iso-bind.txt",
+   "source": "r2/r7-iso-bind.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r7-iso-prelude",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S1 Q1 E2E V2 V3",
+    "J4_L1": "S1 Q1 E2E",
+    "J4_L2": "V2 V3",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r7-iso-prelude.txt",
+   "source": "r2/r7-iso-prelude.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r8-iso-udp",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S5 S6",
+    "J4_L1": "S5",
+    "J4_L2": "S6",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r8-iso-udp.txt",
+   "source": "r2/r8-iso-udp.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r8-iso-reuse",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S7 S8",
+    "J4_L1": "S7",
+    "J4_L2": "S8",
+    "NODOOR": "1",
+    "REUSE": "1"
+   },
+   "expected": "probe/r8-iso-reuse.txt",
+   "source": "r2/r8-iso-reuse.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r8-iso-env",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S1 Q1 V4 V5",
+    "J4_L1": "S1 Q1",
+    "J4_L2": "V4 V5",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r8-iso-env.txt",
+   "source": "r2/r8-iso-env.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r8-iso-ctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S1 U",
+    "J4_L1": "S1",
+    "J4_L2": "U",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r8-iso-ctl.txt",
+   "source": "r2/r8-iso-ctl.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r9-iso-db",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "DB1 DB2 DB3 U DB4",
+    "J4_L1": "DB1 DB3 DB4",
+    "J4_L2": "DB2 U",
+    "NODOOR": "1",
+    "DBSIM": "5433"
+   },
+   "expected": "probe/r9-iso-db.txt",
+   "source": "r2/r9-iso-db.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r9-iso-dbpre",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "DB1 U",
+    "J4_L1": "DB1",
+    "J4_L2": "U",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "DBPRE": "1"
+   },
+   "expected": "probe/r9-iso-dbpre.txt",
+   "source": "r2/r9-iso-dbpre.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r9-iso-env",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S1 Q1 V4 V5",
+    "J4_L1": "S1 Q1",
+    "J4_L2": "V4 V5",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r9-iso-env.txt",
+   "source": "r2/r9-iso-env.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r9-iso-mainbind",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "S9 S10",
+    "J4_L1": "S9",
+    "J4_L2": "S10",
+    "NODOOR": "1",
+    "MAINBIND": "1"
+   },
+   "expected": "probe/r9-iso-mainbind.txt",
+   "source": "r2/r9-iso-mainbind.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r10-iso-gapdb",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "GJ GW GK",
+    "J4_L1": "GW",
+    "J4_L2": "GJ GK",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPDB": "1"
+   },
+   "expected": "probe/r10-iso-gapdb.txt",
+   "source": "r2/r10-iso-gapdb.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r10-iso-gapctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "GJ GK",
+    "J4_L1": "GJ",
+    "J4_L2": "GK",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPDB": "1"
+   },
+   "expected": "probe/r10-iso-gapctl.txt",
+   "source": "r2/r10-iso-gapctl.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r10-iso-tdl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "LJ LW",
+    "J4_L1": "LW",
+    "J4_L2": "LJ",
+    "NODOOR": "1",
+    "TDL": "1"
+   },
+   "expected": "probe/r10-iso-tdl.txt",
+   "source": "r2/r10-iso-tdl.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r10-iso-tdndb",
+   "kind": "probe-rerun",
+   "analyzer": "analyze7.py",
+   "vars": {
+    "J4_ORDER": "GJ GW",
+    "J4_L1": "GW",
+    "J4_L2": "GJ",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "TDNDB": "1"
+   },
+   "expected": "probe/r10-iso-tdndb.txt",
+   "source": "r2/r10-iso-tdndb.txt (re-made on revision 10 with analyze7, PREREQS.md)"
+  },
+  {
+   "id": "r11-iso-gaponce",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GW GK GL",
+    "J4_L1": "GW",
+    "J4_L2": "GJ GK GL",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPONCE": "GK"
+   },
+   "expected": "probe/r11-iso-gaponce.txt",
+   "source": "r2/r11-iso-gaponce.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-1"
+  },
+  {
+   "id": "r11-iso-inonce",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GW GK GL",
+    "J4_L1": "GW",
+    "J4_L2": "GJ GK GL",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "INONCE": "GK"
+   },
+   "expected": "probe/r11-iso-inonce.txt",
+   "source": "r2/r11-iso-inonce.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-1"
+  },
+  {
+   "id": "r11-iso-tdm",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "MJ MW",
+    "J4_L1": "MW",
+    "J4_L2": "MJ",
+    "NODOOR": "1",
+    "TDM": "1"
+   },
+   "expected": "probe/r11-iso-tdm.txt",
+   "source": "r2/r11-iso-tdm.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-2"
+  },
+  {
+   "id": "r11-iso-tdmctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "MJ GJ",
+    "J4_L1": "GJ",
+    "J4_L2": "MJ",
+    "NODOOR": "1",
+    "TDM": "1"
+   },
+   "expected": "probe/r11-iso-tdmctl.txt",
+   "source": "r2/r11-iso-tdmctl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-gaponcectl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GK GL",
+    "J4_L1": "GJ",
+    "J4_L2": "GK GL",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPONCE": "GK"
+   },
+   "expected": "probe/r11-iso-gaponcectl.txt",
+   "source": "r2/r11-iso-gaponcectl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-tdmtd",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "MJ GJ",
+    "J4_L1": "GJ",
+    "J4_L2": "MJ",
+    "NODOOR": "1",
+    "TDM": "1",
+    "TDL": "1"
+   },
+   "expected": "probe/r11-iso-tdmtd.txt",
+   "source": "r2/r11-iso-tdmtd.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-gapdb",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GW GK",
+    "J4_L1": "GW",
+    "J4_L2": "GJ GK",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPDB": "1"
+   },
+   "expected": "probe/r11-iso-gapdb.txt",
+   "source": "r2/r11-iso-gapdb.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-1"
+  },
+  {
+   "id": "r11-iso-gapctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GK",
+    "J4_L1": "GJ",
+    "J4_L2": "GK",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPDB": "1"
+   },
+   "expected": "probe/r11-iso-gapctl.txt",
+   "source": "r2/r11-iso-gapctl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-gapw",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ DB1 GY",
+    "J4_L1": "GJ GY",
+    "J4_L2": "DB1",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "GAPDBW": "GJ"
+   },
+   "expected": "probe/r11-iso-gapw.txt",
+   "source": "r2/r11-iso-gapw.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-1 (GAPDBW=GJ)"
+  },
+  {
+   "id": "r11-iso-gapwctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ DB1 GY",
+    "J4_L1": "GJ GY",
+    "J4_L2": "DB1",
+    "NODOOR": "1",
+    "DBSIM": "5433"
+   },
+   "expected": "probe/r11-iso-gapwctl.txt",
+   "source": "r2/r11-iso-gapwctl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-filesdone",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GW GN",
+    "J4_L1": "GW",
+    "J4_L2": "GJ GN",
+    "NODOOR": "1",
+    "FILESDONE": "1"
+   },
+   "expected": "probe/r11-iso-filesdone.txt",
+   "source": "r2/r11-iso-filesdone.txt (rerun11.sh, analyze8)",
+   "engine_expect_job": "WJ",
+   "rule": "FP-1"
+  },
+  {
+   "id": "r11-iso-j4",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {},
+   "expected": "probe/r11-iso-j4.txt",
+   "source": "r2/r11-iso-j4.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-tdl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "LJ LW",
+    "J4_L1": "LW",
+    "J4_L2": "LJ",
+    "NODOOR": "1",
+    "TDL": "1"
+   },
+   "expected": "probe/r11-iso-tdl.txt",
+   "source": "r2/r11-iso-tdl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-tdndb",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "GJ GW",
+    "J4_L1": "GW",
+    "J4_L2": "GJ",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "TDNDB": "1"
+   },
+   "expected": "probe/r11-iso-tdndb.txt",
+   "source": "r2/r11-iso-tdndb.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-db",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "DB1 DB2 DB3 U DB4",
+    "J4_L1": "DB1 DB3 DB4",
+    "J4_L2": "DB2 U",
+    "NODOOR": "1",
+    "DBSIM": "5433"
+   },
+   "expected": "probe/r11-iso-db.txt",
+   "source": "r2/r11-iso-db.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-dbpre",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "DB1 U",
+    "J4_L1": "DB1",
+    "J4_L2": "U",
+    "NODOOR": "1",
+    "DBSIM": "5433",
+    "DBPRE": "1"
+   },
+   "expected": "probe/r11-iso-dbpre.txt",
+   "source": "r2/r11-iso-dbpre.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-mainbind",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S9 S10",
+    "J4_L1": "S9",
+    "J4_L2": "S10",
+    "NODOOR": "1",
+    "MAINBIND": "1"
+   },
+   "expected": "probe/r11-iso-mainbind.txt",
+   "source": "r2/r11-iso-mainbind.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-env",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S1 Q1 V4 V5",
+    "J4_L1": "S1 Q1",
+    "J4_L2": "V4 V5",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r11-iso-env.txt",
+   "source": "r2/r11-iso-env.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-ctl",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S1 U",
+    "J4_L1": "S1",
+    "J4_L2": "U",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r11-iso-ctl.txt",
+   "source": "r2/r11-iso-ctl.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-udp",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S5 S6",
+    "J4_L1": "S5",
+    "J4_L2": "S6",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r11-iso-udp.txt",
+   "source": "r2/r11-iso-udp.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-reuse",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S7 S8",
+    "J4_L1": "S7",
+    "J4_L2": "S8",
+    "NODOOR": "1",
+    "REUSE": "1"
+   },
+   "expected": "probe/r11-iso-reuse.txt",
+   "source": "r2/r11-iso-reuse.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-bind",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S3 S4",
+    "J4_L1": "S3",
+    "J4_L2": "S4",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r11-iso-bind.txt",
+   "source": "r2/r11-iso-bind.txt (rerun11.sh, analyze8)"
+  },
+  {
+   "id": "r11-iso-prelude",
+   "kind": "probe-rerun",
+   "analyzer": "analyze8.py",
+   "vars": {
+    "J4_ORDER": "S1 Q1 E2E V2 V3",
+    "J4_L1": "S1 Q1 E2E",
+    "J4_L2": "V2 V3",
+    "NODOOR": "1"
+   },
+   "expected": "probe/r11-iso-prelude.txt",
+   "source": "r2/r11-iso-prelude.txt (rerun11.sh, analyze8)"
+  }
+ ]
+}

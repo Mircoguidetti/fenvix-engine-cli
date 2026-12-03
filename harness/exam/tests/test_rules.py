@@ -1,0 +1,221 @@
+"""Unit tests: the difference rule (with the 10-run unstable check and missing tests), the ratio, the fit
+arithmetic, the report parsers and the GitHub median. Run: python3 -m pytest harness/exam"""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import exam  # noqa: E402
+import github  # noqa: E402
+import reports  # noqa: E402
+import rules  # noqa: E402
+
+P, F, S = "passed", "failed", "skipped"
+
+
+def runs(*dicts):
+    return [dict(d) for d in dicts]
+
+
+# ------------------------------------------------------------------ the difference rule
+
+
+def test_same_results_no_difference():
+    s = runs({"a::1": P, "a::2": F}, {"a::1": P, "a::2": F}, {"a::1": P, "a::2": F})
+    c = rules.candidates(s, s)
+    d = rules.differences(c, {})
+    assert d["count"] == 0 and c["compared"] == 2
+
+
+def test_outcome_change_in_one_engine_run_is_a_difference_when_reruns_are_steady():
+    s = runs(*[{"a::1": P, "b::1": P}] * 3)
+    e = runs({"a::1": P, "b::1": P}, {"a::1": F, "b::1": P}, {"a::1": P, "b::1": P})
+    c = rules.candidates(s, e)
+    assert list(c["outcome"]) == ["a::1"]
+    d = rules.differences(c, {"a": [{"a::1": P}] * 10})
+    assert list(d["differences"]) == ["a::1"] and d["count"] == 1 and not d["unstable"]
+
+
+def test_candidate_that_changes_in_the_10_serial_reruns_is_unstable_and_not_counted():
+    s = runs(*[{"a::1": P}] * 3)
+    e = runs({"a::1": F}, {"a::1": P}, {"a::1": P})
+    c = rules.candidates(s, e)
+    reruns = [{"a::1": P}] * 9 + [{"a::1": F}]
+    d = rules.differences(c, {"a": reruns})
+    assert d["count"] == 0 and list(d["unstable"]) == ["a::1"]
+
+
+def test_absent_in_a_rerun_counts_as_a_change():
+    c = rules.candidates(runs(*[{"a::1": P}] * 3), runs({"a::1": F}, {"a::1": F}, {"a::1": F}))
+    d = rules.differences(c, {"a": [{"a::1": P}] * 9 + [{}]})
+    assert list(d["unstable"]) == ["a::1"]
+
+
+def test_candidate_without_reruns_is_counted():
+    c = rules.candidates(runs(*[{"a::1": P}] * 3), runs({"a::1": F}, {"a::1": P}, {"a::1": P}))
+    assert rules.differences(c, {})["count"] == 1
+
+
+def test_test_variable_in_serial_is_never_a_difference():
+    s = runs({"a::1": P}, {"a::1": F}, {"a::1": P})
+    c = rules.candidates(s, runs({"a::1": F}, {"a::1": F}, {"a::1": F}))
+    assert c["serial_variable"] == {"a::1": [P, F, P]}
+    assert rules.differences(c, {})["count"] == 0 and c["compared"] == 0
+
+
+def test_test_missing_in_one_engine_run_is_a_difference():
+    s = runs(*[{"a::1": P, "a::2": P}] * 3)
+    e = runs({"a::1": P, "a::2": P}, {"a::1": P}, {"a::1": P, "a::2": P})
+    d = rules.differences(rules.candidates(s, e), {})
+    assert list(d["missing"]) == ["a::2"] and d["count"] == 1
+
+
+def test_test_only_in_the_engine_arm_is_a_difference():
+    s = runs(*[{"a::1": P}] * 3)
+    e = runs({"a::1": P, "a::new": P}, {"a::1": P}, {"a::1": P})
+    d = rules.differences(rules.candidates(s, e), {})
+    assert d["missing"]["a::new"]["side"] == "absent from every serial run" and d["count"] == 1
+
+
+def test_missing_is_not_cleared_by_reruns():
+    s = runs(*[{"a::1": P}] * 3)
+    e = runs({}, {"a::1": P}, {"a::1": P})
+    d = rules.differences(rules.candidates(s, e), {"a": [{"a::1": P}] * 10})
+    assert d["count"] == 1 and "a::1" in d["missing"]
+
+
+def test_engine_run_with_no_results_makes_every_test_missing():
+    s = runs(*[{"a::1": P, "b::1": P}] * 3)
+    d = rules.differences(rules.candidates(s, runs({}, {"a::1": P, "b::1": P}, {"a::1": P, "b::1": P})), {})
+    assert d["count"] == 2
+
+
+def test_file_of():
+    assert rules.file_of("test/x.test.ts::d > t::odd") == "test/x.test.ts"
+
+
+# ------------------------------------------------------------------ ratio and fit
+
+
+def test_ratio():
+    assert rules.ratio(600.0, 200.0) == pytest.approx(3.0)
+
+
+def test_ratio_unknown_without_github():
+    assert rules.ratio(None, 200.0) is None
+
+
+def test_fit_in():
+    f = rules.fit(900.0, {"checkout": 1, "setup": 9, "install": 100, "db_prepare": 90, "test": 400})
+    # 900 / (600 - 400) = 4.5 >= 3
+    assert f["in_fit"] is True and f["best_ratio"] == pytest.approx(4.5) and f["holder"] is None
+    assert "= 4.50x >= 3x" in f["arithmetic"]
+
+
+def test_fit_out_names_the_heaviest_phase():
+    f = rules.fit(900.0, {"checkout": 1, "setup": 9, "install": 200, "db_prepare": 140, "test": 250})
+    # 900 / 350 = 2.57 < 3
+    assert f["in_fit"] is False and f["holder"] == "install" and f["best_ratio"] == pytest.approx(900 / 350)
+
+
+def test_fit_boundary_is_in():
+    assert rules.fit(300.0, {"install": 100.0, "test": 50.0})["in_fit"] is True
+
+
+def test_fit_unknown_without_github():
+    f = rules.fit(None, {"install": 10.0, "test": 50.0})
+    assert f["in_fit"] is None and f["arithmetic"].startswith("UNKNOWN")
+
+
+def test_median():
+    assert rules.median([3, None, 1, 2]) == 2 and rules.median([None]) is None
+
+
+# ------------------------------------------------------------------ reports
+
+
+def test_junit(tmp_path):
+    p = tmp_path / "r.xml"
+    p.write_text("""<?xml version="1.0"?><testsuites><testsuite name="test/a.test.ts" tests="4">
+      <testcase classname="test/a.test.ts" name="d &gt; ok"/>
+      <testcase classname="test/a.test.ts" name="d &gt; bad"><failure message="x"/></testcase>
+      <testcase classname="test/a.test.ts" name="d &gt; skip"><skipped/></testcase>
+      <testcase classname="test/a.test.ts" name="d &gt; ok"/>
+    </testsuite><testsuite name="test/broken.test.ts" errors="1" tests="0"></testsuite></testsuites>""")
+    r = reports.read("junit", str(p))
+    assert r == {"test/a.test.ts::d > ok": P, "test/a.test.ts::d > bad": F, "test/a.test.ts::d > skip": S,
+                 "test/a.test.ts::d > ok#2": P, "test/broken.test.ts::(file)": F}
+
+
+def test_jest_json(tmp_path):
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps({"testResults": [
+        {"name": "/w/src/t/a.test.ts", "assertionResults": [
+            {"ancestorTitles": ["A"], "title": "x", "status": "passed"},
+            {"ancestorTitles": [], "title": "y", "status": "pending"},
+            {"ancestorTitles": ["A", "B"], "title": "z", "status": "failed"}]},
+        {"name": "/w/src/t/b.test.ts", "assertionResults": [], "status": "failed", "failureMessage": "boom"}]}))
+    r = reports.read("jest-json", str(p), "/w/src")
+    assert r == {"t/a.test.ts::A > x": P, "t/a.test.ts::y": S, "t/a.test.ts::A > B > z": F, "t/b.test.ts::(file)": F}
+
+
+def test_fenvix_outcomes(tmp_path):
+    p = tmp_path / "o.json"
+    p.write_text(json.dumps({"outcomes": {"t/a.test.ts::x": "passed", "t/a.test.ts::y": "todo",
+                                          "t/b.test.ts": "error"}}))
+    assert reports.read("fenvix", str(p)) == {"t/a.test.ts::x": P, "t/a.test.ts::y": S, "t/b.test.ts::(file)": F}
+
+
+# ------------------------------------------------------------------ commands and GitHub
+
+
+def test_engine_template_placeholders():
+    spec = {"runner": "vitest", "workdir": "apps/api", "serial": {"bin": "node_modules/.bin/vitest",
+                                                                   "args": "run --outputFile.junit={report}"}}
+    c = exam.engine_cmd("fenvix-run node --project {workdir} --runner {runner} --out {out} -- {serial_args}", spec,
+                        "/r/engine-1", "/r/rep.xml")
+    assert c == ("fenvix-run node --project /r/engine-1/src/apps/api --runner vitest --out /r/engine-1/engine-out -- "
+                 "run --outputFile.junit=/r/rep.xml")
+    assert exam.engine_cmd("{serial}", spec, "/r/e", "/r/rep.xml") == "node_modules/.bin/vitest run --outputFile.junit=/r/rep.xml"
+    assert exam.one_file_cmd(spec, "/r/x.xml", "test/a b.ts") == \
+        "node_modules/.bin/vitest run --outputFile.junit=/r/x.xml 'test/a b.ts'"
+
+
+class FakeClient:
+    def __init__(self, runs, jobs, repo_status=200):
+        self.runs, self.jobs, self.repo_status = runs, jobs, repo_status
+
+    def get(self, path, params=None):
+        if path.endswith("/jobs"):
+            rid = int(path.split("/")[-2])
+            return 200, {"jobs": self.jobs[rid]}, {}, path
+        if self.repo_status != 200:
+            return self.repo_status, {"message": "denied"}, {}, path
+        return 200, {"default_branch": "main"}, {}, path
+
+    def pages(self, path, params=None, max_pages=1, key=None, stop=None):
+        yield 1, self.runs, 200, path
+
+
+def _job(name, start, end, ok=True):
+    return {"name": name, "conclusion": "success" if ok else "failure", "html_url": f"j/{name}",
+            "started_at": f"2026-11-01T00:{start:02d}:00Z", "completed_at": f"2026-11-01T00:{end:02d}:00Z"}
+
+
+def test_github_median_sum_of_shards_and_failed_runs_skipped():
+    runs_ = [{"id": i, "head_branch": "main", "html_url": f"r/{i}", "created_at": "x"} for i in range(1, 14)]
+    jobs = {i: [_job("api-test (1)", 0, 2), _job("api-test (2)", 0, i % 3 + 1), _job("lint", 0, 50)] for i in range(1, 14)}
+    jobs[1] = [_job("api-test (1)", 0, 2, ok=False), _job("api-test (2)", 0, 1)]
+    spec = {"repo": "o/r", "workflow": ".github/workflows/ci.yml", "github": {"name_regex": r"api-test.*",
+                                                                             "combine": "sum"}}
+    g = github.declared(spec, FakeClient(runs_, jobs))
+    assert len(g["runs"]) == 10 and g["runs"][0]["run"] == "r/2"
+    secs = sorted(r["seconds"] for r in g["runs"])
+    assert g["median_s"] == (secs[4] + secs[5]) / 2 and g["label"].startswith("DECLARED")
+
+
+def test_github_unknown_when_api_refuses():
+    g = github.declared({"repo": "o/r", "workflow": "w.yml", "github": {"name_regex": "x"}}, FakeClient([], {}, 403))
+    assert g["median_s"] is None and g["label"] == "UNKNOWN" and "403" in g["reason"]

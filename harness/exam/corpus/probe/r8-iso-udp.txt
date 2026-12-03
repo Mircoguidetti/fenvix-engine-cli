@@ -1,0 +1,23 @@
+job-start index: 17561 hard-link names, 12368 symlinks, 477 ms
+lane 1: S5 ok udp-bound ; teardown na ; 
+main exit 0
+lane 2: S6 user=null ; teardown na ; 
+main exit 0
+lane 3: S5 ok udp-bound ; S6 user="carol" ; teardown na ; 
+main exit 0
+[analyze7: analyze6 (R9-1, R9-2) + R10-1 (the gap and the post-pre-hold window are lookups of the next file) + R10-2 (each lane teardown checked against the other lanes)]
+hard-link names indexed 17561; job-start symlinks 12368; symlinks made in the job 0; runner main served 20 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home, /home/runner, /home/runner/r2e2e, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home, /home/runner, /home/runner/r2e2e, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> lanes (no WJ trigger)
+S5 lane 1 lookups 35 writes 0 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+S6 lane 2 lookups 35 writes 0 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+S5  UNPROVEN lane "S5 ok udp-bound" | serial "S5 ok udp-bound" | same
+S6  UNPROVEN lane "S6 user=null" | serial "S6 user="carol"" | DIFFERENT
+PROVEN files whose lane result differs from serial: none
+--- analyze6.py (revision 9 rules) on the same records ---
+JOB -> lanes (no WJ trigger)
+verdicts: S5=UNPROVEN S6=UNPROVEN
+verdicts changed by R10-1/R10-2: none
+umount: /lanes: target is busy.

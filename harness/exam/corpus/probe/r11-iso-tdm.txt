@@ -1,0 +1,24 @@
+job-start index: 17561 hard-link names, 12368 symlinks, 482 ms
+merge: merged results 2 reported LEFT 2 exit 1
+lane 1: MW ok LEFT ; teardown na ; 
+main exit 0
+lane 2: MJ ok LEFT ; teardown na ; 
+main exit 0
+lane 3: MJ ok LEFT ; MW ok LEFT ; 
+main exit 1
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17561; job-start symlinks 12368; symlinks made in the job 0; runner main served 19 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> WJ: run-level phase over every file (R11-2, merge-reports) exit 1, no red file
+MJ lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+MW lane 1 lookups 24 writes 0 leftover 0 -> PROVEN
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+MJ  PROVEN   lane "MJ ok LEFT" | serial "MJ ok LEFT" | same
+MW  PROVEN   lane "MW ok LEFT" | serial "MW ok LEFT" | same
+PROVEN files whose lane result differs from serial: none
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> lanes (no WJ trigger)
+verdicts: MJ=PROVEN MW=PROVEN
+verdicts changed by R11-1/R11-2: none
+umount: /lanes: target is busy.

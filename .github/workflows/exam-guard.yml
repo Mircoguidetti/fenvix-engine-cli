@@ -1,0 +1,24 @@
+# exam-guard: the exam and its corpus (harness/exam/, block E) change only on claude/exam-machine (BUILD.md step 3,
+# "The corpus"). On every other branch, every file under harness/exam/ must match the manifests committed on
+# claude/exam-machine (no file changed, added or removed; the manifests themselves equal). On claude/exam-machine the
+# files must match its own manifests (the owner keeps them current with `manifest.py write`).
+name: exam-guard
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the authoritative manifests (claude/exam-machine)
+        run: git fetch --depth=1 origin claude/exam-machine:refs/remotes/origin/claude/exam-machine
+      - name: Compare harness/exam/ with the manifests
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if [ "$BRANCH" = "claude/exam-machine" ]; then ref=HEAD; else ref=origin/claude/exam-machine; fi
+          echo "branch $BRANCH, manifests of $ref"
+          python3 harness/exam/manifest.py check --ref "$ref"

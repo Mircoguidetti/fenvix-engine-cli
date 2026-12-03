@@ -1,0 +1,24 @@
+job-start index: 17567 hard-link names, 12389 symlinks, 517 ms
+merge: merged results 2 exit 0
+lane 1: S9 ok ; teardown na ; 
+main exit 0
+lane 2: S10 user=null ; teardown na ; 
+main exit 0
+lane 3: S9 ok ; S10 user="erin" ; teardown na ; 
+main exit 0
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17567; job-start symlinks 12389; symlinks made in the job 0; runner main served 20 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> lanes (no WJ trigger)
+S9 lane 1 lookups 31 writes 0 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+S10 lane 2 lookups 31 writes 0 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+S9  UNPROVEN lane "S9 ok" | serial "S9 ok" | same
+S10 UNPROVEN lane "S10 user=null" | serial "S10 user="erin"" | DIFFERENT
+PROVEN files whose lane result differs from serial: none
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> lanes (no WJ trigger)
+verdicts: S9=UNPROVEN S10=UNPROVEN
+verdicts changed by R11-1/R11-2: none
+umount: /lanes: target is busy.

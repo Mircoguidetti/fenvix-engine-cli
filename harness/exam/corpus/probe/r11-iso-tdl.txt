@@ -1,0 +1,24 @@
+job-start index: 17561 hard-link names, 12368 symlinks, 502 ms
+merge: merged results 2 exit 0
+lane 1: LW ok ; teardown na ; 
+main exit 0
+lane 2: LJ ok ; teardown na ; 
+main exit 0
+lane 3: LJ ok ; LW ok ; 
+main exit 1
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17561; job-start symlinks 12368; symlinks made in the job 0; runner main served 20 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/locks, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/locks, /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> WJ: teardown of lane 1 (R10-2): LJ (lane 2) wrote /home/runner/r2e2e/locks/j, looked up as /home/runner/r2e2e/locks | teardown of lane 2 (R10-2): LW (lane 1) wrote /home/runner/r2e2e/locks/w, looked up as /home/runner/r2e2e/locks
+LJ lane 2 lookups 25 writes 1 leftover 0 -> PROVEN
+LW lane 1 lookups 25 writes 1 leftover 0 -> PROVEN
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+LJ  PROVEN   lane "LJ ok" | serial "LJ ok" | same
+LW  PROVEN   lane "LW ok" | serial "LW ok" | same
+PROVEN files whose lane result differs from serial: none
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> WJ: teardown of lane 1 (R10-2): LJ (lane 2) wrote /home/runner/r2e2e/locks/j, looked up as /home/runner/r2e2e/locks | teardown of lane 2 (R10-2): LW (lane 1) wrote /home/runner/r2e2e/locks/w, looked up as /home/runner/r2e2e/locks
+verdicts: LJ=PROVEN LW=PROVEN
+verdicts changed by R11-1/R11-2: none
+umount: /lanes: target is busy.

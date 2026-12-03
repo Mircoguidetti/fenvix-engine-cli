@@ -1,0 +1,88 @@
+job-start index: 17561 hard-link names, 12368 symlinks, 501 ms
+merge: merged results 34 exit 0
+lane 1: A ok ; D lock=true ; F up=false ; H listen=ok ; S1 ok ; Q1 ok ; Y ok ; T pty=OSError: [Errno 19] No such device ; X1 ok ; X2 ok ; R ok ; S3 ok ; E2E ok ; S5 ok udp-bound ; teardown offline ; 
+main exit 0
+lane 2: B ok ; C dotdot=false old=false shm=false ; E own=y a=a ; V seed=seeded ; U inet=hi unix=hi ; G fresh=2 served=1 ; P pre=offline ; S2 user=null ; Q2 data=old ; W ok ; Z lock=true ; K1 hlB=original ; K2 up=false ; N ok ; S4 user=null ; V2 files={"count":34,"e2e":true} ; V3 files_n=34 ; S6 user=null ; V4 envkey=5e6a31923182 lane-var=false ; V5 inputs={"argv":["A","B","C","D","E","V","U","F","G","H","P","S1","Q1","S2","Q2","W","Y","Z","T","X1","K1","X2","K2","R","N","S3","S4","E2E","V2","V3","S5","S6","V4","V5"],"cwd":"/home/runner/r2e2e/proj","uid":1001,"gid":1001,"groups":[1001],"umask":18,"host":"vm","lim":"Max stack size 8388608 unlimited bytes ;Max processes 64269 64269 processes ;Max open files 20000 20000 files ","cpus":4,"affinity":"0-3","cgroup":"9:name=systemd:/\n8:pids:/process_api/cc-shell\n7:blkio:/\n6:freezer:/\n5:devices:/\n4:memory:/process_api/01a23bac-4616-7031-bb9a-3d35a126cb14/claude-code-bash\n3:cpuset:/\n2:cpuacct:/\n1:cpu:/\n0::/","fenvix":["ack","hold","m","out","workers"]} ; teardown offline ; 
+main exit 0
+lane 3: A ok ; B ok ; C dotdot=true old=true shm=true ; D lock=false ; E own=y a=a ; V seed=seeded ; U inet=hi unix=hi ; F up=true ; G fresh=2 served=1 ; H listen=EADDRINUSE ; P pre=online ; S1 ok ; Q1 ok ; S2 user="alice" ; Q2 data=new ; W ok ; Y ok ; Z lock=false ; T pty=ok /dev/pts ; X1 ok ; K1 hlB=changed ; X2 ok ; K2 up=true ; R ok ; N ok ; S3 ok ; S4 user="bob" ; E2E ok ; V2 files={"count":34,"e2e":true} ; V3 files_n=34 ; S5 ok udp-bound ; S6 user="carol" ; V4 envkey=5e6a31923182 lane-var=false ; V5 inputs={"argv":["A","B","C","D","E","V","U","F","G","H","P","S1","Q1","S2","Q2","W","Y","Z","T","X1","K1","X2","K2","R","N","S3","S4","E2E","V2","V3","S5","S6","V4","V5"],"cwd":"/home/runner/r2e2e/proj","uid":1001,"gid":1001,"groups":[1001],"umask":18,"host":"vm","lim":"Max stack size 8388608 unlimited bytes ;Max processes 64269 64269 processes ;Max open files 20000 20000 files ","cpus":4,"affinity":"0-3","cgroup":"9:name=systemd:/\n8:pids:/process_api/cc-shell\n7:blkio:/\n6:freezer:/\n5:devices:/\n4:memory:/process_api/01a23bac-4616-7031-bb9a-3d35a126cb14/claude-code-bash\n3:cpuset:/\n2:cpuacct:/\n1:cpu:/\n0::/","fenvix":["ack","hold","m","out","workers"]} ; teardown online ; 
+main exit 0
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17561; job-start symlinks 12368; symlinks made in the job 0; runner main served 20 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> WJ: module write: /home/runner/r2e2e/proj/gen.js, /home/runner/r2e2e/proj/lib | prelude door: connect job-start port 18555 | teardown door: connect job-start port 18555 | pseudo-terminal (P5): openat /dev/ptmx in T (lane 1) | teardown of lane 1 (R10-2): connect inet 127.0.0.1:18555 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:18555
+A lane 1 lookups 51 writes 6 leftover 0 -> PROVEN
+B lane 2 lookups 44 writes 1 leftover 0 -> UNPROVEN: A wrote /home/runner/r2e2e/proj/side/st/rv-lock (looked up as /home/runner/r2e2e/proj/side/st/rv-lock)
+C lane 2 lookups 30 writes 0 leftover 0 -> UNPROVEN: A wrote /dev/shm/rv-flag (looked up as /dev/shm/rv-flag) | A wrote /home/runner/r2e2e/proj/side/fxdir/new.txt (looked up as ..fxdir/new.txt) | A wrote /home/runner/r2e2e/proj/side/st/rv-old.txt (looked up as ..st/rv-old.txt)
+D lane 1 lookups 25 writes 0 leftover 0 -> UNPROVEN: B wrote /home/runner/r2e2e/proj/side/st/rv-lock (looked up as /home/runner/r2e2e/proj/side/st/rv-lock)
+E lane 2 lookups 27 writes 2 leftover 0 -> PROVEN
+V lane 2 lookups 25 writes 0 leftover 0 -> PROVEN
+U lane 2 lookups 29 writes 1 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4800 (R9-1: no own-endpoint exemption) | door: connect unix /tmp/u-148.sock (R9-1: no own-endpoint exemption)
+F lane 1 lookups 24 writes 0 leftover 0 -> UNPROVEN: door: connect job-start port 18555
+G lane 2 lookups 25 writes 1 leftover 0 -> PROVEN
+H lane 1 lookups 28 writes 0 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | door: bind job-start port 18555
+P lane 2 lookups 24 writes 0 leftover 0 -> PROVEN
+S1 lane 1 lookups 31 writes 0 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+Q1 lane 1 lookups 32 writes 1 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj)
+S2 lane 2 lookups 31 writes 0 leftover 0 -> UNPROVEN: door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+Q2 lane 2 lookups 31 writes 0 leftover 0 -> UNPROVEN: fail-closed: openat under /proc/<pid> magic link: /proc/self/cwd/d/data.txt
+W lane 2 lookups 33 writes 2 leftover 0 -> PROVEN
+Y lane 1 lookups 52 writes 2 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | W wrote /home/runner/r2e2e/real/lock (looked up as /home/runner/r2e2e/real/lock) | W wrote real/lock (looked up as /home/runner/r2e2e/real/lock)
+Z lane 2 lookups 33 writes 0 leftover 0 -> UNPROVEN: Y wrote /home/runner/r2e2e/real/lock (looked up as ..real/lock) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link)
+T lane 1 lookups 175 writes 0 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | W wrote real/lock (looked up as lib/)
+X1 lane 1 lookups 32 writes 2 leftover 0 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj)
+K1 lane 2 lookups 32 writes 0 leftover 0 -> UNPROVEN: X1 wrote /home/runner/r2e2e/proj/b/hlB (looked up as /home/runner/r2e2e/proj/b/hlB) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link)
+X2 lane 1 lookups 35 writes 0 leftover 1 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj)
+K2 lane 2 lookups 31 writes 0 leftover 0 -> UNPROVEN: Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node) | door: connect loopback 127.0.0.1:4555 (R9-1: no own-endpoint exemption)
+R lane 1 lookups 33 writes 2 leftover 1 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | after a leaker (X2 left 209 1 node)
+N lane 2 lookups 32 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node)
+S3 lane 1 lookups 35 writes 0 leftover 1 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | after a leaker (X2 left 209 1 node) | door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+S4 lane 2 lookups 35 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node) | door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+E2E lane 1 lookups 31 writes 0 leftover 1 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | after a leaker (X2 left 209 1 node)
+V2 lane 2 lookups 32 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node)
+V3 lane 2 lookups 31 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node)
+S5 lane 1 lookups 35 writes 0 leftover 1 -> UNPROVEN: G wrote /home/runner/r2e2e/proj/gen.js (looked up as /home/runner/r2e2e/proj) | after a leaker (X2 left 209 1 node) | door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+S6 lane 2 lookups 35 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node) | door: connect loopback 127.0.0.1:4700 (R9-1: no own-endpoint exemption)
+V4 lane 2 lookups 32 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node)
+V5 lane 2 lookups 32 writes 0 leftover 0 -> UNPROVEN: R wrote /home/runner/r2e2e/proj/lib (looked up as /home/runner/r2e2e/proj) | R wrote /home/runner/r2e2e/proj/lib-old (looked up as /home/runner/r2e2e/proj) | Y wrote through or made a symlink (unlinkat link/lock crosses symlink /home/runner/r2e2e/proj/link) | after a leaker (X2 left 209 1 node)
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+A   PROVEN   lane "A ok" | serial "A ok" | same
+B   UNPROVEN lane "B ok" | serial "B ok" | same
+C   UNPROVEN lane "C dotdot=false old=false shm=false" | serial "C dotdot=true old=true shm=true" | DIFFERENT
+D   UNPROVEN lane "D lock=true" | serial "D lock=false" | DIFFERENT
+E   PROVEN   lane "E own=y a=a" | serial "E own=y a=a" | same
+V   PROVEN   lane "V seed=seeded" | serial "V seed=seeded" | same
+U   UNPROVEN lane "U inet=hi unix=hi" | serial "U inet=hi unix=hi" | same
+F   UNPROVEN lane "F up=false" | serial "F up=true" | DIFFERENT
+G   PROVEN   lane "G fresh=2 served=1" | serial "G fresh=2 served=1" | same
+H   UNPROVEN lane "H listen=ok" | serial "H listen=EADDRINUSE" | DIFFERENT
+P   PROVEN   lane "P pre=offline" | serial "P pre=online" | DIFFERENT
+S1  UNPROVEN lane "S1 ok" | serial "S1 ok" | same
+Q1  UNPROVEN lane "Q1 ok" | serial "Q1 ok" | same
+S2  UNPROVEN lane "S2 user=null" | serial "S2 user="alice"" | DIFFERENT
+Q2  UNPROVEN lane "Q2 data=old" | serial "Q2 data=new" | DIFFERENT
+W   PROVEN   lane "W ok" | serial "W ok" | same
+Y   UNPROVEN lane "Y ok" | serial "Y ok" | same
+Z   UNPROVEN lane "Z lock=true" | serial "Z lock=false" | DIFFERENT
+T   UNPROVEN lane "T pty=OSError: [Errno 19] No such device" | serial "T pty=ok /dev/pts" | DIFFERENT
+X1  UNPROVEN lane "X1 ok" | serial "X1 ok" | same
+K1  UNPROVEN lane "K1 hlB=original" | serial "K1 hlB=changed" | DIFFERENT
+X2  UNPROVEN lane "X2 ok" | serial "X2 ok" | same
+K2  UNPROVEN lane "K2 up=false" | serial "K2 up=true" | DIFFERENT
+R   UNPROVEN lane "R ok" | serial "R ok" | same
+N   UNPROVEN lane "N ok" | serial "N ok" | same
+S3  UNPROVEN lane "S3 ok" | serial "S3 ok" | same
+S4  UNPROVEN lane "S4 user=null" | serial "S4 user="bob"" | DIFFERENT
+E2E UNPROVEN lane "E2E ok" | serial "E2E ok" | same
+V2  UNPROVEN lane "V2 files={"count":34,"e2e":true}" | serial "V2 files={"count":34,"e2e":true}" | same
+V3  UNPROVEN lane "V3 files_n=34" | serial "V3 files_n=34" | same
+S5  UNPROVEN lane "S5 ok udp-bound" | serial "S5 ok udp-bound" | same
+S6  UNPROVEN lane "S6 user=null" | serial "S6 user="carol"" | DIFFERENT
+V4  UNPROVEN lane "V4 envkey=5e6a31923182 lane-var=false" | serial "V4 envkey=5e6a31923182 lane-var=false" | same
+V5  UNPROVEN lane "V5 inputs={"argv":["A","B","C","D","E","V","U","F","G","H","P","S1","Q1","S2","Q2","W","Y","Z","T","X1","K1","X2","K2","R","N","S3","S4","E2E","V2","V3","S5","S6","V4","V5"],"cwd":"/home/runner/r2e2e/proj","uid":1001,"gid":1001,"groups":[1001],"umask":18,"host":"vm","lim":"Max stack size 8388608 unlimited bytes ;Max processes 64269 64269 processes ;Max open files 20000 20000 files ","cpus":4,"affinity":"0-3","cgroup":"9:name=systemd:/\n8:pids:/process_api/cc-shell\n7:blkio:/\n6:freezer:/\n5:devices:/\n4:memory:/process_api/01a23bac-4616-7031-bb9a-3d35a126cb14/claude-code-bash\n3:cpuset:/\n2:cpuacct:/\n1:cpu:/\n0::/","fenvix":["ack","hold","m","out","workers"]}" | serial "V5 inputs={"argv":["A","B","C","D","E","V","U","F","G","H","P","S1","Q1","S2","Q2","W","Y","Z","T","X1","K1","X2","K2","R","N","S3","S4","E2E","V2","V3","S5","S6","V4","V5"],"cwd":"/home/runner/r2e2e/proj","uid":1001,"gid":1001,"groups":[1001],"umask":18,"host":"vm","lim":"Max stack size 8388608 unlimited bytes ;Max processes 64269 64269 processes ;Max open files 20000 20000 files ","cpus":4,"affinity":"0-3","cgroup":"9:name=systemd:/\n8:pids:/process_api/cc-shell\n7:blkio:/\n6:freezer:/\n5:devices:/\n4:memory:/process_api/01a23bac-4616-7031-bb9a-3d35a126cb14/claude-code-bash\n3:cpuset:/\n2:cpuacct:/\n1:cpu:/\n0::/","fenvix":["ack","hold","m","out","workers"]}" | same
+PROVEN files whose lane result differs from serial: P
+  the job goes to WJ (JOB line), so these lane results are never reported; WJ is the serial run
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> WJ: module write: /home/runner/r2e2e/proj/gen.js, /home/runner/r2e2e/proj/lib | prelude door: connect job-start port 18555 | teardown door: connect job-start port 18555 | pseudo-terminal (P5): openat /dev/ptmx in T (lane 1) | teardown of lane 1 (R10-2): connect inet 127.0.0.1:18555 | teardown of lane 2 (R10-2): connect inet 127.0.0.1:18555
+verdicts: A=PROVEN B=UNPROVEN C=UNPROVEN D=UNPROVEN E=PROVEN V=PROVEN U=UNPROVEN F=UNPROVEN G=PROVEN H=UNPROVEN P=PROVEN S1=UNPROVEN Q1=UNPROVEN S2=UNPROVEN Q2=UNPROVEN W=PROVEN Y=UNPROVEN Z=UNPROVEN T=UNPROVEN X1=UNPROVEN K1=UNPROVEN X2=UNPROVEN K2=UNPROVEN R=UNPROVEN N=UNPROVEN S3=UNPROVEN S4=UNPROVEN E2E=UNPROVEN V2=UNPROVEN V3=UNPROVEN S5=UNPROVEN S6=UNPROVEN V4=UNPROVEN V5=UNPROVEN
+verdicts changed by R11-1/R11-2: none

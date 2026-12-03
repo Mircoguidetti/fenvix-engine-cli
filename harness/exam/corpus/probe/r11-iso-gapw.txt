@@ -1,0 +1,29 @@
+job-start index: 17567 hard-link names, 12390 symlinks, 516 ms
+merge: merged results 3 exit 0
+lane 1: GJ ok ; GY ok ; teardown na ; 
+main exit 0
+lane 2: DB1 rows= ; teardown na ; 
+main exit 0
+lane 3: GJ ok ; DB1 rows=gap ; GY ok ; teardown na ; 
+main exit 0
+[analyze8: analyze7 (R9-1, R9-2, R10-1..R10-5) + R11-1 (a lane-persistent process counts for every later file) + R11-2 (the run-level phase runs once over every file) + R11-3 (the handed payload is the pre hold one)]
+hard-link names indexed 17567; job-start symlinks 12390; symlinks made in the job 0; runner main served 19 paths
+lane 1 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+lane 2 prelude store changes (snap-0 -> snap-pre), attributed to no file: /home/runner/r2e2e/setup-out, /home/runner/r2e2e/setup-out/envkey.txt, /home/runner/r2e2e/setup-out/files.json, /home/runner/r2e2e/setup-out/inputs.json, /home/runner/r2e2e/setup-out/state.json
+JOB -> lanes (no WJ trigger)
+GJ lane 1 lookups 24 writes 1 leftover 0 -> PROVEN
+DB1 lane 2 lookups 25 writes 0 leftover 0 -> UNPROVEN: GJ wrote pg:tables (looked up as pg:tables)
+GY lane 1 lookups 25 writes 1 leftover 0 -> PROVEN
+--- every file: lane result vs serial (lane 3, the WJ shape) ---
+GJ  PROVEN   lane "GJ ok" | serial "GJ ok" | same
+DB1 UNPROVEN lane "DB1 rows=" | serial "DB1 rows=gap" | DIFFERENT
+GY  PROVEN   lane "GY ok" | serial "GY ok" | same
+PROVEN files whose lane result differs from serial: none
+--- analyze7.py (revision 10 rules) on the same records ---
+JOB -> lanes (no WJ trigger)
+verdicts: GJ=PROVEN DB1=UNPROVEN GY=PROVEN
+verdicts changed by R11-1/R11-2: none
+cp: -r not specified; omitting directory '/lanes/1/dbsim'
+cp: -r not specified; omitting directory '/lanes/2/dbsim'
+cp: -r not specified; omitting directory '/lanes/3/dbsim'
+umount: /lanes: target is busy.
