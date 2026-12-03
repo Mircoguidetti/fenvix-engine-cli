@@ -168,6 +168,32 @@ def test_fenvix_outcomes(tmp_path):
     assert reports.read("fenvix", str(p)) == {"t/a.test.ts::x": P, "t/a.test.ts::y": S, "t/b.test.ts::(file)": F}
 
 
+
+def test_fenvix_ids_match_junit_ids(tmp_path):
+    """fenvix joins describe blocks with '::', JUnit with ' > ': the same test must get the same id."""
+    o = tmp_path / "o.json"
+    o.write_text(json.dumps({"outcomes": {"t/a.test.ts::A::B::x": "passed"}}))
+    j = tmp_path / "r.xml"
+    j.write_text('<testsuites><testsuite name="t/a.test.ts"><testcase classname="t/a.test.ts" name="A &gt; B &gt; x"/>'
+                 '</testsuite></testsuites>')
+    assert reports.read("fenvix", str(o)) == reports.read("junit", str(j)) == {"t/a.test.ts::A > B > x": P}
+
+
+def test_engine_outcomes_win_over_an_overwritten_report(tmp_path):
+    run = tmp_path / "engine-1"
+    (run / "engine-out").mkdir(parents=True)
+    (run / "engine-out" / "outcomes.json").write_text(json.dumps({"outcomes": {"t/a.test.ts::x": "passed",
+                                                                            "t/a.test.ts::y": "failed"}}))
+    rep = tmp_path / "engine-1.report.xml"
+    rep.write_text('<testsuites><testsuite name="t/a.test.ts"><testcase classname="t/a.test.ts" name="y"/>'
+                   '</testsuite></testsuites>')
+    spec = {"report_format": "junit", "workdir": ""}
+    res, src = exam.results_of(spec, {"run_dir": str(run), "report": str(rep)})
+    assert src.startswith("engine outcomes.json") and res == {"t/a.test.ts::x": P, "t/a.test.ts::y": F}
+    os.remove(run / "engine-out" / "outcomes.json")
+    res, src = exam.results_of(spec, {"run_dir": str(run), "report": str(rep)})
+    assert src.startswith("runner report") and res == {"t/a.test.ts::y": P}
+
 # ------------------------------------------------------------------ commands and GitHub
 
 

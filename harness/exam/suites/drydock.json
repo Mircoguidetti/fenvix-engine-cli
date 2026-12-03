@@ -1,0 +1,42 @@
+{
+ "name": "drydock",
+ "repo": "CodesWhat/drydock",
+ "sha": "ce562a6a84c91b7e101398766d7de560cd18e35f",
+ "workflow": ".github/workflows/ci-verify.yml",
+ "job": "test-app (Quality: Test (app))",
+ "github": {
+  "name_regex": "Quality: Test \\(app\\)",
+  "combine": "max",
+  "event": "push"
+ },
+ "source": "harness/parallel_measure/specs.json (M0 set) and ci-verify.yml:659-743 at the pinned commit",
+ "postgres_http_api": "no Postgres",
+ "runner": "vitest",
+ "report_format": "junit",
+ "toolchain": {
+  "node": "24"
+ },
+ "services": [],
+ "env": {
+  "NPM_CONFIG_FETCH_TIMEOUT": "60000",
+  "NPM_CONFIG_FETCH_RETRIES": "5",
+  "NPM_CONFIG_AUDIT": "false",
+  "NPM_CONFIG_FUND": "false"
+ },
+ "install": [
+  "npm ci --ignore-scripts",
+  {
+   "run": "npm ci",
+   "cwd": "app",
+   "name": "Install app dependencies (cd app && npm ci)"
+  }
+ ],
+ "prepare": [],
+ "workdir": "app",
+ "serial": {
+  "bin": "node_modules/.bin/vitest",
+  "args": "run --coverage --maxWorkers=1 --fileParallelism=false --reporter=default --reporter=junit --outputFile.junit={report}",
+  "one_file": "{serial} {file}",
+  "why": "'Run tests' = npm test in app/ = a Node >= 24 check, then vitest run --coverage --maxWorkers=1 --fileParallelism=false (app/package.json:17; app/vitest.config.ts fileParallelism false): serial as written. The Node check is not repeated (the toolchain is Node 24)."
+ }
+}

@@ -20,8 +20,9 @@ Engine template placeholders (Python str.format), filled per run:
   {out}          an empty directory for the engine's own files (fenvix-run: outcomes.json, summary.json)
 Examples:  --engine '{serial}'   (the self-test)
            --engine 'fenvix-run node --project {workdir} --runner {runner} --out {out} -- {serial_args}'
-Per-test results of an engine run: the runner's report at {report}; if the engine did not let it be written, the
-engine's ``{out}/outcomes.json`` (fenvix-run format). Neither: every test of that run is missing.
+Per-test results of a run: the engine's own ``{out}/outcomes.json`` (fenvix-run format) when it wrote one (its reruns
+of single tests overwrite the runner report), otherwise the runner's report at {report}. Neither: every test of that
+run is missing.
 """
 from __future__ import annotations
 
@@ -75,15 +76,17 @@ def engine_cmd(template: str, spec: dict, run_dir: str, report: str) -> str:
 def results_of(spec: dict, rec: dict) -> tuple[dict | None, str]:
     """Per-test results of a run and where they came from."""
     base = os.path.join(rec["run_dir"], "src", spec.get("workdir", ""))
+    # an engine's own final record comes first: fenvix-run's reruns of single tests (flaky check) pass the same
+    # reporter arguments and overwrite the runner report with the last rerun's few tests (rekey engine-1: 35 of 2256)
+    oc = os.path.join(rec["run_dir"], "engine-out", "outcomes.json")
+    if os.path.exists(oc):
+        return reports.read("fenvix", oc, base), "engine outcomes.json (fenvix)"
     rep = rec["report"]
     if os.path.exists(rep) and os.path.getsize(rep):
         try:
             return reports.read(spec["report_format"], rep, base), f"runner report ({spec['report_format']})"
         except Exception as e:  # noqa: BLE001 - a broken report is recorded, not fatal
             rec.setdefault("notes", []).append(f"unreadable report {rep}: {e!r}")
-    oc = os.path.join(rec["run_dir"], "engine-out", "outcomes.json")
-    if os.path.exists(oc):
-        return reports.read("fenvix", oc, base), "engine outcomes.json (fenvix)"
     return None, "none"
 
 

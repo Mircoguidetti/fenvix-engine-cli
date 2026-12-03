@@ -84,6 +84,8 @@ def parse_fenvix(path: str, base: str | None = None) -> dict:
     data = json.load(open(path))
     for nid, o in sorted((data.get("outcomes") or {}).items()):
         f, _, name = nid.partition("::")
+        # fenvix joins describe blocks and the test name with '::'; the runners' reports (JUnit, Jest) with ' > '
+        name = SEP.join(name.split("::"))
         _add(res, f"{_rel(f, base)}::{name or '(file)'}", _norm(o))
     return res
 
