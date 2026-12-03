@@ -1,0 +1,356 @@
+ff55a6184888713b915c061c7b2586599c563256a45d2e1df00a5794571ae411
+service ready after 1469 ms
+CREATE TABLE
+INSERT 0 3
+CREATE ROLE
+ id |   v    
+----+--------
+  1 | banana
+  2 | Apple
+  3 | cherry
+(3 rows)
+
+  rolname   
+------------
+ app
+ setup_role
+(2 rows)
+
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            trust
+host    all             all             ::1/128                 trust
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            trust
+host    replication     all             ::1/128                 trust
+host all all all scram-sha-256
+waiting for checkpoint
+31072/31072 kB (100%), 0/1 tablespace
+31072/31072 kB (100%), 1/1 tablespace
+pg_basebackup in container: 884 ms
+docker cp to host: 480 ms
+image postgres uid=999 gid=999
+chown+chmod: 7 ms
+drwx------ 19 claude systemd-journal 4096 Dec  3 16:24 /srv/fx/base
+47M	/srv/fx/base
+PG_VERSION
+backup_label
+backup_manifest
+base
+global
+pg_commit_ts
+pg_dynshmem
+pg_hba.conf
+pg_ident.conf
+pg_logical
+pg_multixact
+pg_notify
+pg_replslot
+pg_serial
+pg_snapshots
+pg_stat
+pg_stat_tmp
+pg_subtrans
+pg_tblspc
+pg_twophase
+pg_wal
+pg_xact
+postgresql.auto.conf
+postgresql.conf
+START WAL LOCATION: 0/2000028 (file 000000010000000000000002)
+CHECKPOINT LOCATION: 0/2000060
+BACKUP METHOD: streamed
+BACKUP FROM: primary
+START TIME: 2026-12-03 16:23:59 UTC
+LABEL: pg_basebackup base backup
+START TIMELINE: 1
+docker create+export+untar: 4499 ms
+465M	/srv/fx/img
+bin
+boot
+dev
+docker-entrypoint-initdb.d
+etc
+home
+lib
+lib64
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+drwxrwxrwt 2 claude   systemd-journal 4096 Nov 24 04:30 /srv/fx/img/var/lib/postgresql/data
+drwxrwxr-x 2 postgres postgres        4096 Jan  2  1980 /srv/fx/img/var/run/postgresql
+copy BEFORE: files+meta: 424bcf585d425b6d  content: c454fac18dfd9e49  files: 1271
+===== lane 1
+[lane 1] mounts+lo: 35 ms
+[lane 1] server start (exec -> accepts on 127.0.0.1:5432): 136 ms
+[lane 1] server log:
+    2026-12-03 16:24:06.922 UTC [27] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+    2026-12-03 16:24:06.922 UTC [27] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+    2026-12-03 16:24:06.922 UTC [27] LOG:  could not create IPv6 socket for address "::1": Address family not supported by protocol
+    2026-12-03 16:24:06.922 UTC [27] WARNING:  could not create listen socket for "::1"
+    2026-12-03 16:24:06.922 UTC [27] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+    2026-12-03 16:24:06.926 UTC [37] FATAL:  the database system is starting up
+    2026-12-03 16:24:06.927 UTC [36] LOG:  database system was interrupted; last known up at 2026-12-03 16:23:59 UTC
+    2026-12-03 16:24:06.970 UTC [40] FATAL:  the database system is starting up
+    2026-12-03 16:24:06.985 UTC [36] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000060, on timeline ID 1
+    2026-12-03 16:24:06.987 UTC [36] LOG:  redo starts at 0/2000028
+    2026-12-03 16:24:06.987 UTC [36] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/2000100
+    2026-12-03 16:24:06.987 UTC [36] LOG:  consistent recovery state reached at 0/2000100
+    2026-12-03 16:24:06.987 UTC [36] LOG:  redo done at 0/2000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+    2026-12-03 16:24:06.997 UTC [34] LOG:  checkpoint starting: end-of-recovery immediate wait
+    2026-12-03 16:24:06.998 UTC [34] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/3000028, redo lsn=0/3000028
+    2026-12-03 16:24:07.000 UTC [27] LOG:  database system is ready to accept connections
+[lane 1] postmaster pid 27 (lane pid ns): Uid: 999 999 999 999 Gid: 999 999 999 999  exe=/srv/fx/lane1/img/usr/lib/postgresql/16/bin/postgres root=/srv/fx/lane1/img
+[lane 1] listening sockets in the lane netns:
+    State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+    LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*          
+[lane 1] getent ahosts localhost:
+    127.0.0.1       STREAM localhost
+    127.0.0.1       DGRAM  
+    127.0.0.1       RAW    
+ inet_server_addr | inet_server_port |                                                       version                                                        
+------------------+------------------+----------------------------------------------------------------------------------------------------------------------
+ 127.0.0.1        |             5432 | PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+   pg_postmaster_start_time    
+-------------------------------
+ 2026-12-03 16:24:06.923083+00
+(1 row)
+
+ id |   v    
+----+--------
+  1 | banana
+  2 | Apple
+  3 | cherry
+(3 rows)
+
+ id |   v   
+----+-------
+  4 | lane1
+(1 row)
+
+INSERT 0 1
+CREATE ROLE
+  rolname   
+------------
+ lane1_role
+ setup_role
+(2 rows)
+
+[lane 1] explicit 127.0.0.1:
+127.0.0.1
+[lane 1] explicit ::1:
+    psql: error: 
+    exit=0
+    (kernel cmdline: ipv6.disable=1)
+[lane 1] server fast stop: 14 ms; lane total: 406 ms
+[lane 1] server log tail:
+    2026-12-03 16:24:07.251 UTC [34] LOG:  shutting down
+    2026-12-03 16:24:07.251 UTC [34] LOG:  checkpoint starting: shutdown immediate
+    2026-12-03 16:24:07.252 UTC [34] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=9, longest=0.001 s, average=0.000 s; distance=4 kB, estimate=14746 kB; lsn=0/30010E0, redo lsn=0/30010E0
+    2026-12-03 16:24:07.254 UTC [27] LOG:  database system is shut down
+===== lane 2
+[lane 2] mounts+lo: 36 ms
+[lane 2] server start (exec -> accepts on 127.0.0.1:5432): 137 ms
+[lane 2] server log:
+    2026-12-03 16:24:06.926 UTC [27] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+    2026-12-03 16:24:06.926 UTC [27] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+    2026-12-03 16:24:06.926 UTC [27] LOG:  could not create IPv6 socket for address "::1": Address family not supported by protocol
+    2026-12-03 16:24:06.926 UTC [27] WARNING:  could not create listen socket for "::1"
+    2026-12-03 16:24:06.926 UTC [27] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+    2026-12-03 16:24:06.928 UTC [36] LOG:  database system was interrupted; last known up at 2026-12-03 16:23:59 UTC
+    2026-12-03 16:24:06.977 UTC [36] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000060, on timeline ID 1
+    2026-12-03 16:24:06.977 UTC [38] FATAL:  the database system is starting up
+    2026-12-03 16:24:06.978 UTC [36] LOG:  redo starts at 0/2000028
+    2026-12-03 16:24:06.978 UTC [36] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/2000100
+    2026-12-03 16:24:06.978 UTC [36] LOG:  consistent recovery state reached at 0/2000100
+    2026-12-03 16:24:06.978 UTC [36] LOG:  redo done at 0/2000100 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+    2026-12-03 16:24:06.989 UTC [34] LOG:  checkpoint starting: end-of-recovery immediate wait
+    2026-12-03 16:24:06.989 UTC [34] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/3000028, redo lsn=0/3000028
+    2026-12-03 16:24:06.992 UTC [27] LOG:  database system is ready to accept connections
+[lane 2] postmaster pid 27 (lane pid ns): Uid: 999 999 999 999 Gid: 999 999 999 999  exe=/srv/fx/lane2/img/usr/lib/postgresql/16/bin/postgres root=/srv/fx/lane2/img
+[lane 2] listening sockets in the lane netns:
+    State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+    LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*          
+ inet_server_addr |   pg_postmaster_start_time    
+------------------+-------------------------------
+ 127.0.0.1        | 2026-12-03 16:24:06.927426+00
+(1 row)
+
+ id |   v    
+----+--------
+  1 | banana
+  2 | Apple
+  3 | cherry
+(3 rows)
+
+  rolname   
+------------
+ setup_role
+(1 row)
+
+[lane 2] locale:
+ lc_messages 
+-------------
+ en_US.utf8
+(1 row)
+
+ lc_monetary 
+-------------
+ en_US.utf8
+(1 row)
+
+ datname | datcollate |  datctype  | datlocprovider 
+---------+------------+------------+----------------
+ appdb   | en_US.utf8 | en_US.utf8 | c
+(1 row)
+
+   v    
+--------
+ apple
+ Banana
+ cherry
+ éclair
+ Zebra
+(5 rows)
+
+   v    
+--------
+ Banana
+ Zebra
+ apple
+ cherry
+ éclair
+(5 rows)
+
+   v    
+--------
+ Apple
+ banana
+ cherry
+(3 rows)
+
+[lane 2] server fast stop: 13 ms; lane total: 379 ms
+[lane 2] server log tail:
+    2026-12-03 16:24:07.223 UTC [34] LOG:  shutting down
+    2026-12-03 16:24:07.223 UTC [34] LOG:  checkpoint starting: shutdown immediate
+    2026-12-03 16:24:07.223 UTC [34] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.000 s; distance=0 kB, estimate=14745 kB; lsn=0/30000A0, redo lsn=0/30000A0
+    2026-12-03 16:24:07.226 UTC [27] LOG:  database system is shut down
+===== the real service (host -> localhost:5432 published by docker)
+ id |   v    
+----+--------
+  1 | banana
+  2 | Apple
+  3 | cherry
+(3 rows)
+
+  rolname   
+------------
+ setup_role
+(1 row)
+
+copy AFTER:  files+meta: 424bcf585d425b6d  content: c454fac18dfd9e49  files: 1271
+host mount table has no lane mounts: 0
+[lane 3] mounts+lo: 31 ms
+[lane 3] server start (exec -> accepts on 127.0.0.1:5432): 84 ms
+[lane 3] server log:
+[lane 3] postmaster pid 27 (lane pid ns): Uid: 999 999 999 999 Gid: 999 999 999 999  exe=/srv/fx/lane3/img/usr/lib/postgresql/16/bin/postgres root=/srv/fx/lane3/img
+[lane 3] listening sockets in the lane netns:
+    State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+    LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*          
+
+--- baseline fingerprint (full output)
+appdb 00db103daee0 unlogged=0
+postgres 0bb9dc81f430 unlogged=0
+template1 0bb9dc81f430 unlogged=0
+server facfc31a8a18
+seqio appdb public.t_id_seq 1
+
+--- a) PREPARE TRANSACTION holding a row lock
+BEGIN
+ id |   v    
+----+--------
+  1 | banana
+(1 row)
+
+PREPARE TRANSACTION
+fxgx1|appdb|app
+relation|RowShareLock|t
+relation|RowShareLock|t
+transactionid|ExclusiveLock|t
+fp with prepared xact: appdb 00db103daee0 unlogged=0 postgres 0bb9dc81f430 unlogged=0 template1 0bb9dc81f430 unlogged=0 server 992bf3af1720 
+COMMIT PREPARED
+fp after COMMIT PREPARED: appdb 00db103daee0 unlogged=0 postgres 0bb9dc81f430 unlogged=0 template1 0bb9dc81f430 unlogged=0 server facfc31a8a18 
+
+--- b) physical replication slot
+(fxslot,)
+fp with slot:  appdb 00db103daee0 unlogged=0 postgres 0bb9dc81f430 unlogged=0 template1 0bb9dc81f430 unlogged=0 server 047e1263c88e 
+
+fp after drop: appdb 00db103daee0 unlogged=0 postgres 0bb9dc81f430 unlogged=0 template1 0bb9dc81f430 unlogged=0 server facfc31a8a18 
+
+--- c) sequence access counters for t_id_seq (each action in its own new connection; counter read from another new connection)
+  read last_value       | sleep 0 s after disconnect | before=5 after=6 delta=1
+  read last_value       | sleep 0.2 s after disconnect | before=6 after=7 delta=1
+  read last_value       | sleep 1 s after disconnect | before=7 after=8 delta=1
+  nextval               | sleep 0 s after disconnect | before=8 after=9 delta=1
+  nextval               | sleep 0.2 s after disconnect | before=9 after=10 delta=1
+  nextval               | sleep 1 s after disconnect | before=10 after=11 delta=1
+  read table t only     | sleep 0 s after disconnect | before=11 after=11 delta=0
+  read table t only     | sleep 0.2 s after disconnect | before=11 after=11 delta=0
+  read table t only     | sleep 1 s after disconnect | before=11 after=11 delta=0
+  insert using default  | sleep 0 s after disconnect | before=11 after=12 delta=1
+  insert using default  | sleep 0.2 s after disconnect | before=12 after=13 delta=1
+  insert using default  | sleep 1 s after disconnect | before=13 after=14 delta=1
+  sleep 0 repeated 10x for nextval (deltas):
+    1 1 1 1 1 1 1 1 1 1
+  one fp2.sh run itself: before=24 after=25 delta=1
+  seqio lines from fp2.sh:
+seqio appdb public.t_id_seq 26
+
+--- d) rolled-back insert into t (serial id)
+BEGIN
+ id 
+----
+ 20
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+  lines that changed (diff before after):
+    64,65c64,65
+    < item appdb t_id_seq 19true
+    < appdb c10cdbb27c38 unlogged=0
+    ---
+    > item appdb t_id_seq 20true
+    > appdb ac1b6b8e095d unlogged=0
+  number of hashed items: 171
+
+--- e) timing of the fingerprint queries on one connection, 3 runs
+  generated appdb query: 13851 bytes, 64 items
+appdb fingerprint query run 1
+Time: 54.945 ms
+appdb fingerprint query run 2
+Time: 42.031 ms
+appdb fingerprint query run 3
+Time: 37.297 ms
+server line query run 1
+Time: 2.496 ms
+server line query run 2
+Time: 1.486 ms
+server line query run 3
+Time: 1.421 ms
+  whole fp2.sh (all dbs, ~10 psql processes) run 1: 648 ms
+  whole fp2.sh (all dbs, ~10 psql processes) run 2: 649 ms
+  whole fp2.sh (all dbs, ~10 psql processes) run 3: 627 ms
+[lane 3] server fast stop: 13 ms; lane total: 15826 ms
+[lane 3] server log tail:
+fxsvc

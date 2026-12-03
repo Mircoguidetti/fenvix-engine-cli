@@ -215,3 +215,98 @@ A. **SCRAM and md5 against the byte hash.** M2 hashes everything the service sen
 B. **Who the engine runs as under rootless Docker** (point 5 above).
 C. A `pg_hba` address column that is a host name, `samehost` or `samenet` does not match in the hook's rule (the job
    then runs in one lane when no other line matches): fail-closed, speed only.
+
+---
+
+# Round 3: the parts listed as next (eligibility, summary, registration) and the step-1 facts
+
+Commit 2342908 (code) and the commit of this section. Same machine.
+
+## Eligibility E1-E10 (`runner/lanes/eligible.py`)
+
+Ported from `ce63ef998` `runner/dblanes.py`: the YAML reader (`yaml_load`, verbatim, :209-410), `read_workflow` (:420),
+`_url_parts`, `_points`, `find_address` (:480-540, verbatim), `eligible` (:825) and E10 (review :542-547). What differs
+from v1, each from a later text that wins:
+- **E2** reads services as M2 does: exactly one Postgres service (v1's S1) and any number of Redis/Valkey services; any
+  other kind is "no" ("it would have no copy (a door)"). v1 said "exactly one stateful service, Postgres".
+- **E4, E5, E8, E9** run through the service image's own `psql` (`docker exec <service> psql`, the job's credentials),
+  and **E6** becomes "the service image has psql" (hook interface amendment point 3: never the host's client).
+- **E7** keeps v1's discovery (`docker ps --filter publish=<port> --filter ancestor=<image>`, exactly one) for every
+  service, to hand the containers to the hook; v1's log reading (R8) is not ported (the order: do not port R10's
+  footprint).
+- `redis_password(env, svc)`: the job's Redis password from its `redis://` URL, for the hook's copy (point 4).
+
+`runner/lanes/register.py` `services_hooks(env, runner, workers, project, cache_dir)`: no service declared: no hook;
+eligible: `[ServicesHook]` over the services E7 found; any other "no": a `ServicesHook` whose `job_start` gives
+`one_lane` with the E reason. **The call site in `fenvix-run node` does not exist yet**: M0's lane runner on
+`claude/m0-lanes` (15a45d8) has `HookSet` but nothing in `runner/fenvix-run` calls hooks. Part C's wiring and every
+Vitest end-to-end test wait for it (order step 1 item 8).
+
+## Summary and declared limits (order part B)
+
+`services.declared_limits()`: Q1 (row order without `ORDER BY`), D5's sizes after rows were removed (with S4's list of
+size functions), S4's planner statistics after `ANALYZE` or autovacuum, and the amendment's relfilenode limit.
+`ServicesHook.summary()`: the one-lane reason when there is one, the services (key, kind, container), the declared
+limits. The order's "number of database files that are table writers or sequence writers" is not in it: M2 dropped
+D2's writer rule, so the hook no longer computes table writers.
+
+## Tests
+
+`tests/test_lanes_eligible.py` (25) and `tests/test_lanes_summary.py` (4), each with its card. Failing first: on the
+previous commit 4435936 (worktree, the two files and `tests/fixtures/lanes` copied in): `29 failed in 12.64s`. On
+2342908, the whole new suite (six files): `58 passed in 288.66s`, 0 containers and 0 mounts left (MEASURED).
+Changes to v1's fixtures, each with its reason:
+- `tests/fixtures/lanes/workflows/*.yml` are v1's `tests/fixtures/dblanes/workflows/` with `image: postgres:16` ->
+  `postgres:16-alpine` (the image this machine has; E7 finds containers by image);
+- `pg_redis.yml` now expects yes (M2 copies Redis/Valkey; v1 expected E2 no), with `@RPORT@` for the Redis port;
+- new: `pg_mysql.yml` (a kind with no copy: no) and `two_pg.yml` (two Postgres services: no).
+- v1's `tests/dblanes_pg.py` cluster with a `docker` stand-in is not ported: the tests use real service containers
+  through dockerd.
+
+## Step 1 facts (order step 1 items 1-3)
+
+**Docker prerequisites, J7 and J8 unchanged** (`d1docker/` copied to `/srv/d1docker`, run as `./j7_1_service.sh;
+./j7_2_copy.sh; ./j7_3_image.sh; ./j7_lanes.sh; ./j8_run.sh; docker rm -f fxsvc`; output
+`harness/lanes/proto/step1/j7-j8-run.out`). The first run failed because the scripts expect `/srv/fx` to exist (the
+brain container had it): `invalid output path: directory "/srv/fx" does not exist`; with `mkdir -p /srv/fx` the
+unchanged scripts ran. MEASURED against the plan's numbers (`d1docker/RESULTS.md`):
+
+| | Plan (brain container) | Here |
+|---|---|---|
+| service ready | 1085 ms | 1469 ms |
+| `pg_basebackup` in the container | 443 ms | 884 ms |
+| `docker cp` | 273 ms | 480 ms |
+| image export | 4056 ms | 4499 ms |
+| lane server exec -> accepts, two lanes at once | 105 / 105 ms | 136 / 137 ms |
+| fast stop | 12 ms | 14 / 13 ms |
+| lane 1's row and role invisible to lane 2 and to the service | yes | yes |
+| copy checksum before / after (files+meta, content, files) | unchanged, 1271 files | unchanged (`424bcf585d425b6d`, `c454fac18dfd9e49`), 1271 files |
+| J8 a, b: prepared transaction and slot change `server`, back after commit/drop | `facfc31a8a18` -> `992bf3af1720` / `047e1263c88e` -> back | the same three hashes |
+| J8 c: counter deltas (read last_value, nextval, table only, default insert) | 1, 1, 0, 1 at 0 / 0.2 / 1 s | 1, 1, 0, 1 at 0 / 0.2 / 1 s |
+| J8 d: rolled-back insert changes only the sequence line | yes | yes (`t_id_seq 19true` -> `20true`) |
+| whole `fp2.sh` | 416-464 ms | 627-649 ms |
+
+**IPv6 (item 2):** `grep -o 'ipv6.disable=[0-9]' /proc/cmdline` -> `ipv6.disable=1`; `socket(AF_INET6)` -> `[Errno 97]
+Address family not supported by protocol`; `/proc/sys/net/ipv6` absent. The blocker stands: `::1` is UNKNOWN on this
+machine, and the lane servers listen on unix sockets only behind the proxy on `127.0.0.1` (no `::1` listener).
+
+**Eligibility of the database set with the ported reader (items 1 and 3)**, read on fresh clones:
+
+| Project (commit) | Job | Services | Verdict | Command |
+|---|---|---|---|---|
+| rekey-dev/rekey (`7e6f8561`) | `api-test` ("API tests (1/4)") | `postgres:16-alpine`, `valkey/valkey:8.1-alpine` | **no: E2 "job api-test is matrix-expanded"** (the 4-shard matrix) and **E10 "Vitest 2.1.9 has no worker-stop signal"** | `eligible(env, 'vitest', 2, apps/api)` with the job's GitHub variables |
+| plur-ai/plur (`e1d33f3`) | `test` | `pgvector/pgvector:pg16` | **no: E2 "job test is matrix-expanded"** (`node-version: [22, 24, 26]`) | `read_workflow` on `ci.yml` |
+| plur-ai/plur | `smoke-packaged` | `pgvector/pgvector:pg16` | E2 yes; Vitest 4.1.1 in the lockfile (E10 yes); the job runs `scripts/smoke-release.sh`, not the test suite | as above |
+| getyak/capir (`41150c3`) | `web`, `backend` | `postgres:18-alpine` | **no: E5** (Postgres 18; 16 only). Per the order: reported and dropped, not adapted | `read_workflow` on `ci.yml`; image tag read from the workflow (DECLARED by the workflow, not started) |
+
+backenly's repository is not in the order with a name I can clone; not checked.
+
+## Open items after round 3 (written, not decided)
+
+D. **The ported E1-E10 make the whole database set ineligible.** E2's "matrix-expanded: no" removes rekey's sharded
+   job and plur's Node-version matrix (v1 read a matrix as a risk that services vary per entry; in both jobs the
+   matrix does not touch `services:`). E10 ("Vitest below 4") removes rekey; it guarded v1's worker-stop measurement,
+   which the new method replaces (order step 1 item 6). E7-E9 likewise serve v1's log-based footprint, which is not
+   ported; they only cost eligibility. As ported, every "no" is on the conservative side (correctness holds, speed is
+   lost). Whether E2, E7-E10 stay as written is for the coordinator.
+E. Part C's call site waits for M0's lane runner to call hooks (`claude/m0-lanes` 15a45d8 has `HookSet`, no caller).
