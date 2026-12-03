@@ -152,6 +152,12 @@ def e2e_cell(r):
     return out + (f"; other workflows: {r['e2e_other_min']}" if r.get("e2e_other_min") else "")
 
 
+def t3_section(here=HERE):
+    """W2-7: the T3 extension (T3.md, built by t3.py) appended to REPORT.md as its own section."""
+    p = os.path.join(here, "T3.md")
+    return [""] + open(p).read().rstrip("\n").splitlines() if os.path.exists(p) else []
+
+
 def main():
     rows = json.load(open(os.path.join(HERE, "rows.json")))
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=HERE).stdout.strip()
@@ -244,6 +250,7 @@ def main():
         else:
             out = "no result"
         R.append(f"| {n} | {mode} | {len(ents or [])} | {out} |")
+    R += t3_section()
     open(os.path.join(HERE, "REPORT.md"), "w").write("\n".join(R) + "\n")
     print(status, tline)
 

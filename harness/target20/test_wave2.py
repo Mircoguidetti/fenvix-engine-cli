@@ -824,5 +824,18 @@ class WorkflowShards(unittest.TestCase):
         self.assertEqual(out["wall_median_min"], 9.5)    # first job start to last job end: 600 s and 540 s
 
 
+class T3Section(unittest.TestCase):
+    def test_W27_report_includes_t3_section(self):
+        """REPORT.md carries the T3 extension (T3.md, built by t3.py) when it exists, as its own section."""
+        import report as RP
+        d = tempfile.mkdtemp(prefix="t20-t3-")
+        try:
+            self.assertEqual(RP.t3_section(d), [])
+            open(os.path.join(d, "T3.md"), "w").write("# T3 extension\n\n| a |\n")
+            self.assertEqual(RP.t3_section(d), ["", "# T3 extension", "", "| a |"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
