@@ -1,0 +1,38 @@
+Loaded image: postgres:16-alpine
+Loaded image: valkey/valkey:8.1-alpine
+== service processes as the host sees them (ps -o user,uid on the host)
+ 1002 fenvix   tini -- docker-entrypoint.sh valkey-server
+166534 166534  valkey-server *:6379
+165605 165605  postgres: checkpointer 
+165605 165605  postgres: background writer 
+== the container's view: id postgres / id valkey
+uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)
+uid=999(valkey) gid=1000(valkey) groups=1000(valkey),1000(valkey)
+== pg_basebackup in the service (docker exec -u postgres)
+ok
+== docker cp, CLI as root
+0:0 700 /srv/rootless/base-root
+0:0 600 /srv/rootless/base-root/PG_VERSION
+== docker cp, CLI as fenvix
+1002:1002 700 /srv/rootless/base-fenvix
+1002:1002 600 /srv/rootless/base-fenvix/PG_VERSION
+== the hook's chown to the image's postgres uid (70) on the root copy, as root
+70:70 700 /srv/rootless/base-root
+chown as root: ok
+== the same chown as fenvix (the job user that runs the rootless daemon)
+chown: changing ownership of '/srv/rootless/base-fenvix/pg_stat': Operation not permitted
+chown: changing ownership of '/srv/rootless/base-fenvix/pg_notify': Operation not permitted
+1002:1002 /srv/rootless/base-fenvix
+== image export through the rootless daemon, untarred as root with --numeric-owner
+70:70 3777 /srv/rootless/img/var/run/postgresql
+70:70 1777 /srv/rootless/img/var/lib/postgresql/data
+0:0 755 /srv/rootless/img/usr/local/bin/postgres
+== image export untarred as fenvix
+1002:1002 /srv/rootless/img-f/var/run/postgresql
+1002:1002 /srv/rootless/img-f/var/lib/postgresql/data
+== valkey: SAVE and docker cp of dump.rdb (CLI as root)
+OK
+0:0 /srv/rootless/dump.rdb
+== the job's TCP connection as the rootless service sees it (pg_stat_activity.client_addr) and its gateway
+172.17.0.1
+172.17.0.1
