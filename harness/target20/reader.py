@@ -448,7 +448,41 @@ def mode_e(c, e):
     return out
 
 
-CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300, "E": 50}  # wave 2 item 8: A0 300 -> 3,000
+def mode_w(c, e):
+    """One workflow's last n successful runs on a branch (coordinator one-off read, W2-5): the named job's duration
+    (completed_at - started_at) per run and the workflow wall (first job start to last job end); medians, DECLARED."""
+    r, n = e["repo"], e.get("n", 10)
+    out = {"repo": r, "workflow_file": e["workflow_file"], "branch": e["branch"], "job_name": e["job_name"],
+           "label": "DECLARED", "list_urls": [], "runs": []}
+    for page, items, st, u in c.pages(f"repos/{r}/actions/workflows/{e['workflow_file']}/runs",
+                                      {"status": "success", "branch": e["branch"], "per_page": n},
+                                      max_pages=1, key="workflow_runs"):
+        out["list_urls"].append(u)
+        if items is None:
+            out["list_status"] = st
+            return out
+        for run in items[:n]:
+            jobs, urls = jobs_of(c, r, run["id"])
+            x = {"id": run["id"], "html_url": run.get("html_url"), "created_at": run.get("created_at"),
+                 "jobs_urls": urls}
+            if jobs is None:
+                x["error"] = "jobs read failed"
+            else:
+                named = [dur(j) for j in jobs if j.get("name") == e["job_name"] and dur(j) is not None]
+                x["job_s"] = named[0] if named else None
+                st_ = [iso(j["started_at"]) for j in jobs if j.get("started_at")]
+                en_ = [iso(j["completed_at"]) for j in jobs if j.get("completed_at")]
+                x["wall_s"] = (max(en_) - min(st_)).total_seconds() if st_ and en_ else None
+            out["runs"].append(x)
+    js = [x["job_s"] for x in out["runs"] if x.get("job_s") is not None]
+    ws = [x["wall_s"] for x in out["runs"] if x.get("wall_s") is not None]
+    out["n_job"], out["n_wall"] = len(js), len(ws)
+    out["job_median_min"] = round(statistics.median(js) / 60, 2) if js else None
+    out["wall_median_min"] = round(statistics.median(ws) / 60, 2) if ws else None
+    return out
+
+
+CAPS = {"R": 10, "A0": 3000, "A": 300, "B": 50, "H": 300, "E": 50, "W": 5}  # wave 2 item 8: A0 300 -> 3,000
 
 
 def check_batch(mode, n):
@@ -471,7 +505,7 @@ def main():
         try:
             res = {"R": lambda: mode_r(c, e), "A0": lambda: mode_a0(c, e), "A": lambda: mode_a(c, e, route),
                    "B": lambda: mode_b(c, e, route), "H": lambda: mode_h(e),
-                   "E": lambda: mode_e(c, e)}[mode]()
+                   "E": lambda: mode_e(c, e), "W": lambda: mode_w(c, e)}[mode]()
         except Exception as ex:  # one entry's crash is recorded, the batch goes on
             res = {"repo": e["repo"], "error": repr(ex)[:500]}
         res["mode"] = mode

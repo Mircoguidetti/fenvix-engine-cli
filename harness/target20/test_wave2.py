@@ -752,5 +752,36 @@ class NodeFirst(unittest.TestCase):
             self.assertEqual(P.plan_b(50)[1], [py])  # unchanged without the filter
 
 
+class WorkflowTiming(unittest.TestCase):
+    """Coordinator one-off read (2026-12-03): last N successful runs of one workflow, a named job's median and the
+    workflow wall median (first job start to last job end), DECLARED, with run URLs (reader mode W)."""
+
+    def test_W25_mode_w_job_and_wall_medians(self):
+        runs = [{"id": i, "html_url": f"h{i}", "created_at": "2026-12-01T00:00:00Z"} for i in (1, 2, 3)]
+        jobs = {1: [("API tests (1/4)", 0, 600), ("lint", 0, 60), ("deploy", 600, 900)],
+                2: [("API tests (1/4)", 0, 300), ("lint", 10, 70)],
+                3: [("API tests (1/4)", 0, 420), ("lint", 0, 30)]}
+
+        def ts(s):
+            return f"2026-12-01T00:{s // 60:02d}:{s % 60:02d}Z"
+
+        class C:
+            def pages(self, path, params=None, **k):
+                if path.endswith("/jobs"):
+                    rid = int(path.split("/runs/")[1].split("/")[0])
+                    yield 1, [{"name": n, "started_at": ts(a), "completed_at": ts(b), "conclusion": "success",
+                               "html_url": "j"} for n, a, b in jobs[rid]], 200, "uj"
+                else:
+                    assert params["status"] == "success" and params["branch"] == "main"
+                    yield 1, runs, 200, "ul"
+        out = R.mode_w(C(), {"repo": "o/r", "workflow_file": "ci.yml", "branch": "main",
+                             "job_name": "API tests (1/4)", "n": 10})
+        self.assertEqual(out["job_median_min"], 7.0)
+        self.assertEqual(out["wall_median_min"], 7.0)
+        self.assertEqual([x["html_url"] for x in out["runs"]], ["h1", "h2", "h3"])
+        self.assertEqual(out["label"], "DECLARED")
+        self.assertEqual(R.CAPS["W"], 5)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
