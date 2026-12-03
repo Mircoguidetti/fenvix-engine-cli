@@ -20,31 +20,65 @@
     "POSTGRES_PASSWORD": "openwhistle",
     "POSTGRES_DB": "openwhistle_test"
    },
-   "ports": ["5432:5432"],
+   "ports": [
+    "5432:5432"
+   ],
    "options": [
-    ["--health-cmd", "pg_isready"],
-    ["--health-interval", "10s"],
-    ["--health-timeout", "5s"],
-    ["--health-retries", "5"]
+    [
+     "--health-cmd",
+     "pg_isready"
+    ],
+    [
+     "--health-interval",
+     "10s"
+    ],
+    [
+     "--health-timeout",
+     "5s"
+    ],
+    [
+     "--health-retries",
+     "5"
+    ]
    ]
   },
   {
    "name": "redis",
    "kind": "redis",
    "image": "redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
-   "ports": ["6379:6379"],
+   "ports": [
+    "6379:6379"
+   ],
    "options": [
-    ["--health-cmd", "redis-cli ping"],
-    ["--health-interval", "10s"],
-    ["--health-timeout", "5s"],
-    ["--health-retries", "5"]
+    [
+     "--health-cmd",
+     "redis-cli ping"
+    ],
+    [
+     "--health-interval",
+     "10s"
+    ],
+    [
+     "--health-timeout",
+     "5s"
+    ],
+    [
+     "--health-retries",
+     "5"
+    ]
    ],
    "wait_s": 2
   }
  ],
  "postgres_mode": "docker",
  "pg_version": "postgres:18-alpine@sha256:898c60cb... (service image, ci.yml#L80)",
- "env_names": ["DATABASE_URL", "REDIS_URL", "SECRET_KEY", "DEMO_MODE", "COVERAGE_CORE"],
+ "env_names": [
+  "DATABASE_URL",
+  "REDIS_URL",
+  "SECRET_KEY",
+  "DEMO_MODE",
+  "COVERAGE_CORE"
+ ],
  "secrets_emptied": [],
  "install": [
   "pip install uv==0.13.12",
@@ -67,7 +101,11 @@
  "xdist_installed": false,
  "needs_docker": true,
  "node_bin": "/root/lm/toolchains/node-v24.23.0-linux-x64/bin",
- "test_args": ["-rs", "--cov=app", "--cov-report=xml"],
+ "test_args": [
+  "-rs",
+  "--cov=app",
+  "--cov-report=xml"
+ ],
  "env": {
   "DATABASE_URL": "postgresql+asyncpg://openwhistle:openwhistle@localhost:5432/openwhistle_test",
   "REDIS_URL": "redis://localhost:6379/1",
@@ -83,5 +121,5 @@
   "helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.",
   "--cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage."
  ],
- "notes": "G (13.17 min, n=5, push runs) plausibly covers the single 'Tests' job (ci.yml#L69-145, timeout 30 min): it is the only job running pytest; lint (ruff/mypy/codespell), docker (image build + compose smoke) and nginx-onion-trust (nginx containers + curl) run no pytest and run in parallel with it. TARGET20 lists job=null, so it is unverified whether G is the Tests job's duration or the workflow's wall time; if workflow wall, Tests is still the likely critical path (ci.yml has no `needs:`), unless the docker build without a warm gha cache is longer. CI is serial today: ci.yml#L138 has no -n, pyproject addopts (pyproject.toml#L164) has no -n, tests/conftest.py and tests/ci_skip_guard.py add no xdist, and pytest-xdist is not in uv.lock (0 matches), so `-n auto` cannot be in effect. Install mirrors the 'Install dependencies' step (ci.yml#L126-129) with two changes: `--system` is dropped so uv installs into the per-app venv (VIRTUAL_ENV, first on PATH) instead of a system interpreter, and /tmp/requirements.txt moved to $RUNNER_TEMP. The 'Install uv' step (pip install uv==0.13.12) is the first install step. No prepare: the DB schema is created by the session fixture db_engine (tests/conftest.py: drop schema, `alembic upgrade head` subprocess) inside the test run; conftest flushes Redis DB 1 once per session. The job env (ci.yml#L131-136) is copied as is; no secrets reach the test step (CODECOV_TOKEN is only used by the codecov upload after the tests, ignored). Telemetry and update checks are forced off by conftest; no test calls an external API. ~1978 test functions in tests/ (e2e and perf ignored by addopts). Coverage with COVERAGE_CORE=sysmon is kept as in CI. Steps after the test command (codecov upload) are ignored. Docker images (postgres:18-alpine, redis:8-alpine by digest) are pulled on the first run of a boot."
+ "notes": "G (13.17 min, n=5, push runs) plausibly covers the single 'Tests' job (ci.yml#L69-145, timeout 30 min): it is the only job running pytest; lint (ruff/mypy/codespell), docker (image build + compose smoke) and nginx-onion-trust (nginx containers + curl) run no pytest and run in parallel with it. TARGET20 lists job=null, so it is unverified whether G is the Tests job's duration or the workflow's wall time; if workflow wall, Tests is still the likely critical path (ci.yml has no `needs:`), unless the docker build without a warm gha cache is longer. CI is serial today: ci.yml#L138 has no -n, pyproject addopts (pyproject.toml#L164) has no -n, tests/conftest.py and tests/ci_skip_guard.py add no xdist, and pytest-xdist is not in uv.lock (0 matches), so `-n auto` cannot be in effect. Install mirrors the 'Install dependencies' step (ci.yml#L126-129) with two changes: `--system` is dropped so uv installs into the per-app venv (VIRTUAL_ENV, first on PATH) instead of a system interpreter, and /tmp/requirements.txt moved to $RUNNER_TEMP. The 'Install uv' step (pip install uv==0.13.12) is the first install step. No prepare: the DB schema is created by the session fixture db_engine (tests/conftest.py: drop schema, `alembic upgrade head` subprocess) inside the test run; conftest flushes Redis DB 1 once per session. The job env (ci.yml#L131-136) is copied as is; no secrets reach the test step (CODECOV_TOKEN is only used by the codecov upload after the tests, ignored). Telemetry and update checks are forced off by conftest; no test calls an external API. ~1978 test functions in tests/ (e2e and perf ignored by addopts). Coverage with COVERAGE_CORE=sysmon is kept as in CI. Steps after the test command (codecov upload) are ignored. Docker images (postgres:18-alpine, redis:8-alpine by digest) are pulled on the first run of a boot. Machine prerequisites done before measuring (not timed, as the workflow's apt step would be on a fresh runner): Python 3.15.2 installed with uv 0.13.12 (`uv python install 3.15`); libldap2-dev and libsasl2-dev installed with apt-get (the workflow's own apt step, ci.yml#L123-124)."
 }

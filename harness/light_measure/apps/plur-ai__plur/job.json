@@ -1,0 +1,91 @@
+{
+ "repo": "plur-ai/plur",
+ "sha": "b3d8337eae33d714c6b415548afb80be6d03e3a8",
+ "workflow": ".github/workflows/ci.yml",
+ "job": "test",
+ "matrix_entry": "node-version 22 (matrix [22, 24, 26], ci.yml#L63-L73; one entry measured)",
+ "toolchain": {
+  "node": "declared matrix 22/24/26 (actions/setup-node node-version: ${{ matrix.node-version }}, ci.yml#L105-L108); measured on the 22 entry with v22.23.5 (/root/lm/toolchains/node-v22.23.5-linux-x64). No Node 26 toolchain on this machine; 24 exists (v24.23.0) if the coordinator prefers that entry",
+  "pnpm": "declared 9 (pnpm/action-setup version: 9, ci.yml#L102-L104; package.json has no packageManager key, ci.yml#L278-L279, so /opt/node22/bin/pnpm 10.28.0 would NOT switch itself); the first install step puts the latest pnpm 9.x into the per-app npm prefix (first on PATH). pnpm-lock.yaml lockfileVersion '9.0'",
+  "vitest": "4.1.1 (pnpm-lock.yaml#L3634; package.json#L23 ^4.1.1), vite 7.3.6",
+  "python": "the workflow's python3 is ubuntu-latest's system Python (3.12, no setup-python); here /usr/bin/python3.12 in the per-app venv (python_minor set only so the venv is first on PATH and `python3 -m pip install` does not touch the system Python)",
+  "codex": "@openai/codex 0.160.1 via npm install -g into the per-app prefix (ci.yml#L113-L114)"
+ },
+ "services": [
+  {
+   "name": "postgres",
+   "kind": "postgres",
+   "image": "pgvector/pgvector:pg16",
+   "env": {
+    "POSTGRES_USER": "plur_test",
+    "POSTGRES_PASSWORD": "plur_test_only",
+    "POSTGRES_DB": "plur_test"
+   },
+   "ports": [
+    "5432:5432"
+   ]
+  }
+ ],
+ "postgres_mode": "docker",
+ "pg_version": "pgvector/pgvector:pg16 (service image, ci.yml#L79-L92)",
+ "pg_major": "16",
+ "env_names": [
+  "PLUR_TEST_POSTGRES_URL",
+  "GIT_CONFIG_GLOBAL",
+  "GITHUB_SHA",
+  "CI"
+ ],
+ "secrets_emptied": [],
+ "install": [
+  "npm install -g pnpm@9",
+  "pnpm install --frozen-lockfile",
+  "npm install -g --no-audit --no-fund @openai/codex@0.160.1"
+ ],
+ "prepare": [
+  {"run": "git config --global user.email \"ci@plur.ai\"", "name": "git identity (ci.yml#L115; written to GIT_CONFIG_GLOBAL = per-app file, not /root/.gitconfig)"},
+  {"run": "git config --global user.name \"PLUR CI\"", "name": "git identity (ci.yml#L116)"},
+  {"run": "pnpm build", "name": "Build (ci.yml#L117; pnpm -r build, tsup)"},
+  {"run": "pnpm --filter @plur-ai/core exec tsc --noEmit", "name": "Type-check core (ci.yml#L123-L124)"},
+  {"run": "python3 spec/vectors/build.py --check", "name": "Conformance vectors drift check (ci.yml#L151-L152)"},
+  {"run": "python3 spec/vectors/build_capsules.py --check", "name": "Capsule vectors drift check (ci.yml#L153-L154)"},
+  {"run": "python3 spec/vectors/verify.py --index spec/vectors/index.json --capsules spec/vectors/capsules.json", "name": "Conformance vectors verify (ci.yml#L155-L156)"},
+  {"run": "pnpm typecheck:tests", "name": "Type-check test suites (ci.yml#L157-L158)"},
+  {"run": "python3 scripts/test_check_guarantees.py", "name": "Guarantee inventory self-test (ci.yml#L161-L162)"},
+  {"run": "node scripts/check-guarantees.mjs", "name": "Guarantee inventory (ci.yml#L163-L164)"},
+  {"run": "node -e \"const s=require('fs').readFileSync('docs/KNOWN_ISSUES.md','utf8'); if(!/STAGE3B_V2_TRACKING:https:\\/\\/github\\.com\\//.test(s)){console.error('KNOWN_ISSUES sentinel missing'); process.exit(1)}\"", "name": "KNOWN_ISSUES sentinel (ci.yml#L168-L169)"},
+  {"run": "pnpm --filter @plur-ai/core gen:schemas\ngit diff --exit-code spec/", "name": "Spec schemas in sync with Zod (ci.yml#L172-L178)"},
+  {"run": "node -e \"require('better-sqlite3'); console.log('better-sqlite3 present')\"", "cwd": "packages/core", "name": "Assert better-sqlite3 built (ci.yml#L186-L188)"},
+  {"run": "python3 -m pip install --quiet -r spec/examples/requirements.txt", "name": "Install rdflib + prov (ci.yml#L197-L198)"},
+  {"run": "python3 -c \"import rdflib, prov.model; print('rdflib and prov present')\"", "name": "Assert rdflib/prov importable (ci.yml#L199-L200)"}
+ ],
+ "workflow_test_cmd": "pnpm test (ci.yml#L201-L205, env PLUR_TEST_POSTGRES_URL) = vitest run (package.json#L6) from the repo root with vitest.config.ts (test.projects: 9 package projects + release-scripts + cli-spawn + core-pglite)",
+ "pinned_test_cmd": "<src>/node_modules/.bin/vitest run --no-file-parallelism --isolate --config <harness vitest_config.mjs> (LM_APP_CONFIG=<src>/vitest.config.ts) --reporter=default --reporter=<harness reporter>; noiso: --no-isolate",
+ "dropped_flags": [],
+ "g_scope": "not_sharded",
+ "runner": "vitest",
+ "workdir": "",
+ "app_config": "vitest.config.ts",
+ "test_args": [],
+ "node_bin": "/root/lm/toolchains/node-v22.23.5-linux-x64/bin",
+ "python_minor": "3.12",
+ "python_bin": "/usr/bin/python3.12",
+ "needs_docker": true,
+ "env": {
+  "PLUR_TEST_POSTGRES_URL": "postgres://plur_test:plur_test_only@127.0.0.1:5432/plur_test",
+  "GITHUB_SHA": "b3d8337eae33d714c6b415548afb80be6d03e3a8",
+  "CI": "true"
+ },
+ "env_paths": {
+  "GIT_CONFIG_GLOBAL": "gitconfig"
+ },
+ "flags": [
+  "Node matrix 22/24/26 (ci.yml#L73): only the 22 entry is measured; no Node 26 toolchain here",
+  "G unclear: TARGET20 G_s 1189.8 s (19.83 min) with job null; no job has timeout-minutes (GitHub default 360). It plausibly is ONE `test` matrix job (install, build, 2 type-checks, ~1037 test files, examples); a sum of the 3 matrix entries would be ~3x that. smoke-packaged (pack + smoke script, ci.yml#L294-L334), dedup-calibration (path-filtered, usually a skip, ci.yml#L235-L292) and workflow-pins (python checks, ci.yml#L40-L53) are not it",
+  "Target-20 line numbers do not match this sha: `pnpm test` is ci.yml#L201 (not #L132; #L132 is a comment); postgres image #L81 and vitest.config.ts#L82 (cli-spawn fileParallelism: false) do match",
+  "better-sqlite3 12.11.1 (only onlyBuiltDependencies entry, package.json#L52-L54) fetches its prebuilt binary from GitHub releases; the network policy refuses GitHub downloads of other repositories, so it will fall back to a node-gyp source build (needs nodejs.org headers, g++/make/python) and install time will differ from GitHub; if the build fails the assert step (ci.yml#L186-L188) fails prepare",
+  "@openai/codex 0.160.1 global install: if its npm package fetches its native binary from GitHub at install, it will be refused here (not checked; no install was run)",
+  "Some suites cold-load BGE/MiniLM embedders via @huggingface/transformers (e.g. packages/core/test/reranker.test.ts, hybrid-rerank.test.ts, packages/cli/test/hook-inject-warm.test.ts) and may download models from huggingface.co; whether that host is reachable here is unverified",
+  "Postgres service binds host port 5432; it clashes with any other app's Postgres on 5432 running at the same time"
+ ],
+ "notes": "Measured job: `test` (ci.yml#L55-L208), the only job that runs vitest with a Postgres service (pgvector/pgvector:pg16, #L79-L92). There is a single vitest invocation in it, `pnpm test` (#L201) = `vitest run` from the repo root; the other vitest call in the workflow is dedup-calibration's `npx vitest run --project @plur-ai/core <one file>` (#L292), a different job with no Postgres, path-filtered and continue-on-error, not measured. smoke-packaged has Postgres but never runs vitest (scripts/smoke-release.sh). vitest.config.ts: test.projects = packages/core (fully parallel, excludes the PGLite/Postgres suites, setupFiles reset-remote-breaker-setup.ts, testTimeout 30s), packages/mcp, cli (globalSetup test/setup/real-home-guard.ts, setupFiles isolate-home.ts), claw, dsh, opencode, ui, gateway, migrate, plus inline projects release-scripts (scripts/test/*.test.ts), cli-spawn (13 CLI spawn suites, fileParallelism false, #L61-L92) and core-pglite (pglite-*, postgres-*, sync-index-error, embedding-staleness-812, packs-url; fileParallelism false, #L94-L118). No pool/isolate set anywhere, so Vitest defaults (forks, isolate true); vitest_isolate is left for vitest_detect. Postgres users: packages/core/test/postgres-*.test.ts (in core-pglite) plus formal-r2-*, structured-body-search, audit-postgres-lock-loss read PLUR_TEST_POSTGRES_URL and skip without it. No step before the test touches Postgres, so no service_step. Install: pnpm 9 into the per-app prefix (pnpm/action-setup version 9; no packageManager key), pnpm install --frozen-lockfile, then the Codex CLI the hook-health/legacy-migration tests register against (#L113-L114, kept as install since it installs a tool). Prepare: every workflow step between install and `pnpm test` in order (git identity, build, core tsc, 3 conformance-vector python checks, typecheck:tests, guarantee inventory x2, KNOWN_ISSUES sentinel, gen:schemas + git diff, better-sqlite3 assert, pip install rdflib/prov, import assert); provenance-conformance.test.ts skips without rdflib/prov. `git config --global` goes to GIT_CONFIG_GLOBAL=/root/lm/plur-ai__plur/gitconfig so the machine's /root/.gitconfig is untouched (core test/helpers/git-isolation.ts and cli isolate-home save/restore it). packages/migrate/test/method-list.test.ts needs tag v0.15.0 (fetch-depth: 0, #L101): the clone has the tags and reset_tree's git clean/checkout keeps them. The step after the test (Run examples, #L207-L208) is ignored. No secrets or vars: the only test env is the literal throwaway PLUR_TEST_POSTGRES_URL (#L205). No github: / git+ dependencies in pnpm-lock.yaml."
+}
