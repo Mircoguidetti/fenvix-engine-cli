@@ -69,8 +69,8 @@
    "name": "PostgreSQL 16 and pgvector for the regional rehearsal"
   },
   {
-   "run": "set -euo pipefail\nimage=\"$(sed -n 's/^ARG POSTGREST_IMAGE=//p' services/pgrst-host/Dockerfile)\"\ntest -n \"$image\"\ndocker pull -q \"$image\"\ncid=\"$(docker create \"$image\")\"\nmkdir -p \"$RUNNER_TEMP/postgrest\"\ndocker cp \"$cid:/bin/postgrest\" \"$RUNNER_TEMP/postgrest/postgrest\"\ndocker rm \"$cid\" > /dev/null\n\"$RUNNER_TEMP/postgrest/postgrest\" --version\necho \"PGRST_HOST_BINARY=$RUNNER_TEMP/postgrest/postgrest\" >> \"$GITHUB_ENV\"",
-   "name": "PostgREST binary for the PostgREST host suite"
+   "run": "set -euo pipefail\nimage=\"$(sed -n 's/^ARG POSTGREST_IMAGE=//p' services/pgrst-host/Dockerfile)\"\ntest -n \"$image\"\ndocker pull -q \"$image\" || { image=\"mirror.gcr.io/${image%%:*}@${image#*@}\"; docker pull -q \"$image\"; }\ncid=\"$(docker create \"$image\")\"\nmkdir -p \"$RUNNER_TEMP/postgrest\"\ndocker cp \"$cid:/bin/postgrest\" \"$RUNNER_TEMP/postgrest/postgrest\"\ndocker rm \"$cid\" > /dev/null\n\"$RUNNER_TEMP/postgrest/postgrest\" --version\necho \"PGRST_HOST_BINARY=$RUNNER_TEMP/postgrest/postgrest\" >> \"$GITHUB_ENV\"",
+   "name": "PostgREST binary for the PostgREST host suite [exam: when Docker Hub refuses this network, the same digest from mirror.gcr.io (Dockerfile:25 allows a mirror by digest)]"
   }
  ],
  "workdir": "",

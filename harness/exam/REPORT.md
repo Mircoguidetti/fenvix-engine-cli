@@ -59,13 +59,31 @@ The queue: `harness/exam/run_queue.sh /root/exam/q1` (log `QUEUE.txt`).
 
 | Suite | Qualify (serial run 1) | Engine exam | Self-test |
 |---|---|---|---|
-| rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | not run | not run |
+| rekey-dev/rekey | FAIL: test step exit 1; 4006 passed, 2 failed, 3 skipped; wall 2374.5 s — MEASURED (4 vCPU Xeon @ 2.10GHz, 16 GiB) | extra, see below | not run |
+| getyak/capir | FAIL: db_prepare, step "Verify staged password recovery in real Next and Chromium (ci.yml:272-293)" exit 1; wall 204.6 s — MEASURED | not run | not run |
 
 Why rekey fails: `node_modules/.bin/vitest run --coverage ... --reporter=junit ...` in `apps/api` (spec
 `suites/rekey.json`); the 2 failing tests need public DNS (`plain http webhook URLs > the outbound guard refuses public
 http in production, ...` and `assertSafeUrlResolved returns the addresses it approved > returns at least one address
 for a public host`). This container resolves no public name: `getent hosts example.com` exits 2, Node's
 `dns.lookup('example.com')` gives `ENOTFOUND`. The project is not adapted; the next suite is taken.
+
+Why capir fails: `apps/backend/src/evaluation/get350NextProtocol.ts` answers
+`{"fixture":"GET350_NEXT_PROTOCOL","passed":false,"failureCode":"UNCLASSIFIED_ERROR",...,"phase":"actual Git source
+binding",...}`. Its `gitRead` (line 49-53) runs `git --no-optional-locks --no-lazy-fetch ...`; `--no-lazy-fetch`
+exists from git 2.44. This container has git 2.43.0 (`git --no-lazy-fetch version` -> `unknown option:
+--no-lazy-fetch`); GitHub's ubuntu-24.04 runner has a newer git. A newer git could not be put on this machine: the
+Ubuntu PPA, kernel.org and github.com archives answer 403 through this session's proxy, and building one from a git
+clone (installing the curl headers, or without curl) was refused by this session's permission policy. Stopped item:
+capir qualifies on a machine with git >= 2.44; nothing in the project is changed.
+
+plur first failed at checkout through an exam bug (`git fetch --tags <mirror path>` asks for the bare mirror's HEAD,
+which it has none of: `fatal: couldn't find remote ref HEAD`); fixed (`job.py`, fetch from `origin`), plur re-queued
+in its place. backenly first failed in db_prepare: its step pulls `postgrest/postgrest:v14.15@sha256:2f8e7b65...` from
+Docker Hub itself, which answers this network `failed to resolve reference ... unexpected status from HEAD request`;
+the step now falls back to the same digest from `mirror.gcr.io` (the repository's `services/pgrst-host/Dockerfile:25`:
+"POSTGREST_IMAGE may name a mirror of the same image, by digest"), as the service images do. The queue was restarted
+in the work order's order: plur, backenly, then the M0 set (drydock, lerna-lite, codex-multi-auth, ironcurtain).
 
 Rekey's engine exam was nevertheless started, by a bug in the queue: `qualify ... | tee` returned tee's exit status,
 so a failing qualify was taken. Fixed (`set -o pipefail`, commit 9fdb9ab2); the queue was restarted at capir

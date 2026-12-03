@@ -213,7 +213,9 @@ def run_job(spec: dict, run_dir: str, test_cmd: str, *, keep_checkout: bool = Fa
     t0 = time.monotonic()
     code = subprocess.run(["git", "clone", "-q", "--no-checkout", m, checkout], stdout=log, stderr=subprocess.STDOUT).returncode
     if not code and spec.get("fetch") == "full":
-        code = subprocess.run(["git", "-C", checkout, "fetch", "-q", "--tags", m], stdout=log,
+        # from origin (the mirror) with its refspec: naming the mirror's path asks for its HEAD, which a bare mirror of
+        # fetched refs does not have ("couldn't find remote ref HEAD")
+        code = subprocess.run(["git", "-C", checkout, "fetch", "-q", "--tags", "origin"], stdout=log,
                               stderr=subprocess.STDOUT).returncode
     code = code or subprocess.run(["git", "-C", checkout, "checkout", "-q", spec["sha"]], stdout=log,
                                   stderr=subprocess.STDOUT).returncode
