@@ -8,18 +8,25 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const START = path.join(HERE, 'vitest_gs_start.mjs');
 const END = path.join(HERE, 'vitest_gs_end.mjs');
 
 // the app's own Vite: from the app config's directory, else through the app's vitest (pnpm keeps vite only as a
-// dependency of vitest, not reachable from the app directory)
+// dependency of vitest, not reachable from the app directory). Returns the package's ESM entry (exports '.' import):
+// require.resolve gives the CJS entry, and Vite 5's CJS build has no loadConfigFromFile.
 export function resolveVite(req) {
-  try { return req.resolve('vite'); } catch (e) {
-    const vreq = createRequire(req.resolve('vitest/package.json'));
-    return vreq.resolve('vite');
+  let pj;
+  try { pj = req.resolve('vite/package.json'); } catch (e) {
+    pj = createRequire(req.resolve('vitest/package.json')).resolve('vite/package.json');
   }
+  const meta = JSON.parse(readFileSync(pj, 'utf8'));
+  let ent = meta.exports && meta.exports['.'];
+  if (ent && typeof ent === 'object') ent = ent.import || ent.default;
+  if (ent && typeof ent === 'object') ent = ent.default;
+  return path.join(path.dirname(pj), ent || meta.module || meta.main);
 }
 
 function arr(x) { return x == null ? [] : (Array.isArray(x) ? x : [x]); }
