@@ -1,4 +1,4 @@
-DONE: 6 measured, 2 failed of 15 apps
+DONE: 6 measured, 3 failed of 15 apps
 
 # light-measure report
 
@@ -162,6 +162,18 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner vCPU, S_E, per-step times
 
+### Unitae__unitae
+
+- **app:** `Unitae/unitae@e610c9606ca6`
+- **runner and version:** vitest UNKNOWN (no serial run)
+- **FAILED:** BLOCKED: prepare (network policy 403) — `[paraglide-js] PluginImportError: Couldn't import the plugin "https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4.5.0/dist/index.js": TypeError: fetch failed (proxy: cdn.jsdelivr.net:443 connect_rejected, HTTP 403); then `pnpm prisma db seed`: TypeError: m.seed_service_sound is not a function`
+- **GitHub duration:** 1009.80 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/Unitae/unitae/actions/runs/47015734821/jobs https://api.github.com/repos/Unitae/unitae/actions/runs/47015703856/jobs https://api.github.com/repos/Unitae/unitae/actions/runs/47015674255/jobs https://api.github.com/repos/Unitae/unitae/actions/runs/47013560964/jobs https://api.github.com/repos/Unitae/unitae/actions/runs/47013416591/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1009.80 s (not_sharded); cold install I added on our side
+- **s3 (Vitest):** UNKNOWN (app failed: BLOCKED: prepare (network policy 403)); isolated median - s, no-isolate median - s
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos)
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** G scope unclear: TARGET20 G_s 1009.8 s (16.83 min, n=5, job null, pull_request). The workflow has 7 jobs, none with timeout-minutes or a matrix: lint, file-sizes, typecheck, test (unit), integration run in parallel; build needs all four (#L209); e2e needs build (#L249). 16.8 min fits either the integration job alone (cold install + 174 migrations + seed + 239 *.integration.test.ts files run serially, fileParallelism false) or the workflow run's critical path (slowest of the 4 parallel jobs + build + e2e). Per-job times from the 5 runs' /jobs URLs would settle it; if G is the workflow run, it is not comparable to the integration job measured here; devEngines.runtime node >=24.11.0 onFail error (package.json#L193-L197) vs declared Node 22: the workflow passes on 22, so pnpm 10.26.1 apparently does not enforce it on install; if install or pnpm exec refuses Node 22 here, switch node_bin to /root/lm/toolchains/node-v24.23.0-linux-x64/bin and record it; prisma 7.10.1: @prisma/engines postinstall / migrate deploy may fetch the schema engine from binaries.prisma.sh; if the proxy refuses that host, install or the migrate step fails; redis service mirrors the workflow; no integration test appears to connect to Redis (data-transfer.integration.test.ts#L591 inlines a helper to avoid redis/bullmq side effects); missing in table: runner vCPU, S_E, per-step times
+
 ### Values the gate will use (listing only, no outcome)
 
 **node_test**
@@ -197,8 +209,9 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
 | app | s3 | R0 | R3 | notes |
 |---|---|---|---|---|
 | rekey-dev__rekey | UNKNOWN (noiso killed at 2x the isolated median) | 1.581 ESTIMATED [S_E=1.89 (P2 median, Node only, old non-Postgres repos); ratio leans low (pessimistic): our cold install included] | UNKNOWN (s3 UNKNOWN) | - |
+| Unitae__unitae | UNKNOWN (app failed: BLOCKED: prepare (network policy 403)) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 
-counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
+counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 1
 
 <!-- table:end -->
 
@@ -318,3 +331,12 @@ counts: MEASURED 0, ESTIMATED 0, UNKNOWN 1, failed 0
   file are most likely counted once; not checked test by test. The Vitest isolation detector's first run (serial-1 of
   the failed start) hit the Vite lookup bug; it was re-run by hand after the fix (result in job.json `vitest_detect`).
   The 2 failing tests resolve public host names (ssrf-guard, webhook-https-only); this sandbox has no public DNS.
+- Unitae/unitae (batch 2): BLOCKED at prepare, not measured, not 0%. The workflow's `pnpm react-router typegen` runs the
+  paraglide-js i18n compiler, which imports its message-format plugin from a CDN: "[paraglide-js] PluginImportError:
+  Couldn't import the plugin \"https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4.5.0/dist/index.js\":
+  TypeError: fetch failed"; this session's proxy refuses `cdn.jsdelivr.net:443` (connect_rejected, HTTP 403). The
+  compiler then emits no messages and `pnpm prisma db seed` fails: "TypeError: m.seed_service_sound is not a function".
+  Not routed around (that would change the app's project.inlang settings). Unblocked by allowing cdn.jsdelivr.net in the
+  environment's network policy. Install (pnpm), prisma generate and the 174 migrations had passed. The driver's
+  second prepare attempt stopped earlier, at "ERROR: role \"unitae_app\" already exists" (the first attempt had
+  created it in the same Postgres service): a prepare retry is not idempotent for this app; it did not change the outcome.
