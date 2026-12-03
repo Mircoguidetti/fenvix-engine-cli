@@ -177,3 +177,15 @@ counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
   clone is kept in `/root/lm/Mircoguidetti__fenvix-app` (our own app); the Sefaria and langwatch directories were removed.
 - langwatch: the same 2 tests fail in all 3 serial runs here (`tests/test_http_client.py::test_get_hop_across_a_no_proxy_boundary_uses_the_mount_of_the_new_host`
   and its `_async` variant); not investigated (they are counted in the reference set as failed, within the 10% rule).
+- OpenSpeleo/SpeleoDB (batch 2): BLOCKED at install. A first attempt failed on the harness's uv (0.11.32; the
+  project requires >=0.12.17, `uv sync` refused) before any test; uv 0.13.12 (latest release, as the workflow's
+  setup-uv `latest-known`) fixed that. The second attempt failed twice at `bun install --frozen-lockfile`: "error: GET
+  https://api.github.com/repos/DEKHTIARJonathan/maplibre-gl-js/tarball/0566606 - 403" (package.json#L65
+  `"maplibre-gl": "github:DEKHTIARJonathan/maplibre-gl-js#hotpatch"`); `codeload.github.com` for the same tarball
+  also answers 403. This session's network policy refuses GitHub tarball downloads of repositories outside its scope;
+  not routed around (changing the dependency would change the app's frozen lockfile). Unblocked by allowing that
+  tarball in the environment's network policy. Not measured, not 0%.
+- scaleapi/scale-agentex (batch 2): BLOCKED, not run: the matrix of agent images comes from the scaleapi organization's
+  packages API with a package-token secret; the test step needs the OpenAI gateway secrets
+  (TUTORIAL_SMIG_API_KEY, TUTORIAL_OPENAI_BASE_URL); pytest runs inside each pulled agent image (docker exec), where the
+  harness plugin cannot attach. Not measured, not 0%.
