@@ -69,7 +69,7 @@ phase lanes
 for i in $(python3 -c "import json; print(' '.join(str(s['slice']) for s in json.load(open('/lanes/slices.json'))[1:]))" 2>/dev/null); do
   V=v$i; mkdir -p /lanes/$V
   python3 -c "import json,sys; s=json.load(open('/lanes/slices.json'))[int(sys.argv[1])-1]; open('/lanes/'+sys.argv[2]+'/assign','w').write(s['first_path']+'\n')" $i $V
-  VFROM=/lanes/$((i-1))/pg/iu/snap unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $V verify > /lanes/l$V.log 2>&1 & PP=$!
+  VFROM=/lanes/$((i-1))/pg/iu/var/lib/postgresql/snap unshare -m -p -f -n --propagation private bash $H/run_lane_m.sh $V verify > /lanes/l$V.log 2>&1 & PP=$!
   while [ ! -s /lanes/$V/ns ]; do sleep 0.1; done
   UPIDS=$PP; sensor_start /lanes/trace-$V.out /lanes/trace-$V.err $(cat /lanes/$V/ns)
   touch /lanes/$V/go; wait $PP; sensor_stop
