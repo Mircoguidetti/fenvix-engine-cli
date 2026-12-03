@@ -1,0 +1,103 @@
+[
+ {
+  "repo": "rekey-dev/rekey",
+  "job": "api-test",
+  "services": {
+   "postgres": "postgres:16-alpine",
+   "redis": "valkey/valkey:8.1-alpine"
+  },
+  "matrix": {
+   "shard": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "step_env_dbs": [
+   "rekey_test"
+  ],
+  "created_as_setup": [],
+  "eligible": true,
+  "reason": "yes",
+  "services_found": [
+   [
+    "postgres",
+    5432
+   ],
+   [
+    "valkey",
+    6379
+   ]
+  ]
+ },
+ {
+  "repo": "plur-ai/plur",
+  "job": "test",
+  "services": {
+   "postgres": "pgvector/pgvector:pg16"
+  },
+  "matrix": {
+   "node-version": [
+    "22",
+    "24",
+    "26"
+   ]
+  },
+  "step_env_dbs": [
+   "plur_test"
+  ],
+  "created_as_setup": [],
+  "eligible": true,
+  "reason": "yes",
+  "services_found": [
+   [
+    "postgres",
+    5432
+   ]
+  ]
+ },
+ {
+  "repo": "getyak/capir",
+  "job": "web",
+  "services": {
+   "get350-postgres": "postgres:18-alpine"
+  },
+  "matrix": null,
+  "step_env_dbs": [
+   "get350_next_protocol_ci"
+  ],
+  "created_as_setup": [],
+  "eligible": true,
+  "reason": "yes",
+  "services_found": [
+   [
+    "postgres",
+    5432
+   ]
+  ]
+ },
+ {
+  "repo": "getyak/capir",
+  "job": "backend",
+  "services": {
+   "lab-postgres": "postgres:18-alpine"
+  },
+  "matrix": null,
+  "step_env_dbs": [
+   "capir_test_ci",
+   "lab_regression_ci"
+  ],
+  "created_as_setup": [
+   "capir_test_ci"
+  ],
+  "eligible": true,
+  "reason": "yes",
+  "services_found": [
+   [
+    "postgres",
+    5432
+   ]
+  ]
+ }
+]

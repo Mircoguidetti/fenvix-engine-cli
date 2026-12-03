@@ -386,3 +386,71 @@ line the job runs in one lane and the summary's `one_lane` names it; the declare
 The order's remaining items need M0's lanes calling hooks (part C's call site, step 1 items 4-per-lane, 5, 6, the
 Vitest end-to-end fixture, acceptance 5 and 10), except step 1 item 7 (R9-2 counter-fixtures DB1-DB4 and DBPRE with
 the real hook on the probe builder), which is next here.
+
+---
+
+# Round 5: hook interface amendment section 10 and the eligibility table (new-brain main b589987)
+
+Commit 3431afb (code and tests) and this section's commit. Same machine.
+
+## Section 10, as built (`runner/lanes/eligible.py`)
+
+- **E2:** a matrix-expanded job is read when its `services:` block holds no `${{ }}` expression; one that reads the
+  matrix is still no ("its services read the matrix"). A `strategy` that is not a mapping is no.
+- **E3:** "the addresses name N databases" is gone; every database the addresses name must exist and be connectable;
+  the other E3 rules (pointing at the service, naming a database, one set of credentials, a user) are v1's.
+- **E5:** majors 16, 17 and 18 (`160000 <= server_version_num < 190000`), read live from the service.
+- **E7:** unchanged. **E8, E9, E10:** removed (and the unused `LOG_MIN_OK`).
+- **A fix the new images needed:** the services hook started the lane server with a fixed `PATH`; the Debian
+  `pgvector/pgvector:pg16` image keeps `postgres` in `/usr/lib/postgresql/16/bin`, so its lane server did not start
+  (`error: exec: "postgres": executable file not found in $PATH`). The server now runs with the image's own `PATH`
+  (from the container's environment). Postgres 18's new data directory (`PGDATA=/var/lib/postgresql/18/docker`) needed
+  nothing: the hook passes `-D` explicitly.
+
+## Tests
+
+Changed (each on its own line, with the reason):
+- `test_e2_no`: `matrix.yml` -> `matrix_services.yml` (new fixture: the service image reads `${{ matrix.pg }}`); a
+  matrix job with fixed services is now yes (`test_e2_matrix_with_fixed_services`, new).
+- `test_e3_address_rules`: two databases on the service are now accepted (was "2 databases" refused).
+- `test_e5_server_major`: 170002 and 180001 now accepted, 190000 added as refused.
+- `test_e10_vitest_version` and `test_e10_unreadable_version` -> `test_e10_dropped` (Vitest 2, 3 and an unreadable
+  version are not refused by E10).
+- `test_e8_track_counts_in_a_settings_row` and `test_e9_role_setting` -> `test_e8_e9_dropped` (eligible with both
+  settings rows and Vitest 2); `test_e9_log_min_messages_fatal` -> `test_e9_log_min_messages_fatal_dropped` (eligible).
+- `test_lanes_summary.py::test_register_ineligible_job_runs_in_one_lane`: its "no" was E10 (Vitest 3.2.7); now E1
+  (one lane), since E10 is gone.
+- New: `test_eligible_per_image` (eligible, live, on `postgres:16-alpine`, `17-alpine`, `18-alpine`,
+  `pgvector/pgvector:pg16`); `tests/test_lanes_versions.py::test_cycle_per_image` (the hook's whole cycle on each of the
+  four images: copy, privacy, wrong and right password, equal SCRAM sessions hash equal, fingerprints plain and canonical
+  equal after equal work and different otherwise, `lane_down` leaves no mount); `test_lanes_pgfp.py`'s seven service
+  tests now run on each of the four images (`base_image` parametrized).
+
+Failing first: `test_lanes_eligible.py` before the code: `11 failed, 17 passed` (the 11: the matrix, E3, E10, E8/E9
+cases, E5 at 17 and 18, and `test_eligible_per_image` on all four images). `test_cycle_per_image[pgvector/pgvector:pg16]`
+failed before the PATH fix (`server postgres-5432 exited with 1`); the other three images passed at once. The
+fingerprint module's tests on 17, 18 and pgvector passed at once (no code change was needed for them). After:
+`test_lanes_pgfp.py` `29 passed in 228.89s`; the other six new-test files `62 passed in 259.90s`; 0 containers left.
+The E5 evidence the amendment asks for is these two files: every accepted major passes the copy, fingerprint (plain and
+canonical) and byte-hash tests on its official image.
+
+## The eligibility table, live (`harness/lanes/proto/elig_table.py`, `step1/eligibility-table.json`)
+
+Each job's services started as its workflow declares them (`docker run` with the workflow's image, env and ports), the
+job's GitHub variables, its test step's environment, then `eligible(env, 'vitest', 2, <checkout>)`. MEASURED here:
+
+| Project (commit) | Job | Matrix | Services | Databases the step names | Verdict |
+|---|---|---|---|---|---|
+| rekey-dev/rekey (`7e6f8561`) | `api-test` (step "Run API tests") | `shard: [1,2,3,4]`, services fixed | `postgres:16-alpine`, `valkey/valkey:8.1-alpine` | `rekey_test` (made by the job's own setup step, replayed) | **eligible**; services found: postgres 5432, valkey 6379 |
+| plur-ai/plur (`e1d33f3`) | `test` (step `pnpm test`) | `node-version: [22,24,26]`, services fixed | `pgvector/pgvector:pg16` | `plur_test` (the service's own `POSTGRES_DB`) | **eligible** |
+| getyak/capir (`41150c3`) | `web` (step "Verify staged password recovery in real Next and Chromium") | none | `postgres:18-alpine` | `get350_next_protocol_ci` (`POSTGRES_DB`) | **eligible** |
+| getyak/capir | `backend` (step "Verify capir authorization and test provisioning with PostgreSQL") | none | `postgres:18-alpine` | `lab_regression_ci` (`POSTGRES_DB`), `capir_test_ci` | **eligible** |
+
+Limits of the table: capir's `capir_test_ci` does not exist until the job's earlier steps create it; the table created
+it (standing in for those steps, DECLARED by the step's URL, not replayed). capir's jobs run many test steps with
+different URLs; one step per job is shown. Eligibility is not the Vitest lane check (M0's M5).
+
+## Next
+
+Step 1 item 7 (DB1-DB4, DBPRE, GAPDB, TDNDB with the real hook on the probe builder): built (ae4ed71, in progress),
+run next.
