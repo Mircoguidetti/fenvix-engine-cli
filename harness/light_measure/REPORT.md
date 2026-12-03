@@ -242,6 +242,15 @@ counts: MEASURED 0, ESTIMATED 1, UNKNOWN 0, failed 0
   content: `mirror.gcr.io/library/postgres:16-alpine` has digest sha256:f2f98726820d…, the image ID Docker Hub had
   served for `postgres:16-alpine` earlier on this boot (SpeleoDB). Image pulls are not timed (images are pulled once
   per boot, before the runs).
+- Vitest 2.x (rekey pins Vitest 2.1.9): the reporter API of revision 3 (onTestModuleStart/End, diagnostic()) exists from
+  Vitest 3; on 2.1.9 the harness reporter wrote nothing and the driver stopped at "runner cannot start twice" although
+  the suite ran (4006 passed, 2 failed, 3 skipped). `vitest_reporter.mjs` now also reads the File tasks in
+  `onFinished` when no onTestModuleEnd came: the same per-file fields Vitest 3's diagnostic() returns
+  (environmentLoad, setupDuration, prepareDuration, collectDuration, result.duration). Vitest 2 has no main-process
+  file start, so a file's start is its `result.startTime` (worker side, same machine clock). Checked on Vitest 2.1.9
+  (a scratch file: passed/skipped/nested failed recorded) and on fixture F1 (Vitest 3.2.7: the old path, unchanged).
+  The same start also failed once on the harness's own Vite lookup (Vite 5's CJS entry has no `loadConfigFromFile`;
+  `resolveVite` now returns the ESM entry).
 
 ## 5. What could not be checked
 

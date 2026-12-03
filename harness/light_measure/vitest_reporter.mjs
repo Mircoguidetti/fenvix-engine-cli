@@ -71,6 +71,41 @@ export default class LightMeasureVitestReporter {
 
   onTestRunEnd() { this.flush(); }
 
+  // Vitest 2.x (no onTestModule* hooks; batch-2 app rekey pins 2.1.9): the same per-file fields, read from the File
+  // tasks at the end of the run. Vitest 3's diagnostic() returns exactly these task fields (environmentLoad,
+  // setupDuration, prepareDuration, collectDuration, result.duration). No main-process start time exists here:
+  // main_start_ms is the file's result.startTime (set in the worker, same machine clock).
+  onFinished(files) {
+    if (this.files.length || !Array.isArray(files)) return; // Vitest 3+/4 already reported through onTestModuleEnd
+    for (const f of files) {
+      const res = f.result || {};
+      const rel = path.relative(this.root, f.filepath);
+      const st = typeof res.startTime === 'number' ? res.startTime : null;
+      const failed = res.state === 'fail';
+      this.files.push({
+        file: rel, start_ms: st, queued_ms: null, main_start_ms: st,
+        end_ms: st != null && typeof res.duration === 'number' ? st + res.duration : null,
+        environmentLoad: f.environmentLoad ?? 0, setupDuration: f.setupDuration ?? 0,
+        prepareDuration: f.prepareDuration ?? 0, collectDuration: f.collectDuration ?? 0,
+        duration: res.duration ?? 0, state: failed ? 'failed' : (res.state === 'pass' ? 'passed' : (res.state || 'skipped')),
+        errors: (res.errors || []).length, vitest2: true,
+      });
+      let n = 0;
+      const walk = (t, names) => {
+        for (const c of t.tasks || []) {
+          if (c.type === 'suite') { walk(c, [...names, c.name]); continue; }
+          n++;
+          const s = (c.result && c.result.state) || c.mode;
+          const o = s === 'pass' ? 'passed' : s === 'fail' ? 'failed' : 'skipped';
+          this.tests[`${rel}::${[...names, c.name].join(' > ')}`] = o;
+        }
+      };
+      walk(f, []);
+      if (failed && !n) this.tests[`${rel}::<module>`] = 'error';
+    }
+    this.flush();
+  }
+
   flush() {
     if (!this.out) return;
     const tmp = `${this.out}.tmp`;
