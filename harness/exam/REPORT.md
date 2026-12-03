@@ -67,6 +67,27 @@ http in production, ...` and `assertSafeUrlResolved returns the addresses it app
 for a public host`). This container resolves no public name: `getent hosts example.com` exits 2, Node's
 `dns.lookup('example.com')` gives `ENOTFOUND`. The project is not adapted; the next suite is taken.
 
+Rekey's engine exam was nevertheless started, by a bug in the queue: `qualify ... | tee` returned tee's exit status,
+so a failing qualify was taken. Fixed (`set -o pipefail`, commit 9fdb9ab2); the queue was restarted at capir
+(`/root/exam/q2`). Rekey's engine exam is finished last, as an extra (not one of the 3), with `--resume` reusing the
+runs made. What its first engine run showed (`runs/engine-1`, `fenvix-run node`, MEASURED):
+
+- `fenvix-run` summary: `tests 2256, reused with proof 0, ran 2256, ... failed 140, flaky 1, not proven 1; exit 1`;
+  its `outcomes.json` lists 2256 tests in 229 files. The serial runs list 4011 tests in 444 files (2 failed, the DNS
+  pair). 215 test files are absent from the engine run: they are counted as missing. Why: under detjs the one vitest
+  fork (`singleFork`) ran out of memory, `FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed -
+  JavaScript heap out of memory` (`engine-1/job.log:5370`), then `Error: Worker exited unexpectedly` and
+  `Test Files 28 failed | 200 passed (229)`. Detjs runs the files sorted; every file after
+  `test/money-source-scan.test.ts` in that order is absent. The serial runs (no detjs, same fork setting) ran all 444.
+- The runner report the engine arm left (`engine-1.report.xml`) holds 35 test cases: detjs reruns single tests (its
+  flaky check) with the same `--outputFile.junit` argument, and the last rerun overwrites the report. The exam now reads
+  the engine's own `outcomes.json` first and the runner report only when there is none (`exam.py results_of`,
+  unit-tested).
+- fenvix names a test `file::describe::name`, JUnit `describe > name`: 1 id in common out of 2256 before the parser
+  joined fenvix's segments with ` > ` (`reports.py parse_fenvix`, unit-tested).
+- Test step: engine-1 2077.0 s; serial-1/2/3 2327.7 / 2328.0 / 2318.6 s (MEASURED, same machine, `[exam] exit ... in`
+  lines of each `job.log`). Not a speed result: the engine ran 2256 of the 4011 tests.
+
 ### 3. Manifest and CI guard
 
 - `python3 harness/exam/manifest.py write` -> 10 files in `harness/exam/MANIFEST.sha256`, 423 in
