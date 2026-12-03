@@ -1,4 +1,4 @@
-DONE: 7 measured, 5 failed of 17 apps
+DONE: 8 measured, 5 failed of 17 apps
 
 # light-measure report
 
@@ -203,6 +203,23 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 52.317 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** helm is missing here (preinstalled on ubuntu-latest): tests/test_helm_chart.py#L68,L75 and tests/test_v160_ops.py#L75 skip, and tests/test_infra_bounty.py#L87 takes its no-helm branch. tests/test_tls.py#L89 skips because the harness runs as root (GitHub's runner user is not root). With CI=true, tests/ci_skip_guard.py turns any non-allow-listed skip into exit status 1 (TESTS_FAILED) even when every test passes; per-test outcomes are unaffected.; --cov-fail-under=90 (pyproject addopts) can also set a non-zero exit if skipped tests lower coverage.; missing in table: runner vCPU, S_E, per-step times
 
+### fibtecltd__pyvar
+
+- **app:** `fibtecltd/pyvar@f6d2258e7451`
+- **runner and version:** pytest 9.2.0
+- **files and tests (serial median run):** files -; tests 4244: passed 4244 / failed 0 / skipped 0 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 75a8f4fa0e36, engine not used)
+- **GitHub duration:** 913.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 50ffd65c: https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47096139156/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/47079596384/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46956534828/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46873561137/jobs https://api.github.com/repos/fibtecltd/pyvar/actions/runs/46688757975/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 913.20 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 60.95 | 2 prepare 0.00 | 3 runner start-up 65.10 | 4 per-file setup 43.48 | 5 test bodies 734.49 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit 75a8f4fa0e36, engine not used)
+- **phase 3 sub-columns (s):** start-up 20.94 | in-runner DB setup 0 | session fixtures 0.00 | rest 44.16
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** none
+- **s3 (Python):** 0.008 MEASURED [1.773 / 214.119]; T_last 8.85 s, T_single 7.08 s (serial launch-to-collection 20.94 s), removable_wall 1.773 MEASURED [8.849 - 7.076], W 214.119 MEASURED [median par test-command wall]; par rule: ok
+- **core-seconds (Python, ESTIMATED):** 21.228 ESTIMATED [(4 - 1) x 7.076]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 60.194 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** G may not be this job's duration: TARGET20 lists job=null; the test job is a 2-entry matrix (3.11, 3.12; ci.yml#L86-88) running in parallel with lint, security, cdk-synth and docker (no `needs:` in ci.yml#L30-214). G=913.2 s could be one matrix entry, the slower of the two, or the workflow wall (the docker build, ci.yml#L182-214, could be the critical path). UNKNOWN which.; --cov-fail-under=80 (ci.yml#L139) can set a non-zero exit if skipped tests (e.g. node tests if node were missing) lower coverage; per-test outcomes are unaffected.; missing in table: runner vCPU, S_E, per-step times
+
 ### gaiadabali__yourtal
 
 - **app:** `gaiadabali/yourtal@f84c006902c7`
@@ -235,8 +252,9 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 | OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
 | Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | openwhistle__OpenWhistle | 0.008 ESTIMATED [1.466 / 192.736] | 3.826 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.850 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| fibtecltd__pyvar | 0.008 MEASURED [1.773 / 214.119] | 3.320 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 3.339 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 3, ESTIMATED 1, UNKNOWN 0, failed 2
+counts: MEASURED 4, ESTIMATED 1, UNKNOWN 0, failed 2
 
 **jest**
 
