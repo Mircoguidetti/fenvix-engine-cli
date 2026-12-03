@@ -4,18 +4,21 @@
 #   "plain <db> <hash>"  fp2's items as they are
 #   "canon <db> <hash>"  fp2's items with pg_class's item replaced by the same rows with relfilenode written as
 #                        "jobstart" (equal to the value at job start for that oid) or "new"; every other column kept
+# FP_HOST, FP_USER, FP_PASSWORD, FP_DB (defaults: rekey's lane server) name the server for other jobs and the tests.
 # --jobstart writes JOBSTART_FILE (oid relfilenode per database) instead: taken once per lane before the runner starts.
 # The engine's own connection goes to the server's port directly, never through the proxy, so it adds no hashed bytes.
 import hashlib, os, subprocess, sys
 PORT, JS = sys.argv[1], sys.argv[2]
 H = os.path.dirname(os.path.abspath(__file__))
-ENV = dict(os.environ, PGPASSWORD='rekey')
+USER = os.environ.get('FP_USER', 'rekey'); HOST = os.environ.get('FP_HOST', '127.0.0.1')
+ENV = dict(os.environ, PGPASSWORD=os.environ.get('FP_PASSWORD', 'rekey'))
 def q(db, sql):
-    return subprocess.run(['psql', '-h', '127.0.0.1', '-p', PORT, '-U', 'rekey', '-d', db, '-qAtX', '-c', sql],
+    return subprocess.run(['psql', '-h', HOST, '-p', PORT, '-U', USER, '-d', db, '-qAtX', '-c', sql],
                           capture_output=True, text=True, env=ENV, check=True).stdout
-dbs = q('rekey', 'select datname from pg_database where datallowconn order by 1').split()
+USER0 = os.environ.get('FP_DB', 'rekey')
+dbs = q(USER0, 'select datname from pg_database where datallowconn order by 1').split()
 PGC = "select c.oid, c.relfilenode, (%s)::text from pg_class c"
-cols = [x for x in q('rekey', "select attname from pg_attribute where attrelid='pg_class'::regclass and attnum>0 and not attisdropped order by attnum").split()
+cols = [x for x in q(USER0, "select attname from pg_attribute where attrelid='pg_class'::regclass and attnum>0 and not attisdropped order by attnum").split()
         if x not in ('relpages', 'reltuples', 'relallvisible', 'relfrozenxid', 'relminmxid')]
 if '--jobstart' in sys.argv:
     with open(JS, 'w') as f:
@@ -26,7 +29,7 @@ if '--jobstart' in sys.argv:
 js = {}
 for line in open(JS):
     db, o, fn = line.split(); js[(db, o)] = fn
-fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), '127.0.0.1', PORT, 'rekey', 'rekey'], capture_output=True, text=True,
+fp2 = subprocess.run(['sh', os.path.join(H, 'fp2.sh'), HOST, PORT, USER, USER0], capture_output=True, text=True,
                      env=dict(ENV, FP_DETAIL='1'), check=True).stdout.splitlines()
 for db in dbs:
     items = sorted(x for x in fp2 if x.startswith('item %s ' % db))

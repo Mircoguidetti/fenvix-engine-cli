@@ -10,9 +10,10 @@
 # Writes OUT/boundary.json (a list, one entry per slice i > 1); FP=plain makes the plain fingerprint the method's
 # (P5's "without relfilenode canonicalised" arm).
 import json, os, sys
-D, O = sys.argv[1], sys.argv[2]
 FPKIND = os.environ.get('FP', 'canon')
-slices = json.load(open(D + '/slices.json'))
+if __name__ == '__main__':
+    D, O = sys.argv[1], sys.argv[2]
+    slices = json.load(open(D + '/slices.json'))
 def rd(p):
     try: return open(p).read()
     except OSError: return None
@@ -45,8 +46,22 @@ def doors(v):
             if fam == 'unix' and sc == 'connect' and conn.get((h[1], h[3])) == -2: continue
             out.append('%s %s %s:%s' % (sc, fam, addr, port))
     return out
+def judge(fp_lane, fp_verif, bytes_lane, bytes_verif, doors_verif, fpkind='canon'):
+    """M2's rule on what was recorded at the reset hold: (held, why). fp_*: svcfp.py output text; bytes_*: the proxy's
+    mark answer (a JSON list of [conn, sha256, nbytes, diag]); doors_verif: doors before the hold in the verification."""
+    why = []
+    pick = lambda t: sorted(x for x in (t or '').splitlines() if x.startswith(fpkind + ' '))
+    if fp_lane is None or fp_verif is None or pick(fp_lane) != pick(fp_verif) or not pick(fp_lane):
+        why.append('service fingerprint (%s) differs' % fpkind)
+    hb = lambda b: None if b is None else [(c[1], c[2]) for c in b]
+    if bytes_lane is None or bytes_verif is None or hb(bytes_lane) != hb(bytes_verif):
+        why.append('service bytes since the file start differ (%s connections in the lane, %s in the verification)' % (
+            len(bytes_lane or []), len(bytes_verif or [])))
+    if doors_verif: why.append('verification lane door before the hold: %s' % doors_verif[0])
+    return (not why, '; '.join(why))
+
 res = []
-for s in slices[1:]:
+for s in (slices[1:] if __name__ == '__main__' else []):
     i, F = s['slice'], s['first']; v = 'v%d' % i
     a, b = '%s/%d' % (D, i), '%s/%s' % (D, v)
     e = {'slice': i, 'first': F, 'verification': v}
@@ -58,11 +73,9 @@ for s in slices[1:]:
     e['bytes_diag_equal'] = by('%s/rbytes-%s.json' % (a, F), 3) == by('%s/rbytes-%s.json' % (b, F), 3)
     e['connections'] = [len(ba or []), len(bb or [])]
     dr = doors(v); e['verification_doors'] = dr[:5]
-    why = []
-    if not e['fp_%s_equal' % FPKIND]: why.append('service fingerprint (%s) differs' % FPKIND)
-    if not e['bytes_equal']: why.append('service bytes since the file start differ (%s connections in the lane, %s in the verification)' % tuple(e['connections']))
-    if dr: why.append('verification lane door before the hold: %s' % dr[0])
-    e['held'] = not why; e['why'] = '; '.join(why)
+    ld = lambda p: json.load(open(p)) if os.path.exists(p) else None
+    e['held'], e['why'] = judge(rd('%s/rfp-%s.txt' % (a, F)), rd('%s/rfp-%s.txt' % (b, F)), ld('%s/rbytes-%s.json' % (a, F)), ld('%s/rbytes-%s.json' % (b, F)), dr, FPKIND)
     res.append(e)
-json.dump(res, open(O + '/boundary.json', 'w'), indent=1)
-for e in res: print(json.dumps(e))
+if __name__ == '__main__':
+    json.dump(res, open(O + '/boundary.json', 'w'), indent=1)
+    for e in res: print(json.dumps(e))
