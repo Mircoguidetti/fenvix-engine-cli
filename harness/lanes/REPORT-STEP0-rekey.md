@@ -128,15 +128,27 @@ unproven with a door, so none would have been reported. The other 1018 tests gav
   coordinator) can fill it in with
   `gh api "repos/rekey-dev/rekey/actions/runs?branch=main&status=success&per_page=100"`, then the jobs of each run,
   the job named `API tests (1/4)`, `completed_at - started_at`, median of the last 10, with the run URLs.
-- **Ours: the same job from a clean checkout, MEASURED on 4 CPUs:** see section 5 (filled in when that run ends).
+- **Ours: the same job from a clean checkout: 830.3 s on 4 CPUs** (MEASURED, one run; section 5).
 - The test step alone (prototype, from the job-start state after setup): 793.0 s median (MEASURED). Phases, median of
   3: lanes 316.6 s, analysis 94.0 s, WJ 377.0 s, prep 7.3 s, database copy 2.5 s, store 0.2 s, index 0.8 s.
 
 ## 5. Our clean-checkout wall
 
-PENDING: `bash harness/lanes/proto/clean.sh /srv/s0/clean` (empty pnpm store, fresh services, checkout, install,
-generate, build, the test step through the prototype with 2 lanes). The first attempt died when the container was
-restarted; it is running again.
+Command: `bash harness/lanes/proto/clean.sh /srv/s0/clean` (`step0-rekey/clean/`). It removes the checkout, the job
+user's pnpm store and cache and the lane database copy, then runs the job: services, checkout, pnpm, install,
+generate, build, test database, durability off, and the test step through the prototype with 2 lanes.
+
+| Part | Wall | Label |
+|---|---|---|
+| Setup steps (services 1.7 s, checkout 2.7 s, pnpm 1.4 s, install 10.1 s, generate 2.3 s, build 9.5 s, database 0.1 s) | 27.8 s | MEASURED |
+| Test step through the prototype (job went to WJ again) | 802.5 s | MEASURED |
+| **The job, clean checkout** | **830.3 s** on 4 CPUs | MEASURED, one run |
+
+Caveats: install took 10.1 s with the store removed, through this container's proxy. GitHub's job restores the pnpm
+store from the Actions cache (`setup-node` with `cache: pnpm`), so that step is not like for like. The test step alone
+dominates. **Time against GitHub = GitHub median / 830.3 s: UNKNOWN until the GitHub median is read** (section 4).
+For scale only, not a substitute: the serial test step on this machine is 340.7 s, so the job with a serial test step
+would be about 369 s here (ESTIMATED: 27.8 + 340.7).
 
 ## 6. What breaks on the real suite (BUILD step 1: the first work list)
 
