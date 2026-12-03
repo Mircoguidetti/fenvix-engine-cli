@@ -1,0 +1,18 @@
+== machine setup (root): /dev/net/tun mode, the rootless dockerd of fenvix, images
+rootless dockerd 29.9.3
+== as fenvix: the job's services (rootless) and the setup steps
+OK
+== as fenvix, inside a user namespace mapping 0 -> 1002 and 1..65536 -> 165536..: the hook's whole cycle
+identity: uid=0 gid=0 (in the namespace); /proc/self/uid_map: 0 1002 1 | 1 165536 65536
+STEP job_start (copy, image root)       OK     4782 ms  HookStart(one_lane=None, ports={55432, 56379})
+STEP lane_up (overlays, server, proxy)  OK     1513 ms  LaneUp(pids={284, 301}, paths={'/srv/userns-probe/lane1/services/postgres-55432', '/srv/userns-probe/lane1/services/valkey-56379'})
+STEP hold pre                           OK        2 ms  HookHold(leak=False, fail_closed=None, one_lane=None)
+STEP job query through the proxy        OK      101 ms  setup
+STEP job write in the lane              OK       55 ms  2
+STEP job Valkey read through the proxy  OK       32 ms  b'yes'
+STEP hold reset (byte hashes)           OK        1 ms  {'postgres-55432': [{'conn': 1, 'sha256': '8d4cf93fd82dbd1e534a9ecf7783c45cc1b862b3db27e827dfed6579473506df', 'bytes': 630}, {'conn': 2, 'sha256': 'b64a6e6162b8454df5581113e17de32233ede215460a7f331631bff48807a88b', 'bytes': 629}], 'valkey-5
+STEP fingerprints                       OK      573 ms  {'postgres-55432': 'a48a9d727e2314361048e97d710ccdbe', 'valkey-56379': 'aef2b369951f33d36fc287c0009bd4a0'}
+STEP server and copy owners (host view of uid 70) OK        0 ms  70	70	70	70
+STEP lane_down                          OK      372 ms  
+RESULT: the whole cycle ran as the job user
+== cleanup
