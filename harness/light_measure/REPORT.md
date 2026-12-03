@@ -1,4 +1,4 @@
-DONE: 3 measured, 0 failed of 3 apps
+DONE: 4 measured, 2 failed of 15 apps
 
 # light-measure report
 
@@ -86,6 +86,49 @@ so far. Tool versions per app: runner version in the table; toolchains in each `
 - **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 12.092 ESTIMATED [4 x (I + P + Rep)]
 - **flags:** missing in table: runner label, runner vCPU, S_E, per-step times
 
+### scaleapi__scale-agentex
+
+- **app:** `scaleapi/scale-agentex@f3197b03a1f6`
+- **runner and version:** pytest UNKNOWN (no serial run)
+- **FAILED:** BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images — `integration-tests.yml: matrix from api.github.com/orgs/scaleapi/packages with secrets.PACKAGE_TOKEN; test step env OPENAI_API_KEY=secrets.TUTORIAL_SMIG_API_KEY, OPENAI_BASE_URL=secrets.TUTORIAL_OPENAI_BASE_URL; docker exec <agent container> pytest tests/test_agent.py -v`
+- **GitHub duration:** 7009.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/44580916223/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42041676975/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/42037667783/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/40774786787/jobs https://api.github.com/repos/scaleapi/scale-agentex/actions/runs/36050679799/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 7009.20 s (not_sharded); cold install I added on our side
+- **s3 (Python):** UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
+- **core-seconds (Python, ESTIMATED):** UNKNOWN
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** not run: secrets and organization packages required; missing in table: runner vCPU, S_E, per-step times
+
+### OpenSpeleo__SpeleoDB
+
+- **app:** `OpenSpeleo/SpeleoDB@19004823571c`
+- **runner and version:** pytest UNKNOWN (no serial run)
+- **FAILED:** install fails twice — `error: GET https://api.github.com/repos/DEKHTIARJonathan/maplibre-gl-js/tarball/0566606 - 403`
+- **GitHub duration:** 2299.20 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46832957688/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46829037590/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46780848180/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46568559064/jobs https://api.github.com/repos/OpenSpeleo/SpeleoDB/actions/runs/46497869416/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 2299.20 s (not_sharded); cold install I added on our side
+- **s3 (Python):** UNKNOWN (app failed: install fails twice); T_last - s, T_single - s (serial launch-to-collection - s), removable_wall UNKNOWN, W UNKNOWN; par rule: None
+- **core-seconds (Python, ESTIMATED):** UNKNOWN
+- **R0 / R3 (ESTIMATED, the gate values):** R0 UNKNOWN (serial runs missing); R3 UNKNOWN (serial runs missing); S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU UNKNOWN (phases missing)
+- **flags:** GitLab secrets not available: GitLab-backed tests run against gitlab.invalid; missing in table: runner vCPU, S_E, per-step times
+
+### Viindoo__odoo-semantic-server
+
+- **app:** `Viindoo/odoo-semantic-server@ec1ec2e9b413`
+- **runner and version:** pytest 9.1.0
+- **files and tests (serial median run):** files -; tests 2988: passed 2974 / failed 1 / skipped 13 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d02981ae1b6f, engine not used)
+- **GitHub duration:** 1548.00 s DECLARED (n=5, Target 20 candidates.csv @ claude/target-20 94d660de: https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45299926197/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45169942248/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/45154065480/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/41192416145/jobs https://api.github.com/repos/Viindoo/odoo-semantic-server/actions/runs/40257077614/jobs); runner ubuntu-latest (UNKNOWN vCPU)
+- **G used:** 1548.00 s (not_sharded); cold install I added on our side
+- **phases (median of 3, s, cold install):** 1 install 2.86 | 2 prepare 15.26 | 3 runner start-up 32.08 | 4 per-file setup 941.88 | 5 test bodies 1020.21 — MEASURED (cpu Intel(R) Xeon(R) Processor @ 2.10GHz, 4 vCPU, 16473296 kB, boot 7b29fc4f-8883-4c5a-b0f8-6264a0b52072, commit d02981ae1b6f, engine not used)
+- **phase 3 sub-columns (s):** start-up 20.23 | in-runner DB setup 0 | session fixtures 0.67 | rest 11.94
+- **isolation (phase 4 minus first file's, information):** -
+- **prepare per step (s, median):** `cp .env.example .env / docker compose up -d --wait --wait-timeout 120` 15.26
+- **s3 (Python):** 0.003 MEASURED [2.210 / 763.454]; T_last 7.20 s, T_single 4.99 s (serial launch-to-collection 20.23 s), removable_wall 2.210 MEASURED [7.197 - 4.987], W 763.454 MEASURED [median par test-command wall]; par rule: ok
+- **core-seconds (Python, ESTIMATED):** 14.961 ESTIMATED [(4 - 1) x 4.987]
+- **R0 / R3 (ESTIMATED, the gate values):** R0 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; R3 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included]; S_E 1.89 (P2 median, Node only, old non-Postgres repos); no proof yet
+- **core-minutes (ESTIMATED):** GitHub UNKNOWN (table has no runner size); ours serial on 4 vCPU 134.154 ESTIMATED [4 x (I + P + Rep)]
+- **flags:** missing in table: runner vCPU, S_E, per-step times
+
 ### Values the gate will use (listing only, no outcome)
 
 **node_test**
@@ -102,8 +145,11 @@ counts: MEASURED 1, ESTIMATED 0, UNKNOWN 0, failed 0
 |---|---|---|---|---|
 | Sefaria__Sefaria-Project | 0.011 MEASURED [11.666 / 1045.005] | 1.291 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.298 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 | langwatch__langwatch | 0.085 MEASURED [7.815 / 92.381] | 6.829 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 7.328 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
+| scaleapi__scale-agentex | UNKNOWN (app failed: BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
+| OpenSpeleo__SpeleoDB | UNKNOWN (app failed: install fails twice) | UNKNOWN (serial runs missing) | UNKNOWN (serial runs missing) | - |
+| Viindoo__odoo-semantic-server | 0.003 MEASURED [2.210 / 763.454] | 1.981 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | 1.986 ESTIMATED [no proof yet; ratio leans low (pessimistic): our cold install included] | - |
 
-counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
+counts: MEASURED 3, ESTIMATED 0, UNKNOWN 0, failed 2
 
 <!-- table:end -->
 
@@ -191,3 +237,7 @@ counts: MEASURED 2, ESTIMATED 0, UNKNOWN 0, failed 0
   packages API with a package-token secret; the test step needs the OpenAI gateway secrets
   (TUTORIAL_SMIG_API_KEY, TUTORIAL_OPENAI_BASE_URL); pytest runs inside each pulled agent image (docker exec), where the
   harness plugin cannot attach. Not measured, not 0%.
+- Viindoo/odoo-semantic-server (batch 2): every serial run has the same 1 failure (an unreadable-file retry test; the
+  harness runs as root, which reads any file). The par runs (`-n 4`) fail 245+17, 274+19 and 266+24 (failed+error) of
+  2988 tests: the median par run fails 290 of the 2974-test reference set, 9.75%, just under the 10% rule, so W is used.
+  All 4 workers share the one Neo4j and Postgres of the compose file; the cause of the par failures was not investigated.
