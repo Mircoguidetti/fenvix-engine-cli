@@ -1,0 +1,6 @@
+{
+ "boot_id": "7b29fc4f-8883-4c5a-b0f8-6264a0b52072",
+ "error_line": "integration-tests.yml: matrix from api.github.com/orgs/scaleapi/packages with secrets.PACKAGE_TOKEN; test step env OPENAI_API_KEY=secrets.TUTORIAL_SMIG_API_KEY, OPENAI_BASE_URL=secrets.TUTORIAL_OPENAI_BASE_URL; docker exec <agent container> pytest tests/test_agent.py -v",
+ "failed": true,
+ "reason": "BLOCKED: the test job needs organization secrets (package token for the agent-image matrix, OpenAI gateway key and URL) and runs pytest inside pulled agent images"
+}

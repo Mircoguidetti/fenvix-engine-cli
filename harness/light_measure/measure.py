@@ -760,6 +760,8 @@ def build_env(job, P, cache_tag):
         env["VIRTUAL_ENV"] = P["venv"]
     if job.get("node_bin"):
         path.append(job["node_bin"])
+    # a declared tool version that another copy earlier on this machine's PATH would shadow (e.g. bun)
+    path = list(job.get("path_prepend") or []) + path
     env["PATH"] = os.pathsep.join(path + [env.get("PATH", "")])
     env["CI"] = env.get("CI", "true")
     return env, cache
